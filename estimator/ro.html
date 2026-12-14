@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estimator de energii într-o groapă cuantică</title>
+<meta name="description" content="Estimator interactiv al celor mai joase trei energii ale stărilor legate dintr-o groapă cuantică unidimensională: diferențe finite și rețele neuronale antrenate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm laboratory instrument.
+   IDEA: a bead string stretched across a quantum well, shaped by hand.
+   PICTURE: the well itself, large, with the three energy levels drawn over it.
+   COLOUR and TYPE: deep sea ground, white string, sky / pink / gold levels; Hanken Grotesk.
+   LAYOUT: modest title, well plot as the main field, energies and controls beside it, stacked on phones. */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--ink:#ffffff;--dim:#9fb6cf;--line:#24486f;--sky:#8fd3ff;--pink:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
+header>*{grid-column:1/-1}.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}header>p{grid-column:1}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d5e3f1;font-size:18px;text-align:justify}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.fd{background:rgba(143,211,255,.25)}.nn{background:rgba(255,92,138,.28)}
+</style>
+<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Stările legate ale unei gropi pe care o modelezi cu mâna</h1>
+<p>Trage de șirag în sus sau în jos. Cele mai joase trei energii se recalculează la fiecare mișcare: liniile CONTINUE provin din <span class="hl fd">diferențe finite</span>, iar cele PUNCTATE din <span class="hl nn">rețelele neuronale</span> antrenate.</p></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.fig{position:relative;height:clamp(460px,78vh,680px);align-self:start;background:#081d33;border-radius:10px;touch-action:none;cursor:ns-resize}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--dim)}th:first-child,td:first-child{text-align:left}
+.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:8px;border-radius:2px}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+select{width:100%}input[type=range]{width:100%;accent-color:var(--sky);min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+button:hover{border-color:var(--sky)}:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#warn{font-size:14px;color:var(--gold);min-height:1.5em}
+.hist h2{font-size:13px;font-weight:600;color:var(--dim);margin:0 0 6px}
+.hc{position:relative;height:52px;margin-bottom:6px}.hc>canvas{position:absolute;inset:0;width:100%;height:100%}
+.fb{color:var(--sky);font-size:14px}
+@media(max-width:820px){main,header,footer{grid-template-columns:minmax(0,1fr)}.fig{height:380px}}
+</style>
+<main>
+<div class="fig" id="fig"><canvas id="cv"></canvas></div>
+<aside>
+<table><thead><tr><th>Nivel</th><th>Dif. finite</th><th>Rețea</th><th>Δe (10⁻⁴)</th></tr></thead><tbody id="tb"></tbody></table>
+<div id="warn"></div>
+<div><label for="pre">Pornește de la</label><select id="pre"></select></div>
+<div><label for="sig">Lățimea zonei deplasate de cursor: <span id="sigv"></span></label><input id="sig" type="range" min="0.02" max="0.4" step="0.01" value="0.12"></div>
+<div class="row"><button id="undo">Anulează</button><button id="reset">Resetează</button></div>
+<div class="hist"><h2>Unde se află energiile curente între cele 87 500 de energii de antrenare</h2><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține groapa și energiile curente.</p>
+</aside>
+</main>
+<style>
+footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
+footer p{grid-column:1;margin:6px 0;text-align:justify}
+</style>
+<footer>
+<p>Model adimensional: −ψ″/μ + v(ξ)ψ = eψ, cu μ = 20 pe [−3, 3], ψ(±3) = 0; v = 1 în afara gropii |ξ| ≤ 1 și 0 ≤ v ≤ 0,3 + 0,7ξ² în interior (curba punctată). Șiragul are 81 de mărgele unite prin interpolare cubică ce păstrează forma și este eșantionat în cele 1501 noduri de discretizare folosite în articol.</p>
+<p>Diferențe finite: formula în trei puncte pe 1499 de noduri interioare, valori proprii prin bisecție Sturm. Rețele: câte una pentru fiecare nivel, cu două straturi ascunse de 75 și 51 de neuroni tanh, antrenate pe 87 500 de potențiale aleatoare. Energiile din afara domeniului de antrenare și o a treia stare nelegată sunt semnalate deasupra comenzilor.</p>
+<p>A. Radu, Deep learning approach to the ground- and excited-state energies of particles in arbitrary one-dimensional confinement, <a href="https://arxiv.org/abs/2612.18970">arXiv:2612.18970</a> (2026).</p>
+</footer>
+<script>
+{
+const NX=1501,H=0.004,MU=20,XW=500;           // grid x=-3+0.004k; well = k 500..1000
+const xg=k=>-3+H*k;
+function fdEnergies(v){                        // three lowest eigenvalues, Sturm bisection
+  const n=NX-2,a=1/(MU*H*H),off2=a*a;
+  const cnt=l=>{let c=0,q=1;for(let i=1;i<=n;i++){q=2*a+v[i]-l-(i>1?off2/q:0);if(q===0)q=1e-300;if(q<0)c++;}return c;};
+  let top=1.3;while(cnt(top)<3)top*=1.5;
+  const out=[];
+  for(let m=1;m<=3;m++){let lo=0,hi=top;for(let it=0;it<52;it++){const md=(lo+hi)/2;if(cnt(md)>=m)hi=md;else lo=md;}out.push((lo+hi)/2);}
+  return out;
+}
+function makeNet(b64){
+  const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);
+  const f=new Float32Array(u.buffer);let o=0;const take=n=>{const s=f.subarray(o,o+n);o+=n;return s;};
+  return {L1:take(75*NX),b1:take(75),L2:take(51*75),b2:take(51),L0:take(51),b0:take(1)};
+}
+function netEnergy(w,v){
+  const h1=new Float64Array(75),h2=new Float64Array(51);
+  for(let i=0;i<75;i++){let s=w.b1[i];const r=i*NX;for(let j=0;j<NX;j++)s+=w.L1[r+j]*v[j];h1[i]=3*Math.tanh(s);}
+  for(let i=0;i<51;i++){let s=w.b2[i];const r=i*75;for(let j=0;j<75;j++)s+=w.L2[r+j]*h1[j];h2[i]=2*Math.tanh(s);}
+  let s=w.b0[0];for(let j=0;j<51;j++)s+=w.L0[j]*h2[j];return s;
+}
+function pchip(xn,yn,xq){                      // shape-preserving cubic Hermite (as MATLAB pchip)
+  const n=xn.length,h=[],dl=[],d=new Array(n).fill(0);
+  for(let k=0;k<n-1;k++){h[k]=xn[k+1]-xn[k];dl[k]=(yn[k+1]-yn[k])/h[k];}
+  for(let k=1;k<n-1;k++){if(dl[k-1]*dl[k]>0){const w1=2*h[k]+h[k-1],w2=h[k]+2*h[k-1];d[k]=(w1+w2)/(w1/dl[k-1]+w2/dl[k]);}}
+  const end=(h0,h1,d0,d1)=>{let s=((2*h0+h1)*d0-h0*d1)/(h0+h1);if(Math.sign(s)!==Math.sign(d0))s=0;else if(Math.sign(d0)!==Math.sign(d1)&&Math.abs(s)>Math.abs(3*d0))s=3*d0;return s;};
+  d[0]=end(h[0],h[1],dl[0],dl[1]);d[n-1]=end(h[n-2],h[n-3],dl[n-2],dl[n-3]);
+  return xq.map(x=>{let k=0;while(k<n-2&&x>xn[k+1])k++;const t=(x-xn[k])/h[k],hk=h[k];
+    const t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*yn[k]+(t3-2*t2+t)*hk*d[k]+(-2*t3+3*t2)*yn[k+1]+(t3-t2)*hk*d[k+1];});
+}
+
+const NN=81, xn=Array.from({length:NN},(_,i)=>-1+2*i/(NN-1)), cap=x=>0.3+0.7*x*x, cn=xn.map(cap);
+const xw=Array.from({length:501},(_,i)=>-1+0.004*i), cw=xw.map(cap);
+const COL=['#8fd3ff','#ff5c8a','#ffd166'], RANGE=[[0.1271,0.4378],[0.3538,0.7668],[0.7243,1]];
+const P={'Square, deep':x=>0,'Square, shallow':x=>0.3,'Parabolic':x=>0.8*x*x,
+'Parabolic, shallow':x=>0.2+0.45*x*x,'V-shaped':x=>0.6*Math.abs(x),'V-shaped, shallow':x=>0.2+0.3*Math.abs(x),
+'Semiparabolic':x=>0.2*(x+1)**2,'Semitriangular':x=>0.25*(x+1),'Semiparabolic, shallow':x=>0.15+0.1*(x+1)**2,
+'Semitriangular, shallow':x=>0.15+0.12*(x+1),'Step':x=>x>0?0.3:0,'Parabolic step':x=>x>0?0.3+0.7*x*x:0,'Ramp':x=>x>0?0.7*x:0,'Asymmetric parabolic':x=>(x>0?0.8:0.4)*x*x,
+'Random smooth (type C)':null,'Random steps (type D)':null};
+const pre=document.getElementById('pre'),sig=document.getElementById('sig'),sigv=document.getElementById('sigv');
+const NM=["Pătrată, adâncă", "Pătrată, puțin adâncă", "Parabolică", "Parabolică, puțin adâncă", "În V", "În V, puțin adâncă", "Semiparabolică", "Semitriunghiulară", "Semiparabolică, puțin adâncă", "Semitriunghiulară, puțin adâncă", "Treaptă", "Treaptă parabolică", "Rampă", "Parabolică asimetrică", "Aleatoare netedă (tip C)", "Aleatoare în trepte (tip D)"];pre.innerHTML=Object.keys(P).map((k,i)=>`<option value="${k}">${NM[i]}</option>`).join('');pre.value='V-shaped';
+let v=xn.map(()=>0), undo=[], nets=null, hover=null, dirty=true, res=null;
+function randomNodes(nearest){
+  const m=4+Math.floor(Math.random()*11), d=Array.from({length:m+1},()=>0.25-Math.log(Math.random())), s=d.reduce((a,b)=>a+b);
+  const x=[-1];let c=0;for(let i=0;i<m;i++){c+=d[i];x.push(-1+2*c/s);}x.push(1);
+  const p=Math.exp(0.5*Math.sqrt(-2*Math.log(Math.random()))*Math.cos(2*Math.PI*Math.random()));
+  let y=x.map(()=>Math.random()**p);const lo=Math.min(...y),hi=Math.max(...y);y=y.map(t=>(t-lo)/(hi-lo));
+  if(nearest)return xn.map(q=>{let b=0;x.forEach((t,i)=>{if(Math.abs(t-q)<Math.abs(x[b]-q))b=i;});return y[b];});
+  return pchip(x,y,xn).map(t=>Math.min(1,Math.max(0,t)));
+}
+function load(){
+  const k=pre.value,f=P[k];
+  v=f?xn.map(f):randomNodes(k.includes('D')).map((g,i)=>g*cn[i]);
+  v=v.map((t,i)=>Math.min(cn[i],Math.max(0,t)));undo=[];dirty=true;
+}
+function grid(){
+  const g=pchip(xn,v.map((t,i)=>t/cn[i]),xw), u=new Float64Array(NX).fill(1);
+  for(let i=0;i<501;i++)u[XW+i]=cw[i]*Math.min(1,Math.max(0,g[i]));
+  return u;
+}
+const cv=document.getElementById('cv'),fig=document.getElementById('fig'),cx=cv.getContext('2d');
+const X0=-1.5,X1=1.5,Y0=0,Y1=1.12; let W=0,Hh=0,m={l:44,r:40,t:14,b:34};
+const px=x=>m.l+(x-X0)/(X1-X0)*(W-m.l-m.r), py=y=>Hh-m.b-(y-Y0)/(Y1-Y0)*(Hh-m.t-m.b);
+const dx=p=>X0+(p-m.l)/(W-m.l-m.r)*(X1-X0), dy=p=>Y0+(Hh-m.b-p)/(Hh-m.t-m.b)*(Y1-Y0);
+function size(){const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);dirty=true;}
+const ro=new ResizeObserver(size);ro.observe(fig);
+function draw(u){
+  cx.clearRect(0,0,W,Hh);cx.font='13px "Hanken Grotesk",sans-serif';
+  cx.strokeStyle='#24486f';cx.fillStyle='#9fb6cf';cx.lineWidth=1;
+  [0,0.5,1].forEach(y=>{cx.beginPath();cx.moveTo(m.l,py(y));cx.lineTo(W-m.r,py(y));cx.stroke();cx.fillText(y.toFixed(1),8,py(y)+4);});
+  [-1,0,1].forEach(x=>cx.fillText(String(x),px(x)-4,Hh-12));cx.fillText('ξ',W-m.r+8,Hh-12);
+  if(hover!==null){const s=+sig.value,gr=cx.createLinearGradient(px(hover-2*s),0,px(hover+2*s),0);
+    gr.addColorStop(0,'rgba(143,211,255,0)');gr.addColorStop(0.5,'rgba(143,211,255,0.13)');gr.addColorStop(1,'rgba(143,211,255,0)');
+    cx.fillStyle=gr;cx.fillRect(px(hover-2*s),m.t,px(hover+2*s)-px(hover-2*s),Hh-m.t-m.b);}
+  cx.setLineDash([4,5]);cx.strokeStyle='#5d7fa3';cx.beginPath();xw.forEach((x,i)=>i?cx.lineTo(px(x),py(cw[i])):cx.moveTo(px(x),py(cw[i])));cx.stroke();
+  cx.beginPath();cx.moveTo(px(-1),py(1));cx.lineTo(px(-1),py(0));cx.lineTo(px(1),py(0));cx.lineTo(px(1),py(1));cx.stroke();cx.setLineDash([]);
+  const path=()=>{cx.beginPath();cx.moveTo(px(X0),py(1));for(let k=0;k<NX;k++){const x=xg(k);if(x>=X0&&x<=X1)cx.lineTo(px(x),py(u[k]));}cx.lineTo(px(X1),py(1));};
+  path();cx.lineTo(px(X1),py(0));cx.lineTo(px(X0),py(0));cx.closePath();
+  const fg=cx.createLinearGradient(0,py(1),0,py(0));fg.addColorStop(0,'rgba(255,255,255,0.10)');fg.addColorStop(1,'rgba(255,255,255,0.02)');cx.fillStyle=fg;cx.fill();
+  path();cx.strokeStyle='#ffffff';cx.lineWidth=4;cx.lineJoin='round';cx.stroke();
+  cx.fillStyle='#ffffff';xn.forEach((x,i)=>{cx.beginPath();cx.arc(px(x),py(v[i]),2.6,0,7);cx.fill();});
+  if(!res)return;
+  for(let l=0;l<3;l++){[res.fd[l],res.nn[l]].forEach((e,s)=>{if(e>Y1)return;cx.strokeStyle=COL[l];cx.globalAlpha=s?1:0.45;cx.lineWidth=s?2:5;cx.setLineDash(s?[7,6]:[]);
+    cx.beginPath();cx.moveTo(m.l,py(e));cx.lineTo(W-m.r,py(e));cx.stroke();cx.globalAlpha=1;});
+    cx.setLineDash([]);cx.fillStyle=COL[l];cx.font='17px "Hanken Grotesk",sans-serif';if(res.fd[l]<=Y1)cx.fillText('e'+'₁₂₃'[l],W-m.r+6,py(res.fd[l])+6);}
+}
+function update(){
+  const u=grid(), fd=fdEnergies(u), nn=nets?nets.map(w=>netEnergy(w,u)):[NaN,NaN,NaN];res={fd,nn};
+  document.getElementById('tb').innerHTML=[0,1,2].map(l=>`<tr><td><span class="sw" style="background:${COL[l]}"></span>${l+1}</td><td>${fd[l].toFixed(4)}</td><td>${nets?nn[l].toFixed(4):'…'}</td><td>${nets?((nn[l]-fd[l])*1e4).toFixed(2).replace('-','−'):''}</td></tr>`).join('');
+  const w=[];if(fd[2]>=1)w.push('A treia stare nu este legată (e₃ ≥ 1): rețelele au fost antrenate doar pe gropi cu trei stări legate.');
+  fd.forEach((e,l)=>{if(!(l==2&&e>=1)&&(e<RANGE[l][0]||e>RANGE[l][1]))w.push(`e${'₁₂₃'[l]} este în afara domeniului de antrenare (${RANGE[l][0]}–${RANGE[l][1]}).`);});
+  document.getElementById('warn').textContent=w.join(' ');
+  draw(u);drawHist();fbLink();
+}
+const HI=[{"lo":0.05,"hi":0.55,"c":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,7,29,70,91,143,226,346,502,659,911,1285,1775,2230,2636,3038,3228,3505,3557,3552,3558,3706,3601,3631,3623,3504,3476,3309,3142,3082,2931,2739,2615,2499,2264,1956,1659,1506,1233,1072,884,761,647,472,435,331,301,213,164,118,91,54,46,36,16,10,11,7,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"lo":0.3,"hi":0.8,"c":[0,0,0,0,0,0,0,0,0,0,1,3,2,10,9,20,34,35,39,47,72,103,136,147,213,241,307,406,481,527,618,674,730,845,925,981,1122,1201,1190,1350,1412,1468,1600,1685,1846,1895,1884,2176,2198,2210,2272,2424,2596,2612,2668,2686,2850,2933,2893,2951,2891,2827,2739,2540,2351,2247,2062,1994,1704,1480,1232,1111,931,687,606,491,424,327,231,210,175,143,98,74,54,54,38,23,10,8,3,4,1,2,0,0,0,0,0,0]},{"lo":0.6,"hi":1.1,"c":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,6,13,20,41,51,101,117,197,279,362,507,650,901,1125,1630,1905,2115,2080,2204,2143,2085,1981,1962,1962,1905,1912,1872,1832,1876,1851,1898,2017,1993,1977,2020,2059,2095,2164,2235,2284,2367,2354,2414,2516,2481,2539,2620,2716,2869,2690,2756,2746,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],hcs=[...document.querySelectorAll('.hc canvas')];
+function drawHist(){hcs.forEach((c,i)=>{const l=2-i;const r=c.parentElement.getBoundingClientRect(),d=devicePixelRatio||1,w=r.width,h=r.height;c.width=w*d;c.height=h*d;
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const H0=HI[l],mx=Math.max(...H0.c),bw=w/H0.c.length,X=e=>(e-H0.lo)/(H0.hi-H0.lo)*w;
+  g.fillStyle=COL[l];g.globalAlpha=0.35;H0.c.forEach((n,i)=>{const bh=n/mx*(h-16);g.fillRect(i*bw,h-14-bh,Math.max(1,bw-0.5),bh);});g.globalAlpha=1;
+  g.fillStyle='#9fb6cf';g.font='11px "Hanken Grotesk",sans-serif';g.fillText(H0.lo.toFixed(2),0,h-2);const t=H0.hi.toFixed(2);g.fillText(t,w-g.measureText(t).width,h-2);g.font='15px "Hanken Grotesk",sans-serif';g.fillText('e'+'₁₂₃'[l],w/2-7,h-1);
+  if(res){const e=res.fd[l],x=Math.min(w-1,Math.max(1,X(e)));g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(x,0);g.lineTo(x,h-14);g.stroke();}});}
+function fbLink(){if(!res)return;const b='Well (81 node values, xi from -1 to 1):\n'+v.map(t=>t.toFixed(4)).join(' ')+'\n\nFinite differences: '+res.fd.map(e=>e.toFixed(5)).join(' ')+'\nNetwork: '+res.nn.map(e=>e.toFixed(5)).join(' ')+'\n\nComments:\n';
+  document.getElementById('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent('Quantum well estimator feedback')+'&body='+encodeURIComponent(b);}
+function loop(){if(dirty){dirty=false;update();}requestAnimationFrame(loop);}
+let drag=false,last=0;
+fig.addEventListener('pointerdown',e=>{const r=fig.getBoundingClientRect();drag=true;last=dy(e.clientY-r.top);undo.push(v.slice());if(undo.length>50)undo.shift();fig.setPointerCapture(e.pointerId);});
+fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect(),x=dx(e.clientX-r.left),y=dy(e.clientY-r.top);hover=Math.abs(x)<=1.1?x:null;
+  if(drag){const d=y-last,s=+sig.value;last=y;v=v.map((t,i)=>Math.min(cn[i],Math.max(0,t+d*Math.exp(-(((xn[i]-x)/s)**2)))));}dirty=true;});
+const end=()=>{drag=false;};fig.addEventListener('pointerup',end);fig.addEventListener('pointercancel',end);
+fig.addEventListener('pointerleave',()=>{if(!drag){hover=null;dirty=true;}});
+document.getElementById('undo').onclick=()=>{if(undo.length){v=undo.pop();dirty=true;}};
+document.getElementById('reset').onclick=load;pre.onchange=load;
+const sv=()=>{sigv.textContent=(+sig.value).toFixed(2);dirty=true;};sig.oninput=sv;sv();
+load();size();loop();
+fetch('weights.json').then(r=>r.json()).then(j=>{nets=j.levels.map(makeNet);dirty=true;}).catch(()=>{document.getElementById('warn').textContent='Ponderile rețelelor nu au putut fi încărcate; sunt afișate doar energiile din diferențe finite.';});
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
