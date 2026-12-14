@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punct cuantic core/shell: stările fundamentale ale electronului și golului</title>
+<meta name="description" content="Punct cuantic sferic core/shell CdSe/ZnTe, interactiv: diagrama benzilor cu energiile și densitățile de probabilitate ale stărilor fundamentale ale electronului și golului necorelați.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--ink:#ffffff;--dim:#9fb6cf;--line:#24486f;--sky:#8fd3ff;--org:#ff8a2a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
+header>*{grid-column:1/-1}.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}header>p{grid-column:1}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d5e3f1;font-size:18px;text-align:justify}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.he{background:rgba(255,138,42,.32)}.hh{background:rgba(143,211,255,.25)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.fig{position:relative;height:clamp(560px,86vh,800px);align-self:start;background:#081d33;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px}
+.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:8px;border-radius:2px}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.trk{position:relative;height:22px;margin:-6px 8px 0;font-size:12px;color:var(--dim)}
+.trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
+.trk em{position:absolute;top:2px;height:5px;border-radius:2px;background:rgba(255,209,102,.6)}
+#typ{font-size:15px;color:var(--gold)}
+@media(max-width:820px){main,header,footer{grid-template-columns:minmax(0,1fr)}.fig{height:560px}}
+footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
+footer p{grid-column:1;margin:6px 0;text-align:justify}
+</style></head><body>
+<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Electronul și golul într-un punct core/shell CdSe/ZnTe</h1>
+<p>Mută cursoarele ca să schimbi razele shell-ului și core-ului. Energiile stărilor fundamentale ale <span class="hl he">electronului</span> și <span class="hl hh">golului</span>, fără interacțiunea coulombiană, se recalculează la fiecare mișcare și sunt desenate pe diagrama benzilor, împreună cu densitățile lor de probabilitate.</p></header>
+<main>
+<div class="fig"><canvas id="cv"></canvas></div>
+<aside>
+<table><tbody>
+<tr><td><span class="sw" style="background:var(--org)"></span>E<sub>e</sub><sup>(0)</sup><small id="se"></small></td><td id="ve"></td></tr>
+<tr><td><span class="sw" style="background:var(--sky)"></span>E<sub>h</sub><sup>(0)</sup><small id="sh"></small></td><td id="vh"></td></tr>
+<tr><td>E<sub>t</sub><sup>(0)</sup> = E<sub>g,r</sub> + E<sub>e</sub><sup>(0)</sup> + E<sub>h</sub><sup>(0)</sup></td><td id="vt"></td></tr>
+<tr><td><span class="sw" style="background:var(--org)"></span>R<sub>c,e</sub><sup>cr</sup><small>electron legat în core pentru R<sub>c</sub> &gt; R<sub>c,e</sub><sup>cr</sup></small></td><td id="rce"></td></tr>
+<tr><td><span class="sw" style="background:var(--sky)"></span>R<sub>c,h</sub><sup>cr</sup><small>gol legat în shell pentru R<sub>c</sub> &lt; R<sub>c,h</sub><sup>cr</sup></small></td><td id="rch"></td></tr>
+</tbody></table>
+<div id="typ"></div>
+<div><label for="rs">Raza shell-ului R<sub>s</sub> = <b id="rsv"></b> nm</label><input id="rs" type="range" min="5" max="10" step="0.05" value="5"></div>
+<div><label for="rc">Raza core-ului R<sub>c</sub> = <b id="rcv"></b> nm</label><input id="rc" type="range" min="0" max="5" step="0.01" value="2"><div class="trk" id="trk"></div></div>
+</aside>
+</main>
+<footer>
+<p>Model: core sferic de CdSe cu raza R<sub>c</sub>, într-un shell de ZnTe cu raza exterioară R<sub>s</sub>, cu bariere infinite în afara punctului. Mase efective m*<sub>e</sub> = 0,13 / 0,15 m<sub>0</sub> și m*<sub>h</sub> = 0,4 / 0,2 m<sub>0</sub> (CdSe / ZnTe); discontinuitățile benzilor V<sub>0,e</sub> = 1,27 eV și V<sub>0,h</sub> = 0,84 eV; banda interzisă de referință E<sub>g,r</sub> = E<sub>g,ZnTe</sub> − V<sub>0,e</sub> = 0,91 eV. Axa verticală este la scară.</p>
+<p>Ecuațiile (6) și (7) din articol, pentru câte o particulă, se rezolvă semi-analitic: funcția de undă și (1/m*)dψ/dr sunt continue la r = R<sub>c</sub>, de unde rezultă ecuațiile transcendente (A1)–(A4); cea mai joasă rădăcină se găsește prin baleiere și bisecție. Razele critice rezultă din (A5) și (A6). Pe axa energiei, energia electronului se măsoară în sus de la marginea benzii de conducție a CdSe, iar cea a golului în jos de la marginea benzii de valență a ZnTe.</p>
+<p>Fiecare curbă arată rădăcina cubică a densității de probabilitate |ψ|² (în nm⁻¹), ca în Fig. 2 din articol, cu baza pe nivelul de energie; ambele particule folosesc aceeași scară (bara din dreapta). Rădăcina cubică doar temperează amplitudinile foarte diferite și nu are o semnificație fizică directă. Tipul de confinare folosește criteriul energetic slab: tip II când electronul este legat în core și golul în shell. Banda galbenă de sub cursorul core-ului marchează acest interval.</p>
+<p>M. Kria, A. Radu, E. Feddi, Self-consistent calculation of exciton binding energy and radiative decay time in CdSe/ZnTe type-II core/shell quantum dots, <a href="https://arxiv.org/abs/2612.01754">arXiv:2612.01754</a> (2026).</p>
+</footer>
+<script>
+{
+const HB=0.0380998212,V0E=1.27,V0H=0.84,EGR=0.91;   // eV nm^2, eV, eV, eV
+const M={p:1/3,K:0.9,b:0.2,u:'nm⁻¹',q:'∛|ψ|²'};   // plotted quantity |psi|^(2p); K = eV of plot height per unit of it; b = scale-bar value
+const PE={mc:0.13,ms:0.15,vc:0,vs:V0E},PH={mc:0.4,ms:0.2,vc:V0H,vs:0};
+const T={"dec": ",", "eB": "legat în core (E < V₀,ₑ)", "eU": "nelegat în core (E > V₀,ₑ)", "hB": "legat în shell (E < V₀,ₕ)", "hU": "nelegat în shell (E > V₀,ₕ)", "t2": "Confinare de tip II (criteriul slab)", "t1": "Confinare de tip I (criteriul slab)", "c1": "tip I", "c2": "tip II"};
+const f=(x,d)=>x.toFixed(d).replace('.',T.dec).replace('-','−');
+function sn(q,x){if(q>1e-12){const k=Math.sqrt(q);return[Math.sin(k*x)/k,Math.cos(k*x)];}
+  if(q<-1e-12){const k=Math.sqrt(-q);return[Math.sinh(k*x)/k,Math.cosh(k*x)];}return[x,1];}
+function D(E,p,Rc,Rs){const[u1,d1]=sn((E-p.vc)*p.mc/HB,Rc),[u2,d2]=sn((E-p.vs)*p.ms/HB,Rs-Rc);
+  return u2*(d1*Rc-u1)/p.mc+u1*(d2*Rc+u2)/p.ms;}      // R and (1/m*)dR/dr continuous at Rc (Eqs. A1-A4)
+function ground(p,Rc,Rs){
+  if(Rc<1e-9)return p.vs+HB/p.ms*(Math.PI/Rs)**2;
+  if(Rc>Rs-1e-9)return p.vc+HB/p.mc*(Math.PI/Rs)**2;
+  let fa=D(0,p,Rc,Rs);
+  for(let E=0.001;E<6;E+=0.001){const fb=D(E,p,Rc,Rs);if(fb*fa<=0){let lo=E-0.001,hi=E;
+    for(let i=0;i<50;i++){const m=(lo+hi)/2;if(D(m,p,Rc,Rs)*fa<=0)hi=m;else lo=m;}return(lo+hi)/2;}fa=fb;}
+  return NaN;}
+function dens(p,E,Rc,Rs,N){            // |psi|^2 (nm^-3) on r = 0..Rs, normalized
+  const q1=(E-p.vc)*p.mc/HB,q2=(E-p.vs)*p.ms/HB,r=[],R=[];let B=1;
+  if(Rc>1e-9&&Rc<Rs-1e-9){const[u1,d1]=sn(q1,Rc),[u2,d2]=sn(q2,Rs-Rc);
+    B=Math.abs(u2)>1e-3*Math.abs(d2*Rc+u2)?u1/u2:-((d1*Rc-u1)/p.mc)/((d2*Rc+u2)/p.ms);}
+  for(let i=0;i<=N;i++){const x=Rs*i/N;r.push(x);
+    const u=(Rc>Rs-1e-9||(x<=Rc&&Rc>1e-9))?sn(q1,x)[0]:B*sn(q2,Rs-x)[0];R.push(x>0?u/x:1);}
+  if(Rc<1e-9)R[0]=2*R[1]-R[2];
+  let s=0;for(let i=0;i<=N;i++)s+=((i==0||i==N)?1:(i%2?4:2))*(R[i]*r[i])**2;s*=Rs/N/3;
+  return{r,rho:R.map(v=>v*v/s/(4*Math.PI))};}
+function crit(p,V,Rs){let lo=0,hi=Rs;const g=x=>ground(p,x,Rs)-V,g0=g(0);
+  for(let i=0;i<40;i++){const m=(lo+hi)/2;if(g(m)*g0>0)lo=m;else hi=m;}return(lo+hi)/2;}
+
+const rs=document.getElementById('rs'),rc=document.getElementById('rc'),$=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,S=null,cr=null,crRs=-1,dirty=true;
+function size(){const b=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);dirty=true;}
+new ResizeObserver(size).observe(cv.parentElement);
+
+function compute(){
+  const Rs=+rs.value;rc.max=Rs;const Rc=Math.min(+rc.value,Rs);
+  if(crRs!==Rs){cr={e:crit(PE,V0E,Rs),h:crit(PH,V0H,Rs)};crRs=Rs;}
+  const Ee=ground(PE,Rc,Rs),Eh=ground(PH,Rc,Rs);
+  S={Rs,Rc,Ee,Eh,de:dens(PE,Ee,Rc,Rs,400),dh:dens(PH,Eh,Rc,Rs,400)};
+  $('rsv').textContent=f(Rs,2);$('rcv').textContent=f(Rc,2);
+  $('ve').textContent=f(Ee,7)+' eV';$('vh').textContent=f(Eh,7)+' eV';$('vt').textContent=f(EGR+Ee+Eh,7)+' eV';
+  $('se').textContent=Ee<V0E?T.eB:T.eU;$('sh').textContent=Eh<V0H?T.hB:T.hU;
+  $('rce').textContent=f(cr.e,4)+' nm';$('rch').textContent=f(cr.h,4)+' nm';
+  $('typ').textContent=(Ee<V0E&&Eh<V0H)?T.t2:T.t1;
+  const pc=x=>(x/Rs*100)+'%';
+  $('trk').innerHTML=`<em style="left:${pc(cr.e)};width:${(cr.h-cr.e)/Rs*100}%"></em><i style="left:${pc(cr.e)};background:#ff8a2a"></i><span style="left:${pc(cr.e)}">R<sub>c,e</sub><sup>cr</sup></span><i style="left:${pc(cr.h)};background:#8fd3ff"></i><span style="left:${pc(cr.h)}">R<sub>c,h</sub><sup>cr</sup></span>`;
+}
+
+function lab(t,sub,sup,x,y,al){            // text with subscript / superscript
+  const w0=cx.measureText(t).width;cx.save();cx.font='11px "Hanken Grotesk",sans-serif';
+  const ws=Math.max(sub?cx.measureText(sub).width:0,sup?cx.measureText(sup).width:0);cx.restore();
+  const x0=al==='r'?x-w0-ws:al==='c'?x-(w0+ws)/2:x;cx.fillText(t,x0,y);
+  cx.save();cx.font='11px "Hanken Grotesk",sans-serif';if(sub)cx.fillText(sub,x0+w0+1,y+4);if(sup)cx.fillText(sup,x0+w0+1,y-7);cx.restore();}
+function arrow(x,y1,y2,col){cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x,y1);cx.lineTo(x,y2);cx.stroke();
+  [[y1,y2],[y2,y1]].forEach(([a,b])=>{const s=Math.sign(b-a)*6;cx.beginPath();cx.moveTo(x,a);cx.lineTo(x-4,a+s);cx.lineTo(x+4,a+s);cx.fill();});}
+
+function draw(){
+  if(!S)return;const{Rs,Rc,Ee,Eh,de,dh}=S;
+  cx.clearRect(0,0,W,H);cx.font='13px "Hanken Grotesk",sans-serif';cx.textBaseline='alphabetic';
+  const ml=58,mr=58,mt=12,mb=34,gap=34,topH=Math.round((H-mt-mb-gap)*0.3);
+  const sx=Math.min((W-ml-mr)/(2*Rs+1.6),(topH-8)/Rs),xc=ml+(W-ml-mr)/2,X=z=>xc+z*sx;
+  // ---- top: great semidisk (like Fig. 1b)
+  const yb=mt+topH;
+  cx.fillStyle='rgba(143,211,255,0.16)';cx.beginPath();cx.arc(xc,yb,Rs*sx,Math.PI,0);cx.fill();
+  cx.strokeStyle='#8fd3ff';cx.lineWidth=2;cx.beginPath();cx.arc(xc,yb,Rs*sx,Math.PI,0);cx.stroke();
+  if(Rc>0){cx.fillStyle='rgba(255,138,42,0.30)';cx.beginPath();cx.arc(xc,yb,Rc*sx,Math.PI,0);cx.fill();
+    cx.strokeStyle='#ff8a2a';cx.beginPath();cx.arc(xc,yb,Rc*sx,Math.PI,0);cx.stroke();}
+  cx.setLineDash([4,4]);cx.lineWidth=1.3;[[cr.e,'#ff8a2a','e'],[cr.h,'#8fd3ff','h']].forEach(([r,c])=>{cx.strokeStyle=c;cx.beginPath();cx.arc(xc,yb,r*sx,Math.PI,0);cx.stroke();});cx.setLineDash([]);
+  cx.strokeStyle='#9fb6cf';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(-Rs)-10,yb);cx.lineTo(X(Rs)+10,yb);cx.stroke();
+  cx.fillStyle='#ffffff';cx.textAlign='center';
+  cx.fillText('ZnTe',xc,yb-(Rc+Rs)/2*sx+5);if(Rc>0.12*Rs)cx.fillText('CdSe',xc,yb-Rc*sx/2+5);cx.textAlign='left';
+  cx.fillStyle='#ff8a2a';lab('R','c,e','cr',X(cr.e)+3,yb-5,'l');cx.fillStyle='#8fd3ff';lab('R','c,h','cr',X(-cr.h)-3,yb-5,'r');
+  // ---- bottom: band diagram, absolute energy (0 = ZnTe valence-band edge)
+  const y0=yb+gap,y1=H-mb,EMIN=-1.25,EMAX=2.65,Y=e=>y1-(e-EMIN)/(EMAX-EMIN)*(y1-y0);
+  const prf=(vc,vs)=>Rc<1e-9?[[-Rs,vs],[Rs,vs]]:Rc>Rs-1e-9?[[-Rs,vc],[Rs,vc]]:[[-Rs,vs],[-Rc,vs],[-Rc,vc],[Rc,vc],[Rc,vs],[Rs,vs]];
+  const CB=prf(EGR,EGR+V0E),VB=prf(-V0H,0);
+  cx.fillStyle='rgba(255,255,255,0.08)';cx.fillRect(ml-10,y0,X(-Rs)-ml+10,y1-y0);cx.fillRect(X(Rs),y0,W-mr+10-X(Rs),y1-y0);
+  cx.beginPath();CB.forEach(([z,e],i)=>i?cx.lineTo(X(z),Y(e)):cx.moveTo(X(z),Y(e)));VB.slice().reverse().forEach(([z,e])=>cx.lineTo(X(z),Y(e)));cx.closePath();cx.fill();
+  const edge=(P,top,col)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.moveTo(X(-Rs),top);P.forEach(([z,e])=>cx.lineTo(X(z),Y(e)));cx.lineTo(X(Rs),top);cx.stroke();};
+  edge(CB,y0,'#ff8a2a');edge(VB,y1,'#8fd3ff');
+  // probability densities (cube root), same physical scale for both particles
+  const prof=(d,base,sgn,col,a)=>{const pts=[];for(let i=d.r.length-1;i>=0;i--)pts.push([-d.r[i],d.rho[i]]);for(let i=1;i<d.r.length;i++)pts.push([d.r[i],d.rho[i]]);
+    cx.beginPath();cx.moveTo(X(-Rs),Y(base));pts.forEach(([z,p])=>cx.lineTo(X(z),Y(base+sgn*M.K*p**M.p)));cx.lineTo(X(Rs),Y(base));cx.closePath();
+    cx.fillStyle=a;cx.fill();cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();pts.forEach(([z,p],i)=>{const q=[X(z),Y(base+sgn*M.K*p**M.p)];i?cx.lineTo(...q):cx.moveTo(...q);});cx.stroke();
+    cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(-Rs),Y(base));cx.lineTo(X(Rs),Y(base));cx.stroke();};
+  prof(de,EGR+Ee,1,'#ff8a2a','rgba(255,138,42,0.35)');prof(dh,-Eh,-1,'#8fd3ff','rgba(143,211,255,0.30)');
+  cx.font='14px "Hanken Grotesk",sans-serif';cx.fillStyle='#ff8a2a';lab('E','e','(0)',X(Rs)+6,Y(EGR+Ee)+5,'l');cx.fillStyle='#8fd3ff';lab('E','h','(0)',X(Rs)+6,Y(-Eh)+5,'l');
+  cx.font='20px "Hanken Grotesk",sans-serif';cx.fillStyle='#ffd166';cx.textAlign='center';cx.fillText((Ee<V0E&&Eh<V0H)?T.c2:T.c1,xc,Y(EGR/2)+7);cx.textAlign='left';
+  // band offsets (as in Fig. 1b)
+  cx.font='13px "Hanken Grotesk",sans-serif';
+  const xa=X(-Math.max(Rc,0.5*Rs)),dash=(e)=>{cx.setLineDash([3,4]);cx.strokeStyle='#9fb6cf';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(-Rc),Y(e));cx.lineTo(xa,Y(e));cx.stroke();cx.setLineDash([]);};
+  if(Rc<0.5*Rs){dash(EGR);dash(-V0H);}
+  arrow(xa,Y(EGR),Y(EGR+V0E),'#ffb27a');cx.fillStyle='#ffb27a';lab('V','0,e','',xa+6,Y(EGR+V0E/2)+5,'l');
+  arrow(xa,Y(0),Y(EGR),'#d5e3f1');cx.fillStyle='#d5e3f1';lab('E','g,r','',xa+6,Y(EGR/2)+5,'l');
+  arrow(xa,Y(-V0H),Y(0),'#b8e4ff');cx.fillStyle='#b8e4ff';lab('V','0,h','',xa+6,Y(-V0H/2)+5,'l');
+  // energy axes: electron upward from CdSe CB edge, hole downward from ZnTe VB edge
+  cx.fillStyle='#9fb6cf';cx.strokeStyle='#5d7fa3';cx.lineWidth=1;cx.textAlign='right';
+  [0,0.5,1,1.5].forEach(t=>{const y=Y(EGR+t);cx.beginPath();cx.moveTo(ml-6,y);cx.lineTo(ml,y);cx.stroke();cx.fillText(f(t,1),ml-9,y+4);});
+  [0,0.5,1].forEach(t=>{const y=Y(-t);cx.beginPath();cx.moveTo(ml-6,y);cx.lineTo(ml,y);cx.stroke();cx.fillText(f(t,1),ml-9,y+4);});
+  cx.beginPath();cx.moveTo(ml,Y(EGR));cx.lineTo(ml,Y(EGR+1.6));cx.moveTo(ml,Y(0));cx.lineTo(ml,Y(-1.1));cx.stroke();
+  cx.textAlign='left';cx.fillStyle='#ff8a2a';lab('E','e','',8,Y(EGR+1.75),'l');cx.fillText('(eV) ↑',8,Y(EGR+1.75)+16);
+  cx.fillStyle='#8fd3ff';lab('E','h','',8,Y(-1.17),'l');cx.fillText('(eV) ↓',8,Y(-1.17)+16);
+  // z axis
+  cx.fillStyle='#9fb6cf';cx.textAlign='center';const st=sx>34?1:2;
+  for(let z=-Math.floor(Rs/st)*st;z<=Rs+1e-9;z+=st){cx.beginPath();cx.moveTo(X(z),y1);cx.lineTo(X(z),y1+5);cx.stroke();cx.fillText(String(z).replace('-','−'),X(z),y1+18);}
+  cx.textAlign='left';cx.fillText('z (nm)',X(Rs)+14,y1+18);
+  cx.fillStyle=cx.strokeStyle='#ff8a2a';cx.textAlign='center';
+  for(let z=-Math.floor(Rs/st)*st;z<=Rs+1e-9;z+=st){cx.beginPath();cx.moveTo(X(z),y0);cx.lineTo(X(z),y0-5);cx.stroke();cx.fillText(String(z).replace('-','−'),X(z),y0-9);}
+  cx.textAlign='left';cx.fillText('z (nm)',X(Rs)+14,y0-9);
+  // scale bar for the cube root of the probability density
+  const bx=W-mr+30,bt=Y(1.9);cx.strokeStyle='#ffffff';cx.lineWidth=2;cx.beginPath();cx.moveTo(bx,bt);cx.lineTo(bx,bt+(Y(0)-Y(M.K*M.b)));cx.moveTo(bx-4,bt);cx.lineTo(bx+4,bt);cx.moveTo(bx-4,bt+(Y(0)-Y(M.K*M.b)));cx.lineTo(bx+4,bt+(Y(0)-Y(M.K*M.b)));cx.stroke();
+  cx.fillStyle='#ffffff';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText(M.q,bx,bt-34);cx.fillText(f(M.b,1),bx,bt-20);cx.fillText(M.u,bx,bt-7);cx.textAlign='left';
+}
+function loop(){if(dirty){dirty=false;compute();draw();}requestAnimationFrame(loop);}
+rs.oninput=()=>{if(+rc.value>+rs.value)rc.value=rs.value;dirty=true;};rc.oninput=()=>{dirty=true;};
+size();loop();
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
