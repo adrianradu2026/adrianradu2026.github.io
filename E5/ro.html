@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;pad
 .fig{position:relative;aspect-ratio:1;background:#073f3a;border-radius:10px;touch-action:none;cursor:crosshair}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
-.ctl{display:flex;flex-direction:column;gap:10px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
 aside{display:flex;flex-direction:column;gap:14px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -27,13 +27,13 @@ input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .trk{position:relative;height:22px;margin:-6px 8px 0;font-size:12px;color:var(--dim)}
 .trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px;background:var(--dim)}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
-label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
 .sg{width:auto;min-height:32px;padding:0 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1}.sg:hover{background:var(--panel);border-color:var(--sky)}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .fb{color:var(--sky);font-size:14px;margin:0}
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
 footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr}header p,footer p{max-width:none}}
 </style></head><body>
 <header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Două sarcini punctiforme: linii de câmp și echipotențiale</h1>
 <p>Două sarcini punctiforme q<sub>1</sub> și q<sub>2</sub>, fiecare pozitivă sau negativă (butoanele ±), se află pe axa Ox, la distanța d una de alta, într-un mediu cu permitivitatea relativă ε<sub>r</sub>. Mișcă sliderele sau trage punctul <span class="hl hp">P</span> pe oricare dintre figuri: <span class="hl hf">liniile de câmp</span>, <span class="hl hv">curbele echipotențiale</span> și câmpul și potențialul în P se recalculează la fiecare mișcare.</p></header>
@@ -64,7 +64,6 @@ footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)
 <footer>
 <p>Model: q<sub>1</sub> în (−d/2, 0) și q<sub>2</sub> în (d/2, 0), cu E = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>(<b>r</b> − <b>r</b><sub>i</sub>)/|<b>r</b> − <b>r</b><sub>i</sub>|³ și V = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>/|<b>r</b> − <b>r</b><sub>i</sub>|, unde 1/4πε<sub>0</sub> = 8,988 × 10⁹ N·m²/C², iar V = 0 la infinit. Regiunea reprezentată are 5d × 5d. F = |q<sub>1</sub>q<sub>2</sub>|/(4πε<sub>0</sub>ε<sub>r</sub>d²) și U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub>ε<sub>r</sub>d).</p>
 <p>Liniile de câmp sunt integrate numeric. Ele pleacă din sarcinile pozitive și se termină în cele negative sau merg la infinit; numărul liniilor la fiecare sarcină este proporțional cu |q|, cum cere legea lui Gauss. Curba galbenă este linia de câmp prin P, iar săgeata galbenă dă sensul lui <b>E</b> în P. Cercul alb marchează punctul în care câmpul se anulează, pe axa Ox: cu s = √(|q<sub>2</sub>|/|q<sub>1</sub>|), el se află între sarcini, la x = (d/2)(1 − s)/(1 + s), dacă au același semn, și în afara lor, dincolo de cea mai mică în valoare absolută, la x = (d/2)(1 + s)/(1 − s), dacă au semne opuse (pentru sarcini egale și de semne opuse nu există). Echipotențialele sunt desenate pentru V<sub>j</sub> = ±14 V<sub>*</sub>/j (j = 1…14), cu V<sub>*</sub> = (|q<sub>1</sub>| + |q<sub>2</sub>|)/(4πε<sub>0</sub>ε<sub>r</sub>R), unde R = 2,5√2 d este distanța de la O la un colț al figurii, astfel încât 1/V să fie echidistant; potențialele pozitive sunt roz, cele negative albastre, iar V = 0 este alb. Curba galbenă este echipotențiala prin P.</p>
-<p>Pe baza <a href="problem/ro.html">Problemei E5</a> din culegerea de probleme de electromagnetism a autorului. Valorile inițiale (q<sub>1</sub> = 0,5 nC, q<sub>2</sub> = 2q<sub>1</sub>, d = 6 cm, ε<sub>r</sub> = 26, P în (0, 4 cm)) sunt cele din problemă.</p>
 </footer>
 <script>
 {

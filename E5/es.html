@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;pad
 .fig{position:relative;aspect-ratio:1;background:#073f3a;border-radius:10px;touch-action:none;cursor:crosshair}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
-.ctl{display:flex;flex-direction:column;gap:10px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
 aside{display:flex;flex-direction:column;gap:14px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -27,13 +27,13 @@ input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .trk{position:relative;height:22px;margin:-6px 8px 0;font-size:12px;color:var(--dim)}
 .trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px;background:var(--dim)}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
-label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
 .sg{width:auto;min-height:32px;padding:0 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1}.sg:hover{background:var(--panel);border-color:var(--sky)}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .fb{color:var(--sky);font-size:14px;margin:0}
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
 footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr}header p,footer p{max-width:none}}
 </style></head><body>
 <header><nav class="nv"><a href="../es.html">← Inicio</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Dos cargas puntuales: líneas de campo y equipotenciales</h1>
 <p>Dos cargas puntuales q<sub>1</sub> y q<sub>2</sub>, cada una positiva o negativa (botones ±), están sobre el eje Ox, a una distancia d, en un medio de permitividad relativa ε<sub>r</sub>. Mueve los controles o arrastra el punto <span class="hl hp">P</span> en cualquiera de las figuras: las <span class="hl hf">líneas de campo</span>, las <span class="hl hv">curvas equipotenciales</span> y el campo y el potencial en P se recalculan en cada movimiento.</p></header>
@@ -64,7 +64,6 @@ footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)
 <footer>
 <p>Modelo: q<sub>1</sub> en (−d/2, 0) y q<sub>2</sub> en (d/2, 0), con E = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>(<b>r</b> − <b>r</b><sub>i</sub>)/|<b>r</b> − <b>r</b><sub>i</sub>|³ y V = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>/|<b>r</b> − <b>r</b><sub>i</sub>|, donde 1/4πε<sub>0</sub> = 8,988 × 10⁹ N·m²/C² y V = 0 en el infinito. La región representada mide 5d × 5d. F = |q<sub>1</sub>q<sub>2</sub>|/(4πε<sub>0</sub>ε<sub>r</sub>d²) y U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub>ε<sub>r</sub>d).</p>
 <p>Las líneas de campo se integran numéricamente. Salen de las cargas positivas y terminan en las negativas o van al infinito; el número de líneas en cada carga es proporcional a |q|, como exige la ley de Gauss. La curva amarilla es la línea de campo que pasa por P y la flecha amarilla da el sentido de <b>E</b> en P. El círculo blanco marca el punto donde el campo se anula, sobre el eje Ox: con s = √(|q<sub>2</sub>|/|q<sub>1</sub>|), está entre las cargas, en x = (d/2)(1 − s)/(1 + s), si tienen el mismo signo, y fuera de ellas, más allá de la menor en valor absoluto, en x = (d/2)(1 + s)/(1 − s), si tienen signos opuestos (para cargas iguales y opuestas no existe). Las equipotenciales se dibujan para V<sub>j</sub> = ±14 V<sub>*</sub>/j (j = 1…14), con V<sub>*</sub> = (|q<sub>1</sub>| + |q<sub>2</sub>|)/(4πε<sub>0</sub>ε<sub>r</sub>R) y R = 2,5√2 d la distancia de O a una esquina de la figura, de modo que 1/V queda equiespaciado; los potenciales positivos son rosas, los negativos azules y V = 0 es blanco. La curva amarilla es la equipotencial que pasa por P.</p>
-<p>Basado en el <a href="problem/es.html">Problema E5</a> de la colección de problemas de electromagnetismo del autor. Los valores iniciales (q<sub>1</sub> = 0,5 nC, q<sub>2</sub> = 2q<sub>1</sub>, d = 6 cm, ε<sub>r</sub> = 26, P en (0, 4 cm)) son los del problema.</p>
 </footer>
 <script>
 {

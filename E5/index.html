@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;pad
 .fig{position:relative;aspect-ratio:1;background:#073f3a;border-radius:10px;touch-action:none;cursor:crosshair}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
-.ctl{display:flex;flex-direction:column;gap:10px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
 aside{display:flex;flex-direction:column;gap:14px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -27,13 +27,13 @@ input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .trk{position:relative;height:22px;margin:-6px 8px 0;font-size:12px;color:var(--dim)}
 .trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px;background:var(--dim)}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
-label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
 .sg{width:auto;min-height:32px;padding:0 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1}.sg:hover{background:var(--panel);border-color:var(--sky)}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .fb{color:var(--sky);font-size:14px;margin:0}
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
 footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr}header p,footer p{max-width:none}}
 </style></head><body>
 <header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Two point charges: field lines and equipotentials</h1>
 <p>Two point charges q<sub>1</sub> and q<sub>2</sub>, each positive or negative (± buttons), lie on the Ox axis, a distance d apart, in a medium of relative permittivity ε<sub>r</sub>. Move the sliders, or drag the point <span class="hl hp">P</span> on either figure: the <span class="hl hf">field lines</span>, the <span class="hl hv">equipotential curves</span> and the field and potential at P are recomputed at every move.</p></header>
@@ -64,7 +64,6 @@ footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)
 <footer>
 <p>Model: q<sub>1</sub> at (−d/2, 0) and q<sub>2</sub> at (d/2, 0), with E = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>(<b>r</b> − <b>r</b><sub>i</sub>)/|<b>r</b> − <b>r</b><sub>i</sub>|³ and V = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>/|<b>r</b> − <b>r</b><sub>i</sub>|, where 1/4πε<sub>0</sub> = 8.988 × 10⁹ N·m²/C² and V = 0 at infinity. The plotted region is 5d × 5d. F = |q<sub>1</sub>q<sub>2</sub>|/(4πε<sub>0</sub>ε<sub>r</sub>d²) and U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub>ε<sub>r</sub>d).</p>
 <p>Field lines are integrated numerically. They start at positive charges and end at negative charges or go to infinity; the number of lines at each charge is proportional to |q|, as required by Gauss's law. The yellow curve is the field line through P and the yellow arrow gives the direction of <b>E</b> at P. The white circle marks the point where the field vanishes, on the Ox axis: with s = √(|q<sub>2</sub>|/|q<sub>1</sub>|), it lies between the charges, at x = (d/2)(1 − s)/(1 + s), when they have the same sign, and outside them, beyond the smaller one in absolute value, at x = (d/2)(1 + s)/(1 − s), when they have opposite signs (for equal and opposite charges it does not exist). The equipotentials are drawn for V<sub>j</sub> = ±14 V<sub>*</sub>/j (j = 1…14), with V<sub>*</sub> = (|q<sub>1</sub>| + |q<sub>2</sub>|)/(4πε<sub>0</sub>ε<sub>r</sub>R) and R = 2.5√2 d the distance from O to a corner of the plot, so that 1/V is equally spaced; positive potentials are pink, negative ones blue, and V = 0 is white. The yellow curve is the equipotential through P.</p>
-<p>Based on <a href="problem/">Problem E5</a> of the author's problem collection in electromagnetism. The initial values (q<sub>1</sub> = 0.5 nC, q<sub>2</sub> = 2q<sub>1</sub>, d = 6 cm, ε<sub>r</sub> = 26, P at (0, 4 cm)) are those of the problem.</p>
 </footer>
 <script>
 {
