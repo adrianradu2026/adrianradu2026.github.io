@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curba balistică cu rezistența aerului într-o atmosferă reală</title>
+<meta name="description" content="Traiectoria balistică interactivă a unui proiectil sferic cu frecare liniară și pătratică în aer, în aer de densitate constantă și în Atmosfera Standard Internațională.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:#073f3a;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#f1{aspect-ratio:16/10}#f2{aspect-ratio:16/7}
+aside{display:flex;flex-direction:column;gap:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px}button:hover{background:#22a06b}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.lg{font-size:13px;color:var(--dim);margin:0;display:flex;gap:14px;flex-wrap:wrap}.ln{display:inline-block;width:22px;vertical-align:middle;border-top:2px solid #fff;margin-right:5px}
+footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
+footer p{margin:6px 0;text-align:justify;max-width:66%}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Curba balistică într-o atmosferă reală</h1>
+<p>Un <span class="hl hw">proiectil</span> sferic este lansat cu viteza v<sub>0</sub> sub unghiul α<sub>0</sub>. Aerul îl frânează printr-o forță vâscoasă, liniară în viteză, și printr-o rezistență de presiune, pătratică în viteză. Traiectoria se calculează în <span class="hl hc">aer de densitate constantă</span> și în <span class="hl hb">Atmosfera Standard Internațională</span>, în care aerul se rarefiază cu altitudinea.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<p class="lg"><span><i class="ln" style="border-color:#5ff5f0;border-top-style:dashed"></i>densitate constantă</span><span><i class="ln" style="border-color:#ffd166"></i>atmosfera standard</span></p>
+<div><select id="pl" aria-label="Al doilea grafic"></select></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<table><thead><tr><th></th><th>ρ const.</th><th>ISA</th></tr></thead><tbody id="tb"></tbody></table>
+<div><label for="v0">Viteza de lansare v<sub>0</sub> = <b id="v0v"></b> m/s</label><input id="v0" type="range" min="50" max="2000" step="10" value="1100"></div>
+<div><label for="al">Unghiul de lansare α<sub>0</sub> = <b id="alv"></b>°</label><input id="al" type="range" min="1" max="89" step="1" value="43"></div>
+<div><label for="r">Raza r = <b id="rv"></b> cm <span id="mv"></span></label><input id="r" type="range" min="1" max="30" step="0.5" value="13"></div>
+<div><label for="mat">Materialul</label><select id="mat"></select></div>
+<label class="ck"><input type="checkbox" id="mach" checked>Coeficientul de formă c depinde de numărul Mach (altfel c = 0,47)</label>
+<div class="row"><button id="go"></button><select id="sp" aria-label="Viteza de redare"><option value="1">timp real</option><option value="5" selected>× 5</option><option value="20">× 20</option></select></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține parametrii și rezultatele curente.</p>
+</aside>
+</main>
+<footer>
+<p>Model: forța de rezistență este <b>F</b> = −6πηr<b>v</b> − ½cρπr²|<b>v</b>|<b>v</b>, unde η este coeficientul de vâscozitate al aerului, ρ densitatea lui, iar πr² aria secțiunii transversale a sferei. Primul termen (Stokes) este neglijabil la aceste viteze; domină al doilea, datorat presiunii dinamice a aerului. Pentru o sferă, c ≈ 0,47 mult sub viteza sunetului; crește brusc în jurul lui Mach 1, ajunge la aproximativ 1 pe la Mach 1,5, apoi scade lent spre aproximativ 0,92. Cu opțiunea Mach activă, c = C(M), o curbă tipică de rezistență a sferei (0,47; 0,49; 0,53; 0,57; 0,64; 0,74; 0,86; 0,95; 0,99; 1,00; 0,97; 0,94; 0,93; 0,92 la M = 0; 0,4; 0,6; 0,7; 0,8; 0,9; 1; 1,1; 1,2; 1,5; 2; 3; 4; 5, interpolată liniar, constantă peste M = 5); viteza sunetului a = √(γR<sub>s</sub>T), γ = 1,4, urmează temperatura locală a aerului. Unghiul optim este unghiul de lansare care dă bătaia maximă pentru parametrii curenți, găsit prin metoda secțiunii de aur. Ecuațiile de mișcare se integrează cu metoda Runge–Kutta de ordinul patru, în 4000 de pași; punctul de aterizare se găsește prin interpolare. g = 9,80665 m/s² este considerat constant.</p>
+<p>Densitate constantă: ρ = 1,225 kg/m³ și η = 1,789 × 10⁻⁵ Pa·s, valorile de la nivelul mării. Atmosfera standard (ISA, identică cu US Standard Atmosphere 1976 până la 86 km): temperatura variază liniar pe straturi (−6,5 K/km până la 11 km, constantă până la 20 km, +1 K/km până la 32 km și așa mai departe), presiunea rezultă din echilibrul hidrostatic, iar ρ = p/(R<sub>s</sub>T); vâscozitatea urmează temperatura după legea lui Sutherland, η = 1,458 × 10⁻⁶ T<sup>3/2</sup>/(T + 110,4). În timpul lansării se afișează, pentru ambele proiectile și în culoarea curbei lor, timpul, componentele vitezei, numărul Mach, valoarea curentă a lui c și energia totală E = ½mv² + mgy. Cerculețul de pe fiecare traiectorie marchează punctul în care proiectilul devine subsonic (M = 1); în timpul lansării, proiectilul face acolo un flash. Energia disipată este pierderea de energie cinetică între lansare și aterizare, la aceeași înălțime.</p>
+</footer>
+<script>
+{
+const T={"dec":",","pl":["Componentele vitezei în funcție de timp","Coordonatele în funcție de timp","Energiile în funcție de timp"],"mat":["Aluminiu (2700 kg/m³)","Oțel (7850 kg/m³)","Plumb (11340 kg/m³)"],
+ "rows":["Timpul de zbor","Bătaia","Altitudinea maximă","Timpul de urcare","Timpul de coborâre","Viteza la impact","Energia disipată","Unghiul optim (bătaia)"],
+ "go":"Lansează","stop":"Oprește","mass":"masa","subj":"Părere: curba balistică","com":"Comentarii","t":"t (s)","x":"x (km)","y":"y (km)","v":"v (m/s)","co":"coordonate (km)"};
+const $=id=>document.getElementById(id),G0=9.80665,RS=287.05287,RE=6356766,RHO=[2700,7850,11340],NS=4000;
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+function num(x,p=4){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<4)return dec(x.toFixed(Math.max(0,p-1-e)));
+  return dec((x/10**e).toFixed(p-1))+' × 10'+String(e).replace(/./g,c=>SUP[c]);}
+const len=m=>Math.abs(m)<1e3?num(m)+' m':num(m/1e3)+' km',en=J=>Math.abs(J)<1e3?num(J)+' J':Math.abs(J)<1e6?num(J/1e3)+' kJ':num(J/1e6)+' MJ';
+$('pl').innerHTML=T.pl.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+$('mat').innerHTML=T.mat.map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('mat').value='1';
+
+// ISA: layers in geopotential altitude
+const HB=[0,11000,20000,32000,47000,51000,71000,84852],LB=[-0.0065,0,0.001,0.0028,0,-0.0028,-0.002,0],TB=[288.15],PB=[101325];
+for(let i=1;i<HB.length;i++){const d=HB[i]-HB[i-1],t=TB[i-1]+LB[i-1]*d;
+  PB.push(LB[i-1]?PB[i-1]*(t/TB[i-1])**(-G0/(RS*LB[i-1])):PB[i-1]*Math.exp(-G0*d/(RS*TB[i-1])));TB.push(t);}
+function isa(h){const H=RE*Math.max(h,0)/(RE+Math.max(h,0));let i=HB.length-1;while(H<HB[i])i--;
+  const T=TB[i]+LB[i]*(H-HB[i]),p=LB[i]?PB[i]*(T/TB[i])**(-G0/(RS*LB[i])):PB[i]*Math.exp(-G0*(H-HB[i])/(RS*TB[i]));
+  return[p/(RS*T),1.458e-6*T**1.5/(T+110.4),T];}
+const MM=[0,0.4,0.6,0.7,0.8,0.9,1,1.1,1.2,1.5,2,3,4,5],CM=[0.47,0.49,0.53,0.57,0.64,0.74,0.86,0.95,0.99,1,0.97,0.94,0.93,0.92];
+function cf(M){if(M>=5)return CM[13];let i=1;while(MM[i]<M)i++;return CM[i-1]+(M-MM[i-1])/(MM[i]-MM[i-1])*(CM[i]-CM[i-1]);}
+const snd=T=>Math.sqrt(1.4*RS*T);
+const SEA=isa(0);const uni=()=>SEA;
+
+function fly(air,P,ns=NS){                       // RK4; returns samples and landing data
+  const{v0,a,r,m,c}=P,A=Math.PI*r*r,dt=2*v0*Math.sin(a)/G0/ns;
+  const f=(s)=>{const[rho,eta,Tk]=air(s[1]),v=Math.hypot(s[2],s[3]),k=(6*Math.PI*eta*r+0.5*(P.mach?cf(v/snd(Tk)):c)*rho*A*v)/m;return[s[2],s[3],-k*s[2],-G0-k*s[3]];};
+  let s=[0,0,v0*Math.cos(a),v0*Math.sin(a)],t=0;const S=[[0,...s]];let tu=0,h=0;
+  for(let n=0;n<10*ns;n++){
+    const k1=f(s),k2=f(s.map((u,i)=>u+dt/2*k1[i])),k3=f(s.map((u,i)=>u+dt/2*k2[i])),k4=f(s.map((u,i)=>u+dt*k3[i]));
+    const q=s.map((u,i)=>u+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
+    if(s[3]>0&&q[3]<=0){const w=s[3]/(s[3]-q[3]);tu=t+w*dt;}
+    if(q[1]<0){const w=s[1]/(s[1]-q[1]),e=s.map((u,i)=>u+w*(q[i]-u));e[1]=0;S.push([t+w*dt,...e]);break;}
+    t+=dt;s=q;S.push([t,...s]);h=Math.max(h,s[1]);}
+  const L=S[S.length-1],vf=Math.hypot(L[3],L[4]);
+  return{S,tf:L[0],R:L[1],h,tu,vf,Q:0.5*m*(v0*v0-vf*vf)};}
+function best(air,P){                     // golden-section search of the angle of maximum range
+  const g=(Math.sqrt(5)-1)/2,R=a=>fly(air,{...P,a},800).R;let lo=0.02,hi=1.55,a1=hi-g*(hi-lo),a2=lo+g*(hi-lo),f1=R(a1),f2=R(a2);
+  while(hi-lo>5e-4){if(f1<f2){lo=a1;a1=a2;f1=f2;a2=lo+g*(hi-lo);f2=R(a2);}else{hi=a2;a2=a1;f2=f1;a1=hi-g*(hi-lo);f1=R(a1);}}
+  const a=(lo+hi)/2;return[a*180/Math.PI,fly(air,{...P,a}).R];}
+
+const c1=$('c1'),c2=$('c2'),x1=c1.getContext('2d'),x2=c2.getContext('2d');let W1,H1,W2,H2,res,anim=null,dirty=true;
+function size(){const d=devicePixelRatio||1;for(const[c,x,f]of[[c1,x1,$('f1')],[c2,x2,$('f2')]]){const b=f.getBoundingClientRect();c.width=b.width*d;c.height=b.height*d;x.setTransform(d,0,0,d,0,0);}
+  W1=$('f1').clientWidth;H1=$('f1').clientHeight;W2=$('f2').clientWidth;H2=$('f2').clientHeight;dirty=true;}
+new ResizeObserver(size).observe($('f1'));
+function step(span){const e=10**Math.floor(Math.log10(span/5)),m=span/5/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
+function axes(cx,W,H,m,X,Y,xmax,ymin,ymax,xl,yl,cX='#bfe3da',cY='#bfe3da'){
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle=cX;cx.lineWidth=1;
+  const sx=step(xmax),sy=step(ymax-ymin);cx.textAlign='center';
+  for(let v=0;v<=xmax*1.0001;v+=sx){cx.beginPath();cx.moveTo(X(v),m.t);cx.lineTo(X(v),H-m.b);cx.stroke();cx.fillText(dec(+v.toPrecision(6)+''),X(v),H-m.b+16);}
+  cx.fillStyle=cY;cx.textAlign='right';for(let v=Math.ceil(ymin/sy)*sy;v<=ymax*1.0001;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(dec(+v.toPrecision(6)+''),m.l-6,Y(v)+4);}
+  cx.fillStyle=cX;cx.textAlign='right';cx.fillText(xl,W-m.r,H-m.b-6);cx.fillStyle=cY;cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+12);}
+function curve(cx,P,col,dash,w=2){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();P.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
+const at=(S,t)=>{let i=S.findIndex(s=>s[0]>=t);if(i<0)return S[S.length-1];if(i===0)return S[0];const a=S[i-1],b=S[i],w=(t-a[0])/(b[0]-a[0]);return a.map((u,k)=>u+w*(b[k]-u));};
+
+function draw1(ta){
+  const cx=x1,W=W1,H=H1,m={l:52,r:14,t:12,b:30};cx.clearRect(0,0,W,H);
+  const xm=Math.max(res.u.R,res.i.R)*1.04/1e3,ym=Math.max(res.u.h,res.i.h)*1.1/1e3;
+  const k=Math.min((W-m.l-m.r)/xm,(H-m.t-m.b)/ym),X=x=>m.l+x*k,Y=y=>H-m.b-y*k;
+  axes(cx,W,H,m,X,Y,(W-m.l-m.r)/k,0,(H-m.t-m.b)/k,T.x,T.y,'#ff5c8a','#8be36b');
+  cx.lineWidth=2;cx.strokeStyle='#ff5c8a';cx.beginPath();cx.moveTo(m.l,Y(0));cx.lineTo(W-m.r,Y(0));cx.stroke();cx.strokeStyle='#8be36b';cx.beginPath();cx.moveTo(m.l,m.t);cx.lineTo(m.l,H-m.b);cx.stroke();
+  cx.save();cx.beginPath();cx.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);cx.clip();
+  curve(cx,res.u.S.map(s=>[X(s[1]/1e3),Y(s[2]/1e3)]),'#5ff5f0',[7,5]);
+  curve(cx,res.i.S.map(s=>[X(s[1]/1e3),Y(s[2]/1e3)]),'#ffd166',[],2.5);
+  cx.restore();
+  [[res.u,'#5ff5f0'],[res.i,'#ffd166']].forEach(([o,col])=>{if(o.pM){cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();cx.arc(X(o.pM[1]/1e3),Y(o.pM[2]/1e3),4,0,7);cx.stroke();}});
+  if(ta!==undefined){cx.font='600 13px "Hanken Grotesk",sans-serif';
+    [[res.u,'#5ff5f0'],[res.i,'#ffd166']].forEach(([o,col])=>{const s=at(o.S,ta),px=X(s[1]/1e3),py=Y(s[2]/1e3),f=o.tM===null?-1:(ta-o.tM)/+$('sp').value/0.7;
+      if(f>=0&&f<1){cx.strokeStyle=`rgba(255,255,255,${1-f})`;cx.lineWidth=3;cx.beginPath();cx.arc(px,py,8+40*f,0,7);cx.stroke();}
+      cx.fillStyle=f>=0&&f<1?'#ffffff':col;cx.beginPath();cx.arc(px,py,f>=0&&f<1?6+4*(1-f):6,0,7);cx.fill();});
+    cx.fillStyle='rgba(7,63,58,0.85)';cx.fillRect(W-m.r-500,m.t+2,500,44);
+    cx.textAlign='right';[[res.u,'#5ff5f0'],[res.i,'#ffd166']].forEach(([o,col],n)=>{const s=at(o.S,ta),E=res.P.m*(0.5*(s[3]**2+s[4]**2)+G0*s[2]),M=Math.hypot(s[3],s[4])/snd((o===res.u?uni:isa)(s[2])[2]),cc=res.P.mach?cf(M):res.P.c;cx.fillStyle=col;
+      cx.fillText(`t = ${dec(Math.min(ta,o.tf).toFixed(1))} s   vx = ${dec(s[3].toFixed(0))} m/s   vy = ${dec(s[4].toFixed(0))} m/s   M = ${dec(M.toFixed(2))}   c = ${dec(cc.toFixed(2))}   E = ${en(E)}`,W-m.r-6,m.t+36-n*20);});}
+}
+function draw2(ta){
+  const cx=x2,W=W2,H=H2,m={l:52,r:14,t:12,b:30};cx.clearRect(0,0,W,H);const p=+$('pl').value,tm=Math.max(res.u.tf,res.i.tf);
+  const mm=res.P.m,E0=mm*res.P.v0**2/2,U=E0>=1e6?1e6:E0>=1e3?1e3:1,ek=s=>mm*(s[3]**2+s[4]**2)/2/U,ep=s=>mm*G0*s[2]/U;
+  const ser=[[[s=>s[3],'#ff5c8a','vx'],[s=>s[4],'#8be36b','vy']],[[s=>s[1]/1e3,'#ff5c8a','x'],[s=>s[2]/1e3,'#8be36b','y']],
+    [[ek,'#ff5c8a','Ec'],[ep,'#8be36b','Ep'],[s=>ek(s)+ep(s),'#ffffff','E']]][p];
+  let lo=0,hi=0;[res.u,res.i].forEach(o=>o.S.forEach(s=>ser.forEach(([f])=>{lo=Math.min(lo,f(s));hi=Math.max(hi,f(s));})));
+  const pad=(hi-lo)*0.08;lo-=lo<0?pad:0;hi+=pad;
+  const X=t=>m.l+t/tm*(W-m.l-m.r),Y=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
+  axes(cx,W,H,m,X,Y,tm,lo,hi,T.t,[T.v,T.co,`E (${U>1e3?'MJ':U>1?'kJ':'J'})`][p]);
+  ser.forEach(([f,col])=>{curve(cx,res.u.S.map(s=>[X(s[0]),Y(f(s))]),col,[7,5],1.5);curve(cx,res.i.S.map(s=>[X(s[0]),Y(f(s))]),col,[],2.5);});
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign='left';
+  ser.forEach(([f,col,l],n)=>{cx.fillStyle=col;cx.fillText(l,m.l+12+n*36,m.t+30);});
+  if(ta!==undefined){cx.strokeStyle='#ffffff';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(ta),m.t);cx.lineTo(X(ta),H-m.b);cx.stroke();}
+}
+function compute(){
+  const v0=+$('v0').value,a=$('al').value*Math.PI/180,r=$('r').value/100,c=0.47,m=4/3*Math.PI*r**3*RHO[+$('mat').value],mach=$('mach').checked,P={v0,a,r,m,c,mach};
+  res={P,u:fly(uni,P),i:fly(isa,P)};res.u.opt=best(uni,P);res.i.opt=best(isa,P);
+  for(const[o,air]of[[res.u,uni],[res.i,isa]]){const M=s=>Math.hypot(s[3],s[4])/snd(air(s[2])[2]),q=M(o.S[0])>=1?o.S.find(s=>M(s)<1):null;o.tM=q?q[0]:null;o.pM=q;}
+  $('v0v').textContent=v0;$('alv').textContent=$('al').value;$('rv').textContent=dec((+$('r').value).toFixed(1));
+  $('mv').textContent=`(${T.mass} ${m<1e3?num(m,3)+' kg':num(m/1e3,3)+' t'})`;
+  const row=(n,g)=>`<tr><td>${T.rows[n]}</td>${[res.u,res.i].map(o=>`<td>${g(o)}</td>`).join('')}</tr>`;
+  $('tb').innerHTML=[row(0,o=>num(o.tf)+' s'),row(1,o=>len(o.R)),row(2,o=>len(o.h)),row(3,o=>num(o.tu)+' s'),row(4,o=>num(o.tf-o.tu)+' s'),row(5,o=>num(o.vf)+' m/s'),row(6,o=>en(o.Q)),row(7,o=>dec(o.opt[0].toFixed(1))+'°<br>'+len(o.opt[1]))].join('');
+  const b=`v0 = ${v0} m/s, alpha0 = ${$('al').value} deg, r = ${$('r').value} cm, ${T.mat[+$('mat').value]}, c = ${mach?'C(M), sphere':c}\n`+
+    ['constant density','ISA'].map((s,i)=>{const o=[res.u,res.i][i];return `${s}: tf = ${o.tf.toPrecision(5)} s, range = ${o.R.toPrecision(5)} m, hmax = ${o.h.toPrecision(5)} m, optimal angle = ${o.opt[0].toFixed(1)} deg`;}).join('\n')+`\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);
+}
+function loop(now){
+  if(dirty){dirty=false;compute();if(!anim){draw1();draw2();}}
+  if(anim){const ta=(now-anim)/1000*+$('sp').value;draw1(ta);draw2(ta);if(ta>Math.max(res.u.tf,res.i.tf)){anim=null;$('go').textContent=T.go;}}
+  requestAnimationFrame(loop);}
+$('go').textContent=T.go;
+$('go').onclick=()=>{if(anim){anim=null;$('go').textContent=T.go;dirty=true;}else{anim=performance.now();$('go').textContent=T.stop;}};
+['v0','al','r'].forEach(id=>$(id).oninput=()=>{anim=null;$('go').textContent=T.go;dirty=true;});
+$('mach').onchange=()=>{anim=null;$('go').textContent=T.go;dirty=true;};$('mat').onchange=$('pl').onchange=()=>{dirty=true;};
+size();requestAnimationFrame(loop);
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
