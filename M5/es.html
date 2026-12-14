@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo magnético en el centro de una espira modelada a mano</title>
+<meta name="description" content="Biot–Savart interactivo: deforma con el ratón una espira plana con corriente y lee el campo magnético en el centro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.fig{position:relative;aspect-ratio:1;width:100%;max-width:720px;background:#073f3a;border-radius:10px;touch-action:none;cursor:move}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px;white-space:normal}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px}.row button{flex:1}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px}button:hover{background:#22a06b}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.bar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#00ffff,#ff00ff)}.bar i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#ffd166;border-radius:2px}.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:3px}
+.lg{font-size:13px;color:var(--dim);margin:6px 0 0}.d{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9f9fff;vertical-align:middle}.d.o{background:none;border:1.5px solid #9f9fff}
+footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
+footer p{margin:6px 0;text-align:justify;max-width:66%}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><a href="../es.html">← Inicio</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Campo magnético en el centro de una espira modelada a mano</h1>
+<p>Un <span class="hl hw">hilo</span> plano lleva la corriente I. Arrástralo con el ratón entre las dos circunferencias punteadas, de radios 1 cm y 50 cm: el <span class="hl hb">campo magnético B</span> en su centro común O se recalcula en cada movimiento con la ley de Biot–Savart.</p></header>
+<main>
+<div class="fig" id="fig"><canvas id="cv"></canvas></div>
+<aside>
+<table><tbody>
+<tr><td>B(O)<small id="dir"></small></td><td id="b"></td></tr>
+<tr><td>B<sub>circ</sub><small>espira circular de radio 50 cm, misma corriente</small></td><td id="bc"></td></tr>
+<tr><td>B / B<sub>circ</sub></td><td id="rt"></td></tr>
+</tbody></table>
+<div class="cb"><label>Campo magnético en una red de 5 cm (escala logarítmica):</label><div class="bar"><i id="bm"></i></div><div class="bl"><span id="cl"></span><span>|B|</span><span id="ch"></span></div><p class="lg"><span class="d"></span> sale de la página &nbsp; <span class="d o"></span> entra en la página</p></div>
+<div><label for="pre">Empezar desde</label><select id="pre"></select></div>
+<div><label for="cur">Corriente I = <b id="curv"></b> A</label><input id="cur" type="range" min="0" max="5" step="0.05" value="1.5"></div>
+<div><label for="sig">Anchura de la región que mueve el puntero: <b id="sigv"></b>°</label><input id="sig" type="range" min="3" max="60" step="1" value="20"></div>
+<div class="row"><button id="undo">Deshacer</button><button id="reset">Restablecer</button></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye la forma del hilo, la corriente y el campo.</p>
+</aside>
+</main>
+<footer>
+<p>Modelo: el hilo es una curva plana cerrada con 120 cuentas situadas en ángulos polares fijos (cada 3°) alrededor de O, a distancias entre 1 cm y 50 cm, unidas por segmentos rectos. La corriente circula en sentido antihorario. El campo en O se obtiene con la ley de Biot–Savart, B = (μ<sub>0</sub>I/4π) ∮ (<b>r</b> × d<b>l</b>)/r³, calculada exactamente para cada segmento: un segmento recto a la distancia d de O contribuye con μ<sub>0</sub>I(sen θ<sub>2</sub> − sen θ<sub>1</sub>)/(4πd). Como todo está en un plano, <b>B</b> en O es perpendicular a él: ⊙ saliendo de la página, ⊗ entrando en ella. μ<sub>0</sub> = 4π × 10⁻⁷ H/m.</p>
+<p>Los polígonos regulares están inscritos en la circunferencia de 50 cm; para n lados el resultado es B = nμ<sub>0</sub>I tg(π/n)/(2πR), que tiende al valor de la circunferencia, μ<sub>0</sub>I/(2R), cuando n crece. Con 120 segmentos rectos, la propia circunferencia se reproduce con una precisión de unos 10⁻⁴. Los puntos forman una red con paso de 5 cm dentro de la circunferencia grande; su color da |B| en ese punto en escala logarítmica, de B<sub>circ</sub>/30 a 30 B<sub>circ</sub>. Los puntos llenos indican un campo que sale de la página y los anillos un campo que entra: en el plano de la espira, el campo fuera del hilo tiene sentido opuesto al del interior.</p>
+</footer>
+<script>
+{
+const T={"dec": ",", "out": "perpendicular al plano, saliendo de la página (⊙)", "inn": "perpendicular al plano, entrando en la página (⊗)", "pre": ["Triángulo equilátero", "Cuadrado", "Pentágono regular", "Hexágono regular", "Circunferencia", "Curva suave aleatoria"], "com": "Comentarios", "subj": "Comentarios: espira con corriente"};
+const MU0=4e-7*Math.PI,RMIN=1,RMAX=50,N=120,$=id=>document.getElementById(id);
+const PH=Array.from({length:N},(_,i)=>2*Math.PI*i/N);          // fixed polar angles of the beads (ccw)
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+function num(x,p=4){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<4)return dec(x.toFixed(Math.max(0,p-1-e)));
+  return dec((x/10**e).toFixed(p-1))+' × 10'+String(e).replace(/./g,c=>SUP[c]);}
+const clamp=r=>Math.min(RMAX,Math.max(RMIN,r));
+const poly=n=>PH.map(f=>{const a=((f-Math.PI/2)%(2*Math.PI/n)+2*Math.PI/n)%(2*Math.PI/n)-Math.PI/n;return RMAX*Math.cos(Math.PI/n)/Math.cos(a);});
+function smooth(){const K=2+Math.floor(Math.random()*5),c=[];for(let k=1;k<=K;k++)c.push([Math.random()/k,2*Math.PI*Math.random()]);
+  let r=PH.map(f=>c.reduce((s,[a,p],k)=>s+a*Math.cos((k+1)*f+p),0));const lo=Math.min(...r),hi=Math.max(...r),a=3+20*Math.random(),b=30+20*Math.random();
+  return r.map(t=>a+(t-lo)/(hi-lo)*(b-a));}
+const PRE={tri:()=>poly(3),sq:()=>poly(4),pen:()=>poly(5),hex:()=>poly(6),cir:()=>PH.map(()=>RMAX),rnd:smooth};
+const pre=$('pre');pre.innerHTML=Object.keys(PRE).map((k,i)=>`<option value="${k}">${T.pre[i]}</option>`).join('');pre.value='sq';
+let r=[],undo=[],hover=null,dirty=true;
+const G=[];for(let x=-45;x<=45;x+=5)for(let y=-45;y<=45;y+=5)if(Math.hypot(x,y)<RMAX&&(x||y))G.push([x,y]);
+const LO=-1.5,HI=1.5;                    // colour range: log10(|B|/B_circle)
+const cool=t=>`rgb(${Math.round(255*t)},${Math.round(255*(1-t))},255)`;
+function load(){r=PRE[pre.value]().map(clamp);undo=[];dirty=true;}
+
+function field(px=0,py=0){              // Biot-Savart at (px,py) cm, exact for each straight segment (SI units)
+  let s=0;const I=+$('cur').value;
+  for(let i=0;i<N;i++){const j=(i+1)%N,ax=(r[i]*Math.cos(PH[i])-px)/100,ay=(r[i]*Math.sin(PH[i])-py)/100,bx=(r[j]*Math.cos(PH[j])-px)/100,by=(r[j]*Math.sin(PH[j])-py)/100;
+    const c=ax*by-ay*bx,lx=bx-ax,ly=by-ay,ra=Math.hypot(ax,ay),rb=Math.hypot(bx,by);
+    if(Math.abs(c)>1e-12)s+=((lx*bx+ly*by)/rb-(lx*ax+ly*ay)/ra)/c;}
+  return MU0*I/(4*Math.PI)*s;}         // > 0: out of the page
+
+const cv=$('cv'),fig=$('fig'),cx=cv.getContext('2d');let W=0,M=30;
+const sc=()=>(W/2-M)/RMAX,X=x=>W/2+x*sc(),Y=y=>W/2-y*sc();
+function size(){const b=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;cv.width=W*d;cv.height=W*d;cx.setTransform(d,0,0,d,0,0);dirty=true;}
+new ResizeObserver(size).observe(fig);
+function head(x,y,a,l=8){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-l*Math.cos(a-0.45),y-l*Math.sin(a-0.45));cx.lineTo(x-l*Math.cos(a+0.45),y-l*Math.sin(a+0.45));cx.fill();}
+function draw(B,BG,Bc){
+  cx.clearRect(0,0,W,W);cx.font='12px "Hanken Grotesk",sans-serif';
+  if(hover!==null){const s=+$('sig').value*Math.PI/180,g=cx.createRadialGradient(W/2,W/2,0,W/2,W/2,RMAX*sc()+M);
+    g.addColorStop(0,'rgba(95,245,240,0.04)');g.addColorStop(1,'rgba(95,245,240,0.12)');cx.fillStyle=g;cx.beginPath();cx.moveTo(W/2,W/2);
+    cx.arc(W/2,W/2,RMAX*sc()+M*0.8,-hover-2*s,-hover+2*s);cx.closePath();cx.fill();}
+  cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;cx.setLineDash([2,4]);
+  cx.beginPath();cx.moveTo(X(-RMAX),Y(0));cx.lineTo(X(RMAX),Y(0));cx.moveTo(X(0),Y(-RMAX));cx.lineTo(X(0),Y(RMAX));cx.stroke();
+  cx.strokeStyle='#bfe3da';cx.setLineDash([5,5]);[RMIN,RMAX].forEach(R=>{cx.beginPath();cx.arc(W/2,W/2,R*sc(),0,7);cx.stroke();});cx.setLineDash([]);
+  cx.textAlign='left';cx.fillText('R = 50 cm',X(RMAX*0.72)+4,Y(RMAX*0.72)-4);cx.fillText('1 cm',X(1)+6,Y(1)-6);
+  BG.forEach(([x,y,b])=>{if(!b)return;const t=Math.min(1,Math.max(0,(Math.log10(Math.abs(b)/Bc)-LO)/(HI-LO)));cx.beginPath();cx.arc(X(x),Y(y),3,0,7);
+    if(b>0){cx.fillStyle=cool(t);cx.fill();}else{cx.strokeStyle=cool(t);cx.lineWidth=1.5;cx.stroke();}});
+  // wire
+  const P=r.map((t,i)=>[X(t*Math.cos(PH[i])),Y(t*Math.sin(PH[i]))]);
+  cx.strokeStyle='#ffffff';cx.lineWidth=4;cx.lineJoin='round';cx.beginPath();P.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();cx.stroke();
+  cx.fillStyle='#ffffff';P.forEach(([x,y])=>{cx.beginPath();cx.arc(x,y,2.6,0,7);cx.fill();});
+  cx.fillStyle='#ff5c8a';cx.strokeStyle='#073f3a';cx.lineWidth=1.5;for(let k=0;k<N;k+=20){const a=P[k],b=P[k+1];head((a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[1]-a[1],b[0]-a[0]),16);cx.stroke();}
+  cx.fillStyle='#ff5c8a';
+  cx.font='600 14px "Hanken Grotesk",sans-serif';
+  cx.fillText('I',P[1][0]-18,P[1][1]+5);
+  // O and the direction of B (legend in the corner: dot = out of the page, cross = into the page)
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(W/2,W/2,3,0,7);cx.fill();cx.fillStyle='#bfe3da';cx.font='13px "Hanken Grotesk",sans-serif';cx.fillText('O',W/2-14,W/2+16);
+  if(B){const x0=24,y0=26;cx.strokeStyle=cx.fillStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.arc(x0,y0,11,0,7);cx.stroke();
+    if(B>0){cx.beginPath();cx.arc(x0,y0,3.5,0,7);cx.fill();}else{cx.beginPath();cx.moveTo(x0-6,y0-6);cx.lineTo(x0+6,y0+6);cx.moveTo(x0+6,y0-6);cx.lineTo(x0-6,y0+6);cx.stroke();}
+    cx.font='600 14px "Hanken Grotesk",sans-serif';cx.fillText('B (O)',x0+18,y0+5);}
+}
+function update(){
+  const I=+$('cur').value,B=field(),Bc=MU0*I/(2*RMAX/100);
+  $('curv').textContent=dec(I.toFixed(2));$('sigv').textContent=$('sig').value;
+  $('b').textContent=num(Math.abs(B))+' T';$('dir').textContent=I>0?(B>0?T.out:T.inn):'';
+  $('bc').textContent=num(Bc)+' T';$('rt').textContent=I>0?num(Math.abs(B)/Bc):'—';
+  const BG=G.map(([x,y])=>[x,y,I>0?field(x,y):0]);draw(I>0?B:0,BG,Bc);
+  const tO=Math.min(1,Math.max(0,(Math.log10(Math.abs(B)/Bc)-LO)/(HI-LO)));$('bm').style.left=100*tO+'%';$('bm').style.display=I>0?'':'none';
+  $('cl').textContent=num(Bc*10**LO,2)+' T';$('ch').textContent=num(Bc*10**HI,2)+' T';
+  const b=`${T.pre[Object.keys(PRE).indexOf(pre.value)]}, I = ${I} A\nB(O) = ${B.toPrecision(6)} T\n\nr (cm) at polar angles 0, 3, ..., 357 deg:\n${r.map(t=>t.toFixed(2)).join(' ')}\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);
+}
+function loop(){if(dirty){dirty=false;update();}requestAnimationFrame(loop);}
+// drag: beads near the pointer's polar angle move radially with the pointer (Gaussian weight)
+const pol=e=>{const b=fig.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/sc(),y=-(e.clientY-b.top-W/2)/sc();return[Math.hypot(x,y),Math.atan2(y,x)];};
+let drag=false,last=0;
+fig.addEventListener('pointerdown',e=>{drag=true;last=pol(e)[0];undo.push(r.slice());if(undo.length>50)undo.shift();fig.setPointerCapture(e.pointerId);});
+fig.addEventListener('pointermove',e=>{const[q,f]=pol(e);hover=f;
+  if(drag){const d=q-last,s=+$('sig').value*Math.PI/180;last=q;
+    r=r.map((t,i)=>{let a=Math.abs(PH[i]-f)%(2*Math.PI);a=Math.min(a,2*Math.PI-a);return clamp(t+d*Math.exp(-((a/s)**2)));});}
+  dirty=true;});
+fig.addEventListener('pointerup',()=>{drag=false;});fig.addEventListener('pointercancel',()=>{drag=false;});
+fig.addEventListener('pointerleave',()=>{if(!drag){hover=null;dirty=true;}});
+$('undo').onclick=()=>{if(undo.length){r=undo.pop();dirty=true;}};
+$('reset').onclick=load;pre.onchange=load;$('cur').oninput=$('sig').oninput=()=>{dirty=true;};
+load();size();loop();
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
