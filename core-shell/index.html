@@ -28,6 +28,8 @@ input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
 .trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
 .trk em{position:absolute;top:2px;height:5px;border-radius:2px;background:rgba(255,209,102,.6)}
 #typ{font-size:15px;color:var(--gold)}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}button:hover{border-color:var(--sky)}
+.fb{color:var(--sky);font-size:14px;margin:0}
 @media(max-width:820px){main,header,footer{grid-template-columns:minmax(0,1fr)}.fig{height:560px}}
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
 footer p{grid-column:1;margin:6px 0;text-align:justify}
@@ -47,6 +49,8 @@ footer p{grid-column:1;margin:6px 0;text-align:justify}
 <div id="typ"></div>
 <div><label for="rs">Shell radius R<sub>s</sub> = <b id="rsv"></b> nm</label><input id="rs" type="range" min="5" max="10" step="0.05" value="5"></div>
 <div><label for="rc">Core radius R<sub>c</sub> = <b id="rcv"></b> nm</label><input id="rc" type="range" min="0" max="5" step="0.01" value="2"><div class="trk" id="trk"></div></div>
+<button id="reset">Reset</button>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current radii and energies.</p>
 </aside>
 </main>
 <footer>
@@ -100,6 +104,8 @@ function compute(){
   $('se').textContent=Ee<V0E?T.eB:T.eU;$('sh').textContent=Eh<V0H?T.hB:T.hU;
   $('rce').textContent=f(cr.e,4)+' nm';$('rch').textContent=f(cr.h,4)+' nm';
   $('typ').textContent=(Ee<V0E&&Eh<V0H)?T.t2:T.t1;
+  const b='Rs = '+Rs.toFixed(2)+' nm, Rc = '+Rc.toFixed(2)+' nm\nEe(0) = '+Ee.toFixed(7)+' eV\nEh(0) = '+Eh.toFixed(7)+' eV\nEt(0) = '+(EGR+Ee+Eh).toFixed(7)+' eV\nRc,e(cr) = '+cr.e.toFixed(4)+' nm, Rc,h(cr) = '+cr.h.toFixed(4)+' nm\n'+((Ee<V0E&&Eh<V0H)?'type II':'type I')+'\n\nComments:\n';
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent('Core/shell quantum dot feedback')+'&body='+encodeURIComponent(b);
   const pc=x=>(x/Rs*100)+'%';
   $('trk').innerHTML=`<em style="left:${pc(cr.e)};width:${(cr.h-cr.e)/Rs*100}%"></em><i style="left:${pc(cr.e)};background:#ff8a2a"></i><span style="left:${pc(cr.e)}">R<sub>c,e</sub><sup>cr</sup></span><i style="left:${pc(cr.h)};background:#8fd3ff"></i><span style="left:${pc(cr.h)}">R<sub>c,h</sub><sup>cr</sup></span>`;
 }
@@ -170,7 +176,7 @@ function draw(){
   cx.fillStyle='#ffffff';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText(M.q,bx,bt-34);cx.fillText(f(M.b,1),bx,bt-20);cx.fillText(M.u,bx,bt-7);cx.textAlign='left';
 }
 function loop(){if(dirty){dirty=false;compute();draw();}requestAnimationFrame(loop);}
-rs.oninput=()=>{if(+rc.value>+rs.value)rc.value=rs.value;dirty=true;};rc.oninput=()=>{dirty=true;};
+rs.oninput=()=>{rc.max=rs.value;dirty=true;};rc.oninput=()=>{dirty=true;};$('reset').onclick=()=>{rs.value=5;rc.max=5;rc.value=2;dirty=true;};
 size();loop();
 }
 </script>
