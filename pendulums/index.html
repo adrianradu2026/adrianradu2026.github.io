@@ -41,6 +41,7 @@ input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}in
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
 .fb{color:var(--sky);font-size:14px;margin:0}
 .notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
 .notes p{margin:0 0 6px;text-align:justify}
@@ -59,7 +60,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div><label for="pr">Lengths in</label><select id="pr"><option value="a">arithmetic progression</option><option value="g">geometric progression</option></select></div>
 <div><label for="dl"><span id="la">Distance between bobs Δ = <b id="dlv"></b> cm</span><span id="lg" hidden>Ratio of the lengths q = <b id="qv"></b></span> (L<sub>min</sub> = <b id="lnv"></b> m ≥ L<sub>max</sub>/2)</label><input id="dl" type="range" min="1" max="8" step="0.5" value="8"></div>
 <div><label for="a0">Initial angle θ<sub>0</sub> = <b id="a0v"></b>°</label><input id="a0" type="range" min="0" max="90" step="1" value="60"></div>
-<button id="go"></button>
+<div class="row"><button id="go"></button><button id="rs">Reset</button></div>
 <table><thead><tr><th>#</th><th>L (m)</th><th>T<sub>0</sub> (s)</th><th>T (s)</th><th>T − T<sub>0</sub> (s)</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="er">Relative error of the harmonic period: (T − T<sub>0</sub>)/T<sub>0</sub> = (2/π)K(sin(θ<sub>0</sub>/2)) − 1 = <b id="erv"></b></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current parameters and results.</p>
@@ -137,7 +138,8 @@ function loop(now){
     t+=d;hist.push([t,...om]);while(hist.length>2&&hist[1][0]<t-P.win)hist.shift();draw1();draw2();}
   requestAnimationFrame(loop);}
 $('go').textContent=T.go;
-$('go').onclick=()=>{if(anim){anim=false;$('go').textContent=T.go;dirty=true;}else{anim=true;last=performance.now();$('go').textContent=T.stop;}};
+$('go').onclick=()=>{if(anim){anim=false;$('go').textContent=T.go;}else{anim=true;last=performance.now();$('go').textContent=T.stop;}};
+$('rs').onclick=()=>{anim=false;$('go').textContent=T.go;dirty=true;};
 $('pr').onchange=()=>{const N=+$('n').value,Lm=+$('lm').value,Ln=P.L[P.N-1],geo=$('pr').value==='g';rng(geo,N,Lm);   // keep L_min when switching
   if(N>1)$('dl').value=geo?(Ln/Lm)**(1/(N-1)):(Lm-Ln)/(N-1)*100;anim=false;$('go').textContent=T.go;dirty=true;};
 ['n','lm','dl','a0'].forEach(id=>$(id).oninput=()=>{anim=false;$('go').textContent=T.go;dirty=true;});
