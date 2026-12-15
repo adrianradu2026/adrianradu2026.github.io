@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting gamma rays with a Geiger–Müller detector: Poisson statistics</title>
+<meta name="description" content="Interactive simulator of a gamma counting set-up: point source of adjustable activity, Geiger–Müller detector with known efficiency and window at a variable distance, electronic counter with a counting window, background subtraction, and a real-time histogram compared with the Poisson and Gauss distributions.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/gamma/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/gamma/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/gamma/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/gamma/">
+<link rel="canonical" href="https://adrianradu.com/gamma/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Counting gamma rays with a Geiger–Müller detector: Poisson statistics">
+<meta property="og:description" content="Interactive simulator of a gamma counting set-up: point source of adjustable activity, Geiger–Müller detector with known efficiency and window at a variable distance, electronic counter with a counting window, background subtraction, and a real-time histogram compared with the Poisson and Gauss distributions.">
+<meta property="og:url" content="https://adrianradu.com/gamma/">
+<meta property="og:image" content="https://adrianradu.com/gamma/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px;grid-column:1;grid-row:1}
+.fig{position:relative;width:100%;background:#073f3a;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#f1{aspect-ratio:16/6}#f2{aspect-ratio:16/8}#f3{aspect-ratio:16/4.5}
+aside{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1/3}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child{text-align:left;color:var(--dim);white-space:normal}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:0}label b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:32px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px}button:hover{background:#22a06b}
+.sub{margin:6px 0 0;font-size:14px;font-weight:600}
+.st{font-size:14px;margin:0;color:var(--dim)}.st b{color:var(--ink)}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.lg{font-size:13px;color:var(--dim);margin:0;display:flex;gap:16px;flex-wrap:wrap}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+.notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Counting gamma rays: Poisson statistics</h1>
+<p>A <span class="hl hw">point gamma source</span> of adjustable activity faces a <span class="hl hc">Geiger–Müller detector</span> at a variable distance. The electronic counter records the pulses in successive time windows, the background is measured separately and subtracted, and the <span class="hl hb">histogram of the counts</span> builds up in real time next to the Poisson and Gauss distributions.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<p class="lg" id="lg"></p>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<p class="sub">Source</p>
+<div class="row"><div><label for="iso">Isotope</label><select id="iso"></select></div><label class="ck" style="flex:0.8"><input type="checkbox" id="on" checked><span>source in place</span></label></div>
+<div><label for="A">Activity A = <b id="Av"></b></label><input id="A" type="range" min="3" max="7" step="0.01" value="4.568"></div>
+<p class="sub">Detector</p>
+<div class="row"><div><label for="ef">Efficiency ε = <b id="efv"></b></label><input id="ef" type="range" min="0.1" max="10" step="0.1" value="1"></div>
+<div><label for="d">Window d = <b id="dv"></b></label><input id="d" type="range" min="5" max="50" step="1" value="28"></div></div>
+<div class="row"><div><label for="r">Distance r = <b id="rv"></b></label><input id="r" type="range" min="0" max="2" step="0.01" value="0.699"></div>
+<div><label for="B">Background B = <b id="Bv"></b></label><input id="B" type="range" min="0" max="10" step="0.05" value="0.5"></div></div>
+<div><label for="td">Dead time τ = <b id="tdv"></b></label><input id="td" type="range" min="0" max="1000" step="10" value="100"></div>
+<p class="sub">Counter</p>
+<div class="row"><div><label for="dt">Counting window (s) Δt</label><select id="dt"><option>0.1</option><option>0.2</option><option>0.5</option><option selected>1</option><option>2</option><option>5</option><option>10</option></select></div>
+<div><label for="sp">Time speed</label><select id="sp"><option value="1">× 1</option><option value="10">× 10</option><option value="100" selected>× 100</option><option value="1000">× 1000</option></select></div></div>
+<div class="row"><button id="go"></button><button id="rs">Reset</button><button id="ra">Reset all</button></div>
+<label class="ck"><input type="checkbox" id="snd"><span>Geiger clicks (sound)</span></label>
+<table><tbody id="tb"></tbody></table>
+<p class="st" id="st"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the parameters and the counts.</p>
+</aside>
+<div class="notes">
+<p>Model: an isotropic point source of activity A emits yA gamma photons per second (y is the yield: 0.851 photons of 662 keV per decay for <sup>137</sup>Cs, 2 photons of 1.17 and 1.33 MeV for <sup>60</sup>Co). The circular detector window of diameter d at distance r on the axis subtends the fraction Ω/4π = [1 − r/(r<sup>2</sup> + d<sup>2</sup>/4)<sup>1/2</sup>]/2 of all directions (≈ d<sup>2</sup>/16r<sup>2</sup> far away: the inverse-square law), and the Geiger–Müller counter registers a fraction ε (the intrinsic efficiency, of the order of 1 % for gamma rays) of the photons that enter it. The count rate due to the source is R<sub>s</sub> = yAεΩ/4π; the background (cosmic rays, natural radioactivity) adds B. Absorption in air and the size of the source are neglected.</p>
+<p>Statistics: the decays are independent, so the number of pulses in a window Δt follows the Poisson distribution P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k!, with λ = (R<sub>s</sub> + B)Δt (without dead time) and the variance equal to the mean; for large λ it approaches a Gauss distribution with μ = λ and σ = √λ. The histogram of relative frequencies is compared with the Poisson and Gauss distributions computed with the experimental mean; the table gives the mean, the sample variance s<sup>2</sup>, the ratio s<sup>2</sup>/mean (≈ 1 for Poisson statistics) and χ<sup>2</sup> per degree of freedom (≈ 1 for good agreement; bins with fewer than 5 expected events are merged). At small λ the Poisson distribution is asymmetric and the Gauss curve does not describe it; for λ ≳ 20 the two practically coincide. The lower graph shows the counts of the last 150 windows, with the mean and the ±σ band.</p>
+<details><summary>Dead time</summary><p>After each pulse the Geiger–Müller counter is insensitive for a dead time τ (typically 50–300 µs), while the discharge is quenched; photons arriving then are lost. In the non-paralyzable model used here, the measured rate is m = n/(1 + nτ) for a true rate n, and the true rate is recovered as n = m/(1 − mτ); the table gives the expected losses and the processing applies this correction to the gross and background rates before subtracting them. The pulses are simulated one by one: each recorded pulse is followed by τ, then by an exponential waiting time with the true rate. The counts are no longer Poisson distributed: the regular gaps make them less dispersed, with variance/mean → (1 − mτ)<sup>2</sup> (the Fano factor of the renewal process), so at high rates the histogram is narrower than the Poisson and Gauss curves and s<sup>2</sup>/⟨k⟩ drops below 1. Try, for example, 10 MBq at 1–2 cm with τ = 300 µs.</p></details>
+<details><summary>Processing and background</summary><p>The checkbox “source in place” switches between two registers: gross (with the source) and background (without it). Each rate is N/t ± √N/t (Poisson error of the total count). The net rate is n<sub>s</sub> = n<sub>gross</sub> − n<sub>bg</sub>, with the error (N<sub>g</sub>/t<sub>g</sub><sup>2</sup> + N<sub>b</sub>/t<sub>b</sub><sup>2</sup>)<sup>1/2</sup>, and the estimated activity is A = n<sub>s</sub>/(yεΩ/4π). For a fixed total time the error of the net rate is smallest when t<sub>b</sub>/t<sub>g</sub> = (n<sub>bg</sub>/n<sub>gross</sub>)<sup>1/2</sup>. Changing the source, the efficiency or the geometry resets the gross register; changing the background or the window resets both. Simulation: the number of pulses in every time interval is drawn from the Poisson distribution (Knuth’s method for small means, Hörmann’s PTRS for large ones), so the statistics are exact at any time speed; the speed only shortens the waiting.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "dz": "decay", "gen": "generic (1 γ/decay)", "noS": "no source", "cw": "window", "nw": "windows", "rg": "gross register (with source)", "rb": "background register (no source)", "empty": "Press Start: the histogram fills as the counting windows close.", "zero": "No counts yet.", "kx": "counts per window k", "bw": "bin width", "fy": "relative frequency", "lh": "measured frequencies", "ll": "expected λ = mΔt, m = n/(1 + nτ), n = Rₛ + B", "ts": "Counts in the last 150 windows (index of the window)", "t": ["Geometric fraction Ω/4π", "Expected source rate Rₛ", "Background rate B", "Gross: N / t, rate", "Background: N / t, rate", "Net rate", "Estimated activity", "Windows", "Mean ⟨k⟩", "Variance s²", "s² / ⟨k⟩", "χ²/ν Poisson (ν)", "χ²/ν Gauss (ν)", "Expected measured rate m = n/(1 + nτ)", "Expected Fano factor (1 − mτ)²"], "loss": "losses", "corr": "corrected:", "set": "set", "needB": "Remove the source (untick “source in place”) and count for a while to measure the background; then the net rate and the activity appear.", "go": "Start", "stop": "Stop", "subj": "Gamma counting feedback", "com": "Comments"};
+const $=id=>document.getElementById(id),ISO=[[0.851,'¹³⁷Cs'],[2.0,'⁶⁰Co'],[1,'—']],CG='#ffd166',CB='#ff5c8a',CP='#5ff5f0',CN='#8be36b';
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+function si(x,u,p=3){if(!isFinite(x))return '—';if(Math.abs(x)<1e-15)return '0 '+u;const a=Math.abs(x),PF=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+  let s=PF.find(([v])=>a>=v*0.9995)||PF[7];const y=x/s[0],d=Math.max(0,p-1-Math.floor(Math.log10(Math.abs(y)+1e-300)));return dec(y.toFixed(Math.min(d,4)))+' '+s[1]+u;}
+const fx=(x,n)=>dec(x.toFixed(n));
+const rt=(x,p=4)=>{if(x===0)return '0';const d=Math.max(0,p-1-Math.floor(Math.log10(Math.abs(x))));return dec(x.toFixed(Math.min(d,6)));};   // rates without prefixes
+$('iso').innerHTML=ISO.map((s,i)=>`<option value="${i}">${s[1]==='—'?T.gen:s[1]+` (${fx(s[0],3)} γ)`}</option>`).join('');
+
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];   // ln Γ(x), Lanczos
+  let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(const q of c)s+=q/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function poisson(mu){                   // Poisson random numbers: Knuth for small means, PTRS (Hörmann 1993) for large ones
+  if(mu<=0)return 0;if(mu<30){const L=Math.exp(-mu);let k=0,p=Math.random();while(p>L){k++;p*=Math.random();}return k;}
+  const s=Math.sqrt(mu),b=0.931+2.53*s,a=-0.059+0.02483*b,ia=1.1239+1.1328/(b-3.4),vr=0.9277-3.6224/(b-2);
+  for(;;){const U=Math.random()-0.5,V=Math.random(),us=0.5-Math.abs(U),k=Math.floor((2*a/us+b)*U+mu+0.43);
+    if(us>=0.07&&V<=vr)return k;if(k<0||(us<0.013&&V>us))continue;
+    if(Math.log(V)+Math.log(ia)-Math.log(a/(us*us)+b)<=-mu+k*Math.log(mu)-lgam(k+1))return k;}}
+const pk=(k,m)=>Math.exp(-m+k*Math.log(m)-lgam(k+1));   // Poisson probability
+
+let P,R,anim=false,last,dirty=true,full=true,flash=0,rays=[],ac=null,clicks=0;
+const reg=()=>({N:0,t:0,w:[],cur:0,tw:0});            // register: total counts, time, completed windows, counts in the open window
+let G=reg(),Bg=reg();
+function setup(){
+  const g=id=>+$(id).value,y=ISO[g('iso')][0],A=10**g('A'),ef=g('ef')/100,d=g('d')/10,r=10**g('r'),B=g('B'),dt=g('dt'),a=d/2;
+  const om=(1-r/Math.sqrt(r*r+a*a))/2;                // solid-angle fraction of the circular window seen from the source, on the axis
+  P={y,A,ef,d,r,B,dt,om,Rs:A*y*om*ef,on:$('on').checked,tau:g('td')*1e-6};$('tdv').textContent=g('td')+' µs';
+  $('Av').textContent=si(A,'Bq')+' ('+si(A/3.7e10,'Ci')+')';$('efv').textContent=fx(g('ef'),1)+' %';$('dv').textContent=fx(d*10,0)+' mm';$('rv').textContent=fx(r,r<10?2:1)+' cm';$('Bv').textContent=fx(B,2)+' s⁻¹';}
+const rate=()=>(P.on?P.Rs:0)+P.B,mrate=()=>rate()/(1+rate()*P.tau);   // true rate n and measured rate m = n/(1 + nτ) (non-paralyzable dead time)
+const ex=l=>l>0?-Math.log(1-Math.random())/l:Infinity;
+function addTime(ds){                   // advance the counter by ds simulated seconds, window by window
+  const R=P.on?G:Bg,lam=rate();let left=ds,n=0;
+  if(P.tau>0){ds=Math.min(ds,3e5/Math.max(mrate(),1e-9));const tE=R.t+ds;   // event by event: each recorded pulse is followed by a dead time τ
+    if(R.nx===undefined||R.lam!==lam){R.nx=R.t+ex(lam);R.lam=lam;}
+    while(R.t<tE-1e-15){const st=Math.min(R.t+(P.dt-R.tw),tE);while(R.nx<=st){R.cur++;R.N++;n++;R.nx+=P.tau+ex(lam);}
+      R.tw+=st-R.t;R.t=st;if(R.tw>=P.dt-1e-12){R.w.push(R.cur);R.cur=0;R.tw=0;}}
+    return n;}
+  while(left>0){const part=Math.min(left,P.dt-R.tw),k=poisson(lam*part);R.cur+=k;R.N+=k;R.t+=part;R.tw+=part;left-=part;n+=k;
+    if(R.tw>=P.dt-1e-12){R.w.push(R.cur);R.cur=0;R.tw=0;}}
+  return n;}
+function stats(w){const n=w.length;if(!n)return null;let s=0,s2=0,mn=Infinity,mx=-Infinity;for(const k of w){s+=k;s2+=k*k;mn=Math.min(mn,k);mx=Math.max(mx,k);}
+  const m=s/n,v=n>1?(s2-n*m*m)/(n-1):0;return{n,m,v,mn,mx};}
+function bins(st){                      // histogram bins: width 1, or wider for large means
+  const sg=Math.sqrt(Math.max(st.m,1)),lo=Math.max(0,Math.floor(Math.min(st.mn,st.m-4.5*sg))),hi=Math.ceil(Math.max(st.mx,st.m+4.5*sg)),w=Math.max(1,Math.ceil((hi-lo+1)/60));
+  return{lo:Math.floor(lo/w)*w,hi,w,nb:Math.ceil((hi+1-Math.floor(lo/w)*w)/w)};}
+function chi(w,st,b){                   // χ² of the Poisson and Gauss fits, merging bins with fewer than 5 expected counts
+  const obs=new Array(b.nb).fill(0);w.forEach(k=>{const i=Math.floor((k-b.lo)/b.w);if(i>=0&&i<b.nb)obs[i]++;});
+  const res=[];for(const typ of[0,1]){let c=0,dof=-1-1,acc=0,ao=0;const ex=i=>{let p=0;for(let k=b.lo+i*b.w;k<b.lo+(i+1)*b.w;k++)p+=typ?Math.exp(-((k-st.m)**2)/(2*st.m))/Math.sqrt(2*Math.PI*st.m):pk(k,st.m);return p*st.n;};
+    for(let i=0;i<b.nb;i++){acc+=ex(i);ao+=obs[i];if(acc>=5){c+=(ao-acc)**2/acc;dof++;acc=0;ao=0;}}if(acc>0&&dof>=0){c+=(ao-acc)**2/Math.max(acc,1e-9);}res.push(dof>0?[c,dof]:null);}
+  return res;}
+
+const cs=['f1','f2','f3'].map((id,k)=>({f:$(id),c:$('c'+(k+1)),x:$('c'+(k+1)).getContext('2d'),W:0,H:0}));
+function size(){const d=devicePixelRatio||1;cs.forEach(o=>{const b=o.f.getBoundingClientRect();o.c.width=b.width*d;o.c.height=b.height*d;o.x.setTransform(d,0,0,d,0,0);o.W=b.width;o.H=b.height;});dirty=true;}
+const ro=new ResizeObserver(size);cs.forEach(o=>ro.observe(o.f));
+function tick(span){const e=10**Math.floor(Math.log10(span/5)),m=span/5/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
+const F12='12px "Hanken Grotesk",sans-serif',F13='600 13px "Hanken Grotesk",sans-serif';
+function draw1(dtr){                    // the set-up: source, cone of the detector window, gamma rays, GM tube and counter
+  const o=cs[0],cx=o.x,W=o.W,H=o.H;cx.clearRect(0,0,W,H);const R=P.on?G:Bg;
+  const xs=60,xm=W*0.62,yc=H*0.52,X=r=>xs+Math.log10(r)/2*(xm-xs-60)+30,xd=X(P.r),ap=Math.max(6,P.d*10*1.4/2);   // log distance scale; window drawn ×1.4
+  cx.font=F12;cx.fillStyle='#bfe3da';cx.strokeStyle='#2a8f80';cx.textAlign='center';
+  [1,2,5,10,20,50,100].forEach(r=>{cx.beginPath();cx.moveTo(X(r),H-26);cx.lineTo(X(r),H-20);cx.stroke();cx.fillText(dec(r+''),X(r),H-8);});
+  cx.beginPath();cx.moveTo(X(1),H-23);cx.lineTo(X(100),H-23);cx.stroke();cx.textAlign='left';cx.fillText('r (cm)',X(100)+16,H-8);
+  if(P.on){cx.fillStyle='rgba(255,209,102,0.10)';cx.beginPath();cx.moveTo(xs,yc);cx.lineTo(xd,yc-ap);cx.lineTo(xd,yc+ap);cx.closePath();cx.fill();
+    const nr=Math.min(6,Math.round(dtr*60*Math.min(1,0.3+Math.log10(1+P.A/1e3)/3)));for(let k=0;k<nr;k++){const th=Math.random()*2*Math.PI;rays.push([th,0]);}
+    rays=rays.filter(q=>(q[1]+=dtr*900)<Math.max(W,H));cx.strokeStyle='rgba(255,209,102,0.55)';cx.lineWidth=1.5;
+    rays.forEach(([th,s])=>{cx.beginPath();cx.moveTo(xs+s*Math.cos(th),yc+s*Math.sin(th));cx.lineTo(xs+(s+22)*Math.cos(th),yc+(s+22)*Math.sin(th));cx.stroke();});
+    cx.fillStyle='#ffd166';cx.beginPath();cx.arc(xs,yc,9,0,7);cx.fill();cx.fillStyle='#073f3a';for(let k=0;k<3;k++){cx.beginPath();cx.moveTo(xs,yc);cx.arc(xs,yc,7,k*2.094-0.52,k*2.094+0.52);cx.fill();}
+    cx.fillStyle='#ffd166';cx.font=F13;cx.textAlign='center';cx.fillText(ISO[+$('iso').value][1]==='—'?'γ':ISO[+$('iso').value][1],xs,yc-18);}
+  else{cx.fillStyle='#bfe3da';cx.font=F13;cx.textAlign='center';cx.fillText(T.noS,xs+40,yc-18);}
+  const tl=Math.min(150,W-xd-20);cx.fillStyle=flash>0?`rgba(139,227,107,${0.35+0.65*flash})`:'#2a8f80';cx.fillRect(xd,yc-ap-6,tl,2*ap+12);   // GM tube
+  cx.strokeStyle='#bfe3da';cx.lineWidth=2;cx.strokeRect(xd,yc-ap-6,tl,2*ap+12);cx.strokeStyle='#ffffff';cx.lineWidth=4;cx.beginPath();cx.moveTo(xd,yc-ap);cx.lineTo(xd,yc+ap);cx.stroke();
+  cx.fillStyle='#073f3a';cx.font=F13;cx.textAlign='center';cx.fillText('GM',xd+tl/2,yc+5);
+  cx.strokeStyle='#bfe3da';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(xd+tl,yc);cx.lineTo(xd+tl+16,yc);cx.lineTo(xd+tl+16,30);cx.lineTo(W-172,30);cx.stroke();
+  const bx=W-172,by=12,bw=160,bh=86;cx.fillStyle='#04302b';cx.fillRect(bx,by,bw,bh);cx.strokeStyle='#5ff5f0';cx.strokeRect(bx,by,bw,bh);   // counter display
+  cx.font='600 26px ui-monospace,Consolas,monospace';cx.fillStyle=CN;cx.textAlign='right';cx.fillText(String(R.cur).padStart(5,' '),bx+bw-10,by+32);
+  cx.font='12px ui-monospace,Consolas,monospace';cx.fillStyle='#bfe3da';cx.textAlign='left';
+  cx.fillText(`${T.cw} ${fx(R.tw,1)}/${fx(P.dt,1)} s`,bx+8,by+50);cx.fillText(`Σ ${R.N}  t ${fx(R.t,1)} s`,bx+8,by+65);cx.fillText(`${T.nw} ${R.w.length}`,bx+8,by+80);
+  cx.fillStyle=P.on?CG:CB;cx.font=F13;cx.textAlign='right';cx.fillText(P.on?T.rg:T.rb,W-12,H-8);}
+function draw2(){                       // histogram of the counts per window, with the Poisson and Gauss distributions of the same mean
+  const o=cs[1],cx=o.x,W=o.W,H=o.H,m={l:52,r:14,t:18,b:34};cx.clearRect(0,0,W,H);const R=P.on?G:Bg,st=stats(R.w),col=P.on?CG:CB;
+  cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';
+  if(!st){cx.fillText(T.empty,m.l,H/2);$('lg').innerHTML='';return;}
+  if(st.m<=0){cx.fillText(T.zero,m.l,H/2);$('lg').innerHTML='';return;}
+  const b=bins(st),obs=new Array(b.nb).fill(0);R.w.forEach(k=>{const i=Math.floor((k-b.lo)/b.w);if(i>=0&&i<b.nb)obs[i]++;});
+  const pp=[],gg=[];for(let i=0;i<b.nb;i++){let p=0;for(let k=b.lo+i*b.w;k<b.lo+(i+1)*b.w;k++)p+=pk(k,Math.max(st.m,1e-9));pp.push(p);}
+  const fr=obs.map(v=>v/st.n),ym=1.15*Math.max(...fr,...pp,1e-9),xa=b.lo-0.5*b.w,xb=b.lo+(b.nb-0.5)*b.w;
+  const X=k=>m.l+(k-xa)/(xb-xa)*(W-m.l-m.r),Y=v=>H-m.b-v/ym*(H-m.t-m.b);
+  cx.strokeStyle='#2a8f80';cx.lineWidth=1;const sy=tick(ym);cx.textAlign='right';for(let v=0;v<=ym;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(fx(v,sy<0.01?3:2),m.l-6,Y(v)+4);}
+  const sx=Math.max(b.w,tick(xb-xa));cx.textAlign='center';for(let k=Math.ceil(xa/sx)*sx;k<=xb;k+=sx){if(k<0)continue;cx.fillText(k+'',X(k),H-m.b+16);}
+  cx.textAlign='right';cx.fillText(T.kx+(b.w>1?` (${T.bw} ${b.w})`:''),W-m.r,H-6);cx.textAlign='left';cx.fillText(T.fy,m.l+6,m.t+10);
+  fr.forEach((v,i)=>{const x0=X(b.lo+i*b.w-0.5),x1=X(b.lo+(i+1)*b.w-0.5);cx.fillStyle=col;cx.globalAlpha=0.55;cx.fillRect(x0+1,Y(v),x1-x0-2,Y(0)-Y(v));cx.globalAlpha=1;});
+  cx.strokeStyle='#ffffff';cx.lineWidth=2;cx.beginPath();for(let q=0;q<=300;q++){const k=xa+(xb-xa)*q/300,v=b.w*Math.exp(-((k-st.m)**2)/(2*st.m))/Math.sqrt(2*Math.PI*st.m);q?cx.lineTo(X(k),Y(v)):cx.moveTo(X(k),Y(v));}cx.stroke();   // Gauss, σ² = mean
+  cx.fillStyle=CP;pp.forEach((p,i)=>{cx.beginPath();cx.arc(X(b.lo+i*b.w+(b.w-1)/2),Y(p),Math.max(2.5,Math.min(5,(X(1)-X(0))/3)),0,7);cx.fill();});   // Poisson
+  const lam=mrate()*P.dt;cx.setLineDash([5,4]);cx.strokeStyle=CN;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(lam),m.t);cx.lineTo(X(lam),H-m.b);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle=CN;cx.font=F13;cx.textAlign='left';cx.fillText('λ = '+fx(lam,lam<10?2:1),X(lam)+5,m.t+14);
+  $('lg').innerHTML=`<span><i style="display:inline-block;width:14px;height:10px;background:${col};opacity:.6;margin-right:5px"></i>${T.lh}</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CP};margin-right:5px"></i>Poisson</span><span><i style="display:inline-block;width:22px;border-top:2px solid #fff;vertical-align:middle;margin-right:5px"></i>Gauss</span><span><i style="display:inline-block;width:22px;border-top:2px dashed ${CN};vertical-align:middle;margin-right:5px"></i>${T.ll}</span>`;}
+function draw3(){                       // the counts in the last windows
+  const o=cs[2],cx=o.x,W=o.W,H=o.H,m={l:52,r:14,t:16,b:28};cx.clearRect(0,0,W,H);const R=P.on?G:Bg,n=R.w.length,a=Math.max(0,n-150),st=stats(R.w);
+  cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';cx.fillText(T.ts,m.l+6,m.t+2);if(!n)return;
+  let mx=1;for(let i=a;i<n;i++)mx=Math.max(mx,R.w[i]);mx=Math.max(mx,st.m+3*Math.sqrt(st.m))*1.1;
+  const X=i=>m.l+(i-a+0.5)/150*(W-m.l-m.r),Y=v=>H-m.b-v/mx*(H-m.t-m.b),sy=tick(mx);
+  cx.strokeStyle='#2a8f80';cx.textAlign='right';for(let v=0;v<=mx;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(v+'',m.l-6,Y(v)+4);}
+  cx.textAlign='center';const sx=tick(150);for(let i=Math.ceil(a/sx)*sx;i<a+150;i+=sx)cx.fillText(i+'',X(i),H-10);
+  const s=Math.sqrt(st.m);if(st.m>0)cx.fillStyle='rgba(255,255,255,0.08)';cx.fillRect(m.l,Y(st.m+s),W-m.l-m.r,Y(st.m-s)-Y(st.m+s));
+  cx.strokeStyle='#ffffff';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(m.l,Y(st.m));cx.lineTo(W-m.r,Y(st.m));cx.stroke();cx.setLineDash([]);
+  cx.fillStyle=P.on?CG:CB;for(let i=a;i<n;i++){cx.beginPath();cx.arc(X(i),Y(R.w[i]),2.6,0,7);cx.fill();}}
+function table(){
+  const r=(n,v,c)=>`<tr${c?` style="color:${c}"`:''}><td${c?` style="color:${c}"`:''}>${n}</td><td>${v}</td></tr>`,pm=(x,e,u)=>u==='s⁻¹'?`${rt(x,4)} ± ${rt(e,2)} ${u}`:`${si(x,u,4)} ± ${si(e,u,2)}`;
+  let h=r(T.t[0],dec((100*P.om).toPrecision(3))+' %')+r(T.t[1],rt(P.Rs)+' s⁻¹',CG)+r(T.t[2],rt(P.B)+' s⁻¹',CB);
+  const mt=mrate(),fano=(1-mt*P.tau)**2;h+=r(T.t[13],`${rt(mt)} s⁻¹<br>${T.loss} ${fx(100*(1-mt/Math.max(rate(),1e-300)),2)} %`)+r(T.t[14],fx(fano,4));
+  const cor=([m,e])=>{const q=1-m*P.tau;return q>0?[m/q,e/(q*q)]:[Infinity,Infinity];};   // dead-time correction n = m/(1 − mτ)
+  const rg0=G.t>0?[G.N/G.t,Math.sqrt(G.N)/G.t]:null,rb0=Bg.t>0?[Bg.N/Bg.t,Math.sqrt(Bg.N)/Bg.t]:null,rg=rg0&&cor(rg0),rb=rb0&&cor(rb0);
+  const cc=(a,b)=>P.tau>0?`<br>${T.corr} ${pm(b[0],b[1],'s⁻¹')}`:'';h+=r(T.t[3],rg?`${G.N} / ${fx(G.t,1)} s<br>${pm(rg0[0],rg0[1],'s⁻¹')}${cc(rg0,rg)}`:'—',CG)+r(T.t[4],rb?`${Bg.N} / ${fx(Bg.t,1)} s<br>${pm(rb0[0],rb0[1],'s⁻¹')}${cc(rb0,rb)}`:'—',CB);
+  if(rg&&rb){const ns=rg[0]-rb[0],es=Math.hypot(rg[1],rb[1]),k=P.y*P.ef*P.om;h+=r(T.t[5],pm(ns,es,'s⁻¹'),CN)+r(T.t[6],`${pm(ns/k,es/k,'Bq')}<br>(${T.set} ${si(P.A,'Bq')})`,CN);}
+  const st=stats((P.on?G:Bg).w);
+  if(st&&st.n>1&&st.m>0){const b=bins(st),c=chi((P.on?G:Bg).w,st,b),f=v=>v?`${fx(v[0]/v[1],2)} (${v[1]})`:'—';
+    h+=r(T.t[7],`${st.n}`)+r(T.t[8],`${fx(st.m,3)} ± ${fx(Math.sqrt(st.v/st.n),3)}`)+r(T.t[9],fx(st.v,3))+r(T.t[10],fx(st.v/Math.max(st.m,1e-12),3))+r(T.t[11],f(c[0]),CP)+r(T.t[12],f(c[1]));}
+  $('tb').innerHTML=h;$('st').innerHTML=rb?'':T.needB;
+  const b=`isotope ${ISO[+$('iso').value][1]}, A = ${P.A} Bq, eff = ${P.ef}, d = ${P.d} cm, r = ${P.r} cm, B = ${P.B} 1/s, dt = ${P.dt} s\ngross: ${G.N} counts / ${G.t.toFixed(1)} s, ${G.w.length} windows; background: ${Bg.N} counts / ${Bg.t.toFixed(1)} s\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);}
+function click(n){if(!$('snd').checked||!n)return;if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();   // Geiger clicks (at most a few per frame)
+  for(let i=0;i<Math.min(n,4);i++){const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+Math.random()*0.015;o.type='square';o.frequency.value=1800+600*Math.random();g.gain.setValueAtTime(0.12,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.006);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+0.01);}}
+let lastT=performance.now(),acc=0;
+function loop(now){const dtr=Math.min((now-lastT)/1000,0.05);lastT=now;
+  if(dirty){dirty=false;setup();}
+  if(anim){const n=addTime(dtr*+$('sp').value);if(n){flash=1;click(+$('sp').value===1?n:Math.min(n,1));}acc+=dtr;if(acc>0.1){acc=0;full=true;}}
+  flash=Math.max(0,flash-dtr*8);draw1(dtr);if(full){full=false;draw2();draw3();table();}
+  requestAnimationFrame(loop);}
+$('go').textContent=T.go;
+$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;full=true;};
+$('rs').onclick=()=>{if(P.on)G=reg();else Bg=reg();full=true;};
+$('ra').onclick=()=>{G=reg();Bg=reg();full=true;};
+['A','ef','d','r'].forEach(id=>$(id).oninput=()=>{G=reg();dirty=true;full=true;});$('iso').onchange=()=>{G=reg();dirty=true;full=true;};
+$('B').oninput=$('td').oninput=()=>{G=reg();Bg=reg();dirty=true;full=true;};$('dt').onchange=()=>{const t=+$('dt').value;G=reg();Bg=reg();dirty=true;full=true;};
+$('on').onchange=()=>{dirty=true;full=true;};
+requestAnimationFrame(loop);
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
