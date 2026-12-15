@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscilatori cuplați și modurile proprii</title>
+<meta name="description" content="Lanț interactiv de până la cinci corpuri cuplate prin resorturi între doi pereți: tragi corpurile pentru pozițiile inițiale, urmărești în timp real deplasările și coordonatele normale și pornești sistemul pe oricare mod propriu.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/coupled-oscillators/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/coupled-oscillators/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/coupled-oscillators/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/coupled-oscillators/">
+<link rel="canonical" href="https://adrianradu.com/coupled-oscillators/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oscilatori cuplați și modurile proprii">
+<meta property="og:description" content="Lanț interactiv de până la cinci corpuri cuplate prin resorturi între doi pereți: tragi corpurile pentru pozițiile inițiale, urmărești în timp real deplasările și coordonatele normale și pornești sistemul pe oricare mod propriu.">
+<meta property="og:url" content="https://adrianradu.com/coupled-oscillators/ro.html">
+<meta property="og:image" content="https://adrianradu.com/coupled-oscillators/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:#073f3a;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#f1{aspect-ratio:16/5;touch-action:none}#f2{aspect-ratio:16/6}#f3{cursor:pointer}
+aside{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:0}label b{color:var(--ink);font-weight:600}
+.sub{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:34px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:6px}.row>*{flex:1}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px}button:hover{background:#22a06b}
+.fb{color:var(--sky);font-size:14px;margin:0}.st{font-size:14px;margin:0;color:var(--dim)}.st b{color:var(--ink)}
+.cap{font-size:14px;color:var(--dim);margin:4px 0 0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Oscilatori cuplați și modurile proprii</h1>
+<p>Până la cinci <span class="hl hw">corpuri</span> alunecă fără frecare pe o dreaptă, legate prin resorturi între ele și de doi pereți ficși. Tragi corpurile ca să fixezi <span class="hl hc">pozițiile inițiale</span>, apoi pornești mișcarea. Orice mișcare este o suprapunere de <span class="hl hb">moduri proprii</span>, în care toate corpurile oscilează cu aceeași frecvență; un clic pe un mod pornește sistemul pe el.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div><select id="pl" aria-label="Al doilea grafic"></select></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<p class="cap">Modurile proprii: forma, pulsația, perioada și partea din energia totală. Un clic pe un mod pornește sistemul pe el.</p>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="n">Numărul de corpuri N = <b id="nv"></b></label><input id="n" type="range" min="1" max="5" step="1" value="2"></div>
+<p class="sub">Masele</p><div class="g2" id="ms"></div>
+<p class="sub">Constantele elastice</p><div class="g2" id="ks"></div>
+<div class="row"><button id="go"></button><button id="rs">Resetează</button><select id="sp" aria-label="Viteza de redare"><option value="1">timp real</option><option value="0.5">× 0.5</option><option value="0.25">× 0.25</option></select></div>
+<p class="st" id="st"></p>
+<p class="st">Abaterea maximă față de soluția exactă (suprapunerea modurilor proprii): <b id="dv">0</b></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține parametrii curenți și pulsațiile proprii.</p>
+</aside>
+<div class="notes">
+<p>Modelul: N corpuri de mase m<sub>i</sub> între doi pereți, legate prin N + 1 resorturi ideale de constante k<sub>1</sub>, …, k<sub>N+1</sub> și lungime nedeformată L<sub>0</sub> = 0,5 m, astfel încât la echilibru toate resorturile sunt nedeformate (liniile punctate). Deplasările η<sub>i</sub> respectă m<sub>i</sub>η<sub>i</sub>″ = −k<sub>i</sub>(η<sub>i</sub> − η<sub>i−1</sub>) + k<sub>i+1</sub>(η<sub>i+1</sub> − η<sub>i</sub>), cu η<sub>0</sub> = η<sub>N+1</sub> = 0 la pereți. Corpurile pornesc din repaus; la tragere, fiecare resort rămâne de cel puțin 0,2 L<sub>0</sub>. Resorturile sunt desenate cu lungimea firului constantă, deci spirele se deschid când se întind; culoarea arată forța (roz întins, cyan comprimat), iar grosimea, rigiditatea.</p>
+<p>Calculul: metoda Verlet cu viteze (echivalentă cu recurența de ordinul doi η<sub>i</sub><sup>n+1</sup> = 2η<sub>i</sub><sup>n</sup> − η<sub>i</sub><sup>n−1</sup> + a<sub>i</sub><sup>n</sup>Δt<sup>2</sup>, cu pornire corectă), cu pași de 0,1 ms din timpul simulat. La fiecare moment rezultatul este comparat cu soluția exactă, scrisă ca suprapunere de moduri proprii; abaterea maximă apare în dreapta. Dacă două corpuri vecine se apropie la mai puțin de 5 cm, modelul liniar nu mai este valabil și simularea se oprește.</p>
+<p>Modurile proprii: matriceal, Mη″ = −Kη, cu M diagonală și K tridiagonală. Soluțiile η = U cos ωt cer KU = ω<sup>2</sup>MU, o problemă generalizată de valori proprii, rezolvată prin metoda Jacobi pentru matricea simetrică M<sup>−1/2</sup>KM<sup>−1/2</sup>. Coordonatele normale q = U<sup>T</sup>Mη decuplează ecuațiile, q<sub>n</sub>″ = −ω<sub>n</sub><sup>2</sup>q<sub>n</sub>: fiecare este un cosinus pur, iar energia fiecărui mod, ω<sub>n</sub><sup>2</sup>q<sub>n</sub><sup>2</sup>/2, rămâne constantă. Pornite pe un singur mod, corpurile oscilează în fază sau în opoziție de fază, cu o singură frecvență; altfel modurile dau bătăi. Pentru mase și resorturi egale, ω<sub>n</sub> = 2(k/m)<sup>1/2</sup> sin[nπ/(2N + 2)].</p>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "subj": "Părere: oscilatori cuplați", "com": "Comentarii", "t": "t (s)", "x": "x (m)", "mode": "Modul", "pl": ["Deplasările η(t)", "Coordonatele normale q(t)"], "yl": ["η (m)", "q (m·kg½)"], "hint": "Trage corpurile de-a lungul axei ca să fixezi pozițiile inițiale.", "col": "Oprită: două corpuri s-au apropiat la mai puțin de 5 cm și modelul liniar nu mai e valabil. Pornește sau Resetează reia."};
+const $=id=>document.getElementById(id),L0=0.5,MC=['#ffd166','#5ff5f0','#ff5c8a','#8be36b','#b69cff'],QC=['#ffffff','#ffa94d','#74c0fc','#f783ac','#c0eb75'];
+const M0=[0.35,0.15,0.25,0.3,0.2],K0=[10,5,7,8,6,9],SUB='₁₂₃₄₅₆';
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function num(x,p=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));return dec((x/10**e).toFixed(p-1))+' × 10'+String(e).replace(/./g,c=>SUP[c]);}
+$('sp').querySelectorAll('option').forEach(o=>o.textContent=dec(o.textContent));
+$('pl').innerHTML=T.pl.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+$('ms').innerHTML=M0.map((v,i)=>`<div><label for="m${i}">m${SUB[i]} = <b id="m${i}v"></b> kg</label><input id="m${i}" type="range" min="0.05" max="1" step="0.01" value="${v}"></div>`).join('');
+$('ks').innerHTML=K0.map((v,i)=>`<div><label for="k${i}">k${SUB[i]} = <b id="k${i}v"></b> N/m</label><input id="k${i}" type="range" min="1" max="20" step="0.5" value="${v}"></div>`).join('');
+
+function jacobi(A){                     // eigenvalues and orthonormal eigenvectors of a symmetric matrix
+  const n=A.length,V=A.map((r,i)=>r.map((_,j)=>+(i===j)));A=A.map(r=>r.slice());
+  for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]**2;if(off<1e-24)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(A[p][q]===0)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),tt=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(tt*tt+1),s=tt*c;
+      for(let r=0;r<n;r++){const a=A[r][p],b=A[r][q];A[r][p]=c*a-s*b;A[r][q]=s*a+c*b;}
+      for(let r=0;r<n;r++){const a=A[p][r],b=A[q][r];A[p][r]=c*a-s*b;A[q][r]=s*a+c*b;}
+      for(let r=0;r<n;r++){const a=V[r][p],b=V[r][q];V[r][p]=c*a-s*b;V[r][q]=s*a+c*b;}}}
+  return[A.map((r,i)=>r[i]),V];}
+
+let P,e0=[0.2,-0.2,0,0,0],x,v,a,t,hist,dmax,anim=false,done=false,last,dirty=true,drag=-1,hov=-1;
+const ext=(y,i)=>i<0||i>=P.N?0:y[i];   // displacement, 0 at the walls
+const acc=y=>y.map((_,i)=>(-P.k[i]*(y[i]-ext(y,i-1))+P.k[i+1]*(ext(y,i+1)-y[i]))/P.m[i]);
+const qn=y=>P.U.map(u=>u.reduce((s,ui,i)=>s+ui*P.m[i]*y[i],0));     // normal coordinates q = U^T M η
+const exact=t=>x.map((_,i)=>P.U.reduce((s,u,n)=>s+u[i]*P.q0[n]*Math.cos(P.w[n]*t),0));
+function setup(){
+  const N=+$('n').value,m=[],k=[];$('nv').textContent=N;
+  M0.forEach((_,i)=>{$('m'+i).parentNode.hidden=i>=N;$('m'+i+'v').textContent=dec((+$('m'+i).value).toFixed(2));if(i<N)m.push(+$('m'+i).value);});
+  K0.forEach((_,i)=>{$('k'+i).parentNode.hidden=i>N;$('k'+i+'v').textContent=dec((+$('k'+i).value).toFixed(1));if(i<=N)k.push(+$('k'+i).value);});
+  const A=m.map((_,i)=>m.map((_,j)=>(i===j?k[i]+k[i+1]:Math.abs(i-j)===1?-k[Math.max(i,j)]:0)/Math.sqrt(m[i]*m[j]))),[lam,W]=jacobi(A);
+  const id=lam.map((_,n)=>n).sort((p,q)=>lam[p]-lam[q]);
+  P={N,m,k,w:id.map(n=>Math.sqrt(lam[n])),U:id.map(n=>m.map((mi,i)=>W[i][n]/Math.sqrt(mi)))};   // U^T M U = I
+  P.S=P.U.map(u=>{const j=u.reduce((b,ui,i)=>Math.abs(ui)>Math.abs(u[b])+1e-12?i:b,0),s=u[j];return u.map(ui=>ui/s);});   // shapes, largest = +1
+  x=e0.slice(0,N);v=x.map(()=>0);t=0;P.q0=qn(x);a=acc(x);dmax=0;
+  P.E=P.q0.map((q,n)=>0.5*P.w[n]**2*q*q);P.Et=P.E.reduce((s,e)=>s+e,0);
+  P.yb=Math.max(1e-3,...x.map((_,i)=>P.U.reduce((s,u,n)=>s+Math.abs(u[i]*P.q0[n]),0)));P.qb=Math.max(1e-3,...P.q0.map(Math.abs));
+  P.win=4*2*Math.PI/P.w[0];hist=[[0,...x,...P.q0]];
+  $('f3').style.height=(N*62+10)+'px';$('dv').textContent='0 m';
+  const b=`N = ${N}, m = [${m}] kg, k = [${k}] N/m, eta0 = [${x.map(e=>e.toFixed(3))}] m\nomega = [${P.w.map(w=>w.toFixed(4))}] rad/s\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);}
+
+const cs=[[$('c1'),$('f1')],[$('c2'),$('f2')],[$('c3'),$('f3')]].map(([c,f])=>({c,f,x:c.getContext('2d'),W:0,H:0}));
+function size(){const d=devicePixelRatio||1;cs.forEach(o=>{const b=o.f.getBoundingClientRect();o.c.width=b.width*d;o.c.height=b.height*d;o.x.setTransform(d,0,0,d,0,0);o.W=b.width;o.H=b.height;});dirty=true;}
+const ro=new ResizeObserver(size);cs.forEach(o=>ro.observe(o.f));
+function step(span){const e=10**Math.floor(Math.log10(span/5)),m=span/5/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
+function grid(cx,W,H,m,X,Y,x0,x1,y0,y1,xl,yl){
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let v=Math.ceil(x0/sx-1e-9)*sx;v<=x1+1e-9;v+=sx){cx.beginPath();cx.moveTo(X(v),m.t);cx.lineTo(X(v),H-m.b);cx.stroke();cx.fillText(dec(+(Math.abs(v)<sx*1e-6?0:v).toPrecision(6)+''),X(v),H-m.b+16);}
+  cx.textAlign='right';for(let v=Math.ceil(y0/sy-1e-9)*sy;v<=y1+1e-9;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(dec(+(Math.abs(v)<sy*1e-6?0:v).toPrecision(6)+''),m.l-6,Y(v)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);}
+function mix(c,f){const a=[191,227,218],b=c,s=Math.min(1,f);return `rgb(${a.map((u,i)=>Math.round(u+(b[i]-u)*s))})`;}
+function spring(cx,xa,xb,y,kp,len,F,Fs,lw){       // coil with constant wire length; pink when stretched, cyan when compressed
+  const n=9,s=2*L0/(2*n),d=len/(2*n),h=Math.sqrt(Math.max(s*s-d*d,0))/2*kp;
+  cx.strokeStyle=mix(F>0?[255,92,138]:[95,245,240],Math.abs(F)/Fs);cx.lineWidth=lw;cx.lineJoin='round';cx.beginPath();cx.moveTo(xa,y);
+  const e=6,dx=(xb-xa-2*e)/(2*n);cx.lineTo(xa+e,y);for(let i=0;i<2*n;i++)cx.lineTo(xa+e+(i+0.5)*dx,y+(i%2?h:-h));cx.lineTo(xb-e,y);cx.lineTo(xb,y);cx.stroke();}
+
+let fr;
+function draw1(){
+  const o=cs[0],cx=o.x,W=o.W,H=o.H,m={l:18,r:18,t:10,b:28},Lt=(P.N+1)*L0;cx.clearRect(0,0,W,H);
+  const kp=(W-m.l-m.r)/(Lt+0.16),X=u=>m.l+(u+0.08)*kp,yc=(H-m.b+m.t)/2;fr={kp,X,yc};
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.fillStyle='#bfe3da';cx.strokeStyle='#2a8f80';cx.textAlign='center';
+  for(let u=0;u<=Lt+1e-9;u+=0.25){cx.beginPath();cx.moveTo(X(u),H-m.b);cx.lineTo(X(u),H-m.b+(Math.abs(u/L0-Math.round(u/L0))<1e-9?6:3));cx.stroke();if(Math.abs(u/L0-Math.round(u/L0))<1e-9)cx.fillText(dec(u+''),X(u),H-m.b+18);}
+  cx.beginPath();cx.moveTo(X(0),H-m.b);cx.lineTo(X(Lt),H-m.b);cx.stroke();cx.textAlign='right';cx.fillText(T.x,W-m.r,H-m.b-6);
+  for(const u of[0,Lt]){const s=u?1:-1;cx.fillStyle='#2a8f80';cx.fillRect(X(u)+(s>0?0:-10),yc-42,10,84);cx.strokeStyle='#bfe3da';cx.lineWidth=1;
+    for(let j=-42;j<42;j+=10){cx.beginPath();cx.moveTo(X(u)+s*10,yc+j);cx.lineTo(X(u),yc+j+10);cx.stroke();}}
+  cx.setLineDash([3,4]);cx.strokeStyle='#2a8f80';for(let i=1;i<=P.N;i++){cx.beginPath();cx.moveTo(X(i*L0),yc-36);cx.lineTo(X(i*L0),yc+36);cx.stroke();}cx.setLineDash([]);
+  const pos=i=>i<0?0:i>=P.N?Lt:(i+1)*L0+x[i],rb=i=>8+10*Math.cbrt(P.m[i]),Fs=Math.max(...P.k)*0.2;
+  for(let j=0;j<=P.N;j++){const xa=pos(j-1),xb=pos(j),len=xb-xa;spring(cx,X(xa)+(j?rb(j-1):0),X(xb)-(j<P.N?rb(j):0),yc,kp,len,P.k[j]*(len-L0),Fs,1.2+P.k[j]/8);}
+  for(let i=0;i<P.N;i++){cx.fillStyle=MC[i];cx.beginPath();cx.arc(X(pos(i)),yc,rb(i),0,7);cx.fill();if(i===hov||i===drag){cx.strokeStyle='#ffffff';cx.lineWidth=2;cx.stroke();}
+    cx.fillStyle='#073f3a';cx.font='600 12px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText(i+1,X(pos(i)),yc+4);}
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#ffffff';cx.textAlign='right';cx.fillText(`t = ${dec(t.toFixed(2))} s`,W-m.r-14,m.t+16);}
+function draw2(){
+  const o=cs[1],cx=o.x,W=o.W,H=o.H,m={l:56,r:14,t:12,b:30},p=+$('pl').value;cx.clearRect(0,0,W,H);
+  const ta=Math.max(0,t-P.win),yb=1.1*(p?P.qb:P.yb),X=s=>m.l+(s-ta)/P.win*(W-m.l-m.r),Y=u=>m.t+(yb-u)/(2*yb)*(H-m.t-m.b);
+  grid(cx,W,H,m,X,Y,ta,ta+P.win,-yb,yb,T.t,T.yl[p]);
+  cx.strokeStyle='#bfe3da';cx.beginPath();cx.moveTo(m.l,Y(0));cx.lineTo(W-m.r,Y(0));cx.stroke();
+  cx.save();cx.beginPath();cx.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);cx.clip();
+  for(let j=0;j<P.N;j++){cx.strokeStyle=(p?QC:MC)[j];cx.lineWidth=1.8;cx.beginPath();const c=1+j+(p?P.N:0);hist.forEach((h,i)=>i?cx.lineTo(X(h[0]),Y(h[c])):cx.moveTo(X(h[0]),Y(h[c])));cx.stroke();}
+  cx.restore();cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign='left';
+  for(let j=0;j<P.N;j++){cx.fillStyle=(p?QC:MC)[j];cx.fillText((p?'q':'η')+SUB[j],m.l+120+j*34,m.t+14);}}
+function draw3(now){                     // the normal modes, each oscillating at its own frequency
+  const o=cs[2],cx=o.x,W=o.W,H=o.H,tau=now/1000;cx.clearRect(0,0,W,H);const xl=Math.min(250,W*0.42),x0=xl+10,x1=W-14,kp=(x1-x0)/((P.N+1)*L0);
+  for(let n=0;n<P.N;n++){const y=10+n*62,yc=y+28,c=QC[n],sh=P.Et>0?P.E[n]/P.Et:0;
+    if(n===hov-10){cx.fillStyle='rgba(255,255,255,0.06)';cx.fillRect(4,y-4,W-8,60);}
+    cx.font='600 14px "Hanken Grotesk",sans-serif';cx.fillStyle=c;cx.textAlign='left';cx.fillText(`${T.mode} ${n+1}`,12,y+12);
+    cx.font='13px "Hanken Grotesk",sans-serif';cx.fillText(`ω = ${dec(P.w[n].toFixed(3))} rad/s, T = ${dec((2*Math.PI/P.w[n]).toFixed(3))} s`,12,y+30);
+    cx.fillStyle='#2a8f80';cx.fillRect(12,y+38,110,8);cx.fillStyle=c;cx.fillRect(12,y+38,110*sh,8);cx.fillStyle='#bfe3da';cx.fillText(`E: ${dec((100*sh).toFixed(1))} %`,130,y+46);
+    cx.strokeStyle='#2a8f80';cx.lineWidth=1;cx.beginPath();cx.moveTo(x0,yc-16);cx.lineTo(x0,yc+16);cx.moveTo(x1,yc-16);cx.lineTo(x1,yc+16);cx.stroke();
+    const px=i=>i<0?x0:i>=P.N?x1:x0+((i+1)*L0+0.35*L0*P.S[n][i]*Math.cos(P.w[n]*tau))*kp;
+    cx.strokeStyle='#bfe3da';cx.beginPath();for(let i=-1;i<=P.N;i++)i<0?cx.moveTo(px(i),yc):cx.lineTo(px(i),yc);cx.stroke();
+    for(let i=0;i<P.N;i++){cx.fillStyle=MC[i];cx.beginPath();cx.arc(px(i),yc,4+5*Math.cbrt(P.m[i]),0,7);cx.fill();}}}
+
+function status(s,col){$('st').innerHTML=s;$('st').style.color=col||'';}
+function loop(now){
+  if(dirty){dirty=false;setup();draw1();draw2();if(!done)status(T.hint);}
+  if(anim){const d=Math.min((now-last)/1000,0.05)*+$('sp').value;last=now;const n=Math.ceil(d/1e-4),h=d/n;
+    for(let s=0;s<n;s++){v=v.map((u,i)=>u+h/2*a[i]);x=x.map((u,i)=>u+h*v[i]);a=acc(x);v=v.map((u,i)=>u+h/2*a[i]);}   // velocity Verlet
+    t+=d;const ex=exact(t);dmax=Math.max(dmax,...x.map((u,i)=>Math.abs(u-ex[i])));$('dv').textContent=num(dmax)+' m';
+    hist.push([t,...x,...qn(x)]);while(hist.length>2&&hist[1][0]<t-P.win)hist.shift();draw1();draw2();
+    const Lmin=Math.min(...x.map((_,j)=>j).concat(P.N).map(j=>L0+ext(x,j)-ext(x,j-1)));
+    if(Lmin<0.05){anim=false;done=true;$('go').textContent=T.go;status(T.col,'#ff5c8a');}}
+  draw3(now);requestAnimationFrame(loop);}
+const reset=()=>{anim=false;done=false;$('go').textContent=T.go;dirty=true;};
+$('go').textContent=T.go;$('rs').onclick=reset;
+$('go').onclick=()=>{if(anim){anim=false;$('go').textContent=T.go;return;}if(done)reset();anim=true;last=performance.now();$('go').textContent=T.stop;};
+['n',...M0.map((_,i)=>'m'+i),...K0.map((_,i)=>'k'+i)].forEach(id=>$(id).oninput=reset);
+$('pl').onchange=()=>{if(!anim)draw2();};
+const c1=$('c1'),c3=$('c3'),mx=(c,e)=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top];};
+const hit=e=>{const[px,py]=mx(c1,e);let j=-1;for(let i=0;i<P.N;i++)if(Math.hypot(fr.X((i+1)*L0+x[i])-px,fr.yc-py)<10+10*Math.cbrt(P.m[i]))j=i;return j;};
+c1.onpointerdown=e=>{if(!fr)return;const j=hit(e);if(j<0)return;reset();setup();drag=j;c1.setPointerCapture(e.pointerId);};
+c1.onpointermove=e=>{if(!fr)return;if(drag<0){const j=anim?-1:hit(e);if(j!==hov){hov=j;c1.style.cursor=j<0?'':'ew-resize';if(!anim)draw1();}return;}
+  const i=drag,u=(mx(c1,e)[0]-fr.X(0))/fr.kp-(i+1)*L0,lo=Math.max(-0.4*L0,ext(e0,i-1)-0.8*L0),hi=Math.min(0.4*L0,ext(e0,i+1)+0.8*L0);   // keep each spring ≥ 0.2 L0
+  e0[i]=Math.round(Math.min(hi,Math.max(lo,u))*200)/200;dirty=true;};
+c1.onpointerup=c1.onpointercancel=()=>{drag=-1;dirty=true;};
+const mrow=e=>{const y=mx(c3,e)[1],n=Math.floor((y-6)/62);return n>=0&&n<P.N?n:-1;};
+c3.onpointermove=e=>{hov=mrow(e)+10;if(hov<10)hov=-1;};c3.onpointerleave=()=>{hov=-1;};
+c3.onclick=e=>{const n=mrow(e);if(n<0)return;P.S[n].forEach((s,i)=>e0[i]=0.3*L0*s);reset();};
+size();requestAnimationFrame(loop);
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
