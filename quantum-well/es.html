@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estados ligados en un pozo cuántico unidimensional</title>
+<meta name="description" content="Resolución interactiva por diferencias finitas de los estados ligados de un electrón en un pozo cuántico unidimensional modelado con el ratón: niveles de energía, funciones de onda normalizadas, elementos de matriz dipolares y fuerzas de oscilador.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/quantum-well/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/quantum-well/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/quantum-well/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/quantum-well/">
+<link rel="canonical" href="https://adrianradu.com/quantum-well/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estados ligados en un pozo cuántico unidimensional">
+<meta property="og:description" content="Resolución interactiva por diferencias finitas de los estados ligados de un electrón en un pozo cuántico unidimensional modelado con el ratón: niveles de energía, funciones de onda normalizadas, elementos de matriz dipolares y fuerzas de oscilador.">
+<meta property="og:url" content="https://adrianradu.com/quantum-well/es.html">
+<meta property="og:image" content="https://adrianradu.com/quantum-well/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:8px;grid-column:1;grid-row:1}
+.fig{position:relative;height:clamp(460px,74vh,660px);background:#073f3a;border-radius:10px;touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1/3}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+th{font-weight:600;text-align:right;padding:5px 2px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 2px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:0}label b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:34px;margin:0}input:disabled{opacity:.35}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px}button:hover{background:#22a06b}
+.st{font-size:14px;margin:0;color:var(--dim)}.st b{color:var(--ink)}#warn{color:var(--gold)}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.cap{font-size:13px;color:var(--dim);margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+.notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
+.m3 label{font-size:12px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}.fig{height:420px}}
+</style></head><body>
+<header><nav class="nv"><a href="../es.html">← Inicio</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Estados ligados de un pozo cuántico modelado a mano</h1>
+<p>Elige un <span class="hl hw">pozo cuántico</span>, fija la anchura, la masa efectiva y las dos barreras, y arrastra la cadena de cuentas hacia arriba o hacia abajo para dar forma al fondo del pozo. Los <span class="hl hc">estados ligados</span> se recalculan por diferencias finitas en cada movimiento: cada nivel se dibuja a su energía junto con su función de onda, y la tabla da los <span class="hl hb">elementos de matriz</span> de las transiciones de cada nivel excitado al nivel fundamental.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="fig"><canvas id="cv"></canvas></div>
+<p class="cap">Líneas discontinuas: los niveles de energía E<sub>n</sub>; curvas: las funciones de onda normalizadas ψ<sub>n</sub>(x) (o |ψ<sub>n</sub>|<sup>2</sup>), a una escala común, con su cero en E<sub>n</sub>. Arrastra dentro del pozo para modelarlo.</p>
+</div>
+<aside>
+<div><label for="pre">Empezar con</label><select id="pre"></select></div>
+<div><label for="L">L = <b id="Lv"></b> nm</label><input id="L" type="range" min="1" max="30" step="0.5" value="10"></div>
+<div><label for="mm">Masa efectiva</label><select id="mm"><option value="0">elegida por separado (izquierda, pozo, derecha)</option><option value="1">a partir del potencial local, AlₓGa₁₋ₓAs</option></select></div>
+<div class="row m3"><div><label for="mL">m*<sub>L</sub> = <b id="mLv"></b> m<sub>0</sub></label><input id="mL" type="range" min="0.02" max="1" step="0.001" value="0.067"></div>
+<div><label for="ms">m*<sub>w</sub> = <b id="msv"></b> m<sub>0</sub></label><input id="ms" type="range" min="0.02" max="1" step="0.001" value="0.067"></div>
+<div><label for="mR">m*<sub>R</sub> = <b id="mRv"></b> m<sub>0</sub></label><input id="mR" type="range" min="0.02" max="1" step="0.001" value="0.067"></div></div>
+<div class="row"><div><label for="VL">V<sub>L</sub> = <b id="VLv"></b> meV</label><input id="VL" type="range" min="10" max="1000" step="5" value="300"></div>
+<div><label for="VR">V<sub>R</sub> = <b id="VRv"></b> meV</label><input id="VR" type="range" min="10" max="1000" step="5" value="300"></div></div>
+<div><label for="bw">Grosor de las barreras B = <b id="bwv"></b> nm</label><input id="bw" type="range" min="0.5" max="60" step="0.5" value="25"></div>
+<div class="row"><div><label for="bl">Extremo izquierdo</label><select id="bl"><option value="0">Dirichlet ψ = 0</option><option value="1">Neumann ψ′ = 0</option></select></div>
+<div><label for="br">Extremo derecho</label><select id="br"><option value="0">Dirichlet ψ = 0</option><option value="1">Neumann ψ′ = 0</option></select></div></div>
+<div><label for="sig">Anchura de la zona desplazada por el cursor: <b id="sigv"></b> L</label><input id="sig" type="range" min="0.02" max="0.4" step="0.01" value="0.12"></div>
+<div class="row"><button id="undo">Deshacer</button><button id="reset">Reiniciar</button><select id="sh" aria-label="Mostrar"><option value="0">ψ</option><option value="1">|ψ|²</option></select></div>
+<table><thead><tr><th>n</th><th>E<sub>n</sub> (meV)</th><th>P<sub>in</sub> (%)</th><th>E<sub>n</sub> − E<sub>1</sub> (meV)</th><th>λ (µm)</th><th>⟨1|x|n⟩ (nm)</th><th>f<sub>1n</sub></th></tr></thead><tbody id="tb"></tbody></table>
+<p class="st" id="sum"></p>
+<p class="st" id="warn"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye el pozo y los resultados actuales.</p>
+</aside>
+<div class="notes">
+<p>Modelo: un electrón de masa efectiva m*<sub>w</sub> en el pozo y m*<sub>L</sub>, m*<sub>R</sub> en las barreras izquierda y derecha (u, opcionalmente, una masa que sigue al potencial local, véase más abajo) cumple la ecuación de Schrödinger unidimensional en la forma de BenDaniel–Duke, −(ħ<sup>2</sup>/2) d/dx[(1/m*) dψ/dx] + V(x)ψ = Eψ, de modo que ψ y ψ′/m* son continuas en las paredes, con V = V<sub>L</sub> para x &lt; −L/2, V = V<sub>R</sub> para x &gt; L/2 y, dentro del pozo, el perfil dibujado con el ratón, entre 0 y la barrera más alta. Los estados ligados son los de E inferior a la barrera más baja, min(V<sub>L</sub>, V<sub>R</sub>): por encima de ella el electrón puede escapar hacia ese lado. Las formas predefinidas se escalan a la barrera más baja; m* = 0,067 m<sub>0</sub> corresponde a los electrones en GaAs (en barreras de Al<sub>0,3</sub>Ga<sub>0,7</sub>As, unos 0,092 m<sub>0</sub>).</p>
+<p>Masa a partir del potencial: en una heteroestructura de Al<sub>x</sub>Ga<sub>1−x</sub>As tanto el borde de banda como la masa efectiva dependen de la fracción local de aluminio x, así que están ligados entre sí. Para x ≤ 0,45 (banda prohibida directa), ΔE<sub>g</sub> ≈ 1247x meV, de los cuales cerca del 60 % en la banda de conducción, V ≈ 748x meV, y m* ≈ (0,067 + 0,083x)m<sub>0</sub>; eliminando x se obtiene m*(V) ≈ [0,067 + 0,083 V/(748 meV)]m<sub>0</sub>, es decir, unos 1,1 × 10<sup>−4</sup> m<sub>0</sub> por meV, desde 0,067 m<sub>0</sub> en el fondo de un pozo de GaAs hasta unos 0,10 m<sub>0</sub> a 300 meV. Con esta opción el perfil dibujado en el pozo se interpreta como una composición gradual x(z), la masa sigue al potencial en todas partes y los tres controles de masa se desactivan; f<sub>1n</sub> usa la masa del fondo del pozo.</p>
+<details><summary>Diferencias finitas</summary><p>En [−L/2 − B, L/2 + B], con el grosor de las barreras B elegido con el control deslizante, el término cinético se sustituye por −(ħ<sup>2</sup>/2h<sup>2</sup>)[(ψ<sub>k+1</sub> − ψ<sub>k</sub>)/m*<sub>k+1/2</sub> − (ψ<sub>k</sub> − ψ<sub>k−1</sub>)/m*<sub>k−1/2</sub>], con las masas en los puntos medios entre nodos (para la masa que sigue al potencial, calculadas a partir de la media de V en los dos nodos vecinos), con el paso h = L/376 (mayor si el dominio superara unos 8000 nodos) y las paredes x = ±L/2 exactamente en nodos (donde V es la media de los dos lados); el hamiltoniano se convierte en una matriz tridiagonal simétrica. Sus valores propios se obtienen por bisección con sucesiones de Sturm (el número de pivotes negativos de H − λ cuenta los valores propios por debajo de λ) y los vectores propios por iteración inversa con el algoritmo de Thomas, ortogonalizados por Gram–Schmidt (necesario para los niveles casi degenerados de los pozos dobles) y normalizados de modo que Σ|ψ<sub>k</sub>|<sup>2</sup>h = 1. En cada extremo del dominio se elige de forma independiente una condición de Dirichlet (ψ = 0) o de Neumann (ψ′ = 0, con un nodo ficticio igual al último nodo); un estado ligado decae exponencialmente en las barreras, como e<sup>−κ|x|</sup> con κ = [2m*<sub>b</sub>(V − E)]<sup>1/2</sup>/ħ (m*<sub>b</sub> la masa en la barrera), así que para barreras gruesas (κB ≫ 1) las energías no dependen visiblemente de esta elección; para barreras delgadas el electrón siente los extremos del dominio, y la condición de Neumann baja los niveles respecto a Dirichlet, primero los cercanos a la cima de la barrera. Con barreras delgadas el modelo describe un sistema finito (un pozo dentro de una caja mayor), no un pozo aislado. El error es del orden de h<sup>2</sup>: para el pozo rectangular inicial (L = 10 nm, 300 meV) los tres niveles coinciden con la solución analítica, 34,21, 132,59 y 271,50 meV, con una desviación inferior a 0,001 meV; con m*<sub>L</sub> = m*<sub>R</sub> = 0,092 m<sub>0</sub> da 32,00, 126,32 y 267,62 meV, y con la masa que sigue al potencial 31,39, 124,63 y 266,57 meV, como las soluciones analíticas de BenDaniel–Duke.</p></details>
+<p>Tabla: P<sub>in</sub> es la probabilidad de encontrar el electrón dentro del pozo, ∫|ψ<sub>n</sub>|<sup>2</sup>dx en [−L/2, L/2]; el resto es la penetración en las barreras, que crece hacia la cima del pozo. Transiciones: para luz polarizada según x, el elemento de matriz dipolar es ⟨1|x|n⟩ = ∫ψ<sub>1</sub> x ψ<sub>n</sub> dx y la fuerza de oscilador f<sub>1n</sub> = (2m*/ħ<sup>2</sup>)(E<sub>n</sub> − E<sub>1</sub>)|⟨1|x|n⟩|<sup>2</sup>, con la longitud de onda λ = hc/(E<sub>n</sub> − E<sub>1</sub>); f<sub>1n</sub> se calcula con la masa del pozo. En un pozo simétrico los estados alternan de paridad, así que las transiciones a los niveles impares (1 → 3, 1 → 5, …) están prohibidas; un pozo asimétrico, barreras desiguales o masas desiguales en las barreras eliminan esta regla. Según la regla de suma de Thomas–Reiche–Kuhn, las fuerzas de oscilador suman 1 sobre todos los estados finales, incluido el continuo (exactamente para masa constante; con masa dependiente de la posición la suma se aparta ligeramente de 1); la suma sobre los estados ligados aparece bajo la tabla.</p>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "xl": "x (nm)", "yl": "V, E (meV)", "subj": "Comentarios: pozo cuántico", "com": "Comentarios", "pre": ["Rectangular", "Parabólico", "Triangular", "Semiparabólico", "Semitriangular", "Rampa (trapezoidal)", "Escalón rectangular", "Escalón parabólico", "Escalón triangular", "Parabólico invertido", "Triangular invertido", "Aleatorio"], "sum": "Σ f<sub>1n</sub> sobre los estados ligados: <b>#1</b> (regla de suma: 1 con todos los estados).", "w3": "Por encima de V = 337 meV (x &gt; 0,45) el AlGaAs pasa a tener banda prohibida indirecta y la relación m*(V) deja de ser válida; se extrapola linealmente.", "w4": "Algunos niveles son prácticamente degenerados (pozos separados por una barrera gruesa): el desdoblamiento por efecto túnel queda por debajo de la precisión numérica y cada uno de esos estados está localizado en un solo pozo.", "w0": "No hay ningún estado ligado: sube las barreras o ensancha el pozo.", "w1": "Hay #1 estados ligados; solo se muestran los 12 más bajos.", "w2": "Al menos un estado llega a los extremos del dominio: su energía depende del grosor de las barreras y de las condiciones en los extremos."};
+const $=id=>document.getElementById(id),A0=38.09982,NB=81,NMAX=12;let NG;   // ħ²/(2m0) in meV·nm²
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+const COL=n=>`hsl(${(180+38*n)%360},90%,68%)`;
+$('pre').innerHTML=T.pre.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+function pchip(xn,yn,xq){                      // shape-preserving cubic Hermite interpolation
+  const n=xn.length,h=[],dl=[],d=new Array(n).fill(0);
+  for(let k=0;k<n-1;k++){h[k]=xn[k+1]-xn[k];dl[k]=(yn[k+1]-yn[k])/h[k];}
+  for(let k=1;k<n-1;k++){if(dl[k-1]*dl[k]>0){const w1=2*h[k]+h[k-1],w2=h[k]+2*h[k-1];d[k]=(w1+w2)/(w1/dl[k-1]+w2/dl[k]);}}
+  const end=(h0,h1,d0,d1)=>{let s=((2*h0+h1)*d0-h0*d1)/(h0+h1);if(Math.sign(s)!==Math.sign(d0))s=0;else if(Math.sign(d0)!==Math.sign(d1)&&Math.abs(s)>Math.abs(3*d0))s=3*d0;return s;};
+  d[0]=end(h[0],h[1],dl[0],dl[1]);d[n-1]=end(h[n-2],h[n-3],dl[n-2],dl[n-3]);
+  return xq.map(x=>{let k=0;while(k<n-2&&x>xn[k+1])k++;const t=(x-xn[k])/h[k],hk=h[k],t2=t*t,t3=t2*t;
+    return(2*t3-3*t2+1)*yn[k]+(t3-2*t2+t)*hk*d[k]+(-2*t3+3*t2)*yn[k+1]+(t3-t2)*hk*d[k+1];});}
+const un=Array.from({length:NB},(_,i)=>-1+2*i/(NB-1));       // bead positions, in units of L/2
+let bv=un.map(()=>0),undo=[],P,res,hover=null,dirty=true;
+const cap=()=>Math.max(+$('VL').value,+$('VR').value);
+function load(){                         // preset shapes, scaled to the lower barrier
+  const k=+$('pre').value,Vb=Math.min(+$('VL').value,+$('VR').value);
+  const F=[u=>0,u=>u*u,u=>Math.abs(u),u=>((u+1)/2)**2,u=>(u+1)/2,u=>Math.max(0,2*Math.abs(u)-1),u=>u>0?0.5:0,u=>u>0?0.3+0.7*u*u:0,u=>u>0?0.3+0.7*u:0,
+    u=>0.7*(1-u*u),u=>0.7*(1-Math.abs(u))][k];                    // relative to the lower barrier; the last entry of the list is random
+  if(F)bv=un.map(u=>Vb*F(u));
+  else{const m=5+Math.floor(Math.random()*6),x=Array.from({length:m},(_,i)=>-1+2*i/(m-1)),y=x.map(()=>0.7*Vb*Math.random());bv=pchip(x,y,un);}
+  bv=bv.map(v=>Math.min(cap(),Math.max(0,v)));undo=[];dirty=true;}
+
+function solve(){                       // h = L/M (walls on nodes), M ≤ 376, at most ~8000 nodes; barriers of thickness B
+  const g=id=>+$(id).value,L=g('L'),dep=g('mm'),ms=g('ms'),mL=g('mL'),mR=g('mR'),VL=g('VL'),VR=g('VR'),M=Math.max(40,Math.min(376,Math.floor(8000*L/(L+2*g('bw'))))),h=L/M,nB=Math.max(1,Math.round(g('bw')/h)),B=nB*h,x0=-L/2-B;NG=M+2*nB-1;
+  const x=new Float64Array(NG),V=new Float64Array(NG),inner=[];
+  for(let k=0;k<NG;k++){x[k]=x0+(k+1)*h;if(Math.abs(x[k])<=L/2*(1+1e-9))inner.push(k);}
+  const vi=pchip(un,bv,inner.map(k=>2*x[k]/L));
+  for(let k=0;k<NG;k++)V[k]=x[k]<-L/2?VL:x[k]>L/2?VR:0;inner.forEach((k,j)=>V[k]=Math.min(cap(),Math.max(0,vi[j])));
+  const kl=inner[0],kr=inner[inner.length-1];V[kl]=(V[kl]+VL)/2;V[kr]=(V[kr]+VR)/2;   // the walls x = ±L/2 fall on nodes (h = L/376): average of the two sides
+  const mV=v=>0.067+0.083*v/748;      // AlxGa1-xAs: x = V/748 meV (60 % of ΔEg = 1247x meV), m* = 0.067 + 0.083x
+  let vw=Infinity;inner.forEach(k=>vw=Math.min(vw,V[k]));const a=A0/(dep?mV(vw):ms);   // mass used for f: in the well (at its bottom)
+  const ih=new Float64Array(NG+1);for(let k=0;k<=NG;k++){const xm=x0+(k+0.5)*h;ih[k]=A0/((dep?mV((V[Math.max(k-1,0)]+V[Math.min(k,NG-1)])/2):xm<-L/2?mL:xm>L/2?mR:ms)*h*h);}   // ħ²/(2m*h²) at the half points (BenDaniel–Duke)
+  const nl=g('bl'),nr=g('br'),o=k=>-ih[k+1],D=new Float64Array(NG);   // o(k): element between nodes k and k+1
+  for(let k=0;k<NG;k++)D[k]=(k===0&&nl?0:ih[k])+(k===NG-1&&nr?0:ih[k+1])+V[k];   // Neumann end: ghost node equal to the last node
+  const dg=k=>D[k];
+  const cnt=l=>{let c=0,q=1;for(let k=0;k<NG;k++){q=dg(k)-l-(k?o(k-1)**2/q:0);if(q===0)q=-1e-300;if(q<0)c++;}return c;};   // Sturm sequence
+  const Vb=Math.min(VL,VR),nb=cnt(Vb),n=Math.min(nb,NMAX),E=[],psi=[];
+  let vmin=Infinity;for(let k=0;k<NG;k++)vmin=Math.min(vmin,V[k]);
+  for(let m=1;m<=n;m++){let lo=vmin,hi=Vb;for(let it=0;it<60;it++){const md=(lo+hi)/2;if(cnt(md)>=m)hi=md;else lo=md;}E.push((lo+hi)/2);}
+  E.forEach(e=>{let y=new Float64Array(NG).fill(1);const s=e-1e-9*Math.max(1,Math.abs(e));     // inverse iteration, Thomas algorithm
+    for(let it=0;it<3;it++){const c=new Float64Array(NG),d=new Float64Array(NG);let b=dg(0)-s;c[0]=o(0)/b;d[0]=y[0]/b;
+      for(let k=1;k<NG;k++){b=dg(k)-s-o(k-1)*c[k-1];c[k]=o(k)/b;d[k]=(y[k]-o(k-1)*d[k-1])/b;}
+      const z=new Float64Array(NG);z[NG-1]=d[NG-1];for(let k=NG-2;k>=0;k--)z[k]=d[k]-c[k]*z[k+1];
+      for(const q of psi){let s=0;for(let k=0;k<NG;k++)s+=q[k]*z[k];s*=h;for(let k=0;k<NG;k++)z[k]-=s*q[k];}   // Gram–Schmidt: keeps (quasi)degenerate states orthogonal
+      let nm=0;for(let k=0;k<NG;k++)nm+=z[k]*z[k];nm=Math.sqrt(nm*h);for(let k=0;k<NG;k++)z[k]/=nm;y=z;}
+    let mx=0;for(let k=0;k<NG;k++)mx=Math.max(mx,Math.abs(y[k]));let k0=0;while(Math.abs(y[k0])<0.5*mx)k0++;if(y[k0]<0)for(let k=0;k<NG;k++)y[k]=-y[k];   // first lobe positive
+    psi.push(y);});
+  const pin=psi.map(p=>{let s=0;inner.forEach((k,j)=>s+=(j&&j<inner.length-1?1:0.5)*p[k]*p[k]);return s*h;});   // probability inside the well
+  const z=psi.map(p=>{let s=0;for(let k=0;k<NG;k++)s+=psi[0][k]*x[k]*p[k];return s*h;});
+  const f=E.map((e,i)=>(e-E[0])*z[i]*z[i]/a);                       // oscillator strengths (2m*/ħ²)(En−E1)|z1n|²
+  const edge=psi.map(p=>{let m=0;for(let k=0;k<NG;k++)m=Math.max(m,Math.abs(p[k]));return Math.max(Math.abs(p[0]),Math.abs(p[NG-1]))/m;});
+  P={L,ms,mL,mR,VL,VR,a,B,x,V,h,dep};res={E,psi,z,f,nb,edge,pin};}
+
+const cv=$('cv'),fig=$('fig'),cx=cv.getContext('2d');let W=0,H=0;const m={l:56,r:52,t:14,b:32};
+const VW=()=>P.L/2+Math.min(P.B,P.L),X=u=>m.l+(u/(2*VW())+0.5)*(W-m.l-m.r),Xi=p=>((p-m.l)/(W-m.l-m.r)-0.5)*2*VW();   // view: the well and at most L of each barrier
+let Y,Yi;
+function size(){const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);dirty=true;}
+new ResizeObserver(size).observe(fig);
+function step(span){const e=10**Math.floor(Math.log10(span/5)),mm=span/5/e;return e*(mm<1.5?1:mm<3.5?2:mm<7.5?5:10);}
+function draw(){
+  cx.clearRect(0,0,W,H);const top=1.12*cap();Y=v=>H-m.b-v/top*(H-m.t-m.b);Yi=p=>(H-m.b-p)/(H-m.t-m.b)*top;
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const x0=-VW(),x1=-x0,sx=step(x1-x0),sy=step(top);cx.textAlign='center';
+  for(let u=Math.ceil(x0/sx)*sx;u<=x1+1e-9;u+=sx){cx.beginPath();cx.moveTo(X(u),m.t);cx.lineTo(X(u),H-m.b);cx.stroke();cx.fillText(dec(+u.toPrecision(6)+''),X(u),H-m.b+16);}
+  cx.textAlign='right';for(let v=0;v<=top+1e-9;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(dec(+v.toPrecision(6)+''),m.l-6,Y(v)+4);}
+  cx.fillText(T.xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(T.yl,m.l+6,m.t+14);
+  if(hover!==null){const s=+$('sig').value*P.L/2,gr=cx.createLinearGradient(X(hover-2*s),0,X(hover+2*s),0);
+    gr.addColorStop(0,'rgba(95,245,240,0)');gr.addColorStop(0.5,'rgba(95,245,240,0.13)');gr.addColorStop(1,'rgba(95,245,240,0)');cx.fillStyle=gr;cx.fillRect(X(hover-2*s),m.t,X(hover+2*s)-X(hover-2*s),H-m.t-m.b);}
+  cx.save();cx.beginPath();cx.rect(m.l,0,W-m.l-m.r,H);cx.clip();
+  const path=()=>{cx.beginPath();for(let k=0;k<NG;k+=2)k?cx.lineTo(X(P.x[k]),Y(P.V[k])):cx.moveTo(X(P.x[k]),Y(P.V[k]));};
+  path();cx.lineTo(X(x1),Y(0));cx.lineTo(X(x0),Y(0));cx.closePath();cx.fillStyle='rgba(255,255,255,0.06)';cx.fill();
+  path();cx.strokeStyle='#ffffff';cx.lineWidth=3.5;cx.lineJoin='round';cx.stroke();
+  if(P.B<=P.L)[[-1,'bl'],[1,'br']].forEach(([s,id])=>{const u=X(s*(P.L/2+P.B));cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.moveTo(u,m.t);cx.lineTo(u,H-m.b);cx.stroke();   // ends of the domain
+    cx.fillStyle='#ffd166';cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign=s<0?'left':'right';cx.fillText(+$(id).value?'ψ′ = 0':'ψ = 0',u+s*-6,m.t+32);});
+  cx.fillStyle='#ffffff';un.forEach((u,i)=>{cx.beginPath();cx.arc(X(u*P.L/2),Y(bv[i]),2.4,0,7);cx.fill();});
+  const sq=+$('sh').value;let amax=0;res.psi.forEach(p=>{for(let k=0;k<NG;k++)amax=Math.max(amax,sq?p[k]*p[k]:Math.abs(p[k]));});
+  const sc=amax?0.09*cap()/amax:0;
+  res.E.forEach((e,n)=>{const c=COL(n);cx.strokeStyle=c;cx.globalAlpha=0.5;cx.lineWidth=1.2;cx.setLineDash([5,5]);cx.beginPath();cx.moveTo(m.l,Y(e));cx.lineTo(W-m.r,Y(e));cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;
+    cx.lineWidth=2;cx.beginPath();const p=res.psi[n];for(let k=0;k<NG;k+=2){const w=sq?p[k]*p[k]:p[k];k?cx.lineTo(X(P.x[k]),Y(e+sc*w)):cx.moveTo(X(P.x[k]),Y(e+sc*w));}cx.stroke();
+    cx.restore();cx.fillStyle=c;cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText('E'+String(n+1).replace(/./g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),W-m.r+6,Y(e)+4);cx.save();cx.beginPath();cx.rect(m.l,0,W-m.l-m.r,H);cx.clip();});cx.restore();}
+function table(){
+  const r=v=>dec(v.toFixed(2));
+  $('tb').innerHTML=res.E.map((e,n)=>`<tr style="color:${COL(n)}"><td>${n+1}</td><td>${r(e)}</td><td>${dec((100*res.pin[n]).toFixed(2))}</td><td>${n?r(e-res.E[0]):''}</td><td>${n?(e-res.E[0]>1e-6?dec((1239.84/(e-res.E[0])).toFixed(1)):'∞'):''}</td><td>${n?dec((Math.abs(res.z[n])<5e-4?0:res.z[n]).toFixed(3)):''}</td><td>${n?dec(res.f[n].toFixed(4)):''}</td></tr>`).join('');
+  const S=res.f.reduce((s,v)=>s+v,0);$('sum').innerHTML=res.E.length>1?T.sum.replace('#1',dec(S.toFixed(4))):'';
+  const w=[];if(P.dep&&cap()>337)w.push(T.w3);if(!res.nb)w.push(T.w0);if(res.nb>NMAX)w.push(T.w1.replace('#1',res.nb));if(res.edge.some(v=>v>1e-3))w.push(T.w2);if(res.E.some((e,i)=>i&&e-res.E[i-1]<1e-6))w.push(T.w4);$('warn').innerHTML=w.join(' ');
+  const b=`L = ${P.L} nm, m* = ${P.dep?'0.067 + 0.083 V/748meV (AlGaAs)':`${P.mL}, ${P.ms}, ${P.mR} m0 (left, well, right)`}, VL = ${P.VL} meV, VR = ${P.VR} meV, B = ${P.B.toFixed(3)} nm, ends: ${+$('bl').value?'N':'D'} ${+$('br').value?'N':'D'}\nwell (81 node values, meV): ${bv.map(v=>v.toFixed(2)).join(' ')}\nE (meV): ${res.E.map(e=>e.toFixed(3)).join(' ')}\n<1|x|n> (nm): ${res.z.map(v=>v.toFixed(4)).join(' ')}\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);}
+function loop(){if(dirty&&W){dirty=false;
+  for(const[id,p]of[['L',1],['ms',3],['mL',3],['mR',3],['VL',0],['VR',0],['bw',1]])$(id+'v').textContent=dec((+$(id).value).toFixed(p));$('sigv').textContent=dec((+$('sig').value).toFixed(2));
+  bv=bv.map(v=>Math.min(cap(),v));solve();draw();table();}requestAnimationFrame(loop);}
+let drag=false,last=0;
+fig.onpointerdown=e=>{const r=fig.getBoundingClientRect(),u=Xi(e.clientX-r.left);if(Math.abs(u)>0.55*P.L)return;drag=true;last=Yi(e.clientY-r.top);undo.push(bv.slice());if(undo.length>50)undo.shift();fig.setPointerCapture(e.pointerId);};
+fig.onpointermove=e=>{if(!P)return;const r=fig.getBoundingClientRect(),u=Xi(e.clientX-r.left),y=Yi(e.clientY-r.top);const hv=Math.abs(u)<=0.55*P.L?u:null;
+  fig.style.cursor=hv===null?'':'ns-resize';if(hv!==hover){hover=hv;dirty=true;}
+  if(drag){const d=y-last,s=+$('sig').value;last=y;bv=bv.map((v,i)=>Math.min(cap(),Math.max(0,v+d*Math.exp(-(((un[i]-2*u/P.L)/s)**2)))));dirty=true;}};
+fig.onpointerup=fig.onpointercancel=()=>{drag=false;};fig.onpointerleave=()=>{if(!drag&&hover!==null){hover=null;dirty=true;}};
+$('undo').onclick=()=>{if(undo.length){bv=undo.pop();dirty=true;}};$('reset').onclick=load;$('pre').onchange=load;
+['L','ms','mL','mR','VL','VR','sig','bw'].forEach(id=>$(id).oninput=()=>{dirty=true;});['sh','bl','br'].forEach(id=>$(id).onchange=()=>{dirty=true;});
+$('mm').onchange=()=>{['mL','ms','mR'].forEach(id=>$(id).disabled=+$('mm').value===1);dirty=true;};
+$('mm').onchange();load();requestAnimationFrame(loop);   // also after the browser restores the form state
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
