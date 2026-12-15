@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendule cu punct de suspensie comun: perioada la amplitudini mari</title>
+<meta name="description" content="Simularea interactivă a până la zece pendule gravitaționale cu punct de suspensie comun și lungimi în progresie aritmetică sau geometrică, lăsate din același unghi: vitezele unghiulare în timp real și perioada exactă comparată cu cea armonică.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/pendulums/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/pendulums/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/pendulums/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/pendulums/">
+<link rel="canonical" href="https://adrianradu.com/pendulums/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pendule cu punct de suspensie comun: perioada la amplitudini mari">
+<meta property="og:description" content="Simularea interactivă a până la zece pendule gravitaționale cu punct de suspensie comun și lungimi în progresie aritmetică sau geometrică, lăsate din același unghi: vitezele unghiulare în timp real și perioada exactă comparată cu cea armonică.">
+<meta property="og:url" content="https://adrianradu.com/pendulums/ro.html">
+<meta property="og:image" content="https://adrianradu.com/pendulums/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:#073f3a;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#f1{aspect-ratio:2/1}#f2{aspect-ratio:16/7}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}input:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Pendule cu punct de suspensie comun</h1>
+<p>Până la zece <span class="hl hw">pendule gravitaționale</span> atârnă de același punct, cu lungimi în progresie aritmetică sau geometrică, și sunt lăsate libere împreună din același unghi θ<sub>0</sub>, fără frecări. <span class="hl hc">Perioada calculată numeric</span> din ecuația completă de mișcare este comparată cu <span class="hl hb">perioada modelului armonic</span>, valabil la amplitudini mici.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="n">Numărul de pendule N = <b id="nv"></b></label><input id="n" type="range" min="1" max="10" step="1" value="10"></div>
+<div><label for="lm">Lungimea cea mai mare L<sub>max</sub> = <b id="lmv"></b> m</label><input id="lm" type="range" min="1" max="10" step="0.1" value="1.5"></div>
+<div><label for="pr">Lungimile în</label><select id="pr"><option value="a">progresie aritmetică</option><option value="g">progresie geometrică</option></select></div>
+<div><label for="dl"><span id="la">Distanța dintre bile Δ = <b id="dlv"></b> cm</span><span id="lg" hidden>Rația lungimilor q = <b id="qv"></b></span> (L<sub>min</sub> = <b id="lnv"></b> m ≥ L<sub>max</sub>/2)</label><input id="dl" type="range" min="1" max="8" step="0.5" value="8"></div>
+<div><label for="a0">Unghiul inițial θ<sub>0</sub> = <b id="a0v"></b>°</label><input id="a0" type="range" min="0" max="90" step="1" value="60"></div>
+<button id="go"></button>
+<table><thead><tr><th>#</th><th>L (m)</th><th>T<sub>0</sub> (s)</th><th>T (s)</th><th>T − T<sub>0</sub> (s)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er">Eroarea relativă a perioadei armonice: (T − T<sub>0</sub>)/T<sub>0</sub> = (2/π)K(sin(θ<sub>0</sub>/2)) − 1 = <b id="erv"></b></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține parametrii și rezultatele curente.</p>
+</aside>
+<div class="notes">
+<p>Ecuația de mișcare a fiecărui pendul (fir ideal, inextensibil, fără frecări): θ″ = −(g/L) sin θ, cu θ(0) = θ<sub>0</sub> și ω(0) = 0, g = 9,80665 m/s². Lungimile: L<sub>k</sub> = L<sub>max</sub> − (k − 1)Δ (progresie aritmetică, în repaus bilele stau pe aceeași verticală, la distanța Δ una de alta) sau L<sub>k</sub> = L<sub>max</sub>q<sup>k − 1</sup> (progresie geometrică), k = 1, …, N; condiția L<sub>N</sub> ≥ L<sub>max</sub>/2 limitează pasul la Δ ≤ L<sub>max</sub>/[2(N − 1)] și rația la q ≥ 2<sup>−1/(N − 1)</sup>. La schimbarea progresiei se păstrează lungimea cea mai mică. Graficul de jos arată în timp real vitezele unghiulare ω = dθ/dt, în culorile bilelor și ale rândurilor din tabel.</p>
+<p>Calculul: animația integrează fiecare pendul cu metoda Runge–Kutta de ordinul patru, cu pași de cel mult 1 ms. Perioada T se obține separat, prin integrare RK4 cu pasul T<sub>0</sub>/20000 până la primul punct de întoarcere (ω revine la zero în θ = −θ<sub>0</sub>, la t = T/2), cu interpolare liniară; coincide cu rezultatul exact T = 4√(L/g) K(sin(θ<sub>0</sub>/2)) pe aproximativ 12 cifre (K este integrala eliptică completă de speța întâi). Modelul armonic (sin θ ≈ θ) dă T<sub>0</sub> = 2π√(L/g), independentă de amplitudine.</p>
+<p>Raportul T/T<sub>0</sub> depinde doar de θ<sub>0</sub>, deci abaterea relativă este aceeași pentru toate pendulele: 0,048% la 5°, 1,74% la 30°, 7,32% la 60° și 18,03% la 90°. Abaterea absolută T − T<sub>0</sub> crește ca √L. Pentru că perioadele diferă, pendulele se defazează repede, iar bilele se înșiră pe o curbă care se schimbă continuu.</p>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "subj": "Părere: pendule", "com": "Comentarii", "t": "t (s)", "w": "ω (rad/s)", "x": "x (m)", "y": "y (m)"};
+const $=id=>document.getElementById(id),G=9.80665;
+const dec=s=>s.replace('.',T.dec).replace('-','−');
+const col=(k,N)=>`hsl(${(180+360*k/N)%360},90%,68%)`;
+function rk(th,om,k,h){const a1=-k*Math.sin(th),v1=om,a2=-k*Math.sin(th+h/2*v1),v2=om+h/2*a1,a3=-k*Math.sin(th+h/2*v2),v3=om+h/2*a2,a4=-k*Math.sin(th+h*v3),v4=om+h*a3;
+  return[th+h/6*(v1+2*v2+2*v3+v4),om+h/6*(a1+2*a2+2*a3+a4)];}
+function period(L,th0){             // RK4 up to the first turning point (theta = -theta0, t = T/2)
+  const T0=2*Math.PI*Math.sqrt(L/G);if(th0<=0)return T0;const k=G/L,h=T0/20000;let th=th0,om=0,t=0;
+  for(;;){const[a,b]=rk(th,om,k,h);if(om<0&&b>=0)return 2*(t+h*(-om)/(b-om));th=a;om=b;t+=h;}}
+
+const c1=$('c1'),c2=$('c2'),x1=c1.getContext('2d'),x2=c2.getContext('2d');let W1,H1,W2,H2,P,th,om,t,hist,anim=false,last,dirty=true;
+function size(){const d=devicePixelRatio||1;for(const[c,x,f]of[[c1,x1,$('f1')],[c2,x2,$('f2')]]){const b=f.getBoundingClientRect();c.width=b.width*d;c.height=b.height*d;x.setTransform(d,0,0,d,0,0);}
+  W1=$('f1').clientWidth;H1=$('f1').clientHeight;W2=$('f2').clientWidth;H2=$('f2').clientHeight;dirty=true;}
+new ResizeObserver(size).observe($('f1'));
+function step(span){const e=10**Math.floor(Math.log10(span/5)),m=span/5/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
+function grid(cx,W,H,m,X,Y,x0,x1,y0,y1,xl,yl){
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let v=Math.ceil(x0/sx-1e-9)*sx;v<=x1+1e-9;v+=sx){cx.beginPath();cx.moveTo(X(v),m.t);cx.lineTo(X(v),H-m.b);cx.stroke();cx.fillText(dec(+(Math.abs(v)<sx*1e-6?0:v).toPrecision(6)+''),X(v),H-m.b+16);}
+  cx.textAlign='right';for(let v=Math.ceil(y0/sy-1e-9)*sy;v<=y1+1e-9;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(dec(+(Math.abs(v)<sy*1e-6?0:v).toPrecision(6)+''),m.l-6,Y(v)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);}
+
+function rng(geo,N,Lm){                 // slider range: step (cm) or ratio q, with L_N >= L_max/2
+  const s=$('dl'),n=Math.max(N-1,1);if(geo){s.min=Math.ceil(0.5**(1/n)*1000)/1000;s.max=0.999;s.step=0.001;}else{s.min=1;s.max=Math.floor(Lm/2/n*200)/2;s.step=0.5;}}
+function setup(){                       // read the sliders, reset the motion, compute the periods
+  const N=+$('n').value,Lm=+$('lm').value,geo=$('pr').value==='g';rng(geo,N,Lm);$('dl').disabled=N===1;
+  const v=N>1?+$('dl').value:geo?1:0,a0=+$('a0').value,th0=a0*Math.PI/180,L=Array.from({length:N},(_,k)=>geo?Lm*v**k:Lm-k*v/100);
+  const D=N>1?Math.min(...L.slice(1).map((l,k)=>L[k]-l)):0;       // smallest distance between bobs
+  P={N,Lm,D,a0,th0,L,T0:L.map(l=>2*Math.PI*Math.sqrt(l/G)),T:L.map(l=>period(l,th0))};
+  P.win=3*P.T[0];P.wm=th0>0?1.1*2*Math.sqrt(G/L[N-1])*Math.sin(th0/2):1;
+  th=L.map(()=>th0);om=L.map(()=>0);t=0;hist=[[0,...om]];
+  $('nv').textContent=N;$('lmv').textContent=dec(Lm.toFixed(1));$('dlv').textContent=dec((+$('dl').value).toFixed(1));$('qv').textContent=dec((+$('dl').value).toFixed(3));$('la').hidden=geo;$('lg').hidden=!geo;$('lnv').textContent=dec(L[N-1].toFixed(3));$('a0v').textContent=a0;
+  $('tb').innerHTML=L.map((l,k)=>`<tr style="color:${col(k,N)}"><td>${k+1}</td><td>${dec(l.toFixed(3))}</td><td>${dec(P.T0[k].toFixed(4))}</td><td>${dec(P.T[k].toFixed(4))}</td><td>${dec((P.T[k]-P.T0[k]).toFixed(4))}</td></tr>`).join('');
+  $('erv').textContent=dec((100*(P.T[0]/P.T0[0]-1)).toFixed(3))+' %';
+  const b=`N = ${N}, Lmax = ${Lm} m, ${geo?'geometric, q = '+v:'arithmetic, step = '+v+' cm'}, theta0 = ${a0} deg\n`+L.map((l,k)=>`L = ${l.toFixed(3)} m: T0 = ${P.T0[k].toFixed(4)} s, T = ${P.T[k].toFixed(4)} s`).join('\n')+`\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);}
+
+function draw1(){
+  const cx=x1,W=W1,H=H1,m={l:44,r:14,t:12,b:28},Lm=P.Lm;cx.clearRect(0,0,W,H);
+  const k=Math.min((W-m.l-m.r)/(2.1*Lm),(H-m.t-m.b)/(1.1*Lm)),xc=m.l+(W-m.l-m.r)/2,y0=m.t+0.05*Lm*k,X=x=>xc+x*k,Y=y=>y0-y*k;
+  grid(cx,W,H,m,X,Y,-(xc-m.l)/k,(W-m.r-xc)/k,-(H-m.b-y0)/k,(y0-m.t)/k,T.x,T.y);
+  cx.fillStyle='#bfe3da';cx.fillRect(X(0)-18,Y(0)-4,36,4);
+  const rb=P.N>1?Math.max(5,Math.min(10,0.48*P.D*k)):10;
+  for(let j=0;j<P.N;j++){const xp=X(P.L[j]*Math.sin(th[j])),yp=Y(-P.L[j]*Math.cos(th[j]));
+    cx.strokeStyle='#bfe3da';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(xp,yp);cx.stroke();
+    cx.fillStyle=col(j,P.N);cx.strokeStyle='#073f3a';cx.lineWidth=1;cx.beginPath();cx.arc(xp,yp,rb,0,7);cx.fill();cx.stroke();}
+  cx.fillStyle='#bfe3da';cx.beginPath();cx.arc(X(0),Y(0),3,0,7);cx.fill();
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#ffffff';cx.textAlign='right';cx.fillText(`t = ${dec(t.toFixed(2))} s`,W-m.r-6,m.t+18);}
+function draw2(){
+  const cx=x2,W=W2,H=H2,m={l:52,r:14,t:12,b:30};cx.clearRect(0,0,W,H);
+  const ta=Math.max(0,t-P.win),tb=ta+P.win,X=s=>m.l+(s-ta)/P.win*(W-m.l-m.r),Y=v=>m.t+(P.wm-v)/(2*P.wm)*(H-m.t-m.b);
+  grid(cx,W,H,m,X,Y,ta,tb,-P.wm,P.wm,T.t,T.w);
+  cx.strokeStyle='#bfe3da';cx.beginPath();cx.moveTo(m.l,Y(0));cx.lineTo(W-m.r,Y(0));cx.stroke();
+  cx.save();cx.beginPath();cx.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);cx.clip();
+  for(let j=0;j<P.N;j++){cx.strokeStyle=col(j,P.N);cx.lineWidth=1.8;cx.beginPath();hist.forEach((h,i)=>i?cx.lineTo(X(h[0]),Y(h[j+1])):cx.moveTo(X(h[0]),Y(h[j+1])));cx.stroke();}
+  cx.restore();cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign='left';
+  for(let j=0;j<P.N;j++){cx.fillStyle=col(j,P.N);cx.fillText(j+1,m.l+120+j*20,m.t+14);}}
+
+function loop(now){
+  if(dirty){dirty=false;setup();draw1();draw2();}
+  if(anim){const d=Math.min((now-last)/1000,0.05);last=now;const n=Math.ceil(d/0.001),h=d/n;
+    for(let j=0;j<P.N;j++){const kk=G/P.L[j];for(let i=0;i<n;i++)[th[j],om[j]]=rk(th[j],om[j],kk,h);}
+    t+=d;hist.push([t,...om]);while(hist.length>2&&hist[1][0]<t-P.win)hist.shift();draw1();draw2();}
+  requestAnimationFrame(loop);}
+$('go').textContent=T.go;
+$('go').onclick=()=>{if(anim){anim=false;$('go').textContent=T.go;dirty=true;}else{anim=true;last=performance.now();$('go').textContent=T.stop;}};
+$('pr').onchange=()=>{const N=+$('n').value,Lm=+$('lm').value,Ln=P.L[P.N-1],geo=$('pr').value==='g';rng(geo,N,Lm);   // keep L_min when switching
+  if(N>1)$('dl').value=geo?(Ln/Lm)**(1/(N-1)):(Lm-Ln)/(N-1)*100;anim=false;$('go').textContent=T.go;dirty=true;};
+['n','lm','dl','a0'].forEach(id=>$(id).oninput=()=>{anim=false;$('go').textContent=T.go;dirty=true;});
+size();requestAnimationFrame(loop);
+}
+</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
