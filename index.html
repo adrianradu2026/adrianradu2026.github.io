@@ -35,8 +35,11 @@ section { scroll-margin-top: 70px; }
 .abs p { font-size: 15px; color: #444; margin: 6px 0 4px; text-align: justify; }
 #sus { display: none; position: fixed; right: 24px; bottom: 24px; width: 42px; height: 42px; border-radius: 50%; background: #1a4f8b; color: #fff; text-align: center; font: 22px/42px sans-serif; text-decoration: none; opacity: .85; }
 #sus:hover { opacity: 1; }
-.btn { display: inline-block; padding: 8px 18px; border-radius: 20px; background: #1a4f8b; color: #fff; text-decoration: none; font: 15px sans-serif; }
-.btn:hover { background: #24609f; }
+.btn { display: inline-block; padding: 8px 18px; border-radius: 20px; text-decoration: none; font: 600 15px sans-serif; }
+.btn.res { background: #0a2540; color: #8fd3ff; border: 1px solid #24486f; }
+.btn.res:hover { background: #0f2f52; border-color: #8fd3ff; }
+.btn.tea { background: #0c4d45; color: #5ff5f0; border: 1px solid #2a8f80; }
+.btn.tea:hover { background: #126357; border-color: #5ff5f0; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Adrian Radu",
@@ -93,7 +96,7 @@ section { scroll-margin-top: 70px; }
     <li>Optics</li>
     <li>Neural networks</li>
   </ul>
-  <p><a class="btn" href="apps/#research">Interactive apps (2) →</a></p>
+  <p><a class="btn res" href="apps/#research">Interactive apps<span class="nr"></span> →</a></p>
   <p class="nota">1,393 citations, h-index 21 (Web of Science, November 2026).</p>
 </section>
 
@@ -185,7 +188,7 @@ section { scroll-margin-top: 70px; }
   <h2>Teaching</h2>
   <p><b>Courses:</b> General Physics, Computational Physics</p>
   <p><b>Problem-solving sessions and labs:</b> General Physics, Computational Physics, Electromagnetism, Statistical Physics, Laser Physics</p>
-  <p><a class="btn" href="apps/#teaching">Interactive apps (12) →</a></p>
+  <p><a class="btn tea" href="apps/#teaching">Interactive apps<span class="nr"></span> →</a></p>
 </section>
 
 <section id="background">
@@ -220,6 +223,10 @@ document.getElementById('cauta').addEventListener('input',function(){
   d.querySelectorAll('li').forEach(function(li){li.style.display=(!q||li.textContent.toLowerCase().indexOf(q)>=0)?'':'none';});
 });
 window.addEventListener('scroll',function(){document.getElementById('sus').style.display=window.scrollY>600?'block':'none';});
+</script>
+<script>   // number of apps on each button, counted from the cards of the selection page
+fetch(document.querySelector('a.btn').getAttribute('href').split('#')[0]).then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html');
+  document.querySelectorAll('a.btn').forEach(a=>{const s=d.getElementById(a.hash.slice(1));if(s)a.querySelector('.nr').textContent=' ('+s.querySelectorAll('.card').length+')';});}).catch(()=>{});
 </script>
 </body>
 </html>

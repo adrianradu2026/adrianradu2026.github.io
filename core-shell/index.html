@@ -47,7 +47,7 @@ button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);bord
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
 footer p{grid-column:1;margin:6px 0;text-align:justify}
 </style></head><body>
-<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Electron and hole in a CdSe/ZnTe core/shell dot</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#research">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Electron and hole in a CdSe/ZnTe core/shell dot</h1>
 <p>Move the sliders to change the shell and core radii. The ground-state energies of the <span class="hl he">electron</span> and the <span class="hl hh">hole</span>, without Coulomb interaction, are recomputed at every move and drawn on the band diagram together with their probability densities.</p></header>
 <main>
 <div class="fig"><canvas id="cv"></canvas></div>
@@ -64,6 +64,21 @@ footer p{grid-column:1;margin:6px 0;text-align:justify}
 <div><label for="rc">Core radius R<sub>c</sub> = <b id="rcv"></b> nm</label><input id="rc" type="range" min="0" max="5" step="0.01" value="2"><div class="trk" id="trk"></div></div>
 <button id="reset">Reset</button>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current radii and energies.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 </main>
 <footer>

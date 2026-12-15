@@ -47,7 +47,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The double pendulum and chaos</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The double pendulum and chaos</h1>
 <p>Two <span class="hl hw">point masses</span> hang one below the other on massless rods, without friction. The motion follows from Lagrange’s equations and is <span class="hl hc">chaotic</span>: a <span class="hl hb">twin pendulum</span>, started with an initial angle larger by only δ, moves together with the first for a few seconds, and then the two separate completely.</p></header>
 <main>
 <div class="figs">
@@ -70,6 +70,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <p class="fb" id="lim" style="color:var(--dim);margin-top:-4px">The simulation stops automatically when the relative energy error |E − E<sub>0</sub>|/(E<sub>0</sub> − E<sub>min</sub>) exceeds 10<sup>−9</sup>.</p>
 <table><thead><tr><th></th><th style="color:#ffd166">pendulum</th><th id="th2">twin</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current parameters.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Equations of motion (angles from the vertical, μ = 1 + m<sub>1</sub>/m<sub>2</sub>, r = L<sub>2</sub>/L<sub>1</sub>): μθ<sub>1</sub>″ + r cos(θ<sub>2</sub> − θ<sub>1</sub>)θ<sub>2</sub>″ = r ω<sub>2</sub><sup>2</sup> sin(θ<sub>2</sub> − θ<sub>1</sub>) − μ(g/L<sub>1</sub>) sin θ<sub>1</sub> and cos(θ<sub>2</sub> − θ<sub>1</sub>)θ<sub>1</sub>″ + rθ<sub>2</sub>″ = −ω<sub>1</sub><sup>2</sup> sin(θ<sub>2</sub> − θ<sub>1</sub>) − (g/L<sub>1</sub>) sin θ<sub>2</sub>, a linear system for the angular accelerations, solved exactly at every step. The bobs can also be dragged with the mouse to set θ<sub>10</sub> and θ<sub>20</sub>; the line behind body 2 is its path over the last 3 s.</p>

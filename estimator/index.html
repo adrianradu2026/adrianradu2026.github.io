@@ -34,7 +34,7 @@ h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8p
 header p{margin:0;color:#d5e3f1;font-size:18px;text-align:justify}
 .hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.fd{background:rgba(143,211,255,.25)}.nn{background:rgba(255,92,138,.28)}
 </style>
-<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Bound states of a well you shape by hand</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#research">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Bound states of a well you shape by hand</h1>
 <p>Drag the string up or down. The three lowest energies are recomputed at every move: SOLID lines from <span class="hl fd">finite differences</span>, DASHED lines from the trained <span class="hl nn">neural networks</span>.</p></header>
 <style>
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
@@ -66,6 +66,21 @@ button:hover{border-color:var(--sky)}:focus-visible{outline:2px solid var(--sky)
 <div class="row"><button id="undo">Undo</button><button id="reset">Reset</button></div>
 <div class="hist"><h2>Where the current energies fall among the 87 500 training energies</h2><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div></div>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current well and energies.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 </main>
 <style>

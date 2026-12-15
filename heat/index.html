@@ -49,7 +49,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Heat conduction in a two-material bar</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Heat conduction in a two-material bar</h1>
 <p>Two pieces of different <span class="hl hw">materials</span>, with the same cross-section and different initial temperatures, are joined end to end. The temperature evolves according to the <span class="hl hc">heat equation</span>, with the heat flux continuous at the interface, until the bar reaches <span class="hl hb">equilibrium</span> (insulated bar) or a steady state (thermostatted ends).</p></header>
 <main>
 <div class="figs">
@@ -72,6 +72,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <p class="st" id="th"></p>
 <p class="st" id="nw"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current parameters.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>The bar is assumed to be thermally insulated on its lateral surface, so that heat flows only along its axis and the temperature is uniform over each cross-section; otherwise heat would also escape sideways, T would depend on the radial coordinate as well, and the problem would no longer be one-dimensional.</p>

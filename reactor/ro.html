@@ -53,7 +53,7 @@ button.al{background:#c2335f}button.al:hover{background:#d9446f}
 .notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Reactorul nuclear de fisiune</h1>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Reactorul nuclear de fisiune</h1>
 <p>Miezul unui <span class="hl hw">reactor cu apă sub presiune</span> cu combustibil de uraniu: neutronii zboară pe drumuri libere aleatoare, sunt absorbiți și produc fisiuni, <span class="hl hc">barele de control</span> mișcate automat mențin numărul de neutroni, deci puterea, la valoarea cerută, iar <span class="hl hb">sistemul de protecție</span> oprește reacția cu barele de siguranță sau cu apă borată.</p></header>
 <main>
 <div class="figs">
@@ -85,6 +85,21 @@ button.al{background:#c2335f}button.al:hover{background:#d9446f}
 <p class="st" id="st"></p>
 <table><tbody id="tb"></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține starea reactorului.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Modelul: miezul unui reactor cu apă sub presiune de 3000 MW termici, redus la principiu: combustibil UO<sub>2</sub> îmbogățit la 3 % în <sup>235</sup>U, moderat și răcit cu apă la 15,5 MPa cu acid boric dizolvat, trei bare de reglaj și patru bare de siguranță introduse de sus (fiecare bară desenată ține locul unui întreg grup). Secțiunile eficace macroscopice ale miezului omogenizat se calculează din cele microscopice pentru neutroni termici, Σ = Nσ, și se schimbă cu concentrația de bor și cu temperaturile combustibilului și apei. Tabelul le dă, împreună cu drumurile libere medii λ = 1/Σ și cei patru factori ai lui k<sub>∞</sub>.</p>

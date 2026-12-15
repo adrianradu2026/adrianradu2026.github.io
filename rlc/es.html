@@ -50,7 +50,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}.two{grid-template-columns:1fr}#f4{aspect-ratio:1/1}}
 </style></head><body>
-<header><nav class="nv"><a href="../es.html">← Inicio</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El circuito RLC en serie y la resonancia</h1>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El circuito RLC en serie y la resonancia</h1>
 <p>Conecta en serie una <span class="hl hw">resistencia, una bobina y un condensador</span>, los tres o solo dos de ellos, con o sin una <span class="hl hc">fuente de tensión alterna</span>. El esquema muestra las tensiones y la corriente mientras varían, las gráficas dan el régimen transitorio y el permanente, y la <span class="hl hb">curva de resonancia</span> marca dónde trabaja el circuito.</p></header>
 <main>
 <div class="figs">
@@ -74,6 +74,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <table><tbody id="tb"></tbody></table>
 <p class="st" id="st"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye los parámetros actuales.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Circuito: elementos ideales en serie, descritos por L di/dt + Ri + q/C = u(t), con i = dq/dt (sin bobina, Ri + q/C = u; sin condensador, L di/dt + Ri = u). En t = 0 el circuito parte de las condiciones iniciales elegidas, la tensión del condensador u<sub>C</sub>(0) y la corriente i(0) (esta solo si hay bobina; en un circuito RC la corriente se deduce de la carga). Con fuente, u = U<sub>0</sub> sen ωt se conecta en t = 0, así que las gráficas muestran primero el régimen transitorio y después el permanente; sin fuente, el circuito evoluciona libremente a partir de las condiciones iniciales. Las ecuaciones son lineales, así que se resuelven exactamente: y(t) = y<sub>p</sub>(t) + e<sup>At</sup>[y(0) − y<sub>p</sub>(0)], con y = (q, i), la solución de régimen permanente (particular) y<sub>p</sub> dada por la impedancia y el término libre calculado con la exponencial exacta de la matriz (subamortiguado, crítico o sobreamortiguado); para un circuito LC ideal excitado exactamente en f<sub>0</sub> la solución particular es la secular, proporcional a t. No hay, por tanto, paso de tiempo ni límite de estabilidad, incluso con escalas de tiempo muy distintas (por ejemplo τ = RC mucho menor que el periodo). El movimiento se muestra en tiempo ralentizado: un periodo (de la fuente o de las oscilaciones libres), o una constante de tiempo (en un circuito sobreamortiguado, la más larga), dura 8, 2 o 0,5 s. Las flechas son los sentidos de referencia (convenio de receptor para R, L y C, de generador para la fuente), de modo que u = u<sub>R</sub> + u<sub>L</sub> + u<sub>C</sub>; los puntos verdes se desplazan por el hilo en proporción a la corriente, y los signos de las placas del condensador muestran la carga instantánea.</p>

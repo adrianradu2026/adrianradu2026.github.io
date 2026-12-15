@@ -51,7 +51,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Distribuția Maxwell după viteze</h1>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Distribuția Maxwell după viteze</h1>
 <p>Într-un gaz ideal aflat în echilibru termic la temperatura T, vitezele moleculelor urmează <span class="hl hw">distribuția Maxwell</span> f(v). Compari mai multe gaze, vezi <span class="hl hc">vitezele caracteristice</span> și probabilitatea ca viteza să fie între v<sub>1</sub> și v<sub>2</sub>, și urmărești cum o <span class="hl hb">histogramă de molecule aleatoare</span> construiește curba.</p></header>
 <main>
 <div class="figs">
@@ -70,6 +70,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div class="row"><button id="go"></button><button id="rs">Resetează</button></div>
 <p class="st" id="mc"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține parametrii și rezultatele curente.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Modelul: gaz ideal aflat în echilibru termic la temperatura T: molecule punctiforme, fără interacțiuni (în afara ciocnirilor care stabilesc echilibrul), ale căror viteze sunt distribuite după legea lui Maxwell. Gazele reale condensează la temperaturi joase (CO<sub>2</sub>, SF<sub>6</sub> și UF<sub>6</sub> chiar la temperaturi obișnuite, UF<sub>6</sub> sublimând la 56,5 °C la 1 atm); aici sunt tratate ca gaze ideale la orice T.</p>

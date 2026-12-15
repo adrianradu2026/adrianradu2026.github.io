@@ -49,7 +49,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .m3 label{font-size:12px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}.fig{height:420px}}
 </style></head><body>
-<header><nav class="nv"><a href="../es.html">← Inicio</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Estados ligados de un pozo cuántico modelado a mano</h1>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Estados ligados de un pozo cuántico modelado a mano</h1>
 <p>Elige un <span class="hl hw">pozo cuántico</span>, fija la anchura, la masa efectiva y las dos barreras, y arrastra la cadena de cuentas hacia arriba o hacia abajo para dar forma al fondo del pozo. Los <span class="hl hc">estados ligados</span> se recalculan por diferencias finitas en cada movimiento: cada nivel se dibuja a su energía junto con su función de onda, y la tabla da los <span class="hl hb">elementos de matriz</span> de las transiciones de cada nivel excitado al nivel fundamental.</p></header>
 <main>
 <div class="figs">
@@ -74,6 +74,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <p class="st" id="sum"></p>
 <p class="st" id="warn"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye el pozo y los resultados actuales.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Modelo: un electrón de masa efectiva m*<sub>w</sub> en el pozo y m*<sub>L</sub>, m*<sub>R</sub> en las barreras izquierda y derecha (u, opcionalmente, una masa que sigue al potencial local, véase más abajo) cumple la ecuación de Schrödinger unidimensional en la forma de BenDaniel–Duke, −(ħ<sup>2</sup>/2) d/dx[(1/m*) dψ/dx] + V(x)ψ = Eψ, de modo que ψ y ψ′/m* son continuas en las paredes, con V = V<sub>L</sub> para x &lt; −L/2, V = V<sub>R</sub> para x &gt; L/2 y, dentro del pozo, el perfil dibujado con el ratón, entre 0 y la barrera más alta. Los estados ligados son los de E inferior a la barrera más baja, min(V<sub>L</sub>, V<sub>R</sub>): por encima de ella el electrón puede escapar hacia ese lado. Las formas predefinidas se escalan a la barrera más baja; m* = 0,067 m<sub>0</sub> corresponde a los electrones en GaAs (en barreras de Al<sub>0,3</sub>Ga<sub>0,7</sub>As, unos 0,092 m<sub>0</sub>).</p>

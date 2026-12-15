@@ -48,7 +48,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../ro.html">← Acasă</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Curba balistică într-o atmosferă reală</h1>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Curba balistică într-o atmosferă reală</h1>
 <p>Un <span class="hl hw">proiectil</span> sferic este lansat cu viteza v<sub>0</sub> sub unghiul α<sub>0</sub>. Aerul îl frânează printr-o forță vâscoasă, liniară în viteză, și printr-o rezistență de presiune, pătratică în viteză. Traiectoria se calculează în <span class="hl hc">aer de densitate constantă</span> și în <span class="hl hb">Atmosfera Standard Internațională</span>, în care aerul se rarefiază cu altitudinea.</p></header>
 <main>
 <div class="figs">
@@ -68,6 +68,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <table><thead><tr><th id="dgh"></th><th>T (K)</th><th>ρ (kg/m³)</th><th>a (m/s)</th></tr></thead><tbody><tr id="ari" style="color:#ffd166"></tr><tr id="aru" style="color:#5ff5f0"></tr></tbody></table>
 <table><thead><tr><th id="dgf"></th><th id="dgl"></th><th id="dgq"></th></tr></thead><tbody><tr id="dgi" style="color:#ffd166"></tr><tr id="dgu" style="color:#5ff5f0"></tr></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține parametrii și rezultatele curente.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Frecarea: <b>F</b> = −6πηr<b>v</b> − ½cρπr²|<b>v</b>|<b>v</b>, unde η este coeficientul de vâscozitate al aerului, ρ densitatea lui, iar πr² aria secțiunii transversale a sferei. Raportul dintre termenul liniar (Stokes) și cel pătratic este 12η/(cρrv) = 24/(c·Re), cu numărul Reynolds Re = 2ρrv/η: 10⁻⁶–10⁻⁵ pentru valorile inițiale și doar câteva procente chiar pentru o sferă de 1 mm la 10 m/s, așa că termenul pătratic domină întotdeauna. Pentru o sferă, c ≈ 0,47 mult sub viteza sunetului; cu opțiunea Mach activă, c urmează o curbă tipică de rezistență a sferei, care crește brusc în jurul lui Mach 1 (0,86 la M = 1), ajunge la aproximativ 1 pe la Mach 1,5 și scade lent spre 0,92 peste Mach 5.</p>

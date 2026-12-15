@@ -45,7 +45,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
-<header><nav class="nv"><a href="../index.html">← Home</a><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Coupled oscillators and normal modes</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Coupled oscillators and normal modes</h1>
 <p>Up to five <span class="hl hw">bodies</span> slide without friction along a line, coupled by springs to each other and to two fixed walls. Drag the bodies to set their <span class="hl hc">initial positions</span>, then start the motion. Any motion is a superposition of <span class="hl hb">normal modes</span>, in which all the bodies oscillate with the same frequency; click a mode to start the system on it.</p></header>
 <main>
 <div class="figs">
@@ -63,6 +63,21 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <p class="st" id="st"></p>
 <p class="st">Maximum deviation from the exact solution (superposition of normal modes): <b id="dv">0</b></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current parameters and the normal frequencies.</p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
 </aside>
 <div class="notes">
 <p>Model: N bodies of masses m<sub>i</sub> between two walls, joined by N + 1 ideal springs of constants k<sub>1</sub>, …, k<sub>N+1</sub> and natural length L<sub>0</sub> = 0.5 m, so that at equilibrium all springs are relaxed (dashed lines). The displacements η<sub>i</sub> obey m<sub>i</sub>η<sub>i</sub>″ = −k<sub>i</sub>(η<sub>i</sub> − η<sub>i−1</sub>) + k<sub>i+1</sub>(η<sub>i+1</sub> − η<sub>i</sub>), with η<sub>0</sub> = η<sub>N+1</sub> = 0 at the walls. The bodies start from rest; while dragging, every spring is kept at least 0.2 L<sub>0</sub> long. The springs are drawn with a constant wire length, so their coils open up when they stretch; their colour shows the force (pink stretched, cyan compressed) and their thickness the stiffness.</p>
