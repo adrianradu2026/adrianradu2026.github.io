@@ -29,7 +29,10 @@ main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-templat
 .figs{display:flex;flex-direction:column;gap:12px;grid-column:1;grid-row:1}
 .fig{position:relative;width:100%;background:#073f3a;border-radius:10px}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-#f0{aspect-ratio:16/9}#f6{aspect-ratio:16/8}#f1{aspect-ratio:16/10}#f2{aspect-ratio:16/6.5}#f3,#f4,#f5{aspect-ratio:16/4.2}
+#f0{aspect-ratio:16/9}#f6{aspect-ratio:16/8}#f1{aspect-ratio:16/10}#f2{aspect-ratio:16/6.5}#f3,#f4,#f5,#f7{aspect-ratio:16/9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
 aside{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1/3}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -51,7 +54,8 @@ button.al{background:#c2335f}button.al:hover{background:#d9446f}
 .notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
 .notes p{margin:0 0 6px;text-align:justify}
 .notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+@media(max-width:1050px){.pair{grid-template-columns:1fr}}
+@media(max-width:820px){#f1{aspect-ratio:16/12}#f2{aspect-ratio:16/10}main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 </style></head><body>
 <header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The nuclear fission reactor</h1>
 <p>The core of a <span class="hl hw">pressurised water reactor</span> with uranium fuel: neutrons fly along random free paths, are absorbed and cause fissions, <span class="hl hc">control rods</span> moved automatically keep the number of neutrons, and hence the power, at the requested value, and the <span class="hl hb">protection system</span> shuts the reaction down with the safety rods or with borated water.</p></header>
@@ -60,9 +64,24 @@ button.al{background:#c2335f}button.al:hover{background:#d9446f}
 <div class="fig" id="f1"><canvas id="c1"></canvas></div>
 <div class="fig" id="f2"><canvas id="c2"></canvas></div>
 <p class="lg" id="lg"></p>
-<div class="fig" id="f3"><canvas id="c3"></canvas></div>
-<div class="fig" id="f4"><canvas id="c4"></canvas></div>
-<div class="fig" id="f5"><canvas id="c5"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenario 1. Power manoeuvre and self-regulation</h3>
+<p><b>Goal:</b> how the temperature feedback stabilises the reactor and what the controller does.</p>
+<ol><li>Reset, Time speed × 5, Start.</li><li>Press “− 10 %” twice: the requested power becomes 60 %. The controller inserts the rods, ρ stays close to zero and the temperatures fall. At the new equilibrium the rods are deeper than at the start, because the cooler fuel and water have added positive reactivity.</li><li>Switch to manual Mode and withdraw the control rods by 1–2 % with the slider.</li></ol>
+<p><b>What you see:</b> without the controller, the power rises and then stops by itself at a slightly higher level: the heating of the fuel (Doppler effect, at once) and of the water (within seconds) cancels the reactivity added by the rods. This is how a reactor with negative temperature coefficients regulates itself.</p>
+<h3>Scenario 2. Delayed neutrons</h3>
+<p><b>Goal:</b> the role of the 0.65 % delayed neutrons in controlling the reactor.</p>
+<ol><li>Reset, Time speed × 1, Start, manual Mode.</li><li>Move the rod slider from 50 % to 45 % (about +50 pcm, i.e. 0.08 $). Watch the reactor period in the table, about 30–40 s, and the rise of the power on the first graph, stopped after a few seconds by the Doppler effect at about 90 %.</li><li>Reset, untick “delayed neutrons” and “automatic protection”, Start, manual Mode, and move the rods again.</li></ol>
+<p><b>What you see:</b> without delayed neutrons the same reactivity gives a period Λ/ρ of about 40 ms: the power comes in ever larger bursts, stopped only by the heating of the fuel. Such a reactor could not be controlled with rods; in reality ρ is kept well below β and the response time is set by the delayed neutrons.</p>
+<h3>Scenario 3. The rods do not fall: the emergency poison</h3>
+<p><b>Goal:</b> an ATWS accident (failed SCRAM) and a comparison of the two poisons.</p>
+<ol><li>Reset, Time speed × 5, Emergency poison: boric acid, tick “the safety rods get stuck”, Start.</li><li>Choose the fault “uncontrolled withdrawal of the control rods”. At 118 % the protection orders the SCRAM, the rods do not fall, and after 3 s the injection starts. Watch the boron on the fourth graph and the falling power on the first.</li><li>Repeat with Emergency poison: gadolinium nitrate.</li><li>Repeat without the automatic protection.</li></ol>
+<p><b>What you see:</b> boron brings the power below 5 % in about 40 seconds and the subcriticality then deepens for a few minutes; gadolinium does the same in 2–3 seconds. After the shutdown the thermal power does not drop to zero: the decay heat, a few per cent, must still be removed. Without protection the power settles by itself above 100 %, with a much hotter fuel.</p>
+<h3>Scenario 4. The iodine pit</h3>
+<p><b>Goal:</b> xenon poisoning after a shutdown.</p>
+<ol><li>Reset, Time speed × 3600 (one hour per second), Start.</li><li>Press SCRAM and watch on the last graph how the xenon grows for about 10 hours although the reactor is shut down.</li><li>After 8–10 simulated hours press Restart.</li><li>Reset and repeat, but restart after about 40 hours.</li></ol>
+<p><b>What you see:</b> on a restart from the iodine pit the control rods come out completely and the power still stays below 80 % for a while, until the flux burns the xenon. After 40 hours the xenon has decayed and the reactor quickly reaches the requested power.</p></div>
+<div class="pair"><div class="fig" id="f3"><canvas id="c3"></canvas></div><div class="fig" id="f4"><canvas id="c4"></canvas></div></div>
+<div class="pair"><div class="fig" id="f5"><canvas id="c5"></canvas></div><div class="fig" id="f7"><canvas id="c7"></canvas></div></div>
 </div>
 <aside>
 <div class="fig" id="f0"><canvas id="c0"></canvas></div>
@@ -73,15 +92,17 @@ button.al{background:#c2335f}button.al:hover{background:#d9446f}
 <div><label for="md">Mode</label><select id="md"></select></div>
 <div><label>Requested power: <b id="nsv"></b></label><div class="row"><button id="pd">− 10 %</button><button id="pu">+ 10 %</button></div></div>
 <div><label for="rod">Control rods, insertion: <b id="rodv"></b></label><input id="rod" type="range" min="0" max="100" step="0.5" value="50"></div>
+<p class="sub">Simulation</p>
+<div class="row"><label class="ck"><input type="checkbox" id="del" checked><span>delayed neutrons</span></label><div><label for="sp">Time speed</label><select id="sp"><option value="1">× 1</option><option value="5" selected>× 5</option><option value="20">× 20</option><option value="100">× 100</option><option value="1000">× 1000</option><option value="3600">× 3600</option></select></div></div>
+<div class="row"><button id="go"></button><button id="rs">Reset</button></div>
+<button id="opb">Operating instructions</button>
 <p class="sub">Safety</p>
-<div class="row"><button id="scr" class="al">SCRAM</button><button id="inj" class="al">Boron</button></div>
-<label class="ck"><input type="checkbox" id="prot" checked><span>automatic protection (SCRAM, then boron if the rods do not fall)</span></label>
+<div><label for="poi">Emergency poison</label><select id="poi"></select></div>
+<div class="row"><button id="scr" class="al">SCRAM</button><button id="inj" class="al">Inject</button><button id="ra">Restart</button></div>
+<label class="ck"><input type="checkbox" id="prot" checked><span>automatic protection (SCRAM, then the emergency poison if the rods do not fall)</span></label>
 <p class="sub">Faults</p>
 <select id="flt"></select>
 <label class="ck"><input type="checkbox" id="stk"><span>the safety rods get stuck</span></label>
-<p class="sub">Simulation</p>
-<div class="row"><label class="ck"><input type="checkbox" id="del" checked><span>delayed neutrons</span></label><div><label for="sp">Time speed</label><select id="sp"><option value="1">× 1</option><option value="5" selected>× 5</option><option value="20">× 20</option><option value="100">× 100</option></select></div></div>
-<div class="row"><button id="go"></button><button id="rs">Reset</button></div>
 <p class="st" id="st"></p>
 <table><tbody id="tb"></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the state of the reactor.</p>
@@ -106,37 +127,41 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>The core picture is a slowed-down Monte Carlo illustration. A fast neutron born in a fission (yellow) slows down in the water and becomes thermal (blue); it then flies along exponentially distributed free paths with mean λ<sub>t</sub> = 1/Σ<sub>t</sub>, and at each collision it is absorbed with probability Σ<sub>a</sub>/Σ<sub>t</sub>. An absorption is a fission (white flash, 2 or 3 new neutrons, ν = 2.43 on average) with probability Σ<sub>f</sub>/Σ<sub>a</sub>, a capture in boron (pink) or a capture in the other absorbers; neutrons that reach a rod are captured (pink), those that leave the vessel are lost. The paths are magnified and the number of dots is normalised to ≈ 75 lg(1 + 1000 P/P<sub>nom</sub>), so the picture shows the mechanism, not the numbers. The blue glow is the Cherenkov light of a water-cooled core.</p>
 <p>Dynamics and control: the multiplication factor k<sub>ef</sub> follows from the diffusion equation of the core with the rods in their present position, the reactivity is ρ = (k<sub>ef</sub> − 1)/k<sub>ef</sub>, and the number of neutrons N(t), proportional to the fission power, follows the point-kinetics equations with six groups of delayed neutrons. The automatic controller compares N with the requested value and moves the control rods (full stroke in 150 s) according to the relative error and to the reactor period; the buttons ±10 % change the requested power, and the controller withdraws or inserts the rods on average until the new equilibrium, where the temperature feedback cancels the reactivity of the rods. In manual mode the slider gives the target position of the rods.</p>
 <p>The inset above the controls magnifies N(t) around its mean over the last frames. Besides the variations due to the controller and to the faults, the number of neutrons fluctuates statistically, because births (fissions) and losses (absorption, leakage) are random events: the model adds to point kinetics a Langevin noise term of variance 2NΔt/Λ (Poisson births and losses). The relative fluctuations are of the order of 1/√(βN): about 10<sup>−7</sup> at nominal power, where N ≈ 4·10<sup>15</sup>, which is why they cannot be seen on the logarithmic graph, and they grow at low power (after a SCRAM, at N ~ 10<sup>9</sup>, they reach 10<sup>−4</sup>…10<sup>−3</sup>).</p>
-<details><summary>Cross sections and the multiplication factor</summary><p>Thermal (0.0253 eV) microscopic data: σ<sub>f</sub>(<sup>235</sup>U) = 585 b, σ<sub>γ</sub>(<sup>235</sup>U) = 99 b, σ<sub>a</sub>(<sup>238</sup>U) = 2.68 b, σ<sub>a</sub>(H) = 0.332 b, σ<sub>s</sub>(H) = 20 b, σ<sub>s</sub>(O) = 3.8 b, σ<sub>a</sub>(natural B) = 767 b. The core contains 31 % UO<sub>2</sub> (10.4 g/cm<sup>3</sup>) and 57 % water by volume, whose density falls from 0.74 g/cm<sup>3</sup> at 290 °C to 0.59 g/cm<sup>3</sup> at 345 °C. The four-factor formula k<sub>∞</sub> = ηεpf uses η = νΣ<sub>f</sub>/Σ<sub>a,fuel</sub> (neutrons per absorption in the fuel), the fast fission factor ε = 1.03, the resonance escape probability p = exp(−N<sub>238</sub>I/ξΣ<sub>s</sub>) with the effective resonance integral I ≈ 28 b of <sup>238</sup>U, and the thermal utilisation f = Σ<sub>a,fuel</sub>/Σ<sub>a</sub>; fission products and poisons (Xe, Sm, burnable absorbers) are lumped into Σ = 0.023 cm<sup>−1</sup>. Leakage is described by one-group diffusion with the migration area M<sup>2</sup> = L<sup>2</sup> + τ (thermal diffusion area plus Fermi age): −Dφ″ + (Σ<sub>a</sub> + DB<sub>r</sub><sup>2</sup>)φ = k<sub>∞</sub>Σ<sub>a</sub>φ/k<sub>ef</sub>, D = M<sup>2</sup>Σ<sub>a</sub>, for a core 3.66 m high and 1.7 m in radius (B<sub>r</sub> = 2.405/R), on 60 axial cells, with the rods homogenised in the inserted part (Σ<sub>a</sub> grows by 0.008 cm<sup>−1</sup> for the control rods and 0.02 cm<sup>−1</sup> for the safety rods). The eigenvalue is found by Rayleigh-quotient iteration. The profile φ(z) to the right of the core shows how inserted rods push the flux downwards; because of this, the worth of a rod per centimetre is small near the top and the bottom and largest in the middle (the S-shaped rod-worth curve). The initial boron concentration is the critical one, found by bisection.</p></details>
+<details><summary>Cross sections and the multiplication factor</summary><p>Thermal (0.0253 eV) microscopic data: σ<sub>f</sub>(<sup>235</sup>U) = 585 b, σ<sub>γ</sub>(<sup>235</sup>U) = 99 b, σ<sub>a</sub>(<sup>238</sup>U) = 2.68 b, σ<sub>a</sub>(H) = 0.332 b, σ<sub>s</sub>(H) = 20 b, σ<sub>s</sub>(O) = 3.8 b, σ<sub>a</sub>(natural B) = 767 b. The core contains 31 % UO<sub>2</sub> (10.4 g/cm<sup>3</sup>) and 57 % water by volume, whose density falls from 0.74 g/cm<sup>3</sup> at 290 °C to 0.59 g/cm<sup>3</sup> at 345 °C. The four-factor formula k<sub>∞</sub> = ηεpf uses η = νΣ<sub>f</sub>/Σ<sub>a,fuel</sub> (neutrons per absorption in the fuel), the fast fission factor ε = 1.03, the resonance escape probability p = exp(−N<sub>238</sub>I/ξΣ<sub>s</sub>) with the effective resonance integral I ≈ 28 b of <sup>238</sup>U, and the thermal utilisation f = Σ<sub>a,fuel</sub>/Σ<sub>a</sub>; samarium and the other fission products and absorbers are lumped into Σ = 0.017 cm<sup>−1</sup>, while xenon is computed separately (see below). Leakage is described by one-group diffusion with the migration area M<sup>2</sup> = L<sup>2</sup> + τ (thermal diffusion area plus Fermi age): −Dφ″ + (Σ<sub>a</sub> + DB<sub>r</sub><sup>2</sup>)φ = k<sub>∞</sub>Σ<sub>a</sub>φ/k<sub>ef</sub>, D = M<sup>2</sup>Σ<sub>a</sub>, for a core 3.66 m high and 1.7 m in radius (B<sub>r</sub> = 2.405/R), on 60 axial cells, with the rods homogenised in the inserted part (Σ<sub>a</sub> grows by 0.008 cm<sup>−1</sup> for the control rods and 0.02 cm<sup>−1</sup> for the safety rods). The eigenvalue is found by Rayleigh-quotient iteration. The profile φ(z) to the right of the core shows how inserted rods push the flux downwards; because of this, the worth of a rod per centimetre is small near the top and the bottom and largest in the middle (the S-shaped rod-worth curve). The initial boron concentration is the critical one, found by bisection.</p></details>
 <details><summary>Delayed neutrons</summary><p>The point-kinetics equations are dN/dt = (ρ − β)N/Λ + Σλ<sub>i</sub>C<sub>i</sub> and dC<sub>i</sub>/dt = β<sub>i</sub>N/Λ − λ<sub>i</sub>C<sub>i</sub>, with the neutron generation time Λ = 20 µs and six groups of precursors of <sup>235</sup>U (β = Σβ<sub>i</sub> = 0.0065, half-lives from 0.2 s to 56 s); they are integrated implicitly. Without delayed neutrons N would grow with the period Λ/ρ, 20 ms for ρ = 100 pcm, faster than any mechanism; with them, as long as ρ < β the period is of the order of (β − ρ)/(λρ), minutes for ρ = 10 pcm, and the reactor can be controlled with slowly moving rods. At ρ ≥ β (one dollar) the reactor is prompt supercritical. Imaginary experiment: untick “delayed neutrons”, switch off the protection and start the uncontrolled rod withdrawal. The power then comes in bursts that are stopped only by the Doppler effect, as the fuel heats up within milliseconds. Ticking the box again puts the precursors in equilibrium with the present population.</p></details>
 <details><summary>Temperature feedback and decay heat</summary><p>The fuel (time constant 4 s) passes its heat to the water (6 s), which is cooled by the pumps with an inlet temperature of 290 °C; at nominal power and flow the mean water temperature is 306 °C and the mean fuel temperature 856 °C. As the fuel heats up, the resonances of <sup>238</sup>U broaden (Doppler effect) and p decreases: about −2 pcm/K, immediately. As the water heats up, its density falls, moderation weakens and leakage grows: about −20 pcm/K. Both coefficients are negative, so a power rise reduces the reactivity by itself; this is why, in automatic mode, raising the power requires withdrawing the rods by a finite amount. About 6.5 % of the power comes from the decay of fission products and does not stop at the SCRAM: it falls to ≈ 4 % after 10 s, 3 % after 100 s and 1.7 % after 1000 s (five exponential groups), and it must still be removed by cooling. The electric power is about one third of the thermal power.</p></details>
-<details><summary>Protection, faults and boron</summary><p>The automatic protection triggers the SCRAM when the neutron power exceeds 118 %, the period falls below 10 s, the water exceeds 330 °C or the flow falls below 85 %: all rods fall into the core in about 1.7 s and bring about −11000 pcm. The faults are: the uncontrolled withdrawal of the control rods (the controller fails), the trip of the main pumps (the flow coasts down to 6 %, natural circulation) and the accidental dilution of the boron (−4 ppm/s, the controller inserts the rods until it can no longer compensate). If the safety rods get stuck, the protection notices after 3 s that they have not fallen and injects boric acid at 7000 ppm from the tank, which holds a quarter of the volume of the primary water and empties in 150 s; the boron concentration rises by about 1300 ppm and the reaction stops even with the rods out. The buttons SCRAM and Boron act by hand. Try the scenarios with and without the protection.</p></details>
-<p>Simplifications: point kinetics with an axial flux shape, a single energy group for leakage, one fuel and one water temperature, no xenon dynamics and no detailed thermal hydraulics; the numbers have realistic orders of magnitude but do not describe a particular reactor.</p>
+<details><summary>Protection, faults and emergency poisons</summary><p>The automatic protection triggers the SCRAM when the neutron power exceeds 118 %, the period falls below 10 s, the water exceeds 330 °C or the flow falls below 85 %: all rods fall into the core in about 1.7 s and bring about −11000 pcm. The faults are: the uncontrolled withdrawal of the control rods (the controller fails), the trip of the main pumps (the flow coasts down to 6 %, natural circulation) and the accidental dilution of the boron (−4 ppm/s, the controller inserts the rods until it can no longer compensate). If the safety rods get stuck, the protection notices after 3 s that they have not fallen and injects the emergency poison chosen in the list. Boric acid, as in pressurised water reactors, comes at 7000 ppm B from a tank that holds a quarter of the volume of the primary water and empties in 150 s: the boron concentration rises by about 1300 ppm within minutes and the reaction stops even with the rods out. Gadolinium nitrate, as in the second shutdown system of CANDU reactors, comes at 8000 ppm Gd from small pressurised tanks emptied in 2 s: the gadolinium in the water jumps to about 240 ppm and brings about −7000 pcm almost at once, because natural gadolinium absorbs thermal neutrons far more strongly than boron (σ<sub>a</sub> ≈ 49000 b, against 767 b). Here both are injected into the same light-water core, so that they can be compared. The buttons SCRAM and Inject act by hand; Restart clears the SCRAM, withdraws the safety rods in 60 s and hands the control back to the controller, which withdraws the control rods with a reactor period of at least 30 s (an injected poison stays in the water until Reset). If the fuel exceeds 2800 °C (UO<sub>2</sub> melts at about 2850 °C), the core has melted and the simulation stops until Reset. Try the scenarios with and without the protection.</p></details>
+<details><summary>Xenon and the iodine pit</summary><p><sup>135</sup>Xe has the largest known thermal absorption cross section, σ<sub>X</sub> ≈ 2.65·10<sup>6</sup> b. It comes mostly from the decay of <sup>135</sup>I (half-life 6.6 h), itself a fission product, and disappears by its own decay (9.1 h) and by burning, i.e. by absorbing neutrons: dI/dt = γ<sub>I</sub>Σ<sub>f</sub>φ − λ<sub>I</sub>I and dX/dt = γ<sub>X</sub>Σ<sub>f</sub>φ + λ<sub>I</sub>I − λ<sub>X</sub>X − σ<sub>X</sub>φX, with the fission yields γ<sub>I</sub> = 6.4 % and γ<sub>X</sub> = 0.24 %. The flux follows from the power, φ = P/(E<sub>f</sub>Σ<sub>f</sub>V), about 2·10<sup>13</sup> cm<sup>−2</sup>s<sup>−1</sup> at 80 %; xenon adds Σ<sub>Xe</sub> = σ<sub>X</sub>X to the absorption of the core and costs about −2700 pcm at equilibrium. After a SCRAM the burning stops while the iodine keeps decaying into xenon, so the xenon grows for about 10 hours and then decays over one or two days. Try it at speed × 1000 or × 3600: press SCRAM, wait a few hours, then Restart. The controller withdraws all the control rods, and still the power cannot reach the requested value until the xenon burns out (the iodine pit); after a power decrease the controller likewise has to withdraw the rods for hours. In 1986 at Chernobyl, the xenon accumulated during a long operation at reduced power led the operators to withdraw almost all the rods of the RBMK reactor, one of the conditions of the accident. The model has no spatial xenon distribution, so it does not show the slow spatial xenon oscillations of large cores.</p></details>
+<details><summary>Neutron poisons in real reactors</summary><p><b>Pressurised water reactors</b> (PWR, VVER) keep boric acid dissolved in the primary water: it compensates slowly the excess reactivity of the fresh fuel, its concentration being lowered during the cycle, and highly borated water is injected by the emergency systems. Examples: the AP1000 units at Vogtle (USA), the EPR units Olkiluoto 3 (Finland) and Flamanville 3 (France), the VVER-1000 units at Kozloduy (Bulgaria). <b>Boiling water reactors</b> (BWR) keep no boron in the water; for the case in which the control rods cannot be inserted they have a standby liquid control system that injects a solution of sodium pentaborate, sometimes enriched in <sup>10</sup>B. Examples: Browns Ferry (USA) and Fukushima Daiichi (Japan), with BWRs of General Electric design. <b>CANDU reactors</b>, such as Cernavodă 1 and 2 in Romania or Darlington and Bruce in Canada, have two independent shutdown systems: SDS1 drops cadmium shutoff rods into the core, and SDS2 injects in about two seconds a gadolinium nitrate solution (8000 ppm) into the heavy-water moderator through six nozzles; boron and gadolinium dissolved in the moderator also compensate the excess reactivity of fresh fuel and keep the reactor shut down. <b>Burnable poisons</b> are built into the fuel, compensate its excess reactivity at the beginning of the cycle and burn out together with it: gadolinium oxide mixed into the UO<sub>2</sub> pellets, thin ZrB<sub>2</sub> coatings on the pellets (IFBA) or separate rods of borosilicate glass (Pyrex, WABA). The control rods are solid absorbers: an Ag-In-Cd alloy or boron carbide B<sub>4</sub>C in PWRs, B<sub>4</sub>C blades in BWRs, hafnium in some designs.</p></details>
+<p>Simplifications: point kinetics with an axial flux shape, a single energy group for leakage, one fuel and one water temperature, xenon without spatial distribution and no detailed thermal hydraulics; the numbers have realistic orders of magnitude but do not describe a particular reactor.</p>
 </div>
 </main>
 <script>
 {
-const T={"dec": ".", "md": ["automatic (constant N)", "manual"], "flt": ["no fault", "uncontrolled withdrawal of the control rods", "trip of the main pumps", "accidental boron dilution"], "state": ["SUBCRITICAL", "CRITICAL", "SUPERCRITICAL", "PROMPT SUPERCRITICAL"], "pump": "pump", "tank": ["boric acid", "7000 ppm"], "core": "core (vertical section)", "yP": "power (% of 3000 MW)", "yN": "number of neutrons N", "lN": "neutrons N (fission power)", "lP": "thermal power (with decay heat)", "lS": "requested power", "lT": "SCRAM threshold 118 %", "g3": "Reactivity and rods", "ins": "insertion (%)", "beta": "β = 650 pcm: prompt supercritical", "rc": "control", "rs": "safety", "g4": "Mean temperatures", "tf": "fuel", "tm": "water", "g5": "Boron, flow and tank", "bor": "boron", "tk": "tank", "t": ["Multiplication factor k<sub>ef</sub>", "Reactivity ρ = (k − 1)/k", "Reactor period", "Neutrons in the core N = νFΛ", "Fission rate F = P/E<sub>f</sub>", "Thermal power (electric ≈ 1/3)", "Decay heat", "Mean fuel temperature", "Mean water temperature", "Pump flow", "Control / safety rods (insertion)", "Dissolved boron", "Boric acid tank", "Σ<sub>f</sub> / Σ<sub>a</sub> (cm⁻¹)", "Mean free paths λ<sub>t</sub> / λ<sub>a</sub> / λ<sub>f</sub>", "k<sub>∞</sub> = η · ε · p · f", "Migration area M² = L² + τ", "Reactivity coefficients: Doppler / water"], "xs": "Thermal cross sections (homogenised core)", "trip": {"P": "SCRAM: power above 118 %", "T": "SCRAM: period below 10 s", "W": "SCRAM: water above 330 °C", "F": "SCRAM: flow below 85 %", "M": "Manual SCRAM"}, "stk": "The safety rods are stuck!", "inj": "Boric acid injection", "empty": "The boric acid tank is empty", "prompt": "Prompt supercritical: ρ ≥ β!", "boil": "Boiling in the core!", "fl": "Fluctuations of the number of neutrons (last frames)", "go": "Start", "stop": "Pause", "subj": "Nuclear reactor feedback", "com": "Comments"};
+const T={"dec": ".", "md": ["automatic (constant N)", "manual"], "flt": ["no fault", "uncontrolled withdrawal of the control rods", "trip of the main pumps", "accidental boron dilution"], "state": ["SUBCRITICAL", "CRITICAL", "SUPERCRITICAL", "PROMPT SUPERCRITICAL"], "pump": "pump", "tank": [["boric acid", "7000 ppm B"], ["gadolinium nitrate", "8000 ppm Gd"]], "poi": ["boric acid (PWR)", "gadolinium nitrate (CANDU)"], "g7": "Xenon and iodine", "rx": "xenon", "core": "core (vertical section)", "yP": "power (% of 3000 MW)", "yN": "number of neutrons N", "lN": "neutrons N (fission power)", "lP": "thermal power (with decay heat)", "lS": "requested power", "lT": "SCRAM threshold 118 %", "g2": "Number of neutrons and power", "g3": "Reactivity and rods", "ins": "insertion (%)", "beta": "β = 650 pcm: prompt supercritical", "rc": "control", "rs": "safety", "g4": "Mean temperatures", "tf": "fuel", "tm": "water", "g5": "Boron, flow and tank", "bor": "boron", "tk": "tank", "t": ["Multiplication factor k<sub>ef</sub>", "Reactivity ρ = (k − 1)/k", "Reactor period", "Neutrons in the core N = νFΛ", "Fission rate F = P/E<sub>f</sub>", "Thermal power (electric ≈ 1/3)", "Decay heat", "Mean fuel temperature", "Mean water temperature", "Pump flow", "Control / safety rods (insertion)", "Dissolved boron / gadolinium", "Emergency poison tank", "Σ<sub>f</sub> / Σ<sub>a</sub> (cm⁻¹)", "Mean free paths λ<sub>t</sub> / λ<sub>a</sub> / λ<sub>f</sub>", "k<sub>∞</sub> = η · ε · p · f", "Migration area M² = L² + τ", "Reactivity coefficients: Doppler / water", "Iodine-135 / xenon-135", "Xenon reactivity ≈ −Σ<sub>Xe</sub>/Σ<sub>a</sub>"], "xs": "Thermal cross sections (homogenised core)", "trip": {"P": "SCRAM: power above 118 %", "T": "SCRAM: period below 10 s", "W": "SCRAM: water above 330 °C", "F": "SCRAM: flow below 85 %", "M": "Manual SCRAM"}, "stk": "The safety rods are stuck!", "inj": ["Boric acid injection", "Gadolinium nitrate injection"], "empty": "The poison tank is empty", "melt": "The fuel has melted (above 2800 °C): the simulation has stopped, press Reset.", "meltS": "MELTDOWN", "prompt": "Prompt supercritical: ρ ≥ β!", "boil": "Boiling in the core!", "fl": "Fluctuations of the number of neutrons (last frames)", "ops": ["Operating instructions", "Hide the instructions"], "go": "Start", "stop": "Pause", "subj": "Nuclear reactor feedback", "com": "Comments"};
 const $=id=>document.getElementById(id),CG='#ffd166',CB='#ff5c8a',CP='#5ff5f0',CN='#8be36b';
 const dec=s=>s.replace('.',T.dec).replace(/-/g,'−');
 const fx=(x,n)=>{const s=x.toFixed(n);return dec(+s===0?s.replace('-',''):s);};
 const sup=e=>String(e).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]);
 function sg(x,p=3){if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));   // significant digits, powers of ten outside 0.001 … 10⁶
   if(e>=-3&&e<6)return dec(x.toFixed(Math.max(0,p-1-e)));let m=x/10**e;return dec(m.toFixed(p-1))+'·10'+sup(e);}
-const NA=6.022e23,NUO=10.4/270*NA,EN=0.03,N5=0.31*EN*NUO,N8=0.31*(1-EN)*NUO,SP=0.023,SRC=0.008,SRS=0.02,
+const NA=6.022e23,NUO=10.4/270*NA,EN=0.03,N5=0.31*EN*NUO,N8=0.31*(1-EN)*NUO,SP=0.017,SRC=0.008,SRS=0.02,
   HC=366,BR2=(2.405/178)**2,NZ=60,DZ=HC/NZ,TIN=290,DTM=16,DTF=550,TAUM=6,TAUF=4,NU=2.43,LAM=2e-5,
   BI=[0.000215,0.001424,0.001274,0.002568,0.000748,0.000273],LI=[0.0124,0.0305,0.111,0.301,1.14,3.01],BT=0.0065,
   AD=[0.015,0.015,0.015,0.01,0.01],LD=[1/1.5,1/20,1/200,1/3000,1/4e4],ADS=0.065,PN=3000,EF=200*1.602e-13,FN=PN*1e6/EF,NN=NU*FN*LAM,
-  VMAX=1/150,CT=7000,KP=0.1,KD=0.3,SRCN=1e-6;
+  VMAX=1/150,KP=0.1,KD=0.3,SRCN=1e-6,
+  FD=FN/(Math.PI*170*170*HC),GI=0.0639,GX=0.00237,LIO=Math.LN2/(6.57*3600),LXE=Math.LN2/(9.14*3600),SXE=2.65e-18,   // fission density at nominal power (cm⁻³s⁻¹), ¹³⁵I and ¹³⁵Xe
+  PO=[{c:7000,f:0.25,t:150},{c:8000,f:0.03,t:2}];   // emergency poisons: boric acid tank (ppm B) and gadolinium nitrate tanks (ppm Gd): concentration, volume fraction, emptying time (s)
 const TW=[280,290,300,310,320,330,340,345,360],RW=[0.766,0.744,0.725,0.704,0.680,0.651,0.613,0.594,0.3];
 const cl=x=>x<0?0:x>1?1:x,gau=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
 function rw(t){if(t<=TW[0])return RW[0];for(let i=1;i<TW.length;i++)if(t<=TW[i])return RW[i-1]+(RW[i]-RW[i-1])*(t-TW[i-1])/(TW[i]-TW[i-1]);return RW[8];}   // water density at 15.5 MPa (g/cm³)
-function xs(Tm,Tf,ppm){                 // homogenised thermal constants of the core (cm⁻¹) from microscopic cross sections (barn)
-  const r=rw(Tm),Nw=0.57*r/18.015*NA,NH=2*Nw,NB=0.57*ppm*1e-6*r/10.81*NA,b=1e-24;
-  const Sf=N5*585*b,Saf=N5*684*b+N8*2.68*b,SB=NB*767*b,Sa=Saf+NH*0.332*b+SB+0.0012+SP,Ss=NH*20*b+Nw*3.8*b+(N5+N8)*9*b;
+function xs(Tm,Tf,ppm,xe,gd){                 // homogenised thermal constants of the core (cm⁻¹) from microscopic cross sections (barn)
+  const r=rw(Tm),Nw=0.57*r/18.015*NA,NH=2*Nw,NB=0.57*ppm*1e-6*r/10.81*NA,NG=0.57*gd*1e-6*r/157.25*NA,b=1e-24;
+  const Sf=N5*585*b,Saf=N5*684*b+N8*2.68*b,SB=NB*767*b,SG=NG*48890*b,SX=SXE*xe,Sa=Saf+NH*0.332*b+SB+SG+SX+0.0012+SP,Ss=NH*20*b+Nw*3.8*b+(N5+N8)*9*b;
   const I=28.3*(1+0.0035*(Math.sqrt(Tf+273.15)-Math.sqrt(1015)));     // effective resonance integral of U-238 (b), with Doppler broadening
   const p=Math.exp(-N8*I*b/(NH*20*b+0.12*Nw*3.8*b)*Math.sqrt(r/0.71)),eta=NU*Sf/Saf,f=Saf/Sa,eps=1.03;
   const L2=1/(3*(Sa+NH*20*b/3+Nw*3.8*b*0.958+(N5+N8)*9*b))/Sa,tau=55*0.71/r;
-  return{Sf,Saf,SB,Sa,St:Sa+Ss,eta,f,p,eps,kinf:eta*f*p*eps,L2,tau,M2:L2+tau};}
+  return{Sf,Saf,SB,SG,SX,Sa,St:Sa+Ss,eta,f,p,eps,kinf:eta*f*p*eps,L2,tau,M2:L2+tau};}
 let phi=new Float64Array(NZ);
 const sinp=()=>{for(let i=0;i<NZ;i++)phi[i]=Math.sin(Math.PI*(i+0.5)/NZ);};sinp();
 function keff(x,dc,ds){                 // axial diffusion −Dφ'' + (Σa + DB_r²)φ = k∞Σaφ/k; cell 0 at the top, rods homogenised where inserted
@@ -148,45 +173,55 @@ function keff(x,dc,ds){                 // axial diffusion −Dφ'' + (Σa + DB_
     let s=0;for(const q of w)s+=q;const k=1/Math.hypot(...w)*Math.sign(s);for(let i=0;i<NZ;i++)w[i]*=k;return w;};
   let v=phi;for(let it=0;it<3;it++){const w=sol(rq(v)*(1-1e-9),v);if(w.every(isFinite))v=w;}   // Rayleigh-quotient iteration from the last shape
   if(Math.min(...v)<-1e-3*Math.max(...v)){sinp();v=phi;for(let it=0;it<40;it++)v=sol(0,v);}   // fall back to plain inverse iteration
+  if(!v.every(isFinite)){sinp();return 1;}
   phi=v;return x.kinf*x.Sa/rq(v);}
 let S;
 function init(P0){
-  S={t:0,n:P0,Tm:TIN+DTM*P0,Tf:TIN+DTM*P0+DTF*P0,dc:0.5,ds:0,flow:1,ppm:0,tank:1,inj:false,trip:'',tt:0,om:0,k:1,rho:0,C:BI.map((b,i)=>b*P0/(LI[i]*LAM)),D:AD.map(a=>a*P0)};
-  let a=0,b=4000;for(let i=0;i<45;i++){const m=(a+b)/2;if(keff(xs(S.Tm,S.Tf,m),S.dc,0)>1)a=m;else b=m;}S.ppm=(a+b)/2;   // critical boron
-  S.X=xs(S.Tm,S.Tf,S.ppm);S.k=keff(S.X,S.dc,0);}
+  sinp();
+  S={t:0,n:P0,Tm:TIN+DTM*P0,Tf:TIN+DTM*P0+DTF*P0,dc:0.5,ds:0,flow:1,ppm:0,gd:0,tk:[1,1],inj:false,pt:0,trip:'',tt:0,om:0,k:1,rho:0,C:BI.map((b,i)=>b*P0/(LI[i]*LAM)),D:AD.map(a=>a*P0)};
+  const f=P0*FD,ph=f/xs(S.Tm,S.Tf,0,0,0).Sf;S.I=GI*f/LIO;S.xe=(GI+GX)*f/(LXE+SXE*ph);   // iodine and xenon in equilibrium
+  let a=0,b=4000;for(let i=0;i<45;i++){const m=(a+b)/2;if(keff(xs(S.Tm,S.Tf,m,S.xe,0),S.dc,0)>1)a=m;else b=m;}S.ppm=(a+b)/2;   // critical boron
+  S.X=xs(S.Tm,S.Tf,S.ppm,S.xe,0);S.k=keff(S.X,S.dc,0);}
 function step(dt,U,bud){                // advance dt seconds; U: controls; bud: maximal number of kinetic sub-steps
-  let used=0;
-  while(dt>1e-12&&used<bud){const hc=Math.min(dt,0.02);dt-=hc;
+  let used=0;if(S.melt)return 0;   // the fuel has melted: the simulation stops until Reset
+  const H=Math.max(0.05,dt/200);   // chunk length grows with the requested time step (high speeds)
+  while(dt>1e-12&&used<bud){const hc=Math.min(dt,H,S.hn||H),n0=S.n;dt-=hc;   // shorter chunks while the power changes fast (feedback within a pulse)
     if(S.trip){if(!U.stuck){S.dc=Math.min(1,S.dc+0.6*hc);S.ds=Math.min(1,S.ds+0.6*hc);}}
-    else{let v;if(U.fault===1)v=-VMAX;else if(U.auto){const e=Math.log(S.n/U.nset);v=KP*e+KD*S.om;}else v=(U.man-S.dc)/hc;
+    else if(S.ds>0)S.ds=Math.max(0,S.ds-hc/60);   // after a restart the safety rods are withdrawn in 60 s
+    else{let v;if(U.fault===1)v=-VMAX;else if(U.auto){const w=Math.max(-1/30,Math.min(1/30,-KP/KD*Math.log(S.n/U.nset)));v=KD*(S.om-w);}   /* aim at the inverse period w, |w| ≤ 1/30 s⁻¹ */ else v=(U.man-S.dc)/hc;
       S.dc=cl(S.dc+Math.max(-VMAX,Math.min(VMAX,v))*hc);}
     S.flow+=((U.fault===2?0.06:1)-S.flow)*hc/5;
-    if(U.prot&&S.trip&&S.t-S.tt>3&&S.ds<0.5)S.inj=true;          // the rods did not fall: automatic boron injection
+    if(U.prot&&S.trip&&S.t-S.tt>3&&S.ds<0.5)inject(U);          // the rods did not fall: automatic poison injection
     if(U.fault===3)S.ppm=Math.max(0,S.ppm-4*hc);   // dilution: clean water enters the primary circuit
-    if(S.inj&&S.tank>0){S.ppm+=(CT-S.ppm)*hc/600;S.tank=Math.max(0,S.tank-hc/150);}   // the tank holds a quarter of the primary water and empties in 150 s
-    S.X=xs(S.Tm,S.Tf,S.ppm);S.k=keff(S.X,S.dc,S.ds);const rho=S.rho=1-1/S.k;
+    if(S.inj&&S.tk[S.pt]>0){const P=PO[S.pt],d=P.f/P.t*Math.min(hc,S.tk[S.pt]*P.t);if(S.pt)S.gd+=(P.c-S.gd)*d;else S.ppm+=(P.c-S.ppm)*d;S.tk[S.pt]=Math.max(0,S.tk[S.pt]-hc/P.t);}   /* one tank per poison */
+    used+=30;S.X=xs(S.Tm,S.Tf,S.ppm,S.xe,S.gd);S.k=keff(S.X,S.dc,S.ds);   /* a chunk costs about thirty sub-steps */ const rho=S.rho=1-1/S.k;
     let r=hc,na=0;
-    while(r>1e-15){let h=Math.min(r,0.005);const ex=rho-(U.del?0.5*BT:0);if(ex>0)h=Math.min(h,0.2*LAM/ex);r-=h;used++;
+    while(r>1e-15){let h=Math.min(r,Math.max(0.005,hc/4));const ex=rho-(U.del?0.5*BT:0);if(ex>0)h=Math.min(h,0.2*LAM/ex);r-=h;used++;
       let den=1-h*rho/LAM,rhs=S.n+h*SRCN+Math.sqrt(2*S.n*h/(LAM*NN))*gau();   /* Langevin noise: random births and losses, variance 2NΔt/Λ */
       if(U.del)for(let i=0;i<6;i++){const q=1+h*LI[i];den+=h*BI[i]/(LAM*q);rhs+=h*LI[i]*S.C[i]/q;}
-      const n1=Math.max(rhs/den,1e-14);if(U.del)for(let i=0;i<6;i++)S.C[i]=(S.C[i]+h*BI[i]/LAM*n1)/(1+h*LI[i]);
-      S.om+=(Math.log(n1/S.n)/h-S.om)*Math.min(1,h/0.5);na+=(S.n+n1)/2*h;S.n=n1;if(used>=bud)break;}
-    na/=hc-r;for(let i=0;i<5;i++)S.D[i]+=(AD[i]*na-S.D[i])*(1-Math.exp(-LD[i]*hc));
+      const n1=Math.min(Math.max(rhs/den,1e-14),1e4);if(U.del)for(let i=0;i<6;i++)S.C[i]=(S.C[i]+h*BI[i]/LAM*n1)/(1+h*LI[i]);
+      S.om+=(Math.log(n1/S.n)/h-S.om)*Math.min(1,h/Math.max(0.5,10*hc));na+=(S.n+n1)/2*h;S.n=n1;if(used>=bud||S.n>1.5*n0&&S.n>1e-6)break;}   /* end the chunk early during a power burst */
+    dt+=r;
+    const he=hc-r;if(he<=0)break;const q0=S.n/n0;S.hn=(q0>1.2||q0<0.83)&&Math.max(S.n,n0)>1e-6?Math.max(2e-4,he/2):Math.min(H,hc*2);na/=he;for(let i=0;i<5;i++)S.D[i]+=(AD[i]*na-S.D[i])*(1-Math.exp(-LD[i]*he));   // he: time actually advanced
+    const f=na*FD,ph=f/S.X.Sf,I0=S.I;S.I=(S.I+GI*f*he)/(1+LIO*he);S.xe=(S.xe+(GX*f+LIO*I0)*he)/(1+(LXE+SXE*ph)*he);   // iodine and xenon (implicit)
     const pth=na*(1-ADS)+S.D.reduce((a,b)=>a+b),q=(S.Tf-S.Tm)/DTF;
-    S.Tf+=(pth-q)*DTF/TAUF*hc;S.Tm+=(q-S.flow*(S.Tm-TIN)/DTM)*DTM/TAUM*hc;S.pth=pth;S.t+=hc-r;
+    S.Tf+=(pth-q)*DTF/TAUF*he;S.Tm+=(q-S.flow*(S.Tm-TIN)/DTM)*DTM/TAUM*he;S.pth=pth;S.t+=he;
+    if(S.Tf>2800){S.melt=true;break;}   // UO₂ melts at about 2850 °C
     if(U.prot&&!S.trip){const per=1/S.om;S.trip=S.n>1.18?'P':per>0&&per<10&&S.n>1e-3?'T':S.Tm>330?'W':S.flow<0.85?'F':'';if(S.trip)S.tt=S.t;}}
   return used;}
+const inject=U=>{if(!S.inj){S.inj=true;S.pt=U.pois||0;}},rearm=()=>{if(S.trip){S.trip='';S.inj=false;}};
+const tank=U=>S.tk[S.inj?S.pt:U.pois];   // level of the tank in use or selected
 const delOn=()=>{S.C=BI.map((b,i)=>b*S.n/(LI[i]*LAM));};   // precursors in equilibrium with the present population
 const Pth=()=>S.n*(1-ADS)+S.D.reduce((a,b)=>a+b);
 $('md').innerHTML=T.md.map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('flt').innerHTML=T.flt.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
-const U={auto:true,nset:0.8,man:0.5,fault:0,stuck:false,prot:true,del:true};
+const U={auto:true,nset:0.8,man:0.5,fault:0,stuck:false,prot:true,del:true,pois:0};
 let anim=false,hist=[],fl=[],full=true,V={p:[],f:[]},coef=null;
-function reset(){init(0.8);U.nset=0.8;hist=[];fl=[];V={p:[],f:[]};$('rod').value=50;full=true;}
+function reset(){init(0.8);U.nset=0.8;U.man=0.5;hist=[];fl=[];V={p:[],f:[]};$('rod').value=50;full=true;}
 reset();
-const cs=['f1','f2','f3','f4','f5','f0','f6'].map(id=>({f:$(id),c:$('c'+id.slice(1)),x:$('c'+id.slice(1)).getContext('2d'),W:0,H:0}));
+const cs=['f1','f2','f3','f4','f5','f0','f6','f7'].map(id=>({f:$(id),c:$('c'+id.slice(1)),x:$('c'+id.slice(1)).getContext('2d'),W:0,H:0}));
 function size(){const d=devicePixelRatio||1;cs.forEach(o=>{const b=o.f.getBoundingClientRect();o.c.width=b.width*d;o.c.height=b.height*d;o.x.setTransform(d,0,0,d,0,0);o.W=b.width;o.H=b.height;});V={p:[],f:[]};full=true;}
 const ro=new ResizeObserver(size);cs.forEach(o=>ro.observe(o.f));
-function tick(span){const e=10**Math.floor(Math.log10(span/5)),m=span/5/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
+function tick(span,n=5){const e=10**Math.floor(Math.log10(span/n)),m=span/n/e;return e*(m<1.5?1:m<3.5?2:m<7.5?5:10);}
 const F12='12px "Hanken Grotesk",sans-serif',F13='600 13px "Hanken Grotesk",sans-serif',F18='600 18px "Hanken Grotesk",sans-serif';
 const RX=[1,2,3,4,5,6,7].map(k=>k/8);   // rod positions across the core: even k control rods, odd k safety rods
 const ER=()=>-Math.log(1-Math.random());
@@ -194,7 +229,7 @@ function sampleZ(){let s=0;for(const v of phi)s+=Math.max(v,0);let u=Math.random
 function draw1(dt){                     // the core: fuel, control and safety rods, borated water, neutrons (slowed-down Monte Carlo picture)
   const o=cs[0],cx=o.x,W=o.W,H=o.H;if(W<50)return;cx.clearRect(0,0,W,H);
   const vx0=16,vx1=W*0.56,vy0=34,vy1=H-14,x0=vx0+20,x1=vx1-20,z0=vy0+46,z1=vy1-20,Wc=x1-x0,Hc=z1-z0,rw=Math.max(5,Wc*0.018),X=S.X;
-  const bt=Math.min(1,S.ppm/2500);cx.fillStyle=`rgb(${10+60*bt},${70-20*bt},${90-10*bt})`;cx.beginPath();cx.roundRect(vx0,vy0,vx1-vx0,vy1-vy0,26);cx.fill();   // vessel with (borated) water
+  const bt=Math.min(1,(S.ppm+5*S.gd)/2500);cx.fillStyle=`rgb(${10+60*bt},${70-20*bt},${90-10*bt})`;cx.beginPath();cx.roundRect(vx0,vy0,vx1-vx0,vy1-vy0,26);cx.fill();   // vessel with (borated) water
   cx.strokeStyle='#bfe3da';cx.lineWidth=3;cx.stroke();
   const hot=Math.min(1,Math.max(0,(S.Tf-290)/900));cx.fillStyle=`rgba(${120+135*hot},${90+60*hot},40,0.55)`;   // fuel pins coloured by the fuel temperature
   for(let x=x0+4;x<x1-2;x+=7){if(RX.some(r=>Math.abs(x-(x0+r*Wc))<rw))continue;cx.fillRect(x,z0,3,Hc);}
@@ -230,20 +265,20 @@ function draw1(dt){                     // the core: fuel, control and safety ro
   const px0=vx1+18,px1=vx1+Math.min(80,W*0.1);let mx=Math.max(...phi);cx.strokeStyle='#2a8f80';cx.lineWidth=1;   // axial flux profile
   cx.beginPath();cx.moveTo(px0,z0);cx.lineTo(px0,z1);cx.stroke();cx.strokeStyle=CP;cx.lineWidth=2;cx.beginPath();
   for(let i=0;i<NZ;i++){const x=px0+phi[i]/mx*(px1-px0),z=z0+(i+0.5)/NZ*Hc;i?cx.lineTo(x,z):cx.moveTo(x,z);}cx.stroke();
-  cx.fillStyle=CP;cx.font=F12;cx.textAlign='left';cx.fillText('φ(z)',px0,z0-8);
+  cx.fillStyle=CP;cx.font=F12;cx.textAlign='left';cx.fillText('φ(z)',px0+4,z1+14);
   const tx=px1+18,tw=Math.min(90,W-tx-12),ty=z0+Hc*0.35,th=Hc*0.5;   // boric acid tank
-  cx.fillStyle='#04302b';cx.fillRect(tx,ty,tw,th);cx.fillStyle='rgba(255,92,138,0.6)';cx.fillRect(tx,ty+th*(1-S.tank),tw,th*S.tank);cx.strokeStyle='#bfe3da';cx.lineWidth=2;cx.strokeRect(tx,ty,tw,th);
-  cx.strokeStyle=S.inj&&S.tank>0?CB:'#2a8f80';cx.lineWidth=3;cx.beginPath();cx.moveTo(tx,ty+th-6);cx.lineTo(vx1,ty+th-6);cx.stroke();
-  cx.fillStyle='#bfe3da';cx.font=F12;cx.textAlign='center';T.tank.forEach((s,i)=>cx.fillText(s,tx+tw/2,ty-22+14*i));
-  cx.fillStyle=S.inj&&S.tank>0?CB:'#2a8f80';cx.beginPath();cx.arc((tx+vx1)/2,ty+th-6,6,0,7);cx.fill();
+  cx.fillStyle='#04302b';cx.fillRect(tx,ty,tw,th);cx.fillStyle='rgba(255,92,138,0.6)';const tl=tank(U);cx.fillRect(tx,ty+th*(1-tl),tw,th*tl);cx.strokeStyle='#bfe3da';cx.lineWidth=2;cx.strokeRect(tx,ty,tw,th);
+  cx.strokeStyle=S.inj&&tl>0?CB:'#2a8f80';cx.lineWidth=3;cx.beginPath();cx.moveTo(tx,ty+th-6);cx.lineTo(vx1,ty+th-6);cx.stroke();
+  cx.fillStyle='#bfe3da';cx.font=F12;cx.textAlign='center';T.tank[S.inj?S.pt:U.pois].forEach((s,i)=>cx.fillText(s,tx+tw/2,ty-22+14*i));
+  cx.fillStyle=S.inj&&tl>0?CB:'#2a8f80';cx.beginPath();cx.arc((tx+vx1)/2,ty+th-6,6,0,7);cx.fill();
   const yf=z1-8;cx.strokeStyle='#5fa8ff';cx.lineWidth=3;cx.beginPath();cx.moveTo(vx1,yf);cx.lineTo(tx+tw,yf);cx.stroke();   // primary circuit, pump
   const pr=11,pxp=tx+tw/2;cx.fillStyle='#073f3a';cx.beginPath();cx.arc(pxp,yf,pr,0,7);cx.fill();cx.strokeStyle='#bfe3da';cx.lineWidth=2;cx.stroke();
   V.ph=(V.ph||0)+(anim?dt*12*S.flow:0);for(let k=0;k<3;k++){const a=V.ph+k*2.094;cx.beginPath();cx.moveTo(pxp,yf);cx.lineTo(pxp+pr*0.8*Math.cos(a),yf+pr*0.8*Math.sin(a));cx.stroke();}
   cx.fillStyle='#bfe3da';cx.textAlign='center';cx.fillText(`${T.pump} ${fx(100*S.flow,0)} %`,pxp,yf+pr+16);
-  const rs=S.rho*1e5,bd=S.rho/BT,stt=S.trip?'SCRAM':bd>=1?T.state[3]:rs>5?T.state[2]:rs<-5?T.state[0]:T.state[1];   // status
-  cx.textAlign='right';cx.font=F18;cx.fillStyle=S.trip||bd>=1?CB:CN;cx.fillText(stt,W-12,26);
-  cx.font=F13;cx.fillStyle='#ffffff';cx.fillText(`P = ${sg((S.pth||S.n)*100,3)} %   k = ${fx(S.k,5)}`,W-12,46);
-  cx.fillStyle='#bfe3da';cx.font=F12;cx.fillText(`ρ = ${fx(rs,0)} pcm = ${fx(bd,3)} $`,W-12,62);
+  const rs=S.rho*1e5,bd=S.rho/BT,stt=S.melt?T.meltS:S.trip?'SCRAM':bd>=1?T.state[3]:rs>5?T.state[2]:rs<-5?T.state[0]:T.state[1];   // status
+  cx.textAlign='right';cx.font=W<520?'600 14px "Hanken Grotesk",sans-serif':F18;cx.fillStyle=S.melt||S.trip||bd>=1?CB:CN;cx.fillText(stt,W-12,26);
+  cx.font=W<520?F12:F13;cx.fillStyle='#ffffff';cx.fillText(`P = ${sg((S.pth||S.n)*100,3)} %   k = ${fx(S.k,5)}`,W-12,46);
+  cx.fillStyle='#bfe3da';cx.font=W<520?'11px "Hanken Grotesk",sans-serif':F12;cx.fillText(W<520?`ρ = ${fx(rs,0)} pcm`:`ρ = ${fx(rs,0)} pcm = ${fx(bd,3)} $`,W-12,62);
   cx.textAlign='center';cx.fillText(T.core,(x0+x1)/2,vy1-5);}
 const NUC=n=>[...Array(n)].map((_,i)=>{const r=Math.sqrt((i+0.5)/n),a=i*2.39996;return[r*Math.cos(a),r*Math.sin(a),(Math.sin(i*12.9898)*43758.5453%1+1)%1<0.39];});   // nucleons on a sunflower pattern, ≈ 39 % protons
 const NUR=NUC(44),NB=NUC(26),NK=NUC(18);
@@ -265,7 +300,7 @@ function draw0(now){                    // animated fission of ²³⁵U by a the
     if(t>2.3){cx.globalAlpha=Math.min(1,(t-2.3)/0.4)*(t>4.2?(4.5-t)/0.3:1);lab('3 n (≈ 2 MeV)',W*0.86,y0-H*0.36,CG);lab('γ',x0-W*0.2,y0-H*0.3,'#b49cff');lab('≈ 200 MeV',x0,H-10,'#ffffff');}}
   cx.globalAlpha=1;}
 function draw6(){                       // zoom on N(t) around its mean over the last seconds
-  const o=cs[6],cx=o.x,W=o.W,H=o.H,m={l:44,r:10,t:30,b:22};if(W<50)return;cx.clearRect(0,0,W,H);cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';cx.fillText(T.fl,8,14);
+  const o=cs[6],cx=o.x,W=o.W,H=o.H,m={l:44,r:10,t:30,b:22};if(W<50)return;cx.clearRect(0,0,W,H);cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';if(cx.measureText(T.fl).width>W-16)cx.font='11px "Hanken Grotesk",sans-serif';cx.fillText(T.fl,8,14);cx.font=F12;
   if(fl.length<5)return;let mu=0,s2=0;fl.forEach(p=>mu+=p.N);mu/=fl.length;fl.forEach(p=>s2+=(p.N-mu)**2);const sd=Math.sqrt(s2/(fl.length-1));
   let a=0;fl.forEach(p=>a=Math.max(a,Math.abs(p.N/mu-1)));a=Math.max(a*1.15,1e-12);const e=Math.floor(Math.log10(a)),sc=10**e,t0=fl[0].t,t1=fl[fl.length-1].t;
   const X=t=>m.l+(t-t0)/Math.max(t1-t0,1e-9)*(W-m.l-m.r),Y=v=>(m.t+H-m.b)/2-v/a*(H-m.t-m.b)/2,st=tick(2*a/sc)*sc;
@@ -274,11 +309,11 @@ function draw6(){                       // zoom on N(t) around its mean over the
   cx.textAlign='left';cx.fillText('(N − ⟨N⟩)/⟨N⟩ ×10'+sup(e),m.l,H-6);cx.textAlign='right';cx.fillText(fx(t1-t0,t1-t0<10?1:0)+' s',W-m.r,H-6);
   cx.strokeStyle=CP;cx.lineWidth=1.5;cx.beginPath();fl.forEach((p,i)=>{const x=X(p.t),y=Y(p.N/mu-1);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();
   cx.fillStyle='#ffffff';cx.textAlign='left';cx.fillText(`⟨N⟩ = ${sg(mu,4)}   σ = ${sg(sd,2)}   σ/⟨N⟩ = ${sg(sd/mu,2)}`,8,m.t-2);}
-function axisT(cx,W,H,m,t0,t1){const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),st=tick(t1-t0);cx.fillStyle='#bfe3da';cx.textAlign='center';cx.font=F12;
-  for(let t=Math.ceil(t0/st)*st;t<=t1+1e-9;t+=st)cx.fillText(fx(t,st<1?1:0),X(t),H-m.b+16);cx.textAlign='left';cx.fillText('t (s)',4,H-4);return X;}
+function axisT(cx,W,H,m,t0,t1){const u=t1-t0>7200?3600:1,X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),st=tick((t1-t0)/u,Math.max(2,Math.min(6,(W-m.l-m.r)/70)));cx.fillStyle='#bfe3da';cx.textAlign='center';cx.font=F12;   // seconds, or hours for long windows
+  for(let t=Math.ceil(t0/u/st)*st;t<=t1/u+1e-9;t+=st)cx.fillText(fx(t,st<1?1:0),X(t*u),H-m.b+16);cx.textAlign='left';cx.fillText(u>1?'t (h)':'t (s)',4,H-4);return X;}
 const win=()=>60*+$('sp').value;
 function draw2(){                       // neutron population and power, logarithmic
-  const o=cs[1],cx=o.x,W=o.W,H=o.H,m={l:62,r:70,t:14,b:30};cx.clearRect(0,0,W,H);if(!hist.length)return;
+  const o=cs[1],cx=o.x,W=o.W,H=o.H,m={l:62,r:70,t:22,b:30};cx.clearRect(0,0,W,H);cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';cx.fillText(T.g2,m.l+6,14);if(!hist.length)return;
   const t1=Math.max(S.t,win()),t0=t1-win();let lo=0,hi=Math.log10(1.3);hist.forEach(h=>{lo=Math.min(lo,Math.log10(h.n));hi=Math.max(hi,Math.log10(Math.max(h.n,h.p)));});
   lo=Math.max(-14,Math.floor(Math.min(lo,-1)));hi=Math.ceil(hi*10+0.5)/10;const X=axisT(cx,W,H,m,t0,t1),Y=v=>H-m.b-(Math.log10(v)-lo)/(hi-lo)*(H-m.t-m.b);
   cx.font=F12;const sd=Math.max(1,Math.ceil((hi-lo)/8));
@@ -294,48 +329,52 @@ function draw2(){                       // neutron population and power, logarit
   ln('p',CG);ln('n',CP);
   $('lg').innerHTML=[[CP,'',T.lN],[CG,'',T.lP],[CN,'6px',T.lS],[CB,'2px',T.lT]].map(([c,d,s])=>`<span><i style="display:inline-block;width:22px;border-top:2px ${d?'dashed':'solid'} ${c};vertical-align:middle;margin-right:5px"></i>${s}</span>`).join('');}
 function plot(o,ttl,ax,ser){              // time series with a left and a right axis
-  const cx=o.x,W=o.W,H=o.H,m={l:56,r:56,t:16,b:28};cx.clearRect(0,0,W,H);cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';cx.fillText(ttl,m.l+6,m.t+2);if(!hist.length)return;
+  const cx=o.x,W=o.W,H=o.H,m={l:56,r:56,t:36,b:28};cx.clearRect(0,0,W,H);cx.font=F12;cx.fillStyle='#bfe3da';cx.textAlign='left';cx.fillText(ttl,m.l+6,14);if(!hist.length)return;
   const t1=Math.max(S.t,win()),t0=t1-win(),X=axisT(cx,W,H,m,t0,t1),Ys=[];
   ax.forEach((a,j)=>{let [lo,hi]=a.r||[Infinity,-Infinity];if(!a.r){ser.filter(s=>s.a===j).forEach(s=>hist.forEach(h=>{lo=Math.min(lo,h[s.k]);hi=Math.max(hi,h[s.k]);}));const pd=Math.max((hi-lo)*0.1,a.min/2);lo-=pd;hi+=pd;}
     const Y=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b),st=tick(hi-lo);Ys.push(Y);cx.fillStyle=a.c;cx.textAlign=j?'left':'right';
     for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){if(!j){cx.strokeStyle='#2a8f80';cx.lineWidth=1;cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();}cx.fillText(fx(v,st<1?1:0),j?W-m.r+6:m.l-6,Y(v)+4);}
     cx.save();cx.translate(j?W-8:10,(H-m.b+m.t)/2);cx.rotate(j?Math.PI/2:-Math.PI/2);cx.textAlign='center';cx.fillText(a.u,0,0);cx.restore();
-    (a.h||[]).forEach(([v,c,s])=>{if(v<lo||v>hi)return;cx.setLineDash([5,4]);cx.strokeStyle=c;cx.lineWidth=1;cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.setLineDash([]);cx.fillStyle=c;cx.textAlign='center';cx.fillText(s,(m.l+W-m.r)/2,Y(v)-4);});});
+    (a.h||[]).forEach(([v,c,s])=>{if(v<lo||v>hi)return;cx.setLineDash([5,4]);cx.strokeStyle=c;cx.lineWidth=1;cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.setLineDash([]);cx.fillStyle=c;cx.textAlign='center';cx.fillText(s,(m.l+W-m.r)/2,Y(v)<m.t+14?Y(v)+13:Y(v)-4);});});
   ser.forEach(s=>{cx.strokeStyle=s.c;cx.lineWidth=2;cx.beginPath();hist.forEach((h,i)=>{const x=X(h.t),y=Ys[s.a](h[s.k]);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();});
-  cx.textAlign='right';let xl=W-m.r-6;[...ser].reverse().forEach(s=>{cx.fillStyle=s.c;cx.fillText(s.l,xl,m.t+2);xl-=cx.measureText(s.l).width+16;});}
+  cx.textAlign='left';let xl=m.l+6;ser.forEach(s=>{cx.fillStyle=s.c;cx.fillRect(xl,24,14,2);cx.fillText(s.l,xl+18,29);xl+=cx.measureText(s.l).width+30;});}
 function draw3(){plot(cs[2],T.g3,[{c:CP,u:'ρ (pcm)',min:100,h:[[BT*1e5,'#ffffff',T.beta],[0,'#bfe3da','']]},{c:'#bfe3da',u:T.ins,r:[0,100]}],[{k:'r',a:0,c:CP,l:'ρ'},{k:'dc',a:1,c:CG,l:T.rc},{k:'ds',a:1,c:CB,l:T.rs}]);}
 function draw4(){plot(cs[3],T.g4,[{c:CB,u:'°C',min:20},{c:CP,u:'°C',min:4,h:[[330,CB,'330 °C']]}],[{k:'Tf',a:0,c:CB,l:T.tf},{k:'Tm',a:1,c:CP,l:T.tm}]);}
-function draw5(){plot(cs[4],T.g5,[{c:CN,u:'ppm',min:50},{c:'#bfe3da',u:'%',r:[0,110]}],[{k:'b',a:0,c:CN,l:T.bor},{k:'fl',a:1,c:'#5fa8ff',l:T.pump},{k:'tk',a:1,c:CB,l:T.tk}]);}
+function draw7(){plot(cs[7],T.g7,[{c:CB,u:'ρ (pcm)',min:100},{c:'#bfe3da',u:'10¹⁵ cm⁻³',min:0.2}],[{k:'rx',a:0,c:CB,l:T.rx},{k:'I',a:1,c:CG,l:'¹³⁵I'},{k:'Xe',a:1,c:CP,l:'¹³⁵Xe'}]);}
+function draw5(){plot(cs[4],T.g5,[{c:CN,u:'ppm',min:50},{c:'#bfe3da',u:'%',r:[0,110]}],[{k:'b',a:0,c:CN,l:T.bor},{k:'g',a:0,c:'#ff9de0',l:'Gd'},{k:'fl',a:1,c:'#5fa8ff',l:T.pump},{k:'tk',a:1,c:CB,l:T.tk}]);}
 function table(){
   const X=S.X,r=(n,v,c)=>`<tr><td${c?` style="color:${c}"`:''}>${n}</td><td>${v}</td></tr>`,h0=s=>`<tr><th colspan="2">${s}</th></tr>`,per=1/S.om,P=(S.pth||S.n)*PN;
-  if(!coef||full){const k=S.k,rr=k1=>(1/k-1/k1)*1e5;coef=[rr(keff(xs(S.Tm,S.Tf+10,S.ppm),S.dc,S.ds))/10,rr(keff(xs(S.Tm+2,S.Tf,S.ppm),S.dc,S.ds))/2];keff(X,S.dc,S.ds);}
+  if(!coef||full){const k=S.k,rr=k1=>(1/k-1/k1)*1e5;coef=[rr(keff(xs(S.Tm,S.Tf+10,S.ppm,S.xe,S.gd),S.dc,S.ds))/10,rr(keff(xs(S.Tm+2,S.Tf,S.ppm,S.xe,S.gd),S.dc,S.ds))/2];keff(X,S.dc,S.ds);}
   let h=r(T.t[0],fx(S.k,5))+r(T.t[1],`${fx(S.rho*1e5,0)} pcm<br>${fx(S.rho/BT,3)} $`,CP)+r(T.t[2],Math.abs(per)>1e5||!isFinite(per)?'∞':sg(per,3)+' s')
    +r(T.t[3],sg(S.n*NN,3),CP)+r(T.t[4],sg(S.n*FN,3)+' s⁻¹')+r(T.t[5],`${sg(P,3)} MW<br>(≈ ${sg(P/3,3)} MW<sub>e</sub>)`,CG)+r(T.t[6],`${sg(S.D.reduce((a,b)=>a+b)*PN,3)} MW`)
    +r(T.t[7],fx(S.Tf,0)+' °C',CB)+r(T.t[8],fx(S.Tm,1)+' °C',CP)+r(T.t[9],fx(100*S.flow,0)+' %')+r(T.t[10],`${fx(100*S.dc,1)} % / ${fx(100*S.ds,1)} %`)
-   +r(T.t[11],fx(S.ppm,0)+' ppm',CN)+r(T.t[12],fx(100*S.tank,0)+' %')
+   +r(T.t[11],fx(S.ppm,0)+' ppm B'+(S.gd>0.05?`<br>${fx(S.gd,1)} ppm Gd`:''),CN)+r(T.t[12],fx(100*tank(U),0)+' %')
+   +r(T.t[18],`${fx(S.I/1e15,2)} / ${fx(S.xe/1e15,2)} ·10¹⁵ cm⁻³`)+r(T.t[19],fx(-X.SX/X.Sa*1e5,0)+' pcm',CB)
    +h0(T.xs)+r(T.t[13],`${fx(X.Sf,4)} / ${fx(X.Sa,4)}`)+r(T.t[14],`${fx(1/X.St,2)} / ${fx(1/X.Sa,2)} / ${fx(1/X.Sf,2)} cm`)
    +r(T.t[15],`${fx(X.eta,3)} · ${fx(X.eps,2)} · ${fx(X.p,3)} · ${fx(X.f,3)}<br>= ${fx(X.kinf,4)}`)+r(T.t[16],`${fx(X.L2,2)} + ${fx(X.tau,1)} = ${fx(X.M2,1)} cm²`)
    +r(T.t[17],`${fx(coef[0],2)} / ${fx(coef[1],1)} pcm/K`);
   $('tb').innerHTML=h;
-  const w=[];if(S.trip)w.push(T.trip[S.trip]);if(S.trip&&U.stuck&&S.ds<0.5)w.push(T.stk);if(S.inj)w.push(S.tank>0?T.inj:T.empty);if(S.rho>=BT)w.push(T.prompt);if(S.Tm>345)w.push(T.boil);$('st').innerHTML=w.join('<br>');
+  const w=[];if(S.trip)w.push(T.trip[S.trip]);if(S.trip&&U.stuck&&S.ds<0.5)w.push(T.stk);if(S.inj)w.push(tank(U)>0?T.inj[S.pt]:T.empty);if(S.melt)w.push(T.melt);if(S.rho>=BT)w.push(T.prompt);if(S.Tm>345)w.push(T.boil);$('st').innerHTML=w.join('<br>');
   $('nsv').textContent=U.auto?fx(100*U.nset,0)+' %':'—';$('rodv').textContent=fx(100*S.dc,1)+' %';$('rod').disabled=U.auto||!!S.trip;if(U.auto||S.trip)$('rod').value=100*S.dc;
-  const b=`t = ${S.t.toFixed(1)} s, mode ${U.auto?'auto':'manual'}, setpoint ${U.nset}, fault ${U.fault}, stuck ${U.stuck}, protection ${U.prot}, delayed ${U.del}\nn = ${S.n.toPrecision(4)}, k = ${S.k.toFixed(5)}, rods ${S.dc.toFixed(3)}/${S.ds.toFixed(3)}, boron ${S.ppm.toFixed(0)} ppm, Tf ${S.Tf.toFixed(0)} C, Tm ${S.Tm.toFixed(1)} C, trip ${S.trip||'-'}\n\n${T.com}:\n`;
+  const b=`t = ${S.t.toFixed(1)} s, mode ${U.auto?'auto':'manual'}, setpoint ${U.nset}, fault ${U.fault}, stuck ${U.stuck}, protection ${U.prot}, delayed ${U.del}\nn = ${S.n.toPrecision(4)}, k = ${S.k.toFixed(5)}, rods ${S.dc.toFixed(3)}/${S.ds.toFixed(3)}, boron ${S.ppm.toFixed(0)} ppm, Gd ${S.gd.toFixed(1)} ppm, Xe ${(S.xe/1e15).toFixed(2)}e15, poison ${U.pois}, Tf ${S.Tf.toFixed(0)} C, Tm ${S.Tm.toFixed(1)} C, trip ${S.trip||'-'}\n\n${T.com}:\n`;
   $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);}
 let lastT=performance.now(),acc=0;
 function loop(now){const dt=Math.min((now-lastT)/1000,0.05);lastT=now;
-  if(anim){step(dt*+$('sp').value,U,3e5);const w=win();if(!hist.length||S.t-hist[hist.length-1].t>=w/700)hist.push({t:S.t,n:S.n,p:S.pth||S.n,r:S.rho*1e5,dc:100*S.dc,ds:100*S.ds,Tf:S.Tf,Tm:S.Tm,b:S.ppm,fl:100*S.flow,tk:100*S.tank});
+  if(anim){step(dt*+$('sp').value,U,3e4);const w=win();if(!hist.length||S.t-hist[hist.length-1].t>=w/700)hist.push({t:S.t,n:S.n,p:S.pth||S.n,r:S.rho*1e5,dc:100*S.dc,ds:100*S.ds,Tf:S.Tf,Tm:S.Tm,b:S.ppm,g:S.gd,fl:100*S.flow,tk:100*tank(U),rx:-S.X.SX/S.X.Sa*1e5,I:S.I/1e15,Xe:S.xe/1e15});
     while(hist.length&&hist[0].t<S.t-w)hist.shift();acc+=dt;if(acc>0.25){acc=0;full=true;}}
   if(anim){fl.push({t:S.t,N:S.n*NN});if(fl.length>240)fl.shift();}
-  draw0(now);draw6();draw1(anim?dt:0);if(full){full=false;table();draw2();draw3();draw4();draw5();}
+  draw0(now);draw6();draw1(anim?dt:0);if(full){full=false;table();draw2();draw3();draw4();draw5();draw7();}
   requestAnimationFrame(loop);}
-$('go').textContent=T.go;
+$('go').textContent=T.go;$('opb').textContent=T.ops[0];
+$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
 $('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;full=true;};
 $('rs').onclick=()=>{reset();$('flt').value=0;U.fault=0;full=true;};
 $('md').onchange=()=>{U.auto=$('md').value==='0';if(U.auto)U.nset=Math.min(1.1,Math.max(0.1,Math.round(S.n*100)/100));else{U.man=S.dc;$('rod').value=100*S.dc;}full=true;};
 $('pu').onclick=$('pd').onclick=e=>{if(!U.auto){$('md').value='0';U.auto=true;U.nset=S.n;}U.nset=Math.min(1.1,Math.max(0.1,Math.round((U.nset+(e.target.id==='pu'?0.1:-0.1))*10)/10));full=true;};
 $('rod').oninput=()=>{U.man=+$('rod').value/100;full=true;};
 $('scr').onclick=()=>{if(!S.trip){S.trip='M';S.tt=S.t;}full=true;};
-$('inj').onclick=()=>{S.inj=true;full=true;};
+$('inj').onclick=()=>{inject(U);full=true;};$('ra').onclick=()=>{rearm();full=true;};
+$('poi').innerHTML=T.poi.map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('poi').onchange=()=>{U.pois=+$('poi').value;full=true;};
 $('prot').onchange=()=>{U.prot=$('prot').checked;};$('stk').onchange=()=>{U.stuck=$('stk').checked;};
 $('flt').onchange=()=>{U.fault=+$('flt').value;full=true;};
 $('del').onchange=()=>{U.del=$('del').checked;if(U.del)delOn();full=true;};
