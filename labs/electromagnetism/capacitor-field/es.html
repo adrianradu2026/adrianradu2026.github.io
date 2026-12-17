@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo y potencial eléctrico en un condensador plano (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: con un medidor de campo eléctrico y una sonda de llama mides el campo entre las placas de un condensador plano en función de la tensión y de la separación, y el potencial en función de la posición; compruebas E = U/d y la linealidad de V(x).">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/capacitor-field/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/capacitor-field/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/capacitor-field/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/capacitor-field/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/capacitor-field/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Campo y potencial eléctrico en un condensador plano (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: con un medidor de campo eléctrico y una sonda de llama mides el campo entre las placas de un condensador plano en función de la tensión y de la separación, y el potencial en función de la posición; compruebas E = U/d y la linealidad de V(x).">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/capacitor-field/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/capacitor-field/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/3.2}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#electromagnetism">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Campo eléctrico en un condensador plano</h1>
+<p>Entre las placas de un <span class="hl hw">condensador plano</span> el campo eléctrico es uniforme: E = U/d. Mides el campo con un <span class="hl hc">medidor de campo</span> montado en una placa y el potencial con una <span class="hl hb">sonda de llama</span> desplazada entre las placas, y compruebas que el potencial crece linealmente, con pendiente igual al campo.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experimento</label><select id="md"><option value="eu">E en función de U (d fija)</option><option value="ed">E en función de d (U fija)</option><option value="vx">V en función de la posición (sonda de llama)</option></select></div><div class="row"><div><label for="dd">Separación de las placas</label><select id="dd"><option value="4">4 cm</option><option value="6">6 cm</option><option value="8" selected>8 cm</option><option value="10">10 cm</option><option value="12">12 cm</option></select></div></div><div><label for="us">Tensión de la fuente</label><input id="us" type="range" min="0" max="250" step="0.5" value="0"></div><div id="xw"><div><label for="xs">Posición de la sonda</label><input id="xs" type="range" min="0" max="12" step="0.01" value="2"></div><div class="row"><button id="fm">◀ fino</button><button id="fp">fino ▶</button></div></div><div class="meter" id="ev"></div><p class="er">Lee el voltímetro analógico y el aparato digital y registra. Con la sonda de llama, lee la posición en la regla del banco (la placa a tierra no está en el cero de la regla) y el potencial.</p><div class="row"><div><label for="a1" id="l1"></label><input id="a1" type="number" step="0.1"></div><div><label for="a2" id="l2"></label><input id="a2" type="number" step="0.01"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>d (cm)</th><th>U (V)</th><th>U / x</th><th>E / V</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>Dos placas planas grandes están montadas en un banco óptico, a una separación ajustable (4–12 cm), y conectadas a una fuente de 0–250 V con voltímetro analógico. En la placa conectada a tierra hay un medidor de campo eléctrico (molino de campo) que indica E en kV/m. El potencial se mide con una sonda de llama: una pequeña llama de gas ioniza el aire circundante, de modo que la punta de la sonda toma el potencial del punto en que se encuentra; un voltímetro electrostático lo mide.</p><p>Qué simula la aplicación: el campo uniforme entre las placas, un medidor de campo con un error de calibración de unos pocos por ciento y un pequeño desplazamiento de cero, el potencial lineal entre las placas con el ruido de la llama y la regla del banco con origen aleatorio. Las lecturas y el tratamiento de datos los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>El campo eléctrico está relacionado con el potencial por E = −dV/dx. Entre dos planos paralelos a potenciales 0 y U, separados una distancia d mucho menor que su tamaño, el campo es uniforme: E = U/d, y el potencial crece linealmente, V(x) = Ux/d. Las superficies equipotenciales son planos paralelos a las placas.</p><p>Así, E es proporcional a U con d fija y a 1/d con U fija, y la pendiente de la recta V(x) es el propio E.</p></details>
+<details><summary>Procedimiento</summary><p>E(U): fija d y sube la tensión en pasos de 25–50 V. E(d): fija U y cambia la separación. V(x): fija U y d, desplaza la sonda de centímetro en centímetro y anota la posición en la regla y el potencial.</p></details>
+<details><summary>Tratamiento de datos</summary><p>De la pendiente de E(U) resulta 1/d, que se compara con la separación fijada; de E(1/d) resulta U. De V(x), la pendiente da E y el corte con el eje da la posición de la placa a tierra. Se compara E de la pendiente de V(x) con U/d y con la indicación del medidor de campo.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Las dependencias lineales confirman el campo uniforme. Una diferencia de unos pocos por ciento entre la separación obtenida de E(U) y la fijada revela el error de calibración del medidor de campo; una ordenada no nula es su desplazamiento de cero. La sonda de llama perturba un poco el campo, por lo que el potencial medido es algo menor.</p><p>El campo uniforme del condensador plano se usa para acelerar y desviar haces de partículas y como patrón de campo eléctrico.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: campo en un condensador", "probe": "sonda de llama", "fm": "medidor de campo", "vm": "voltímetro", "ruler": "regla del banco (cm)", "nor": "la regla se usa con la sonda de llama", "slope": "pendiente", "icpt": "ordenada", "lx": "posición en la regla (cm)", "need": "Completa las dos lecturas."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const KE=1+0.03*gauss(),E0F=(Math.random()-0.5)*0.06,X0=10+5*Math.random();    // field-meter calibration and zero (kV/m); bench position of the grounded plate (cm)
+let U=0,x=2,rows=[],eC=0,vC=0;
+const md=()=>$('md').value,d=()=>+$('dd').value;
+function meas(){eC=KE*U/(d()/100)/1000+E0F+0.004*gauss();vC=U*Math.min(1,Math.max(0,x/d()))*(1-0.02)+0.4*gauss();$('ev').textContent=md()==='vx'?`V = ${dec(vC,1)} V`:`E = ${dec(eC,2)} kV/m`;$('ev').dataset.v=(md()==='vx'?vC:eC).toFixed(2);}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,x0=W*0.12,sc=W*0.035,x1=x0+d()*sc,y0=H*0.15,y1=H*0.8;cx.clearRect(0,0,W,H);cx.fillStyle='#9ec5e8';cx.fillRect(x0-5,y0,5,y1-y0);cx.fillRect(x1,y0,5,y1-y0);
+  if(U>0){cx.strokeStyle=`rgba(255,79,176,${0.15+0.5*U/250})`;for(let k=1;k<8;k++){const y=y0+(y1-y0)*k/8;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x0,y);cx.stroke();cx.beginPath();cx.moveTo(x0+12,y-4);cx.lineTo(x0+4,y);cx.lineTo(x0+12,y+4);cx.stroke();}}
+  lab(cx,'0 V',x0-3,y0-6);lab(cx,'U',x1+3,y0-6);lab(cx,`d = ${d()} cm`,(x0+x1)/2,y1+18);
+  if(md()==='vx'){const xp=x0+Math.min(d(),x)*sc;cx.strokeStyle='#d4c3cf';cx.lineWidth=2;cx.beginPath();cx.moveTo(xp,H*0.98);cx.lineTo(xp,H*0.5);cx.stroke();cx.fillStyle='#ffd166';cx.beginPath();cx.ellipse(xp,H*0.46,4,9,0,0,TAU);cx.fill();lab(cx,T.probe,xp,H*0.36);}
+  else{cx.fillStyle='#5c2149';cx.fillRect(x0-34,H*0.4,29,H*0.16);lab(cx,T.fm,x0-8,H*0.62,'right');}
+  gauge(cx,W*0.76,H*0.82,H*0.48,U,250,5,'V');lab(cx,T.vm,W*0.78,H*0.94);}
+function ruler(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);if(md()!=='vx'){lab(cx,T.nor,W/2,H/2);return;}strip(cx,W,H*0.35,H*0.55,X0+x,W/6,0.1,1,T.ruler);}
+function plot(){const v=CV.c2;if(!v)return;const m=md(),k=key(),P=rows.filter(r=>r.k===k&&r.ok),cx=v.x,L={eu:['U (V)','E (kV/m)'],ed:['1/d (m⁻¹)','E (kV/m)'],vx:['x (cm)','V (V)']}[m];
+  if(!P.length){axes(v,0,m==='eu'?250:m==='ed'?30:12,0,m==='vx'?250:3,L[0],L[1]);$('fitr').textContent='';return;}
+  const xs=P.map(r=>m==='ed'?100/r.d:r.a),ys=P.map(r=>r.b),xm=Math.max(...xs)*1.1;const{X,Y}=axes(v,m==='vx'?Math.min(...xs)-1:0,xm,0,Math.max(...ys)*1.15,L[0],L[1]);dots(cx,X,Y,xs,ys);
+  if(P.length>=2&&new Set(xs).size>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,m==='vx'?Math.min(...xs)-1:0,xm);$('fitr').innerHTML=m==='eu'?`${T.slope} = 1/d → d = <b>${dec(100/(f.b*1000),2)}</b> cm; ${T.icpt} = ${dec(f.a,3)} kV/m`:m==='ed'?`${T.slope} = U = <b>${dec(f.b*1000,1)}</b> V`:`${T.slope} = E = <b>${dec(f.b/10,3)}</b> kV/m (U/d = ${dec(P[0].U/d()/10,3)} kV/m); x₀ = ${dec(-f.a/f.b,2)} cm`;}else $('fitr').textContent='';}
+function key(){const m=md();return m+'|'+(m==='eu'?d():m==='ed'?Math.round(U/5)*5:d()+'|'+Math.round(U/5)*5);}
+function table(){const k=key();$('tb').innerHTML=rows.filter(r=>r.k===k).map((r,i)=>`<tr><td>${i+1}</td><td>${r.d}</td><td>${dec(r.U,0)}</td><td>${dec(r.a,1)}</td><td>${dec(r.b,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.k}, d = ${r.d} cm, U = ${r.U} V, a = ${r.a}, b = ${r.b}`).join('\n'));}
+$('rec').onclick=()=>{const a=num('a1'),b=num('a2');if(!isFinite(a)||!isFinite(b)){$('msg').textContent=T.need;return;}$('msg').textContent='';const m=md();
+  if(m==='vx')rows.push({k:key(),d:d(),U,a,b,ok:near(a,X0+x,0.06)&&near(b,vC,2.5)});else rows.push({k:key(),d:d(),U:a,a,b,ok:near(a,U,6)&&near(b,eC,0.03)});table();};
+$('clr').onclick=()=>{const k=key();rows=rows.filter(r=>r.k!==k);table();};
+function info(){const m=md();$('l1').textContent=m==='vx'?T.lx:'U (V)';$('l2').textContent=m==='vx'?'V (V)':'E (kV/m)';$('xw').style.display=m==='vx'?'':'none';$('xs').max=d();x=Math.min(x,d());meas();table();draw();}
+function draw(){scene();ruler();}
+$('us').oninput=()=>{U=+$('us').value;meas();table();draw();};$('xs').oninput=()=>{x=+$('xs').value;meas();draw();};['md','dd'].forEach(i=>$(i).onchange=info);holdBtns([['fm',-1],['fp',1]]);
+window.redraw=()=>{draw();plot();};let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold&&md()==='vx'){x=Math.max(0,Math.min(d(),x+hold*0.4*D));$('xs').value=x;meas();draw();}requestAnimationFrame(loop);})(last);setInterval(meas,400);info();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

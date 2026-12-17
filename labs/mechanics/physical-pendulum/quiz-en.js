@@ -1,0 +1,16 @@
+// Quiz questions for the physical pendulum lab (English).
+const G=9.8055,TR=(R1,R2)=>{const k2=(R1*R1+R2*R2)/2,d=R1;return 2*Math.PI*Math.sqrt((k2+d*d)/(G*d)/100);};   // ring on a knife edge, cm
+const QUIZ=[
+ {q:"The physical pendulum has the same period as a simple pendulum of length…",o:["(k² + d²)/d, the equivalent length", "d, the distance from the axis to the center of mass", "k, the radius of gyration"],a:0,
+  e:"T = 2π√((k² + d²)/(gd)) is the period of a simple pendulum of length l = (k² + d²)/d, which is always longer than d."},
+ {q:"If the finite amplitude correction is ignored, the value of g computed from a period measured at θ<sub>0</sub> = 20°…",o:["comes out too small, by about 0.8%", "comes out too large, by about 0.8%", "is not affected by the amplitude"],a:0,
+  e:"At finite amplitude T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): the measured period is longer than T<sub>0</sub>, and g ∝ 1/T² comes out smaller. At 4° the effect is only 0.03%."},
+ {q:"Predict, then check: for the bar with holes, as the suspension hole moves from the center of mass to the end, the period…",o:["first decreases, has a minimum at d = k, then increases", "decreases all the way, down to a minimum at the end", "increases all the way, up to a maximum at the end"],a:0,
+  e:"T² ∝ (k² + d²)/d = d + k²/d has a minimum at d = k: very close to the center of mass the pendulum is very slow, and far from it the long equivalent length makes it slow again."},
+ {q:"Predict, then check: with the hand stopwatch instead of the photogate, for the same N…",o:["the results of g scatter much more", "the results are more precise", "the results are systematically larger"],a:0,
+  e:"The reaction error of about 0.08 s at start and at stop is much larger than the 1 ms of the electronic counter; with a large N its relative contribution decreases, but the photogate remains far better."},
+ {make(){const a=TR(10.5,21)*(1+(4*Math.PI/180)**2/16);return{q:`Measure in the app: ring on a knife edge, R<sub>1</sub> = 10.5 cm, R<sub>2</sub> = 21 cm, θ<sub>0</sub> = 4°, photogate. What is the period T = t/N?`,a,u:"s",tol:0.005,e:`d = R<sub>1</sub>, k² = (R<sub>1</sub>² + R<sub>2</sub>²)/2, T = 2π√((k² + d²)/(gd)) ≈ ${qf(a,4)} s (accepted within 0.5%).`};}},
+ {make(){const a=TR(7,14)*(1+(4*Math.PI/180)**2/16);return{q:`Measure in the app: ring with R<sub>1</sub> = 7 cm, R<sub>2</sub> = 14 cm, θ<sub>0</sub> = 4°, photogate. What is the period?`,a,u:"s",tol:0.005,e:`The equivalent length is (k² + d²)/d = 24.5 cm, so T ≈ ${qf(a,4)} s (accepted within 0.5%).`};}},
+ {make(){const k=qr(50,250)/10,d=qr(30,300)/10,g0=9.8055,T=Math.round(2*Math.PI*Math.sqrt((k*k+d*d)/(g0*d)/100)*1000)/1000,a=4*Math.PI**2*(k*k+d*d)/100/(d*T*T);return{q:`Calculate: a body with radius of gyration k = ${qf(k,3)} cm, suspended at d = ${qf(d,3)} cm from its center of mass, has a period T = ${qf(T)} s at small amplitude. What is g?`,a,u:"m/s²",tol:0.01,e:`g = 4π²(k² + d²)/(dT²) = ${qf(a)} m/s².`};}},
+ {make(){const k=qr(50,250)/10,d=qr(30,300)/10,a=(k*k+d*d)/d;return{q:`Calculate: what is the equivalent length of a physical pendulum with k = ${qf(k,3)} cm and d = ${qf(d,3)} cm?`,a,u:"cm",tol:0.01,e:`l = (k² + d²)/d = ${qf(a)} cm.`};}}
+];

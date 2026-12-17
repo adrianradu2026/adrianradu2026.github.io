@@ -1,0 +1,16 @@
+// Quiz questions for the nuclear reactor app (English).
+const EF=200*1.602176634e-13;   // energy per fission, J
+const QUIZ=[
+ {q:"When the multiplication factor k<sub>ef</sub> is exactly 1, the reactor is…",o:["critical: the number of neutrons stays constant", "subcritical: the chain reaction dies out", "supercritical: the power grows"],a:0,
+  e:"k<sub>ef</sub> is the ratio between the neutrons of two successive generations. For k<sub>ef</sub> = 1 each generation replaces the previous one exactly, so N and the fission power stay constant."},
+ {q:"Why do the delayed neutrons (about 0.65% of all fission neutrons for ²³⁵U) matter so much for control?",o:["they lengthen the time scale of the power changes to seconds or minutes", "they carry most of the energy released in each fission", "they are the only neutrons slow enough to cause new fissions"],a:0,
+  e:"With prompt neutrons alone a generation lasts about 10⁻⁴ s and the power would change far too fast for mechanical rods. As long as the reactivity stays below β = 650 pcm, the delayed neutrons set the pace; above β the reactor becomes prompt supercritical."},
+ {q:"Predict, then check: in automatic mode you press +10% (requested power). The controller first…",o:["withdraws the control rods, then partly reinserts them", "inserts the control rods, then partly withdraws them", "does not move the rods; the pumps change the power"],a:0,
+  e:"More power needs a positive reactivity for a while, so the rods come out; as the fuel and water heat up, the negative temperature feedback (Doppler, water) takes away reactivity and the rods settle in a new equilibrium position."},
+ {q:"Predict, then check: you press SCRAM. The thermal power…",o:["drops within seconds to a few per cent, then decreases slowly", "drops instantly to exactly zero and stays there", "stays the same until the coolant pumps are stopped"],a:0,
+  e:"The chain reaction stops quickly, but the radioactive fission products keep releasing energy: about 6–7% of the power just after shutdown, decreasing slowly. That is why the core must be cooled after the reactor is stopped."},
+ {q:`Measure in the app: with the default settings (2400 MW thermal), what is the fission rate F, in units of 10¹⁹ s⁻¹?`,a:2.4e9/EF/1e19,u:"× 10¹⁹ s⁻¹",tol:0.01,e:`F = P/E<sub>f</sub> = 2.4 × 10⁹ W / (200 MeV × 1.602 × 10⁻¹³ J/MeV) ≈ 7.49 × 10¹⁹ fissions per second (accepted within 1%).`},
+ {q:`Measure in the app: with the default settings, what is the infinite multiplication factor k<sub>∞</sub> = η·ε·p·f?`,a:1.0214,u:"",abs:0.003,e:`Read it in the table: k<sub>∞</sub> ≈ 1.021 (accepted within ±0.003). It is above 1, but neutron leakage from the finite core brings k<sub>ef</sub> down to 1.`},
+ {make(){const P=qr(1,40)*100,a=P*1e6/EF/1e19;return{q:`Calculate: a reactor produces a thermal power P = ${P} MW. How many fissions per second take place, if each fission releases 200 MeV? Give the result in units of 10¹⁹ s⁻¹.`,a,u:"× 10¹⁹ s⁻¹",tol:0.01,e:`F = P/E<sub>f</sub> = ${qf(a)} × 10¹⁹ s⁻¹.`};}},
+ {make(){const k=1+qr(-120,120,5)/10000||1.0005,a=(k-1)/k*1e5;return{q:`Calculate: the multiplication factor is k<sub>ef</sub> = ${qf(k,5)}. What is the reactivity ρ = (k − 1)/k, in pcm (1 pcm = 10⁻⁵)?`,a,u:"pcm",abs:Math.max(0.5,Math.abs(a)*0.01),e:`ρ = (k − 1)/k = ${qf(a,3)} pcm, that is ${qf(a/650,2)} $ (in units of β = 650 pcm).`};}}
+];

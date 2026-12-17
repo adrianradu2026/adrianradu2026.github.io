@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotometría: ley del inverso del cuadrado de la distancia y ley de Lambert (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: con un luxómetro en un banco óptico mides la iluminancia producida por una lámpara a distintas distancias y ángulos de incidencia, compruebas la dependencia 1/r² y la ley del coseno de Lambert y determinas la intensidad luminosa de la fuente.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/photometry/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/photometry/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/photometry/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/photometry/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/photometry/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fotometría: ley del inverso del cuadrado de la distancia y ley de Lambert (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: con un luxómetro en un banco óptico mides la iluminancia producida por una lámpara a distintas distancias y ángulos de incidencia, compruebas la dependencia 1/r² y la ley del coseno de Lambert y determinas la intensidad luminosa de la fuente.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/photometry/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/photometry/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/4}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#optics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Fotometría</h1>
+<p>La iluminancia producida por una <span class="hl hw">fuente puntual</span> disminuye con el cuadrado de la distancia, y sobre una superficie inclinada es proporcional al <span class="hl hc">coseno del ángulo de incidencia</span>. Desplazas y giras un <span class="hl hb">luxómetro</span> en un banco óptico, lees la posición y la iluminancia y compruebas ambas leyes, incluidos sus límites para fuentes extensas.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experimento</label><select id="md"><option value="i">dependencia con la distancia</option><option value="l">ley del coseno (Lambert)</option></select></div>
+<div class="row"><div><label for="sr">Fuente</label><select id="sr"><option value="s">bombilla pequeña (casi puntual)</option><option value="m">bombilla mate</option><option value="e">panel difusor extenso</option></select></div><div><label for="am">Sala</label><select id="am"><option value="d">oscura</option><option value="r">con luz ambiente</option></select></div></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="off"> Lámpara apagada (para medir el fondo)</label>
+<div><label for="xs" id="xl"></label><input id="xs" type="range"></div>
+<div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div>
+<div class="meter" id="iv"></div>
+<p class="er">Mide primero el fondo E_b con la lámpara apagada e introdúcelo abajo. Después, con la lámpara encendida, desplaza (o gira) el detector, lee la posición en la regla (o el ángulo en el limbo) y registra: la iluminancia se anota junto con la posición. La lámpara está en la división 5,0 cm.</p>
+<div class="row"><div><label for="xi" id="xil"></label><input id="xi" type="number" step="0.1"></div><button id="rec" style="align-self:end">Registrar</button></div>
+<div class="row"><div><label for="eb">Fondo E_b (lx)</label><input id="eb" type="number" step="0.1"></div><button id="clr" style="align-self:end">Vaciar</button></div>
+<p class="er" id="msg"></p><p class="er" id="fitr"></p>
+<div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th id="th2"></th><th></th><th>E (lx)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>En un banco óptico graduado hay una lámpara (una bombilla pequeña, casi puntual, una bombilla mate o un panel difusor más grande), con el filamento en la división 5 cm, y un luxómetro con fotoelemento que puede desplazarse por el banco y girar alrededor de un eje vertical, con un limbo graduado. La sala puede estar oscura o débilmente iluminada, y la lámpara puede apagarse para medir el fondo.</p><p>Qué simula la aplicación: la iluminancia sobre el fotoelemento para cualquier distancia y ángulo, para una fuente en forma de disco (que solo se comporta como puntual a distancias grandes frente a su tamaño), con luz de fondo, un pequeño error en la posición del filamento y ruido. Las lecturas de posición y de ángulo y el tratamiento de datos los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>Una fuente puntual de intensidad luminosa I (en candelas) emite en el ángulo sólido dΩ el flujo dΦ = I dΩ. Una superficie dS a la distancia r, perpendicular a los rayos, abarca el ángulo sólido dΩ = dS/r², así que la iluminancia es E = dΦ/dS = I/r² (en lux). Si la superficie está inclinada un ángulo θ respecto a los rayos, abarca un ángulo sólido cos θ veces menor: E = I cos θ/r² (ley de Lambert).</p><p>Para una fuente extensa, la ley 1/r² solo vale a distancias grandes frente a su tamaño. Para un disco luminoso de radio a, la iluminancia en el eje es E = I/(r² + a²): a distancias pequeñas crece más despacio que 1/r².</p><p>En coordenadas logarítmicas, lg E = lg I − 2 lg r es una recta de pendiente −2; la ordenada en el origen da la intensidad luminosa de la fuente.</p></details>
+<details><summary>Procedimiento</summary><p>Con la lámpara apagada, mide el fondo. Enciende la lámpara y desplaza el luxómetro desde 15–20 cm hasta más de 1 m de la lámpara, registrando 10–12 posiciones (más juntas a distancias pequeñas). Repite para las otras fuentes y para la sala iluminada. Para la ley de Lambert, fija el luxómetro a una distancia dada y gíralo de 0° a 80°, de 10 en 10°.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La distancia es r = x − 5 cm. Se resta el fondo y se representa lg(E − E<sub>b</sub>) frente a lg r; la pendiente debe ser −2, y de la ordenada (con r en cm) se calcula I. Para la ley de Lambert se representa E − E<sub>b</sub> frente a cos θ: una recta por el origen, de pendiente E<sub>0</sub>.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Para la bombilla pequeña, la pendiente en coordenadas logarítmicas debe ser −2 dentro de la incertidumbre. Para las fuentes extensas, los puntos a distancias pequeñas se apartan de la recta y la pendiente calculada en todo el intervalo resulta menor en valor absoluto: la ley 1/r² solo describe fuentes puntuales. No corregir el fondo curva la gráfica a distancias grandes. La ley del coseno se cumple bien a ángulos pequeños; a ángulos grandes intervienen la reflexión en la ventana del fotoelemento y el fondo.</p><p>Estas leyes son la base del cálculo de la iluminación (a qué distancia montar una lámpara, cómo inclinar un panel solar) y de la medida de intensidades de fuentes por comparación.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: fotometría", "lamp": "lámpara", "det": "luxómetro", "ruler": "regla del banco (cm)", "dial": "limbo del detector (θ)", "pos": "Posición del detector", "ang": "Ángulo de incidencia θ", "slope": "pendiente", "exp": "teórica −2", "icpt": "ordenada", "offs": "lámpara apagada", "need": "Introduce la posición (o el ángulo) leída."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const SRC={s:[40,0.4],m:[95,1.5],e:[150,5]},XL=5,DX=(Math.random()-0.5)*1.0,K=1+0.06*gauss();   // [luminous intensity (cd), source radius (cm)], lamp mark offset of the filament (cm), detector calibration
+let x=55,th=0,hold=null,rows=[],last=performance.now(),tq=0,cur=0;
+const md=()=>$('md').value,bg=()=>({d:0.3,r:14}[$('am').value]),on=()=>!$('off').checked,rad=a=>a*Math.PI/180;
+function lux(){const[I,R]=SRC[$('sr').value],r=(x-(XL+DX))/100,a=R/100;let E=on()?K*I/(r*r+a*a):0;if(md()==='l')E*=Math.max(0,Math.cos(rad(th)));return E+bg();}     // disc source: E = I/(r²+a²) on the axis
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,X=c=>W*0.03+c/150*W*0.94,yc=H*0.45;cx.clearRect(0,0,W,H);cx.fillStyle='#5c2149';cx.fillRect(X(0),yc+H*0.25,X(150)-X(0),6);
+  if($('am').value==='r'){cx.fillStyle='rgba(255,240,200,.05)';cx.fillRect(0,0,W,H);}
+  const R=SRC[$('sr').value][1];if(on()){const g=cx.createRadialGradient(X(XL),yc,2,X(XL),yc,W*0.5);g.addColorStop(0,'rgba(255,220,150,.55)');g.addColorStop(1,'rgba(255,220,150,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);}
+  cx.fillStyle=on()?'#ffe08a':'#6b5a40';cx.beginPath();cx.arc(X(XL),yc,Math.max(5,R*W/150*0.94),0,TAU);cx.fill();cx.fillStyle='#d4c3cf';cx.fillRect(X(XL)-2,yc,4,H*0.25);
+  cx.save();cx.translate(X(x),yc);cx.rotate(md()==='l'?rad(th):0);cx.fillStyle='#9ec5e8';cx.fillRect(-3,-H*0.12,6,H*0.24);cx.restore();cx.fillStyle='#d4c3cf';cx.fillRect(X(x)-2,yc+H*0.12,4,H*0.13);
+  cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText(T.lamp,X(XL),yc-H*0.2);cx.fillText(T.det,X(x),yc-H*0.2);for(let c=0;c<=150;c+=10)cx.fillText(c,X(c),yc+H*0.4);}
+function scale(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);
+  if(md()==='i'){const ppm=W/40,c=x,Xz=q=>W/2+(q-c)*10*ppm,y0=H*0.3;cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,H*0.6);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='center';
+    for(let mm=Math.floor((c-2.1)*10);mm<=(c+2.1)*10;mm++){const xx=Xz(mm/10);cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(mm%10===0?H*0.3:mm%5===0?H*0.2:H*0.12));cx.stroke();if(mm%10===0)cx.fillText(mm/10,xx,y0+H*0.48);}
+    cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+1);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,H*0.3);cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.fillText(T.ruler,6,H*0.18);}
+  else{const ppd=W/40,X=a=>W/2+(a-th)*ppd,y0=H*0.3;cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,H*0.6);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='center';
+    for(let a=Math.floor(th-21);a<=th+21;a++){const xx=X(a);cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(a%10===0?H*0.3:a%5===0?H*0.2:H*0.12));cx.stroke();if(a%10===0)cx.fillText(a,xx,y0+H*0.48);}
+    cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+1);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,H*0.3);cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.fillText(T.dial,6,H*0.18);}}
+const num=id=>parseFloat(($(id).value||'').replace(',','.'));
+function plot(){const v=CV.c2;if(!v)return;const R=rows.filter(r=>r.k===key()&&r.ok&&r.on),eb=num('eb')||0,cx=v.x;
+  if(md()==='i'){const P=R.filter(r=>r.q-XL>0&&r.E-eb>0);if(!P.length){axes(v,1,2.2,0,4,'lg r (cm)','lg (E − E_b)');$('fitr').textContent='';return;}
+    const xs=P.map(r=>Math.log10(r.q-XL)),ys=P.map(r=>Math.log10(r.E-eb));const{X,Y}=axes(v,Math.min(...xs)-0.1,Math.max(...xs)+0.1,Math.min(...ys)-0.2,Math.max(...ys)+0.2,'lg r (cm)','lg (E − E_b)');cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});
+    if(P.length>=3){const f=linfit(xs,ys),a=Math.min(...xs)-0.1,b=Math.max(...xs)+0.1;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(a),Y(f.a+f.b*a));cx.lineTo(X(b),Y(f.a+f.b*b));cx.stroke();
+      $('fitr').innerHTML=`${T.slope} = <b>${dec(f.b,3)}${isFinite(f.sb)?' ± '+dec(f.sb,3):''}</b> (${T.exp}); I = 10<sup>${dec(f.a,3)}</sup>·10⁻⁴ = <b>${dec(Math.pow(10,f.a)*1e-4,1)}</b> cd`;}else $('fitr').textContent='';}
+  else{if(!R.length){axes(v,0,1,0,1,'cos θ','E − E_b (lx)');$('fitr').textContent='';return;}const xs=R.map(r=>Math.cos(rad(r.q))),ys=R.map(r=>r.E-eb);const{X,Y}=axes(v,0,1.05,0,Math.max(...ys)*1.15,'cos θ','E − E_b (lx)');cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});
+    if(R.length>=3){const f=linfit(xs,ys);cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(1.05),Y(f.a+1.05*f.b));cx.stroke();$('fitr').innerHTML=`E<sub>0</sub> = <b>${dec(f.b,1)}</b> lx, ${T.icpt} = ${dec(f.a,1)} lx, r = ${dec(f.r,4)}`;}else $('fitr').textContent='';}}
+function key(){return md()+'|'+$('sr').value+'|'+$('am').value;}
+function table(){$('th2').textContent=md()==='i'?'x (cm)':'θ (°)';$('tb').innerHTML=rows.filter(r=>r.k===key()).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.q,1)}</td><td>${r.on?'':T.offs}</td><td>${dec(r.E,1)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+dec(r.t,1)}</td></tr>`).join('');plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.k}, ${r.on?'':'lamp off, '}${r.k[0]==='i'?'x':'theta'} = ${r.q}, E = ${r.E.toFixed(1)} lx`).join('\n'));}
+$('rec').onclick=()=>{const q=num('xi');if(!isFinite(q)){$('msg').textContent=T.need;return;}$('msg').textContent='';const t=md()==='i'?x:th,ok=Math.abs(q-t)<=(md()==='i'?0.11:0.6);rows.push({k:key(),q,E:cur,on:on(),t,ok});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.k!==key());table();};
+$('xs').oninput=()=>{if(md()==='i')x=+$('xs').value;else th=+$('xs').value;meas();draw();};$('eb').oninput=plot;
+['md','sr','am'].forEach(i=>$(i).onchange=()=>{const l=md()==='l';$('xs').min=l?0:10;$('xs').max=l?85:148;$('xs').step=l?0.1:0.01;$('xs').value=l?th:x;$('xl').textContent=l?T.ang:T.pos;$('xil').textContent=l?T.ang+' (°)':T.pos+' (cm)';meas();table();draw();});
+$('off').onchange=()=>{meas();draw();};
+for(const[id,d]of[['bm',-1],['bp',1],['fm',-0.1],['fp',0.1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=null;};}
+function meas(){const E=lux();cur=E*(1+0.005*gauss())+0.1*Math.abs(gauss());$('iv').textContent=`E = ${dec(cur,E<20?2:1)} lx`;}
+function draw(){scene();scale();}
+window.redraw=()=>{draw();plot();};
+function loop(now){const D=Math.min((now-last)/1000,0.05);last=now;if(hold){if(md()==='i'){x=Math.max(10,Math.min(148,x+hold*6*D));$('xs').value=x;}else{th=Math.max(0,Math.min(85,th+hold*15*D));$('xs').value=th;}draw();}tq+=D;if(tq>0.35){tq=0;meas();}requestAnimationFrame(loop);}
+$('md').onchange();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+// Întrebările quizului pentru aplicația cu numărarea radiațiilor gama (română).
+const PO=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p;};
+const QUIZ=[
+ {q:"Pentru numărători care urmează distribuția Poisson cu media λ, dispersia (varianța) este…",o:["egală cu media λ, deci σ = √λ", "egală cu λ², deci σ = λ", "independentă de λ, deci σ este constant"],a:0,
+  e:"Pentru evenimente aleatoare independente, numărul de impulsuri dintr-o fereastră urmează P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k!, cu varianța egală cu media. De aceea eroarea relativă √λ/λ = 1/√λ scade pe măsură ce numeri mai multe impulsuri."},
+ {q:"Departe de detector, dublezi distanța dintre sursă și detector. Rata de numărare datorată sursei…",o:["scade de circa 4 ori", "scade de circa 2 ori", "nu se schimbă"],a:0,
+  e:"La distanță mare Ω/4π ≈ d²/(16r²): unghiul solid al ferestrei, deci și rata R<sub>s</sub>, scade ca 1/r² (legea inversului pătratului distanței). Aproape de detector scăderea este mai lentă."},
+ {q:"Prezice, apoi verifică: alegi o medie mică pe fereastră (λ ≈ 2, de exemplu o fereastră scurtă și o sursă slabă). Histograma este…",o:["asimetrică, iar curba Gauss o descrie prost", "simetrică și bine descrisă de curba Gauss", "perfect plată"],a:0,
+  e:"La λ mic distribuția Poisson este asimetrică (nu poate coborî sub k = 0), așa că o curbă Gauss simetrică nu o descrie bine; pentru λ ≳ 20 cele două practic coincid."},
+ {q:"Prezice, apoi verifică: rată mare (10 MBq la 1–2 cm) și timp mort τ = 300 µs. Raportul s²/⟨k⟩ al numărătorilor devine…",o:["mai mic decât 1: numărătorile sunt mai puțin dispersate decât la Poisson", "mai mare decât 1: numărătorile sunt mai dispersate decât la Poisson", "exact 1, ca la orice proces Poisson, cu sau fără timp mort"],a:0,
+  e:"După fiecare impuls contorul este orb un timp τ, deci impulsurile sunt distanțate mai regulat decât niște evenimente aleatoare: raportul varianță/medie tinde spre (1 − mτ)², sub 1, iar histograma devine mai îngustă decât curba Poisson."},
+ {q:`Măsoară în aplicație: fereastra d = 28 mm, distanța r = 10 cm. Cât este fracțiunea geometrică Ω/4π, în %?`,a:100*(1-0.1/Math.sqrt(0.01+0.014**2))/2,u:"%",tol:0.01,e:`Ω/4π = [1 − r/(r² + d²/4)<sup>1/2</sup>]/2 ≈ 0,483% (se acceptă 1%); la distanță mare ar fi ≈ d²/(16r²) = 0,490%.`},
+ {q:`Măsoară în aplicație: ¹³⁷Cs, A = 1,00 µCi (37,2 kBq), eficiența ε = 2%, fereastra 28 mm, distanța 10 cm. Cât este rata așteptată de la sursă R<sub>s</sub>?`,a:3.054,u:"s⁻¹",tol:0.015,e:`R<sub>s</sub> = yAε Ω/4π = 0,851 × 37,2 kBq × 0,02 × 0,00483 ≈ 3,05 s⁻¹ (se acceptă 1,5%).`},
+ {make(){const l=qr(5,60)/10,k=Math.max(0,Math.round(l)+qr(-2,2)),a=PO(l,k);return{q:`Calculează: numărătorile urmează o distribuție Poisson cu media λ = ${qf(l)}. Cât este probabilitatea de a obține exact k = ${k} impulsuri într-o fereastră?`,a,u:"",tol:0.01,e:`P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k! = ${qf(a,3)}.`};}},
+ {make(){const m=qr(50,2000),t=qr(5,30)*10,a=m/(1-m*t*1e-6);return{q:`Calculează: un contor Geiger–Müller cu timpul mort τ = ${t} µs măsoară m = ${m} s⁻¹. Cât este rata reală n (modelul neparalizabil)?`,a,u:"s⁻¹",tol:0.01,e:`n = m/(1 − mτ) = ${qf(a)} s⁻¹; pierderile sunt de ${qf((a-m)/a*100,2)}%.`};}}
+];

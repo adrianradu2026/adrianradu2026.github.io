@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La distribución normal de los errores de medida (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: longitudes y diámetros de piezas de una misma serie, leídos con calibre y micrómetro, se reúnen en una población estadística; el histograma, la curva de Gauss, la linealización ln f frente a (x − x̄)² y la desviación estándar de las medias comprueban las propiedades de la distribución normal.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/gauss-errors/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/gauss-errors/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/gauss-errors/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/gauss-errors/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/gauss-errors/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La distribución normal de los errores de medida (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: longitudes y diámetros de piezas de una misma serie, leídos con calibre y micrómetro, se reúnen en una población estadística; el histograma, la curva de Gauss, la linealización ln f frente a (x − x̄)² y la desviación estándar de las medias comprueban las propiedades de la distribución normal.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/gauss-errors/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/gauss-errors/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/7}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La distribución normal de los errores de medida</h1>
+<p>Las piezas de una serie tienen dimensiones ligeramente distintas, y cada lectura con el <span class="hl hw">calibre</span> o el <span class="hl hw">micrómetro</span> añade su propio error. Los resultados de muchas medidas forman un <span class="hl hc">histograma</span> que se aproxima a la <span class="hl hb">curva de Gauss</span>; de él se obtienen el valor medio y la desviación estándar y se comprueban las propiedades de la distribución normal.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="qq">Magnitud medida</label><select id="qq"><option value="L">Longitud de las piezas (≈ 25 mm)</option><option value="D">Diámetro de las piezas (≈ 12 mm)</option></select></div><div><label for="in">Instrumento</label><select id="in"><option value="v10">Calibre con nonio de 1/10 mm</option><option value="v20">Calibre con nonio de 1/20 mm</option><option value="mic">Micrómetro de 0,01 mm</option></select></div></div>
+<p class="er" id="pc"></p>
+<div class="row"><div><label for="rd">Tu lectura (mm)</label><input id="rd" type="number" step="0.01" placeholder="mm"></div><div style="align-self:end"><button id="rec">Registrar</button></div></div>
+<button id="nx">Otra pieza</button>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Magnitud</th><th>Instrumento</th><th>x (mm)</th><th>Comprobación</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="nn"></p>
+<div class="row"><div><label for="cn">Medidas por compañero</label><select id="cn"><option>10</option><option selected>20</option><option>50</option></select></div><div style="align-self:end"><button id="col">Añadir los resultados de un compañero</button></div></div>
+<button id="clr">Vaciar todo</button>
+<h2>Análisis estadístico</h2>
+<div class="row"><div><label for="pl">Gráfica</label><select id="pl"><option value="h">Histograma y curva de Gauss</option><option value="l">ln f′ frente a (x − x̄)²</option></select></div><div><label for="bw">Anchura de clase (× resolución)</label><select id="bw"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option><option value="5">×5</option></select></div></div>
+<p class="er" id="st"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye tus lecturas.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>En la mesa de trabajo hay una caja con piezas cilíndricas de una misma serie de fabricación, de longitud nominal 25 mm y diámetro nominal 12 mm, e instrumentos para medir longitudes: un calibre con nonio de 1/10 mm, un calibre con nonio de 1/20 mm y un micrómetro de 0,01 mm. Cada estudiante mide una serie de piezas (una muestra), y los resultados de todos los estudiantes forman la población total.</p><p>Qué simula la aplicación: las dimensiones de las piezas, distribuidas normalmente alrededor del valor nominal (desviación estándar de 0,06 mm para la longitud y 0,02 mm para el diámetro, por las tolerancias de mecanizado), y los instrumentos, dibujados ampliados, en los que el estudiante hace la lectura. Tras cada registro, la aplicación indica si la lectura es correcta y, si no lo es, la lectura correcta; las lecturas erróneas quedan en la tabla, pero no entran en la población estadística. Los resultados de los compañeros se generan con las mismas piezas e instrumentos, con una pequeña proporción de lecturas erróneas en una división, como en operadores reales.</p></details>
+<details><summary>Teoría</summary><p>Cuando una magnitud está afectada por muchas causas de dispersión pequeñas e independientes, los resultados de sus medidas siguen la ley normal (de Gauss), con densidad de probabilidad φ(x) = exp(−(x − x̄)²/(2σ²))/(σ√(2π)). La curva es simétrica respecto al valor medio x̄, donde tiene su máximo, y tiene puntos de inflexión en x̄ ± σ; σ es la desviación estándar y σ² la varianza.</p><p>El área bajo la curva entre x̄ − σ y x̄ + σ es el 68,3% del área total, entre x̄ ± 2σ es el 95,4% y entre x̄ ± 3σ es el 99,7%. La anchura de la curva a media altura es 2σ√(2 ln 2) ≈ 2,355σ. El logaritmo de la densidad es una función lineal de (x − x̄)², con pendiente −1/(2σ²).</p><p>A partir de n resultados se estiman x̄ = Σx<sub>i</sub>/n y σ = √(Σ(x<sub>i</sub> − x̄)²/(n − 1)). Las medias de varias muestras de n medidas se distribuyen también normalmente, pero con desviación estándar σ<sub>m</sub> = σ/√n: la media es mucho más fiable que una medida individual. El resultado se escribe x = x̄ ± σ/√n.</p><p>Para obtener una curva suave a partir de un histograma con pocos sucesos, las frecuencias pueden promediarse con sus vecinas: f′<sub>j</sub> = (f<sub>j−1</sub> + 2f<sub>j</sub> + f<sub>j+1</sub>)/4.</p></details>
+<details><summary>Procedimiento</summary><p>Se eligen la magnitud y el instrumento. Para cada pieza se lee el instrumento: en el calibre, los milímetros enteros se leen en la escala principal, a la izquierda del cero del nonio, y la fracción a partir del número de la división del nonio que coincide con una división de la escala principal; en el micrómetro, los milímetros y medios milímetros se leen en el manguito y las centésimas en el tambor, frente a la línea de referencia. Se introduce el valor y se registra; se miden al menos 20 piezas.</p><p>Después se añaden los resultados de los compañeros (otras muestras de n medidas), hasta que la población total tenga unos cientos de valores. Se comparan los histogramas obtenidos con instrumentos de distinta precisión.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación construye el histograma de la población, con una anchura de clase elegida como múltiplo de la resolución del instrumento, las frecuencias promediadas f′ y la curva de Gauss con la media y la desviación estándar calculadas. La desviación estándar se obtiene de tres maneras: por su definición, por la anchura a media altura de la curva promediada y por la pendiente de la recta ln f′ frente a (x − x̄)². Se calculan los porcentajes de resultados dentro de los intervalos ±σ, ±2σ y ±3σ.</p><p>Para cada muestra (un estudiante, n medidas) se calcula la media; la desviación estándar de las medias de las muestras se compara con σ/√n. El resultado final se escribe x = x̄ ± σ/√N, donde N es el número total de medidas.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Para una población grande, los porcentajes en los intervalos ±σ, ±2σ, ±3σ deben ser próximos al 68%, 95% y 99,7%, y las tres estimaciones de σ deben ser parecidas; los puntos ln f′ deben estar aproximadamente sobre una recta: esto valida el carácter normal de la distribución. La desviación estándar de las medias de las muestras debe ser unas √n veces menor que σ.</p><p>Cuando la resolución del instrumento es comparable a σ (por ejemplo el calibre de 0,1 mm para el diámetro con σ = 0,02 mm), el histograma se reduce a unas pocas clases y la distribución real ya no puede observarse: el instrumento debe ser mucho más fino que la dispersión que queremos estudiar. Los errores sistemáticos (por ejemplo un cero incorrecto del instrumento) no se reducen promediando: desplazan toda la curva sin cambiar su forma.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: distribución de Gauss", "piece": "Pieza", "cal": "Calibre, resolución", "mic": "Micrómetro, resolución 0,01 mm (manguito: mm y medios mm; tambor: 50 divisiones)", "noread": "Introduce primero el valor leído.", "more": "Se necesitan al menos 5 resultados para el análisis.", "cnt": "frecuencia", "within": "En el intervalo", "fromhw": "de la anchura a media altura", "fromln": "de la pendiente de ln f′", "means": "Medias de las muestras", "samples": "muestras", "yours": "Tus lecturas", "total": "total en la población", "qn": {"L": "longitud", "D": "diámetro"}, "inn": {"v10": "calibre 0,1", "v20": "calibre 0,05", "mic": "micrómetro"}, "gross": "El valor está muy lejos de lo que marca el instrumento (¿unidades o coma equivocadas?). Vuelve a leer.", "zero": "Todos los valores coinciden: la resolución del instrumento es demasiado gruesa frente a la dispersión de las piezas y la distribución no puede observarse."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const Q={L:{nom:25.00,s:0.06},D:{nom:12.00,s:0.02}},INS={v10:0.1,v20:0.05,mic:0.01};   // nominal size and manufacturing spread (mm), instrument resolution
+let cur=null,rows=[],last=null;
+const qn=()=>$('qq').value,ins=()=>$('in').value;
+function newPiece(){const q=Q[qn()];cur={id:1+Math.floor(Math.random()*200),x:q.nom+q.s*gauss(),q:qn(),i:ins()};$('pc').innerHTML=`${T.piece} nr. ${cur.id}`;$('rd').value='';draw();}
+function trueRead(x,i){const r=INS[i];return Math.round(x/r)*r;}
+function draw(){const v=CV.c1;if(!v||!cur)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';
+  if(cur.i==='mic'){drawMic(cx,W,H);return;}
+  const r=INS[cur.i],n=Math.round(1/r),x=cur.x,ppm=W/(n===10?16:26),x0=W*0.08,m0=Math.floor(x)-2;   // vernier: n divisions over (n-1) mm
+  const X=mm=>x0+(mm-m0)*ppm,ym=H*0.42;
+  cx.fillStyle='#e8dfe6';cx.fillRect(0,ym-H*0.28,W,H*0.28);cx.fillStyle='#d4c3cf';cx.fillRect(X(x)-ppm*0.5,ym,ppm*(n*(1-r)+1),H*0.3);
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.textAlign='center';
+  for(let mm=m0;mm<=m0+(n===10?16:26);mm++){const xx=X(mm);cx.beginPath();cx.moveTo(xx,ym);cx.lineTo(xx,ym-(mm%10===0?H*0.16:mm%5===0?H*0.11:H*0.07));cx.stroke();if(mm%10===0)cx.fillText(mm/10,xx,ym-H*0.19);}
+  for(let k=0;k<=n;k++){const xx=X(x+k*(1-r));cx.beginPath();cx.moveTo(xx,ym);cx.lineTo(xx,ym+(k%(n/2)===0?H*0.14:k%(n/10)===0&&n===20?H*0.1:H*0.07));cx.stroke();if(k%(n/10)===0&&(n===10||k%(n/10*2)===0))cx.fillText(n===10?k:k/2,xx,ym+H*0.2);}
+  cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(`${T.cal} ${dec(r,2)} mm`,8,H-8);}
+function drawMic(cx,W,H){const x=cur.x,ppm=W/9,ym=H*0.5,xt=W*0.55,X=mm=>xt-(x-mm)*ppm;   // sleeve on the left, thimble edge at the reading
+  cx.fillStyle='#e8dfe6';cx.fillRect(0,ym-H*0.2,xt,H*0.4);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(0,ym);cx.lineTo(xt,ym);cx.stroke();cx.textAlign='center';
+  for(let h=Math.ceil((x-6)*2)/2;h<=x;h+=0.5){const xx=X(h),up=Math.abs(h-Math.round(h))<1e-9;cx.beginPath();cx.moveTo(xx,ym);cx.lineTo(xx,up?ym-H*0.1:ym+H*0.07);cx.stroke();if(up)cx.fillText(Math.round(h),xx,ym-H*0.13);}
+  // thimble: 50 divisions per turn, 0.5 mm per turn; cylinder seen from the side
+  const R=H*0.38,frac=((x%0.5)+0.5)%0.5/0.01;cx.fillStyle='#d4c3cf';cx.fillRect(xt,ym-R,W*0.3,2*R);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.beginPath();cx.moveTo(xt,ym-R);cx.lineTo(xt,ym+R);cx.stroke();cx.beginPath();cx.moveTo(xt,ym);cx.lineTo(xt+W*0.3,ym);cx.globalAlpha=0.25;cx.stroke();cx.globalAlpha=1;
+  for(let d=Math.floor(frac)-12;d<=Math.floor(frac)+12;d++){const a=(d-frac)*TAU/50,y=ym-R*Math.sin(a);if(Math.abs(a)>Math.PI/2)continue;const dd=((d%50)+50)%50;cx.beginPath();cx.moveTo(xt,y);cx.lineTo(xt+(dd%5===0?W*0.05:W*0.03),y);cx.stroke();
+    if(dd%5===0){cx.textAlign='left';cx.fillText(dd,xt+W*0.055,y+4);}}
+  cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(T.mic,8,H-8);}
+function stats(xs){const n=xs.length,m=xs.reduce((a,b)=>a+b)/n,s=Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/(n-1));return{n,m,s};}
+function analyse(){const v=CV.c3;if(!v)return;const xs=rows.filter(r=>r.q===qn()&&r.ok).map(r=>r.v);if(xs.length<5){axes(v,0,1,0,1,'x (mm)','f');$('st').textContent=xs.length?T.more:'';return;}
+  const S0=stats(xs);if(!(S0.s>0)){axes(v,0,1,0,1,'x (mm)','f');$('st').innerHTML=`N = ${S0.n}: x̄ = <b>${dec(S0.m,4)}</b> mm, σ = 0. ${T.zero}`;return;}
+  const S_=S0,r=INS[$('in').value],w=+$('bw').value*Math.max(r,...rows.filter(q=>q.q===qn()).map(q=>INS[q.i])),lo=Math.floor((S_.m-4*S_.s)/w)*w,nb=Math.min(400,Math.ceil(8*S_.s/w)+1),h=new Array(nb).fill(0);
+  xs.forEach(x=>{const k=Math.floor((x-lo)/w+1e-9);if(k>=0&&k<nb)h[k]++;});const sm=h.map((f,j)=>((h[j-1]||0)+2*f+(h[j+1]||0))/4),cen=j=>lo+(j+0.5)*w;
+  const kind=$('pl').value,cx=v.x;
+  if(kind==='h'){const ym=Math.max(...h,S_.n*w/(S_.s*Math.sqrt(TAU)))*1.15;const{X,Y}=axes(v,lo,lo+nb*w,0,ym,'x (mm)',T.cnt);cx.fillStyle='rgba(255,79,176,.45)';cx.strokeStyle='#ff4fb0';h.forEach((f,j)=>{cx.fillRect(X(lo+j*w)+1,Y(f),X(lo+(j+1)*w)-X(lo+j*w)-2,Y(0)-Y(f));});
+    cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();for(let x=lo;x<=lo+nb*w;x+=w/20){const y=S_.n*w/(S_.s*Math.sqrt(TAU))*Math.exp(-((x-S_.m)**2)/(2*S_.s*S_.s));x>lo?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();
+    cx.fillStyle='#9ec5e8';sm.forEach((f,j)=>{cx.beginPath();cx.arc(X(cen(j)),Y(f),3.5,0,TAU);cx.fill();});
+    for(const k of[-1,1]){cx.strokeStyle='rgba(255,255,255,.5)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(S_.m+k*S_.s),Y(0));cx.lineTo(X(S_.m+k*S_.s),Y(ym));cx.stroke();cx.setLineDash([]);}}
+  else{const P=sm.map((f,j)=>[(cen(j)-S_.m)**2,f]).filter(p=>p[1]>0.5);const xs2=P.map(p=>p[0]),ys2=P.map(p=>Math.log(p[1]));if(P.length<3){axes(v,0,1,0,1,'(x − x̄)² (mm²)','ln f′');return;}
+    const f=linfit(xs2,ys2),x1=Math.max(...xs2)*1.05;const{X,Y}=axes(v,0,x1,Math.min(...ys2)-0.3,Math.max(...ys2)+0.3,'(x − x̄)² (mm²)','ln f′');cx.fillStyle='#9ec5e8';P.forEach(p=>{cx.beginPath();cx.arc(X(p[0]),Y(Math.log(p[1])),4,0,TAU);cx.fill();});
+    cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();v.slopeS=f.b<0?Math.sqrt(-1/(2*f.b)):NaN;}
+  // half-width of the smoothed histogram
+  const jm=sm.indexOf(Math.max(...sm)),half=sm[jm]/2;let xl=null,xr=null;for(let j=jm;j>0;j--)if(sm[j-1]<=half){xl=cen(j-1)+(half-sm[j-1])/(sm[j]-sm[j-1])*w;break;}for(let j=jm;j<nb-1;j++)if(sm[j+1]<=half){xr=cen(j)+(sm[j]-half)/(sm[j]-sm[j+1])*w;break;}
+  const sH=xl!=null&&xr!=null?(xr-xl)/(2*Math.sqrt(2*Math.log(2))):NaN,fr=k=>xs.filter(x=>Math.abs(x-S_.m)<=k*S_.s+1e-12).length/S_.n*100;
+  const P2=sm.map((f,j)=>[(cen(j)-S_.m)**2,f]).filter(p=>p[1]>0.5),fl=P2.length>=3?linfit(P2.map(p=>p[0]),P2.map(p=>Math.log(p[1]))):null,sL=fl&&fl.b<0?Math.sqrt(-1/(2*fl.b)):NaN;
+  const G=[...new Set(rows.filter(r=>r.q===qn()).map(r=>r.who))].map(wh=>rows.filter(r=>r.q===qn()&&r.who===wh&&r.ok).map(r=>r.v)).filter(g=>g.length>=3),mn=G.map(g=>g.reduce((a,b)=>a+b)/g.length),nG=G.length?G.reduce((a,g)=>a+g.length,0)/G.length:0;
+  const sMeans=mn.length>=3?stats(mn).s:NaN;
+  $('st').innerHTML=`N = ${S_.n}: x̄ = <b>${dec(S_.m,4)}</b> mm, σ = <b>${dec(S_.s,4)}</b> mm, σ/√N = ${dec(S_.s/Math.sqrt(S_.n),4)} mm<br>`+
+    `${T.within} ±σ: <b>${dec(fr(1),1)}%</b> (68,3%), ±2σ: <b>${dec(fr(2),1)}%</b> (95,4%), ±3σ: <b>${dec(fr(3),1)}%</b> (99,7%)<br>`.replace('68,3',dec(68.3,1)).replace('95,4',dec(95.4,1)).replace('99,7',dec(99.7,1))+
+    `σ ${T.fromhw} = ${isFinite(sH)?dec(sH,4):'—'} mm; σ ${T.fromln} = ${isFinite(sL)?dec(sL,4):'—'} mm`+
+    (mn.length>=3?`<br>${T.means} (${mn.length} ${T.samples}, n ≈ ${dec(nG,0)}): σ<sub>m</sub> = <b>${dec(sMeans,4)}</b> mm, σ/√n = ${dec(S_.s/Math.sqrt(nG),4)} mm`:'');}
+function table(){const R=rows.filter(r=>r.who===0);$('tb').innerHTML=R.slice(-12).map(r=>`<tr><td>${r.k}</td><td>${T.qn[r.q]}</td><td>${T.inn[r.i]}</td><td>${dec(r.v,r.i==='mic'?2:r.i==='v20'?2:1)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+dec(r.tr,r.i==='mic'?2:r.i==='v20'?2:1)}</td></tr>`).join('');
+  $('nn').textContent=`${T.yours}: ${R.length}; ${T.total}: ${rows.filter(r=>r.ok).length}`;analyse();
+  mail(R.map(r=>`${r.k}: ${r.q}, ${r.i}, ${r.v}`).join('\n'));}
+window.redraw=()=>{draw();analyse();};
+$('qq').onchange=$('in').onchange=()=>{newPiece();analyse();};$('pl').onchange=analyse;$('bw').onchange=analyse;
+$('nx').onclick=newPiece;
+$('rec').onclick=()=>{const v=parseFloat(($('rd').value||'').replace(',','.'));if(!isFinite(v)){$('msg').textContent=T.noread;return;}const tr=trueRead(cur.x,cur.i);if(Math.abs(v-tr)>20*INS[cur.i]){$('msg').textContent=T.gross;return;}$('msg').textContent='';
+  rows.push({who:0,k:rows.filter(r=>r.who===0).length+1,q:cur.q,i:cur.i,v,tr,ok:Math.abs(v-tr)<INS[cur.i]/2+1e-9});table();newPiece();};
+$('col').onclick=()=>{const who=1+Math.max(0,...rows.map(r=>r.who)),n=+$('cn').value,q=Q[qn()];for(let k=0;k<n;k++){const x=q.nom+q.s*gauss();let v=trueRead(x,ins());if(Math.random()<0.04)v+=(Math.random()<0.5?-1:1)*INS[ins()];rows.push({who,k,q:qn(),i:ins(),v,tr:v,ok:true});}table();};
+$('clr').onclick=()=>{rows=[];table();};
+newPiece();table();
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atwood Machine: Laws of Motion and Gravitational Acceleration (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: an Atwood machine with photogates and an electronic counter; checking the distance laws of uniformly accelerated and uniform motion, and measuring the gravitational acceleration and the pulley friction.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/atwood-machine/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/atwood-machine/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/atwood-machine/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/atwood-machine/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/atwood-machine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atwood Machine: Laws of Motion and Gravitational Acceleration (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: an Atwood machine with photogates and an electronic counter; checking the distance laws of uniformly accelerated and uniform motion, and measuring the gravitational acceleration and the pulley friction.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/atwood-machine/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/atwood-machine/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/9}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Atwood Machine</h1>
+<p>Two bodies of equal mass, joined by a string over a pulley, are set in motion by a small <span class="hl hw">overload</span>. The acceleration is much smaller than g and is easily measured with <span class="hl hc">photogates</span>: the laws of uniformly accelerated and uniform motion are checked, and Newton’s second law gives the <span class="hl hb">gravitational acceleration</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experiment</label><select id="md"><option value="a">A. Uniformly accelerated motion (s versus t)</option><option value="b">B. Uniform motion after the overload is removed</option></select></div>
+<div class="row"><div><label for="mm">Mass of each body M (g)</label><select id="mm"><option>100</option><option selected>200</option><option>500</option></select></div><div><label for="mo">Overload m′ (g)</label><select id="mo"><option>2</option><option selected>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select></div></div>
+<div><label for="pu">Pulley</label><select id="pu"><option value="id">ideal (massless and frictionless)</option><option value="al" selected>aluminum, 30 g, slight bearing friction</option><option value="br">brass, 150 g, bearing friction</option></select></div>
+<div id="g_a" style="display:contents"><div><label for="ss">Distance to the stop photogate s = <b id="ssv"></b> cm</label><input id="ss" type="range" min="10" max="140" step="1" value="60"></div></div>
+<div id="g_b" style="display:none"><div><label for="s1">Distance to the ring platform s<sub>1</sub> = <b id="s1v"></b> cm</label><input id="s1" type="range" min="10" max="80" step="1" value="20"></div><div><label for="dd">Distance between photogates d = <b id="ddv"></b> cm</label><input id="dd" type="range" min="20" max="100" step="1" value="60"></div></div>
+<button id="go">Release the system</button>
+<div class="meter" id="mv">—</div>
+<div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Exp.</th><th>M (g)</th><th>m′ (g)</th><th>s or s<sub>1</sub>/d (cm)</th><th>t (s)</th><th>a (m/s²)</th><th>g (m/s²)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="stat"></p>
+<div><label for="pl">Plot</label><select id="pl"><option value="st">A: s versus t²</option><option value="sv">B: s₁ versus 1/t²</option><option value="gm">A: net force versus m′ (g and friction)</option></select></div>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>On a graduated vertical stand, a light pulley carries a string with two bodies of equal mass M at its ends. An overload m′ is placed on the left body; the system is held at the zero mark by an electromagnet and starts when it is switched off. In experiment A, a photogate at distance s stops the electronic counter started at release. In experiment B, a ring platform at distance s<sub>1</sub> retains the overload while the body continues; two photogates, at the platform and at distance d below it, measure the time the body takes to travel the distance d.</p><p>What the app simulates: the motion of the system with the chosen pulley (pulley mass and constant bearing friction, equivalent to a force F<sub>f</sub> at its rim), a massless inextensible string, gravitational acceleration 9.8055 m/s². The release has a random delay of about 2 ms and the photogates an uncertainty of about 0.5 ms; the counter shows milliseconds. After the overload is retained, friction slows the body very slightly, as in reality.</p></details>
+<details><summary>Theory</summary><p>Newton’s second law for the body with the overload (mass M + m′) and for the other body (mass M), together with the angular momentum theorem for the pulley (moment of inertia I, radius r), give, for an inextensible string that does not slip, the common acceleration a = (m′g − F<sub>f</sub>)/(2M + m′ + I/r²). For a disc pulley, I/r² = m<sub>p</sub>/2. With small overloads, a is much smaller than g, so the motion is easy to follow and to measure.</p><p>Starting from rest, the motion is uniformly accelerated: v = at and s = at²/2. The distance traveled is proportional to the square of the time; the graph of s versus t² is a straight line through the origin with slope a/2.</p><p>Once the overload is retained, the driving force vanishes (the remaining masses are equal) and the body moves practically uniformly, with the speed gained over the distance s<sub>1</sub>: v = √(2as<sub>1</sub>). The distance d is covered in the time t = d/v, so s<sub>1</sub> = d²/(2a)·(1/t²): the graph of s<sub>1</sub> versus 1/t² is a straight line through the origin with slope d²/(2a).</p><p>From the measured a, g = a(2M + m′ + I/r²)/m′ if friction is negligible. In general, (2M + m′ + I/r²)a = m′g − F<sub>f</sub>: plotting the left side against m′ gives a straight line with slope g and intercept −F<sub>f</sub>, which separates the gravitational acceleration from friction.</p></details>
+<details><summary>Procedure</summary><p>Experiment A: choose M, the overload m′ and the pulley, set the photogate at distance s and release the system; record the displayed time. Repeat for at least five distances between 20 and 140 cm, then for other overloads (at least three values).</p><p>Experiment B: set the ring platform at distance s<sub>1</sub> and the photogate spacing d (for example 60 cm); measure the travel time over d for at least four values of s<sub>1</sub>, with the same overload. Compare the results with the ideal and the real pulleys.</p></details>
+<details><summary>Data processing</summary><p>In experiment A each measurement gives a = 2s/t². Plot s(t²) separately for each overload; the slope of the line gives a/2, and its passing through the origin checks the distance law. In experiment B each measurement gives v = d/t and a = v²/(2s<sub>1</sub>); the slope of the line s<sub>1</sub>(1/t²) gives d²/(2a).</p><p>For each measurement the table computes g = a(2M + m′ + m<sub>p</sub>/2)/m′, neglecting friction, and the mean with the standard deviation of the mean. The graph of the net force (2M + m′ + m<sub>p</sub>/2)a against m′, made with all overloads, gives by linear regression g (the slope) and the friction force F<sub>f</sub> (minus the intercept). The time uncertainty (a few milliseconds over a few seconds) contributes less than 0.2% to a.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The points s(t²) and s<sub>1</sub>(1/t²) must lie on straight lines through the origin: the laws of uniformly accelerated and uniform motion are verified. The accelerations obtained by the two methods, with the same overload, must agree within their uncertainties.</p><p>With the ideal pulley, the values of g agree with the local value. With a real pulley, g computed without friction is systematically smaller, the more so the smaller the overload, because F<sub>f</sub> is a larger fraction of m′g; the force-versus-m′ line removes this systematic error and gives the friction directly. Neglecting the pulley mass would also give a systematic error (of order m<sub>p</sub>/(4M)). The Atwood machine thus shows how free fall is “slowed down” to make it measurable, and how systematic effects are separated by choosing the right graph.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Atwood machine", "nomove": "The overload does not overcome the pulley friction: the system does not move.", "nores": "Release the system and wait for the photogate result.", "slope": "slope", "icpt": "intercept", "pul": "Pulley"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const G=9.8055,PUL={id:[0,0],al:[0.03,0.0015],br:[0.15,0.003]};   // pulley: [mass (kg), bearing friction force at the rim (N)]
+let S,y=0,v=0,t=0,run=false,ph=0,res=null,rows=[],last=performance.now();
+function par(){const M=+$('mm').value/1000,m=+$('mo').value/1000,[mp,F]=PUL[$('pu').value],mode=$('md').value,s=+$('ss').value/100,s1=+$('s1').value/100,d=+$('dd').value/100;
+  return{M,m,mp,F,mode,s,s1,d,a1:Math.max(0,(m*G-F)/(2*M+m+mp/2)),a2:-F/(2*M+mp/2)};}
+function setup(){S=par();$('g_a').style.display=S.mode==='a'?'contents':'none';$('g_b').style.display=S.mode==='b'?'contents':'none';
+  if(S.mode==='b'&&S.s1+S.d>1.45){$('dd').value=Math.round((1.45-S.s1)*100);S=par();}
+  $('ssv').textContent=$('ss').value;$('s1v').textContent=$('s1').value;$('ddv').textContent=$('dd').value;
+  y=0;v=0;t=0;ph=0;run=false;res=null;$('mv').textContent='—';$('go').disabled=false;draw();}
+function advance(D){const n=Math.ceil(D/0.0005),h=D/n;
+  for(let i=0;i<n&&run;i++){const y0=y;
+    const a=(ph===0)?S.a1:(v>0?S.a2:0);v=Math.max(0,v+a*h);y+=v*h;t+=h;
+    const cross=z=>y0<z&&y>=z?t-h*(y-z)/(y-y0):null;
+    if(S.mode==='a'){const c=cross(S.s);if(c!=null){res={t:c+0.002*gauss()};}}
+    else{let c=cross(S.s1);if(c!=null){ph=1;res={t0:c+0.0005*gauss()};}
+      c=cross(S.s1+S.d);if(c!=null&&res){res.t=c+0.0005*gauss()-res.t0;}}
+    const stop=S.mode==='a'?S.s+0.05:S.s1+S.d+0.05;if(y>=stop||(ph===1&&v===0)){run=false;}}
+  if(res&&res.t!=null)$('mv').textContent=`t = ${dec(Math.round(res.t*1000)/1000,3)} s`;}
+function draw(){
+  const v_=CV.c1;if(!v_)return;const{x:cx,W,H}=v_,top=0.1*H,k=(H-0.1*H-60)/1.55,Y=z=>top+40+z*k,xc=W/2,r=Math.min(34,W*0.06);cx.clearRect(0,0,W,H);
+  // ruler
+  cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='right';cx.lineWidth=1;
+  cx.fillRect(xc-3,top,6,H*0.88);cx.beginPath();for(let c=0;c<=150;c+=5){const yy=Y(c/100);cx.moveTo(xc-3,yy);cx.lineTo(xc-(c%10?9:14),yy);if(c%20===0)cx.fillText(c,xc-17,yy+4);}cx.stroke();
+  // pulley
+  cx.fillStyle='#8a3a70';cx.beginPath();cx.arc(xc,top,r,0,TAU);cx.fill();cx.strokeStyle='#ff8ccf';cx.stroke();
+  cx.save();cx.translate(xc,top);cx.rotate(y/(r/k));cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(-r*0.8,0);cx.lineTo(r*0.8,0);cx.moveTo(0,-r*0.8);cx.lineTo(0,r*0.8);cx.stroke();cx.restore();
+  const bw=Math.min(54,W*0.1),bh=bw*0.9,xl=xc-r,xr=xc+r,yl=Y(y),yr=Y(1.5-y);
+  cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xl,top);cx.lineTo(xl,yl);cx.moveTo(xr,top);cx.lineTo(xr,yr-bh);cx.stroke();
+  cx.fillStyle='#a61e6e';cx.fillRect(xl-bw/2,yl,bw,bh);cx.fillRect(xr-bw/2,yr-bh,bw,bh);
+  const ov=S.mode==='a'||ph===0,ho=Math.max(5,bh*S.m/S.M*2.5);   // overload: on the block, or left on the ring platform
+  cx.fillStyle='#ffd166';if(ov)cx.fillRect(xl-bw*0.35,yl-ho,bw*0.7,ho);
+  if(S.mode==='b'){const yp=Y(S.s1);cx.fillStyle='#c2177e';cx.fillRect(xl-bw*0.75,yp-3,bw*0.2,6);cx.fillRect(xl+bw*0.55,yp-3,bw*0.2,6);if(!ov){cx.fillStyle='#ffd166';cx.fillRect(xl-bw*0.35,yp-3-ho,bw*0.7,ho);}}
+  const gate=z=>{const yy=Y(z)+bh;cx.strokeStyle='rgba(255,80,80,.9)';cx.lineWidth=2;cx.beginPath();cx.moveTo(xl-bw*0.9,yy);cx.lineTo(xl+bw*0.9,yy);cx.stroke();cx.fillStyle='#5c2149';cx.fillRect(xl-bw*0.9-8,yy-8,8,16);cx.fillRect(xl+bw*0.9,yy-8,8,16);cx.lineWidth=1;};
+  if(S.mode==='a')gate(S.s);else{gate(S.s1);gate(S.s1+S.d);}
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`t = ${dec(t,2)} s`,12,22);cx.fillText(`v = ${dec(v*100,1)} cm/s`,12,40);}
+function plot(){const v_=CV.c2;if(!v_)return;const k=$('pl').value,cols=['#ff4fb0','#9ec5e8','#ffd166','#8de0a6','#c9a7ff','#ff9f6e'];
+  let R,fx,fy,xl,yl;
+  if(k==='st'){R=rows.filter(r=>r.mode==='a');fx=r=>r.t*r.t;fy=r=>r.s;xl='t² (s²)';yl='s (m)';}
+  else if(k==='sv'){R=rows.filter(r=>r.mode==='b');fx=r=>1/(r.t*r.t);fy=r=>r.s1;xl='1/t² (s⁻²)';yl='s₁ (m)';}
+  else{R=rows.filter(r=>r.mode==='a');fx=r=>r.m*1000;fy=r=>r.a*(2*r.M+r.m+r.mp/2);xl="m′ (g)";yl='(2M + m′ + mₚ/2)a (N)';}
+  if(!R.length){axes(v_,0,1,0,1,xl,yl);$('fitr').textContent='';return;}
+  const xs=R.map(fx),ys=R.map(fy),x1=Math.max(...xs)*1.1,y1=Math.max(...ys)*1.15,y0=Math.min(0,...ys);const{X,Y}=axes(v_,0,x1,y0,y1,xl,yl);const cx=v_.x;
+  const grp=k==='gm'?[...new Set(R.map(r=>r.pu))].map(q=>R.filter(r=>r.pu===q)):[...new Set(R.map(r=>r.key))].map(q=>R.filter(r=>r.key===q));let out=[];
+  grp.forEach((g,j)=>{const c=cols[j%6],gx=g.map(fx),gy=g.map(fy);cx.fillStyle=c;gx.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(gy[i]),4,0,TAU);cx.fill();});
+    if(new Set(gx.map(x=>x.toFixed(6))).size>=2){const f=linfit(gx,gy);cx.strokeStyle=c;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();
+      if(k==='st')out.push(`<span style="color:${c}">m′ = ${g[0].m*1000} g: a = 2·pantă = <b>${sig(2*f.b,4)}</b> m/s²</span>`);
+      else if(k==='sv')out.push(`<span style="color:${c}">m′ = ${g[0].m*1000} g, d = ${dec(g[0].d*100,0)} cm: a = d²/(2·pantă) = <b>${sig(g[0].d**2/(2*f.b),4)}</b> m/s²</span>`);
+      else out.push(`<span style="color:${c}">${$('pu').querySelector(`[value="${g[0].pu}"]`).text}</span>: g = 1000·${T.slope} = <b>${dec(1000*f.b,3)}${isFinite(1000*f.sb)?' ± '+dec(1000*f.sb,3):''}</b> m/s², F<sub>f</sub> = −${T.icpt} = <b>${dec(-1000*f.a,2)}</b> mN`);}});
+  $('fitr').innerHTML=out.join('<br>').replaceAll('pantă',T.slope);}
+function table(){
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mode==='a'?'A':'B'}</td><td>${r.M*1000}</td><td>${r.m*1000}</td><td>${r.mode==='a'?dec(r.s*100,0):dec(r.s1*100,0)+' / '+dec(r.d*100,0)}</td><td>${dec(r.t,3)}</td><td>${sig(r.a,4)}</td><td>${dec(r.g,3)}</td></tr>`).join('');
+  const gs=rows.map(r=>r.g),n=gs.length;if(n){const m=gs.reduce((a,b)=>a+b)/n,sd=n>1?Math.sqrt(gs.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):NaN;
+    $('stat').innerHTML=`ḡ = <b>${dec(m,3)}</b> m/s²`+(n>1?`, s/√n = <b>${dec(sd/Math.sqrt(n),3)}</b> m/s² (n = ${n})`:'');}else $('stat').textContent='';
+  mail(`${T.pul}: ${$('pu').selectedOptions[0].text}\n`+rows.map((r,i)=>`${i+1}: ${r.mode}, M = ${r.M*1000} g, m' = ${r.m*1000} g, ${r.mode==='a'?'s = '+r.s*100+' cm':'s1 = '+r.s1*100+' cm, d = '+r.d*100+' cm'}, t = ${r.t.toFixed(3)} s`).join('\n'));plot();}
+window.redraw=()=>{draw();plot();};
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){advance(D);draw();}requestAnimationFrame(loop);}
+['md','mm','mo','pu'].forEach(id=>$(id).onchange=setup);['ss','s1','dd'].forEach(id=>$(id).oninput=setup);$('pl').onchange=plot;
+$('go').onclick=()=>{setup();if(S.a1<=0){$('msg').textContent=T.nomove;return;}$('msg').textContent='';run=true;};
+$('rec').onclick=()=>{if(!res||res.t==null||run){$('msg').textContent=T.nores;return;}$('msg').textContent='';
+  const t_=Math.round(res.t*1000)/1000,a=S.mode==='a'?2*S.s/t_**2:(S.d/t_)**2/(2*S.s1);
+  rows.push({mode:S.mode,M:S.M,m:S.m,mp:S.mp,s:S.s,s1:S.s1,d:S.d,t:t_,a,g:a*(2*S.M+S.m+S.mp/2)/S.m,pu:$('pu').value,key:`${S.M}/${S.m}/${$('pu').value}/${S.mode==='b'?S.d:''}`});res=null;table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();table();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Biot–Savart Law: Magnetic Field of a Straight Conductor (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: with a Hall probe and a teslameter you measure the magnetic flux density around a straight conductor carrying up to 120 A, against current and distance, then the field of two parallel conductors; you check B = μ₀I/(2πr) and determine μ₀.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Biot–Savart Law: Magnetic Field of a Straight Conductor (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: with a Hall probe and a teslameter you measure the magnetic flux density around a straight conductor carrying up to 120 A, against current and distance, then the field of two parallel conductors; you check B = μ₀I/(2πr) and determine μ₀.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/biot-savart-wire/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/7}#f1{aspect-ratio:16/3.2}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#electromagnetism">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Magnetic Field of a Straight Conductor</h1>
+<p>A <span class="hl hw">straight conductor</span> carrying a current is surrounded by circular magnetic field lines, and the flux density falls off inversely with distance: B = μ₀I/(2πr). You move a <span class="hl hc">Hall probe</span> along a ruler, read the position and the field and determine the <span class="hl hb">permeability of free space</span>; with two conductors you check the superposition of fields.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="md">Experiment</label><select id="md"><option value="br">B against position (fixed I)</option><option value="bi">B against I (fixed position)</option></select></div><div><label for="cf">Conductors</label><select id="cf"><option value="one">one conductor</option><option value="par">two, currents in the same direction</option><option value="anti">two, currents in opposite directions</option></select></div></div><div><label for="is">Current in the conductor</label><input id="is" type="range" min="0" max="120" step="0.1" value="0"></div><div><label for="xs">Probe position</label><input id="xs" type="range" min="-12" max="12" step="0.01" value="3"></div><div class="row"><button id="fm">◀ fine</button><button id="fp">fine ▶</button></div><div class="row"><div class="meter" id="iv"></div><div class="meter" id="bv"></div></div><p class="er">With I = 0 read the teslameter (B₀) and enter it. Then read the probe position on the ruler and the field, and record. The position of the conductor on the ruler is written next to it.</p><div class="row"><div><label for="xi">x read (cm)</label><input id="xi" type="number" step="0.01"></div><div><label for="bi">B (mT)</label><input id="bi" type="number" step="0.01"></div><div><label for="b0">B₀ (mT)</label><input id="b0" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>I (A)</th><th>x (cm)</th><th>B (mT)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A thick, long straight conductor is connected to the secondary of a high-current transformer (up to 120 A); the current is measured with a clamp meter. A tangential Hall probe connected to a digital teslameter (0.01 mT) moves along a ruler perpendicular to the conductor and measures the field component perpendicular to the ruler. The single conductor can be replaced by a pair of parallel conductors 4 cm apart, carrying currents in the same or in opposite directions.</p><p>What the app simulates: the field of a very long conductor and the superposition of the fields of two conductors, a zero offset of the teslameter and its noise, and a random position of the conductor on the ruler. Reading the ruler and the teslameter and processing the data are done by the student.</p></details>
+<details><summary>Theory</summary><p>The Biot–Savart law gives the field of a current element: dB = (μ₀/4π)·I·dl × r/r³. Integrating along a very long straight conductor gives B = μ₀I/(2πr), tangent to the circle of radius r centered on the conductor (right-hand rule).</p><p>For several conductors the fields add as vectors. Between two conductors with currents in the same direction the fields are opposite and cancel midway; for opposite currents they add between the conductors and weaken outside.</p></details>
+<details><summary>Procedure</summary><p>Note B₀ at zero current. B(I): fix the probe 2–3 cm from the conductor and raise the current in 20 A steps. B(x): set the current to 100 A and move the probe from 1 cm to 10 cm from the conductor, on both sides. For the pairs of conductors, scan the whole ruler, including the space between them.</p></details>
+<details><summary>Data processing</summary><p>B − B₀ against I is a straight line with slope μ₀/(2πr). B − B₀ against 1/r is a straight line with slope μ₀I/(2π). Both give μ₀. For two conductors, the app overlays on the points the curve computed from the individual fields.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The accepted value is μ₀ = 4π·10⁻⁷ ≈ 12.57·10⁻⁷ T·m/A. Deviations come from the uncertainty in the probe position (0.5 mm matters a lot at short distances), from the zero offset and from the finite length of a real conductor. The sign change of B from one side of the conductor to the other shows the circular character of the field lines.</p><p>The relation underlies the classical definition of the ampere and the contactless measurement of currents (clamp meters, Hall sensors).</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Biot–Savart, straight conductor", "probe": "Hall probe", "top": "view along the conductor", "ruler": "ruler (cm)", "slope": "slope", "sup": "Curve: superposition of the fields of the two conductors, for the tabulated values.", "need": "Enter the position and the field."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const MU=4e-7*Math.PI,XW=18+6*Math.random(),B0=(Math.random()-0.5)*0.08,A=2;     // wire position on the ruler (cm), teslameter offset (mT), half-distance of the pair (cm)
+let I=0,x=XW+3,rows=[],bC=0;
+const cf=()=>$('cf').value;
+function Bt(xx){const w=(p,s)=>s*MU*I/(TAU*(xx-p)/100)*1e3;return cf()==='one'?w(XW,1):cf()==='par'?w(XW-A,1)+w(XW+A,1):w(XW-A,1)+w(XW+A,-1);}      // mT, component perpendicular to the ruler
+window.setx=r=>{x=XW+r;meas();draw();};window.xr=()=>x;
+function meas(){let b=Bt(x);b=Math.max(-20,Math.min(20,b));bC=b+B0+0.004*gauss();$('bv').textContent=`B = ${dec(bC,2)} mT`;$('bv').dataset.v=bC.toFixed(2);$('iv').textContent=`I = ${dec(I,1)} A`;}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,X=c=>W/2+(c-XW)*W/34,y=H*0.5;cx.clearRect(0,0,W,H);const ws=cf()==='one'?[[XW,1]]:cf()==='par'?[[XW-A,1],[XW+A,1]]:[[XW-A,1],[XW+A,-1]];
+  for(const[p,s]of ws){for(const r of [1.5,3.5,6,9]){cx.strokeStyle=`rgba(255,79,176,${I>0?0.35:0.08})`;cx.beginPath();cx.arc(X(p),y,r*W/34,0,TAU);cx.stroke();}cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(p),y,7,0,TAU);cx.fill();lab(cx,s>0?'⊙':'⊗',X(p),y+4,'center','#2a0920');lab(cx,`${dec(p,1)} cm`,X(p),y-14);}
+  cx.strokeStyle='#9ec5e8';cx.lineWidth=3;cx.beginPath();cx.moveTo(X(x),y);cx.lineTo(X(x),H*0.95);cx.stroke();cx.lineWidth=1;cx.fillStyle='#9ec5e8';cx.fillRect(X(x)-4,y-4,8,8);lab(cx,T.probe,X(x)+8,H*0.9,'left');lab(cx,T.top,8,16,'left');}
+function ruler(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);strip(cx,W,H*0.35,H*0.55,x,W/6,0.1,1,T.ruler);}
+function plot(){const v=CV.c2;if(!v)return;const m=$('md').value,k=key(),P=rows.filter(r=>r.k===k&&r.ok),cx=v.x,b0=num('b0')||0;
+  if(m==='bi'){if(!P.length){axes(v,0,120,0,2,'I (A)','B (mT)');$('fitr').textContent='';return;}const xs=P.map(r=>r.I),ys=P.map(r=>r.B-b0);const{X,Y}=axes(v,0,125,0,Math.max(...ys)*1.15,'I (A)','B − B₀ (mT)');dots(cx,X,Y,xs,ys);
+    if(P.length>=2&&new Set(xs).size>=2){const f=linfit(xs,ys),r=Math.abs(P[0].x-XW)/100;fitline(cx,X,Y,f,0,125);$('fitr').innerHTML=`${T.slope} = μ₀/(2πr) → μ₀ = <b>${dec(f.b*1e-3*TAU*r*1e7,3)}</b>·10⁻⁷ T·m/A (r = ${dec(r*100,2)} cm)`;}else $('fitr').textContent='';return;}
+  if(cf()==='one'){if(!P.length){axes(v,0,1,0,2,'1/r (cm⁻¹)','B (mT)');$('fitr').textContent='';return;}const xs=P.map(r=>1/(r.x-XW)),ys=P.map(r=>r.B-b0),xa=Math.max(...xs.map(Math.abs))*1.1,ya=Math.max(...ys.map(Math.abs))*1.15,neg=xs.some(q=>q<0);const{X,Y}=axes(v,neg?-xa:0,xa,neg?-ya:0,ya,'1/r (cm⁻¹)','B − B₀ (mT)');dots(cx,X,Y,xs,ys);
+    if(P.length>=2&&new Set(xs).size>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,neg?-xa:0,xa);$('fitr').innerHTML=`${T.slope} = μ₀I/(2π) → μ₀ = <b>${dec(f.b*1e-5*TAU/P[0].I*1e7,3)}${isFinite(f.sb*1e-5*TAU/P[0].I*1e7)?' ± '+dec(f.sb*1e-5*TAU/P[0].I*1e7,3):''}</b>·10⁻⁷ T·m/A`;}else $('fitr').textContent='';return;}
+  const x0=XW-12,x1=XW+12,ym=Math.max(1,...P.map(r=>Math.abs(r.B-b0)))*1.2;const{X,Y}=axes(v,x0,x1,-ym,ym,'x (cm)','B − B₀ (mT)');dots(cx,X,Y,P.map(r=>r.x),P.map(r=>r.B-b0));
+  if(P.length>=4){cx.strokeStyle='rgba(255,209,102,.7)';cx.beginPath();let pen=false;const Is=I;I=P[0].I;for(let q=x0;q<=x1;q+=0.05){const b=Bt(q);if(Math.abs(b)>ym){pen=false;continue;}pen?cx.lineTo(X(q),Y(b)):cx.moveTo(X(q),Y(b));pen=true;}I=Is;cx.stroke();$('fitr').textContent=T.sup;}else $('fitr').textContent='';}
+function key(){const m=$('md').value;return m+'|'+cf()+'|'+(m==='bi'?dec(x,1):Math.round(I/5)*5);}
+function table(){const k=key();$('tb').innerHTML=rows.filter(r=>r.k===k).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.I,1)}</td><td>${dec(r.x,2)}</td><td>${dec(r.B,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(`B0 = ${$('b0').value}\n`+rows.map((r,i)=>`${i+1}: ${r.k}, I = ${r.I.toFixed(1)} A, x = ${r.x} cm, B = ${r.B} mT`).join('\n'));}
+$('rec').onclick=()=>{const xi=num('xi'),b=num('bi');if(!isFinite(xi)||!isFinite(b)){$('msg').textContent=T.need;return;}$('msg').textContent='';rows.push({k:key(),I,x:xi,B:b,ok:near(xi,x,0.06)&&near(b,bC,0.03)});table();};
+$('clr').onclick=()=>{const k=key();rows=rows.filter(r=>r.k!==k);table();};
+function draw(){scene();ruler();}
+$('is').oninput=()=>{I=+$('is').value;meas();table();draw();};$('xs').oninput=()=>{x=XW+(+$('xs').value);meas();table();draw();};$('b0').oninput=plot;['md','cf'].forEach(i=>$(i).onchange=()=>{meas();table();draw();});holdBtns([['fm',-1],['fp',1]]);
+window.redraw=()=>{draw();plot();};let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){x=Math.max(XW-12,Math.min(XW+12,x+hold*0.5*D));$('xs').value=x-XW;meas();draw();}requestAnimationFrame(loop);})(last);setInterval(meas,400);$('xs').value=3;meas();table();draw();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

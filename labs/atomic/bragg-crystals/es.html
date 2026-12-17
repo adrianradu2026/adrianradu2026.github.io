@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La ley de Bragg: difracción de rayos X en monocristales (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un goniómetro gira un monocristal en el haz de un tubo de rayos X mientras un contador Geiger–Müller registra la radiación reflejada; halla los máximos de las líneas características en varios órdenes, verifica la ley de Bragg y determina longitudes de onda, la distancia entre planos y la constante de Planck.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/bragg-crystals/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/bragg-crystals/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/bragg-crystals/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/bragg-crystals/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/bragg-crystals/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La ley de Bragg: difracción de rayos X en monocristales (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un goniómetro gira un monocristal en el haz de un tubo de rayos X mientras un contador Geiger–Müller registra la radiación reflejada; halla los máximos de las líneas características en varios órdenes, verifica la ley de Bragg y determina longitudes de onda, la distancia entre planos y la constante de Planck.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/bragg-crystals/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/bragg-crystals/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6.5}#f1{aspect-ratio:16/8}#f2{aspect-ratio:16/6}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La ley de Bragg: difracción de rayos X en monocristales</h1>
+<p>Un cristal refleja los rayos X solo a ciertos ángulos, para los cuales las ondas devueltas por los <span class="hl hw">planos atómicos</span> sucesivos se refuerzan. Girando el cristal y contando los fotones reflejados obtienes el <span class="hl hc">espectro del tubo</span>: las líneas características del ánodo y el fondo continuo. De los ángulos de los máximos resultan las <span class="hl hb">longitudes de onda</span> o la distancia entre los planos del cristal.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="cr">Cristal</label><select id="cr"><option value="nacl">NaCl (d = 282,01 pm)</option><option value="lif">LiF (d = 201,4 pm)</option><option value="kbr">KBr (d = 329,5 pm)</option><option value="un">desconocido</option></select></div><div><label for="an">Ánodo del tubo</label><select id="an"><option value="mo">molibdeno</option><option value="cu">cobre</option></select></div></div><div><label for="uu">Tensión del tubo (kV)</label><input id="uu" type="range" min="15" max="35" step="1" value="35"></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fl"> Filtro para Kβ</label><div><label for="ts">Ángulo del cristal θ</label><input id="ts" type="range" min="2.5" max="45" step="0.1" value="10"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><div class="row"><div><label for="dt">Tiempo de recuento</label><select id="dt"><option value="1" selected>1 s</option><option value="5">5 s</option><option value="20">20 s</option></select></div><button id="ms">Medir</button><button id="sc">Barrido completo</button></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lg"> Escala logarítmica</label><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="snd" style="width:auto"> sonido: clics del detector</label><p class="er">Haz un barrido completo y vuelve después con pasos de 0,1° y un tiempo de recuento mayor alrededor de cada máximo. Lleva el cursor al vértice del máximo, elige la línea y el orden y registra. Para el límite del espectro continuo, lleva el cursor a donde la tasa empieza a subir por encima del fondo.</p><div class="row"><div><label for="ln">Línea</label><select id="ln"><option value="a">Kα</option><option value="b">Kβ</option><option value="m">límite del espectro</option></select></div><div><label for="nn">Orden n</label><select id="nn"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div></div><div class="row"><button id="rec">Registrar el ángulo</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>línea</th><th>θ (°)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Rellena solo los resultados que hayas calculado: las longitudes de onda (cristal conocido), la distancia d (cristal desconocido) o h, a partir del límite del espectro.</p><div class="row"><div><label for="la">λ(Kα) (pm)</label><input id="la" type="number" step="0.01"></div><div><label for="lb">λ(Kβ) (pm)</label><input id="lb" type="number" step="0.01"></div></div><div class="row"><div><label for="d1">d (pm)</label><input id="d1" type="number" step="0.1"></div><div><label for="hh">h (10⁻³⁴ J·s)</label><input id="hh" type="number" step="0.001"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>El aparato de rayos X contiene un tubo con ánodo de molibdeno o de cobre, alimentado con una tensión ajustable entre 15 y 35 kV. Un colimador recorta un haz estrecho, que incide sobre un monocristal fijado en el centro de un goniómetro. Un contador Geiger–Müller, montado en el brazo del goniómetro, cuenta los fotones reflejados. El mecanismo gira el cristal un ángulo θ y, a la vez, el contador 2θ, de modo que el contador se encuentra siempre en la dirección de la reflexión.</p><p>Los cristales están cortados paralelamente a una familia de planos atómicos: NaCl, con distancia entre planos d = 282,01 pm, LiF, con 201,4 pm, KBr, con 329,5 pm, y un cristal desconocido. Ante el colimador puede colocarse un filtro delgado (circonio para el molibdeno, níquel para el cobre), que absorbe fuertemente la línea Kβ.</p><p>Qué simula la aplicación: el espectro del tubo, formado por el fondo continuo de frenado, que comienza en la longitud de onda mínima fijada por la tensión, y por las líneas características Kα y Kβ, que aparecen solo si la tensión supera el umbral de excitación del ánodo; la reflexión en los órdenes 1–4 en el cristal elegido; el fondo del contador y las fluctuaciones estadísticas del número de impulsos. La distancia entre planos del cristal desconocido es aleatoria. La búsqueda de los máximos y los cálculos los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>Los rayos X tienen longitudes de onda comparables a las distancias entre los átomos de un cristal, de modo que la red cristalina los difracta. Un haz que forma el ángulo θ con una familia de planos atómicos paralelos es reflejado por cada plano; las ondas reflejadas por dos planos vecinos, separados la distancia d, tienen una diferencia de camino 2d·sen θ. La reflexión es intensa solo si esa diferencia es un número entero de longitudes de onda: 2d·sen θ = nλ, con n = 1, 2, 3, … el orden de la reflexión. Esta es la ley de Bragg.</p><p>El espectro de un tubo de rayos X tiene dos componentes. Los electrones frenados en el ánodo emiten un espectro continuo, que se interrumpe bruscamente en la longitud de onda mínima λ<sub>mín</sub> = hc/(eU): un fotón no puede recibir más que toda la energía eU de un electrón. Numéricamente, λ<sub>mín</sub> = 1239,8 pm/U, con U en kilovoltios.</p><p>Si la energía de los electrones supera la energía de enlace de la capa K de los átomos del ánodo (20,0 keV en el molibdeno, 8,98 keV en el cobre), aparecen además líneas características: Kα, emitida cuando un electrón pasa de la capa L a la capa K, y Kβ, más débil y de longitud de onda menor, en el paso desde la capa M. Para el molibdeno, λ(Kα) = 71,08 pm y λ(Kβ) = 63,09 pm; para el cobre, 154,18 pm y 139,22 pm.</p><p>Para una línea dada, sen θ<sub>n</sub> = n·λ/(2d): representado en función del orden n, sen θ es una recta por el origen de pendiente λ/(2d). Conociendo d se obtiene λ; conociendo λ se obtiene d.</p></details>
+<details><summary>Procedimiento</summary><p>Elige el cristal de NaCl y el ánodo de molibdeno, a 35 kV. Haz un barrido completo con un tiempo de recuento de 1 s y localiza los máximos. Después mide punto a punto, con pasos de 0,1° y un tiempo de recuento de 5 o 20 s, alrededor de cada máximo, hasta que el vértice quede bien definido. La escala logarítmica te ayuda a ver los máximos débiles de orden superior.</p><p>Lleva el cursor al vértice de cada máximo, elige la línea (Kα o Kβ) y el orden y registra el ángulo. Introduce el filtro y observa qué máximos desaparecen. Reduce la tensión y sigue el desplazamiento del límite del espectro continuo y la desaparición de las líneas características por debajo del umbral de excitación.</p><p>Para dos o tres tensiones, registra el ángulo en el que comienza el espectro continuo. Repite después las mediciones con el cristal desconocido.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación representa sen θ en función de n para las dos líneas y traza las rectas por el origen, con sus pendientes e incertidumbres. Para un cristal conocido calculas λ = 2d·pendiente para Kα y Kβ. Para el cristal desconocido usas el valor aceptado de la longitud de onda Kα y calculas d = λ/(2·pendiente).</p><p>Del ángulo del límite del espectro continuo calculas λ<sub>mín</sub> = 2d·sen θ<sub>mín</sub> y después la constante de Planck, h = eU·λ<sub>mín</sub>/c. Escribe los resultados calculados en los campos de comprobación.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Que los ángulos de los máximos de los órdenes 1, 2, 3 cumplan sen θ<sub>n</sub> = n·sen θ₁ confirma la ley de Bragg. Las longitudes de onda obtenidas no dependen del cristal: cambia de cristal y compruébalo. La relación de intensidades Kα/Kβ y la rápida disminución de la intensidad con el orden explican por qué los máximos de orden alto exigen tiempos de recuento largos: la incertidumbre relativa de un número de N impulsos es 1/√N.</p><p>El límite del espectro continuo se desplaza hacia ángulos mayores al disminuir la tensión, de modo que el producto U·λ<sub>mín</sub> permanece constante: es una determinación directa de la constante de Planck, a partir del mismo balance de energía que en el efecto fotoeléctrico, pero recorrido en sentido inverso. La precisión está limitada porque el espectro no empieza bruscamente, sino que crece poco a poco desde el fondo.</p><p>Las líneas características no se desplazan al cambiar la tensión: su posición depende solo del material del ánodo. Por debajo del umbral de excitación desaparecen por completo, aunque el espectro continuo permanece. El filtro elimina Kβ porque su borde de absorción se encuentra entre las dos líneas.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: ley de Bragg", "tube": "tubo de rayos X", "cry": "cristal", "gm": "contador GM", "slope": "pendiente", "acc": "valor aceptado", "in": "en", "more": "Para la recta se necesitan máximos en al menos dos órdenes, medidos correctamente.", "nosp": "No hay mediciones alrededor de este ángulo: mide primero.", "nopk": "El cursor no está en el vértice de un máximo característico.", "badpk": "En este ángulo hay un máximo distinto del elegido: Kβ aparece a un ángulo menor que Kα, y los órdenes se suceden hacia ángulos grandes.", "notmin": "El límite del espectro continuo no está en este ángulo para la tensión elegida.", "needr": "Escribe al menos un resultado calculado.", "okcalc": "cálculo correcto ✓", "badlam": "no resulta de la pendiente: λ = 2d·pendiente", "badd": "no resulta de la pendiente: d = λ(Kα)/(2·pendiente)", "badh": "no resulta del límite del espectro: h = eU·λ_min/c", "nomin": "Registra primero el límite del espectro continuo."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+let actx=null,cbuf=null;
+function clicks(rate,D){const b=$('snd');if(!b||!b.checked||!actx||!(rate>0))return;if(!cbuf){const n=Math.round(actx.sampleRate*0.004);cbuf=actx.createBuffer(1,n,actx.sampleRate);const d=cbuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.22));}
+  let k=Math.min(4,rate*D<1?(Math.random()<rate*D?1:0):Math.round(rate*D+Math.sqrt(rate*D)*gauss()));while(k-->0){const s=actx.createBufferSource(),g=actx.createGain();s.buffer=cbuf;g.gain.value=0.35;s.connect(g).connect(actx.destination);s.start(actx.currentTime+Math.random()*D);}}
+if($('snd'))$('snd').onchange=()=>{if($('snd').checked){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}}};
+
+const CR={nacl:282.01,lif:201.4,kbr:329.5,un:230+110*Math.random()},AN={mo:{a:71.08,b:63.09,ed:20.0,fe:68.9},cu:{a:154.18,b:139.22,ed:8.98,fe:148.8}},HC=1239.84;   // d (pm); Kα, Kβ (pm), K edge (kV), Kβ-filter edge (pm)
+let pts=[],rows=[],last=performance.now(),lastN=null,fa=null,fb=null;
+const cr=()=>$('cr').value,an=()=>$('an').value,UU=()=>+$('uu').value,th=()=>+$('ts').value,dt=()=>+$('dt').value,dd=()=>CR[cr()];
+function cont(l,U){const lm=HC/U,x=l/lm;return x>1?60*(x-1)/(l/100)**2:0;}
+// counting rate (imp/s) at Bragg angle t (degrees)
+function rate(t){const d=dd(),A=AN[an()],U=UU(),s=Math.sin(rad(t)),fl=$('fl').checked,F=l=>fl&&l<A.fe?0.08:1;let r=1+cont(2*d*s,U)*F(2*d*s)+0.2*cont(d*s,U)*F(d*s);if(U>A.ed){const am=1500*(U/A.ed-1)**1.5/(35/20-1)**1.5;
+  for(let n=1;n<=4;n++)for(const[l,w]of[[A.a,1],[A.b,0.2]]){const q=n*l/(2*d);if(q<1){const t0=Math.asin(q)*180/Math.PI;r+=am*w*F(l)/n**2.2*Math.exp(-((t-t0)**2)/(2*0.13**2));}}}return r;}
+function pois(m){if(m>50)return Math.max(0,Math.round(m+Math.sqrt(m)*gauss()));const L=Math.exp(-m);let k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;}
+function meas(t){const n=pois(rate(t)*dt());pts=pts.filter(p=>Math.abs(p.t-t)>0.04);pts.push({t,r:n/dt()});lastN=n;return n;}
+function peak(k,n){const A=AN[an()],q=n*(k==='a'?A.a:A.b)/(2*dd());return q<1&&UU()>A.ed?Math.asin(q)*180/Math.PI:NaN;}
+function tmin(){return Math.asin(Math.min(1,HC/UU()/(2*dd())))*180/Math.PI;}
+function clearSp(){pts=[];lastN=null;}
+window.demo=()=>{clearSp();for(let t=2.5;t<=45;t+=0.1)meas(+t.toFixed(1));rows=[];for(const k of['a','b'])for(let n=1;n<=3;n++){const p=peak(k,n);if(p<45)rows.push({c:cr(),a:an(),k,n,th:+(p+0.03*gauss()).toFixed(1),u:UU(),ok:true});}$('ts').value=peak('a',1);table();scene();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const xc=W*0.42,yc=H*0.62,t=rad(th()),R=H*0.5;
+  cx.fillStyle='#5c2149';cx.fillRect(W*0.04,yc-H*0.13,W*0.13,H*0.26);lab(cx,T.tube+' ('+(an()==='mo'?'Mo':'Cu')+')',W*0.105,yc-H*0.17);cx.fillStyle='#2a0920';cx.fillRect(W*0.17,yc-H*0.03,W*0.05,H*0.06);
+  if($('fl').checked){cx.fillStyle='#9ec5e8';cx.fillRect(W*0.225,yc-H*0.07,W*0.004,H*0.14);}
+  cx.strokeStyle='#7a5d70';cx.lineWidth=1;cx.beginPath();cx.arc(xc,yc,R,-Math.PI*0.6,0.02);cx.stroke();for(let a=0;a<=90;a+=10){const q=-rad(a);cx.beginPath();cx.moveTo(xc+R*Math.cos(q),yc+R*Math.sin(q));cx.lineTo(xc+(R+6)*Math.cos(q),yc+(R+6)*Math.sin(q));cx.stroke();if(a%30===0)lab(cx,a+'°',xc+(R+18)*Math.cos(q),yc+(R+18)*Math.sin(q)+4);}
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(W*0.22,yc);cx.lineTo(xc,yc);cx.stroke();cx.setLineDash([4,4]);cx.strokeStyle='#7a5d70';cx.lineWidth=1;cx.beginPath();cx.moveTo(xc,yc);cx.lineTo(xc+R,yc);cx.stroke();cx.setLineDash([]);
+  const on=Math.min(1,rate(th())/400);cx.strokeStyle=`rgba(255,209,102,${0.25+0.75*on})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(xc,yc);cx.lineTo(xc+R*0.8*Math.cos(-2*t),yc+R*0.8*Math.sin(-2*t));cx.stroke();
+  cx.save();cx.translate(xc,yc);cx.rotate(-t);cx.fillStyle='#9ec5e8';cx.fillRect(-W*0.035,0,W*0.07,H*0.035);cx.restore();lab(cx,T.cry,xc,yc+H*0.14);
+  cx.save();cx.translate(xc,yc);cx.rotate(-2*t);cx.fillStyle='#f0cfe1';cx.fillRect(R*0.8,-H*0.035,W*0.09,H*0.07);cx.restore();lab(cx,T.gm,xc+(R*0.8+W*0.045)*Math.cos(-2*t),yc+(R*0.8+W*0.045)*Math.sin(-2*t)-H*0.06);
+  lab(cx,`θ = ${dec(th(),1)}°   2θ = ${dec(2*th(),1)}°`,W*0.8,H*0.25,'center','#ffd166');lab(cx,lastN==null?'':`N = ${lastN} ${T.in} ${dt()} s`,W*0.8,H*0.4);lab(cx,`U = ${dec(UU(),0)} kV`,W*0.8,H*0.55);}
+function plots(){let v=CV.c1;if(v){const cx=v.x,ym=Math.max(50,...pts.map(p=>p.r))*1.08,ly=$('lg').checked,f=q=>ly?Math.log10(Math.max(1,q)):q,{X,Y}=axes(v,0,45,0,ly?Math.ceil(f(ym)):ym,'θ (°)',ly?'lg R':'R (imp/s)');const S=[...pts].sort((a,b)=>a.t-b.t);cx.strokeStyle='#ff4fb0';cx.lineWidth=1.2;cx.beginPath();let pv=null;S.forEach(p=>{pv!=null&&p.t-pv<0.25?cx.lineTo(X(p.t),Y(f(p.r))):cx.moveTo(X(p.t),Y(f(p.r)));pv=p.t;});cx.stroke();
+    if(S.length<120)dots(cx,X,Y,S.map(p=>p.t),S.map(p=>f(p.r)));cx.strokeStyle='#ffd166';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(th()),Y(0));cx.lineTo(X(th()),Y(ly?Math.ceil(f(ym)):ym));cx.stroke();}
+  v=CV.c2;fa=fb=null;if(v){const cx=v.x,P=rows.filter(r=>r.c===cr()&&r.a===an()&&r.ok&&r.k!=='m'),{X,Y}=axes(v,0,4.5,0,0.8,'n','sin θ');let out=[];for(const[k,c,nm]of[['a','#ff4fb0','Kα'],['b','#9ec5e8','Kβ']]){const Q=P.filter(r=>r.k===k);if(!Q.length)continue;const xs=Q.map(r=>r.n),ys=Q.map(r=>Math.sin(rad(r.th)));dots(cx,X,Y,xs,ys,c);
+      if(new Set(xs).size>=2){const f=origfit(xs,ys);let sr=0,sx=0;xs.forEach((q,j)=>{sr+=(ys[j]-f.b*q)**2;sx+=q*q;});f.sb=Math.sqrt(sr/(xs.length-1)/sx);k==='a'?fa=f:fb=f;fitline(cx,X,Y,f,0,4.4,c);out.push(`${nm}: ${T.slope} = <b>${dec(f.b,4)} ± ${dec(f.sb,4)}</b>`);}}$('fitr').innerHTML=out.length?out.join('; '):T.more;}}
+function table(){$('tb').innerHTML=rows.filter(r=>r.c===cr()&&r.a===an()).slice(-30).map((r,i)=>`<tr><td>${i+1}</td><td>${r.k==='m'?'λ_min, '+dec(r.u,0)+' kV':(r.k==='a'?'Kα':'Kβ')+', n = '+r.n}</td><td>${dec(r.th,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plots();
+  mail(rows.map((r,i)=>`${i+1}: ${r.c}, ${r.a}, ${r.k}${r.k==='m'?' '+r.u+' kV':' n='+r.n}, theta = ${r.th} deg${r.ok?'':' (x)'}`).join('\n'));}
+$('ms').onclick=()=>{meas(+th().toFixed(1));plots();};$('sc').onclick=()=>{clearSp();for(let t=2.5;t<=45;t+=0.1)meas(+t.toFixed(1));plots();};
+$('rec').onclick=()=>{const k=$('ln').value,n=+$('nn').value,t=th();if(!pts.some(p=>Math.abs(p.t-t)<0.3)){$('msg').textContent=T.nosp;return;}let ok;if(k==='m'){ok=near(t,tmin(),0.35);$('msg').textContent=ok?'':T.notmin;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k==='m'&&r.u===UU()));}
+  else{const p=peak(k,n);ok=near(t,p,0.15);const oth=['a','b'].some(q=>[1,2,3,4].some(m=>near(t,peak(q,m),0.15)));$('msg').textContent=ok?'':oth?T.badpk:T.nopk;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k===k&&r.n===n));}rows.push({c:cr(),a:an(),k,n,th:+t.toFixed(1),u:UU(),ok});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>!(r.c===cr()&&r.a===an()));table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const la=num('la'),lb=num('lb'),d1=num('d1'),h=num('hh'),A=AN[an()],out=[],un=cr()==='un',M=rows.filter(r=>r.c===cr()&&r.a===an()&&r.ok&&r.k==='m').slice(-1)[0];
+  if(!un&&isFinite(la)){if(!fa)out.push(T.more);else{const s=2*dd()*fa.b,ok=near(la,s,0.01*s);out.push(`<span ${okc(ok)}>λ(Kα): ${ok?T.okcalc+' ('+T.acc+' '+dec(A.a,2)+' pm)':T.badlam}</span>`);}}
+  if(!un&&isFinite(lb)){if(!fb)out.push(T.more);else{const s=2*dd()*fb.b,ok=near(lb,s,0.01*s);out.push(`<span ${okc(ok)}>λ(Kβ): ${ok?T.okcalc+' ('+T.acc+' '+dec(A.b,2)+' pm)':T.badlam}</span>`);}}
+  if(isFinite(d1)){if(!fa)out.push(T.more);else{const s=A.a/(2*fa.b),ok=near(d1,s,0.01*s);out.push(`<span ${okc(ok)}>d: ${ok?T.okcalc:T.badd}</span>`);}}
+  if(isFinite(h)){if(!M)out.push(T.nomin);else{const s=QEH*M.u*2*dd()*Math.sin(rad(M.th)),ok=near(h,s,0.02*s);out.push(`<span ${okc(ok)}>h: ${ok?T.okcalc+' ('+T.acc+' 6'+T.dec+'626)':T.badh}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+const QEH=1.602176634e-19*1000*1e-12/2.99792458e8*1e34;   // e·(1 kV)·(1 pm)/c in units of 1e-34 J·s
+for(const id of['cr','an','fl'])$(id).onchange=()=>{clearSp();table();};$('uu').oninput=()=>{clearSp();plots();};$('lg').onchange=plots;holdBtns([['bm',-6],['fm',-0.3],['fp',0.3],['bp',6]]);
+window.redraw=()=>{scene();plots();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;clicks(rate(+$('ts').value),D);if(hold){const s=$('ts');s.value=Math.max(2.5,Math.min(45,+s.value+hold*D));plots();}scene();requestAnimationFrame(loop);})(last);$('ts').oninput=plots;table();window._t={peak,tmin};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

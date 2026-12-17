@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Speed of Light: Phase-Shift Method with Modulated Light (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: light from an LED modulated at 50.1 MHz travels a variable path to a receiver; the signal, mixed down to 50 kHz, is compared on an oscilloscope with the reference. From the delay measured with the cursors against distance you determine the speed of light in air, then the refractive index of water and other media.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/speed-of-light/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/speed-of-light/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/speed-of-light/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/speed-of-light/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/speed-of-light/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Speed of Light: Phase-Shift Method with Modulated Light (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: light from an LED modulated at 50.1 MHz travels a variable path to a receiver; the signal, mixed down to 50 kHz, is compared on an oscilloscope with the reference. From the delay measured with the cursors against distance you determine the speed of light in air, then the refractive index of water and other media.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/speed-of-light/">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/speed-of-light/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:10/6}#f0 canvas{touch-action:none;cursor:ew-resize}#f1{aspect-ratio:16/3.2}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#electromagnetism">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The Speed of Light</h1>
+<p>Light needs 3.3 nanoseconds per meter: too little for an ordinary oscilloscope. By modulating the intensity of an LED at <span class="hl hw">50.1 MHz</span> and mixing the signals with a nearby frequency, the delay is “stretched” a thousand times and becomes measurable. From the <span class="hl hc">delay</span> against distance you find the <span class="hl hb">speed of light</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Medium placed in the beam</label><select id="md"><option value="air">air only</option><option value="wa">water tube, L = 1 m</option><option value="ac">acrylic rod, L = 30 cm</option><option value="gl">glass block, L = 20 cm</option><option value="un">tube with unknown liquid, L = 1 m</option></select></div><div><label for="ss">Receiver position</label><input id="ss" type="range" min="20" max="200" step="0.01" value="60"></div><div class="row"><button id="fm">◀ fine</button><button id="fp">fine ▶</button></div><div><label for="tb2">Time base</label><select id="tb2"><option value="0.0000005">0,5 µs/div</option><option value="0.000001">1 µs/div</option><option value="0.000002" selected>2 µs/div</option><option value="0.000005">5 µs/div</option></select></div><div class="meter" id="dtv"></div><p class="er">Put one cursor on a (rising) zero crossing of the reference signal and the other on the corresponding crossing of the received signal; read Δt. Read the receiver position on the ruler and record. Repeat at 8–10 distances, then with each medium.</p><div class="row"><div><label for="si">s read on the ruler (cm)</label><input id="si" type="number" step="0.1"></div><div><label for="di">Δt (µs)</label><input id="di" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>s (cm)</th><th>Δt (µs)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A red LED whose intensity is modulated sinusoidally at ν = 50.1 MHz sends light through a lens to a photodiode receiver that can be moved along a graduated bench. The receiver signal and the reference signal of the transmitter are each mixed with a 50.05 MHz signal; after filtering, two signals of frequency ν₁ = 50 kHz remain, which keep the original phase shift and can be displayed on a two-channel oscilloscope. A water tube, an acrylic rod or a glass block can be placed in the light path.</p><p>What the app simulates: the two 50 kHz signals with the delay due to the light path (in air and in the medium), a fixed unknown delay from the electronics and cables, the weakening of the signal with distance and noise. The position of the transmitter on the ruler is random. Placing the cursors, the readings and the interpretation are done by the student.</p></details>
+<details><summary>Theory</summary><p>If the receiver moves away by Δs, the light arrives later by Δt<sub>real</sub> = Δs/c and the modulation signal is shifted in phase by Δφ = 2πν·Δt<sub>real</sub>. Mixing preserves the phase shift, but at the frequency ν₁ it corresponds to a delay Δt = Δφ/(2πν₁) = (ν/ν₁)·Δt<sub>real</sub>: time is stretched by K = ν/ν₁ = 1002.</p><p>Hence Δt = Δt₀ + (K/c)·s: the delay grows linearly with distance with slope K/c, so c = K/slope. The term Δt₀ contains the fixed delays of the apparatus and does not affect the slope.</p><p>In a medium of index n and length L the light is delayed by an extra (n − 1)L/c, hence on the oscilloscope by Δt′ = K(n − 1)L/c, which gives n = 1 + cΔt′/(KL).</p></details>
+<details><summary>Procedure</summary><p>In air: move the receiver in 20 cm steps and measure the delay with the cursors each time. Then insert the media one by one and measure the delay at one or two receiver positions.</p></details>
+<details><summary>Data processing</summary><p>The app plots Δt(s) for air and computes the regression line; the slope gives c. For each medium, the difference between the measured delay and that given by the line at the same position is Δt′, which gives n.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The exact value is c = 2.998·10⁸ m/s; the result must contain it within the uncertainty given by the regression. The fixed delay Δt₀ need not be known, since only the slope is used. The indices obtained (water 1.33, acrylic 1.49, glass 1.5) are the more precise the longer the medium. At large distances the signal weakens and the zero crossing is harder to read.</p><p>The same idea, measuring the phase shift of modulated light, is used in laser rangefinders and time-of-flight cameras; since 1983 the speed of light has been an exact constant through which the meter is defined.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: speed of light", "ref": "reference", "rcv": "receiver", "ruler": "bench ruler (cm)", "slope": "slope", "need": "Enter the position and the delay.", "per": "The cursors are on crossings from different periods: the delay is off by one period (20 µs). Take the receiver crossing that immediately follows the reference one."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const C=2.998e8,NU=50.1e6,N1=50e3,K=NU/N1,OFF=(1+3*Math.random())*1e-6,S0=8+6*Math.random(),MD={air:[1,0],wa:[1.333,1],ac:[1.491,0.3],gl:[1.52,0.2],un:[1.35+0.15*Math.random(),1]};   // time-stretch factor; electronic delay on the scope (s); ruler position of the emitter (cm)
+let s=S0+60,c1=1,c2=3,drag=0,rows=[];
+const md=()=>MD[$('md').value],tb=()=>+$('tb2').value;
+const dly=(ss,m)=>OFF+K*((ss-S0)/100+(m[0]-1)*m[1])/C;                     // delay of the received signal on the oscilloscope (s)
+window.demo=()=>{for(let q=20;q<=200;q+=20)rows.push({m:'air',s:+(S0+q).toFixed(1),dt:+(dly(S0+q,MD.air)*1e6).toFixed(2),ok:true});table();scope();};
+function scope(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,dx=W/10,dy=H/6,d=dly(s,md()),A=1.6/(1+((s-S0)/150)**2)*(md()[1]?0.8:1);cx.clearRect(0,0,W,H);cx.fillStyle='#06140c';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(120,200,150,.25)';for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*dx,0);cx.lineTo(i*dx,H);cx.stroke();}for(let j=0;j<=6;j++){cx.beginPath();cx.moveTo(0,j*dy);cx.lineTo(W,j*dy);cx.stroke();}
+  cx.strokeStyle='rgba(120,200,150,.7)';cx.beginPath();cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();const tr=(a,dd,c,n)=>{cx.strokeStyle=c;cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<=W;i++){const tt=(i/dx-1)*tb(),y=H/2-(a*Math.sin(TAU*N1*(tt-dd))+n*gauss())*dy;i?cx.lineTo(i,y):cx.moveTo(i,y);}cx.stroke();};tr(2,0,'#7dffb0',0);tr(A,d,'#ff8ccf',0.02);
+  for(const[c,col]of[[c1,'#ffd166'],[c2,'#9ec5e8']]){cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(c*dx,0);cx.lineTo(c*dx,H);cx.stroke();}lab(cx,`CH1 ${T.ref}`,8,14,'left','#7dffb0');lab(cx,`CH2 ${T.rcv}`,8,28,'left','#ff8ccf');lab(cx,`${dec(tb()*1e6,1)} µs/div`,8,H-8,'left','#7dffb0');
+  $('dtv').textContent=`Δt = ${dec((c2-c1)*tb()*1e6,2)} µs`;}
+const pos=e=>{const r=$('c0').getBoundingClientRect();return(e.clientX-r.left)/r.width*10;};
+$('c0').onpointerdown=e=>{const p=pos(e);drag=Math.abs(p-c1)<Math.abs(p-c2)?1:2;$('c0').setPointerCapture(e.pointerId);$('c0').onpointermove(e);};$('c0').onpointermove=e=>{if(!drag)return;const p=Math.max(0,Math.min(10,pos(e)));drag===1?c1=p:c2=p;scope();};$('c0').onpointerup=()=>{drag=0;};
+function ruler(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);strip(cx,W,H*0.35,H*0.55,s,W/8,0.1,1,T.ruler);}
+function plot(){const v=CV.c2;if(!v)return;const P=rows.filter(r=>r.ok),A=P.filter(r=>r.m==='air'),cx=v.x;if(!P.length){axes(v,0,220,0,12,'s (cm)','Δt (µs)');$('fitr').textContent='';return;}
+  const{X,Y}=axes(v,0,Math.max(...P.map(r=>r.s))*1.1,0,Math.max(...P.map(r=>r.dt))*1.15,'s (cm)','Δt (µs)');dots(cx,X,Y,A.map(r=>r.s),A.map(r=>r.dt));dots(cx,X,Y,P.filter(r=>r.m!=='air').map(r=>r.s),P.filter(r=>r.m!=='air').map(r=>r.dt),'#9ec5e8');
+  if(A.length>=2&&new Set(A.map(r=>r.s)).size>=2){const f=linfit(A.map(r=>r.s),A.map(r=>r.dt));fitline(cx,X,Y,f,0,Math.max(...P.map(r=>r.s))*1.1);const cm=K/(f.b*1e-6*100),out=[`${T.slope} = ν/(ν₁c) = ${dec(f.b,4)} µs/cm → c = <b>${dec(cm/1e8,3)}${isFinite(cm*f.sb/f.b/1e8)?' ± '+dec(cm*f.sb/f.b/1e8,3):''}</b>·10⁸ m/s`];
+    for(const k of ['wa','ac','gl','un']){const Q=P.filter(r=>r.m===k);if(!Q.length)continue;const n=Q.map(r=>1+(r.dt-(f.a+f.b*r.s))*1e-6/K*cm/MD[k][1]);out.push(`${$('md').querySelector(`[value=${k}]`).text}: n = 1 + c·Δt′/(K·L) = <b>${dec(n.reduce((a,b)=>a+b)/n.length,3)}</b>`);}$('fitr').innerHTML=out.join('<br>');}else $('fitr').textContent='';}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${$('md').querySelector(`[value=${r.m}]`).text}</td><td>${dec(r.s,1)}</td><td>${dec(r.dt,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.m}, s = ${r.s} cm, dt = ${r.dt} us`).join('\n'));}
+$('rec').onclick=()=>{const si=num('si'),dt=num('di');if(!isFinite(si)||!isFinite(dt)){$('msg').textContent=T.need;return;}$('msg').textContent='';const t=dly(s,md())*1e6,per=1e6/N1,e=Math.abs(((dt-t)%per+per*1.5)%per-per/2);if(e<0.12&&Math.abs(dt-t)>=0.12)$('msg').textContent=T.per;rows.push({m:$('md').value,s:si,dt,ok:near(si,s,0.11)&&Math.abs(dt-t)<0.12});table();};
+$('clr').onclick=()=>{rows=[];table();};$('ss').oninput=()=>{s=S0+(+$('ss').value);scope();ruler();};['md','tb2'].forEach(i=>$(i).onchange=scope);holdBtns([['fm',-1],['fp',1]]);
+window.redraw=()=>{scope();ruler();plot();};let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){s=Math.max(S0+20,Math.min(S0+200,s+hold*2*D));$('ss').value=s-S0;scope();ruler();}requestAnimationFrame(loop);})(last);table();scope();ruler();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

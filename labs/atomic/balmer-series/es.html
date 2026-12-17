@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La serie de Balmer y la constante de Rydberg (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: en un espectrograma obtenido con un espectrógrafo de prisma mides, con un comparador, las posiciones de las líneas del mercurio y del hidrógeno; calibras la placa, hallas las longitudes de onda de las líneas de Balmer y determinas la constante de Rydberg y el límite de la serie.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/balmer-series/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/balmer-series/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/balmer-series/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/balmer-series/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/balmer-series/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La serie de Balmer y la constante de Rydberg (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: en un espectrograma obtenido con un espectrógrafo de prisma mides, con un comparador, las posiciones de las líneas del mercurio y del hidrógeno; calibras la placa, hallas las longitudes de onda de las líneas de Balmer y determinas la constante de Rydberg y el límite de la serie.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/balmer-series/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/balmer-series/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6.5}#f1{aspect-ratio:16/7}#f2{aspect-ratio:16/7}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La serie de Balmer y la constante de Rydberg</h1>
+<p>Las líneas visibles del hidrógeno forman una serie cuyas longitudes de onda obedecen a una fórmula muy sencilla. Midiendo sus posiciones en un <span class="hl hw">espectrograma</span> calibrado con las <span class="hl hc">líneas del mercurio</span>, verificas la fórmula de Balmer y obtienes la <span class="hl hb">constante de Rydberg</span>, el vínculo directo entre el espectro y los niveles de energía del átomo.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="xs">Posición del comparador</label><input id="xs" type="range" min="0" max="100" step="0.005" value="50"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><div class="meter" id="xv"></div><p class="er">Lleva el retículo a una línea del mercurio (espectro inferior), elige su longitud de onda y registra; repite con al menos cuatro líneas, lo más repartidas posible. Después lleva el retículo a cada línea del hidrógeno (espectro superior), elige la línea y registra: la longitud de onda se obtiene de tu curva de calibración.</p><div class="row"><div><label for="lh">Línea del mercurio</label><select id="lh"><option value="623.4">623,4 nm</option><option value="579.1">579,1 nm</option><option value="577">577,0 nm</option><option value="546.1" selected>546,1 nm</option><option value="491.6">491,6 nm</option><option value="435.8">435,8 nm</option><option value="407.8">407,8 nm</option><option value="404.7">404,7 nm</option></select></div><button id="rc">Registrar línea patrón</button></div><div class="row"><div><label for="nh">Línea del hidrógeno</label><select id="nh"><option value="3">Hα (n = 3)</option><option value="4">Hβ (n = 4)</option><option value="5">Hγ (n = 5)</option><option value="6">Hδ (n = 6)</option><option value="7">Hε (n = 7)</option></select></div><button id="rh">Registrar línea</button></div><div class="row"><button id="clr">Vaciar todo</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>Línea</th><th>x (mm)</th><th>λ (nm)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos tres líneas del hidrógeno, calcula a partir de la recta 1/λ en función de 1/n² la constante de Rydberg y el límite de la serie, y comprueba.</p><div class="row"><div><label for="rr">R (10⁷ m⁻¹)</label><input id="rr" type="number" step="0.0001"></div><div><label for="li">λ∞ (nm)</label><input id="li" type="number" step="0.1"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Un espectrógrafo de prisma descompone la luz y forma, sobre una placa fotográfica situada en el plano focal del objetivo, una imagen de la rendija de entrada para cada longitud de onda: las líneas espectrales. En la misma placa se han registrado, uno debajo de otro y en las mismas condiciones, el espectro de un tubo de descarga de hidrógeno y el espectro de una lámpara de vapor de mercurio.</p><p>La placa se mide con un comparador: un microscopio con retículo, desplazado a lo largo del espectro mediante un tornillo micrométrico, con la posición indicada en centésimas de milímetro. Las líneas del mercurio, cuyas longitudes de onda se conocen (623,4; 579,1; 577,0; 546,1; 491,6; 435,8; 407,8 y 404,7 nm), sirven para calibrar la placa.</p><p>Qué simula la aplicación: un espectrograma de 100 mm de longitud, con la dispersión no lineal de un prisma (las líneas se aprietan hacia el rojo), un poco distinta cada vez que se carga la página, y con la anchura finita de las líneas. A partir de las posiciones de las líneas del mercurio que has registrado, la aplicación construye la curva de calibración y lee en ella las longitudes de onda de las líneas del hidrógeno. La colocación del retículo sobre las líneas, su identificación y la determinación de la constante las hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>El átomo de hidrógeno solo puede existir en estados de energías E<sub>n</sub> = −hcR/n², con n = 1, 2, 3, …, donde R es la constante de Rydberg. Cuando el átomo pasa de un estado n a un estado inferior m, emite un fotón cuya energía es igual a la diferencia de energías, es decir, con la longitud de onda dada por 1/λ = R(1/m² − 1/n²).</p><p>Las líneas con el mismo nivel inferior forman una serie. La serie de Lyman (m = 1) está en el ultravioleta, la de Paschen (m = 3) en el infrarrojo, y la de Balmer (m = 2) tiene sus primeras líneas en el visible: Hα roja (n = 3), Hβ azul verdosa (n = 4), Hγ y Hδ violetas (n = 5, 6), Hε en el borde del ultravioleta (n = 7). Para la serie de Balmer, 1/λ = R/4 − R/n²: representado en función de 1/n², 1/λ es una recta de pendiente −R y ordenada en el origen R/4.</p><p>Cuando n crece, las líneas se acercan cada vez más y tienden al límite de la serie, λ∞ = 4/R, que corresponde a arrancar el electrón del nivel n = 2. La energía de ionización desde el estado fundamental es hcR = 13,6 eV.</p><p>En un espectrógrafo de prisma la posición de una línea no es proporcional a la longitud de onda, porque el índice de refracción del vidrio varía de forma no lineal. Una relación que describe bien la dispersión es λ = λ₀ + C/(x − x₀), con tres constantes que se determinan a partir de las líneas patrón.</p></details>
+<details><summary>Procedimiento</summary><p>Desplaza el comparador a lo largo de la placa y reconoce las líneas del mercurio por su color y disposición: el doblete amarillo (577,0 y 579,1 nm), la línea verde intensa (546,1 nm), la línea azul (435,8 nm), el par violeta (407,8 y 404,7 nm). Lleva el retículo al centro de cada línea, con el ajuste fino, elige su longitud de onda y registra la línea patrón.</p><p>Con al menos cuatro líneas patrón, la aplicación traza la curva λ(x). Pasa al espectro del hidrógeno: lleva el retículo a Hα, Hβ, Hγ, Hδ y Hε, elige cada vez la línea y registra. En la tabla aparece la longitud de onda leída en la curva de calibración.</p><p>Una medición repetida de la misma línea sustituye a la anterior. Si añades líneas patrón, las longitudes de onda del hidrógeno se recalculan.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación representa 1/λ en función de 1/n² para las líneas del hidrógeno y, a partir de tres líneas, la recta de regresión, con pendiente y ordenada en el origen en µm⁻¹. La constante de Rydberg es la pendiente con el signo cambiado (1 µm⁻¹ = 10⁶ m⁻¹), y el límite de la serie es el inverso de la ordenada en el origen.</p><p>Escribe R, en 10⁷ m⁻¹, y λ∞, en nanómetros, en los campos de comprobación. Calcula también la energía de ionización del hidrógeno, hcR, en electronvoltios, con hc = 1239,8 eV·nm.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Que los cinco puntos se sitúen sobre una recta confirma la fórmula de Balmer y, por tanto, la dependencia 1/n² de las energías. El cociente entre la ordenada en el origen y la pendiente debe ser −1/4: compruébalo, confirma que el nivel común de la serie es m = 2.</p><p>La precisión depende de la calibración. Hα y Hε quedan fuera del intervalo cubierto por las líneas del mercurio, de modo que sus longitudes de onda se obtienen por extrapolación y son las menos fiables; en el rojo, donde las líneas están apretadas, un error de 0,01 mm en la posición significa más en longitud de onda que en el violeta. Cuantas más líneas patrón uses, repartidas por toda la placa, mejor será la curva.</p><p>El valor obtenido se compara con R<sub>H</sub> = 1,0968·10⁷ m⁻¹. La constante para un núcleo infinitamente pesado es algo mayor, 1,0974·10⁷ m⁻¹; la diferencia, del 0,05 %, procede del movimiento del núcleo y está en el límite de la precisión de esta medida.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: serie de Balmer", "plate": "espectrograma (0–100 mm): arriba hidrógeno, abajo mercurio", "comp": "campo del comparador (divisiones de 0,1 mm)", "slope": "pendiente", "icpt": "ordenada en el origen", "more": "Para la recta se necesitan al menos tres líneas distintas del hidrógeno, medidas correctamente.", "morec": "Para la curva de calibración se necesitan al menos cuatro líneas distintas del mercurio, medidas correctamente.", "noline": "El retículo no está sobre una línea del mercurio.", "badl": "El retículo está sobre una línea del mercurio distinta de la elegida: compara la disposición de las líneas con la lista de longitudes de onda.", "nolineh": "El retículo no está sobre una línea del hidrógeno.", "badn": "El retículo está sobre una línea del hidrógeno distinta de la elegida: Hα es la roja, y n crece hacia el violeta.", "needr": "Escribe los valores calculados de R y λ∞.", "okcalc": "cálculo correcto ✓", "badr": "no resulta de la pendiente: R = −pendiente (1 µm⁻¹ = 10⁶ m⁻¹)", "badli": "no resulta de la recta: 1/λ∞ es la ordenada en el origen, igual a R/4", "devi": "Desviación respecto al valor aceptado, R_H = 1,0968·10⁷ m⁻¹"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// approximate color of a wavelength (nm)
+function wcol(l,a){let r=0,g=0,b=0;if(l<380){r=0.7;g=0.4;b=1;}else if(l<440){r=(440-l)/60*0.7+0.3;g=0.25;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else{r=1;}
+  const f=l<420?0.7+0.3*(l-380)/40:l>680?Math.max(0.35,0.35+0.65*(750-l)/70):1,c=q=>Math.round(255*Math.max(0,Math.min(1,q*Math.max(0.45,f))));return`rgba(${c(r)},${c(g)},${c(b)},${a==null?1:a})`;}
+// Hartmann fit  λ = λ0 + C/(x − x0)  to calibration points: scan λ0, linear fit of x against 1/(λ − λ0)
+function hartmann(xs,ls){let best=null;for(let l0=60;l0<=360;l0+=1){const u=ls.map(l=>1/(l-l0)),f=linfit(u,xs);let s=0;xs.forEach((x,i)=>{s+=(x-f.a-f.b*u[i])**2;});if(!best||s<best.s)best={s,l0,x0:f.a,C:f.b};}
+  best.rms=Math.sqrt(best.s/xs.length);best.lam=x=>best.l0+best.C/(x-best.x0);return best;}
+
+const L0=194+12*Math.random(),XA=3+3*Math.random(),XE=94+3*Math.random(),CC=(XE-XA)/(1/(397.01-L0)-1/(656.28-L0)),X0=XA-CC/(656.28-L0),xof=l=>X0+CC/(l-L0);      // plate dispersion (prism spectrograph), a little different in every session
+const HG=[[623.4,0.5],[579.1,0.9],[577.0,0.9],[546.1,1],[491.6,0.45],[435.8,1],[407.8,0.5],[404.7,0.8]],HH={3:[656.28,1],4:[486.13,0.9],5:[434.05,0.6],6:[410.17,0.4],7:[397.01,0.28]};
+let rows=[],last=performance.now(),cal=null,lfit=null;const xx=()=>+$('xs').value;
+function calib(){const P=rows.filter(r=>r.k==='hg'&&r.ok),u=[...new Set(P.map(r=>r.l))];cal=u.length>=4?hartmann(P.map(r=>r.x),P.map(r=>r.l)):null;}
+window.demo=()=>{rows=[];for(const[l]of HG)rows.push({k:'hg',l,x:+(xof(l)+0.01*gauss()).toFixed(2),ok:true,tag:''});for(const n of[3,4,5,6,7])rows.push({k:'h',n,x:+(xof(HH[n][0])+0.01*gauss()).toFixed(2),ok:true,tag:''});$('xs').value=xof(486.13);table();scene();};
+function band(cx,xa,xb,y,h,A,B,lines,sc){cx.fillStyle='#0b0308';cx.fillRect(xa,y,xb-xa,h);for(const[l,s]of lines){const p=xa+(xof(l)-A)/(B-A)*(xb-xa);if(p<xa-2||p>xb+2)continue;const w=Math.max(1.4,0.03*sc);cx.fillStyle=wcol(l,0.35+0.65*s);cx.fillRect(p-w/2,y,w,h);}}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const xa=W*0.04,xb=W*0.96,x=xx(),hl=Object.values(HH);
+  band(cx,xa,xb,H*0.1,H*0.1,0,100,hl,(xb-xa)/100);band(cx,xa,xb,H*0.21,H*0.1,0,100,HG,(xb-xa)/100);lab(cx,'H',xa-10,H*0.17);lab(cx,'Hg',xa-12,H*0.28);lab(cx,T.plate,W/2,H*0.07);
+  const px=xa+x/100*(xb-xa);cx.strokeStyle='#ffd166';cx.strokeRect(px-(xb-xa)*0.015,H*0.09,(xb-xa)*0.03,H*0.23);
+  // comparator window: ±1.5 mm around the crosshair
+  const ya=H*0.42,hh=H*0.46,sc=(xb-xa)/3;cx.save();cx.beginPath();cx.rect(xa,ya,xb-xa,hh);cx.clip();band(cx,xa,xb,ya,hh/2-2,x-1.5,x+1.5,hl,sc);band(cx,xa,xb,ya+hh/2+2,hh/2-2,x-1.5,x+1.5,HG,sc);
+  cx.strokeStyle='#5a3f50';cx.fillStyle='#b79aa9';cx.font=F11;cx.textAlign='center';for(let k=Math.ceil((x-1.5)*10);k<=(x+1.5)*10;k++){const p=xa+(k/10-x+1.5)/3*(xb-xa);cx.beginPath();cx.moveTo(p,ya+hh);cx.lineTo(p,ya+hh-(k%10===0?12:k%5===0?8:5));cx.stroke();if(k%10===0)cx.fillText(k/10,p,ya+hh-15);}
+  cx.restore();cx.strokeStyle='#9ec5e8';cx.strokeRect(xa,ya,xb-xa,hh);cx.strokeStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,ya-6);cx.lineTo(W/2,ya+hh+6);cx.stroke();lab(cx,T.comp,W/2,H*0.97);$('xv').textContent=`x = ${dec(x,2)} mm`;}
+function plots(){calib();let v=CV.c1;if(v){const cx=v.x,P=rows.filter(r=>r.k==='hg'&&r.ok),{X,Y}=axes(v,0,100,380,680,'x (mm)','λ (nm)');if(cal){cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();let st=0;for(let x=0;x<=100;x+=0.5){const l=cal.lam(x);if(!(l>380&&l<680)){st=0;continue;}st?cx.lineTo(X(x),Y(l)):cx.moveTo(X(x),Y(l));st=1;}cx.stroke();const Q=rows.filter(r=>r.k==='h'&&r.ok);dots(cx,X,Y,Q.map(r=>r.x),Q.map(r=>Math.max(380,Math.min(680,cal.lam(r.x)))),'#9ec5e8');}dots(cx,X,Y,P.map(r=>r.x),P.map(r=>r.l));}
+  v=CV.c2;lfit=null;if(v){const cx=v.x,Q=cal?rows.filter(r=>r.k==='h'&&r.ok):[],xl='1/n²',yl='1/λ (µm⁻¹)',{X,Y}=axes(v,0,0.13,1.4,2.8,xl,yl);if(Q.length){const xs=Q.map(r=>1/r.n**2),ys=Q.map(r=>1000/cal.lam(r.x));dots(cx,X,Y,xs,ys,'#9ec5e8');
+    if(new Set(Q.map(r=>r.n)).size>=3){const f=linfit(xs,ys);lfit=f;fitline(cx,X,Y,f,0,0.125);$('fitr').innerHTML=`${T.slope} = <b>${dec(f.b,3)}${isFinite(f.sb)?' ± '+dec(f.sb,3):''}</b> µm⁻¹; ${T.icpt} = <b>${dec(f.a,4)}${isFinite(f.sa)?' ± '+dec(f.sa,4):''}</b> µm⁻¹`;return;}}$('fitr').innerHTML=cal?T.more:T.morec;}}
+function table(){calib();$('tb').innerHTML=rows.slice(-40).map((r,i)=>`<tr><td>${r.k==='hg'?'Hg':'H, n = '+r.n}</td><td>${dec(r.x,2)}</td><td>${r.k==='hg'?dec(r.l,1):(cal&&r.ok?'<b>'+dec(cal.lam(r.x),1)+'</b>':'—')}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plots();
+  mail(rows.map((r,i)=>`${i+1}: ${r.k==='hg'?'Hg '+r.l+' nm':'H n='+r.n}, x = ${r.x} mm${r.ok?'':' (x)'}`).join('\n'));}
+$('rc').onclick=()=>{const l=+$('lh').value,x=xx(),ok=near(x,xof(l),0.04),oth=HG.some(q=>near(x,xof(q[0]),0.04));$('msg').textContent=ok?'':oth?T.badl:T.noline;rows=rows.filter(r=>!(r.k==='hg'&&r.l===l));rows.push({k:'hg',l,x:+x.toFixed(2),ok,tag:oth?'λ':'x'});table();};
+$('rh').onclick=()=>{const n=+$('nh').value,x=xx(),ok=near(x,xof(HH[n][0]),0.04),oth=Object.values(HH).some(q=>near(x,xof(q[0]),0.04));$('msg').textContent=ok?'':oth?T.badn:T.nolineh;rows=rows.filter(r=>!(r.k==='h'&&r.n===n));rows.push({k:'h',n,x:+x.toFixed(2),ok,tag:oth?'n':'x'});table();};
+$('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const R=num('rr'),li=num('li');if(!lfit){$('res').textContent=cal?T.more:T.morec;return;}if(!isFinite(R)||!isFinite(li)){$('res').textContent=T.needr;return;}const Rs=-lfit.b/10,ls=1000/lfit.a,okr=near(R,Rs,0.005*Rs),okl=near(li,ls,0.01*ls)||near(li,400/R,0.004*400/R);
+  $('res').innerHTML=`<span ${okc(okr)}>R: ${okr?T.okcalc:T.badr}</span><br><span ${okc(okl)}>λ∞: ${okl?T.okcalc:T.badli}</span>`+(okr?`<br>${T.devi}: <b>${dec((R-1.0968)/1.0968*100,2)} %</b>`:'');};
+holdBtns([['bm',-2.5],['fm',-0.06],['fp',0.06],['bp',2.5]]);
+window.redraw=()=>{scene();plots();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('xs');s.value=Math.max(0,Math.min(100,+s.value+hold*D));}scene();requestAnimationFrame(loop);})(last);table();window._t={xof};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coeficiente de viscosidad de un líquido con el viscosímetro de Ostwald (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: el tiempo de flujo de un líquido por un capilar, medido con cronómetro entre dos marcas y comparado con el del agua, da el coeficiente de viscosidad dinámica; las medidas a varias temperaturas dan la energía de activación del flujo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/ostwald-viscometer/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/ostwald-viscometer/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/ostwald-viscometer/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/ostwald-viscometer/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/ostwald-viscometer/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coeficiente de viscosidad de un líquido con el viscosímetro de Ostwald (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: el tiempo de flujo de un líquido por un capilar, medido con cronómetro entre dos marcas y comparado con el del agua, da el coeficiente de viscosidad dinámica; las medidas a varias temperaturas dan la energía de activación del flujo.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/ostwald-viscometer/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/ostwald-viscometer/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/10}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Viscosidad de un líquido con el viscosímetro de Ostwald</h1>
+<p>Un volumen fijo de líquido fluye por un <span class="hl hw">capilar</span> bajo su propio peso. El tiempo en que el menisco baja entre dos marcas, medido con <span class="hl hc">cronómetro</span>, es proporcional a la viscosidad cinemática; comparado con el tiempo del agua en el mismo viscosímetro, da el <span class="hl hb">coeficiente de viscosidad</span> del líquido.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="lq">Líquido</label><select id="lq"><option value="w">Agua destilada (referencia)</option><option value="et">Etanol</option><option value="ac">Acetona</option><option value="ip">Isopropanol</option><option value="eg">Etilenglicol</option><option value="gl">Glicerina al 50% en agua</option></select></div>
+<div class="row"><div><label for="cp">Viscosímetro</label><select id="cp"><option value="c1">n.º 1 (capilar fino)</option><option value="c2">n.º 2 (capilar más ancho)</option></select></div><div><label for="tt">Temperatura del baño = <b id="ttv"></b> °C</label><input id="tt" type="range" min="15" max="45" step="5" value="20"></div></div>
+<p class="er" id="rh"></p>
+<button id="fill">Aspirar el líquido por encima de la marca A</button>
+<h2>Cronómetro (el menisco pasa por A y luego por B)</h2>
+<div class="row"><div class="meter" id="mv">0,00 s</div><button id="ss">Iniciar</button></div>
+<div><label for="sp">Velocidad del tiempo (a ×4 la lectura es menos precisa)</label><select id="sp"><option value="1">×1</option><option value="4">×4</option></select></div>
+<div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar tabla</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Líquido</th><th>T (°C)</th><th>Viscosímetro</th><th>t (s)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="res"></p>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>El viscosímetro de Ostwald es un tubo de vidrio en forma de U: la rama estrecha contiene un pequeño depósito limitado por las marcas A (arriba) y B (abajo), seguido de un capilar; la rama ancha termina en un depósito mayor. El viscosímetro se introduce en un baño termostático. Se pone en él un volumen fijo de líquido, se aspira el líquido en la rama estrecha por encima de la marca A y se deja fluir libremente; con el cronómetro se mide el tiempo en que el menisco baja de A a B. La densidad del líquido a la temperatura del baño se lee con un areómetro. Hay dos viscosímetros, con capilares distintos, para líquidos menos y más viscosos.</p><p>Qué simula la aplicación: el tiempo de flujo t = ν/K, donde ν = η/ρ es la viscosidad cinemática del líquido a la temperatura elegida (a partir de valores de referencia), y K es la constante del viscosímetro, que difiere de su valor nominal hasta en ±3%. El cronómetro lo pone en marcha y lo detiene el estudiante, que sigue el menisco en la lupa; la precisión de la medida depende de su atención.</p></details>
+<details><summary>Teoría</summary><p>Entre dos capas de líquido que se deslizan una respecto a otra aparece una fuerza de rozamiento interno F = ηA·dv/dr, proporcional al área de contacto y al gradiente de velocidad; η es el coeficiente de viscosidad dinámica (unidad SI: Pa·s; 1 mPa·s = 1 cP). En un tubo cilíndrico de radio R y longitud l, en flujo laminar, la velocidad tiene un perfil parabólico, máxima en el eje y nula en la pared, y el caudal volumétrico viene dado por la ley de Poiseuille: Q = πR⁴Δp/(8ηl).</p><p>En el viscosímetro, la diferencia de presión que impulsa el líquido por el capilar es hidrostática, Δp = ρgh, donde h es la diferencia de nivel entre las dos ramas, la misma de una medida a otra si el volumen de líquido es el mismo. El tiempo en que el volumen V entre las marcas pasa por el capilar es t = 8ηlV/(πR⁴ρg h<sub>med</sub>), luego t = ν/K, con ν = η/ρ y K una constante del aparato.</p><p>La constante K no se calcula a partir de las dimensiones (el radio del capilar entra a la cuarta potencia), sino que se elimina con una medida relativa: para un líquido de referencia (el agua), con η<sub>0</sub> y ρ<sub>0</sub> conocidos, η = η<sub>0</sub>·ρt/(ρ<sub>0</sub>t<sub>0</sub>). La viscosidad de los líquidos disminuye rápidamente con la temperatura; aproximadamente, η ∝ e<sup>E<sub>a</sub>/(RT)</sup>, donde E<sub>a</sub> es la energía de activación del flujo.</p></details>
+<details><summary>Procedimiento</summary><p>Se eligen el viscosímetro y la temperatura del baño. Se mide primero el agua: se aspira el líquido por encima de la marca A, se pone en marcha el cronómetro cuando el menisco pasa por A y se detiene cuando pasa por B; se repite al menos cinco veces. Se repite para los demás líquidos, en el mismo viscosímetro y a la misma temperatura. Para los líquidos viscosos se usa el viscosímetro de capilar más ancho, para el que debe medirse de nuevo el agua; el tiempo de flujo debe ser de al menos unas decenas de segundos, para que el error de reacción sea relativamente pequeño.</p><p>Para la dependencia de la temperatura, se mide el mismo líquido a tres o más temperaturas del baño (15–45 °C).</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para cada líquido, temperatura y viscosímetro se calculan el tiempo medio t̄ y la desviación estándar de la media. La viscosidad es η = η<sub>0</sub>ρt̄/(ρ<sub>0</sub>t̄<sub>0</sub>), con η<sub>0</sub> la viscosidad del agua a esa temperatura (1,002 mPa·s a 20 °C). Por propagación de errores, considerando exactas las densidades, σ<sub>η</sub>/η = √((σ<sub>t</sub>/t̄)² + (σ<sub>t0</sub>/t̄<sub>0</sub>)²).</p><p>Para las medidas a distintas temperaturas, la aplicación representa ln t frente a 1000/T; la pendiente de la recta multiplicada por R da la energía de activación del flujo viscoso (en kJ/mol), con una pequeña contribución de la variación de la densidad, que se desprecia.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Las viscosidades obtenidas deben coincidir, dentro de su incertidumbre, con los valores de referencia: el método relativo elimina la constante del aparato, que no se conoce con exactitud. Los resultados obtenidos con viscosímetros distintos para el mismo líquido deben ser iguales, pero cada uno requiere su propia medida con agua. La dispersión de los tiempos procede sobre todo de la reacción del operador al poner en marcha y detener el cronómetro, de unos 0,1–0,2 s; por eso los tiempos cortos dan errores relativos grandes.</p><p>La viscosidad disminuye mucho con la temperatura, tanto más rápido cuanto más viscoso es el líquido (mayor energía de activación): el etilenglicol y la solución de glicerina cambian su viscosidad mucho más que la acetona. Por eso las medidas de viscosidad se hacen siempre a temperatura controlada, y los aceites de motor se clasifican según su comportamiento a distintas temperaturas.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: viscosímetro de Ostwald", "start": "Iniciar", "stopw": "Detener", "areo": "areómetro", "nom": "constante nominal", "bath": "Baño termostático", "lens": "Lupa sobre el menisco", "nort": "Mide primero un tiempo: inicia el cronómetro en la marca A y detenlo en la marca B.", "ref": "valor de referencia", "needw": "mide también el agua en el mismo viscosímetro y a la misma temperatura", "slope": "pendiente", "ln": {"w": "agua", "et": "etanol", "ac": "acetona", "ip": "isopropanol", "eg": "etilenglicol", "gl": "glicerina 50%"}, "cn": {"c1": "n.º 1", "c2": "n.º 2"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const R_=8.314,LQ={   // viscosity at 20 C (mPa s), activation energy (J/mol), density at 20 C (kg/m3) and its slope, color
+  w:{e:null,r:null,c:'rgba(158,197,232,.55)'},et:{e20:1.20,Ea:13000,r20:789.4,dr:-0.85,c:'rgba(255,255,255,.35)'},ac:{e20:0.32,Ea:7000,r20:791,dr:-1.1,c:'rgba(255,255,255,.25)'},
+  ip:{e20:2.40,Ea:21000,r20:786,dr:-0.80,c:'rgba(230,230,255,.35)'},eg:{e20:19.9,Ea:30000,r20:1113,dr:-0.75,c:'rgba(141,224,166,.45)'},gl:{e20:6.0,Ea:25000,r20:1126,dr:-0.50,c:'rgba(255,209,102,.45)'}};
+const KN={c1:0.0100,c2:0.100},KT={c1:0.0100*(1+0.03*(2*Math.random()-1)),c2:0.100*(1+0.03*(2*Math.random()-1))};   // viscometer constants (mm2/s2): nominal and actual
+const eta=(l,t)=>l==='w'?0.02414*Math.pow(10,247.8/(t+273.15-140)):LQ[l].e20*Math.exp(LQ[l].Ea/R_*(1/(t+273.15)-1/293.15));   // mPa s
+const rho=(l,t)=>l==='w'?999.97-0.00733*(t-4)**2:LQ[l].r20+LQ[l].dr*(t-20);
+let S=null,sw={on:false,t0:0,t:0},rows=[],last=performance.now(),now_=0;
+const liq=()=>$('lq').value,tc=()=>+$('tt').value,cap=()=>$('cp').value;
+function info(){$('ttv').textContent=$('tt').value;$('rh').innerHTML=`ρ = <b>${dec(rho(liq(),tc()),1)}</b> kg/m³ (${T.areo}); K ≈ ${dec(KN[cap()],4)} mm²/s² (${T.nom})`;}
+function flowTime(){return eta(liq(),tc())/rho(liq(),tc())*1000/KT[cap()];}   // t = nu / K, nu in mm2/s
+function fill(){S={tf:flowTime(),p:-0.18,liq:liq(),T:tc(),cap:cap()};S.v=1/S.tf;}
+function adv(D){if(!S)return;S.p=Math.min(1.35,S.p+D*S.v);if(sw.on)sw.t=now_-sw.t0;}
+function draw(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,s=H/24,x0=W*0.32,yA=H*0.20,yB=yA+5*s;cx.clearRect(0,0,W,H);   // left arm: bulb between marks A and B, capillary below
+  cx.fillStyle='rgba(158,197,232,.08)';cx.fillRect(0,H*0.05,W*0.62,H*0.9);cx.fillStyle='#9ec5e8';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText(`${T.bath}: ${dec(tc(),1)} °C`,8,H*0.05+14);
+  const col=LQ[S?S.liq:liq()].c,bw=2.2*s,cw=0.35*s;
+  const bulbW=y=>y<yA-1.5*s||y>yB+1.5*s?0.6*s:y<yA?0.6*s+(bw-0.6*s)*(y-(yA-1.5*s))/(1.5*s):y>yB?bw-(bw-0.6*s)*(y-yB)/(1.5*s):bw;
+  // liquid in the left arm above the meniscus position
+  const yM=S?yA+S.p*(yB-yA):yB+3*s,yBot=H*0.86;
+  {const ya=Math.max(yM,H*0.06),yb=yB+1.5*s;cx.fillStyle=col;cx.beginPath();for(let y=ya;y<=yb;y+=1)cx.lineTo(x0-bulbW(y)/2,y);for(let y=yb;y>=ya;y-=1)cx.lineTo(x0+bulbW(y)/2,y);cx.closePath();cx.fill();}
+  cx.fillRect(x0-cw/2,yB+1.5*s,cw,yBot-(yB+1.5*s));
+  cx.strokeStyle='#f0cfe1';cx.lineWidth=1.5;for(const sg of[-1,1]){cx.beginPath();cx.moveTo(x0+sg*0.6*s/2,H*0.06);for(let y=H*0.06;y<=yB+1.5*s;y+=2)cx.lineTo(x0+sg*bulbW(y)/2,y);cx.lineTo(x0+sg*cw/2,yB+1.5*s);cx.lineTo(x0+sg*cw/2,yBot);cx.stroke();}
+  // U bend and right reservoir arm
+  const x1=W*0.5;cx.strokeStyle=col;cx.lineWidth=cw;cx.beginPath();cx.moveTo(x0,yBot);cx.quadraticCurveTo(x0,yBot+1.6*s,(x0+x1)/2,yBot+1.2*s);cx.quadraticCurveTo(x1,yBot+0.9*s,x1,yBot-1*s);cx.stroke();cx.strokeStyle='#f0cfe1';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0-cw/2,yBot);cx.quadraticCurveTo(x0,yBot+2*s,(x0+x1)/2,yBot+1.5*s);cx.quadraticCurveTo(x1,yBot+1.2*s,x1-0.6*s,yBot-1*s);cx.lineTo(x1-0.6*s,H*0.06);cx.moveTo(x1+0.6*s,H*0.06);cx.lineTo(x1+0.6*s,yBot-2*s);cx.stroke();
+  const fr=S?Math.min(1,Math.max(0,(S.p+0.18)/1.53)):0.5,yR=yBot-2*s-fr*4*s;cx.fillStyle=col;cx.fillRect(x1-0.6*s,yR,1.2*s,yBot-yR);
+  cx.beginPath();cx.ellipse(x1,yBot-1.2*s,1.4*s,1.6*s,0,0,TAU);cx.stroke();
+  for(const[y,l]of[[yA,'A'],[yB,'B']]){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0-bw/2-6,y);cx.lineTo(x0+bw/2+6,y);cx.stroke();cx.fillStyle='#ffd166';cx.textAlign='left';cx.fillText(l,x0+bw/2+10,y+4);}
+  // magnifier on the meniscus
+  if(S){const lx=W*0.80,ly=H*0.42,lr=Math.min(W*0.16,H*0.32),z=6,yC=yM;cx.save();cx.beginPath();cx.arc(lx,ly,lr,0,TAU);cx.clip();cx.fillStyle='#2a0920';cx.fillRect(lx-lr,ly-lr,2*lr,2*lr);
+    const Y=y=>ly+(y-yC)*z;{const ya=Math.max(yM,yC-lr/z),yb=yC+lr/z;cx.fillStyle=col;cx.beginPath();for(let y=ya;y<=yb;y+=0.2)cx.lineTo(lx-bulbW(y)*z/2,Y(y));for(let y=yb;y>=ya;y-=0.2)cx.lineTo(lx+bulbW(y)*z/2,Y(y));cx.closePath();cx.fill();}
+    cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(lx-bulbW(yC)*z/2,Y(yM));cx.quadraticCurveTo(lx,Y(yM)+0.25*s*z*0.4,lx+bulbW(yC)*z/2,Y(yM));cx.stroke();
+    for(const[y,l]of[[yA,'A'],[yB,'B']]){if(Math.abs(y-yC)<lr/z){cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(lx-lr,Y(y));cx.lineTo(lx+lr,Y(y));cx.stroke();cx.fillStyle='#ffd166';cx.fillText(l,lx+lr*0.6,Y(y)-4);}}
+    cx.restore();cx.strokeStyle='#ff8ccf';cx.lineWidth=2;cx.beginPath();cx.arc(lx,ly,lr,0,TAU);cx.stroke();cx.fillStyle='#f0cfe1';cx.textAlign='center';cx.fillText(T.lens,lx,ly+lr+16);}
+  $('mv').textContent=`${dec(sw.t,2)} s`;}
+function grp(r){return`${r.l}|${r.T}|${r.c}`;}
+function stats(x){const n=x.length,m=x.reduce((a,b)=>a+b)/n,s=n>1?Math.sqrt(x.reduce((a,b)=>a+(b-m)**2,0)/(n*(n-1))):0;return{m,s,n};}
+function results(){const keys=[...new Set(rows.map(grp))],out=[];
+  for(const k of keys){const[l,Tt,c]=k.split('|'),g=stats(rows.filter(r=>grp(r)===k).map(r=>r.t));let line=`<b>${T.ln[l]}</b>, ${dec(+Tt,1)} °C, ${T.cn[c]}: t̄ = ${dec(g.m,2)} ± ${dec(g.s,2)} s (n = ${g.n})`;
+    if(l!=='w'){const wk=`w|${Tt}|${c}`,wr=rows.filter(r=>grp(r)===wk).map(r=>r.t);
+      if(wr.length){const w=stats(wr),e=eta('w',+Tt)*rho(l,+Tt)*g.m/(rho('w',+Tt)*w.m),se=e*Math.sqrt((g.s/g.m)**2+(w.s/w.m)**2);line+=` ⇒ η = <b>${sig(e,4)} ± ${sig(se,2)}</b> mPa·s (${T.ref}: ${sig(eta(l,+Tt),3)})`;}
+      else line+=` — ${T.needw}`;}
+    out.push(line);}
+  $('res').innerHTML=out.join('<br>');}
+function plot(){const v=CV.c3;if(!v)return;const keys=[...new Set(rows.map(r=>r.l+'|'+r.c))],cols=['#ff4fb0','#9ec5e8','#ffd166','#8de0a6','#c9a7ff','#ff9f6e'],out=[];
+  if(!rows.length){axes(v,3.15,3.5,3,6,'1000/T (K⁻¹)','ln (t/s)');$('fitr').textContent='';return;}
+  const xs=rows.map(r=>1000/(r.T+273.15)),ys=rows.map(r=>Math.log(r.t));const{X,Y}=axes(v,Math.min(...xs)-0.01,Math.max(...xs)+0.01,Math.min(...ys)-0.2,Math.max(...ys)+0.2,'1000/T (K⁻¹)','ln (t/s)');const cx=v.x;
+  keys.forEach((k,j)=>{const[l,c]=k.split('|'),g=rows.filter(r=>r.l===l&&r.c===c),col=cols[j%6];cx.fillStyle=col;g.forEach(r=>{cx.beginPath();cx.arc(X(1000/(r.T+273.15)),Y(Math.log(r.t)),4,0,TAU);cx.fill();});
+    if(new Set(g.map(r=>r.T)).size>=3){const f=linfit(g.map(r=>1000/(r.T+273.15)),g.map(r=>Math.log(r.t))),xa=Math.min(...g.map(r=>1000/(r.T+273.15))),xb=Math.max(...g.map(r=>1000/(r.T+273.15)));cx.strokeStyle=col;cx.beginPath();cx.moveTo(X(xa),Y(f.a+f.b*xa));cx.lineTo(X(xb),Y(f.a+f.b*xb));cx.stroke();
+      out.push(`<span style="color:${col}">${T.ln[l]}, ${T.cn[c]}: E<sub>a</sub> ≈ R·1000·${T.slope} = <b>${dec(R_*f.b,1)}${isFinite(R_*f.sb)?' ± '+dec(R_*f.sb,1):''}</b> kJ/mol</span>`);}});
+  $('fitr').innerHTML=out.join('<br>');}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T.ln[r.l]}</td><td>${dec(r.T,1)}</td><td>${T.cn[r.c]}</td><td>${dec(r.t,2)}</td></tr>`).join('');results();plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.l}, T = ${r.T} C, ${r.c}, t = ${r.t.toFixed(2)} s`).join('\n'));}
+window.redraw=()=>{draw();plot();};
+function loop(t_){const D=Math.max(0,Math.min((t_-last)/1000,0.05))*+$('sp').value;last=t_;now_+=D;adv(D);draw();requestAnimationFrame(loop);}
+['lq','cp'].forEach(id=>$(id).onchange=()=>{S=null;info();});$('tt').oninput=()=>{S=null;info();};
+$('fill').onclick=()=>{fill();sw={on:false,t0:0,t:0};$('ss').textContent=T.start;};
+$('ss').onclick=()=>{if(!sw.on){sw={on:true,t0:now_,t:0};$('ss').textContent=T.stopw;}else{sw.on=false;$('ss').textContent=T.start;}};
+$('rec').onclick=()=>{if(sw.on||sw.t<=0||!S){$('msg').textContent=T.nort;return;}$('msg').textContent='';rows.push({l:S.liq,T:S.T,c:S.cap,t:Math.round(sw.t*100)/100});sw.t=0;table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

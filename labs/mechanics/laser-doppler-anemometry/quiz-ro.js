@@ -1,0 +1,16 @@
+// Întrebările quizului pentru laboratorul anemometrie laser Doppler (română).
+const LAM={he:632.8e-9,gr:532e-9,vi:405e-9};
+const QUIZ=[
+ {q:"Frecvența Doppler f<sub>D</sub> = 2u sin φ/λ este de ordinul kilohertzilor, deși lumina are o frecvență de circa 10¹⁴ Hz. Ea se măsoară…",o:["ca bătăi între lumina împrăștiată din cele două fascicule", "măsurând direct frecvența luminii", "din schimbarea culorii luminii împrăștiate"],a:0,
+  e:"Cele două unde împrăștiate, ușor decalate în frecvență, interferă pe fotodetector; diferența lor f<sub>D</sub>, în domeniul kHz, apare ca bătăi pe care electronica și FFT-ul le măsoară ușor."},
+ {q:"Între doi pereți plani, curgerea laminară are un profil parabolic. Viteza în centru este…",o:["de 1,5 ori viteza medie Q/A", "egală cu viteza medie", "de două ori viteza medie"],a:0,
+  e:"u(y) = u<sub>max</sub>(1 − 4y²/h²) are media ū = 2u<sub>max</sub>/3, deci u<sub>max</sub> = 1,5ū; graficul vitezei din centru în funcție de Q/A trebuie să aibă panta 1,5."},
+ {q:"Prezice, apoi verifică: același debit, treci de la laserul He-Ne (632,8 nm) la cel violet (405 nm), păstrând distanța dintre fascicule. Frecvența Doppler măsurată…",o:["crește, dar viteza calculată rămâne aceeași", "scade, iar viteza calculată scade și ea", "rămâne aceeași, la fel ca viteza calculată"],a:0,
+  e:"f<sub>D</sub> = 2u sin φ/λ crește când λ scade (franjele sunt mai dese), dar u = f<sub>D</sub>λ/(2 sin φ) nu se schimbă: metoda nu necesită etalonare."},
+ {q:"Prezice, apoi verifică: muți punctul de măsură din centru (y = 0) spre un perete (y = ±2 mm). Frecvența Doppler…",o:["scade spre zero la perete", "crește", "rămâne aceeași în toată celula"],a:0,
+  e:"Fluidul aderă la pereți, deci viteza, și odată cu ea f<sub>D</sub>, scade de la maximul din centru la zero la pereți, după o parabolă."},
+ {q:`Măsoară în aplicație: distanța focală a lentilei 100 mm, distanța dintre fascicule 20 mm, distanța lentilă–ecran l′ = 2,00 m. Cât este distanța D dintre cele două pete de pe ecran?`,a:380,u:"mm",tol:0.01,e:`Fasciculele se intersectează în focar cu tg φ = 10 mm/100 mm = 0,1 și diverg pe l = l′ − f = 1,90 m: D = 2l tg φ = 380 mm (se acceptă 1%).`},
+ {make(){const a=632.8e-9/(2*Math.sin(Math.atan(0.1)))*1e6;return{q:`Măsoară în aplicație: laser He-Ne, distanța dintre fascicule 20 mm (tg φ = 0,1). Ce interfranjă dă aplicația după ce introduci D?`,a,u:"µm",tol:0.01,e:`d<sub>f</sub> = λ/(2 sin φ) = 632,8 nm / (2 × 0,0995) ≈ ${qf(a,3)} µm (se acceptă 1%).`};}},
+ {make(){const k=["he","gr","vi"][qr(0,2)],l=LAM[k],u=qr(5,80)/100,ph=Math.atan(qr(5,15)/100),a=2*u*Math.sin(ph)/l/1000;return{q:`Calculează: o particulă se mișcă cu u = ${qf(u)} m/s prin două fascicule cu lungimea de undă ${qf(l*1e9)} nm care se intersectează sub semiunghiul φ = ${qf(ph*180/Math.PI,3)}°. Cât este frecvența Doppler, în kHz?`,a,u:"kHz",tol:0.01,e:`f<sub>D</sub> = 2u sin φ/λ = ${qf(a,3)} kHz.`};}},
+ {make(){const um=qr(5,60)/100,a=2*um/3*4e-3*20e-3*1e6;return{q:`Calculează: într-o celulă groasă de 4 mm și lată de 20 mm, viteza în centru este u<sub>max</sub> = ${qf(um)} m/s (profil parabolic pe grosime, uniform pe lățime). Cât este debitul, în mL/s?`,a,u:"mL/s",tol:0.01,e:`ū = 2u<sub>max</sub>/3 și Q = ūA, cu A = 4 mm × 20 mm = 80 mm²: Q = ${qf(a,3)} mL/s.`};}}
+];

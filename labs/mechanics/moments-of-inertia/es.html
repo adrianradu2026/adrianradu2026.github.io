@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momentos de inercia de los cuerpos y teorema de Steiner (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: cuerpos de distintas formas oscilan en un eje con un resorte espiral; el período leído en la señal de un sensor de rotación da sus momentos de inercia, comparados con la teoría, y una varilla con cilindros móviles comprueba el teorema de Steiner y da la constante del resorte.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/moments-of-inertia/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/moments-of-inertia/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/moments-of-inertia/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/moments-of-inertia/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/moments-of-inertia/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momentos de inercia de los cuerpos y teorema de Steiner (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: cuerpos de distintas formas oscilan en un eje con un resorte espiral; el período leído en la señal de un sensor de rotación da sus momentos de inercia, comparados con la teoría, y una varilla con cilindros móviles comprueba el teorema de Steiner y da la constante del resorte.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/moments-of-inertia/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/moments-of-inertia/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:2/1}#f2{aspect-ratio:16/7;touch-action:none;cursor:ew-resize}#f3{aspect-ratio:16/7}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Momentos de inercia y teorema de Steiner</h1>
+<p>Un cuerpo fijado en un eje con un <span class="hl hw">resorte espiral</span> realiza oscilaciones de torsión con período T = 2π√(I/k). Un <span class="hl hc">sensor de rotación</span> registra el ángulo en función del tiempo; el período leído en la señal da el <span class="hl hb">momento de inercia</span>, que se compara con el valor teórico, y los cilindros móviles de una varilla comprueban el teorema de Steiner.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="bd">Cuerpo</label><select id="bd"><option value="disc">Disco</option><option value="sph">Esfera</option><option value="cyl">Cilindro macizo</option><option value="hol">Cilindro hueco (pared gruesa)</option><option value="ring">Anillo delgado</option><option value="cone">Cono macizo (eje del cono)</option><option value="plate">Placa rectangular</option><option value="rod">Varilla con dos cilindros móviles</option></select></div>
+<p class="er" id="dims"></p>
+<div id="g_rod" style="display:none"><div><label for="rp">Posición de los cilindros respecto al eje r = <b id="rpv"></b></label><input id="rp" type="range" min="0" max="25" step="2.5" value="10"></div></div>
+<div class="row"><div><label for="a0">Ángulo inicial = <b id="a0v"></b>°</label><input id="a0" type="range" min="30" max="180" step="5" value="120"></div><div><label for="du">Duración del registro</label><select id="du"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="40">40 s</option></select></div></div>
+<div><label for="sr">Intervalo de muestreo del sensor</label><select id="sr"><option value="10">10 ms</option><option value="20" selected>20 ms</option><option value="50">50 ms</option><option value="100">100 ms</option></select></div>
+<div class="row"><button id="rel">Girar y soltar</button><button id="go"></button></div>
+<h2>Lectura del período en la señal</h2>
+<p class="er">Arrastra los cursores 1 y 2 sobre la gráfica hasta puntos equivalentes (por ejemplo dos máximos) lo más separados posible y cuenta los períodos completos entre ellos.</p>
+<p class="er" id="dtv"></p>
+<div class="row"><div><label for="np">Períodos entre cursores, n</label><input id="np" type="number" min="1" max="100" step="1" value="5"></div><div style="align-self:end"><button id="rec">Registrar</button></div></div>
+<button id="clr">Vaciar tabla</button>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Cuerpo</th><th>Δt (s)</th><th>n</th><th>T (s)</th><th>I<sub>exp</sub> (10⁻⁴ kg·m²)</th><th>I<sub>teór</sub></th><th>Desviación (%)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er">I<sub>exp</sub> = kT²/(4π²), con el valor de catálogo de la constante del resorte k = 22,3·10⁻³ N·m/rad (±3%).</p>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>Un eje vertical, montado sobre cojinetes de rozamiento muy pequeño, está unido a un resorte espiral que ejerce un momento recuperador proporcional al ángulo de giro. Sobre el eje se fijan sucesivamente los cuerpos estudiados: disco, esfera, cilindro macizo, cilindro hueco, anillo, cono, placa y una varilla graduada en la que pueden fijarse simétricamente dos cilindros. Se muestran la masa y las dimensiones de cada cuerpo. Un sensor de rotación (en lugar del cronómetro) registra el ángulo a intervalos regulares, y la señal aparece en pantalla como en un programa de adquisición de datos.</p><p>Qué simula la aplicación: las oscilaciones de torsión con un amortiguamiento muy débil, con el momento de inercia del cuerpo más el pequeño del soporte de sujeción (1,2·10⁻⁵ kg·m²). La constante real del resorte difiere del valor de catálogo hasta en ±3% (al azar, al cargar la página), como en un resorte real. El sensor tiene un ruido de unos 0,3° y muestrea al intervalo elegido.</p></details>
+<details><summary>Teoría</summary><p>El momento de inercia de un cuerpo respecto a un eje es I = Σ m<sub>i</sub>r<sub>i</sub>², o I = ∫ r² dm para una distribución continua, donde r es la distancia al eje. En la rotación desempeña el papel de la masa en la traslación: I φ″ = M. Para cuerpos homogéneos, respecto al eje de simetría: disco y cilindro macizo I = mR²/2; esfera I = 2mR²/5; cilindro hueco I = m(R<sub>i</sub>² + R<sub>e</sub>²)/2; anillo delgado I ≈ mR²; cono macizo I = 3mR²/10; placa rectangular, respecto al eje perpendicular por su centro, I = m(a² + b²)/12; varilla delgada, respecto al eje perpendicular por su punto medio, I = mL²/12.</p><p>El resorte espiral ejerce el momento M = −kφ. La ecuación del movimiento I φ″ = −kφ describe oscilaciones armónicas de torsión de período T = 2π√(I/k), luego I = kT²/(4π²).</p><p>Teorema de Steiner (de los ejes paralelos): el momento de inercia respecto a un eje cualquiera es I = I<sub>C</sub> + m a², donde I<sub>C</sub> es el momento respecto al eje paralelo por el centro de masas y a la distancia entre los ejes. Para la varilla con dos cilindros de masa m colocados simétricamente a la distancia r del eje, I = I<sub>0</sub> + 2m r², donde I<sub>0</sub> incluye la varilla, los momentos propios de los cilindros y el soporte. Resulta T² = (4π²/k)·I<sub>0</sub> + (8π²m/k)·r²: T² es una función lineal de r², de pendiente 8π²m/k.</p></details>
+<details><summary>Procedimiento</summary><p>Se fija el cuerpo, se gira el ángulo elegido y se suelta; el sensor registra la señal durante el tiempo elegido. En la gráfica del ángulo frente al tiempo se arrastran los dos cursores a puntos equivalentes de la oscilación, por ejemplo dos máximos o dos pasos por cero en el mismo sentido, lo más separados posible; se cuentan los períodos completos entre ellos y se registra. Se hacen al menos tres lecturas para cada cuerpo.</p><p>Para la varilla con cilindros se mide el período en todas las posiciones marcadas de los cilindros (5–25 cm) y, por separado, sin cilindros. Pueden compararse los resultados obtenidos con distintos intervalos de muestreo.</p></details>
+<details><summary>Tratamiento de datos</summary><p>El período es T = Δt/n y el momento de inercia experimental I = kT²/(4π²), calculado con el valor de catálogo de k; la tabla lo compara con el valor teórico deducido de la masa y las dimensiones. La incertidumbre de Δt es del orden del intervalo de muestreo y de la colocación de los cursores; repartida entre n períodos, se hace pequeña si n es grande. La incertidumbre relativa de I es 2ΔT/T más la incertidumbre relativa de k.</p><p>Para la varilla con cilindros se representa T² frente a r² y se calcula la recta de regresión. Su linealidad comprueba el teorema de Steiner, y la pendiente da la constante del resorte, k = 8π²m/pendiente, independientemente del valor de catálogo; la ordenada en el origen da I<sub>0</sub> = k·ordenada/(4π²).</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Para todos los cuerpos, las desviaciones entre I<sub>exp</sub> e I<sub>teór</sub> deben ser aproximadamente iguales, de unos pocos por ciento: proceden sobre todo de la diferencia entre la constante real del resorte y su valor de catálogo, un error sistemático común. La constante k obtenida de la recta de Steiner es la real; recalculando con ella los momentos de inercia, las desviaciones se reducen mucho; las que quedan, visibles en los cuerpos pequeños, provienen del momento de inercia del soporte de sujeción.</p><p>Cuerpos con la misma masa y el mismo radio pueden tener períodos muy distintos: el anillo, con toda su masa en la periferia, tiene el mayor momento de inercia (mR²), y el cono macizo el menor (0,3mR²), seguido de la esfera (0,4mR²). El momento de inercia mide cómo está distribuida la masa respecto al eje, no la masa en sí. La linealidad de T²(r²) muestra que cada cilindro aporta el término m r², tal como predice el teorema de Steiner.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: momentos de inercia", "nocyl": "sin cilindros", "cyl": "cilindros", "nodata": "Registra primero la señal (gira y suelta) y espera a que termine el registro.", "nint": "El número de períodos debe ser un entero positivo.", "need2": "Para comprobar el teorema de Steiner se necesitan al menos dos posiciones de los cilindros.", "fit": "De la recta T² = f(r²)", "slope": "pendiente", "cat": "valor de catálogo", "bn": {"disc": "disco", "sph": "esfera", "cyl": "cilindro", "hol": "cil. hueco", "ring": "anillo", "cone": "cono", "plate": "placa", "rod": "varilla"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const KCAT=0.0223,KT=KCAT*(1+0.03*(2*Math.random()-1)),IS=1.2e-5,BETA=0.012;   // catalog and true spring constant, holder inertia, damping (1/s)
+const RM=0.178,RL=0.60,CM=0.212,CR=0.02,CL=0.041;   // rod and movable cylinders
+const BD={disc:{m:0.260,r:0.108,I:(m,r)=>m*r*r/2},sph:{m:0.719,r:0.0682,I:(m,r)=>0.4*m*r*r},cyl:{m:0.358,r:0.0496,I:(m,r)=>m*r*r/2},
+  hol:{m:0.349,r:0.0499,ri:0.0458,I:(m,r)=>m*(r*r+0.0458**2)/2},ring:{m:0.180,r:0.100,ri:0.096,I:(m,r)=>m*(r*r+0.096**2)/2},
+  cone:{m:0.300,r:0.060,I:(m,r)=>0.3*m*r*r},plate:{m:0.250,r:0.120,b:0.08,I:(m,r)=>m*(0.24**2+0.08**2)/12},
+  rod:{m:RM,r:RL/2,I:()=>RM*RL*RL/12}};
+const Ic=()=>2*CM*(CR*CR/4+CL*CL/12);
+let B,ph=0,t=0,run=false,data=[],c1=0.1,c2=0.9,drag=null,rows=[],last=performance.now();
+function Ith(){const b=$('bd').value,o=BD[b];if(b!=='rod')return o.I(o.m,o.r);const r=+$('rp').value/100;return o.I()+(r>0?2*CM*r*r+Ic():0);}
+function setup(){const b=$('bd').value;$('g_rod').style.display=b==='rod'?'contents':'none';const o=BD[b];
+  B={b,I:Ith()+IS,dt:+$('sr').value/1000};B.w=Math.sqrt(Math.max(KT/B.I-BETA*BETA,1e-9));
+  $('rpv').textContent=+$('rp').value?dec(+$('rp').value,1)+' cm':T.nocyl;$('a0v').textContent=$('a0').value;
+  const dims=b==='hol'||b==='ring'?`r<sub>i</sub> = ${dec(o.ri*100,2)} cm, r<sub>e</sub> = ${dec(o.r*100,2)} cm`:b==='plate'?`a = 24,0 cm, b = 8,0 cm`.replaceAll(',',T.dec):b==='rod'?`L = ${dec(RL*100,0)} cm; ${T.cyl}: m = ${CM*1000} g, l = ${dec(CL*100,1)} cm, r = ${dec(CR*100,1)} cm`:`r = ${dec(o.r*100,2)} cm`;
+  $('dims').innerHTML=`m = ${dec(o.m*1000,0)} g, ${dims}`;run=false;t=0;ph=0;data=[];drawAll();}
+function phi(tt){const a0=+$('a0').value*Math.PI/180;return a0*Math.exp(-BETA*tt)*(Math.cos(B.w*tt)+BETA/B.w*Math.sin(B.w*tt));}
+function drawBody(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,s=Math.min(W,H)*0.42/0.33,xc=W/2,yc=H/2;cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#7a2e62';cx.lineWidth=1.5;cx.beginPath();for(let a=0;a<6*TAU;a+=0.05){const r=4+a*2.2;a?cx.lineTo(xc+r*Math.cos(a-ph),yc+r*Math.sin(a-ph)):cx.moveTo(xc+r,yc);}cx.stroke();
+  cx.save();cx.translate(xc,yc);cx.rotate(-ph);cx.fillStyle='rgba(255,79,176,.5)';cx.strokeStyle='#ff8ccf';const b=B.b,o=BD[b];
+  const circ=(r,ri)=>{cx.beginPath();cx.arc(0,0,r*s,0,TAU);if(ri){cx.moveTo(ri*s,0);cx.arc(0,0,ri*s,0,TAU,true);}cx.fill('evenodd');cx.beginPath();cx.arc(0,0,r*s,0,TAU);cx.stroke();};
+  if(b==='rod'){cx.beginPath();cx.rect(-RL/2*s,-0.006*s,RL*s,0.012*s);cx.fill();cx.stroke();const r=+$('rp').value/100;
+    if(r>0)for(const sg of[-1,1]){cx.fillStyle='#ffd166';cx.fillRect((sg*r-CL/2)*s,-CR*s,CL*s,2*CR*s);}
+    cx.fillStyle='#f0cfe1';for(let x=-25;x<=25;x+=2.5)if(x){cx.fillRect(x/100*s-0.5,-0.006*s,1,0.012*s);}}
+  else if(b==='plate'){cx.beginPath();cx.rect(-0.12*s,-0.04*s,0.24*s,0.08*s);cx.fill();cx.stroke();}
+  else circ(o.r,o.ri);
+  if(b==='sph'){const g=cx.createRadialGradient(-o.r*s/3,-o.r*s/3,2,0,0,o.r*s);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,o.r*s,0,TAU);cx.fill();}
+  if(b==='cone'){cx.strokeStyle='rgba(255,255,255,.4)';for(let k=0;k<6;k++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(o.r*s*Math.cos(k*TAU/6),o.r*s*Math.sin(k*TAU/6));cx.stroke();}}
+  cx.strokeStyle='#ffffff';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,0);cx.lineTo(b==='rod'?RL/2*s:o.r*s,0);cx.stroke();cx.restore();
+  cx.fillStyle='#2a0920';cx.beginPath();cx.arc(xc,yc,5,0,TAU);cx.fill();cx.strokeStyle='#f0cfe1';cx.stroke();
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`φ = ${dec(ph*180/Math.PI,0)}°`,12,22);cx.fillText(`t = ${dec(t,2)} s`,12,40);}
+function drawSig(){const v=CV.c2;if(!v)return;const tm=data.length?data[data.length-1][0]:10,te=Math.max(tm,5),a0=+$('a0').value;
+  const{X,Y,m}=axes(v,0,te,-a0*1.15,a0*1.15,'t (s)','φ (°)');const cx=v.x;
+  cx.strokeStyle='#ff4fb0';cx.lineWidth=1.2;cx.beginPath();data.forEach(([s,f],i)=>i?cx.lineTo(X(s),Y(f)):cx.moveTo(X(s),Y(f)));cx.stroke();
+  if(B.dt>=0.05){cx.fillStyle='#ff4fb0';data.forEach(([s,f])=>cx.fillRect(X(s)-1.5,Y(f)-1.5,3,3));}
+  if(!run&&data.length){for(const[c,k]of[[c1,'1'],[c2,'2']]){const xx=X(c*te);cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(xx,m.t);cx.lineTo(xx,v.H-m.b);cx.stroke();cx.fillStyle='#ffd166';cx.fillText(k,xx+4,m.t+28);}
+    $('dtv').innerHTML=`t<sub>1</sub> = ${dec(c1*te,3)} s, t<sub>2</sub> = ${dec(c2*te,3)} s, Δt = <b>${dec((c2-c1)*te,3)} s</b>`;}
+  else $('dtv').textContent='';}
+function drawAn(){const v=CV.c3;if(!v)return;const R=rows.filter(r=>r.b==='rod'&&r.r>0);
+  if(R.length<2){axes(v,0,700,0,40,'r² (cm²)','T² (s²)');$('fitr').innerHTML=R.length?T.need2:'';return;}
+  const xs=R.map(r=>r.r*r.r*1e4),ys=R.map(r=>r.T*r.T),f=linfit(xs,ys),x1=Math.max(...xs)*1.1,y1=Math.max(...ys)*1.1;const{X,Y}=axes(v,0,x1,0,y1,'r² (cm²)','T² (s²)');const cx=v.x;
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+  if(!(f.b>0)){$('fitr').textContent='';return;}const k=8*Math.PI**2*CM/(f.b*1e4),sk=k*f.sb/f.b;$('fitr').innerHTML=`${T.fit}: k = 8π²m/${T.slope} = <b>${dec(k*1e3,2)}${isFinite(sk)?' ± '+dec(sk*1e3,2):''}</b> ·10⁻³ N·m/rad (${T.cat}: 22,3 ·10⁻³), r = ${dec(f.r,5)}`.replace('22,3',dec(22.3,1));}
+function drawAll(){drawBody();drawSig();drawAn();}
+window.redraw=drawAll;
+function table(){$('tb').innerHTML=rows.map((r,i)=>{const e=100*(r.Ie/r.It-1);return`<tr><td>${i+1}</td><td>${T.bn[r.b]}${r.b==='rod'?' '+(r.r>0?dec(r.r*100,1):'—'):''}</td><td>${dec(r.dt,3)}</td><td>${r.n}</td><td>${dec(r.T,4)}</td><td>${sig(r.Ie*1e4,4)}</td><td>${sig(r.It*1e4,4)}</td><td>${dec(e,1)}</td></tr>`;}).join('');
+  mail(rows.map((r,i)=>`${i+1}: ${r.b}${r.b==='rod'?' r = '+(r.r*100).toFixed(1)+' cm':''}, dt = ${r.dt.toFixed(3)} s, n = ${r.n}`).join('\n'));drawAn();}
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;
+  if(run){const te=t+D;let ts=data.length?data[data.length-1][0]+B.dt:0;while(ts<=te){data.push([ts,phi(ts)*180/Math.PI+0.3*gauss()]);ts+=B.dt;}t=te;ph=phi(t);if(t>=+$('du').value){run=false;$('go').textContent=T.go;}drawBody();drawSig();}
+  requestAnimationFrame(loop);}
+$('bd').onchange=setup;$('rp').oninput=setup;$('a0').oninput=()=>{$('a0v').textContent=$('a0').value;};$('sr').onchange=setup;
+$('rel').onclick=()=>{setup();run=true;$('go').textContent=T.stop;};
+$('go').onclick=()=>{if(!data.length)return;run=!run;$('go').textContent=run?T.stop:T.go;if(!run)drawSig();};
+$('c2').onpointerdown=e=>{if(run||!data.length)return;const b=$('c2').getBoundingClientRect(),x=(e.clientX-b.left-52)/(b.width-66);drag=Math.abs(x-c1)<Math.abs(x-c2)?1:2;$('c2').setPointerCapture(e.pointerId);$('c2').onpointermove(e);};
+$('c2').onpointermove=e=>{if(!drag)return;const b=$('c2').getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-b.left-52)/(b.width-66)));if(drag===1)c1=Math.min(x,c2);else c2=Math.max(x,c1);drawSig();};
+$('c2').onpointerup=()=>{drag=null;};
+$('rec').onclick=()=>{const n=Math.round(+$('np').value);if(run||!data.length){$('msg').textContent=T.nodata;return;}if(!(n>=1)){$('msg').textContent=T.nint;return;}$('msg').textContent='';
+  const te=data[data.length-1][0],dt=Math.round((c2-c1)*te*1000)/1000,Tp=dt/n;rows.push({b:B.b,r:B.b==='rod'?+$('rp').value/100:0,dt,n,T:Tp,Ie:KCAT*Tp*Tp/(4*Math.PI**2),It:Ith()});table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();table();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+// Preguntas del cuestionario para la aplicación de conteo de rayos gamma (español).
+const PO=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p;};
+const QUIZ=[
+ {q:"Para cuentas que siguen la distribución de Poisson con media λ, la varianza es…",o:["igual a la media λ, así que σ = √λ", "igual a λ², así que σ = λ", "independiente de λ, así que σ es constante"],a:0,
+  e:"Para sucesos aleatorios independientes, el número de cuentas en una ventana sigue P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k!, con la varianza igual a la media. Por eso el error relativo √λ/λ = 1/√λ disminuye al contar más pulsos."},
+ {q:"Lejos del detector, duplicas la distancia entre la fuente y el detector. La tasa de conteo debida a la fuente…",o:["disminuye unas 4 veces", "disminuye unas 2 veces", "no cambia"],a:0,
+  e:"A gran distancia Ω/4π ≈ d²/(16r²): el ángulo sólido de la ventana, y con él la tasa R<sub>s</sub>, disminuye como 1/r² (ley del inverso del cuadrado). Cerca del detector la disminución es más lenta."},
+ {q:"Predice y luego comprueba: eliges una media pequeña por ventana (λ ≈ 2, por ejemplo con una ventana corta y una fuente débil). El histograma es…",o:["asimétrico, y la curva de Gauss lo describe mal", "simétrico y bien descrito por la curva de Gauss", "exactamente plano"],a:0,
+  e:"Con λ pequeño la distribución de Poisson es asimétrica (no puede bajar de k = 0), así que una curva de Gauss simétrica la describe mal; para λ ≳ 20 las dos prácticamente coinciden."},
+ {q:"Predice y luego comprueba: tasa alta (10 MBq a 1–2 cm) y tiempo muerto τ = 300 µs. El cociente s²/⟨k⟩ de las cuentas se hace…",o:["menor que 1: las cuentas están menos dispersas que en Poisson", "mayor que 1: las cuentas están más dispersas que en Poisson", "exactamente 1, como en todo proceso de Poisson, con o sin tiempo muerto"],a:0,
+  e:"Tras cada pulso el contador queda ciego durante τ, así que los pulsos están espaciados de forma más regular que unos sucesos aleatorios: el cociente varianza/media tiende a (1 − mτ)², por debajo de 1, y el histograma se hace más estrecho que la curva de Poisson."},
+ {q:`Mide en la aplicación: ventana d = 28 mm, distancia r = 10 cm. ¿Cuál es la fracción geométrica Ω/4π, en %?`,a:100*(1-0.1/Math.sqrt(0.01+0.014**2))/2,u:"%",tol:0.01,e:`Ω/4π = [1 − r/(r² + d²/4)<sup>1/2</sup>]/2 ≈ 0,483% (se acepta un 1%); a gran distancia sería ≈ d²/(16r²) = 0,490%.`},
+ {q:`Mide en la aplicación: ¹³⁷Cs, A = 1,00 µCi (37,2 kBq), eficiencia ε = 2%, ventana 28 mm, distancia 10 cm. ¿Cuál es la tasa esperada de la fuente R<sub>s</sub>?`,a:3.054,u:"s⁻¹",tol:0.015,e:`R<sub>s</sub> = yAε Ω/4π = 0,851 × 37,2 kBq × 0,02 × 0,00483 ≈ 3,05 s⁻¹ (se acepta un 1,5%).`},
+ {make(){const l=qr(5,60)/10,k=Math.max(0,Math.round(l)+qr(-2,2)),a=PO(l,k);return{q:`Calcula: las cuentas siguen una distribución de Poisson con media λ = ${qf(l)}. ¿Cuál es la probabilidad de obtener exactamente k = ${k} cuentas en una ventana?`,a,u:"",tol:0.01,e:`P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k! = ${qf(a,3)}.`};}},
+ {make(){const m=qr(50,2000),t=qr(5,30)*10,a=m/(1-m*t*1e-6);return{q:`Calcula: un contador Geiger–Müller con tiempo muerto τ = ${t} µs mide m = ${m} s⁻¹. ¿Cuál es la tasa real n (modelo no paralizable)?`,a,u:"s⁻¹",tol:0.01,e:`n = m/(1 − mτ) = ${qf(a)} s⁻¹; las pérdidas son del ${qf((a-m)/a*100,2)}%.`};}}
+];

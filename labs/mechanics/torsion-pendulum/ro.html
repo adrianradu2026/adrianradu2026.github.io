@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendulul de torsiune: oscilații libere, amortizate și forțate (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: pendulul de torsiune cu frână cu curenți turbionari și motor excitator; decrementul logaritmic, coeficientul de amortizare, curbele de rezonanță și defazajul oscilațiilor forțate, citite cu cursoare pe semnalul unui senzor de rotație.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/torsion-pendulum/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/torsion-pendulum/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/torsion-pendulum/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/torsion-pendulum/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/torsion-pendulum/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pendulul de torsiune: oscilații libere, amortizate și forțate (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: pendulul de torsiune cu frână cu curenți turbionari și motor excitator; decrementul logaritmic, coeficientul de amortizare, curbele de rezonanță și defazajul oscilațiilor forțate, citite cu cursoare pe semnalul unui senzor de rotație.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/torsion-pendulum/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/torsion-pendulum/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/9}#f2{aspect-ratio:16/7;touch-action:none;cursor:crosshair}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Pendulul de torsiune: oscilații libere și forțate</h1>
+<p>O roată metalică legată de un <span class="hl hw">arc spiral</span> oscilează în jurul axei sale; o <span class="hl hc">frână cu curenți turbionari</span> reglează amortizarea, iar un motor cu excentric o poate excita periodic. Din semnalul unui senzor de rotație se citesc amplitudinile succesive, decrementul logaritmic și, în regim forțat, <span class="hl hb">curba de rezonanță</span> și defazajul.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experimentul</label><select id="md"><option value="l">Oscilații libere amortizate</option><option value="f">Oscilații forțate</option></select></div>
+<div><label for="ib">Curentul prin frână I = <b id="ibv"></b> A</label><input id="ib" type="range" min="0" max="1.4" step="0.05" value="0.2"></div>
+<div id="g_l" style="display:contents"><div class="row"><div><label for="a0">Deviația inițială = <b id="a0v"></b> div</label><input id="a0" type="range" min="5" max="18" step="1" value="15"></div><div><label for="du">Durata înregistrării</label><select id="du"><option value="20">20 s</option><option value="40" selected>40 s</option><option value="60">60 s</option></select></div></div></div>
+<div id="g_f" style="display:none"><div><label for="fd">Frecvența motorului f = <b id="fdv"></b> Hz</label><input id="fd" type="range" min="0.10" max="1.20" step="0.005" value="0.40"></div></div>
+<div class="row"><button id="rel">Începe o înregistrare nouă</button><button id="go"></button></div>
+<div id="spv" style="display:none"><label for="sp">Viteza timpului (pentru regimul tranzitoriu)</label><select id="sp"><option value="1">×1</option><option value="5">×5</option><option value="10" selected>×10</option></select></div>
+<h2>Citirea pe semnal</h2>
+<p class="er">Oprește înregistrarea și trage cursoarele în cruce. Oscilații libere: pune cursorul 1 pe un maxim și înregistrează (t și A). Oscilații forțate, în regim permanent: cursorul 1 pe un maxim al excitatorului (albastru), cursorul 2 pe maximul următor al pendulului (roz); se înregistrează A și Δt.</p>
+<p class="er" id="cv"></p>
+<div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Exp.</th><th>I (A)</th><th>f (Hz)</th><th>t sau Δt (s)</th><th>A (div)</th><th>φ (°)</th></tr></thead><tbody id="tb"></tbody></table>
+<div><label for="pl">Graficul</label><select id="pl"><option value="ln">ln A în funcție de t (oscilații libere)</option><option value="af">Amplitudinea în funcție de frecvență (rezonanța)</option><option value="pf">Defazajul în funcție de frecvență</option></select></div>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Pendulul de torsiune (de tip Pohl) este o roată de cupru care se poate roti în jurul unui ax orizontal, legată de un arc spiral care o readuce spre poziția de echilibru. Pe marginea roții se citește deviația pe o scală gradată în diviziuni (±20 div). Sub roată, un electromagnet produce în cupru curenți turbionari care frânează mișcarea cu un moment proporțional cu viteza; amortizarea se reglează prin curentul I al electromagnetului. Capătul exterior al arcului poate fi mișcat periodic de un motor cu excentric, de frecvență reglabilă, cu amplitudinea de 0,5 div. Un senzor de rotație înregistrează unghiul roții și poziția excitatorului.</p><p>Ce simulează aplicația: ecuația φ″ + 2δφ′ + ω<sub>0</sub>²φ = ω<sub>0</sub>²A<sub>e</sub> cos Ωt, integrată numeric, cu δ = δ<sub>0</sub> + cI² (frecarea proprie mică plus frâna) și opritoare mecanice la capetele scalei. Pulsația proprie diferă cu până la ±1% de la o încărcare a paginii la alta, ca între două aparate. Senzorul are un zgomot de aproximativ 0,04 div.</p></details>
+<details><summary>Teoria</summary><p>Cu momentul elastic −Cφ și momentul de frânare −k φ′, ecuația de mișcare I φ″ + k φ′ + Cφ = 0 devine φ″ + 2δφ′ + ω<sub>0</sub>²φ = 0, cu ω<sub>0</sub>² = C/I și δ = k/(2I). Pentru δ &lt; ω<sub>0</sub> (subamortizare) soluția este φ = φ<sub>0</sub>e<sup>−δt</sup>cos(ωt + α), cu ω = √(ω<sub>0</sub>² − δ²): amplitudinea scade exponențial. Raportul a două amplitudini succesive de același semn este constant; logaritmul său este decrementul logaritmic Λ = ln(A<sub>n</sub>/A<sub>n+1</sub>) = δT. Timpul de relaxare τ = 1/δ este timpul în care amplitudinea scade de e ori, iar factorul de calitate Q = π/Λ.</p><p>Pentru δ = ω<sub>0</sub> (amortizare critică) pendulul revine cel mai repede la echilibru, fără să-l depășească; pentru δ &gt; ω<sub>0</sub> (supraamortizare) revenirea este aperiodică și mai lentă.</p><p>Sub acțiunea unei excitații periodice cu pulsația Ω, după un regim tranzitoriu de durată de ordinul câtorva τ, pendulul oscilează cu pulsația Ω: φ = A cos(Ωt − φ<sub>0</sub>), cu A = ω<sub>0</sub>²A<sub>e</sub>/√((ω<sub>0</sub>² − Ω²)² + 4δ²Ω²) și tg φ<sub>0</sub> = 2δΩ/(ω<sub>0</sub>² − Ω²). Amplitudinea este maximă (rezonanță) la Ω<sub>r</sub> = √(ω<sub>0</sub>² − 2δ²), cu atât mai mare și mai ascuțită cu cât amortizarea este mai mică: A<sub>max</sub> ≈ A<sub>e</sub>ω<sub>0</sub>/(2δ) = QA<sub>e</sub>. Defazajul crește de la 0 (Ω ≪ ω<sub>0</sub>) la π/2 la Ω = ω<sub>0</sub> și la π (Ω ≫ ω<sub>0</sub>).</p></details>
+<details><summary>Modul de lucru</summary><p>Oscilații libere: se alege curentul prin frână, se deviază roata (de exemplu 15 div), se începe o înregistrare nouă și, la sfârșit, se trage cursorul 1 pe maximele succesive ale semnalului, înregistrând fiecare maxim (timpul și amplitudinea). Se repetă pentru cel puțin trei curenți, de exemplu 0; 0,2; 0,4 A. Se observă și regimul critic și supraamortizat, la curenți mari.</p><p>Oscilații forțate: pentru un curent dat, se fixează frecvența motorului, se începe o înregistrare nouă și se așteaptă regimul permanent (amplitudine constantă; viteza timpului poate fi mărită). Se oprește înregistrarea, se pune cursorul 1 pe un maxim al excitatorului și cursorul 2 pe maximul următor al pendulului și se înregistrează amplitudinea și întârzierea Δt. Se parcurge domeniul 0,2–0,9 Hz, cu pași mai deși în jurul rezonanței, pentru cel puțin doi curenți diferiți.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Oscilații libere: graficul ln A în funcție de t este o dreaptă cu panta −δ. Din regresie se obțin coeficientul de amortizare δ, perioada T (din distanța medie dintre maxime), decrementul Λ = δT, timpul de relaxare τ = 1/δ și pulsația proprie ω<sub>0</sub> = √(ω² + δ²). Dependența δ(I) arată că frâna cu curenți turbionari adaugă un termen proporțional cu I².</p><p>Oscilații forțate: pentru fiecare curent se reprezintă amplitudinea în funcție de frecvență (curba de rezonanță) și defazajul φ<sub>0</sub> = 360°·f·Δt. Se citesc frecvența de rezonanță și amplitudinea maximă; raportul A<sub>max</sub>/A<sub>e</sub> estimează factorul de calitate, care se compară cu Q = π/Λ din oscilațiile libere la același curent.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Punctele ln A(t) trebuie să fie pe drepte: amortizarea este de tip vâscos (moment proporțional cu viteza). Pulsația proprie obținută din oscilațiile libere trebuie să coincidă cu frecvența de rezonanță la amortizare mică, iar factorul de calitate din curba de rezonanță cu cel din decrementul logaritmic: cele două experimente descriu același oscilator.</p><p>La amortizare mică, rezonanța este foarte ascuțită și amplitudinea poate depăși scala: în practică, rezonanța poate distruge sisteme mecanice (poduri, mașini), iar amortizarea controlată o limitează. Trecerea defazajului prin 90° la rezonanță este o metodă precisă de a găsi frecvența proprie, independentă de mărimea amplitudinii.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: pendulul de torsiune", "pause": "Oprește înregistrarea pentru a folosi cursoarele.", "ml": "liber", "mf": "forțat", "brake": "Frâna", "dup": "Acest maxim este deja înregistrat: mută cursorul pe maximul următor.", "notmax": "Pune cursorul 1 pe un maxim (deviație pozitivă)."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const W0=2*Math.PI/1.9*(1+0.01*(2*Math.random()-1)),AE=0.5;   // natural angular frequency (rad/s), exciter amplitude (div)
+const dl=I=>0.05+2.0*I*I;                                     // damping coefficient vs. brake current (1/s)
+let ph=0,om=0,t=0,run=false,data=[],c=[{x:0.3,y:0.5},{x:0.6,y:0.5}],drag=null,rows=[],last=performance.now();
+const mode=()=>$('md').value,Ib=()=>+$('ib').value,fd=()=>+$('fd').value;
+function info(){$('ibv').textContent=dec(Ib(),2);$('fdv').textContent=dec(fd(),3);$('a0v').textContent=$('a0').value;$('g_f').style.display=mode()==='f'?'contents':'none';$('g_l').style.display=mode()==='l'?'contents':'none';$('spv').style.display=mode()==='f'?'':'none';}
+function reset(){ph=0;om=0;t=0;data=[];run=false;$('go').textContent=T.go;info();drawAll();}
+function acc(p,w,tt){const d=dl(Ib()),F=mode()==='f'?W0*W0*AE*Math.cos(TAU*fd()*tt):0;return-2*d*w-W0*W0*p+F;}
+function adv(D){const n=Math.ceil(D/0.002),h=D/n;for(let i=0;i<n;i++){const k1=acc(ph,om,t),k2=acc(ph+h/2*om,om+h/2*k1,t+h/2),k3=acc(ph+h/2*(om+h/2*k1),om+h/2*k2,t+h/2),k4=acc(ph+h*(om+h/2*k2),om+h*k3,t+h);
+  ph+=h*(om+h/6*(k1+k2+k3));om+=h/6*(k1+2*k2+2*k3+k4);t+=h;if(Math.abs(ph)>20){ph=Math.sign(ph)*20;om=-0.3*om;}   // mechanical stops at the end of the scale
+  if(i%5===0||i===n-1)data.push([t,ph+0.04*gauss(),mode()==='f'?AE*Math.cos(TAU*fd()*t):null]);}
+  const keep=mode()==='f'?Math.max(10,4/fd()):60;while(data.length&&data[0][0]<t-keep)data.shift();}
+function drawWheel(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,xc=W/2,yc=H*0.56,R=Math.min(W,H)*0.40;cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';const sc=Math.PI/2/20;   // 20 divisions = 90 degrees
+  for(let d=-20;d<=20;d++){const a=-Math.PI/2+d*sc,r2=d%5?R+8:R+14;cx.beginPath();cx.moveTo(xc+(R+2)*Math.cos(a),yc+(R+2)*Math.sin(a));cx.lineTo(xc+r2*Math.cos(a),yc+r2*Math.sin(a));cx.stroke();if(d%5===0)cx.fillText(dec(d,0),xc+(R+26)*Math.cos(a),yc+(R+26)*Math.sin(a)+4);}
+  // eddy-current brake below the wheel
+  const Ibr=Ib();cx.fillStyle=`rgba(158,197,232,${0.25+0.5*Math.min(1,Ibr/1.4)})`;cx.fillRect(xc-R*0.25,yc+R*0.72,R*0.5,R*0.22);
+  cx.save();cx.translate(xc,yc);cx.rotate(ph*sc);const g=cx.createRadialGradient(0,0,R*0.2,0,0,R);g.addColorStop(0,'rgba(255,79,176,.25)');g.addColorStop(1,'rgba(255,79,176,.6)');
+  cx.fillStyle=g;cx.strokeStyle='#ff8ccf';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R,0,TAU);cx.arc(0,0,R*0.82,0,TAU,true);cx.fill();cx.beginPath();cx.arc(0,0,R,0,TAU);cx.stroke();
+  cx.strokeStyle='rgba(255,140,207,.6)';for(let k=0;k<6;k++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(R*0.82*Math.cos(k*TAU/6),R*0.82*Math.sin(k*TAU/6));cx.stroke();}
+  cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-R-4);cx.stroke();cx.restore();
+  // spiral spring and exciter lever
+  const ex=mode()==='f'?AE*Math.cos(TAU*fd()*t):0;cx.strokeStyle='#f0cfe1';cx.lineWidth=1;cx.beginPath();for(let a=0;a<5*TAU;a+=0.1){const r=3+a*1.6;a?cx.lineTo(xc+r*Math.cos(a+ex*sc),yc+r*Math.sin(a+ex*sc)):cx.moveTo(xc+r,yc);}cx.stroke();
+  const lx=xc+R*1.25,ly=yc-R*0.15;cx.strokeStyle='#9ec5e8';cx.lineWidth=3;cx.beginPath();cx.moveTo(xc+20*Math.cos(ex*sc),yc+20*Math.sin(ex*sc));cx.lineTo(lx+12*Math.sin(TAU*fd()*t),ly);cx.stroke();
+  cx.fillStyle='#5c2149';cx.beginPath();cx.arc(lx,ly,18,0,TAU);cx.fill();cx.fillStyle='#9ec5e8';cx.beginPath();cx.arc(lx+12*Math.sin(TAU*fd()*t),ly-12*Math.cos(TAU*fd()*t),4,0,TAU);cx.fill();
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`t = ${dec(t,1)} s`,12,22);cx.fillText(`φ = ${dec(ph,2)} div`,12,40);cx.fillStyle='#9ec5e8';cx.fillText(`${T.brake}: I = ${dec(Ib(),2)} A`,12,58);}
+let map=null;
+function drawSig(){const v=CV.c2;if(!v)return;const t1=data.length?data[data.length-1][0]:10,t0=data.length?data[0][0]:0,te=Math.max(t1,t0+5),ym=mode()==='f'?Math.max(2,...data.map(d=>Math.abs(d[1])))*1.15:+$('a0').value*1.15;
+  const{X,Y,m}=axes(v,t0,te,-ym,ym,'t (s)','φ (div)');map={X,Y,m,t0,te,ym};const cx=v.x;
+  if(mode()==='f'){cx.strokeStyle='#9ec5e8';cx.lineWidth=1.2;cx.beginPath();data.forEach((d,i)=>i?cx.lineTo(X(d[0]),Y(d[2])):cx.moveTo(X(d[0]),Y(d[2])));cx.stroke();}
+  cx.strokeStyle='#ff4fb0';cx.lineWidth=1.4;cx.beginPath();data.forEach((d,i)=>i?cx.lineTo(X(d[0]),Y(d[1])):cx.moveTo(X(d[0]),Y(d[1])));cx.stroke();
+  if(!run&&data.length){c.forEach((q,k)=>{const xx=m.l+q.x*(v.W-m.l-m.r),yy=m.t+q.y*(v.H-m.t-m.b);cx.strokeStyle='#ffd166';cx.setLineDash(k?[5,4]:[]);cx.beginPath();cx.moveTo(xx,m.t);cx.lineTo(xx,v.H-m.b);cx.moveTo(m.l,yy);cx.lineTo(v.W-m.r,yy);cx.stroke();cx.setLineDash([]);cx.fillStyle='#ffd166';cx.fillText(k+1,xx+4,m.t+28);});
+    const r=cur();$('cv').innerHTML=`1: t = ${dec(r[0].t,3)} s, φ = ${dec(r[0].y,2)} div; 2: t = ${dec(r[1].t,3)} s, φ = ${dec(r[1].y,2)} div; Δt = <b>${dec(r[1].t-r[0].t,3)} s</b>`;}
+  else $('cv').textContent=run?T.pause:'';}
+function cur(){return c.map(q=>({t:map.t0+q.x*(map.te-map.t0),y:map.ym*(1-2*q.y)}));}
+function drawAn(){const v=CV.c3;if(!v)return;const k=$('pl').value,cols=['#ff4fb0','#9ec5e8','#ffd166','#8de0a6','#c9a7ff','#ff9f6e'],out=[];
+  if(k==='ln'){const R=rows.filter(r=>r.m==='l'&&r.A>0),keys=[...new Set(R.map(r=>r.I))];if(!R.length){axes(v,0,30,-1,3,'t (s)','ln A');$('fitr').textContent='';return;}
+    const xs=R.map(r=>r.t),ys=R.map(r=>Math.log(r.A));const{X,Y}=axes(v,0,Math.max(...xs)*1.05,Math.min(...ys)-0.2,Math.max(...ys)+0.2,'t (s)','ln A');const cx=v.x;
+    keys.forEach((I,j)=>{const g=R.filter(r=>r.I===I).sort((a,b)=>a.t-b.t),col=cols[j%6];cx.fillStyle=col;g.forEach(r=>{cx.beginPath();cx.arc(X(r.t),Y(Math.log(r.A)),4,0,TAU);cx.fill();});
+      if(g.length>=3){const f=linfit(g.map(r=>r.t),g.map(r=>Math.log(r.A))),d=-f.b,Tp=(g[g.length-1].t-g[0].t)/(g.length-1);cx.strokeStyle=col;cx.beginPath();cx.moveTo(X(g[0].t),Y(f.a+f.b*g[0].t));cx.lineTo(X(g[g.length-1].t),Y(f.a+f.b*g[g.length-1].t));cx.stroke();
+        out.push(`<span style="color:${col}">I = ${dec(I,2)} A: δ = <b>${dec(d,4)}${isFinite(f.sb)?' ± '+dec(f.sb,4):''}</b> s⁻¹, T = ${dec(Tp,3)} s, Λ = δT = ${dec(d*Tp,4)}, τ = 1/δ = ${d>0?dec(1/d,1):"—"} s, ω₀ = √(ω² + δ²) = ${dec(Math.sqrt((TAU/Tp)**2+d*d),3)} s⁻¹</span>`);}});}
+  else{const R=rows.filter(r=>r.m==='f'),keys=[...new Set(R.map(r=>r.I))];if(!R.length){axes(v,0,1,0,k==='af'?20:180,'f (Hz)',k==='af'?'A (div)':'φ (°)');$('fitr').textContent='';return;}
+    const fy=k==='af'?r=>r.A:r=>r.p,xs=R.map(r=>r.f);const{X,Y}=axes(v,0,Math.max(...xs)*1.1,0,k==='af'?Math.max(...R.map(r=>r.A))*1.15:180,'f (Hz)',k==='af'?'A (div)':'φ (°)');const cx=v.x;
+    keys.forEach((I,j)=>{const g=R.filter(r=>r.I===I).sort((a,b)=>a.f-b.f),col=cols[j%6];cx.strokeStyle=col;cx.fillStyle=col;cx.beginPath();g.forEach((r,i)=>i?cx.lineTo(X(r.f),Y(fy(r))):cx.moveTo(X(r.f),Y(fy(r))));cx.stroke();
+      g.forEach(r=>{cx.beginPath();cx.arc(X(r.f),Y(fy(r)),4,0,TAU);cx.fill();});const mx=g.reduce((a,b)=>b.A>a.A?b:a);
+      out.push(`<span style="color:${col}">I = ${dec(I,2)} A: f<sub>r</sub> ≈ ${dec(mx.f,3)} Hz, A<sub>max</sub> = ${dec(mx.A,2)} div, Q ≈ A<sub>max</sub>/A<sub>0</sub> = ${dec(mx.A/AE,1)}</span>`);});}
+  $('fitr').innerHTML=out.join('<br>');}
+function drawAll(){drawWheel();drawSig();drawAn();}
+window.redraw=drawAll;
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m==='l'?T.ml:T.mf}</td><td>${dec(r.I,2)}</td><td>${r.m==='f'?dec(r.f,3):'—'}</td><td>${r.m==='l'?dec(r.t,3):dec(r.dt,3)}</td><td>${dec(r.A,2)}</td><td>${r.m==='f'?dec(r.p,0):'—'}</td></tr>`).join('');
+  mail(rows.map((r,i)=>`${i+1}: ${r.m==='l'?'free':'forced'}, I = ${r.I} A, `+(r.m==='l'?`t = ${r.t.toFixed(3)} s, A = ${r.A.toFixed(2)} div`:`f = ${r.f} Hz, A = ${r.A.toFixed(2)} div, dt = ${r.dt.toFixed(3)} s`)).join('\n'));drawAn();}
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){adv(D*(mode()==='f'?+$('sp').value:1));if(mode()==='l'&&t>=+$('du').value){run=false;$('go').textContent=T.go;}drawWheel();drawSig();}requestAnimationFrame(loop);}
+$('md').onchange=reset;$('ib').oninput=reset;$('fd').oninput=reset;$('a0').oninput=info;$('pl').onchange=drawAn;
+$('rel').onclick=()=>{reset();if(mode()==='l')ph=+$('a0').value;run=true;$('go').textContent=T.stop;};
+$('go').onclick=()=>{if(!data.length&&mode()==='l')return;run=!run;$('go').textContent=run?T.stop:T.go;drawSig();};
+const pos=e=>{const b=$('c2').getBoundingClientRect(),m=map.m;return{x:Math.min(1,Math.max(0,(e.clientX-b.left-m.l)/(b.width-m.l-m.r))),y:Math.min(1,Math.max(0,(e.clientY-b.top-m.t)/(b.height-m.t-m.b)))};};
+$('c2').onpointerdown=e=>{if(run||!data.length||!map)return;const p=pos(e);drag=Math.hypot(p.x-c[0].x,p.y-c[0].y)<Math.hypot(p.x-c[1].x,p.y-c[1].y)?0:1;$('c2').setPointerCapture(e.pointerId);c[drag]=p;drawSig();};
+$('c2').onpointermove=e=>{if(drag==null)return;c[drag]=pos(e);drawSig();};$('c2').onpointerup=()=>{drag=null;};
+$('rec').onclick=()=>{if(run||!data.length){$('msg').textContent=T.pause;return;}$('msg').textContent='';const r=cur();
+  if(mode()==='l'){if(rows.some(q=>q.m==='l'&&q.I===Ib()&&Math.abs(q.t-r[0].t)<0.05)){$('msg').textContent=T.dup;return;}if(!(r[0].y>0)){$('msg').textContent=T.notmax;return;}rows.push({m:'l',I:Ib(),t:r[0].t,A:r[0].y});}
+  else{const dt=r[1].t-r[0].t;rows.push({m:'f',I:Ib(),f:fd(),dt,A:Math.abs(r[1].y),p:((360*fd()*dt)%360+360)%360});}table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();drawAll();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

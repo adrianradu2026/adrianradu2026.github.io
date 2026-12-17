@@ -1,0 +1,16 @@
+// Întrebările quizului pentru laboratorul momente de inerție (română).
+const KC=0.0223,IS=1.2e-5,TT=I=>2*Math.PI*Math.sqrt((I+IS)/KC);
+const QUIZ=[
+ {q:"Un inel subțire și un disc au aceeași masă și aceeași rază exterioară. Față de axa lor de simetrie…",o:["inelul are momentul de inerție mai mare", "discul are momentul de inerție mai mare", "au același moment de inerție"],a:0,
+  e:"I = Σmr²: în inel toată masa este la distanța maximă R, deci I ≈ mR², dublul valorii mR²/2 a discului. Cu același resort, inelul oscilează cu o perioadă de √2 ori mai mare."},
+ {q:"Teorema axelor paralele (Steiner) spune că, față de o axă aflată la distanța a de axa paralelă prin centrul de masă, I = …",o:["I<sub>C</sub> + ma²", "I<sub>C</sub> − ma²", "I<sub>C</sub> + ma"],a:0,
+  e:"Depărtarea axei de centrul de masă mărește întotdeauna momentul de inerție, cu masa înmulțită cu pătratul distanței dintre axe."},
+ {q:"Prezice, apoi verifică: tija cu două cilindri; muți cilindrii de la r = 5 cm la r = 25 cm. Graficul T² în funcție de r² este…",o:["o dreaptă cu panta 8π²m/k", "o dreaptă prin origine", "o parabolă"],a:0,
+  e:"I = I<sub>0</sub> + 2mr², deci T² = (4π²/k)I<sub>0</sub> + (8π²m/k)r²: o dreaptă cu ordonata la origine pozitivă (tija, momentele proprii ale cilindrilor, suportul). Panta ei dă k fără valoarea din catalog."},
+ {q:"Când I<sub>exp</sub> = kT²/(4π²) este calculat cu valoarea din catalog a lui k, abaterile față de I<sub>teor</sub> sunt…",o:["cam aceleași câteva procente pentru toate corpurile", "întâmplătoare, diferite ca semn și mărime pentru fiecare corp", "exact zero, deoarece senzorul de perioadă este exact"],a:0,
+  e:"Constanta reală a resortului diferă de cea din catalog cu până la 3%: toate momentele experimentale sunt deplasate cu același factor. Panta lui T²(r²) măsoară direct k și elimină această eroare sistematică."},
+ {make(){const a=TT(0.26*0.108**2/2);return{q:`Măsoară în aplicație: discul (m = 260 g, r = 10,80 cm). Cât este perioada oscilațiilor de torsiune?`,a,u:"s",tol:0.04,e:`I = mr²/2 + I<sub>suport</sub> ≈ 1,53 × 10⁻³ kg·m², iar cu k ≈ 0,0223 N·m/rad, T = 2π√(I/k) ≈ ${qf(a,3)} s (se acceptă 4%: constanta reală a resortului diferă cu până la 3%). Pune cursoarele la distanță de multe perioade.`};}},
+ {make(){const a=TT(0.178*0.36/12+2*0.212*0.04+2*0.212*(0.0001+0.041**2/12));return{q:`Măsoară în aplicație: tija cu doi cilindri la r = 20 cm. Cât este perioada?`,a,u:"s",tol:0.04,e:`I = I<sub>tijă</sub> + 2mr² + 2I<sub>cil</sub> + I<sub>suport</sub> ≈ 0,0224 kg·m², T ≈ ${qf(a,3)} s (se acceptă 4%).`};}},
+ {make(){const m=qr(100,800),R=qr(30,120),a=m/1000*(R/1000)**2/2*1e4;return{q:`Calculează: cât este momentul de inerție al unui disc omogen cu masa ${m} g și raza ${R} mm față de axa lui de simetrie, în unități de 10⁻⁴ kg·m²?`,a,u:"× 10⁻⁴ kg·m²",tol:0.01,e:`I = mR²/2 = ${qf(a,3)} × 10⁻⁴ kg·m².`};}},
+ {make(){const m=qr(100,300),s=qr(50,200)/10,a=8*Math.PI**2*m/1000/s*1000;return{q:`Calculează: doi cilindri de câte ${m} g sunt mutați simetric pe tijă; dreapta T² în funcție de r² are panta ${qf(s,3)} s²/m². Cât este constanta resortului, în 10⁻³ N·m/rad?`,a,u:"× 10⁻³ N·m/rad",tol:0.01,e:`k = 8π²m/pantă = ${qf(a,3)} × 10⁻³ N·m/rad.`};}}
+];

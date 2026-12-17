@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Determinación de la aceleración de la gravedad con el péndulo físico (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un sólido rígido (anillo, barra o disco con agujeros) oscila alrededor de un eje horizontal; el período medido con una fotopuerta da la aceleración de la gravedad, y la linealización de T²d frente a d² da g y el radio de giro.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/physical-pendulum/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/physical-pendulum/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/physical-pendulum/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Determinación de la aceleración de la gravedad con el péndulo físico (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un sólido rígido (anillo, barra o disco con agujeros) oscila alrededor de un eje horizontal; el período medido con una fotopuerta da la aceleración de la gravedad, y la linealización de T²d frente a d² da g y el radio de giro.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/physical-pendulum/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/physical-pendulum/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:4/3}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La aceleración de la gravedad con el péndulo físico</h1>
+<p>Un <span class="hl hw">sólido rígido</span> suspendido de un eje horizontal que no pasa por su centro de masas oscila bajo la acción de su peso. Con una <span class="hl hc">fotopuerta</span> se mide el tiempo de N oscilaciones, y a partir del período y de la geometría del cuerpo se obtiene la <span class="hl hb">aceleración de la gravedad</span>; cambiando el punto de suspensión, g y el radio de giro resultan de una recta.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="bd">Cuerpo</label><select id="bd"><option value="ring">Anillo (corona circular) sobre cuchilla</option><option value="bar">Barra con agujeros</option><option value="disc">Disco con agujeros</option></select></div>
+<div id="g_ring" style="display:contents"><div class="row"><div><label for="r1">R<sub>1</sub> = <b id="r1v"></b> cm</label><input id="r1" type="range" min="5" max="15" step="0.5" value="10.5"></div><div><label for="r2">R<sub>2</sub> = <b id="r2v"></b> cm</label><input id="r2" type="range" min="7" max="30" step="0.5" value="21"></div></div></div>
+<div id="g_bar" style="display:none"><div><label for="bl">Longitud de la barra L = <b id="blv"></b> m</label><input id="bl" type="range" min="0.4" max="1.5" step="0.05" value="1"></div><div><label for="bh">Agujero de suspensión (distancia d al centro de masas)</label><select id="bh"></select></div></div>
+<div id="g_disc" style="display:none"><div><label for="dr">Radio del disco R = <b id="drv"></b> cm</label><input id="dr" type="range" min="10" max="30" step="1" value="20"></div><div><label for="dh">Agujero de suspensión (distancia d al centro de masas)</label><select id="dh"></select></div></div>
+<div><label for="a0">Amplitud inicial θ<sub>0</sub> = <b id="a0v"></b>°</label><input id="a0" type="range" min="1" max="30" step="1" value="4"></div>
+<div class="row"><button id="rel">Soltar el péndulo</button><button id="go"></button></div>
+<h2>Medida del tiempo</h2>
+<div><label for="tm">Método</label><select id="tm"><option value="g">Fotopuerta con contador electrónico (1 ms)</option><option value="m">Cronómetro manual (0,01 s, reacción del operador)</option></select></div>
+<div class="row"><div><label for="nn">Número de períodos N</label><select id="nn"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div><div><label for="sp">Velocidad del tiempo</label><select id="sp"><option value="1">×1</option><option value="5">×5</option><option value="20">×20</option></select></div></div>
+<button id="cnt">Iniciar el contador</button>
+<div class="meter" id="mv">—</div>
+<div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar tabla</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Cuerpo</th><th>d (cm)</th><th>θ<sub>0</sub></th><th>N</th><th>t (s)</th><th>T (s)</th><th>g (m/s²)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="stat"></p><p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>El sólido rígido se apoya sobre una cuchilla horizontal (el anillo, por su borde interior) o sobre un eje que pasa por uno de los agujeros practicados a lo largo de una recta que pasa por el centro de masas (la barra y el disco). Las dimensiones del cuerpo se leen en los deslizadores, como si se hubieran medido con un calibre. En lugar de un cronómetro manual se usa una fotopuerta: un haz luminoso situado bajo el punto de suspensión es interrumpido por el cuerpo en cada paso por la posición de equilibrio, y un contador electrónico mide, con una resolución de un milisegundo, el tiempo de N períodos completos.</p><p>Qué simula la aplicación: la ecuación exacta del movimiento, I θ″ = −m g d sen θ, con un amortiguamiento muy débil, integrada numéricamente (Runge–Kutta de cuarto orden, paso de 1 ms); la aceleración de la gravedad usada es 9,8055 m/s², un valor típico para Bucarest. Cada paso por la fotopuerta tiene un error aleatorio de unos 0,2 ms. Como comparación, puede usarse también un cronómetro manual: su puesta en marcha y su parada tienen cada una un error aleatorio de reacción de unos 0,08 s, como en un operador cuidadoso. La velocidad del tiempo puede aumentarse para no esperar mucho con N grande; el resultado de la medida no depende de ella.</p></details>
+<details><summary>Teoría</summary><p>Un péndulo físico es un sólido rígido que gira sin rozamiento alrededor de un eje horizontal fijo que no pasa por su centro de masas C. Si d es la distancia del eje a C, m la masa e I el momento de inercia respecto al eje, el teorema del momento angular da I θ″ = −m g d sen θ. Para ángulos pequeños sen θ ≈ θ y el movimiento es armónico, con período T = 2π √(I/(m g d)).</p><p>Por el teorema de Steiner, I = m(k² + d²), donde k es el radio de giro respecto a un eje paralelo por C: k² = (R<sub>1</sub>² + R<sub>2</sub>²)/2 para un anillo de radios R<sub>1</sub> y R<sub>2</sub>, k² = (L² + b²)/12 para una barra de longitud L y anchura b, k² = R²/2 para un disco. Resulta T = 2π √((k² + d²)/(g d)), luego g = 4π²(k² + d²)/(d T²). El péndulo físico tiene el mismo período que un péndulo simple de longitud l = (k² + d²)/d, llamada longitud reducida.</p><p>Si se mide el período para varias distancias d del mismo cuerpo, la relación puede escribirse de forma lineal: T²d = (4π²/g)·d² + 4π²k²/g. La recta T²d frente a d² tiene pendiente 4π²/g y ordenada en el origen 4π²k²/g, por lo que da a la vez g y el radio de giro sin conocer de antemano el momento de inercia. El período tiene un mínimo para d = k.</p><p>Con amplitud finita el período aumenta: T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16 + …), con θ<sub>0</sub> en radianes. A 4° la corrección es del 0,03%, a 20° del 0,8%; si se ignora, el valor calculado de g resulta menor que el verdadero.</p></details>
+<details><summary>Procedimiento</summary><p>Se elige el cuerpo y se leen sus dimensiones. Se fija la amplitud inicial (unos pocos grados), se suelta el péndulo y se inicia el contador: empieza en el primer paso por la posición de equilibrio y se detiene tras N períodos completos. El tiempo mostrado se registra en la tabla; se repite varias veces para ver la dispersión de los resultados. Un N grande reduce el error relativo del período; compárese la dispersión de los resultados obtenidos con la fotopuerta y con el cronómetro manual.</p><p>Para la barra o el disco se repite la medida en al menos cinco agujeros distintos, desde los cercanos al centro de masas hasta los del borde. Por separado, puede repetirse una medida con amplitud grande (20–30°) para ver el efecto de la no linealidad.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para cada determinación, el período es T = t/N y g = 4π²(k² + d²)/(d T²), con k calculado a partir de las dimensiones del cuerpo; la tabla realiza estos cálculos. Se calculan la media ḡ, la desviación estándar s y la desviación estándar de la media s/√n. Con la fotopuerta, la incertidumbre del tiempo total es de 1 ms aproximadamente, así que su contribución a la incertidumbre relativa de g, 2Δt/t, es despreciable, y la fuente principal de incertidumbre son las dimensiones: un error de 1 mm en R<sub>2</sub> = 21 cm cambia g en aproximadamente un 0,5%. Con el cronómetro manual Δt ≈ 0,1 s, y con t ≈ 12 s el error relativo de g llega a un 1,5%, lo que se ve directamente en la desviación estándar s.</p><p>Para las mediciones en varios agujeros, la aplicación representa T²d frente a d² y calcula la recta de regresión: g = 4π²/pendiente, con la incertidumbre dada por el error de la pendiente, y k = √(ordenada/pendiente), que se compara con el valor obtenido por geometría.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Los valores individuales de g deben dispersarse alrededor de la media con una desviación estándar pequeña, y la media debe coincidir, dentro de su incertidumbre, con el valor local (9,8055 m/s² en la simulación). Puntos alineados en la recta T²d = f(d²), con un coeficiente de correlación muy próximo a 1, y un radio de giro de la regresión igual al geométrico validan el modelo del péndulo físico y el teorema de Steiner.</p><p>Un g sistemáticamente menor indica una amplitud demasiado grande (el período crece con la amplitud) o dimensiones mal medidas. El método de linealización es más robusto: no requiere conocer el momento de inercia y utiliza todas las medidas juntas. Un error constante en la posición del centro de masas, sin embargo, no se compensa: curva ligeramente la gráfica, lo que lo hace visible. El péndulo físico muestra que el período no depende de la masa, sino solo de su distribución, a través del radio de giro.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: péndulo físico", "per": "períodos", "wait": "esperando el paso por la vertical…", "norel": "Suelta primero el péndulo.", "nocnt": "Mide primero el tiempo de N períodos.", "need3": "La linealización requiere mediciones en al menos tres agujeros distintos del mismo cuerpo (barra o disco).", "fit": "De la recta T²d = f(d²)", "kgeo": "por geometría", "bn": {"ring": "anillo", "bar": "barra", "disc": "disco"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const G=9.8055,GAM=0.004;              // local g used by the simulation, weak damping (1/s)
+const B={ring:()=>{const r1=+$('r1').value/100,r2=+$('r2').value/100;return{d:r1,k2:(r1*r1+r2*r2)/2,low:r1+r2,key:`ring ${$('r1').value}/${$('r2').value}`};},
+  bar:()=>{const L=+$('bl').value,d=+$('bh').value/100;return{d,k2:(L*L+0.04*0.04)/12,low:d+L/2,L,key:`bar ${L}`};},
+  disc:()=>{const R=+$('dr').value/100,d=+$('dh').value/100;return{d,k2:R*R/2,low:d+R,R,key:`disc ${$('dr').value}`};}};
+let P,th=0,om=0,t=0,run=false,cnt=null,rows=[],last=performance.now(),spd=1;
+function holes(){   // suspension holes: bar every 5 cm from the end, disc every 2 cm along a radius
+  const b=$('bd').value;
+  if(b==='bar'){const L=+$('bl').value,s=$('bh'),o=s.value,ds=[];for(let x=2.5;L*50-x>=2.4;x+=5)ds.push(+(L*50-x).toFixed(1));
+    s.innerHTML=ds.map(d=>`<option value="${d}">${dec(d,1)} cm</option>`).join('');if(ds.map(String).includes(o))s.value=o;}
+  if(b==='disc'){const R=+$('dr').value,s=$('dh'),o=s.value,ds=[];for(let x=2;x<=R-2;x+=2)ds.push(x);
+    s.innerHTML=ds.map(d=>`<option value="${d}">${d} cm</option>`).join('');s.value=ds.includes(+o)?o:ds[ds.length-1];}}
+function setup(){
+  const b=$('bd').value;['ring','bar','disc'].forEach(k=>$('g_'+k).style.display=k===b?'contents':'none');
+  if(+$('r2').value<+$('r1').value+2)$('r2').value=+$('r1').value+2;
+  holes();P=Object.assign(B[b](),{b});P.w2=G*P.d/(P.k2+P.d*P.d);
+  $('r1v').textContent=dec(+$('r1').value,1);$('r2v').textContent=dec(+$('r2').value,1);$('blv').textContent=dec(+$('bl').value,2);$('drv').textContent=$('dr').value;$('a0v').textContent=$('a0').value;
+  th=0;om=0;t=0;run=false;cnt=null;$('mv').textContent='—';$('go').textContent=T.go;draw();}
+function deriv(a,w){return[w,-P.w2*Math.sin(a)-GAM*w];}
+function rk(h){const[a1,b1]=deriv(th,om),[a2,b2]=deriv(th+h/2*a1,om+h/2*b1),[a3,b3]=deriv(th+h/2*a2,om+h/2*b2),[a4,b4]=deriv(th+h*a3,om+h*b3);
+  th+=h/6*(a1+2*a2+2*a3+a4);om+=h/6*(b1+2*b2+2*b3+b4);}
+function advance(D){const n=Math.ceil(D/0.001),h=D/n;
+  for(let i=0;i<n;i++){const a=th;rk(h);t+=h;
+    if(cnt&&!cnt.done&&a<0&&th>=0){const tc=t-h*th/(th-a)+(cnt.man?0.08:0.0002)*gauss();   // photogate: crossing of the vertical in the positive sense
+      if(cnt.t0==null)cnt.t0=tc;else if(++cnt.k>=cnt.N){cnt.t=tc-cnt.t0;cnt.done=true;}}}}
+function show(){if(!cnt){$('mv').textContent='—';return;}
+  $('mv').textContent=cnt.done?`t = ${dec(cnt.t,cnt.man?2:3)} s (${cnt.N} ${T.per})`:cnt.t0==null?T.wait:`${cnt.k} / ${cnt.N} ${T.per}…`;}
+function draw(){
+  const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,sw=Math.max(Math.sin(+$('a0').value*Math.PI/180),0.15);
+  const up=P.b==='ring'?(+$('r2').value-+$('r1').value)/100:P.b==='bar'?P.L/2-P.d:P.R-P.d,s=Math.min(0.84*H/(P.low+up),0.46*W/(P.low*sw+0.08)),px=W/2,py=0.08*H+up*s;cx.clearRect(0,0,W,H);
+  // photogate at the lowest point
+  const yl=py+P.low*s,blk=Math.abs(th)*P.low<0.012;
+  cx.fillStyle='#5c2149';cx.fillRect(px-26,yl-14,10,34);cx.fillRect(px+16,yl-14,10,34);cx.fillRect(px-26,yl+14,52,6);
+  cx.strokeStyle=blk?'#ffd166':'rgba(255,80,80,.8)';cx.lineWidth=blk?3:1.5;cx.beginPath();cx.moveTo(px-16,yl-6);cx.lineTo(px+16,yl-6);cx.stroke();
+  cx.save();cx.translate(px,py);cx.rotate(-th);cx.fillStyle='rgba(255,79,176,.55)';cx.strokeStyle='#ff8ccf';cx.lineWidth=1.5;
+  if(P.b==='ring'){const r1=+$('r1').value/100,r2=+$('r2').value/100;cx.beginPath();cx.arc(0,r1*s,r2*s,0,TAU);cx.moveTo(r1*s,r1*s);cx.arc(0,r1*s,r1*s,0,TAU,true);cx.fill('evenodd');cx.beginPath();cx.arc(0,r1*s,r2*s,0,TAU);cx.stroke();
+    cx.beginPath();cx.moveTo(0,(2*r1)*s);cx.lineTo(0,(r1+r2)*s);cx.stroke();}
+  else if(P.b==='bar'){const L=P.L,b=0.04;cx.beginPath();cx.rect(-b/2*s,(P.d-L/2)*s,b*s,L*s);cx.fill();cx.stroke();
+    cx.fillStyle='#2a0920';for(let x=2.5;x<L*100;x+=5){const y=(P.d-L/2+x/100)*s;cx.beginPath();cx.arc(0,y,Math.max(1.5,0.006*s),0,TAU);cx.fill();}}
+  else{const R=P.R;cx.beginPath();cx.arc(0,P.d*s,R*s,0,TAU);cx.fill();cx.stroke();cx.fillStyle='#2a0920';
+    for(let x=2;x<=R*100-2;x+=2){cx.beginPath();cx.arc(0,(P.d-x/100)*s,Math.max(1.5,0.005*s),0,TAU);cx.fill();}}
+  cx.strokeStyle='#ffffff';cx.lineWidth=1.5;const c=P.d*s;cx.beginPath();cx.moveTo(-5,c);cx.lineTo(5,c);cx.moveTo(0,c-5);cx.lineTo(0,c+5);cx.stroke();cx.restore();
+  cx.fillStyle='#f0cfe1';cx.beginPath();cx.moveTo(px-12,py-12);cx.lineTo(px+12,py-12);cx.lineTo(px,py+2);cx.fill();cx.fillRect(px-40,py-16,80,4);
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='right';cx.fillText(`t = ${dec(t,2)} s`,W-12,22);
+  cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(`d = ${dec(P.d*100,1)} cm`,12,22);cx.fillText(`θ = ${dec(th*180/Math.PI,1)}°`,12,40);}
+function plot(){
+  const v=CV.c2;if(!v)return;const key=rows.length?rows[rows.length-1].key:null,R=rows.filter(r=>r.key===key),ds=new Set(R.map(r=>r.d));
+  if(ds.size>=3){   // linearization T^2 d = (4 pi^2/g)(k^2 + d^2)
+    const xs=R.map(r=>r.d*r.d),ys=R.map(r=>r.T*r.T*r.d),f=linfit(xs,ys),x1=Math.max(...xs)*1.1,y1=Math.max(...ys,f.a+f.b*x1)*1.1;
+    const{X,Y}=axes(v,0,x1,0,y1,'d² (m²)','T²d (s²·m)');const cx=v.x;
+    cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();
+    cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+    const g=4*Math.PI**2/f.b,sg=g*f.sb/f.b,k=Math.sqrt(Math.max(f.a/f.b,0));
+    $('fitr').innerHTML=`${T.fit}: g = <b>${dec(g,3)} ± ${dec(sg,3)}</b> m/s², k = <b>${dec(100*k,1)} cm</b> (${T.kgeo}: ${dec(100*Math.sqrt(R[0].k2),1)} cm), r = ${dec(f.r,5)}`;}
+  else{const gs=rows.map(r=>r.g),n=gs.length;$('fitr').innerHTML=n>=3?'':T.need3;
+    if(!n){axes(v,0,10,9.6,10,'#','g (m/s²)');return;}
+    const lo=Math.min(...gs),hi=Math.max(...gs),pad=Math.max(0.02,(hi-lo)*0.3);const{X,Y}=axes(v,0,Math.max(10,n+1),lo-pad,hi+pad,'#','g (m/s²)');const cx=v.x,m=gs.reduce((a,b)=>a+b)/n;
+    cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(m));cx.lineTo(X(Math.max(10,n+1)),Y(m));cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#ff4fb0';gs.forEach((g,i)=>{cx.beginPath();cx.arc(X(i+1),Y(g),4,0,TAU);cx.fill();});}}
+function table(){
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T.bn[r.b]}</td><td>${dec(r.d*100,1)}</td><td>${r.a0}°</td><td>${r.N}</td><td>${dec(r.t,r.man?2:3)}</td><td>${dec(r.T,4)}</td><td>${dec(r.g,3)}</td></tr>`).join('');
+  const n=rows.length;if(n){const gs=rows.map(r=>r.g),m=gs.reduce((a,b)=>a+b)/n,sd=n>1?Math.sqrt(gs.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):NaN;
+    $('stat').innerHTML=`ḡ = <b>${dec(m,3)}</b> m/s²`+(n>1?`, s = ${dec(sd,3)} m/s², s/√n = <b>${dec(sd/Math.sqrt(n),3)}</b> m/s² (n = ${n})`:'');}else $('stat').textContent='';
+  mail(rows.map((r,i)=>`${i+1}: ${r.key}, d = ${(r.d*100).toFixed(1)} cm, theta0 = ${r.a0} deg, N = ${r.N}, t = ${r.t.toFixed(3)} s`).join('\n'));plot();}
+window.redraw=()=>{draw();plot();};
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){advance(D*spd);draw();show();}requestAnimationFrame(loop);}
+$('bd').onchange=setup;['r1','r2','bl','dr'].forEach(id=>$(id).oninput=setup);$('bh').onchange=$('dh').onchange=setup;
+$('a0').oninput=()=>{$('a0v').textContent=$('a0').value;};$('sp').onchange=()=>{spd=+$('sp').value;};
+$('rel').onclick=()=>{th=+$('a0').value*Math.PI/180;om=0;t=0;cnt=null;run=true;$('go').textContent=T.stop;show();};
+$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};
+$('cnt').onclick=()=>{if(!run||Math.abs(th)<1e-4){$('msg').textContent=T.norel;return;}$('msg').textContent='';cnt={N:+$('nn').value,k:0,t0:null,done:false,a0:+$('a0').value,man:$('tm').value==='m'};show();};
+$('rec').onclick=()=>{if(!cnt||!cnt.done){$('msg').textContent=T.nocnt;return;}$('msg').textContent='';if(cnt.man)cnt.t=Math.round(cnt.t*100)/100;const Tp=cnt.t/cnt.N;
+  rows.push({man:cnt.man,b:P.b,key:P.key,d:P.d,k2:P.k2,a0:cnt.a0,N:cnt.N,t:cnt.t,T:Tp,g:4*Math.PI**2*(P.k2+P.d*P.d)/(P.d*Tp*Tp)});cnt=null;show();table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();table();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

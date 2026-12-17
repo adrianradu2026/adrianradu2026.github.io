@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damped and Forced Mechanical Oscillations: the Spring Oscillator (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a body hanging from a spring oscillates in a chosen liquid, free or driven by a shaker; an ultrasonic motion sensor records the displacement, and the signal gives the logarithmic decrement, the damping coefficient, the spring constant and the resonance curves with the quality factor.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Damped and Forced Mechanical Oscillations: the Spring Oscillator (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a body hanging from a spring oscillates in a chosen liquid, free or driven by a shaker; an ultrasonic motion sensor records the displacement, and the signal gives the logarithmic decrement, the damping coefficient, the spring constant and the resonance curves with the quality factor.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/damped-forced-oscillations/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/9}#f2{aspect-ratio:16/7;touch-action:none;cursor:crosshair}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Damped and Forced Oscillations: the Spring Oscillator</h1>
+<p>A body hanging from a <span class="hl hw">spring</span> carries a vane that moves in a liquid; the liquid viscosity and the vane size set the damping. Released, the oscillator performs damped oscillations; attached to a <span class="hl hc">shaker</span>, it performs forced oscillations. An ultrasonic sensor records the displacement, from which the logarithmic decrement and the <span class="hl hb">resonance curve</span> are read.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experiment</label><select id="md"><option value="l">Free damped oscillations</option><option value="f">Forced oscillations</option></select></div>
+<div class="row"><div><label for="ks">Spring</label><select id="ks"><option value="k10">soft (10 N/m)</option><option value="k20" selected>medium (20 N/m)</option><option value="k40">stiff (40 N/m)</option></select></div><div><label for="ms">Body mass m = <b id="msv"></b> g</label><input id="ms" type="range" min="100" max="500" step="50" value="200"></div></div>
+<div><label for="bm">Damping medium</label><select id="bm"><option value="air">air</option><option value="ws" selected>water, small vane</option><option value="wl">water, large vane</option><option value="oil">oil</option><option value="gly">glycerol</option></select></div>
+<div id="g_l" style="display:contents"><div class="row"><div><label for="a0">Initial displacement = <b id="a0v"></b> cm</label><input id="a0" type="range" min="1" max="10" step="0.5" value="6"></div><div><label for="du">Recording time</label><select id="du"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="40">40 s</option></select></div></div></div>
+<div id="g_f" style="display:none"><div><label for="fd">Shaker frequency f = <b id="fdv"></b> Hz</label><input id="fd" type="range" min="0.30" max="3.00" step="0.005" value="1.00"></div></div>
+<div class="row"><button id="rel">New recording</button><button id="go"></button></div>
+<div id="spv" style="display:none"><label for="sp">Time speed (for the transient)</label><select id="sp"><option value="1">×1</option><option value="3" selected>×3</option><option value="10">×10</option></select></div>
+<h2>Reading the signal</h2>
+<p class="er">Stop the recording and drag the crosshair cursors. Free oscillations: cursor 1 on each maximum, then record. Forced oscillations, in steady state: cursor 1 on a maximum of the shaker (blue), cursor 2 on the next maximum of the body (pink).</p>
+<p class="er" id="cv"></p>
+<div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Exp.</th><th>k</th><th>m (g)</th><th>Medium</th><th>f (Hz)</th><th>t / Δt (s)</th><th>A (cm)</th><th>φ (°)</th></tr></thead><tbody id="tb"></tbody></table>
+<div><label for="pl">Plot</label><select id="pl"><option value="ln">ln A versus t (free oscillations)</option><option value="tm">T² versus m (spring constant)</option><option value="af">Amplitude versus frequency (resonance)</option><option value="pf">Phase lag versus frequency</option></select></div>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A body of mass m hangs from a helical spring; below it, a rod carries a horizontal vane that moves in a vessel with liquid (water, oil or glycerol) or in air. At low speeds the drag of the liquid on the vane is proportional to the velocity, with a coefficient that depends on the liquid viscosity and the vane size. The upper end of the spring is attached to an electromagnetic shaker: switched off, the attachment point is fixed; switched on, it oscillates harmonically with an amplitude of 2 mm at the chosen frequency. Below the vessel, an ultrasonic motion sensor measures the position of the body hundreds of times per second, and the signal is displayed together with the motion of the shaker.</p><p>What the app simulates: the equation m<sub>eff</sub>x″ + bx′ + kx = k·y<sub>s</sub>(t), integrated numerically, where y<sub>s</sub> is the shaker displacement, m<sub>eff</sub> = m + m<sub>s</sub>/3 includes one third of the spring mass (50 g), and the spring constant differs from its nominal value by up to ±2%. Stops limit the displacement to ±12 cm. The sensor has a noise of about 0.2 mm.</p></details>
+<details><summary>Theory</summary><p>With the elastic force −kx and the viscous drag −bx′, the equation of motion m x″ + b x′ + k x = 0 becomes x″ + 2δx′ + ω<sub>0</sub>²x = 0, with ω<sub>0</sub>² = k/m (natural angular frequency) and δ = b/(2m) (damping coefficient). For δ &lt; ω<sub>0</sub>, x = A<sub>0</sub>e<sup>−δt</sup>cos(ω<sub>1</sub>t + α), with the damped angular frequency ω<sub>1</sub> = √(ω<sub>0</sub>² − δ²). The logarithmic decrement Λ = ln(A<sub>n</sub>/A<sub>n+1</sub>) = δT<sub>1</sub> is the same for any pair of successive maxima; the energy decreases as e<sup>−2δt</sup>, and the quality factor Q = ω<sub>0</sub>/(2δ) ≈ π/Λ tells how many times the stored energy exceeds the energy lost per radian of oscillation.</p><p>If the spring attachment oscillates as y<sub>s</sub> = Y cos Ωt, the effective external force is kY cos Ωt. Once the transient has died out, x = A cos(Ωt − φ), with A = ω<sub>0</sub>²Y/√((ω<sub>0</sub>² − Ω²)² + 4δ²Ω²) and tan φ = 2δΩ/(ω<sub>0</sub>² − Ω²). The amplitude is maximal at Ω<sub>r</sub> = √(ω<sub>0</sub>² − 2δ²); at low damping, the width of the resonance curve at A<sub>max</sub>/√2 (half power) is Δω ≈ 2δ, so Q ≈ ω<sub>0</sub>/Δω = f<sub>r</sub>/Δf.</p><p>The natural period T<sub>0</sub> = 2π√(m<sub>eff</sub>/k) shows that T² grows linearly with the body mass: T² = (4π²/k)(m + m<sub>s</sub>/3). The slope of the line T²(m) gives the spring constant, and its intercept with the mass axis gives the effective mass of the spring.</p></details>
+<details><summary>Procedure</summary><p>Free oscillations: choose the spring, the mass and the medium, displace the body by a few centimeters and start the recording. After it stops, drag cursor 1 onto the successive maxima and record each one. Repeat for all damping media and, with the same medium, for at least three different masses.</p><p>Forced oscillations: choose the shaker frequency, start the recording and wait for the steady state (constant amplitude). Stop, put cursor 1 on a maximum of the shaker and cursor 2 on the next maximum of the body, and record. Cover a frequency range around the natural frequency, with closer steps near resonance, for two or three damping media.</p></details>
+<details><summary>Data processing</summary><p>From the line ln A versus t one obtains δ (minus the slope), the damped period T<sub>1</sub>, the decrement Λ = δT<sub>1</sub>, the quality factor Q = π/Λ and the drag coefficient b = 2m<sub>eff</sub>δ (with the effective mass m<sub>eff</sub> = m + m<sub>s</sub>/3, the mass that actually oscillates). From the graph of T² versus m, for the same spring, one obtains k = 4π²/slope and the effective mass of the spring.</p><p>For forced oscillations, plot A(f) and φ(f) = 360°·f·Δt. Read the resonance frequency and the maximum amplitude, and find the width Δf at A<sub>max</sub>/√2 by interpolating between the measured points; Q = f<sub>r</sub>/Δf is compared with Q = π/Λ from the free oscillations in the same medium.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>If ln A(t) is a straight line, the friction is viscous; the coefficient b depends only on the liquid and the vane, not on the body mass, so δ = b/(2m) decreases as the mass grows. The constant k from the line T²(m) must agree with the nominal spring value within its tolerance, and the quality factor from the resonance must agree with that from the decrement: free and forced oscillations are two faces of the same oscillator.</p><p>In glycerol the oscillator is almost critically damped and the resonance nearly vanishes; in air it is very sharp and the amplitude grows a lot, up to the stops. The phase lag passes through 90° at resonance: the shaker then transfers energy with maximum efficiency, because the force is in phase with the velocity. The same behavior appears in car suspensions, in buildings during earthquakes and in RLC circuits.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: damped and forced oscillations", "pause": "Stop the recording to use the cursors.", "ml": "free", "mf": "forced", "shaker": "shaker", "spring": "Spring", "needfree": "Free-oscillation measurements (at least three maxima) for different masses are needed.", "slope": "slope", "icpt": "intercept", "nowidth": "the width at A<sub>max</sub>/√2 is not yet covered by points", "kn": {"k10": "10 N/m", "k20": "20 N/m", "k40": "40 N/m"}, "bn": {"air": "air", "ws": "water (small)", "wl": "water (large)", "oil": "oil", "gly": "glycerol"}, "dup": "This maximum is already recorded: move the cursor to the next maximum.", "notmax": "Put cursor 1 on a maximum (positive displacement)."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const KS={k10:10,k20:20,k40:40},BM={air:0.008,ws:0.05,wl:0.15,oil:0.45,gly:1.3},YS=0.2,KC=1+0.02*(2*Math.random()-1);   // spring constants (N/m), damping (kg/s), shaker amplitude (cm), spring tolerance
+let x=0,v=0,t=0,run=false,data=[],c=[{x:0.3,y:0.5},{x:0.6,y:0.5}],drag=null,rows=[],last=performance.now(),map=null;
+const mode=()=>$('md').value,mass=()=>+$('ms').value/1000,kk=()=>KS[$('ks').value]*KC,bb=()=>BM[$('bm').value],fd=()=>+$('fd').value;
+function info(){$('msv').textContent=$('ms').value;$('fdv').textContent=dec(fd(),3);$('a0v').textContent=$('a0').value;$('g_f').style.display=mode()==='f'?'contents':'none';$('g_l').style.display=mode()==='l'?'contents':'none';$('spv').style.display=mode()==='f'?'':'none';}
+function reset(){x=0;v=0;t=0;data=[];run=false;$('go').textContent=T.go;info();drawAll();}
+function acc(p,w,tt){const m=mass()+0.0167,k=kk(),F=mode()==='f'?k*YS*Math.cos(TAU*fd()*tt):0;return(-bb()*w-k*p+F)/m;}   // effective mass includes 1/3 of the 50 g spring
+function adv(D){const n=Math.ceil(D/0.001),h=D/n;for(let i=0;i<n;i++){const k1=acc(x,v,t),k2=acc(x+h/2*v,v+h/2*k1,t+h/2),k3=acc(x+h/2*(v+h/2*k1),v+h/2*k2,t+h/2),k4=acc(x+h*(v+h/2*k2),v+h*k3,t+h);
+  x+=h*(v+h/6*(k1+k2+k3));v+=h/6*(k1+2*k2+2*k3+k4);t+=h;if(Math.abs(x)>12){x=Math.sign(x)*12;v=-0.3*v;}
+  if(i%10===0||i===n-1)data.push([t,x+0.02*gauss(),mode()==='f'?YS*Math.cos(TAU*fd()*t):null]);}
+  const keep=mode()==='f'?Math.max(6,4/fd()):60;while(data.length&&data[0][0]<t-keep)data.shift();}
+function drawRig(){const vv=CV.c1;if(!vv)return;const{x:cx,W,H}=vv,s=H/46,xc=W*0.42,ytop=H*0.08;cx.clearRect(0,0,W,H);   // 1 cm = s px
+  const ys=mode()==='f'?YS*Math.cos(TAU*fd()*t):0,y0=ytop+2*s+ys*s,yeq=ytop+20*s,ym=yeq+x*s,bw=5*s,bh=3.2*s;
+  cx.fillStyle='#5c2149';cx.fillRect(xc-6*s,ytop-1.5*s,12*s,1.5*s);cx.fillStyle='#9ec5e8';cx.fillRect(xc-1.5*s,ytop,3*s,y0-ytop);cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText(T.shaker,xc+6.5*s,ytop);
+  cx.strokeStyle='#f0cfe1';cx.lineWidth=1.5;cx.beginPath();const nC=14,L=ym-y0;cx.moveTo(xc,y0);for(let i=0;i<=nC*8;i++){const f=i/(nC*8);cx.lineTo(xc+1.6*s*Math.sin(f*nC*TAU),y0+f*L);}cx.stroke();
+  cx.fillStyle='#a61e6e';cx.fillRect(xc-bw/2,ym,bw,bh);cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(`${$('ms').value} g`,xc,ym+bh/2+4);
+  cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xc,ym+bh);cx.lineTo(xc,ym+bh+7*s);cx.stroke();const vw=$('bm').value==='wl'?7*s:3.5*s;cx.fillStyle='#ffd166';cx.fillRect(xc-vw/2,ym+bh+7*s,vw,0.5*s);
+  const bm=$('bm').value;if(bm!=='air'){const col=bm==='gly'?'rgba(255,209,102,.22)':bm==='oil'?'rgba(255,170,60,.25)':'rgba(158,197,232,.22)';cx.fillStyle=col;cx.fillRect(xc-9*s,yeq+bh+2.5*s,18*s,H-(yeq+bh+2.5*s)-0.5*s);cx.strokeStyle='#f0cfe1';cx.strokeRect(xc-9*s,yeq+bh+2.5*s,18*s,H-(yeq+bh+2.5*s)-0.5*s);}
+  // ultrasonic motion sensor and ruler
+  const xr=xc+13*s;cx.fillStyle='#5c2149';cx.fillRect(xr-2*s,H-3*s,4*s,2.5*s);cx.strokeStyle='rgba(158,197,232,.5)';cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(xr,H-3*s);cx.lineTo(xr,ym+bh/2);cx.lineTo(xc+bw/2,ym+bh/2);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.textAlign='right';for(let c_=-12;c_<=12;c_++){const yy=yeq+bh/2+c_*s;cx.beginPath();cx.moveTo(xc-11*s,yy);cx.lineTo(xc-(c_%5?11.6:12.4)*s,yy);cx.stroke();if(c_%5===0)cx.fillText(dec(-c_,0),xc-12.8*s,yy+4);}
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`t = ${dec(t,1)} s`,12,22);cx.fillText(`x = ${dec(-x,2)} cm`,12,40);}
+function drawSig(){const vv=CV.c2;if(!vv)return;const t1=data.length?data[data.length-1][0]:10,t0=data.length?data[0][0]:0,te=Math.max(t1,t0+3),ym=mode()==='f'?Math.max(1,...data.map(d=>Math.abs(d[1])))*1.15:+$('a0').value*1.15;
+  const{X,Y,m}=axes(vv,t0,te,-ym,ym,'t (s)','x (cm)');map={X,Y,m,t0,te,ym};const cx=vv.x;
+  if(mode()==='f'){cx.strokeStyle='#9ec5e8';cx.lineWidth=1.2;cx.beginPath();data.forEach((d,i)=>i?cx.lineTo(X(d[0]),Y(-d[2])):cx.moveTo(X(d[0]),Y(-d[2])));cx.stroke();}
+  cx.strokeStyle='#ff4fb0';cx.lineWidth=1.4;cx.beginPath();data.forEach((d,i)=>i?cx.lineTo(X(d[0]),Y(-d[1])):cx.moveTo(X(d[0]),Y(-d[1])));cx.stroke();
+  if(!run&&data.length){c.forEach((q,k)=>{const xx=m.l+q.x*(vv.W-m.l-m.r),yy=m.t+q.y*(vv.H-m.t-m.b);cx.strokeStyle='#ffd166';cx.setLineDash(k?[5,4]:[]);cx.beginPath();cx.moveTo(xx,m.t);cx.lineTo(xx,vv.H-m.b);cx.moveTo(m.l,yy);cx.lineTo(vv.W-m.r,yy);cx.stroke();cx.setLineDash([]);cx.fillStyle='#ffd166';cx.fillText(k+1,xx+4,m.t+28);});
+    const r=cur();$('cv').innerHTML=`1: t = ${dec(r[0].t,3)} s, x = ${dec(r[0].y,2)} cm; 2: t = ${dec(r[1].t,3)} s, x = ${dec(r[1].y,2)} cm; Δt = <b>${dec(r[1].t-r[0].t,3)} s</b>`;}
+  else $('cv').textContent=run?T.pause:'';}
+function cur(){return c.map(q=>({t:map.t0+q.x*(map.te-map.t0),y:map.ym*(1-2*q.y)}));}
+const key=r=>`${r.k}|${r.m}|${r.b}`,lab=r=>`k ${T.kn[r.k]}, ${r.m*1000} g, ${T.bn[r.b]}`;
+function drawAn(){const vv=CV.c3;if(!vv)return;const k=$('pl').value,cols=['#ff4fb0','#9ec5e8','#ffd166','#8de0a6','#c9a7ff','#ff9f6e'],out=[];
+  if(k==='ln'||k==='tm'){const R=rows.filter(r=>r.mo==='l'&&r.A>0),keys=[...new Set(R.map(key))],fits=[];
+    keys.forEach(q=>{const g=R.filter(r=>key(r)===q).sort((a,b)=>a.t-b.t);if(g.length>=3&&g[g.length-1].t-g[0].t>0.1){const f=linfit(g.map(r=>r.t),g.map(r=>Math.log(r.A))),Tp=(g[g.length-1].t-g[0].t)/(g.length-1);fits.push({g,f,Tp,d:-f.b});}});
+    if(k==='ln'){if(!R.length){axes(vv,0,30,-1,3,'t (s)','ln A');$('fitr').textContent='';return;}const xs=R.map(r=>r.t),ys=R.map(r=>Math.log(r.A));const{X,Y}=axes(vv,0,Math.max(...xs)*1.05,Math.min(...ys)-0.2,Math.max(...ys)+0.2,'t (s)','ln A');const cx=vv.x;
+      keys.forEach((q,j)=>{const col=cols[j%6];cx.fillStyle=col;R.filter(r=>key(r)===q).forEach(r=>{cx.beginPath();cx.arc(X(r.t),Y(Math.log(r.A)),4,0,TAU);cx.fill();});
+        const F=fits.find(z=>key(z.g[0])===q);if(F){const g=F.g,f=F.f;cx.strokeStyle=col;cx.beginPath();cx.moveTo(X(g[0].t),Y(f.a+f.b*g[0].t));cx.lineTo(X(g[g.length-1].t),Y(f.a+f.b*g[g.length-1].t));cx.stroke();
+          out.push(`<span style="color:${col}">${lab(g[0])}: δ = <b>${dec(F.d,4)}${isFinite(f.sb)?' ± '+dec(f.sb,4):''}</b> s⁻¹, T = ${dec(F.Tp,3)} s, Λ = ${dec(F.d*F.Tp,4)}, Q = π/Λ = ${F.d>0?dec(Math.PI/(F.d*F.Tp),1):'—'}, b = 2m<sub>ef</sub>δ = ${dec(2*(g[0].m+0.0167)*F.d*1000,1)} g/s</span>`);}});}
+    else{const P=fits.map(F=>({m:F.g[0].m,T2:F.Tp*F.Tp,k:F.g[0].k}));if(!P.length){axes(vv,0,0.6,0,1,'m (kg)','T² (s²)');$('fitr').textContent=T.needfree;return;}
+      const{X,Y}=axes(vv,0,0.6,0,Math.max(...P.map(p=>p.T2))*1.15,'m (kg)','T² (s²)');const cx=vv.x;[...new Set(P.map(p=>p.k))].forEach((kq,j)=>{const g=P.filter(p=>p.k===kq),col=cols[j%6];cx.fillStyle=col;g.forEach(p=>{cx.beginPath();cx.arc(X(p.m),Y(p.T2),4,0,TAU);cx.fill();});
+        if(new Set(g.map(p=>p.m)).size>=2){const f=linfit(g.map(p=>p.m),g.map(p=>p.T2));cx.strokeStyle=col;cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(0.6),Y(f.a+0.6*f.b));cx.stroke();
+          out.push(`<span style="color:${col}">${T.spring} ${T.kn[kq]}: k = 4π²/${T.slope} = <b>${dec(4*Math.PI**2/f.b,2)}</b> N/m, m<sub>r</sub>/3 = ${T.icpt}/${T.slope} = ${dec(f.a/f.b*1000,0)} g</span>`);}});}}
+  else{const R=rows.filter(r=>r.mo==='f'),keys=[...new Set(R.map(key))];if(!R.length){axes(vv,0,3,0,k==='af'?10:180,'f (Hz)',k==='af'?'A (cm)':'φ (°)');$('fitr').textContent='';return;}
+    const fy=k==='af'?r=>r.A:r=>r.p,xs=R.map(r=>r.f);const{X,Y}=axes(vv,0,Math.max(...xs)*1.1,0,k==='af'?Math.max(...R.map(r=>r.A))*1.15:180,'f (Hz)',k==='af'?'A (cm)':'φ (°)');const cx=vv.x;
+    keys.forEach((q,j)=>{const g=R.filter(r=>key(r)===q).sort((a,b)=>a.f-b.f),col=cols[j%6];cx.strokeStyle=col;cx.fillStyle=col;cx.beginPath();g.forEach((r,i)=>i?cx.lineTo(X(r.f),Y(fy(r))):cx.moveTo(X(r.f),Y(fy(r))));cx.stroke();
+      g.forEach(r=>{cx.beginPath();cx.arc(X(r.f),Y(fy(r)),4,0,TAU);cx.fill();});const mx=g.reduce((a,b)=>b.A>a.A?b:a),h=mx.A/Math.SQRT2;
+      // half-power width by linear interpolation on each side of the maximum
+      const cross=(a,b)=>a.f+(h-a.A)*(b.f-a.f)/(b.A-a.A);let fl=null,fr=null;const i0=g.indexOf(mx);for(let i=i0;i>0;i--)if(g[i-1].A<=h){fl=cross(g[i-1],g[i]);break;}for(let i=i0;i<g.length-1;i++)if(g[i+1].A<=h){fr=cross(g[i],g[i+1]);break;}
+      if(k==='af'&&fl!=null&&fr!=null){cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(fl),Y(h));cx.lineTo(X(fr),Y(h));cx.stroke();cx.setLineDash([]);}
+      out.push(`<span style="color:${col}">${lab(g[0])}: f<sub>r</sub> ≈ ${dec(mx.f,3)} Hz, A<sub>max</sub> = ${dec(mx.A,2)} cm`+(fl!=null&&fr!=null?`, Δf = ${dec(fr-fl,3)} Hz, Q = f<sub>r</sub>/Δf ≈ <b>${dec(mx.f/(fr-fl),1)}</b>`:`, ${T.nowidth}`)+'</span>');});}
+  $('fitr').innerHTML=out.join('<br>');}
+function drawAll(){drawRig();drawSig();drawAn();}
+window.redraw=drawAll;
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mo==='l'?T.ml:T.mf}</td><td>${T.kn[r.k]}</td><td>${r.m*1000}</td><td>${T.bn[r.b]}</td><td>${r.mo==='f'?dec(r.f,3):'—'}</td><td>${r.mo==='l'?dec(r.t,3):dec(r.dt,3)}</td><td>${dec(r.A,2)}</td><td>${r.mo==='f'?dec(r.p,0):'—'}</td></tr>`).join('');
+  mail(rows.map((r,i)=>`${i+1}: ${r.mo==='l'?'free':'forced'}, ${r.k}, m = ${r.m*1000} g, ${r.b}, `+(r.mo==='l'?`t = ${r.t.toFixed(3)} s, A = ${r.A.toFixed(2)} cm`:`f = ${r.f} Hz, A = ${r.A.toFixed(2)} cm, dt = ${r.dt.toFixed(3)} s`)).join('\n'));drawAn();}
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){adv(D*(mode()==='f'?+$('sp').value:1));if(mode()==='l'&&t>=+$('du').value){run=false;$('go').textContent=T.go;}drawRig();drawSig();}requestAnimationFrame(loop);}
+$('md').onchange=reset;['ks','bm'].forEach(id=>$(id).onchange=reset);['ms','fd'].forEach(id=>$(id).oninput=reset);$('a0').oninput=()=>{info();drawRig();};$('pl').onchange=drawAn;
+$('rel').onclick=()=>{reset();if(mode()==='l')x=-+$('a0').value;run=true;$('go').textContent=T.stop;};
+$('go').onclick=()=>{if(!data.length)return;run=!run;$('go').textContent=run?T.stop:T.go;drawSig();};
+const pos=e=>{const b=$('c2').getBoundingClientRect(),m=map.m;return{x:Math.min(1,Math.max(0,(e.clientX-b.left-m.l)/(b.width-m.l-m.r))),y:Math.min(1,Math.max(0,(e.clientY-b.top-m.t)/(b.height-m.t-m.b)))};};
+$('c2').onpointerdown=e=>{if(run||!data.length||!map)return;const p=pos(e);drag=Math.hypot(p.x-c[0].x,p.y-c[0].y)<Math.hypot(p.x-c[1].x,p.y-c[1].y)?0:1;$('c2').setPointerCapture(e.pointerId);c[drag]=p;drawSig();};
+$('c2').onpointermove=e=>{if(drag==null)return;c[drag]=pos(e);drawSig();};$('c2').onpointerup=()=>{drag=null;};
+$('rec').onclick=()=>{if(run||!data.length){$('msg').textContent=T.pause;return;}$('msg').textContent='';const r=cur(),base={k:$('ks').value,m:mass(),b:$('bm').value};
+  if(mode()==='l'){if(rows.some(q=>q.mo==='l'&&key(q)===key(base)&&Math.abs(q.t-r[0].t)<0.05)){$('msg').textContent=T.dup;return;}if(!(r[0].y>0)){$('msg').textContent=T.notmax;return;}rows.push({...base,mo:'l',t:r[0].t,A:r[0].y});}
+  else{const dt=r[1].t-r[0].t;rows.push({...base,mo:'f',f:fd(),dt,A:Math.abs(r[1].y),p:((360*fd()*dt)%360+360)%360});}table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();drawAll();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

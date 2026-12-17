@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Difracción de la luz láser por una rendija y relaciones de incertidumbre (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: con un fotodetector desplazado micrométricamente mides la figura de difracción de una rendija o de un hilo y la posición de los mínimos, de los que determinas la anchura de la rendija y compruebas la relación de incertidumbre de Heisenberg; en un segundo experimento mides el perfil gaussiano y la divergencia del haz láser.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/single-slit-diffraction/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/single-slit-diffraction/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/single-slit-diffraction/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/single-slit-diffraction/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/single-slit-diffraction/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Difracción de la luz láser por una rendija y relaciones de incertidumbre (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: con un fotodetector desplazado micrométricamente mides la figura de difracción de una rendija o de un hilo y la posición de los mínimos, de los que determinas la anchura de la rendija y compruebas la relación de incertidumbre de Heisenberg; en un segundo experimento mides el perfil gaussiano y la divergencia del haz láser.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/single-slit-diffraction/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/single-slit-diffraction/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/5}#f2,#f3{aspect-ratio:16/9}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#optics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Difracción por una rendija y el haz láser</h1>
+<p>Un haz láser que atraviesa una <span class="hl hw">rendija estrecha</span> se ensancha: en la pantalla aparece una banda central brillante y máximos secundarios cada vez más débiles. Con un <span class="hl hc">fotodetector</span> desplazado micrométricamente mides la intensidad y la posición de los mínimos, hallas la <span class="hl hb">anchura de la rendija</span> y compruebas la relación de incertidumbre Δx·Δp<sub>x</sub> ≈ h. El mismo detector te permite medir el perfil y la divergencia del haz láser.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experimento</label><select id="md"><option value="d">Difracción por rendija o hilo</option><option value="b">Perfil y divergencia del haz</option></select></div>
+<div class="row"><div><label for="ls">Láser</label><select id="ls"><option value="hn">He-Ne, 632,8 nm</option><option value="g532">verde, 532 nm</option><option value="r650">diodo rojo, 650 nm</option><option value="unk">longitud de onda desconocida</option></select></div><div id="g_b" style="display:none"><div><label for="zz">Distancia de la pantalla al láser z</label><select id="zz"><option value="0.5">0,5 m</option><option value="1.0">1,0 m</option><option value="2.0">2,0 m</option><option value="3.0">3,0 m</option><option value="4.0">4,0 m</option></select></div></div></div>
+<p class="er" id="lv"></p>
+<div id="g_d" style="display:contents"><div class="row"><div><label for="ob">Objeto</label><select id="ob"><option value="s40">rendija a = 40 µm</option><option value="s60">rendija a = 60 µm</option><option value="s80">rendija a = 80 µm</option><option value="s100">rendija a = 100 µm</option><option value="s150">rendija a = 150 µm</option><option value="su">rendija desconocida</option><option value="w100">hilo d = 100 µm</option><option value="wh">cabello (desconocido)</option></select></div><div><label for="dd">Distancia objeto–pantalla D</label><select id="dd"><option value="0.5">0,5 m</option><option value="1.0">1,0 m</option><option value="1.5" selected>1,5 m</option><option value="2.0">2,0 m</option><option value="2.5">2,5 m</option></select></div></div></div>
+<div><label for="xs">Posición del detector</label><input id="xs" type="range" min="-40" max="40" step="0.01" value="0"></div>
+<div class="row"><button id="bm">◀ fino</button><button id="bp">fino ▶</button></div>
+<div class="row"><div class="meter" id="xv"></div><div class="meter" id="iv"></div></div>
+<p class="er g_d">Desplaza el detector y lee la fotocorriente. Registra puntos del perfil; en los mínimos, introduce el orden k (negativo a la izquierda) y marca el mínimo.</p><p class="er g_b">Desplaza el detector a través del haz y registra la fotocorriente en varios puntos a ambos lados del eje; después calcula ρ y pasa a otra distancia.</p>
+<div class="row"><button id="pt">Registrar punto</button><button id="clr">Borrar datos</button></div>
+<div class="row g_d"><div><label for="ki">Orden del mínimo k</label><input id="ki" type="number" step="1" value="1"></div><button id="mn" style="align-self:end">Marcar mínimo</button></div>
+<button id="sr" class="g_b">Calcular ρ para esta z (con los puntos del perfil)</button>
+<p class="er" id="msg"></p>
+<p class="er" id="pr"></p><p class="er" id="fr"></p>
+<table><tbody id="tbd"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye tus mediciones.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>En un banco óptico hay un láser, un soporte para el objeto difractor (rendijas de distintas anchuras, un hilo fino o un cabello) y, a la distancia D, una pantalla sobre la que un fotodetector de pequeña abertura se desplaza transversalmente con un tornillo micrométrico. La fotocorriente es proporcional a la intensidad de la luz en ese punto. Sin objeto, el mismo detector, colocado a distintas distancias z del láser, explora la sección transversal del haz.</p><p>Qué simula la aplicación: la figura de difracción de Fraunhofer de una rendija (y, para el hilo, la figura complementaria con el haz directo superpuesto), y el perfil gaussiano del haz láser con su ensanchamiento con la distancia. Las anchuras desconocidas y el radio y la divergencia del haz tienen valores aleatorios, y la fotocorriente tiene ruido. La colocación del detector, las lecturas y los cálculos los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>Cada punto de la rendija es una fuente de ondas secundarias. En la dirección θ, las ondas de los dos bordes de la rendija tienen una diferencia de camino a·senθ; cuando es un múltiplo entero de λ, la rendija puede dividirse en pares de franjas cuyas ondas se anulan, y la intensidad es nula: a·senθ<sub>k</sub> = kλ, k = ±1, ±2, … Entre los mínimos, la intensidad es I = I<sub>0</sub>(sen u/u)², con u = πa·senθ/λ; los máximos secundarios están en a·senθ ≈ ±1,43λ, ±2,46λ, …, con intensidades de alrededor del 4,7 %, 1,6 % y 0,8 % del máximo central.</p><p>En la pantalla, a la distancia D, el mínimo de orden k está en x<sub>k</sub>, con senθ<sub>k</sub> = x<sub>k</sub>/√(x<sub>k</sub>² + D²). Un hilo fino da, según el principio de Babinet, los mismos mínimos que una rendija de la misma anchura.</p><p>Interpretación cuántica: un fotón que atraviesa la rendija tiene su posición transversal conocida con una incertidumbre Δx ≈ a. La difracción le da una dispersión del momento transversal del orden de Δp<sub>x</sub> ≈ p·senθ<sub>1</sub> = (h/λ)(λ/a) = h/a. El producto Δx·Δp<sub>x</sub> ≈ h no depende de a: cuanto más estrecha es la rendija, más ancha es la figura.</p><p>El haz láser tiene un perfil gaussiano, I(r) = I<sub>max</sub>·exp(−r²/ρ²), donde ρ es el radio al que la intensidad disminuye en un factor e. El radio crece casi linealmente con la distancia, ρ(z) ≈ ρ<sub>0</sub> + θz, donde θ es el semiángulo de divergencia, del orden de los milirradianes.</p></details>
+<details><summary>Procedimiento</summary><p>Difracción: elige el láser, el objeto y la distancia D. Desplaza el detector a lo largo de la figura y registra puntos (más densos alrededor de los mínimos) para obtener el perfil I(x). Localiza cada mínimo (fotocorriente mínima), introduce el orden k (positivo a la derecha, negativo a la izquierda) y marca el mínimo. Repite para otras rendijas, distancias y láseres; con una rendija conocida puedes determinar una longitud de onda desconocida.</p><p>Haz: a cada distancia z registra la fotocorriente en 6–10 posiciones a ambos lados del eje y calcula ρ. Repite para al menos tres distancias.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para los mínimos, senθ<sub>k</sub> = kλ/a: representando senθ<sub>k</sub> frente a k se obtiene una recta de pendiente λ/a, de donde a (o λ, si a es conocida). La aplicación representa x<sub>k</sub> frente a k y calcula el producto Δx·Δp<sub>x</sub> en unidades de h. El perfil registrado permite comprobar también las razones de intensidad de los máximos secundarios.</p><p>Para el haz, ln I frente a x² es una recta de pendiente −1/ρ²; a partir de ρ(z) a varias distancias, la pendiente de la recta da el semiángulo de divergencia θ (mm/m = mrad).</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Deben recuperarse las anchuras de las rendijas conocidas dentro de la incertidumbre, y la recta senθ<sub>k</sub>(k) debe pasar por el origen, con mínimos simétricos. El producto Δx·Δp<sub>x</sub> debe resultar próximo a h para todas las rendijas: al estrechar la rendija se ensancha la figura de difracción. Así se mide un cabello con precisión de micrómetros, sin contacto.</p><p>El perfil gaussiano y la divergencia de unos pocos milirradianes muestran por qué el haz láser es casi paralelo, aunque no del todo: su divergencia es también un efecto de difracción, debido a la anchura finita del haz.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: difracción por una rendija", "slope": "pendiente", "imax": "Intensidad máxima registrada", "unk": "λ desconocida: ¡determínala con una rendija conocida!", "both": "Con λ y a desconocidas no puede determinarse nada: elige una rendija conocida.", "needk": "Introduce el orden k del mínimo (±1, ±2, …).", "needp": "Registra al menos tres puntos del perfil a esta distancia."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const LZ={hn:632.8e-9,g532:532e-9,r650:650e-9,unk:(520+150*Math.random())*1e-9},OB={s40:[0,40e-6],s60:[0,60e-6],s80:[0,80e-6],s100:[0,100e-6],s150:[0,150e-6],su:[0,(50+120*Math.random())*1e-6],w100:[1,100e-6],wh:[1,(55+40*Math.random())*1e-6]};
+const R0=0.32e-3*(1+0.08*gauss()),TH=(0.6+0.5*Math.random())*1e-3,I0=250;    // beam 1/e radius at the laser, divergence half-angle, peak photocurrent (µA)
+let x=0,hold=0,pts=[],mins=[],rhos=[],last=performance.now(),noiseV=0;
+const mode=()=>$('md').value,lam=()=>LZ[$('ls').value],ob=()=>OB[$('ob').value],D=()=>+$('dd').value,z=()=>+$('zz').value;
+const rho=zz=>Math.sqrt(R0*R0+(TH*zz)**2);
+function inten(xm){const X=xm/1000;if(mode()==='b'){const r=rho(z());return I0*(R0/r)**2*Math.exp(-X*X/(r*r));}
+  const[w,a]=ob(),s=X/Math.hypot(X,D()),u=Math.PI*a*s/lam(),sc=u===0?1:(Math.sin(u)/u)**2,k=I0*(a/100e-6)**2;
+  if(!w)return k*sc;const r=rho(3),beam=I0*(R0/r)**2*Math.exp(-X*X/(r*r));return k*sc+beam;}
+function meas(){return Math.max(0,inten(x)*(1+0.004*gauss())+0.02*gauss());}
+function rngs(){return mode()==='b'?5:40;}
+function screen(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,R=rngs(),X=xm=>W/2+xm/R*W*0.48;cx.clearRect(0,0,W,H);const col=$('ls').value==='g532'?[90,255,90]:[255,40,30];
+  if(mode()==='b'){const r=rho(z())*1000,ppm=W*0.48/R,im=cx.createImageData(W,Math.round(H*0.7)),Hh=im.height;for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const xx=(i-W/2)/ppm,yy=(j-Hh/2)/ppm,k=Math.exp(-(xx*xx+yy*yy)/(r*r)),q=4*(j*W+i);im.data[q]=col[0]*k;im.data[q+1]=col[1]*k;im.data[q+2]=col[2]*k;im.data[q+3]=255;}cx.putImageData(im,0,0);}
+  else{const mx=inten(0);for(let i=0;i<W;i++){const xm=(i-W/2)/(W*0.48)*R,k=Math.min(1,Math.pow(inten(xm)/mx,0.35));cx.fillStyle=`rgb(${col.map(c=>c*k|0)})`;cx.fillRect(i,H*0.12,1,H*0.46);}}
+  cx.strokeStyle='#f0cfe1';cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';const y0=H*0.78,st=mode()==='b'?1:5;
+  cx.beginPath();cx.moveTo(X(-R),y0);cx.lineTo(X(R),y0);cx.stroke();for(let m=-R;m<=R;m+=st/5){const big=Math.abs(m/st-Math.round(m/st))<1e-6;cx.beginPath();cx.moveTo(X(m),y0);cx.lineTo(X(m),y0+(big?8:4));cx.stroke();if(big)cx.fillText(Math.round(m),X(m),y0+20);}cx.fillText('mm',X(R)-10,y0-6);
+  cx.fillStyle='#9ec5e8';cx.fillRect(X(x)-2,H*0.06,4,H*0.6);cx.beginPath();cx.moveTo(X(x),y0-2);cx.lineTo(X(x)-6,y0-12);cx.lineTo(X(x)+6,y0-12);cx.fill();}
+function profile(){const v=CV.c2;if(!v)return;const cx=v.x;
+  if(mode()==='b'){const P=pts.filter(p=>p.m==='b'&&p.z===z()&&p.I>0);const xs=P.map(p=>(p.x)**2),ys=P.map(p=>Math.log(p.I));const xm=Math.max(4,...xs)*1.05,yl=ys.length?[Math.min(...ys)-0.5,Math.max(...ys)+0.5]:[0,6];
+    const{X,Y}=axes(v,0,xm,yl[0],yl[1],'x² (mm²)','ln I');cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});
+    if(P.length>=3){const f=linfit(xs,ys);cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(xm),Y(f.a+f.b*xm));cx.stroke();const r=Math.sqrt(-1/f.b);$('pr').innerHTML=f.b<0?`z = ${dec(z(),1)} m: ρ = <b>${dec(r,3)}</b> mm (${T.slope} −1/ρ²)`:'';}else $('pr').textContent='';return;}
+  const P=pts.filter(p=>p.m==='d'&&p.key===key());const xm=Math.max(10,...P.map(p=>Math.abs(p.x)))*1.1,ym=Math.max(1,...P.map(p=>p.I))*1.1;const{X,Y}=axes(v,-xm,xm,0,ym,'x (mm)','I (µA)');cx.fillStyle='#ff4fb0';P.forEach(p=>{cx.beginPath();cx.arc(X(p.x),Y(p.I),3.5,0,TAU);cx.fill();});
+  const I0m=Math.max(0,...P.map(p=>p.I));$('pr').innerHTML=P.length?`${T.imax}: <b>${dec(I0m,1)}</b> µA`:'';}
+function right(){const v=CV.c3;if(!v)return;const cx=v.x;
+  if(mode()==='b'){if(!rhos.length){axes(v,0,5,0,2,'z (m)','ρ (mm)');$('fr').textContent='';return;}const zs=rhos.map(r=>r.z),rs=rhos.map(r=>r.r);const{X,Y}=axes(v,0,Math.max(...zs)*1.15,0,Math.max(...rs)*1.2,'z (m)','ρ (mm)');cx.fillStyle='#ff4fb0';zs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(rs[i]),4,0,TAU);cx.fill();});
+    if(rhos.length>=2&&new Set(zs).size>=2){const f=linfit(zs,rs),z1=Math.max(...zs)*1.15;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(z1),Y(f.a+f.b*z1));cx.stroke();$('fr').innerHTML=`θ = Δρ/Δz = <b>${dec(f.b,3)}</b> mrad = ${dec(f.b*1e-3*180/Math.PI,4)}°`;}else $('fr').textContent='';return;}
+  const M=mins.filter(m=>m.key===key());if(!M.length){axes(v,-4,4,-30,30,'k','x_k (mm)');$('fr').textContent='';return;}const ks=M.map(m=>m.k),xs=M.map(m=>m.x);const km=Math.max(3,...ks.map(Math.abs))+0.5,xm=Math.max(...xs.map(Math.abs))*1.2;
+  const{X,Y}=axes(v,-km,km,-xm,xm,'k','x_k (mm)');cx.fillStyle='#ff4fb0';ks.forEach((k,i)=>{cx.beginPath();cx.arc(X(k),Y(xs[i]),4,0,TAU);cx.fill();});
+  if(M.length>=2){const ys=xs.map(q=>q/Math.hypot(q,D()*1000)),f=linfit(ks,ys);const ke=Math.min(km,xm/(f.b*D()*1000));cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(-ke),Y(-ke*f.b*D()*1000));cx.lineTo(X(ke),Y(ke*f.b*D()*1000));cx.stroke();
+    const lu=$('ls').value==='unk',kn=!['su','wh'].includes($('ob').value),a=lam()/f.b,l=ob()[1]*f.b;   // sinθ_k = kλ/a
+    $('fr').innerHTML=(lu?(['su','wh'].includes($('ob').value)?T.both:`λ = a·${T.slope} = <b>${dec(l*1e9,1)}</b> nm`):`a = λ/${T.slope} = <b>${dec(a*1e6,1)}${isFinite(a*f.sb/f.b*1e6)?' ± '+dec(a*f.sb/f.b*1e6,1):''}</b> µm`)+(!lu&&kn?`<br>Δx·Δp<sub>x</sub> = a·(h/λ)·sinθ₁ = <b>${dec(ob()[1]*f.b/lam(),3)}</b>·h`:'');}else $('fr').textContent='';}
+function key(){return $('ob').value+'|'+$('ls').value+'|'+$('dd').value;}
+function table(){$('tbd').innerHTML=(mode()==='b'?rhos.map((r,i)=>`<tr><td>${i+1}</td><td>z = ${dec(r.z,1)} m</td><td>ρ = ${dec(r.r,3)} mm</td></tr>`):mins.filter(m=>m.key===key()).map((m,i)=>`<tr><td>${i+1}</td><td>k = ${m.k}</td><td>x = ${dec(m.x,2)} mm</td></tr>`)).join('');
+  mail((mode()==='b'?rhos.map(r=>`z = ${r.z} m, rho = ${r.r.toFixed(3)} mm`):mins.map(m=>`${m.key}: k = ${m.k}, x = ${m.x} mm`)).join('\n'));}
+function info(){const b=mode()==='b';$('g_d').style.display=b?'none':'contents';$('g_b').style.display=b?'contents':'none';document.querySelectorAll('.g_d').forEach(e=>e.style.display=b?'none':'');document.querySelectorAll('.g_b').forEach(e=>e.style.display=b?'':'none');$('xs').min=-rngs();$('xs').max=rngs();x=Math.max(-rngs(),Math.min(rngs(),x));$('xs').value=x;
+  $('lv').innerHTML=$('ls').value==='unk'?T.unk:`λ = ${dec(lam()*1e9,1)} nm`;draw();}
+function show(){$('xv').textContent=`x = ${dec(x,2)} mm`;}
+function draw(){show();screen();profile();right();table();}
+window.redraw=draw;
+$('xs').oninput=()=>{x=+$('xs').value;draw();};
+for(const[id,d]of[['bm',-1],['bp',1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}
+['md','ls','ob','dd','zz'].forEach(id=>$(id).onchange=info);
+$('pt').onclick=()=>{pts.push({m:mode(),key:mode()==='d'?key():'',z:z(),x:+x.toFixed(2),I:+meas().toFixed(3)});profile();};
+$('mn').onclick=()=>{const k=parseInt($('ki').value);if(!k){$('msg').textContent=T.needk;return;}$('msg').textContent='';mins.push({key:key(),k,x:+x.toFixed(2)});$('ki').value=k+(k>0?1:-1);right();table();};
+$('sr').onclick=()=>{const P=pts.filter(p=>p.m==='b'&&p.z===z()&&p.I>0);if(P.length<3){$('msg').textContent=T.needp;return;}const f=linfit(P.map(p=>p.x*p.x),P.map(p=>Math.log(p.I)));if(f.b>=0)return;$('msg').textContent='';rhos=rhos.filter(r=>r.z!==z());rhos.push({z:z(),r:Math.sqrt(-1/f.b)});rhos.sort((a,b)=>a.z-b.z);right();table();};
+$('clr').onclick=()=>{if(mode()==='b'){pts=pts.filter(p=>p.m!=='b');rhos=[];}else{pts=pts.filter(p=>!(p.m==='d'&&p.key===key()));mins=mins.filter(m=>m.key!==key());}draw();};
+function loop(now){const Dt=Math.min((now-last)/1000,0.05);last=now;if(hold){const sp=mode()==='b'?0.4:2;x=Math.max(-rngs(),Math.min(rngs(),x+hold*sp*Dt));$('xs').value=x;show();screen();}
+  noiseV+=Dt;if(noiseV>0.25){noiseV=0;const I=meas();$('iv').dataset.v=I.toFixed(I<10?3:1);$('iv').textContent=`I = ${dec(I,I<10?3:1)} µA`;}requestAnimationFrame(loop);}
+info();$('iv').dataset.v='0';requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

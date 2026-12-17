@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compunerea oscilațiilor perpendiculare: figuri Lissajous (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: două oscilații armonice perpendiculare pe un osciloscop în modul X–Y, generatoare cu derivă, frecvențmetru și verificarea relației dintre numărul de tangențe ale figurii Lissajous și raportul frecvențelor.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/lissajous/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/lissajous/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/lissajous/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/lissajous/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/lissajous/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compunerea oscilațiilor perpendiculare: figuri Lissajous (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: două oscilații armonice perpendiculare pe un osciloscop în modul X–Y, generatoare cu derivă, frecvențmetru și verificarea relației dintre numărul de tangențe ale figurii Lissajous și raportul frecvențelor.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/lissajous/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/lissajous/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#f1{aspect-ratio:5/4}#f2{aspect-ratio:16/6}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#electromagnetism">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Compunerea oscilațiilor perpendiculare: figuri Lissajous</h1>
+<p>Două <span class="hl hw">oscilații armonice perpendiculare</span>, de la un generator cu două canale, sunt aplicate pe intrările X și Y ale unui osciloscop. Frecvența semnalului Y se reglează până când <span class="hl hc">figura Lissajous</span> se stabilizează, se numără punctele în care figura atinge laturile dreptunghiului în care e înscrisă și se verifică faptul că raportul lor este egal cu <span class="hl hb">raportul frecvențelor</span> măsurate cu frecvențmetrul.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Mod de lucru</label><select id="md"><option value="lab">Laborator (generatoare reale)</option><option value="th">Teorie (raport exact, defazaj reglabil)</option></select></div>
+<div class="row"><div><label for="a">Amplitudinea X, A = <b id="av"></b> div</label><input id="a" type="range" min="0.5" max="5" step="0.1" value="3"></div><div><label for="b">Amplitudinea Y, B = <b id="bv"></b> div</label><input id="b" type="range" min="0.5" max="4" step="0.1" value="3"></div></div>
+<div id="lab" style="display:contents">
+<h2>Generatorul X</h2>
+<div><label for="dx">Domeniul de frecvență</label><select id="dx"><option value="0">20–90 Hz</option><option value="1">90–420 Hz</option><option value="2" selected>420–2000 Hz</option></select></div>
+<div><label for="cx">Reglaj brut: <b id="cxv"></b></label><input id="cx" type="range" min="420" max="2000" step="1" value="1000"></div>
+<div><label for="fx">Reglaj fin: <b id="fxv"></b> Hz</label><input id="fx" type="range" min="-2" max="2" step="0.01" value="0"></div>
+<h2>Generatorul Y</h2>
+<div><label for="dy">Domeniul de frecvență</label><select id="dy"><option value="0">20–90 Hz</option><option value="1">90–420 Hz</option><option value="2" selected>420–2000 Hz</option></select></div>
+<div><label for="cy">Reglaj brut: <b id="cyv"></b></label><input id="cy" type="range" min="420" max="2000" step="1" value="1013"></div>
+<div><label for="fy">Reglaj fin: <b id="fyv"></b> Hz</label><input id="fy" type="range" min="-2" max="2" step="0.01" value="0"></div>
+<h2>Frecvențmetrul</h2>
+<div class="row"><div><label for="mc">Canalul</label><select id="mc"><option value="x">X</option><option value="y">Y</option></select></div><div><label for="mt">Timpul de numărare</label><select id="mt"><option value="0.1">0,1 s</option><option value="1" selected>1 s</option><option value="10">10 s</option></select></div></div>
+<div class="meter" id="mv">—</div>
+<p class="er" id="ml"></p>
+<h2>Măsurători</h2>
+<div class="row"><div><label for="nx">n<sub>x</sub> (atingeri sus)</label><input id="nx" type="number" min="1" max="20" step="1" value="1"></div><div><label for="ny">n<sub>y</sub> (atingeri dreapta)</label><input id="ny" type="number" min="1" max="20" step="1" value="1"></div></div>
+<div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>ν<sub>x</sub> (Hz)</th><th>ν<sub>y</sub> (Hz)</th><th>n<sub>x</sub></th><th>n<sub>y</sub></th><th>n<sub>x</sub>/n<sub>y</sub></th><th>ν<sub>y</sub>/ν<sub>x</sub></th><th>Abatere (%)</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+<div id="th" style="display:none">
+<div style="margin-bottom:14px"><label for="rt">Raportul frecvențelor</label><select id="rt"></select></div>
+<div><label for="ph">Defazajul φ = <b id="phv"></b></label><input id="ph" type="range" min="0" max="360" step="1" value="90"></div>
+<p class="er" id="thi"></p>
+</div>
+<div class="row"><button id="go"></button></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține amplitudinile și măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Montajul are trei aparate. Un generator de semnal cu două oscilatoare armonice independente dă semnalele X și Y; frecvența fiecăruia se alege dintr-unul din cele trei domenii (20–90 Hz, 90–420 Hz, 420–2000 Hz) și se reglează brut și fin. Un osciloscop lucrează în modul X–Y: baza de timp internă este deconectată, semnalul X deviază spotul pe orizontală, iar semnalul Y pe verticală, deci spotul desenează direct traiectoria punctului (x, y). Amplitudinile pe ecran se reglează din atenuatoarele osciloscopului. Un frecvențmetru digital, comutat pe rând pe canalul X sau Y, numără perioadele complete ale semnalului într-un timp de numărare τ de 0,1 s, 1 s sau 10 s.</p><p>Ce simulează aplicația: semnalele sunt calculate exact, cu fazele integrate de la un cadru la altul cu frecvența instantanee a fiecărui generator. Frecvența unui generator este valoarea de pe cadran (reglaj brut plus fin) înmulțită cu o eroare de etalonare fixă, aleasă aleator la încărcarea paginii (cel mult ±1%), și cu o derivă lentă aleatoare (proces Ornstein–Uhlenbeck, abatere relativă tipică 10<sup>−5</sup>, timp de corelație 5 s), ca la un generator real. Ecranul are 10 × 8 diviziuni și păstrează urma ultimelor 50 ms (cel puțin 1,2 perioade ale semnalului mai lent), cu strălucire descrescătoare. În modul Teorie raportul frecvențelor este exact, figura stă pe loc, iar spotul o parcurge încet, ca să se vadă sensul de mișcare.</p></details>
+<details><summary>Teoria</summary><p>Un punct material este supus simultan la două oscilații armonice pe direcții perpendiculare: x = A sin(ω<sub>x</sub>t) și y = B sin(ω<sub>y</sub>t + φ). Pentru ω<sub>x</sub> = ω<sub>y</sub>, eliminând timpul se obține x²/A² + y²/B² − (2xy/AB) cos φ = sin²φ, adică o elipsă înscrisă în dreptunghiul amplitudinilor (laturile 2A și 2B), cu axele în general rotite față de OX și OY. Pentru φ = 0 sau π elipsa degenerează într-un segment pe una dintre diagonale (panta ±B/A): mișcarea rezultantă este o oscilație liniară. Pentru φ = π/2 sau 3π/2 axele elipsei sunt chiar OX și OY, iar pentru A = B elipsa devine cerc. Pentru 0 &lt; φ &lt; π elipsa este parcursă în sens orar, pentru π &lt; φ &lt; 2π în sens trigonometric.</p><p>Dacă raportul pulsațiilor este rațional, ω<sub>y</sub>/ω<sub>x</sub> = n<sub>x</sub>/n<sub>y</sub> (fracție ireductibilă), mișcarea este periodică, cu perioada comună T = n<sub>y</sub>/ν<sub>x</sub> = n<sub>x</sub>/ν<sub>y</sub>, iar traiectoria este o curbă închisă, numită figură Lissajous. În timpul T coordonata y face n<sub>x</sub> oscilații complete, deci figura atinge de n<sub>x</sub> ori fiecare latură a dreptunghiului paralelă cu OX; la fel, atinge de n<sub>y</sub> ori fiecare latură paralelă cu OY. Numărând aceste puncte de tangență se obține raportul frecvențelor: ν<sub>y</sub>/ν<sub>x</sub> = n<sub>x</sub>/n<sub>y</sub>. La anumite defazaje figura se strânge pe un arc deschis, parcurs dus-întors; atunci un punct de tangență din interiorul arcului se numără de două ori (este atins la dus și la întors), iar un capăt al arcului o singură dată. Dacă raportul frecvențelor este irațional, curba nu se mai închide și acoperă treptat tot dreptunghiul.</p><p>Dacă raportul real diferă puțin de n<sub>x</sub>/n<sub>y</sub>, figura rămâne aproape închisă, dar defazajul efectiv variază lent în timp: figura pare să se rotească, trecând prin toate formele posibile pentru acel raport. Un ciclu complet durează 1/|n<sub>y</sub>ν<sub>y</sub> − n<sub>x</sub>ν<sub>x</sub>|, deci cu cât rotirea e mai lentă, cu atât raportul e mai aproape de n<sub>x</sub>/n<sub>y</sub>.</p></details>
+<details><summary>Modul de lucru</summary><p>Se alege frecvența semnalului X, de exemplu în jur de 1000 Hz, și se măsoară cu frecvențmetrul pe canalul X. Se trece frecvențmetrul pe canalul Y și se reglează brut frecvența Y până aproape de ν<sub>x</sub>: pe ecran apare o elipsă care se rotește. Cu reglajul fin se încetinește rotirea până când figura aproape stă pe loc. Din amplitudini se poate obține și un cerc (A = B, defazaj π/2), iar urmărind figura în rotire se pot vedea pe rând dreapta, elipsa și cercul.</p><p>Se crește apoi (sau se micșorează) frecvența Y până la alte rapoarte simple, 2:1, 3:2, 1:2, 3:1 etc., stabilizând de fiecare dată figura. Pentru fiecare figură se numără n<sub>x</sub> (de câte ori atinge latura de sus) și n<sub>y</sub> (de câte ori atinge latura din dreapta), se măsoară ambele frecvențe cu frecvențmetrul și se apasă „Înregistrează”. Se fac cel puțin zece determinări, cu rapoarte diferite. Frecvențele se citesc pe frecvențmetru, nu pe cadranul generatorului, care are o eroare de etalonare.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Pentru fiecare determinare se calculează raportul măsurat ν<sub>y</sub>/ν<sub>x</sub> și raportul n<sub>x</sub>/n<sub>y</sub> dat de numărarea tangențelor; tabelul afișează abaterea relativă (ν<sub>y</sub>/ν<sub>x</sub>)/(n<sub>x</sub>/n<sub>y</sub>) − 1. Frecvențmetrul numără perioade întregi, deci fiecare citire are o incertitudine de o perioadă în timpul de numărare: Δν = ±1/τ. Incertitudinea relativă a raportului este suma incertitudinilor relative ale celor două frecvențe, 1/(τ<sub>x</sub>ν<sub>x</sub>) + 1/(τ<sub>y</sub>ν<sub>y</sub>); de exemplu, cu τ = 1 s la 1000 Hz și 2000 Hz ea este 0,15%, iar cu τ = 10 s de zece ori mai mică. Rândul din tabel devine roșu când abaterea depășește această incertitudine plus 0,2% (toleranță pentru o figură care nu e perfect stabilizată).</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Dacă tangențele au fost numărate corect, abaterile rămân în limitele incertitudinii frecvențmetrului, pentru toate rapoartele: relația ν<sub>y</sub>/ν<sub>x</sub> = n<sub>x</sub>/n<sub>y</sub> este verificată. O numărare greșită dă abateri de ordinul procentelor sau zecilor de procente (de exemplu, 3:1 numărat în loc de 2:1 dă −33%), mult peste incertitudinea măsurării, deci se recunoaște imediat. O abatere mică, dar peste incertitudine, arată de obicei că figura nu era stabilizată când s-au citit frecvențele: între cele două citiri, generatoarele au derivat.</p><p>Metoda figurilor Lissajous compară două frecvențe fără a le măsura separat: raportul se obține exact, ca raport de numere întregi, doar prin numărare. Precizia ei depinde de cât de bine se poate stabiliza figura, adică de stabilitatea generatoarelor, nu de etalonarea cadranului. Dacă una din frecvențe este cunoscută (o referință), cealaltă se poate determina numai din figura Lissajous.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "subj": "Părere: figuri Lissajous", "com": "Comentarii", "dv": "div", "tms": "t (ms)", "tth": "t/Tₓ", "dial": "cadran", "lastr": "Ultimele citiri (intră în tabel)", "need": "Măsoară întâi ambele frecvențe (canalul X și canalul Y) cu frecvențmetrul.", "nint": "nₓ și nᵧ trebuie să fie numere întregi pozitive.", "full": "Tabelul are deja 10 măsurători.", "thi": "n<sub>x</sub> = %p atingeri pe fiecare latură orizontală, n<sub>y</sub> = %q pe fiecare latură verticală, deci ν<sub>y</sub>/ν<sub>x</sub> = %p/%q."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI,D=[[20,90],[90,420],[420,2000]];
+const dec=(v,n)=>v.toFixed(n).replace('.',T.dec).replace('-','−');
+const c1=$('c1'),c2=$('c2'),x1=c1.getContext('2d'),x2=c2.getContext('2d');let W1,H1,W2,H2;
+function size(){const r=devicePixelRatio||1;for(const[c,x,f]of[[c1,x1,$('f1')],[c2,x2,$('f2')]]){const b=f.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;x.setTransform(r,0,0,r,0,0);}
+  W1=$('f1').clientWidth;H1=$('f1').clientHeight;W2=$('f2').clientWidth;H2=$('f2').clientHeight;}
+new ResizeObserver(size).observe($('f1'));
+
+// generators: dial value (coarse + fine) times a fixed calibration error, plus a slow random drift (Ornstein–Uhlenbeck)
+const gen={x:{cal:1+0.02*(Math.random()-0.5),d:0,ph:Math.random(),nu:0},y:{cal:1+0.02*(Math.random()-0.5),d:0,ph:Math.random(),nu:0}};
+const SIG=1e-5,TC=5;
+const dial=k=>+$('c'+k).value+ +$('f'+k).value;
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+// frequency meter: counts whole periods of the selected signal during the gate time
+const M={ch:'x',tau:1,el:0,n0:gen.x.ph,last:{x:null,y:null}};
+const showLast=()=>{const r=k=>M.last[k]?`<b>${dec(M.last[k][0],M.last[k][1])} Hz</b> (τ = ${dec(M.last[k][2],M.last[k][2]<1?1:0)} s)`:'—';$('ml').innerHTML=`${T.lastr}: ν<sub>x</sub> = ${r('x')}, ν<sub>y</sub> = ${r('y')}`;};
+function meterReset(){M.ch=$('mc').value;M.tau=+$('mt').value;M.el=0;M.n0=gen[M.ch].ph;$('mv').textContent='…';}
+let rows=[],run=true,thu=0,last=performance.now(),mode='lab';
+const RAT=[[1,1],[1,2],[2,1],[1,3],[3,1],[2,3],[3,2],[3,4],[4,3],[1,4],[4,1],[3,5],[5,3]];
+$('rt').innerHTML=RAT.map(([p,q],i)=>`<option value="${i}">νᵧ : νₓ = ${p} : ${q}</option>`).join('');
+
+function grid(cx,W,H,m,X,Y,x0,xa,y0,ya,sx,sy,fx,xl,yl){  // axes for the time plot
+  cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;cx.textAlign='center';
+  for(let v=Math.ceil(x0/sx-1e-9)*sx;v<=xa+1e-9;v+=sx){cx.beginPath();cx.moveTo(X(v),m.t);cx.lineTo(X(v),H-m.b);cx.stroke();cx.fillText(dec(v,fx),X(v),H-m.b+16);}
+  cx.textAlign='right';for(let v=Math.ceil(y0/sy-1e-9)*sy;v<=ya+1e-9;v+=sy){cx.beginPath();cx.moveTo(m.l,Y(v));cx.lineTo(W-m.r,Y(v));cx.stroke();cx.fillText(dec(v,0),m.l-6,Y(v)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);}
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+
+function screen(pts,full){        // oscilloscope screen, 10 x 8 divisions; pts = [x,y] in divisions, oldest first
+  const cx=x1,W=W1,H=H1,u=Math.min((W-16)/10,(H-16)/8),X=x=>W/2+x*u,Y=y=>H/2-y*u;cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#5c2149';cx.lineWidth=1;cx.beginPath();
+  for(let i=-5;i<=5;i++){cx.moveTo(X(i),Y(-4));cx.lineTo(X(i),Y(4));}for(let j=-4;j<=4;j++){cx.moveTo(X(-5),Y(j));cx.lineTo(X(5),Y(j));}cx.stroke();
+  cx.strokeStyle='#8a3a70';cx.beginPath();for(let i=-25;i<=25;i++){cx.moveTo(X(i/5),Y(0)-3);cx.lineTo(X(i/5),Y(0)+3);}for(let j=-20;j<=20;j++){cx.moveTo(X(0)-3,Y(j/5));cx.lineTo(X(0)+3,Y(j/5));}cx.stroke();
+  if(full){const a=+$('a').value,b=+$('b').value;cx.setLineDash([5,5]);cx.strokeStyle='#f0cfe1';cx.strokeRect(X(-a),Y(b),2*a*u,2*b*u);cx.setLineDash([]);
+    cx.strokeStyle='rgba(255,79,176,.35)';cx.lineWidth=1.5;cx.beginPath();full.forEach(([x,y],i)=>i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y)));cx.stroke();}
+  const n=pts.length,K=10;cx.lineWidth=2;cx.lineJoin='round';
+  for(let k=0;k<K;k++){const i0=Math.floor(k*(n-1)/K),i1=Math.floor((k+1)*(n-1)/K);cx.strokeStyle=`rgba(255,79,176,${0.12+0.88*((k+1)/K)**2})`;cx.beginPath();
+    for(let i=i0;i<=i1;i++){const[x,y]=pts[i];i>i0?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();}
+  const[xe,ye]=pts[n-1];cx.fillStyle='#ffe3f3';cx.beginPath();cx.arc(X(xe),Y(ye),3,0,7);cx.fill();}
+function trace(tt,xs,ys,xl,fx,cur){  // x(t) and y(t) on a common time axis
+  const cx=x2,W=W2,H=H2,m={l:40,r:14,t:12,b:30},t0=tt[0],ta=tt[tt.length-1],X=s=>m.l+(s-t0)/(ta-t0)*(W-m.l-m.r),Y=v=>m.t+(5.5-v)/11*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);const st=step(ta-t0);grid(cx,W,H,m,X,Y,t0,ta,-5,5,st,1,Math.max(0,-Math.floor(Math.log10(st)+1e-9)),xl,T.dv);
+  for(const[v,c]of[[xs,'#ff4fb0'],[ys,'#9ec5e8']]){cx.strokeStyle=c;cx.lineWidth=1.8;cx.beginPath();v.forEach((s,i)=>i?cx.lineTo(X(tt[i]),Y(s)):cx.moveTo(X(tt[i]),Y(s)));cx.stroke();}
+  if(cur!=null){cx.strokeStyle='#ffe3f3';cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(X(cur),m.t);cx.lineTo(X(cur),H-m.b);cx.stroke();cx.setLineDash([]);}
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillStyle='#ff4fb0';cx.fillText('x(t)',m.l+60,m.t+14);cx.fillStyle='#9ec5e8';cx.fillText('y(t)',m.l+100,m.t+14);}
+
+function drawLab(){
+  const a=+$('a').value,b=+$('b').value,nx=gen.x.nu,ny=gen.y.nu,lo=Math.min(nx,ny),hi=Math.max(nx,ny);
+  const w=Math.max(0.05,1.2/lo),n=Math.min(30000,Math.max(600,Math.ceil(w*hi*60))),pts=[];   // persistence of the screen
+  for(let i=n;i>=0;i--){const s=w*i/n;pts.push([a*Math.sin(TAU*((gen.x.ph-nx*s)%1)),b*Math.sin(TAU*((gen.y.ph-ny*s)%1))]);}
+  screen(pts,null);
+  const w2=2.5/lo,m=800,tt=[],xs=[],ys=[];
+  for(let i=0;i<=m;i++){const s=w2*(1-i/m);tt.push(1000*w2*i/m);xs.push(a*Math.sin(TAU*((gen.x.ph-nx*s)%1)));ys.push(b*Math.sin(TAU*((gen.y.ph-ny*s)%1)));}
+  trace(tt,xs,ys,T.tms,tt[m]<20?1:0,null);}
+function drawTh(){
+  const a=+$('a').value,b=+$('b').value,[p,q]=RAT[+$('rt').value],f=+$('ph').value*Math.PI/180,P=(s)=>[a*Math.sin(TAU*q*s),b*Math.sin(TAU*p*s+f)];
+  const full=[],pts=[],tt=[],xs=[],ys=[];for(let i=0;i<=1200;i++){const s=i/1200;full.push(P(s));tt.push(q*s);xs.push(full[i][0]);ys.push(full[i][1]);}
+  for(let i=0;i<=200;i++)pts.push(P(thu-0.25*(1-i/200)));
+  screen(pts,full);trace(tt,xs,ys,T.tth,0,q*thu);}
+
+function info(){
+  for(const k of['x','y']){$('c'+k+'v').textContent=`${dial(k).toFixed(2).replace('.',T.dec)} Hz (${T.dial})`;$('f'+k+'v').textContent=dec(+$('f'+k).value,2);}
+  $('av').textContent=dec(+$('a').value,1);$('bv').textContent=dec(+$('b').value,1);
+  const g=+$('ph').value;$('phv').textContent=`${g}° = ${dec(g/180,3)}π`;
+  const[p,q]=RAT[+$('rt').value];$('thi').innerHTML=T.thi.replaceAll('%p',p).replaceAll('%q',q);}
+function table(){
+  $('tb').innerHTML=rows.map((r,i)=>{const e=100*((r[1]/r[0])/(r[2]/r[3])-1),tol=100*(1/(r[6]*r[0])+1/(r[7]*r[1]))+0.2;return`<tr style="color:${Math.abs(e)<=tol?'#ffffff':'#ff8a8a'}"><td>${i+1}</td><td>${dec(r[0],r[4])}</td><td>${dec(r[1],r[5])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${dec(r[2]/r[3],4)}</td><td>${dec(r[1]/r[0],4)}</td><td>${dec(e,2)}</td></tr>`;}).join('');
+  const bd=rows.map((r,i)=>`${i+1}: nu_x = ${r[0]} Hz, nu_y = ${r[1]} Hz, n_x = ${r[2]}, n_y = ${r[3]}`).join('\n');
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(`A = ${$('a').value} div, B = ${$('b').value} div\n${bd}\n\n${T.com}:\n`);}
+
+function loop(now){
+  const dt=Math.max(0,Math.min((now-last)/1000,0.05));last=now;
+  if(run){
+    for(const k of['x','y']){const g=gen[k];g.d+=-g.d*dt/TC+SIG*Math.sqrt(2*dt/TC)*gauss();g.nu=dial(k)*g.cal*(1+g.d);g.ph+=g.nu*dt;}
+    M.el+=dt;if(M.el>=M.tau){const g=gen[M.ch],ne=g.ph-g.nu*(M.el-M.tau),f=(Math.floor(ne)-Math.floor(M.n0))/M.tau,nd=M.tau<1?0:M.tau>1?1:0;
+      M.last[M.ch]=[f,nd,M.tau];$('mv').textContent=`${M.ch.toUpperCase()}: ${dec(f,nd)} Hz`;showLast();M.n0=ne;M.el-=M.tau;}
+    thu=(thu+dt/4)%1;}
+  else for(const k of['x','y'])gen[k].nu=dial(k)*gen[k].cal*(1+gen[k].d);
+  mode==='lab'?drawLab():drawTh();requestAnimationFrame(loop);}
+
+function dom(k){const[lo,hi]=D[+$('d'+k).value],s=$('c'+k);s.min=lo;s.max=hi;s.value=Math.min(hi,Math.max(lo,+s.value));info();}
+$('dx').onchange=()=>dom('x');$('dy').onchange=()=>dom('y');
+['cx','fx','cy','fy','a','b','ph','rt'].forEach(id=>$(id).oninput=info);
+for(const k of['x','y']){const inv=()=>{M.last[k]=null;showLast();if(M.ch===k)meterReset();};['c'+k,'f'+k].forEach(id=>$(id).addEventListener('input',inv));$('d'+k).addEventListener('change',inv);}  // a frequency reading is valid only while its generator is not touched
+$('mc').onchange=$('mt').onchange=meterReset;
+$('md').onchange=()=>{mode=$('md').value;$('lab').style.display=mode==='lab'?'contents':'none';$('th').style.display=mode==='th'?'block':'none';};
+$('go').textContent=T.stop;$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};
+$('rec').onclick=()=>{const nx=Math.round(+$('nx').value),ny=Math.round(+$('ny').value),L=M.last;
+  if(!L.x||!L.y){$('msg').textContent=T.need;return;}if(!(nx>=1&&ny>=1)){$('msg').textContent=T.nint;return;}if(rows.length>=10){$('msg').textContent=T.full;return;}
+  rows.push([L.x[0],L.y[0],nx,ny,L.x[1],L.y[1],L.x[2],L.y[2]]);$('msg').textContent='';table();};
+$('clr').onclick=()=>{rows=[];$('msg').textContent='';table();};
+size();dom('x');dom('y');meterReset();showLast();table();requestAnimationFrame(loop);
+}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

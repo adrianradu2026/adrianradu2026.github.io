@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirometría óptica: el pirómetro de filamento evanescente (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: miras un cuerpo incandescente a través de un pirómetro óptico con filtro rojo y ajustas la corriente del filamento del pirómetro hasta que desaparece sobre el cuerpo; de la curva de calibración obtienes la temperatura de luminancia y, con la emisividad, la temperatura real de un cuerpo negro, del wolframio o del grafito, o la emisividad de un material desconocido.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/optical-pyrometer/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/optical-pyrometer/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/optical-pyrometer/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/optical-pyrometer/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/optical-pyrometer/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pirometría óptica: el pirómetro de filamento evanescente (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: miras un cuerpo incandescente a través de un pirómetro óptico con filtro rojo y ajustas la corriente del filamento del pirómetro hasta que desaparece sobre el cuerpo; de la curva de calibración obtienes la temperatura de luminancia y, con la emisividad, la temperatura real de un cuerpo negro, del wolframio o del grafito, o la emisividad de un material desconocido.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/optical-pyrometer/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/optical-pyrometer/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#tb td:last-child{white-space:normal;text-align:left}#f0{aspect-ratio:1/1;max-width:400px}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#optics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El pirómetro óptico</h1>
+<p>Un cuerpo caliente brilla tanto más cuanto más caliente está. El pirómetro óptico compara la <span class="hl hw">luminancia del cuerpo</span> con la de un <span class="hl hc">filamento calibrado</span>, en una banda estrecha de luz roja: cuando el filamento «desaparece» sobre la imagen, ambos tienen la misma luminancia. A partir de la corriente del filamento hallas la <span class="hl hb">temperatura</span>, sin tocar el cuerpo.</p></header>
+<main>
+<div class="figs">
+<div style="display:flex;gap:12px;align-items:center"><div class="fig" id="f0" style="flex:1"><canvas id="c0"></canvas></div><div class="fig" id="f1" style="flex:1.3"><canvas id="c1"></canvas></div></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="ob">Cuerpo observado</label><select id="ob"><option value="bb">horno (cuerpo negro)</option><option value="w">cinta de wolframio</option><option value="gr">barra de grafito</option><option value="un">material desconocido (con termopar)</option></select></div><div><label for="ts">Temperatura fijada</label><select id="ts"><option value="1100">1100 K</option><option value="1200">1200 K</option><option value="1300">1300 K</option><option value="1400">1400 K</option><option value="1500">1500 K</option><option value="1600" selected>1600 K</option><option value="1700">1700 K</option><option value="1800">1800 K</option><option value="1900">1900 K</option><option value="2000">2000 K</option><option value="2100">2100 K</option><option value="2200">2200 K</option><option value="2300">2300 K</option><option value="2400">2400 K</option><option value="2500">2500 K</option></select></div></div>
+<p class="er" id="tcv"></p>
+<div><label for="if">Corriente del filamento del pirómetro</label><input id="if" type="range" min="250" max="600" step="0.1"></div>
+<div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div>
+<div class="meter" id="iv"></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cz"> Ampliar la curva de calibración en torno a la corriente actual</label>
+<p class="er">Ajusta la corriente hasta que el arco del filamento no se distinga del fondo (ni más brillante ni más oscuro). Lee la corriente, busca en la curva de calibración la temperatura de luminancia T_b y regístrala.</p>
+<div class="row"><div><label for="tbi">T_b de la curva de calibración (K)</label><input id="tbi" type="number" step="5"></div><button id="rec" style="align-self:end">Registrar</button></div>
+<button id="clr">Vaciar tabla</button>
+<p class="er" id="msg"></p><p class="er" id="fitr"></p>
+<table><thead><tr><th>#</th><th>I (mA)</th><th>T<sub>b</sub> (K)</th><th>T (K)</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>El pirómetro es un anteojo que forma la imagen del cuerpo caliente en el plano de un filamento de wolframio, alimentado a través de un reóstato y un miliamperímetro. El ocular tiene un filtro rojo que deja pasar solo la luz de una banda estrecha en torno a 650 nm. El pirómetro se ha calibrado con un cuerpo negro: para cada corriente del filamento se conoce la temperatura del cuerpo negro sobre el que el filamento «desaparece» (la curva de calibración). Los cuerpos estudiados son un horno con una abertura pequeña (cuerpo negro), una cinta de wolframio, una barra de grafito y un material desconocido cuya temperatura se mide también con un termopar.</p><p>Qué simula la aplicación: la luminancia en el rojo del cuerpo, calculada con la ley de Planck para la temperatura fijada y la emisividad del material, y la luminancia del filamento, dada por la curva de calibración, con el contraste que vería el ojo. La emisividad del material desconocido y el error del termopar son aleatorios. La igualación, la lectura en la curva de calibración y la corrección de emisividad las hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>La luminancia espectral de un cuerpo negro a la temperatura T viene dada por la ley de Planck; en el rojo y por debajo de 3000 K puede usarse la aproximación de Wien: L<sub>λ</sub> ∝ λ⁻⁵exp(−c₂/λT), con c₂ = hc/k = 1,4388·10⁻² m·K. Un cuerpo real tiene una luminancia ε veces menor, donde ε < 1 es su emisividad a esa longitud de onda.</p><p>La temperatura de luminancia T<sub>b</sub> es la temperatura de un cuerpo negro que tendría la misma luminancia en λ que el cuerpo estudiado; es lo que mide el pirómetro. De εexp(−c₂/λT) = exp(−c₂/λT<sub>b</sub>) se deduce 1/T = 1/T<sub>b</sub> + (λ/c₂)·ln ε. Para un cuerpo negro T = T<sub>b</sub>; para cualquier otro cuerpo T > T<sub>b</sub>, tanto más cuanto menor es ε.</p><p>Si se conoce la temperatura real (por ejemplo, con un termopar), la misma relación da la emisividad: ε = exp[(c₂/λ)(1/T − 1/T<sub>b</sub>)].</p></details>
+<details><summary>Procedimiento</summary><p>Elige el cuerpo y la temperatura. Mirando por el pirómetro, aumenta la corriente del filamento hasta que el arco sea más brillante que el fondo y luego redúcela despacio hasta que deje de verse; repite acercándote desde ambos sentidos. Lee la corriente, lee en la curva de calibración la temperatura de luminancia y registra. Haz medidas a 5–8 temperaturas para cada cuerpo.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para el cuerpo negro, T<sub>b</sub> es la propia temperatura. Para el wolframio (ε ≈ 0,43 a 650 nm) y el grafito (ε ≈ 0,88) se calcula la temperatura real con la fórmula de corrección. La gráfica de T frente a T<sub>b</sub> muestra lo grande que es la corrección a distintas temperaturas. Para el material desconocido se calcula ε a partir de la temperatura del termopar y de T<sub>b</sub>, y se promedia.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Para el cuerpo negro, las temperaturas leídas deben coincidir con las fijadas; para los demás cuerpos, las temperaturas corregidas deben volver al valor fijado. La corrección crece con la temperatura y al disminuir la emisividad: a 2000 K, para el wolframio, supera los 100 K. La incertidumbre principal procede de apreciar la desaparición del filamento (el ojo distingue diferencias de luminancia de unos pocos por ciento) y de la emisividad supuesta.</p><p>La pirometría óptica mide temperaturas que los termopares no soportan: en metalurgia, en hornos de vidrio y cerámica, en filamentos y llamas; la misma idea está en la base de los termómetros infrarrojos y de las cámaras termográficas.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: pirómetro óptico", "eye": "campo del pirómetro (filtro rojo, 650 nm)", "cal": "curva de calibración del pirómetro", "xp": "T_b (K)", "yp": "T (K)", "tc": "El termopar indica", "need": "Introduce la temperatura de luminancia leída en la curva de calibración.", "mis": "el filamento no desaparecía", "cr": "lectura errónea en la curva"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const C2=1.4388e-2,LAM=650e-9,OBJ={bb:1,w:0.43,gr:0.88,un:0.3+0.5*Math.random()},TC=1+0.004*gauss();    // emissivities at 650 nm; thermocouple calibration
+let If=300,hold=0,rows=[],last=performance.now();
+const Tf=I=>900+1600*Math.pow(Math.max(0,(I-250)/350),0.85),If_of=T=>250+350*Math.pow(Math.max(0,(T-900)/1600),1/0.85);   // pyrometer filament calibration
+const Tt=()=>+$('ts').value,eps=()=>OBJ[$('ob').value],Tb=()=>1/(1/Tt()-LAM/C2*Math.log(eps()));      // true and brightness temperature of the object
+const B=t=>Math.exp(-C2/(LAM*t));
+function view(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,R=W/2-8,bo=B(Tb()),bf=B(Tf(If)),k=Math.min(1,0.72*Math.pow(bf/bo,2.2)),lev=q=>`rgb(${Math.round(255*q)},${Math.round(40*q)},${Math.round(20*q)})`;cx.clearRect(0,0,W,H);
+  cx.save();cx.beginPath();cx.arc(W/2,H/2,R,0,TAU);cx.clip();cx.fillStyle='#050101';cx.fillRect(0,0,W,H);const on=Tt()>=900;cx.fillStyle=on?lev(0.72):'#120303';cx.fillRect(W*0.1,H*0.3,W*0.8,H*0.4);
+  cx.strokeStyle=If>255?lev(k):'#2a0a0a';cx.lineWidth=W*0.025;cx.beginPath();cx.moveTo(W*0.1,H*0.85);cx.quadraticCurveTo(W*0.5,H*0.05,W*0.9,H*0.85);cx.stroke();cx.restore();
+  cx.strokeStyle='#7a2e62';cx.lineWidth=4;cx.beginPath();cx.arc(W/2,H/2,R,0,TAU);cx.stroke();cx.fillStyle='#f0cfe1';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText(T.eye,6,14);}
+function calib(){const v=CV.c1;if(!v)return;const z=$('cz').checked,I0=z?Math.max(250,Math.round(If)-20):250,I1=z?Math.min(600,Math.round(If)+20):600,T0=z?Math.floor((Tf(I0)-20)/10)*10:800,T1=z?Math.ceil((Tf(I1)+20)/10)*10:2600,gi=z?2:10,gt=z?10:50;
+  const{X,Y}=axes(v,I0,I1,T0,T1,'I (mA)','T_b (K)'),cx=v.x;cx.strokeStyle='rgba(122,46,98,.55)';cx.lineWidth=0.5;for(let I=Math.ceil(I0/gi)*gi;I<=I1;I+=gi){cx.beginPath();cx.moveTo(X(I),Y(T0));cx.lineTo(X(I),Y(T1));cx.stroke();}for(let t=Math.ceil(T0/gt)*gt;t<=T1;t+=gt){cx.beginPath();cx.moveTo(X(I0),Y(t));cx.lineTo(X(I1),Y(t));cx.stroke();}
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();for(let I=I0;I<=I1+1e-9;I+=(I1-I0)/200){I===I0?cx.moveTo(X(I),Y(Tf(I))):cx.lineTo(X(I),Y(Tf(I)));}cx.stroke();
+  cx.fillStyle='#f0cfe1';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='right';cx.fillText(T.cal,v.W-16,28);}
+const num=id=>parseFloat(($(id).value||'').replace(',','.'));
+function corr(tb,e){return 1/(1/tb+LAM/C2*Math.log(e));}
+function plot(){const v=CV.c2;if(!v)return;const R=rows.filter(r=>r.ob===$('ob').value&&r.ok);if(!R.length){axes(v,1000,2500,1000,2500,T.xp,'T (K)');$('fitr').textContent='';return;}
+  const xs=R.map(r=>r.tb),ys=R.map(r=>r.tc);const lo=Math.min(...xs,...ys)-100,hi=Math.max(...xs,...ys)+100;const{X,Y}=axes(v,lo,hi,lo,hi,T.xp,T.yp),cx=v.x;cx.strokeStyle='rgba(255,255,255,.3)';cx.beginPath();cx.moveTo(X(lo),Y(lo));cx.lineTo(X(hi),Y(hi));cx.stroke();
+  cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});
+  if($('ob').value==='un'){const e=R.map(r=>Math.exp(C2/LAM*(1/r.tc-1/r.tb)));const m=e.reduce((a,b)=>a+b)/e.length;$('fitr').innerHTML=`ε<sub>650</sub> = exp[(c₂/λ)(1/T − 1/T<sub>b</sub>)] = <b>${dec(m,3)}</b>`;}
+  else $('fitr').innerHTML=`T = [1/T<sub>b</sub> + (λ/c₂)·ln ε]⁻¹, ε = ${dec(eps(),2)}`;}
+function table(){$('tb').innerHTML=rows.filter(r=>r.ob===$('ob').value).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.I,1)}</td><td>${dec(r.tb,0)}</td><td>${dec(r.tc,0)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+r.why}</td></tr>`).join('');plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.ob}, I = ${r.I.toFixed(1)} mA, Tb = ${r.tb} K, T = ${Math.round(r.tc)} K`).join('\n'));}
+$('rec').onclick=()=>{const tb=num('tbi');if(!isFinite(tb)){$('msg').textContent=T.need;return;}$('msg').textContent='';const bo=B(Tb()),bf=B(Tf(If)),why=[];
+  if(Math.abs(bf/bo-1)>0.06)why.push(T.mis);if(Math.abs(tb-Tf(If))>12)why.push(T.cr);
+  const tc=$('ob').value==='un'?Math.round(Tt()*TC):corr(tb,eps());rows.push({ob:$('ob').value,I:If,tb,tc,ok:!why.length,why:why.join(', ')});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.ob!==$('ob').value);table();};
+$('if').oninput=()=>{If=+$('if').value;draw();if($('cz').checked)calib();};$('cz').onchange=calib;['ob','ts'].forEach(i=>$(i).onchange=()=>{$('tcv').textContent=$('ob').value==='un'?`${T.tc}: ${Math.round(Tt()*TC)} K`:'';table();draw();});
+for(const[id,d]of[['bm',-1],['bp',1],['fm',-0.1],['fp',0.1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}
+function draw(){view();$('iv').textContent=`I = ${dec(If,1)} mA`;}
+window.redraw=()=>{draw();calib();plot();};
+function loop(now){const D=Math.min((now-last)/1000,0.05);last=now;if(hold){If=Math.max(250,Math.min(600,If+hold*40*D));$('if').value=If;draw();if($('cz').checked)calib();}requestAnimationFrame(loop);}
+$('if').value=If;$('ob').onchange();calib();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

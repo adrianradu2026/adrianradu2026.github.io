@@ -1,0 +1,17 @@
+// Quiz questions for the quantum well app (English).
+const HB=1.054571817e-34,M0=9.1093837015e-31,EV=1.602176634e-19,
+ EINF=(n,L,m)=>(n*Math.PI*HB/(L*1e-9))**2/(2*m*M0)/EV*1000;   // infinite well, meV
+const QUIZ=[
+ {q:"You widen the well (larger L), keeping the barriers and the mass. The energies of the bound states…",o:["decrease", "increase", "do not change"],a:0,
+  e:"The confinement becomes weaker: in an infinitely deep well E<sub>n</sub> = n²π²ħ²/(2m*L²), so the levels go down as 1/L², and in a finite well approximately so. A wider well can also hold more bound states."},
+ {q:"In a symmetric well, the transition between the ground level 1 and level 3 has the matrix element ⟨1|x|3⟩ = 0 because…",o:["states 1 and 3 have the same parity, so the integral of x ψ<sub>1</sub>ψ<sub>3</sub> vanishes", "level 3 lies above the barriers, so it is not a bound state of the well", "the energy difference between levels 1 and 3 is too large for a photon"],a:0,
+  e:"In a symmetric well the states are alternately even (n odd) and odd (n even). The integrand x ψ<sub>1</sub>ψ<sub>3</sub> is odd, so ⟨1|x|3⟩ = 0: the transition is forbidden in the dipole approximation (selection rule)."},
+ {q:"Predict, then check: you increase the effective mass in the well (m*<sub>w</sub>), keeping the shape of the well. The levels…",o:["go down", "go up", "do not change"],a:0,
+  e:"The kinetic energy for a given curvature of ψ is ħ²k²/(2m*): a heavier particle has a smaller zero-point energy, so all the levels go down and come closer to each other."},
+ {q:"Predict, then check with the preset Parabolic and a wide well, L = 30 nm: the spacing between consecutive levels is…",o:["almost the same (equally spaced levels)", "growing with n, as in a rectangular well", "decreasing with n"],a:0,
+  e:"A parabolic potential is a harmonic oscillator: E<sub>n</sub> = ħω(n − 1/2), with equal spacing ħω. Only the highest levels, close to the top of the barriers, deviate, because there the well is no longer parabolic."},
+ {make(){return{q:"Measure in the app: preset Rectangular, L = 15 nm, m* = 0.067 m<sub>0</sub> everywhere, V<sub>L</sub> = V<sub>R</sub> = 300 meV. What is the ground-state energy E<sub>1</sub>?",a:17.75,u:"meV",tol:0.01,e:`Read it in the table, row n = 1: E<sub>1</sub> ≈ 17.75 meV (accepted within 1%). In an infinitely deep well of the same width it would be ${qf(EINF(1,15,0.067))} meV: the wave function penetrates into the barriers, so the well is effectively wider.`};}},
+ {q:"Measure in the app, with the same well (rectangular, L = 15 nm, 0.067 m<sub>0</sub>, 300 meV barriers): what is the wavelength λ of the photon absorbed in the transition 1 → 2?",a:23.6,u:"µm",tol:0.01,e:"Read it in the column λ, row n = 2: about 23.6 µm (accepted within 1%), in the far infrared; such intersubband transitions are used in quantum-well infrared photodetectors."},
+ {make(){const L=qr(5,30),m=[0.067,0.092,0.1,0.2,0.5,1][qr(0,5)],n=qr(1,4),a=EINF(n,L,m);return{q:`Calculate: in an infinitely deep well of width L = ${L} nm, an electron with effective mass m* = ${m} m<sub>0</sub>. What is the energy of level n = ${n}, in meV?`,a,u:"meV",tol:0.01,e:`E<sub>n</sub> = n²π²ħ²/(2m*L²) = ${qf(a)} meV. A finite well gives a lower value, because ψ penetrates into the barriers.`};}},
+ {make(){const d=qr(20,400),a=1239.84/d;return{q:`Calculate: the transition between two levels separated by ΔE = ${d} meV absorbs a photon of which wavelength, in µm? (hc = 1239.84 eV·nm)`,a,u:"µm",tol:0.01,e:`λ = hc/ΔE = 1239.84 eV·nm / ${d} meV = ${qf(a)} µm.`};}}
+];

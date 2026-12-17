@@ -1,0 +1,16 @@
+// Întrebările quizului pentru laboratorul oscilații amortizate și forțate (română).
+const MS=0.05,TP=(m,k)=>2*Math.PI*Math.sqrt((m+MS/3)/k);   // spring mass 50 g
+const QUIZ=[
+ {q:"La o amortizare vâscoasă, decrementul logaritmic Λ = ln(A<sub>n</sub>/A<sub>n+1</sub>)…",o:["este același pentru orice pereche de maxime succesive", "crește de la o oscilație la următoarea", "este zero, deoarece perioada nu se schimbă"],a:0,
+  e:"Amplitudinea scade ca A<sub>0</sub>e<sup>−δt</sup>, deci raportul a două maxime succesive este mereu e<sup>δT₁</sup>: Λ = δT<sub>1</sub> este constant, iar ln A(t) este o dreaptă cu panta −δ."},
+ {q:"În regimul permanent al oscilațiilor forțate, la rezonanță deplasarea rămâne în urma vibratorului cu…",o:["90°", "0°", "180°"],a:0,
+  e:"tg φ = 2δΩ/(ω<sub>0</sub>² − Ω²) este infinită pentru Ω = ω<sub>0</sub>, deci φ = 90°: forța este atunci în fază cu viteza, iar vibratorul transferă energie cu eficiență maximă."},
+ {q:"Prezice, apoi verifică: ce mediu de amortizare dă cea mai ascuțită și mai înaltă curbă de rezonanță?",o:["aerul", "apa cu paleta mare", "glicerina"],a:0,
+  e:"Lărgimea rezonanței este Δω ≈ 2δ, iar Q = ω<sub>0</sub>/(2δ): amortizarea cea mai slabă (aerul) dă cel mai mare Q, un vârf foarte îngust și înalt (până la opritori); în glicerină oscilatorul este aproape critic amortizat și rezonanța aproape dispare."},
+ {q:"Prezice, apoi verifică: același resort și același mediu, dar un corp mai greu. Coeficientul de amortizare δ = b/(2m)…",o:["scade, deci oscilațiile se sting mai încet", "crește, deci oscilațiile se sting mai repede", "rămâne același, fiindcă b nu s-a schimbat"],a:0,
+  e:"Coeficientul de frecare b depinde doar de lichid și de paletă, nu de masă; δ = b/(2m<sub>ef</sub>) scade deci când masa crește, iar amplitudinea scade mai încet."},
+ {make(){const a=TP(0.2,20);return{q:`Măsoară în aplicație: resort mediu (20 N/m), m = 200 g, aer, oscilații libere. Cât este perioada oscilațiilor?`,a,u:"s",tol:0.03,e:`T ≈ 2π√((m + m<sub>s</sub>/3)/k) = 2π√(0,2167/20) ≈ ${qf(a,3)} s, cu o treime din masa de 50 g a resortului (se acceptă 3%; constanta resortului poate diferi de valoarea nominală cu până la 2%). Măsoară mai multe perioade deodată.`};}},
+ {make(){const a=1/TP(0.3,40);return{q:`Măsoară în aplicație: resort rigid (40 N/m), m = 300 g, aer, oscilații forțate. La ce frecvență a vibratorului amplitudinea este maximă?`,a,u:"Hz",tol:0.03,e:`În aer amortizarea este mică, deci f<sub>r</sub> ≈ f<sub>0</sub> = (1/2π)√(k/(m + m<sub>s</sub>/3)) ≈ ${qf(a,3)} Hz (se acceptă 3%). Așteaptă regimul permanent la fiecare frecvență, cu pași mici în jurul vârfului.`};}},
+ {make(){const A1=qr(40,90)/10,r=1+qr(5,60)/100,A2=Math.round(A1/r*100)/100,L=Math.log(A1/A2),a=Math.PI/L;return{q:`Calculează: două maxime succesive ale unei oscilații amortizate au amplitudinile ${qf(A1,3)} cm și ${qf(A2,3)} cm. Cât este factorul de calitate Q ≈ π/Λ?`,a,u:"",tol:0.02,e:`Λ = ln(A<sub>1</sub>/A<sub>2</sub>) = ${qf(L,3)}, Q ≈ π/Λ = ${qf(a,3)}.`};}},
+ {make(){const s=qr(100,400)/100,a=4*Math.PI**2/s;return{q:`Calculează: pentru un resort, graficul lui T² în funcție de masa corpului m este o dreaptă cu panta ${qf(s,3)} s²/kg. Cât este constanta resortului?`,a,u:"N/m",tol:0.01,e:`T² = (4π²/k)(m + m<sub>s</sub>/3), deci k = 4π²/pantă = ${qf(a)} N/m.`};}}
+];

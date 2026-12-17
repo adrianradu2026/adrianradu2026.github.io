@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relațiile lui Fresnel și polarizarea prin reflexie și refracție (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: un fascicul laser polarizat cade pe fața plană a unui semicilindru de sticlă așezat pe o masă rotitoare; măsori intensitatea reflectată și transmisă în funcție de unghiul de incidență, pentru polarizările s și p, găsești unghiul Brewster și determini indicele de refracție.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/fresnel-equations/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/fresnel-equations/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/fresnel-equations/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/fresnel-equations/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/fresnel-equations/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Relațiile lui Fresnel și polarizarea prin reflexie și refracție (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: un fascicul laser polarizat cade pe fața plană a unui semicilindru de sticlă așezat pe o masă rotitoare; măsori intensitatea reflectată și transmisă în funcție de unghiul de incidență, pentru polarizările s și p, găsești unghiul Brewster și determini indicele de refracție.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/fresnel-equations/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/fresnel-equations/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/4}#f2{aspect-ratio:16/9}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Relațiile lui Fresnel</h1>
+<p>La suprafața unei sticle, o parte din lumină se reflectă și o parte trece mai departe, în proporții date de <span class="hl hw">relațiile lui Fresnel</span>, diferite pentru cele două polarizări. Pentru polarizarea p, reflexia dispare la <span class="hl hc">unghiul Brewster</span>, cu tg i<sub>B</sub> = n. Rotești masa, măsori intensitățile și afli <span class="hl hb">indicele de refracție</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="mt">Materialul</label><select id="mt"><option value="cr">sticlă crown</option><option value="fl">sticlă flint</option><option value="pm">plexiglas</option><option value="un">material necunoscut</option></select></div><div><label for="md">Se măsoară</label><select id="md"><option value="r">fasciculul reflectat</option><option value="t">fasciculul transmis</option></select></div></div>
+<div><label for="po">Polarizarea fasciculului incident</label><select id="po"><option value="s">s (perpendiculară pe planul de incidență)</option><option value="p">p (în planul de incidență)</option><option value="u">nepolarizat</option></select></div>
+<div class="row"><button id="i0">Măsoară I₀ (fascicul direct)</button><div class="meter" id="i0v">I₀ = ?</div></div>
+<div><label for="an">Rotirea mesei</label><input id="an" type="range" min="0" max="88" step="0.1"></div>
+<div class="row"><button id="bm">◀◀</button><button id="fm">◀ fin</button><button id="fp">fin ▶</button><button id="bp">▶▶</button></div>
+<div class="meter" id="iv"></div>
+<p class="er">Măsoară întâi intensitatea fasciculului direct. Apoi rotește masa, citește unghiul pe cadran (indicatorul arată unghiul de incidență, cu o mică eroare de zero) și înregistrează. Fă câte o serie pentru s și pentru p, din 5 în 5°, mai des lângă unghiul Brewster.</p>
+<div class="row"><div><label for="ai">Unghiul citit i (°)</label><input id="ai" type="number" step="0.5"></div><button id="rec" style="align-self:end">Înregistrează</button></div>
+<div class="row"><div><label for="ni">n estimat (pentru curbele teoretice)</label><input id="ni" type="number" step="0.01" min="1"></div><button id="clr" style="align-self:end">Golește</button></div>
+<p class="er" id="msg"></p><p class="er" id="fitr"></p>
+<div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>i (°)</th><th>I (µA)</th><th>I/I₀</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Un laser cu polarizare reglabilă (s, p sau nepolarizat, cu o lamă depolarizantă) trimite fasciculul spre centrul unei mese rotitoare gradate. Pe masă se află un semicilindru de sticlă, cu fața plană în centru: fasciculul transmis iese prin fața cilindrică perpendicular pe ea, deci fără o a doua refracție. Un fotodetector pe un braț mobil urmărește fasciculul reflectat sau pe cel transmis. Un microampermetru măsoară fotocurentul.</p><p>Ce simulează aplicația: intensitățile reflectată și transmisă date de relațiile lui Fresnel, pentru orice unghi, cu zgomot și un mic fond; cadranul mesei are o eroare de zero aleatoare de până la ±0,8°, iar materialul necunoscut are indice aleator. Citirea unghiului, alegerea punctelor și prelucrarea le face studentul.</p></details>
+<details><summary>Teoria</summary><p>Condițiile de continuitate ale câmpurilor electric și magnetic la suprafața de separare dau coeficienții de reflexie pentru amplitudine: r<sub>s</sub> = (cos i − n cos r)/(cos i + n cos r) pentru câmpul perpendicular pe planul de incidență și r<sub>p</sub> = (n cos i − cos r)/(n cos i + cos r) pentru câmpul din planul de incidență, cu sin i = n sin r. Reflectanțele sunt R = r², iar transmitanțele T = 1 − R (fără absorbție).</p><p>La incidență normală, R = ((n − 1)/(n + 1))², circa 4% pentru sticlă. R<sub>s</sub> crește monoton spre 1 la incidență razantă, în timp ce R<sub>p</sub> scade întâi la zero, la unghiul Brewster i<sub>B</sub>, pentru care raza reflectată și cea refractată sunt perpendiculare: i<sub>B</sub> + r = 90°, de unde tg i<sub>B</sub> = n.</p><p>Lumina nepolarizată reflectată la unghiul Brewster este de aceea complet polarizată s, iar lumina transmisă devine parțial polarizată p; mai multe plăci suprapuse cresc gradul de polarizare al luminii transmise.</p></details>
+<details><summary>Modul de lucru</summary><p>Măsori întâi I₀, fasciculul direct. Pentru fiecare polarizare rotești masa din 5 în 5° de la 5° la 85°, citești unghiul pe cadran și înregistrezi; în jurul minimului pentru polarizarea p iei puncte din grad în grad. Repeți pentru fasciculul transmis și pentru alte materiale.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Se calculează R = I/I₀ (sau T) și se reprezintă în funcție de unghi. Din minimul lui R<sub>p</sub> se găsește i<sub>B</sub> și n = tg i<sub>B</sub>. Introducând n estimat, aplicația trasează curbele teoretice pentru s, p și lumina nepolarizată; n se ajustează până când curbele trec prin puncte. Valoarea la incidență mică verifică relația R = ((n − 1)/(n + 1))².</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Indicii obținuți din unghiul Brewster și din ajustarea curbelor trebuie să coincidă între ei și cu valorile tabelate. Eroarea de zero a cadranului deplasează unghiul Brewster; ea se poate elimina măsurând de ambele părți ale normalei. Minimul lui R<sub>p</sub> este larg (curba este aproape plată lângă i<sub>B</sub>), de aceea punctele trebuie luate des, iar poziția lui se estimează din simetria curbei.</p><p>Reflexia la unghiul Brewster este folosită la ferestrele tuburilor laser (fără pierderi pentru polarizarea p), la ochelarii polarizați care elimină reflexiile de pe apă și drumuri și la straturile antireflex.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: relațiile lui Fresnel", "scene": "masa goniometrului (vedere de sus)", "pol": "polarizare", "dial": "cadranul mesei (unghiul de incidență)", "curves": "Curbe teoretice pentru", "unp": "nepolarizat", "need": "Introdu unghiul citit pe cadran.", "needi0": "Măsoară întâi I₀."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const MAT={cr:1.517,fl:1.620,pm:1.491,un:1.45+0.3*Math.random()},I0=150*(1+0.1*Math.random()),A0=(Math.random()-0.5)*1.6;   // incident photocurrent (µA), dial offset of the normal (deg)
+let ang=20,hold=0,rows=[],i0m=null,last=performance.now(),tq=0,cur=0;
+const n=()=>MAT[$('mt').value],rad=a=>a*Math.PI/180,inc=()=>ang-A0;
+function fres(i){const ci=Math.cos(rad(i)),si=Math.sin(rad(i)),st=si/n(),ct=Math.sqrt(1-st*st),rs=(ci-n()*ct)/(ci+n()*ct),rp=(n()*ci-ct)/(n()*ci+ct);return{Rs:rs*rs,Rp:rp*rp,t:Math.asin(st)*180/Math.PI};}
+function frac(i){const f=fres(i),p=$('po').value,R=p==='s'?f.Rs:p==='p'?f.Rp:(f.Rs+f.Rp)/2;return $('md').value==='r'?R:1-R;}
+function meas(){return I0*frac(Math.abs(inc()))*(1+0.004*gauss())+0.3+0.05*gauss();}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=[W/2,H*0.5],R=H*0.3,L=H*0.46,i=inc(),f=fres(Math.abs(i)),r=Math.sign(i)*f.t,rf=$('md').value==='r',P=(a,d)=>[c[0]+d*Math.sin(rad(a)),c[1]-d*Math.cos(rad(a))];cx.clearRect(0,0,W,H);
+  cx.fillStyle='rgba(158,197,232,.28)';cx.strokeStyle='#9ec5e8';cx.lineWidth=1.5;cx.beginPath();for(let a=i-90;a<=i+90.01;a+=3){const q=P(a,R);a===i-90?cx.moveTo(...q):cx.lineTo(...q);}cx.closePath();cx.fill();cx.stroke();
+  cx.setLineDash([4,4]);cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(...P(i,R*1.15));cx.lineTo(...P(180+i,R*1.15));cx.stroke();cx.setLineDash([]);
+  const ray=(a0,d0,a1,d1,al,w)=>{cx.strokeStyle=`rgba(255,80,80,${al})`;cx.lineWidth=w;cx.beginPath();cx.moveTo(...P(a0,d0));cx.lineTo(...P(a1,d1));cx.stroke();};
+  ray(180,L,0,0,1,4);const Rf=frac(Math.abs(i))*(rf?1:0),Rr=fres(Math.abs(i)),p=$('po').value,Rv=p==='s'?Rr.Rs:p==='p'?Rr.Rp:(Rr.Rs+Rr.Rp)/2;
+  ray(0,0,180+2*i,L,0.15+0.85*Math.min(1,Rv*3),3);ray(0,0,i-r,R*1.35,0.2+0.8*(1-Rv),3);
+  cx.fillStyle='#c0392b';const lp=P(180,L);cx.fillRect(lp[0]-9,lp[1]-4,18,26);cx.fillStyle='#5c2149';cx.strokeStyle='#ff8ccf';const dp=rf?P(180+2*i,L*0.95):P(i-r,R*1.4);cx.beginPath();cx.arc(dp[0],dp[1],10,0,TAU);cx.fill();cx.stroke();
+  cx.fillStyle='#f0cfe1';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText(T.scene,8,16);cx.fillText(`${T.pol}: ${$('po').value}`,8,34);}
+function dial(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,ppd=W/40,X=a=>W/2+(a-ang)*ppd,y0=H*0.35;cx.clearRect(0,0,W,H);cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,H*0.55);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='center';
+  for(let a=Math.floor(ang-21);a<=ang+21;a++){const xx=X(a);cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(a%10===0?H*0.3:a%5===0?H*0.2:H*0.12));cx.stroke();if(a%10===0)cx.fillText(a,xx,y0+H*0.45);}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-8,y0-12);cx.lineTo(W/2+8,y0-12);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,H*0.3);cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.fillText(T.dial,6,H*0.15);}
+function plot(){const v=CV.c2;if(!v)return;const R=rows.filter(r=>r.m===$('mt').value+$('md').value&&r.ok),rf=$('md').value==='r';const{X,Y}=axes(v,0,90,0,rf?1:1,'i (°)',rf?'R = I/I₀':'T = I/I₀'),cx=v.x;
+  const nn=parseFloat(($('ni').value||'').replace(',','.'));if(nn>1){const save=MAT.tmp;for(const[p,c]of[['s','#ffd166'],['p','#9ec5e8'],['u','#f0cfe1']]){cx.strokeStyle=c;cx.lineWidth=1.2;cx.beginPath();for(let a=0;a<=89.5;a+=0.5){const ci=Math.cos(rad(a)),st=Math.sin(rad(a))/nn,ct=Math.sqrt(1-st*st),rs=((ci-nn*ct)/(ci+nn*ct))**2,rp=((nn*ci-ct)/(nn*ci+ct))**2,q=p==='s'?rs:p==='p'?rp:(rs+rp)/2,y=rf?q:1-q;a?cx.lineTo(X(a),Y(y)):cx.moveTo(X(a),Y(y));}cx.stroke();}
+    $('fitr').innerHTML=`${T.curves} n = ${dec(nn,3)}: s <span style="color:#ffd166">—</span>, p <span style="color:#9ec5e8">—</span>, ${T.unp} <span style="color:#f0cfe1">—</span>; i<sub>B</sub> = arctg n = ${dec(Math.atan(nn)*180/Math.PI,1)}°`;}else $('fitr').textContent='';
+  const col={s:'#ffd166',p:'#9ec5e8',u:'#ff4fb0'};R.forEach(r=>{cx.fillStyle=col[r.p];cx.beginPath();cx.arc(X(r.a),Y(r.I/r.I0),4,0,TAU);cx.fill();});}
+function table(){$('tb').innerHTML=rows.filter(r=>r.m===$('mt').value+$('md').value).map((r,i)=>`<tr><td>${i+1}</td><td>${r.p}</td><td>${dec(r.a,1)}</td><td>${dec(r.I,2)}</td><td>${dec(r.I/r.I0,4)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗'}</td></tr>`).join('');plot();
+  mail(`I0 = ${i0m?i0m.toFixed(2):'-'} uA\n`+rows.map((r,i)=>`${i+1}: ${r.m}, ${r.p}, dial = ${r.a}, I = ${r.I.toFixed(2)} uA`).join('\n'));}
+$('i0').onclick=()=>{i0m=I0*(1+0.003*gauss());$('i0v').textContent=`I₀ = ${dec(i0m,1)} µA`;};
+$('rec').onclick=()=>{const a=parseFloat(($('ai').value||'').replace(',','.'));if(!isFinite(a)||!i0m){$('msg').textContent=i0m?T.need:T.needi0;return;}$('msg').textContent='';
+  rows.push({m:$('mt').value+$('md').value,p:$('po').value,a,I:cur,I0:i0m,ok:Math.abs(a-ang)<=0.6});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.m!==$('mt').value+$('md').value);table();};
+$('an').oninput=()=>{ang=+$('an').value;cur=meas();draw();};$('ni').oninput=plot;['mt','md','po'].forEach(i=>$(i).onchange=()=>{cur=meas();table();draw();});
+for(const[id,d]of[['bm',-1],['bp',1],['fm',-0.1],['fp',0.1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}
+function draw(){scene();dial();$('iv').textContent=`I = ${dec(cur,2)} µA`;}
+window.redraw=()=>{draw();plot();};
+function loop(now){const D=Math.min((now-last)/1000,0.05);last=now;if(hold){ang=Math.max(0,Math.min(88,ang+hold*10*D));$('an').value=ang;scene();dial();}tq+=D;if(tq>0.3){tq=0;cur=meas();$('iv').textContent=`I = ${dec(cur,2)} µA`;}requestAnimationFrame(loop);}
+$('an').value=ang;cur=meas();table();draw();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El experimento de Millikan: la carga eléctrica elemental (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: sigue al microscopio una gota de aceite cargada, entre las placas de un condensador; cronometra su caída libre y su ascenso en un campo eléctrico, calcula su carga y, con muchas gotas, halla la carga elemental.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/millikan/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/millikan/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/millikan/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/millikan/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/millikan/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El experimento de Millikan: la carga eléctrica elemental (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: sigue al microscopio una gota de aceite cargada, entre las placas de un condensador; cronometra su caída libre y su ascenso en un campo eléctrico, calcula su carga y, con muchas gotas, halla la carga elemental.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/millikan/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/millikan/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/6}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El experimento de Millikan</h1>
+<p>Una <span class="hl hw">gota de aceite</span> de medio micrómetro de radio cae en el aire con una velocidad constante, tan pequeña que puedes cronometrarla. Si la gota está cargada, un <span class="hl hc">campo eléctrico</span> puede elevarla. De las dos velocidades resulta su carga, y las cargas de muchas gotas resultan ser múltiplos enteros de un mismo valor: la <span class="hl hb">carga elemental</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><button id="sp">Pulverizar una gota</button><button id="io">Ionizar el aire</button></div><div><label for="uu">Tensión del condensador (V)</label><input id="uu" type="range" min="100" max="600" step="1" value="300"></div><div class="row"><div><label for="pp">Placa superior</label><select id="pp"><option value="1">positiva</option><option value="0" selected>sin tensión</option><option value="-1">negativa</option></select></div><div><label for="sx">Velocidad de la simulación</label><select id="sx"><option value="1">×1</option><option value="2" selected>×2</option><option value="4">×4</option></select></div></div><div class="meter" id="sv"></div><div class="row"><button id="sb"></button><button id="sr">Cero</button></div><p class="er">Sin tensión, cronometra la caída de la gota entre las dos marcas amarillas (t↓). Elige después la polaridad que la eleva y cronometra el ascenso entre las mismas marcas (t↑), sin cambiar la tensión. Calcula q y registra. «Ionizar el aire» cambia la carga de la misma gota.</p><div class="row"><div><label for="tf">t↓ (s)</label><input id="tf" type="number" step="0.1"></div><div><label for="tr">t↑ (s)</label><input id="tr" type="number" step="0.1"></div><div><label for="qq">q (10⁻¹⁹ C)</label><input id="qq" type="number" step="0.01"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>U (V)</th><th>t↓ (s)</th><th>t↑ (s)</th><th>q (10⁻¹⁹ C)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos cinco mediciones correctas, busca el mayor valor e para el que todas las cargas sean múltiplos enteros y compruébalo.</p><div class="row"><div><label for="e1">e (10⁻¹⁹ C)</label><input id="e1" type="number" step="0.01"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Dos placas metálicas horizontales, separadas d = 5,00 mm, forman un condensador plano encerrado en un recinto transparente, protegido de las corrientes de aire. Con un pulverizador se introducen entre las placas gotas finas de aceite, que se cargan por fricción al salir de la boquilla. Una lámpara las ilumina lateralmente, y un microscopio con ocular graduado las muestra como puntos brillantes sobre fondo oscuro.</p><p>La escala del ocular tiene divisiones de 0,1 mm; dos marcas, separadas 1,00 mm, delimitan el recorrido que se cronometra. Una fuente ajustable de tensión continua (100–600 V) se conecta a las placas mediante un conmutador de polaridad con posición de cero. Una fuente débil de radiación ionizante puede modificar la carga de la gota observada.</p><p>Qué simula la aplicación: el movimiento de una gota bajo la acción del peso, el empuje, el rozamiento con el aire y la fuerza eléctrica, con el movimiento browniano que perturba ligeramente su camino. El radio de la gota (0,45–0,80 µm), el número de cargas elementales (1–5) y el signo de la carga son aleatorios. No se incluye la corrección de la ley de Stokes para gotas muy pequeñas. El cronometraje, el cálculo de las cargas y la búsqueda de la carga elemental los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>Una esfera pequeña de radio r que se mueve en el aire con velocidad v es frenada por la fuerza de Stokes, 6πηrv, donde η es la viscosidad del aire. Bajo la acción del peso, reducido por el empuje, la gota alcanza casi al instante una velocidad constante v↓, para la cual (4/3)πr³(ρ − ρ<sub>a</sub>)g = 6πηr·v↓. La velocidad de caída da, pues, el radio: r = [9ηv↓/(2(ρ − ρ<sub>a</sub>)g)]<sup>1/2</sup>.</p><p>Si entre las placas se aplica la tensión U, con la polaridad adecuada, la fuerza eléctrica qU/d eleva la gota con velocidad constante v↑: qU/d = (4/3)πr³(ρ − ρ<sub>a</sub>)g + 6πηr·v↑ = 6πηr(v↓ + v↑). Eliminando el radio, la carga de la gota es q = (18πd/U)·[η³v↓/(2(ρ − ρ<sub>a</sub>)g)]<sup>1/2</sup>·(v↓ + v↑).</p><p>Con v↓ = s/t↓ y v↑ = s/t↑, la fórmula queda q = (K/U)·(1/t↓ + 1/t↑)·(1/t↓)<sup>1/2</sup>, donde K = 18πd·s<sup>3/2</sup>·[η³/(2(ρ − ρ<sub>a</sub>)g)]<sup>1/2</sup> depende solo de la instalación. Para d = 5,00 mm, s = 1,00 mm, η = 1,81·10⁻⁵ Pa·s, ρ = 875 kg/m³, ρ<sub>a</sub> = 1,2 kg/m³ y g = 9,81 m/s², K = 5,26·10⁻¹⁵ C·V·s<sup>3/2</sup>.</p><p>Millikan comprobó que las cargas así medidas no toman cualquier valor: todas son múltiplos enteros de una carga e, la misma para cualquier gota y para ambos signos. La carga eléctrica está cuantizada, y e es la carga del electrón.</p></details>
+<details><summary>Procedimiento</summary><p>Pulveriza una gota y déjala caer sin tensión. Pon en marcha el cronómetro cuando pase por la marca superior y detenlo en la marca inferior: ese es t↓. Antes de que la gota salga del campo visual, aplica la tensión con la polaridad que la eleva y cronometra el ascenso entre las mismas marcas: t↑. Si la gota sube demasiado deprisa o no sube, cambia la tensión y vuelve a cronometrar el ascenso.</p><p>Calcula la carga con la fórmula anterior, en unidades de 10⁻¹⁹ C, y registra. La aplicación comprueba si los tiempos corresponden al movimiento real de la gota y si la carga resulta de ellos.</p><p>Repite con al menos diez gotas. Sobre una misma gota puedes hacer varias determinaciones, devolviéndola entre las marcas; ionizando el aire cambias su carga y obtienes un nuevo valor con el mismo radio.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación representa las cargas medidas correctamente, en orden creciente. Si las mediciones son buenas, los puntos se agrupan en escalones. Busca el mayor valor e para el que todas las cargas sean, dentro de los errores, múltiplos enteros: por ejemplo, divide cada carga por la menor y comprueba si los cocientes se acercan a números enteros o a fracciones sencillas.</p><p>Escribe el valor propuesto en el campo de comprobación. La aplicación traza los escalones correspondientes sobre la gráfica, te dice si todas las cargas son múltiplos enteros y te muestra la desviación respecto al valor aceptado. Una estimación mejor de e se obtiene dividiendo cada carga por su número entero y haciendo la media.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>El resultado esencial no es el valor de una carga, sino que todos los valores se sitúan en escalones iguales: no aparece ninguna gota con medio escalón. Las cargas obtenidas sobre una misma gota, antes y después de la ionización, difieren también en un número entero de escalones.</p><p>La dispersión de los valores de un escalón procede del cronometraje: tu tiempo de reacción y el movimiento browniano dan errores de unos pocos por ciento en cada tiempo, y la carga depende de t↓ elevado a 3/2. Las gotas lentas y los recorridos largos dan los mejores resultados. Si solo has medido gotas con cargas grandes, los escalones se confunden y puedes hallar por error 2e o 3e.</p><p>En el experimento real, para gotas tan pequeñas, el aire deja de ser un medio continuo y la ley de Stokes debe corregirse; sin la corrección, la carga elemental resulta unos pocos por ciento demasiado grande. Precisamente esa corrección y el valor de la viscosidad del aire limitaron la precisión de la determinación de Millikan.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: Millikan", "micro": "campo del microscopio (divisiones de 0,1 mm)", "cap": "condensador", "drop": "gota", "nodrop": "Ninguna gota en el campo: pulveriza otra.", "lost": "La gota ha salido del campo visual. Pulveriza otra.", "rank": "mediciones en orden creciente", "need": "Escribe t↓, t↑ y la carga calculada.", "norise": "Con esta tensión la gota no sube: aumenta la tensión o elige otra gota.", "badf": "El tiempo de caída no corresponde a esta gota: cronometra de nuevo, entre las marcas amarillas, sin tensión.", "badr": "El tiempo de ascenso no corresponde a esta gota y a la tensión actual: cronometra de nuevo, sin modificar la tensión.", "badq": "La carga no resulta de los tiempos escritos: revisa la fórmula y las unidades.", "more": "Se necesitan al menos cinco mediciones correctas.", "needr": "Escribe el valor propuesto de e.", "noint": "Con este valor, no todas las cargas medidas son múltiplos enteros (dentro de los errores).", "sub": "Todas las cargas son múltiplos pares o tienen un divisor común: un valor mayor de e se ajusta igual de bien.", "okint": "todas las cargas son múltiplos enteros ✓", "devi": "Desviación respecto al valor aceptado, 1,602·10⁻¹⁹ C", "few": "La gran desviación indica que entre las gotas medidas faltan cargas pequeñas: mide más gotas o ioniza el aire."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const ETA=1.81e-5,DR=873.8,GA=9.81,DP=5e-3,SP=1e-3,QE=1.602176634e-19,KK=18*Math.PI*DP*SP**1.5*Math.sqrt(ETA**3/(2*DR*GA));   // K = 5.26e-15 C·V·s^1.5
+let dp=null,y=0,xh=0,sw=0,run=false,rows=[],id=0,last=performance.now(),eg=NaN;
+const UU=()=>+$('uu').value,pol=()=>+$('pp').value,vg=()=>2*dp.r**2*DR*GA/(9*ETA),vE=()=>dp.n*QE*UU()/(DP*6*Math.PI*ETA*dp.r);
+function spray(){dp={r:(0.45+0.35*Math.random())*1e-6,n:1+Math.floor(Math.random()*5),sg:Math.random()<0.5?-1:1,id:++id};y=0.85;xh=0;$('msg').textContent='';}
+function ionize(){if(!dp)return;let n;do{n=1+Math.floor(Math.random()*5);}while(n===dp.n);dp.n=n;if(Math.random()<0.3)dp.sg=-dp.sg;dp.id=++id;}
+window.demo=()=>{rows=[];for(let k=0;k<12;k++){spray();const U=300+50*(k%5),tf=SP/vg()*(1+0.02*gauss()),ve=dp.n*QE*U/(DP*6*Math.PI*ETA*dp.r),tr=SP/(ve-vg())*(1+0.02*gauss());if(!(tr>2&&tr<60))continue;rows.push({d:dp.id,u:U,tf:+tf.toFixed(1),tr:+tr.toFixed(1),q:+(KK/U*(1/tf+1/tr)*Math.sqrt(1/tf)*1e19).toFixed(2),ok:true,tag:''});}spray();y=0.2;eg=1.6;table();draw();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const cxm=W*0.3,cym=H*0.5,R=H*0.46,mm=R*0.85;
+  cx.save();cx.beginPath();cx.arc(cxm,cym,R,0,TAU);cx.clip();cx.fillStyle='#12040d';cx.fillRect(cxm-R,cym-R,2*R,2*R);cx.strokeStyle='#7a5d70';cx.lineWidth=1;
+  for(let k=-10;k<=10;k++){const yy=cym-k*0.1*mm,big=Math.abs(k)===5;cx.strokeStyle=big?'#ffd166':k%5===0?'#b79aa9':'#5a3f50';cx.lineWidth=big?1.6:1;cx.beginPath();cx.moveTo(cxm-(big?R:k%5===0?R*0.5:R*0.25),yy);cx.lineTo(cxm+(big?R:k%5===0?R*0.5:R*0.25),yy);cx.stroke();}
+  if(dp){const g=cx.createRadialGradient(cxm+xh*mm,cym-y*mm,0,cxm+xh*mm,cym-y*mm,7);g.addColorStop(0,'#fff');g.addColorStop(0.4,'#ffe9a8');g.addColorStop(1,'rgba(255,233,168,0)');cx.fillStyle=g;cx.beginPath();cx.arc(cxm+xh*mm,cym-y*mm,7,0,TAU);cx.fill();}
+  cx.restore();cx.strokeStyle='#9ec5e8';cx.lineWidth=2;cx.beginPath();cx.arc(cxm,cym,R,0,TAU);cx.stroke();cx.lineWidth=1;lab(cx,'s = 1'+T.dec+'00 mm',cxm+R+6,cym+4,'left','#ffd166');lab(cx,T.micro,cxm,H*0.985);
+  // capacitor schematic
+  const x0=W*0.62,x1=W*0.95,yt=H*0.28,yb=H*0.68,p=pol();cx.fillStyle='#f0cfe1';cx.fillRect(x0,yt-5,x1-x0,5);cx.fillRect(x0,yb,x1-x0,5);lab(cx,p>0?'+ + + + +':p<0?'− − − − −':'',(x0+x1)/2,yt-12,'center','#ff8a8a');lab(cx,p>0?'− − − − −':p<0?'+ + + + +':'',(x0+x1)/2,yb+20,'center','#9ec5e8');
+  if(p){cx.strokeStyle='#ffd166';const xa=x0+(x1-x0)*0.2,d=p>0?1:-1,ya=d>0?yt+14:yb-14,yz=d>0?yb-14:yt+14;cx.beginPath();cx.moveTo(xa,ya);cx.lineTo(xa,yz);cx.lineTo(xa-5,yz-8*d);cx.moveTo(xa,yz);cx.lineTo(xa+5,yz-8*d);cx.stroke();lab(cx,'E',xa+12,(yt+yb)/2,'left','#ffd166');}
+  if(dp){cx.fillStyle='#ffe9a8';cx.beginPath();cx.arc((x0+x1)/2,(yt+yb)/2-y*(yb-yt)*0.2,3,0,TAU);cx.fill();}
+  lab(cx,'d = 5'+T.dec+'00 mm',x1,(yt+yb)/2,'right');lab(cx,T.cap,(x0+x1)/2,H*0.1);lab(cx,`U = ${p?dec(UU(),0):'0'} V`,(x0+x1)/2,H*0.86,'center','#ffd166');lab(cx,dp?T.drop+' '+dp.id:T.nodrop,(x0+x1)/2,H*0.94);}
+function plot(){const v=CV.c1;if(!v)return;const cx=v.x,P=rows.filter(r=>r.ok).map(r=>r.q).sort((a,b)=>a-b),xl=T.rank,yl='q (10⁻¹⁹ C)';if(!P.length){axes(v,0,10,0,10,xl,yl);return;}
+  const ym=Math.max(10,...P)+1,{X,Y}=axes(v,0,Math.max(10,P.length+1),0,ym,xl,yl);if(isFinite(eg)&&eg>0.3){cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);for(let k=1;k*eg<ym;k++){cx.beginPath();cx.moveTo(X(0),Y(k*eg));cx.lineTo(X(Math.max(10,P.length+1)),Y(k*eg));cx.stroke();}cx.setLineDash([]);}
+  dots(cx,X,Y,P.map((q,i)=>i+1),P);}
+function table(){$('tb').innerHTML=rows.slice(-40).map((r,i)=>`<tr><td>${r.d}</td><td>${dec(r.u,0)}</td><td>${dec(r.tf,1)}</td><td>${dec(r.tr,1)}</td><td>${dec(r.q,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: drop ${r.d}, U = ${r.u} V, tf = ${r.tf} s, tr = ${r.tr} s, q = ${r.q}e-19 C${r.ok?'':' (x)'}`).join('\n'));}
+$('rec').onclick=()=>{const tf=num('tf'),tr=num('tr'),q=num('qq');if(!dp){$('msg').textContent=T.nodrop;return;}if(!(tf>0)||!(tr>0)||!isFinite(q)){$('msg').textContent=T.need;return;}const U=UU(),v0=vg(),v1=vE()-v0;if(!(v1>0)){$('msg').textContent=T.norise;return;}
+  const okf=near(tf,SP/v0,Math.max(0.3,0.05*SP/v0)),okr=near(tr,SP/v1,Math.max(0.3,0.05*SP/v1)),qc=KK/U*(1/tf+1/tr)*Math.sqrt(1/tf)*1e19,okq=near(q,qc,0.02*qc);$('msg').textContent=!okf?T.badf:!okr?T.badr:!okq?T.badq:'';rows.push({d:dp.id,u:U,tf,tr,q,ok:okf&&okr&&okq,tag:!okf?'t↓':!okr?'t↑':'q'});table();};
+$('clr').onclick=()=>{rows=[];eg=NaN;table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const e=num('e1'),Q=rows.filter(r=>r.ok).map(r=>r.q);if(Q.length<5){$('res').textContent=T.more;return;}if(!(e>0.3)){$('res').textContent=T.needr;return;}eg=e;plot();const ks=Q.map(q=>Math.round(q/e)),good=Q.every((q,i)=>ks[i]>=1&&Math.abs(q/e-ks[i])<=Math.max(0.25,0.08*ks[i])),gcd=(a,b)=>b?gcd(b,a%b):a,g=ks.reduce((a,b)=>gcd(a,b),0);
+  $('res').innerHTML=!good?`<span ${okc(0)}>${T.noint}</span>`:g>1?`<span ${okc(0)}>${T.sub}</span>`:`<span ${okc(1)}>${T.okint}</span> (n = ${[...new Set(ks)].sort((a,b)=>a-b).join(', ')})<br>${T.devi}: <b>${dec((e-1.602)/1.602*100,1)} %</b>`+(Math.abs(e-1.602)>0.3?'<br>'+T.few:'');};
+$('sp').onclick=spray;$('io').onclick=ionize;$('sb').onclick=()=>{run=!run;$('sb').textContent=run?T.stop:T.go;};$('sr').onclick=()=>{sw=0;run=false;$('sb').textContent=T.go;};
+function draw(){$('sv').textContent=`t = ${dec(sw,1)} s`;scene();}
+window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05)*(+$('sx').value);last=now;if(run)sw+=D;
+  if(dp&&D>0){const b=Math.sqrt(2*1.380649e-23*295/(6*Math.PI*ETA*dp.r)*D)*1000;y+=(-vg()+pol()*dp.sg*vE())*D*1000+b*gauss();xh+=b*gauss();if(Math.abs(y)>1.08||Math.abs(xh)>0.9){dp=null;$('msg').textContent=T.lost;}}draw();requestAnimationFrame(loop);})(last);$('sb').textContent=T.go;spray();table();window._t={vg,vE,KK};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

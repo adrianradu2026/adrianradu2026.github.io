@@ -1,0 +1,16 @@
+// Quiz questions for the moments of inertia lab (English).
+const KC=0.0223,IS=1.2e-5,TT=I=>2*Math.PI*Math.sqrt((I+IS)/KC);
+const QUIZ=[
+ {q:"A thin ring and a disc have the same mass and the same outer radius. About their symmetry axis…",o:["the ring has the larger moment of inertia", "the disc has the larger moment of inertia", "they have the same moment of inertia"],a:0,
+  e:"I = Σmr²: in the ring all the mass is at the largest distance R, so I ≈ mR², twice the disc value mR²/2. With the same spring, the ring oscillates with a period √2 times longer."},
+ {q:"The parallel-axis (Steiner) theorem states that, about an axis at distance a from a parallel axis through the center of mass, I = …",o:["I<sub>C</sub> + ma²", "I<sub>C</sub> − ma²", "I<sub>C</sub> + ma"],a:0,
+  e:"Shifting the axis away from the center of mass always increases the moment of inertia, by the mass times the square of the distance between the axes."},
+ {q:"Predict, then check: the rod with two cylinders; you move the cylinders from r = 5 cm to r = 25 cm. The graph T² versus r² is…",o:["a straight line with slope 8π²m/k", "a straight line through the origin", "a parabola"],a:0,
+  e:"I = I<sub>0</sub> + 2mr², so T² = (4π²/k)I<sub>0</sub> + (8π²m/k)r²: a straight line with positive intercept (rod, cylinders’ own moments, holder). Its slope gives k without the catalog value."},
+ {q:"When I<sub>exp</sub> = kT²/(4π²) is computed with the catalog value of k, the deviations from I<sub>theor</sub> are…",o:["about the same few per cent for all the bodies", "random, different in sign and size for each body", "exactly zero, because the period sensor is exact"],a:0,
+  e:"The actual spring constant differs from the catalog value by up to 3%: all experimental moments are shifted by the same factor. The slope of T²(r²) measures k directly and removes this systematic error."},
+ {make(){const a=TT(0.26*0.108**2/2);return{q:`Measure in the app: the disc (m = 260 g, r = 10.80 cm). What is the period of the torsional oscillations?`,a,u:"s",tol:0.04,e:`I = mr²/2 + I<sub>holder</sub> ≈ 1.53 × 10⁻³ kg·m², and with k ≈ 0.0223 N·m/rad, T = 2π√(I/k) ≈ ${qf(a,3)} s (accepted within 4%: the actual spring constant differs by up to 3%). Place the cursors many periods apart.`};}},
+ {make(){const a=TT(0.178*0.36/12+2*0.212*0.04+2*0.212*(0.0001+0.041**2/12));return{q:`Measure in the app: the rod with two cylinders at r = 20 cm. What is the period?`,a,u:"s",tol:0.04,e:`I = I<sub>rod</sub> + 2mr² + 2I<sub>cyl</sub> + I<sub>holder</sub> ≈ 0.0224 kg·m², T ≈ ${qf(a,3)} s (accepted within 4%).`};}},
+ {make(){const m=qr(100,800),R=qr(30,120),a=m/1000*(R/1000)**2/2*1e4;return{q:`Calculate: what is the moment of inertia of a homogeneous disc of mass ${m} g and radius ${R} mm about its symmetry axis, in units of 10⁻⁴ kg·m²?`,a,u:"× 10⁻⁴ kg·m²",tol:0.01,e:`I = mR²/2 = ${qf(a,3)} × 10⁻⁴ kg·m².`};}},
+ {make(){const m=qr(100,300),s=qr(50,200)/10,a=8*Math.PI**2*m/1000/s*1000;return{q:`Calculate: two cylinders of ${m} g each are moved symmetrically on the rod; the line T² versus r² has a slope of ${qf(s,3)} s²/m². What is the spring constant, in 10⁻³ N·m/rad?`,a,u:"× 10⁻³ N·m/rad",tol:0.01,e:`k = 8π²m/slope = ${qf(a,3)} × 10⁻³ N·m/rad.`};}}
+];

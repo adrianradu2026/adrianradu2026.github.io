@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La ley de Moseley por fluorescencia de rayos X (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: la radiación gamma de una fuente de americio excita los átomos de varias muestras, que emiten rayos X característicos; calibra el analizador multicanal, mide la energía de la línea Kα de varios elementos, verifica la ley de Moseley, determina la constante de Rydberg e identifica una muestra desconocida.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/moseley-law/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/moseley-law/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/moseley-law/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/moseley-law/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/moseley-law/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La ley de Moseley por fluorescencia de rayos X (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: la radiación gamma de una fuente de americio excita los átomos de varias muestras, que emiten rayos X característicos; calibra el analizador multicanal, mide la energía de la línea Kα de varios elementos, verifica la ley de Moseley, determina la constante de Rydberg e identifica una muestra desconocida.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/moseley-law/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/moseley-law/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/5.5}#f1{aspect-ratio:16/8}#f2{aspect-ratio:16/6.5}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La ley de Moseley por fluorescencia de rayos X</h1>
+<p>Golpeado por un fotón gamma, un átomo pierde un electrón interno y responde con <span class="hl hw">rayos X característicos</span>, cuya energía depende solo del número atómico. Midiendo con un <span class="hl hc">analizador multicanal</span> la energía de la línea Kα de varios elementos, verificas la <span class="hl hb">ley de Moseley</span> y reconoces un elemento desconocido por su radiación.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="sm">Fuente o muestra</label><select id="sm"><option value="am">²⁴¹Am (calibración)</option><option value="cs">¹³⁷Cs (calibración)</option><option value="fe">hierro</option><option value="cu">cobre</option><option value="zn">cinc</option><option value="zr">circonio</option><option value="mo">molibdeno</option><option value="ag">plata</option><option value="sn">estaño</option><option value="un">muestra desconocida</option></select></div><div><label for="dt">Detector</label><select id="dt"><option value="si">semiconductor (Si)</option><option value="nai">centelleador NaI(Tl)</option></select></div></div><div class="row"><button id="go"></button><button id="cl">Borrar el espectro</button><div><label for="sx">Velocidad</label><select id="sx"><option value="1">×1</option><option value="10" selected>×10</option><option value="50">×50</option></select></div></div><div><label for="cs">Cursor (canal)</label><input id="cs" type="range" min="0" max="1023" step="1" value="300"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><p class="er">Inicia la adquisición y deja que el espectro se acumule hasta que el máximo esté bien definido. Lleva el cursor al vértice del máximo y registra. Empieza por las fuentes de calibración (al menos dos líneas conocidas) y después mide la línea Kα de cada muestra.</p><div id="cw"><div><label for="ce">Energía de la línea de calibración</label><select id="ce"></select></div></div><div class="row"><button id="rec">Registrar el canal</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>muestra</th><th>canal</th><th>E (keV)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos tres elementos, calcula a partir de la recta √E en función de Z la constante de Rydberg y la constante de apantallamiento, y halla Z para la muestra desconocida. Rellena lo que hayas calculado y comprueba.</p><div class="row"><div><label for="rr">R (10⁷ m⁻¹)</label><input id="rr" type="number" step="0.001"></div><div><label for="sg">σ</label><input id="sg" type="number" step="0.01"></div></div><div class="row"><div><label for="zx">Z de la muestra desconocida</label><input id="zx" type="number" step="1"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Una fuente de ²⁴¹Am, colocada en un blindaje de plomo, envía fotones gamma de 59,5 keV sobre la muestra, inclinada unos 45°. Los átomos de la muestra emiten rayos X de fluorescencia, que llegan a un detector situado encima, protegido de la radiación directa de la fuente. Cada fotón detectado produce un impulso eléctrico de amplitud proporcional a su energía.</p><p>El analizador multicanal clasifica los impulsos por amplitud en 1024 canales y construye, con el tiempo, el espectro: el número de impulsos de cada canal. Hay dos detectores disponibles: uno de semiconductor, de buena resolución, y un centelleador NaI(Tl), más sensible pero con máximos mucho más anchos. Para la calibración en energía se usan las líneas conocidas de las fuentes: 13,9 keV, 26,34 keV y 59,54 keV para el ²⁴¹Am y 32,19 keV para el ¹³⁷Cs, colocadas directamente ante el detector. El centelleador no separa las líneas de baja energía del americio, por lo que con él solo se usan las líneas de 59,54 keV y 32,19 keV.</p><p>Qué simula la aplicación: los espectros de las fuentes y de las muestras (las líneas Kα y Kβ, la radiación de la fuente dispersada por la muestra y el fondo), la anchura de los máximos propia de cada detector, la acumulación estadística de los impulsos en el tiempo y una correspondencia canal–energía distinta cada vez que se carga la página. A partir de las líneas de calibración que has registrado, la aplicación calcula la energía de cada máximo. La muestra desconocida se elige al azar. La búsqueda de los máximos y el tratamiento los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>Los electrones de un átomo ocupan capas con energías de enlace bien determinadas: K (n = 1), L (n = 2), M (n = 3). Si un fotón de energía suficiente arranca un electrón de la capa K, la vacante es ocupada por un electrón de una capa superior, y la diferencia de energía se emite como fotón X. La transición L → K da la línea Kα, y la transición M → K la línea Kβ, más débil y de mayor energía.</p><p>El electrón que desciende a la capa K se mueve en el campo del núcleo, apantallado por el electrón que queda en la capa K. Tratando el átomo como hidrogenoide de carga efectiva (Z − σ)e, la energía de la línea Kα es E = hcR·(Z − σ)²·(1/1² − 1/2²) = (3/4)·hcR·(Z − σ)², con σ ≈ 1. Esta es la ley de Moseley: √E crece linealmente con el número atómico Z.</p><p>Representando √E en función de Z se obtiene una recta de pendiente (3hcR/4)<sup>1/2</sup> y cuyo corte con el eje Z es σ. La ley mostró que el lugar de un elemento en el sistema periódico lo fija la carga del núcleo, no la masa atómica, y permitió predecir elementos aún no descubiertos.</p><p>El número de impulsos de un canal fluctúa estadísticamente: para N impulsos, la desviación típica es √N. Por eso un máximo queda mejor definido cuanto más dura la adquisición.</p></details>
+<details><summary>Procedimiento</summary><p>Elige el detector. Coloca la fuente de ²⁴¹Am, inicia la adquisición y, cuando los máximos estén bien definidos, lleva el cursor al vértice de cada uno, elige la energía correspondiente y registra. Haz lo mismo con la fuente de ¹³⁷Cs. Con al menos dos líneas, la aplicación establece la recta de calibración E(canal).</p><p>Coloca las muestras una a una. Para cada una borra el espectro, acumula, lleva el cursor al vértice del máximo más intenso (Kα) y registra; la energía aparece en la tabla. Observa también la línea Kβ y el máximo ancho en torno a 50 keV, producido por los fotones de la fuente dispersados por la muestra.</p><p>Mide del mismo modo la muestra desconocida. Repite después algunas muestras con el otro detector y compara la forma de los espectros.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación representa √E en función de Z y, a partir de tres elementos, la recta de regresión. De la pendiente k (en keV^½) calculas la constante de Rydberg, R = 4k²/(3hc), con hc = 1,2398·10⁻⁹ keV·m, y de la ordenada en el origen la constante de apantallamiento, σ = −ordenada en el origen/pendiente.</p><p>Para la muestra desconocida, la línea de trazos indica el valor medido de √E; el número atómico es Z = σ + √E/k, redondeado al entero más próximo. Escribe los resultados en los campos de comprobación.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Los puntos se sitúan muy cerca de una recta: la energía de la radiación característica la fija la carga del núcleo. Sin embargo, la constante de Rydberg resulta unos pocos por ciento mayor que el valor aceptado, y σ difiere de 1: el modelo hidrogenoide es una aproximación que desprecia las correcciones relativistas (importantes a Z grande) y el hecho de que el apantallamiento no es igual para todos los elementos. Si usas solo los elementos ligeros, el acuerdo es mejor.</p><p>La identificación de la muestra desconocida es segura, porque las energías Kα de elementos vecinos difieren en torno a 1 keV en este intervalo, mucho más que el error de medida. En ello se basa el análisis por fluorescencia de rayos X, usado para aleaciones, pigmentos o muestras ambientales.</p><p>Con el centelleador, las líneas Kα y Kβ se funden en un único máximo ancho, cuyo vértice está desplazado hacia energías algo mayores; con el semiconductor se ven separadas. La resolución del detector limita tanto la precisión de la energía como la posibilidad de distinguir elementos vecinos.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: ley de Moseley", "pb": "blindaje de plomo", "det": "detector", "smp": "muestra:", "mca": "analizador multicanal", "ch": "canal", "chs": "canal", "calr": "patrón", "slope": "pendiente", "icpt": "ordenada en el origen", "more": "Para la recta se necesitan al menos tres elementos distintos, medidos correctamente.", "morec": "Para la calibración en energía se necesitan al menos dos líneas de calibración, medidas correctamente.", "few": "El máximo aún no está lo bastante definido: continúa la adquisición.", "nopk": "El cursor no está en el vértice del máximo buscado (para las muestras: la línea Kα, la más intensa).", "needr": "Escribe al menos un resultado calculado.", "okcalc": "cálculo correcto ✓", "devi": "desviación respecto a R∞ = 1,0974·10⁷ m⁻¹", "badr": "no resulta de la pendiente: R = 4·pendiente²/(3hc)", "bads": "no resulta de la recta: σ = −ordenada en el origen/pendiente", "nou": "Mide primero la línea Kα de la muestra desconocida.", "okz": "identificación correcta ✓", "badz": "no es este elemento: Z = σ + √E/pendiente, redondeado al entero"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const EL={fe:[26,6.40,7.06],cu:[29,8.05,8.91],zn:[30,8.64,9.57],zr:[40,15.75,17.67],mo:[42,17.44,19.61],ag:[47,22.10,24.94],sn:[50,25.19,28.49],ni:[28,7.47,8.26],nb:[41,16.58,18.62],pd:[46,21.12,23.82],cd:[48,23.11,26.10]},   // Z, Kα, Kβ (keV)
+ UNK=['ni','nb','pd','cd'][Math.floor(Math.random()*4)],GN={nai:[0.062+0.006*Math.random(),0.6*(Math.random()-0.5)],si:[0.063+0.004*Math.random(),0.4*(Math.random()-0.5)]},NCH=1024;
+let sp=new Float64Array(NCH),tl=0,run=false,rows=[],last=performance.now(),cal=null,lfit=null;
+const det=()=>$('dt').value,sm=()=>$('sm').value,el=()=>sm()==='un'?UNK:sm(),en=c=>GN[det()][1]+GN[det()][0]*c,fw=E=>det()==='nai'?0.9*Math.sqrt(Math.max(E,1)):0.18+0.012*E,cu=()=>Math.round(+$('cs').value);
+function lines(){const s=sm();if(s==='am')return[[13.9,60],[17.7,70],[20.8,20],[26.34,12],[59.54,180]];if(s==='cs')return[[32.19,150],[36.4,35]];const e=EL[el()];return[[e[1],80],[e[2],14],[51,25,2.5],[59.54,6]];}
+function rate(c){const E=en(c),g=GN[det()][0];let r=0.012+(sm()==='cs'?0.05:0);for(const[e,a,w]of lines()){const s=Math.hypot(fw(e)/2.355,w||0);r+=a*g/(s*2.5066)*Math.exp(-((E-e)**2)/(2*s*s));}return E<1.5?0:r;}
+function pmax(e){const g=GN[det()][0],c0=(e-GN[det()][1])/g,h=fw(e)/g;let b=0,bc=c0;for(let c=c0-h;c<=c0+h;c+=0.25){const r=rate(c);if(r>b){b=r;bc=c;}}return bc;}
+function pois(m){if(m>50)return Math.max(0,Math.round(m+Math.sqrt(m)*gauss()));const L=Math.exp(-m);let k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;}
+function acc(dt){for(let c=0;c<NCH;c++){const m=rate(c)*dt;if(m>0)sp[c]+=pois(m);}tl+=dt;}
+function clearSp(){sp.fill(0);tl=0;}
+function calib(){const P=rows.filter(r=>r.d===det()&&r.k==='cal'&&r.ok);cal=new Set(P.map(r=>r.e)).size>=2?linfit(P.map(r=>r.ch),P.map(r=>r.e)):null;}
+window.demo=()=>{rows=[];const d=det();for(const[s,e]of(d==='nai'?[['am',59.54],['cs',32.19]]:[['am',13.9],['am',59.54],['cs',32.19]])){$('sm').value=s;rows.push({d,k:'cal',e,ch:Math.round(pmax(e)),ok:true});}for(const k of['fe','cu','zn','zr','mo','ag','sn','un']){$('sm').value=k;rows.push({d,k,ch:Math.round(pmax(EL[el()][1])),ok:true});}$('sm').value='mo';clearSp();acc(300);$('cs').value=pmax(17.44);setS();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const xs=W*0.2,ys=H*0.72,direct=sm()==='am'||sm()==='cs';
+  cx.fillStyle='#6f6a78';cx.fillRect(W*0.04,H*0.3,W*0.1,H*0.5);cx.fillStyle='#ffd166';cx.beginPath();cx.arc(W*0.14,H*0.55,5,0,TAU);cx.fill();lab(cx,direct?(sm()==='am'?'²⁴¹Am':'¹³⁷Cs'):'²⁴¹Am',W*0.09,H*0.24);lab(cx,T.pb,W*0.09,H*0.92);
+  cx.fillStyle='#f0cfe1';cx.fillRect(W*0.3,H*0.08,W*0.07,H*0.28);cx.fillStyle='#5c2149';cx.fillRect(W*0.3,H*0.36,W*0.07,H*0.07);lab(cx,T.det,W*0.44,H*0.2,'left');
+  if(direct){cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(W*0.14,H*0.55);cx.lineTo(W*0.33,H*0.44);cx.stroke();cx.setLineDash([]);}
+  else{cx.save();cx.translate(W*0.335,ys);cx.rotate(-0.5);cx.fillStyle='#9ec5e8';cx.fillRect(-W*0.05,-4,W*0.1,8);cx.restore();lab(cx,T.smp+' '+$('sm').selectedOptions[0].textContent,W*0.42,ys+H*0.06,'left','#9ec5e8');cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(W*0.14,H*0.55);cx.lineTo(W*0.33,ys);cx.stroke();cx.strokeStyle='#8de0a6';cx.beginPath();cx.moveTo(W*0.335,ys-4);cx.lineTo(W*0.335,H*0.44);cx.stroke();cx.setLineDash([]);lab(cx,'γ 59'+T.dec+'5 keV',W*0.22,H*0.72,'center','#ffd166');lab(cx,'X',W*0.35,H*0.56,'left','#8de0a6');}
+  cx.strokeStyle='#f0cfe1';cx.strokeRect(W*0.66,H*0.2,W*0.28,H*0.55);lab(cx,T.mca,W*0.8,H*0.33);lab(cx,`t = ${dec(tl,0)} s`,W*0.8,H*0.5,'center','#ffd166');lab(cx,`${T.ch} ${cu()}: N = ${sp[cu()]}`,W*0.8,H*0.65);cx.beginPath();cx.moveTo(W*0.37,H*0.22);cx.lineTo(W*0.66,H*0.22);cx.stroke();}
+function plots(){calib();let v=CV.c1;if(v){const cx=v.x,ym=Math.max(20,...sp)*1.1,{X,Y}=axes(v,0,NCH,0,ym,T.chs,'N');cx.fillStyle='#ff4fb0';const w=Math.max(1,(X(1)-X(0)));for(let c=0;c<NCH;c++)if(sp[c]>0)cx.fillRect(X(c),Y(sp[c]),w,Y(0)-Y(sp[c]));cx.strokeStyle='#ffd166';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(cu()),Y(0));cx.lineTo(X(cu()),Y(ym));cx.stroke();}
+  v=CV.c2;lfit=null;if(v){const cx=v.x,P=cal?rows.filter(r=>r.d===det()&&r.k!=='cal'&&r.k!=='un'&&r.ok):[],{X,Y}=axes(v,20,55,2,5.5,'Z','√E (keV^½)');if(P.length){const xs=P.map(r=>EL[r.k][0]),ys=P.map(r=>Math.sqrt(Math.max(0,cal.a+cal.b*r.ch)));dots(cx,X,Y,xs,ys);
+    const u=rows.filter(r=>r.d===det()&&r.k==='un'&&r.ok).slice(-1)[0];if(u){const yu=Math.sqrt(Math.max(0,cal.a+cal.b*u.ch));cx.strokeStyle='#9ec5e8';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(20),Y(yu));cx.lineTo(X(55),Y(yu));cx.stroke();cx.setLineDash([]);}
+    if(new Set(xs).size>=3){const f=linfit(xs,ys);lfit=f;fitline(cx,X,Y,f,20,55);$('fitr').innerHTML=`${T.slope} = <b>${dec(f.b,5)}${isFinite(f.sb)?' ± '+dec(f.sb,5):''}</b> keV^½; ${T.icpt} = <b>${dec(f.a,3)}${isFinite(f.sa)?' ± '+dec(f.sa,3):''}</b> keV^½`;return;}}$('fitr').innerHTML=cal?T.more:T.morec;}}
+function table(){calib();$('tb').innerHTML=rows.filter(r=>r.d===det()).slice(-30).map((r,i)=>`<tr><td>${r.k==='cal'?T.calr:r.k==='un'?'?':r.k[0].toUpperCase()+r.k[1]+' ('+EL[r.k][0]+')'}</td><td>${r.ch}</td><td>${r.k==='cal'?dec(r.e,2):cal&&r.ok?'<b>'+dec(cal.a+cal.b*r.ch,2)+'</b>':'—'}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plots();
+  mail(rows.map((r,i)=>`${i+1}: ${r.d}, ${r.k}${r.k==='cal'?' '+r.e+' keV':''}, ch = ${r.ch}${r.ok?'':' (x)'}`).join('\n'));}
+function setS(){const s=sm(),c=s==='am'||s==='cs';$('cw').style.display=c?'':'none';if(c)$('ce').innerHTML=(s==='am'?(det()==='nai'?[['59.54','59,54']]:[['13.9','13,9'],['26.34','26,34'],['59.54','59,54']]):[['32.19','32,19']]).map(q=>`<option value="${q[0]}">${q[1].replace(',',T.dec)} keV</option>`).join('');table();scene();}
+$('rec').onclick=()=>{const c=cu(),s=sm(),k=s==='am'||s==='cs'?'cal':s,e=k==='cal'?+$('ce').value:EL[el()][1],p=pmax(e),tol=Math.max(1.5,0.12*fw(e)/GN[det()][0]);if(sp[Math.round(p)]<25){$('msg').textContent=T.few;return;}
+  const ok=near(c,p,tol);$('msg').textContent=ok?'':T.nopk;rows=rows.filter(r=>!(r.d===det()&&r.k===k&&(k!=='cal'||r.e===e)));rows.push({d:det(),k,e,ch:c,ok});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.d!==det());table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const R=num('rr'),s=num('sg'),z=num('zx'),out=[];if(!lfit){$('res').textContent=cal?T.more:T.morec;return;}
+  if(isFinite(R)){const Rs=lfit.b**2*4/3/1.239842e-9/1e7,ok=near(R,Rs,0.01*Rs);out.push(`<span ${okc(ok)}>R: ${ok?T.okcalc+`; ${T.devi}: ${dec((R-1.0974)/1.0974*100,1)} %`:T.badr}</span>`);}
+  if(isFinite(s)){const ss=-lfit.a/lfit.b,ok=near(s,ss,0.03*Math.abs(ss)+0.02);out.push(`<span ${okc(ok)}>σ: ${ok?T.okcalc:T.bads}</span>`);}
+  if(isFinite(z)){const u=rows.filter(r=>r.d===det()&&r.k==='un'&&r.ok).slice(-1)[0];if(!u)out.push(T.nou);else{const ok=z===EL[UNK][0];out.push(`<span ${okc(ok)}>Z: ${ok?T.okz:T.badz}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};$('cl').onclick=()=>{clearSp();plots();};$('sm').onchange=()=>{clearSp();setS();};$('dt').onchange=()=>{clearSp();setS();};$('cs').oninput=plots;holdBtns([['bm',-120],['fm',-6],['fp',6],['bp',120]]);
+window.redraw=()=>{scene();plots();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(run){acc(D*(+$('sx').value));plots();}if(hold){const s=$('cs');s.value=Math.max(0,Math.min(NCH-1,+s.value+hold*D));plots();}scene();requestAnimationFrame(loop);})(last);$('go').textContent=T.go;setS();window._t={pmax,EL,UNK,acc};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

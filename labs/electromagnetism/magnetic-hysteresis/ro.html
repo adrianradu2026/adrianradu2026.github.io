@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histerezisul magnetic al materialelor feromagnetice (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: pe ecranul unui osciloscop în mod X–Y urmărești ciclul de histerezis al unui miez feromagnetic; cu un cursor citești tensiunile proporționale cu H și cu B, calculezi câmpul coercitiv, inducția remanentă și de saturație, permeabilitatea și pierderile pe ciclu pentru mai multe materiale.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Histerezisul magnetic al materialelor feromagnetice (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: pe ecranul unui osciloscop în mod X–Y urmărești ciclul de histerezis al unui miez feromagnetic; cu un cursor citești tensiunile proporționale cu H și cu B, calculezi câmpul coercitiv, inducția remanentă și de saturație, permeabilitatea și pierderile pe ciclu pentru mai multe materiale.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/magnetic-hysteresis/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:10/8}#f0 canvas{touch-action:none;cursor:crosshair}#f1{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#electromagnetism">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Histerezisul magnetic</h1>
+<p>Într-un material <span class="hl hw">feromagnetic</span>, inducția B nu depinde doar de câmpul H, ci și de istoria magnetizării: la un ciclu complet punctul (H, B) descrie o <span class="hl hc">buclă de histerezis</span>. Pe osciloscop citești tensiunile proporționale cu H și B și determini <span class="hl hb">câmpul coercitiv, inducția remanentă</span> și pierderile de energie.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="mt">Miezul</label><select id="mt"><option value="si">tablă silicioasă</option><option value="fe">fier moale</option><option value="st">oțel călit</option><option value="fr">ferită</option><option value="un">material necunoscut</option></select></div><div><label for="im">Amplitudinea curentului</label><select id="im"><option value="0.05">0,05 A</option><option value="0.1">0,1 A</option><option value="0.2" selected>0,2 A</option><option value="0.4">0,4 A</option><option value="0.8">0,8 A</option><option value="1.5">1,5 A</option><option value="2.5">2,5 A</option></select></div></div><div class="row"><div><label for="sx">Sensibilitatea X</label><select id="sx"><option value="0.001">1 mV/div</option><option value="0.002">2 mV/div</option><option value="0.005">5 mV/div</option><option value="0.01">10 mV/div</option><option value="0.02">20 mV/div</option><option value="0.05" selected>50 mV/div</option><option value="0.1">100 mV/div</option><option value="0.2">200 mV/div</option><option value="0.5">500 mV/div</option></select></div><div><label for="sy">Sensibilitatea Y</label><select id="sy"><option value="0.001">1 mV/div</option><option value="0.002">2 mV/div</option><option value="0.005">5 mV/div</option><option value="0.01">10 mV/div</option><option value="0.02">20 mV/div</option><option value="0.05">50 mV/div</option><option value="0.1">100 mV/div</option><option value="0.2">200 mV/div</option><option value="0.5">500 mV/div</option><option value="1">1 V/div</option><option value="2" selected>2 V/div</option></select></div></div><div class="row"><div class="meter" id="rx"></div><div class="meter" id="ry"></div></div><div class="meter" id="ar"></div><p class="er">Mută cursorul (clic sau tragere) în punctele buclei: intersecția cu axa orizontală (U_x → H_c), cu axa verticală (U_y → B_r) și vârful (B_m). Calculează: H = N₁U_x/(R₁l), B = RC·U_y/(N₂S), cu N₁ = N₂ = 500, R₁ = 1 Ω, l = 0,30 m, S = 9 cm², RC = 0,1 s.</p><div class="row"><div><label for="hc">H<sub>c</sub> (A/m)</label><input id="hc" type="number" step="any"></div><div><label for="br">B<sub>r</sub> (T)</label><input id="br" type="number" step="any"></div><div><label for="bm">B<sub>m</sub> (T)</label><input id="bm" type="number" step="any"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>H<sub>m</sub></th><th>H<sub>c</sub></th><th>B<sub>r</sub></th><th>B<sub>m</sub></th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Un miez închis (lungimea medie a liniei de câmp l = 0,30 m, secțiunea S = 9 cm²) are două înfășurări de câte 500 de spire. Primarul este alimentat cu un curent alternativ de amplitudine reglabilă, printr-un rezistor R₁ = 1 Ω: tensiunea pe acesta, U<sub>x</sub> = R₁I, proporțională cu H, se aplică pe axa X a osciloscopului. Tensiunea indusă în secundar este integrată de un circuit RC (RC = 0,1 s); tensiunea de pe condensator, U<sub>y</sub>, proporțională cu B, se aplică pe axa Y.</p><p>Ce simulează aplicația: bucle de histerezis pentru patru materiale tipice și unul cu parametri aleatori, la amplitudinea aleasă a curentului, cu sensibilități reglabile pe cele două axe, un cursor în cruce și aria buclei în V². Alegerea sensibilităților, citirea tensiunilor și conversia în H și B le face studentul.</p></details>
+<details><summary>Teoria</summary><p>Din legea circuitului magnetic, H = N₁I/l = N₁U<sub>x</sub>/(R₁l). Din legea inducției, tensiunea din secundar este N₂S·dB/dt; integratorul dă U<sub>y</sub> = N₂SB/(RC), deci B = RC·U<sub>y</sub>/(N₂S).</p><p>Pornind de la saturație și micșorând H la zero, materialul rămâne cu inducția remanentă B<sub>r</sub>; pentru a o anula trebuie aplicat un câmp invers, câmpul coercitiv H<sub>c</sub>. Materialele magnetic moi (H<sub>c</sub> mic) au bucle înguste, cele dure (H<sub>c</sub> mare) bucle late.</p><p>Aria buclei în planul (H, B) este energia disipată în unitatea de volum la un ciclu: w = ∮H dB. Vârfurile buclelor obținute la amplitudini diferite descriu curba de magnetizare, din care rezultă permeabilitatea relativă μ<sub>r</sub> = B<sub>m</sub>/(μ₀H<sub>m</sub>).</p></details>
+<details><summary>Modul de lucru</summary><p>Alegi materialul și amplitudinea curentului, reglezi sensibilitățile astfel încât bucla să ocupe cât mai mult din ecran și citești cu cursorul cele trei puncte. Repeți pentru toate amplitudinile (bucle din ce în ce mai mari) și pentru celelalte materiale.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Se calculează H<sub>c</sub>, B<sub>r</sub> și B<sub>m</sub> pentru fiecare buclă. Aplicația reprezintă B<sub>m</sub>(H<sub>m</sub>) (curba de magnetizare) și permeabilitatea relativă. Energia pierdută pe ciclu în unitatea de volum este aria buclei (în V²) înmulțită cu N₁/(R₁l)·RC/(N₂S); înmulțită cu volumul Sl și cu frecvența dă puterea pierdută.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Tabla silicioasă și ferita au bucle înguste (H<sub>c</sub> de zeci de A/m), potrivite pentru transformatoare; oțelul călit are H<sub>c</sub> de ordinul a 10³ A/m și remanență mare, potrivit pentru magneți permanenți. Permeabilitatea trece printr-un maxim și scade la saturație. Sensibilitățile prea mici (buclă mică pe ecran) măresc eroarea de citire.</p><p>Pierderile prin histerezis, proporționale cu aria buclei și cu frecvența, sunt una dintre cauzele încălzirii miezurilor de transformator; alegerea materialului este un compromis între inducția de saturație și pierderi.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: histerezisul magnetic", "area": "Aria buclei", "max": "maxim", "need": "Introdu H_c, B_r și B_m (valori pozitive)."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const N1=500,N2=500,LM=0.30,SM=9e-4,R1=1,RC=0.1,MU=4e-7*Math.PI;      // turns, mean path (m), core section (m²), shunt (Ω), integrator time constant (s)
+const MT={si:[1.5,45,90],fe:[1.6,90,170],st:[1.25,1100,850],fr:[0.42,22,45],un:[0.9+0.6*Math.random(),60+500*Math.random(),0]};MT.un[2]=MT.un[1]*(1.1+0.8*Math.random());
+let cx0=0,cy0=0,drag=false,rows=[];
+const mt=()=>MT[$('mt').value],Hm=()=>N1*(+$('im').value)/LM,sx=()=>+$('sx').value,sy=()=>+$('sy').value;
+function br(H,up){const[Bs,Hc,H0]=mt(),hm=Hm(),u=h=>Math.tanh((h+Hc)/H0),tc=Math.tanh(Hc/H0),Bt=Bs*(Math.tanh((hm-Hc)/H0)+tc)/(1+tc),dn=h=>Bt*(2*(u(h)-u(-hm))/(u(hm)-u(-hm))-1);return up?-dn(-H):dn(H);}       // minor loop: tip ±Bt on the magnetization curve, branches monotonic and closed at ±Hm
+function truth(){const hm=Hm();let a=0,b=hm;for(let i=0;i<50;i++){const m=(a+b)/2;br(m,true)<0?a=m:b=m;}return{hc:(a+b)/2,brm:br(0,false),bm:br(hm,true),hm};}
+const ux=H=>H*LM/N1*R1,uy=B=>N2*SM*B/RC;
+function scope(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,dx=W/10,dy=H/8,X=u=>W/2+u/sx()*dx,Y=u=>H/2-u/sy()*dy,hm=Hm();cx.clearRect(0,0,W,H);cx.fillStyle='#06140c';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(120,200,150,.25)';for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*dx,0);cx.lineTo(i*dx,H);cx.stroke();}for(let j=0;j<=8;j++){cx.beginPath();cx.moveTo(0,j*dy);cx.lineTo(W,j*dy);cx.stroke();}
+  cx.strokeStyle='rgba(120,200,150,.7)';cx.beginPath();cx.moveTo(W/2,0);cx.lineTo(W/2,H);cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();cx.strokeStyle='#7dffb0';cx.lineWidth=1.8;cx.beginPath();
+  for(let k=0;k<=1500;k++){const h=-hm+2*hm*k/1500;k?cx.lineTo(X(ux(h)),Y(uy(br(h,true)))):cx.moveTo(X(ux(h)),Y(uy(br(h,true))));}for(let k=1500;k>=0;k--){const h=-hm+2*hm*k/1500;cx.lineTo(X(ux(h)),Y(uy(br(h,false))));}cx.stroke();
+  cx.strokeStyle='#ffd166';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(cx0),0);cx.lineTo(X(cx0),H);cx.moveTo(0,Y(cy0));cx.lineTo(W,Y(cy0));cx.stroke();const fd=q=>q<1?`${Math.round(q*1000)} mV/div`:`${q} V/div`;lab(cx,`X: ${fd(sx())} · Y: ${fd(sy())}`,8,H-8,'left','#7dffb0');
+  const fv=(u,q)=>q<0.1?`${dec(u*1000,q<0.01?2:1)} mV`:`${dec(u,q<1?3:2)} V`;$('rx').textContent=`U_x = ${fv(cx0,sx())}`;$('ry').textContent=`U_y = ${fv(cy0,sy())}`;let ar=0;for(let k=0;k<400;k++){const h=-hm+2*hm*(k+0.5)/400;ar+=(uy(br(h,false))-uy(br(h,true)))*ux(2*hm/400);}$('ar').textContent=`${T.area} = ${sig(ar,3)} V²`;}
+const ev=e=>{const r=$('c0').getBoundingClientRect();cx0=((e.clientX-r.left)/r.width*10-5)*sx();cy0=(4-(e.clientY-r.top)/r.height*8)*sy();scope();};
+$('c0').onpointerdown=e=>{drag=true;$('c0').setPointerCapture(e.pointerId);ev(e);};$('c0').onpointermove=e=>{if(drag)ev(e);};$('c0').onpointerup=()=>{drag=false;};
+function plot(){const v=CV.c1;if(!v)return;const P=rows.filter(r=>r.m===$('mt').value&&r.ok).sort((a,b)=>a.hm-b.hm),cx=v.x;if(!P.length){axes(v,0,1000,0,1.6,'H_m (A/m)','B_m (T)');$('fitr').textContent='';return;}
+  const xs=P.map(r=>r.hm),ys=P.map(r=>r.bm);const{X,Y}=axes(v,0,Math.max(...xs)*1.1,0,Math.max(...ys)*1.15,'H_m (A/m)','B_m (T)');cx.strokeStyle='rgba(255,209,102,.7)';cx.beginPath();cx.moveTo(X(0),Y(0));xs.forEach((q,i)=>cx.lineTo(X(q),Y(ys[i])));cx.stroke();dots(cx,X,Y,xs,ys);
+  const mu=P.map(r=>r.bm/(MU*r.hm));$('fitr').innerHTML=`μ<sub>r</sub> = B<sub>m</sub>/(μ₀H<sub>m</sub>): ${P.map((r,i)=>`${dec(mu[i],0)}`).join('; ')} (${T.max} <b>${dec(Math.max(...mu),0)}</b>)`;}
+function table(){$('tb').innerHTML=rows.filter(r=>r.m===$('mt').value).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.hm,0)}</td><td>${sig(r.hc,3)}</td><td>${sig(r.br,3)}</td><td>${sig(r.bm,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.why}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.m}, Hm = ${r.hm.toFixed(0)}, Hc = ${r.hc}, Br = ${r.br}, Bm = ${r.bm}`).join('\n'));}
+$('rec').onclick=()=>{const hc=num('hc'),b=num('br'),bm=num('bm');if(![hc,b,bm].every(q=>q>0)){$('msg').textContent=T.need;return;}$('msg').textContent='';const t=truth(),why=[];if(Math.abs(hc/t.hc-1)>0.08)why.push('H_c');if(Math.abs(b/t.brm-1)>0.08)why.push('B_r');if(Math.abs(bm/t.bm-1)>0.08)why.push('B_m');rows.push({m:$('mt').value,hm:t.hm,hc,br:b,bm,ok:!why.length,why:why.join(', ')});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.m!==$('mt').value);table();};['mt','im','sx','sy'].forEach(i=>$(i).onchange=()=>{scope();table();});window.redraw=()=>{scope();plot();};table();scope();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

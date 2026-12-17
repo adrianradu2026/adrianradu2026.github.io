@@ -1,0 +1,16 @@
+// Preguntas del cuestionario para el laboratorio del péndulo de torsión (español).
+const W0=2*Math.PI/1.9,DL=I=>0.05+2*I*I,TD=I=>2*Math.PI/Math.sqrt(W0*W0-DL(I)**2);
+const QUIZ=[
+ {q:"El tiempo de relajación τ = 1/δ es el tiempo en que la amplitud de las oscilaciones libres…",o:["se reduce en un factor e ≈ 2,72", "se reduce prácticamente a cero", "se reduce a la mitad"],a:0,
+  e:"A = A<sub>0</sub>e<sup>−δt</sup>, así que tras τ = 1/δ la amplitud es A<sub>0</sub>/e ≈ 0,37A<sub>0</sub>."},
+ {q:"Con amortiguamiento crítico (δ = ω<sub>0</sub>), el péndulo soltado desde una desviación…",o:["vuelve al equilibrio lo más rápido posible, sin sobrepasarlo", "oscila muchas veces, con un periodo muy largo", "nunca vuelve al equilibrio, por mucho que esperes"],a:0,
+  e:"Con δ = ω<sub>0</sub> el movimiento se vuelve aperiódico y el regreso es el más rápido posible sin cruzar el cero; con un amortiguamiento aún mayor (sobreamortiguamiento) el regreso vuelve a ser más lento."},
+ {q:"Predice y luego comprueba: aumentas la corriente de frenado de 0,2 A a 0,6 A. La curva de resonancia…",o:["se hace más baja y más ancha", "se hace más alta y más estrecha", "se desplaza a frecuencias mucho mayores"],a:0,
+  e:"El amortiguamiento crece como δ = δ<sub>0</sub> + cI²; A<sub>max</sub> ≈ A<sub>e</sub>ω<sub>0</sub>/(2δ) disminuye y la anchura Δω ≈ 2δ aumenta. La frecuencia de resonancia √(ω<sub>0</sub>² − 2δ²) baja solo un poco."},
+ {q:"Predice y luego comprueba: excitas el péndulo a una frecuencia muy por encima de la resonancia. El desfase entre el excitador y la rueda tiende a…",o:["180°", "90°", "0°"],a:0,
+  e:"tg φ<sub>0</sub> = 2δΩ/(ω<sub>0</sub>² − Ω²): para Ω ≫ ω<sub>0</sub> el desfase tiende a π, la rueda se mueve en oposición de fase con el excitador, con una amplitud pequeña."},
+ {make(){const a=TD(0.2);return{q:`Mide en la aplicación: corriente de frenado 0,20 A, oscilaciones libres. ¿Cuál es el periodo de las oscilaciones?`,a,u:"s",tol:0.02,e:`T = 2π/√(ω<sub>0</sub>² − δ²) ≈ ${qf(a,3)} s, casi el periodo propio de 1,9 s, porque el amortiguamiento es pequeño (se acepta un 2%: la frecuencia propia del instrumento puede diferir un 1%). Usa la separación media de muchos máximos.`};}},
+ {make(){const a=DL(0.4)*TD(0.4);return{q:`Mide en la aplicación: corriente de frenado 0,40 A, oscilaciones libres. ¿Cuál es el decremento logarítmico Λ = ln(A<sub>n</sub>/A<sub>n+1</sub>)?`,a,u:"",tol:0.06,e:`Λ = δT ≈ ${qf(a,3)} (se acepta un 6%). Obtenlo de la pendiente de ln A frente a t (−δ) multiplicada por el periodo, y no de un solo par de máximos.`};}},
+ {make(){const L=qr(5,80)/100,T=qr(180,200)/100,a=T/L;return{q:`Calcula: el decremento logarítmico es Λ = ${qf(L)} y el periodo T = ${qf(T)} s. ¿Cuál es el tiempo de relajación τ = 1/δ?`,a,u:"s",tol:0.01,e:`δ = Λ/T, así que τ = T/Λ = ${qf(a,3)} s.`};}},
+ {make(){const d=qr(5,60)/100,a=0.5*W0/(2*d);return{q:`Calcula: periodo propio 1,9 s (ω<sub>0</sub> = ${qf(W0,4)} rad/s), amplitud del excitador 0,5 div, coeficiente de amortiguamiento δ = ${qf(d)} s⁻¹. ¿Cuál es la amplitud en resonancia (amortiguamiento pequeño), en divisiones?`,a,u:"div",tol:0.01,e:`A<sub>max</sub> ≈ A<sub>e</sub>ω<sub>0</sub>/(2δ) = Q·A<sub>e</sub> = ${qf(a,3)} div. Por encima de unas 20 div la rueda chocaría con los topes de la escala.`};}}
+];

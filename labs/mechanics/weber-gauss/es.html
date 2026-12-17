@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Determinación del momento de inercia por el método de Weber–Gauss (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: péndulo de torsión de hilo; el momento de inercia de un cuerpo se obtiene de los períodos de oscilación sin y con un sistema adicional de bolas de momento de inercia conocido, sin conocer la constante de torsión del hilo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/weber-gauss/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/weber-gauss/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/weber-gauss/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/weber-gauss/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/weber-gauss/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Determinación del momento de inercia por el método de Weber–Gauss (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: péndulo de torsión de hilo; el momento de inercia de un cuerpo se obtiene de los períodos de oscilación sin y con un sistema adicional de bolas de momento de inercia conocido, sin conocer la constante de torsión del hilo.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/weber-gauss/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/weber-gauss/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/10}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Momento de inercia por el método de Weber–Gauss</h1>
+<p>Un cuerpo cuelga de un <span class="hl hw">hilo de torsión</span> cuya constante elástica se desconoce. Se mide el período de oscilación del cuerpo y después su período junto con dos bolas de <span class="hl hc">momento de inercia conocido</span>; con los dos períodos la constante del hilo se elimina y resulta el <span class="hl hb">momento de inercia</span> del cuerpo.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="bd">Cuerpo estudiado</label><select id="bd"><option value="cv">Cilindro con eje vertical</option><option value="ch">Cilindro con eje horizontal</option><option value="disc">Disco horizontal</option><option value="bx">Paralelepípedo tumbado (arista corta vertical)</option><option value="by">Paralelepípedo de canto (arista media vertical)</option><option value="sph">Esfera</option><option value="none">Sin cuerpo (solo el soporte)</option></select></div>
+<p class="er" id="dims"></p>
+<div><label><input id="bl" type="checkbox"> Sistema adicional: dos bolas en la barra de aluminio</label></div>
+<div><label for="aa">Distancia de cada bola al eje a = <b id="aav"></b> cm</label><input id="aa" type="range" min="5" max="15" step="2.5" value="10"></div>
+<div><label for="a0">Amplitud inicial = <b id="a0v"></b>°</label><input id="a0" type="range" min="5" max="40" step="1" value="15"></div>
+<div class="row"><button id="rel">Girar y soltar</button><button id="go"></button></div>
+<h2>Medida del tiempo</h2>
+<div><label for="tm">Método</label><select id="tm"><option value="g">Fotopuerta con contador electrónico (1 ms)</option><option value="m">Cronómetro manual (0,01 s, reacción del operador)</option></select></div>
+<div class="row"><div><label for="nn">Número de períodos N</label><select id="nn"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></div><div><label for="sp">Velocidad del tiempo</label><select id="sp"><option value="1">×1</option><option value="5">×5</option><option value="20">×20</option></select></div></div>
+<button id="cnt">Iniciar el contador</button>
+<div class="meter" id="mv">—</div>
+<div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar tabla</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Cuerpo</th><th>a (cm)</th><th>N</th><th>t (s)</th><th>T (s)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>Un hilo metálico vertical, sujeto arriba a un soporte fijo, sostiene en su extremo inferior un soporte de sujeción en el que se fija el cuerpo estudiado. En el mismo soporte puede montarse una barra ligera de aluminio, con alojamientos a distancias conocidas del eje, donde se colocan simétricamente dos bolas idénticas. El sistema oscila en un plano horizontal sobre un cuadrante graduado. El tiempo de un número de oscilaciones completas se mide con una fotopuerta y un contador electrónico o, como comparación, con un cronómetro manual.</p><p>Qué simula la aplicación: oscilaciones de torsión lineales con un amortiguamiento muy débil. La constante de torsión del hilo es desconocida (elegida al azar al cargar la página); el soporte de sujeción tiene un momento de inercia pequeño, 2,5·10⁻⁵ kg·m², y el de la barra de aluminio es despreciable. La incertidumbre de la fotopuerta es de unos 0,3 ms, y la del cronómetro manual de unos 0,08 s al ponerlo en marcha y al pararlo.</p></details>
+<details><summary>Teoría</summary><p>Un cuerpo suspendido de un hilo de torsión y girado un ángulo θ es devuelto hacia el equilibrio por el momento −Kθ, donde K es la constante elástica de torsión del hilo. La ecuación J θ″ = −Kθ describe oscilaciones armónicas de período T = 2π√(J/K), independiente de la amplitud. Si K no se conoce, un solo período no basta para hallar J.</p><p>El método de Weber–Gauss usa dos medidas: el período T del cuerpo y el período T<sub>c</sub> del cuerpo junto con un sistema adicional cuyo momento de inercia J<sub>c</sub> puede calcularse. De T² = 4π²J/K y T<sub>c</sub>² = 4π²(J + J<sub>c</sub>)/K, eliminando K, resulta J = J<sub>c</sub>·T²/(T<sub>c</sub>² − T²). Las mismas ecuaciones dan la constante del hilo: K = 4π²J<sub>c</sub>/(T<sub>c</sub>² − T²).</p><p>El sistema adicional está formado por dos bolas de masa m<sub>0</sub> y radio r<sub>0</sub>, con sus centros a la distancia a del eje. Cada bola tiene un momento propio 2m<sub>0</sub>r<sub>0</sub>²/5 respecto al eje por su centro y, por el teorema de Steiner, J<sub>c</sub> = 2m<sub>0</sub>(2r<sub>0</sub>²/5 + a²).</p><p>Valores teóricos para la comparación: cilindro respecto a su eje, J = mr²/2; cilindro respecto a un eje perpendicular al suyo, por su centro, J = m(l²/12 + r²/4); disco respecto a su eje, J = mr²/2; paralelepípedo respecto a un eje paralelo a una arista, por su centro, J = m(p² + q²)/12, donde p y q son las otras dos aristas; esfera, J = 2mr²/5.</p></details>
+<details><summary>Procedimiento</summary><p>Se fija el cuerpo, se gira 10–20° y se suelta; se inicia el contador y se anota el tiempo de N períodos completos. Se repite al menos cinco veces. Después se montan las bolas a la distancia a y se repiten las medidas, también al menos cinco veces. Como comprobación, se repite con las bolas a otra distancia: el resultado para J no debe depender de a.</p><p>Se estudian varios cuerpos y, para el cilindro y el paralelepípedo, varias orientaciones respecto al eje. Por separado, puede medirse el soporte vacío (sin cuerpo) para conocer su contribución.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para cada cuerpo y cada posición de las bolas, la aplicación calcula las medias de los períodos T y T<sub>c</sub>, J = J<sub>c</sub>T²/(T<sub>c</sub>² − T²) y la incertidumbre de J por propagación de las desviaciones estándar de las medias: σ<sub>J</sub>² = (∂J/∂T)²σ<sub>T</sub>² + (∂J/∂T<sub>c</sub>)²σ<sub>Tc</sub>², con ∂J/∂T = 2TT<sub>c</sub>²J<sub>c</sub>/(T<sub>c</sub>² − T²)² y ∂J/∂T<sub>c</sub> = −2T²T<sub>c</sub>J<sub>c</sub>/(T<sub>c</sub>² − T²)². El resultado se compara con el valor teórico J′ calculado a partir de la masa y las dimensiones; se muestra también la constante del hilo K.</p><p>La incertidumbre relativa de J crece cuando T<sub>c</sub> es próximo a T, porque el denominador T<sub>c</sub>² − T² se hace pequeño: las bolas deben tener un momento de inercia comparable al del cuerpo o mayor.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>Los valores de J obtenidos con las bolas a distintas distancias deben coincidir dentro de su incertidumbre, y la constante K debe resultar la misma con todos los pares de medidas: esto valida el método. Comparado con el valor teórico, el J medido resulta algo mayor, en el momento de inercia del soporte de sujeción; la diferencia se nota en los cuerpos con momentos de inercia pequeños y puede comprobarse midiendo el soporte vacío.</p><p>El mismo cilindro tiene momentos de inercia distintos respecto a ejes distintos: la masa es la misma, pero cambia su distribución respecto al eje. El método de Weber–Gauss muestra cómo se elimina una magnitud desconocida (la constante del hilo) con una medida adicional con un patrón, una idea general de la física experimental.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: método de Weber–Gauss", "per": "períodos", "wait": "esperando el paso por el equilibrio…", "norel": "Gira y suelta primero el sistema.", "nocnt": "Mide primero el tiempo de N períodos.", "needpair": "Para calcular J se necesitan mediciones del mismo cuerpo sin bolas y con bolas.", "holder": "solo el soporte de sujeción", "balls": "Bolas", "bn": {"cv": "cilindro vertical", "ch": "cilindro horizontal", "disc": "disco", "bx": "paralelepípedo tumbado", "by": "paralelepípedo de canto", "sph": "esfera", "none": "soporte"}, "rep": "repite ambas medidas para obtener la incertidumbre"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const K=2.0e-3*(1+0.1*(2*Math.random()-1)),JH=2.5e-5,GAM=0.01,M0=0.100,R0=0.010;   // wire constant (unknown), holder inertia, damping, balls
+const BD={cv:{m:1.54,r:0.025,l:0.10,J:o=>o.m*o.r*o.r/2},ch:{m:1.54,r:0.025,l:0.10,J:o=>o.m*(o.l*o.l/12+o.r*o.r/4)},
+  disc:{m:0.80,r:0.070,l:0.0066,J:o=>o.m*o.r*o.r/2},bx:{m:0.95,a:0.10,b:0.05,c:0.025,J:o=>o.m*(o.a*o.a+o.b*o.b)/12},by:{m:0.95,a:0.10,b:0.05,c:0.025,J:o=>o.m*(o.a*o.a+o.c*o.c)/12},
+  sph:{m:1.05,r:0.032,J:o=>0.4*o.m*o.r*o.r},none:{m:0,J:()=>0}};
+let P,th=0,om=0,t=0,run=false,cnt=null,rows=[],last=performance.now(),spd=1;
+const Jc=a=>2*M0*(0.4*R0*R0+a*a);
+function setup(){const b=$('bd').value,o=BD[b],a=+$('aa').value/100,balls=$('bl').checked;
+  P={b,o,a,balls,J:o.J(o)+JH+(balls?Jc(a):0)};P.w2=K/P.J;$('aav').textContent=$('aa').value;$('a0v').textContent=$('a0').value;
+  const d=b==='cv'||b==='ch'?`r = ${dec(o.r*100,2)} cm, l = ${dec(o.l*100,2)} cm`:b==='disc'?`r = ${dec(o.r*100,2)} cm, h = ${dec(o.l*100,2)} cm`:b==='sph'?`r = ${dec(o.r*100,2)} cm`:b==='none'?'':`${dec(o.a*100,1)} × ${dec(o.b*100,1)} × ${dec(o.c*100,1)} cm`;
+  $('dims').innerHTML=(b==='none'?T.holder:`m = ${dec(o.m*1000,0)} g, ${d}`)+`<br>${T.balls}: m<sub>0</sub> = ${M0*1000} g, r<sub>0</sub> = ${dec(R0*100,2)} cm`;
+  th=0;om=0;t=0;run=false;cnt=null;$('mv').textContent='—';$('go').textContent=T.go;draw();}
+function advance(D){const n=Math.ceil(D/0.002),h=D/n;
+  for(let i=0;i<n;i++){const a=th,f=(x,w)=>-P.w2*x-GAM*w;   // linear torsion: exact-enough RK2 on a slow oscillator
+    const k1=f(th,om),th2=th+h/2*om,om2=om+h/2*k1,k2=f(th2,om2);th+=h*om2;om+=h*k2;t+=h;
+    if(cnt&&!cnt.done&&a<0&&th>=0){const tc=t-h*th/(th-a)+(cnt.man?0.08:0.0003)*gauss();if(cnt.t0==null)cnt.t0=tc;else if(++cnt.k>=cnt.N){cnt.t=tc-cnt.t0;cnt.done=true;}}}}
+function show(){$('mv').textContent=!cnt?'—':cnt.done?`t = ${dec(cnt.t,cnt.man?2:3)} s (${cnt.N} ${T.per})`:cnt.t0==null?T.wait:`${cnt.k} / ${cnt.N} ${T.per}…`;}
+function draw(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,s=Math.min(W*0.42/0.17,H*0.42/0.12),xc=W/2,yc=H/2;cx.clearRect(0,0,W,H);
+  // dial under the bar
+  cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';const Rd=Math.min(W,H)*0.46;
+  cx.beginPath();cx.arc(xc,yc,Rd,Math.PI*1.25,Math.PI*1.75);cx.stroke();
+  for(let g=-40;g<=40;g+=5){const a=-Math.PI/2+g*Math.PI/180,r2=g%10?Rd-6:Rd-12;cx.beginPath();cx.moveTo(xc+Rd*Math.cos(a),yc+Rd*Math.sin(a));cx.lineTo(xc+r2*Math.cos(a),yc+r2*Math.sin(a));cx.stroke();if(g%10===0)cx.fillText(dec(g,0),xc+(Rd+12)*Math.cos(a),yc+(Rd+12)*Math.sin(a)+4);}
+  cx.save();cx.translate(xc,yc);cx.rotate(th);
+  cx.fillStyle='#c9c9d6';cx.fillRect(-0.16*s,-0.004*s,0.32*s,0.008*s);   // light aluminium bar for the balls
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-Rd+14);cx.stroke();
+  cx.fillStyle='rgba(255,79,176,.6)';cx.strokeStyle='#ff8ccf';cx.lineWidth=1.5;const o=P.o,b=P.b;
+  if(b==='cv'||b==='disc'||b==='sph'){cx.beginPath();cx.arc(0,0,o.r*s,0,TAU);cx.fill();cx.stroke();}
+  else if(b==='ch'){cx.beginPath();cx.rect(-o.l/2*s,-o.r*s,o.l*s,2*o.r*s);cx.fill();cx.stroke();}
+  else if(b==='bx'){cx.beginPath();cx.rect(-o.a/2*s,-o.b/2*s,o.a*s,o.b*s);cx.fill();cx.stroke();}
+  else if(b==='by'){cx.beginPath();cx.rect(-o.a/2*s,-o.c/2*s,o.a*s,o.c*s);cx.fill();cx.stroke();}
+  if(P.balls)for(const g of[-1,1]){const gr=cx.createRadialGradient(g*P.a*s-3,-3,1,g*P.a*s,0,R0*s);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#9ec5e8');cx.fillStyle=gr;cx.beginPath();cx.arc(g*P.a*s,0,R0*s,0,TAU);cx.fill();}
+  cx.fillStyle='#2a0920';for(let x=5;x<=15;x+=2.5)for(const g of[-1,1]){cx.beginPath();cx.arc(g*x/100*s,0,1.5,0,TAU);cx.fill();}
+  cx.restore();cx.fillStyle='#f0cfe1';cx.beginPath();cx.arc(xc,yc,3,0,TAU);cx.fill();
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`θ = ${dec(th*180/Math.PI,1)}°`,12,22);cx.fillText(`t = ${dec(t,1)} s`,12,40);}
+window.redraw=draw;
+function table(){const R=rows;
+  $('tb').innerHTML=R.map((r,i)=>`<tr><td>${i+1}</td><td>${T.bn[r.b]}</td><td>${r.balls?dec(r.a*100,1):'—'}</td><td>${r.N}</td><td>${dec(r.t,r.man?2:3)}</td><td>${dec(r.T,4)}</td></tr>`).join('');
+  // pair the mean periods without and with balls for each body and ball position
+  const out=[],keys=[...new Set(R.filter(r=>r.balls).map(r=>r.b+'|'+r.a))];
+  for(const k of keys){const[b,a]=k.split('|'),A=R.filter(r=>r.b===b&&!r.balls).map(r=>r.T),C=R.filter(r=>r.b===b&&r.balls&&r.a===+a).map(r=>r.T);if(!A.length)continue;
+    const mean=x=>x.reduce((p,q)=>p+q)/x.length,se=x=>x.length>1?Math.sqrt(x.reduce((p,q)=>p+(q-mean(x))**2,0)/(x.length*(x.length-1))):NaN;
+    const T0=mean(A),T1=mean(C),j=Jc(+a),J=T0*T0/(T1*T1-T0*T0)*j,dJ0=2*T0*T1*T1/(T1*T1-T0*T0)**2*j,dJ1=2*T0*T0*T1/(T1*T1-T0*T0)**2*j,sJ=Math.sqrt((dJ0*se(A))**2+(dJ1*se(C))**2);
+    const o=BD[b],Jt=o.J(o),Kx=4*Math.PI**2*j/(T1*T1-T0*T0);
+    out.push(`<b>${T.bn[b]}</b>, a = ${dec(+a*100,1)} cm: T = ${dec(T0,4)} s, T<sub>c</sub> = ${dec(T1,4)} s, J<sub>c</sub> = ${sig(j*1e4,4)}·10⁻⁴ ⇒ J = <b>${sig(J*1e4,4)}${isFinite(sJ)?' ± '+sig(sJ*1e4,1):''}</b>·10⁻⁴ kg·m²${isFinite(sJ)?'':' ('+T.rep+')'}`+(b==='none'?'':`; J′ = ${sig(Jt*1e4,4)}·10⁻⁴ (${dec(100*(J/Jt-1),1)}%)`)+`; K = ${sig(Kx*1e3,4)}·10⁻³ N·m/rad`);}
+  $('res').innerHTML=out.join('<br>')||(R.length?T.needpair:'');
+  mail(R.map((r,i)=>`${i+1}: ${r.b}, ${r.balls?'balls a = '+(r.a*100).toFixed(1)+' cm':'no balls'}, N = ${r.N}, t = ${r.t.toFixed(3)} s`).join('\n'));}
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){advance(D*spd);draw();show();}requestAnimationFrame(loop);}
+$('bd').onchange=setup;$('bl').onchange=setup;$('aa').oninput=setup;$('a0').oninput=()=>{$('a0v').textContent=$('a0').value;};$('sp').onchange=()=>{spd=+$('sp').value;};
+$('rel').onclick=()=>{th=+$('a0').value*Math.PI/180;om=0;t=0;cnt=null;run=true;$('go').textContent=T.stop;show();};
+$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};
+$('cnt').onclick=()=>{if(!run){$('msg').textContent=T.norel;return;}$('msg').textContent='';cnt={N:+$('nn').value,k:0,t0:null,done:false,man:$('tm').value==='m'};show();};
+$('rec').onclick=()=>{if(!cnt||!cnt.done){$('msg').textContent=T.nocnt;return;}$('msg').textContent='';if(cnt.man)cnt.t=Math.round(cnt.t*100)/100;
+  rows.push({b:P.b,balls:P.balls,a:P.a,N:cnt.N,t:cnt.t,T:cnt.t/cnt.N,man:cnt.man});cnt=null;show();table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();table();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

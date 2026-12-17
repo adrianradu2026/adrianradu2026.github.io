@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anemometría láser basada en el efecto Doppler (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: dos haces láser se cruzan en una celda por la que fluye un líquido con micropartículas; la frecuencia de la señal de luz dispersada, leída en su espectro de Fourier, da la velocidad local del flujo, el perfil de velocidades y la comparación con el caudal.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anemometría láser basada en el efecto Doppler (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: dos haces láser se cruzan en una celda por la que fluye un líquido con micropartículas; la frecuencia de la señal de luz dispersada, leída en su espectro de Fourier, da la velocidad local del flujo, el perfil de velocidades y la comparación con el caudal.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/laser-doppler-anemometry/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/6}#f2{aspect-ratio:16/3.2}#f3{aspect-ratio:16/7;cursor:crosshair}#f4{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Anemometría láser Doppler</h1>
+<p>Dos <span class="hl hw">haces láser</span> se cruzan dentro de una celda por la que fluye agua con micropartículas. Una partícula que atraviesa la zona de cruce dispersa luz modulada con una frecuencia proporcional a su velocidad; esta frecuencia se lee en el <span class="hl hc">espectro de la señal</span> y da la <span class="hl hb">velocidad local del flujo</span>, sin perturbar el fluido.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+<div class="fig" id="f4"><canvas id="c4"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="ls">Láser</label><select id="ls"><option value="hn">He-Ne, 632,8 nm</option><option value="gr">verde, 532 nm</option><option value="vi">violeta, 405 nm</option></select></div><div><label for="bs">Separación entre haces</label><select id="bs"><option value="10">10 mm</option><option value="20" selected>20 mm</option><option value="30">30 mm</option></select></div></div>
+<h2>1. Ángulo entre los haces</h2>
+<div><label for="lp">Distancia lente–pantalla l′ = <b id="lpv"></b> m</label><input id="lp" type="range" min="1.0" max="3.0" step="0.05" value="2.0"></div>
+<div><label for="dd">Distancia D entre los puntos de la pantalla (leída en la regla, mm)</label><input id="dd" type="number" step="0.5" placeholder="mm"></div>
+<p class="er" id="phv"></p>
+<h2>2. Flujo y señal</h2>
+<div><label for="vv">Apertura de la llave = <b id="vvv"></b> %</label><input id="vv" type="range" min="0" max="100" step="1" value="40"></div>
+<p class="er" id="qv"></p>
+<div><label for="yp">Posición del punto de medida en el espesor de la celda y = <b id="ypv"></b> mm</label><input id="yp" type="range" min="-2" max="2" step="0.1" value="0"></div>
+<button id="acq">Adquirir la señal</button>
+<p class="er" id="fcv"></p>
+<div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar tabla</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>λ (nm)</th><th>φ (°)</th><th>Q (mL/min)</th><th>y (mm)</th><th>f<sub>D</sub> (kHz)</th><th>u (mm/s)</th></tr></thead><tbody id="tb"></tbody></table>
+<div><label for="pl">Gráfica</label><select id="pl"><option value="uq">Velocidad en el centro frente a la velocidad media Q/A</option><option value="uy">Perfil de velocidad u(y) (último caudal)</option></select></div>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Montaje experimental</summary><p>El haz de un láser se divide con un divisor de haz (BS) en dos haces paralelos, separados 10–30 mm, que pasan por una lente convergente de 100 mm de distancia focal y se cruzan en su foco, formando entre sí un ángulo 2φ. En ese punto hay una celda de cuarzo, de 4 mm de espesor y 20 mm de anchura, por la que fluye hacia abajo agua con micropartículas (esferas de vidrio plateadas), del recipiente superior al inferior; el caudal se regula con una llave y se lee en un caudalímetro. La celda puede desplazarse con un tornillo micrométrico para que el punto de medida recorra su espesor. La luz dispersada por las partículas, separada de los haces directos con un diafragma, llega a un fotodetector; la señal se muestrea 500 000 veces por segundo, y el ordenador calcula su espectro con la transformada rápida de Fourier.</p><p>Para medir el ángulo se retira la celda y los haces se proyectan sobre una pantalla situada a la distancia l′ de la lente; la distancia D entre los dos puntos se lee en la regla de la pantalla. Qué simula la aplicación: el perfil laminar de velocidad en el espesor de la celda, las partículas que atraviesan al azar la zona de medida (con una pequeña dispersión de velocidades), la señal ruidosa del fotodetector y su espectro; el caudalímetro tiene un error de calibración de hasta ±3%.</p></details>
+<details><summary>Teoría</summary><p>La luz dispersada por una partícula en movimiento tiene su frecuencia desplazada por efecto Doppler. La diferencia de frecuencia entre la luz dispersada de los dos haces, que llegan desde direcciones distintas, es f<sub>D</sub> = 2u sen φ/λ, donde u es la componente de la velocidad de la partícula perpendicular a la bisectriz de los haces, φ la mitad del ángulo entre ellos y λ la longitud de onda. En el fotodetector las dos ondas dispersadas interfieren y producen un batido de frecuencia f<sub>D</sub>, del orden de los kilohercios, fácil de medir aunque la frecuencia de la luz sea del orden de 10<sup>14</sup> Hz.</p><p>El mismo resultado tiene una interpretación sencilla: en la zona de cruce los dos haces forman franjas de interferencia paralelas, separadas d<sub>f</sub> = λ/(2 sen φ). Una partícula que atraviesa las franjas con velocidad u pasa por zonas brillantes con frecuencia u/d<sub>f</sub> y dispersa luz de forma intermitente. El ángulo se obtiene geométricamente: los haces que salen del foco se separan, y en una pantalla a la distancia l = l′ − f del foco los puntos están a la distancia D, luego tg φ = D/(2l).</p><p>Entre dos paredes planas paralelas separadas una distancia h, el flujo laminar tiene el perfil parabólico u(y) = u<sub>max</sub>(1 − 4y²/h²), con velocidad media ū = 2u<sub>max</sub>/3; el caudal es Q = ūA, donde A es el área de la sección. La celda, cinco veces más ancha que gruesa, se aproxima a este caso.</p></details>
+<details><summary>Procedimiento</summary><p>Se eligen el láser y la separación entre los haces. Con la celda retirada, se lee en la regla la distancia D entre los puntos de la pantalla y se introduce; la aplicación calcula el ángulo φ y la interfranja. Se monta la celda, se abre la llave y, con el punto de medida en el centro de la celda (y = 0), se adquiere la señal; se hace clic en el pico principal del espectro y se registra la frecuencia leída. Se repite para al menos cinco aperturas de la llave, anotando el caudal.</p><p>Para el perfil de velocidades, con un caudal fijo, se desplaza el punto de medida en el espesor de la celda, de −2 a +2 mm, y se registra la frecuencia en siete o más posiciones. Puede repetirse con otro láser u otro ángulo: la frecuencia cambia, pero la velocidad obtenida debe ser la misma.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Para cada medida, la velocidad local es u = f<sub>D</sub>λ/(2 sen φ). La incertidumbre relativa de u es la suma de las incertidumbres relativas de la frecuencia (la anchura del pico, del orden del 1–2%) y de sen φ, que proceden de la lectura de D y de la distancia l′. La gráfica de la velocidad en el centro frente a la velocidad media ū = Q/A debe ser una recta de pendiente 1,5. Para el perfil, la aplicación ajusta una parábola u = u<sub>max</sub> − cy²; de ella resultan u<sub>max</sub>, el espesor efectivo h (donde la velocidad se anula) y el caudal calculado, que se compara con la indicación del caudalímetro.</p></details>
+<details><summary>Interpretación, validación y conclusiones</summary><p>La velocidad medida con láseres distintos o con ángulos distintos debe ser la misma: la frecuencia Doppler cambia, pero el cociente f<sub>D</sub>λ/(2 sen φ) no. El perfil parabólico, con velocidad nula en las paredes, confirma el flujo laminar; una desviación constante de unos pocos por ciento entre el caudal calculado a partir del perfil y la indicación del caudalímetro revela el error de calibración de este, porque la anemometría láser no necesita calibración: se basa solo en λ y en la geometría.</p><p>A velocidades muy pequeñas, el pico Doppler se acerca a cero y se confunde con la componente de baja frecuencia de la señal (la envolvente del paso de la partícula); por eso la frecuencia debe ser mucho mayor que el inverso del tiempo de tránsito por la zona de medida. La anemometría láser Doppler mide la velocidad sin contacto, en un volumen de unos 0,01 mm³, y se usa en aerodinámica, en el estudio de los flujos turbulentos y en medicina (flujo sanguíneo).</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: anemometría láser Doppler", "fm": "Caudalímetro", "needD": "Introduce la distancia D entre los puntos de la pantalla.", "fr": "interfranja", "needf": "Adquiere la señal y haz clic en el pico del espectro.", "click": "Haz clic en el pico del espectro para leer la frecuencia.", "laser": "láser", "mir": "espejo", "cell": "celda", "det": "fotodetector", "iris": "diafragma", "screen": "Pantalla", "fromlens": "de la lente (para medir el ángulo)", "amp": "|S(f)|", "sig": "señal del fotodetector", "centre": "centro", "slope": "pendiente", "th": "teórico", "gap": "espesor de la celda"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const LS={hn:[632.8e-9,'#ff5050'],gr:[532e-9,'#5cff7a'],vi:[405e-9,'#9a7bff']},F1=0.100,HG=4e-3,WD=20e-3,A_=HG*WD,FS=500e3,N=4096,QK=1+0.03*(2*Math.random()-1);   // lens focal length, cell gap and width (m), sampling, flowmeter calibration
+let spec=null,sgl=null,fc=null,rows=[],cell={u:0};
+const lam=()=>LS[$('ls').value][0],sep=()=>+$('bs').value/1000,lp=()=>+$('lp').value,phiT=()=>Math.atan(sep()/2/F1),Qr=()=>3*+$('vv').value,yy=()=>+$('yp').value/1000;   // Q in mL/min
+const phiS=()=>{const D=parseFloat(($('dd').value||'').replace(',','.'));return isFinite(D)&&D>0?Math.atan(D/1000/(2*(lp()-F1))):null;};
+function uLocal(){const ub=Qr()*QK*1e-6/60/A_;return Math.max(0,1.5*ub*(1-(2*yy()/HG)**2));}   // laminar profile across the gap
+function info(){$('lpv').textContent=dec(lp(),2);$('vvv').textContent=$('vv').value;$('ypv').textContent=dec(+$('yp').value,1);$('qv').innerHTML=`${T.fm}: Q = <b>${dec(Qr(),0)}</b> mL/min`;
+  const p=phiS();$('phv').innerHTML=p==null?T.needD:`φ = arctg(D/(2(l′ − f))) = <b>${dec(p*180/Math.PI,3)}°</b>, ${T.fr}: d<sub>f</sub> = λ/(2 sin φ) = <b>${dec(lam()/(2*Math.sin(p))*1e6,3)} µm</b>`;drawScheme();drawScreen();}
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
+  for(let len=2;len<=n;len<<=1){const a=-TAU/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const ur=re[i+k],ui=im[i+k],vr=re[i+k+len/2]*cr-im[i+k+len/2]*ci,vi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;
+    re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}}
+function acquire(){const df=lam()/(2*Math.sin(phiT())),u=uLocal(),re=new Float64Array(N),im=new Float64Array(N);sgl=re;
+  if(u>1e-4){const Nf=100e-6/df,nb=4+Math.floor(4*Math.random());for(let b=0;b<nb;b++){const up=u*(1+0.015*gauss()),f=up/df,tb=Nf/f,t0=Math.random()*N/FS,A=0.4+Math.random(),V=0.6+0.3*Math.random();
+    for(let i=0;i<N;i++){const x=(i/FS-t0)/(tb/2);if(Math.abs(x)>3)continue;re[i]+=A*Math.exp(-2*x*x)*(1+V*Math.cos(TAU*f*(i/FS-t0)));}}}
+  for(let i=0;i<N;i++)re[i]+=0.05*gauss();const raw=Array.from(re),m=raw.reduce((a,b)=>a+b)/N;for(let i=0;i<N;i++){re[i]=(raw[i]-m)*(0.5-0.5*Math.cos(TAU*i/(N-1)));im[i]=0;}
+  fft(re,im);spec=[];for(let k=0;k<N/2;k++)spec.push(Math.hypot(re[k],im[k]));sgl=raw;cell.u=u;fc=null;drawSig();}
+function drawScheme(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,yc=H/2,col=LS[$('ls').value][1];cx.clearRect(0,0,W,H);cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';
+  const xL=W*0.05,xB=W*0.22,xM=W*0.22,xLn=W*0.45,xC=W*0.62,xD=W*0.86,dy=Math.max(8,sep()*1000*1.2),yB=yc-dy/2,yM=yc+dy/2;
+  cx.fillStyle='#5c2149';cx.fillRect(xL-24,yB-8,48,16);cx.fillStyle='#f0cfe1';cx.fillText(T.laser,xL,yB-14);
+  cx.strokeStyle=col;cx.lineWidth=1.5;cx.globalAlpha=0.9;cx.beginPath();cx.moveTo(xL+24,yB);cx.lineTo(xLn,yB);cx.lineTo(xC,yc);cx.lineTo(xC+(xC-xLn)*0.25,yc+(yc-yB)*0.25);
+  cx.moveTo(xB,yB);cx.lineTo(xB,yM);cx.lineTo(xLn,yM);cx.lineTo(xC,yc);cx.lineTo(xC+(xC-xLn)*0.25,yc-(yM-yc)*0.25);cx.stroke();cx.globalAlpha=1;
+  cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xB-8,yB-8);cx.lineTo(xB+8,yB+8);cx.moveTo(xB-8,yM-8);cx.lineTo(xB+8,yM+8);cx.stroke();cx.fillStyle='#f0cfe1';cx.fillText('BS',xB-18,yB-8);cx.fillText(T.mir,xB-18,yM+18);
+  cx.beginPath();cx.ellipse(xLn,yc,5,dy*0.9+10,0,0,TAU);cx.stroke();cx.fillText('L₁ (f = 100 mm)',xLn,yc+dy*0.9+24);
+  cx.fillStyle='rgba(158,197,232,.25)';cx.fillRect(xC-14,yc-34,28,68);cx.strokeRect(xC-14,yc-34,28,68);cx.fillStyle='#f0cfe1';cx.fillText(T.cell,xC,yc+50);cx.fillStyle='#9ec5e8';cx.fillText('↑ Q',xC+30,yc-20);
+  cx.fillStyle='#5c2149';cx.fillRect(xD-6,yc-14,12,28);cx.fillStyle='#f0cfe1';cx.fillText(T.det,xD,yc+30);cx.strokeStyle='rgba(255,255,255,.35)';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(xC+14,yc);cx.lineTo(xD-6,yc);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle='#2a0920';cx.fillRect(xC+50,yc-5,8,10);cx.fillStyle='#f0cfe1';cx.fillText(T.iris,xC+54,yc+22);}
+function drawScreen(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,mm=W/620,x0=W/2,y0=H*0.42,D=2*(lp()-F1)*Math.tan(phiT())*1000,col=LS[$('ls').value][1];cx.clearRect(0,0,W,H);
+  cx.fillStyle='#f4eef2';cx.fillRect(10,y0-H*0.3,W-20,H*0.6);for(const s of[-1,1]){const xs=x0+s*D/2*mm,g=cx.createRadialGradient(xs,y0,0,xs,y0,9);g.addColorStop(0,col);g.addColorStop(0.35,col);g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(xs,y0,9,0,TAU);cx.fill();}
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font='10px "Hanken Grotesk",sans-serif';cx.textAlign='center';const yr=y0+H*0.3;
+  for(let m=0;m<=600;m+=5){const x=x0+(m-300)*mm;cx.beginPath();cx.moveTo(x,yr);cx.lineTo(x,yr-(m%50?(m%10?4:7):12));cx.stroke();if(m%50===0)cx.fillText(m,x,yr-14);}
+  cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.font='600 12px "Hanken Grotesk",sans-serif';cx.fillText(`${T.screen}: l′ = ${dec(lp(),2)} m ${T.fromlens}`,12,14);}
+let SM=null;
+function drawSig(){const v=CV.c3;if(!v)return;const fm=Math.min(FS/2,Math.max(20e3,(cell.u>0?3*cell.u/(lam()/(2*Math.sin(phiT()))):20e3)));
+  if(!spec){axes(v,0,fm/1000,0,1,'f (kHz)',T.amp);SM=null;return;}
+  const kmax=Math.floor(fm/(FS/N)),mx=Math.max(...spec.slice(3,kmax)),{X,Y,m}=axes(v,0,fm/1000,0,mx*1.15,'f (kHz)',T.amp);SM={X,m,fm};const cx=v.x;
+  cx.strokeStyle='#ff4fb0';cx.lineWidth=1.3;cx.beginPath();for(let k=0;k<kmax;k++){const x=X(k*FS/N/1000),y=Y(spec[k]);k?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();
+  // short piece of the photodetector signal as an inset
+  const iw=v.W*0.34,ih=v.H*0.32,ix=v.W-m.r-iw-6,iy=m.t+6;cx.fillStyle='rgba(42,9,32,.9)';cx.fillRect(ix,iy,iw,ih);cx.strokeStyle='#7a2e62';cx.strokeRect(ix,iy,iw,ih);
+  const sm=Math.max(...sgl),sn=Math.min(...sgl);cx.strokeStyle='#9ec5e8';cx.lineWidth=0.8;cx.beginPath();for(let i=0;i<N;i+=2){const x=ix+i/N*iw,y=iy+ih-(sgl[i]-sn)/(sm-sn+1e-9)*ih;i?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();
+  cx.fillStyle='#f0cfe1';cx.font='10px "Hanken Grotesk",sans-serif';cx.fillText(`${T.sig}, ${dec(N/FS*1000,1)} ms`,ix+4,iy+ih-4);
+  if(fc!=null){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(fc/1000),m.t);cx.lineTo(X(fc/1000),v.H-m.b);cx.stroke();}
+  $('fcv').innerHTML=fc==null?T.click:`f<sub>D</sub> = <b>${dec(fc/1000,2)} kHz</b>`;}
+function plot(){const v=CV.c4;if(!v)return;const k=$('pl').value,out=[];
+  if(k==='uq'){const R=rows.filter(r=>Math.abs(r.y)<1e-9);if(!R.length){axes(v,0,70,0,100,'ū = Q/A (mm/s)','u (mm/s)');$('fitr').textContent='';return;}
+    const xs=R.map(r=>r.Q*1e-6/60/A_*1000),ys=R.map(r=>r.u*1000);const{X,Y}=axes(v,0,Math.max(...xs)*1.1,0,Math.max(...ys)*1.15,'ū = Q/A (mm/s)','u (mm/s)');const cx=v.x;cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+    if(xs.length>=2&&new Set(xs).size>=2){const f=linfit(xs,ys),x1=Math.max(...xs)*1.1;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();out.push(`u<sub>${T.centre}</sub>/ū = ${T.slope} = <b>${dec(f.b,3)}${isFinite(f.sb)?' ± '+dec(f.sb,3):''}</b> (${T.th}: 1,5)`.replace('1,5',dec(1.5,1)));}}
+  else{const R=rows.filter(r=>Math.abs(r.Q-rows[rows.length-1].Q)<1e-9);if(!R.length){axes(v,-2,2,0,100,'y (mm)','u (mm/s)');$('fitr').textContent='';return;}
+    const xs=R.map(r=>r.y*1000),ys=R.map(r=>r.u*1000);const{X,Y}=axes(v,-2.2,2.2,0,Math.max(...ys)*1.15,'y (mm)','u (mm/s)');const cx=v.x;cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+    if(new Set(xs).size>=3){const f=linfit(xs.map(x=>x*x),ys),h=f.b<0?2*Math.sqrt(-f.a/f.b):NaN;cx.strokeStyle='#ffd166';cx.beginPath();for(let x=-2.2;x<=2.2;x+=0.05){const y=Math.max(0,f.a+f.b*x*x);x>-2.2?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();
+      out.push(`u(y) = u<sub>max</sub>(1 − 4y²/h²): u<sub>max</sub> = <b>${dec(f.a,2)}</b> mm/s, h = <b>${isFinite(h)?dec(h,2):'—'}</b> mm (${T.gap}: 4,00 mm), ū = 2u<sub>max</sub>/3 = ${dec(2*f.a/3,2)} mm/s ⇒ Q = ${dec(2*f.a/3*A_*1e3*60,0)} mL/min`.replace('4,00',dec(4,2)));}}
+  $('fitr').innerHTML=out.join('<br>');}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.lam*1e9,1)}</td><td>${dec(r.phi*180/Math.PI,3)}</td><td>${dec(r.Q,0)}</td><td>${dec(r.y*1000,1)}</td><td>${dec(r.f/1000,2)}</td><td>${dec(r.u*1000,2)}</td></tr>`).join('');
+  mail(rows.map((r,i)=>`${i+1}: lambda = ${(r.lam*1e9).toFixed(1)} nm, phi = ${(r.phi*180/Math.PI).toFixed(3)} deg, Q = ${r.Q} mL/min, y = ${(r.y*1000).toFixed(1)} mm, fD = ${(r.f/1000).toFixed(2)} kHz`).join('\n'));plot();}
+window.redraw=()=>{drawScheme();drawScreen();drawSig();plot();};
+['ls','bs'].forEach(id=>$(id).onchange=()=>{spec=null;info();drawSig();});['lp'].forEach(id=>$(id).oninput=info);['vv','yp'].forEach(id=>$(id).oninput=()=>{spec=null;info();drawSig();});$('dd').oninput=info;$('pl').onchange=plot;
+$('acq').onclick=acquire;
+$('c3').onclick=e=>{if(!SM)return;const b=$('c3').getBoundingClientRect(),x=(e.clientX-b.left-SM.m.l)/(b.width-SM.m.l-SM.m.r);if(x<0||x>1)return;fc=x*SM.fm;drawSig();};
+$('rec').onclick=()=>{const p=phiS();if(p==null){$('msg').textContent=T.needD;return;}if(!spec||fc==null){$('msg').textContent=T.needf;return;}$('msg').textContent='';
+  rows.push({lam:lam(),phi:p,Q:Qr(),y:yy(),f:fc,u:fc*lam()/(2*Math.sin(p))});table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();drawSig();
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

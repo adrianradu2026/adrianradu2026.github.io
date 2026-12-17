@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interferența luminii cu biprisma și oglinzile lui Fresnel (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: biprisma și oglinzile lui Fresnel divizează frontul de undă și produc franje de interferență; distanța dintre sursele virtuale se măsoară prin metoda lentilei în două poziții conjugate, iar din interfranjă se obține lungimea de undă.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/fresnel-interference/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/fresnel-interference/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/fresnel-interference/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/fresnel-interference/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/fresnel-interference/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interferența luminii cu biprisma și oglinzile lui Fresnel (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: biprisma și oglinzile lui Fresnel divizează frontul de undă și produc franje de interferență; distanța dintre sursele virtuale se măsoară prin metoda lentilei în două poziții conjugate, iar din interfranjă se obține lungimea de undă.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/fresnel-interference/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/fresnel-interference/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/5}#f1{aspect-ratio:16/5;touch-action:none;cursor:ew-resize}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Biprisma și oglinzile lui Fresnel</h1>
+<p>O <span class="hl hw">biprismă</span> sau două <span class="hl hw">oglinzi</span> aproape coplanare împart frontul de undă al unei surse în două fascicule care par să vină din două <span class="hl hc">surse virtuale coerente</span>. Interfranja, distanța dintre sursele virtuale, măsurată cu o lentilă, și distanța până la ecran dau <span class="hl hb">lungimea de undă</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="dv">Dispozitivul</label><select id="dv"><option value="bp">Biprisma Fresnel</option><option value="mi">Oglinzile Fresnel</option></select></div><div><label for="ls">Sursa</label><select id="ls"><option value="na">Lampă cu sodiu (fantă), 589,3 nm</option><option value="hn">Laser He-Ne, 632,8 nm</option><option value="g532">Laser verde, 532 nm</option><option value="unk">Sursă necunoscută</option></select></div></div>
+<p class="er" id="lv"></p>
+<div><label for="ag" id="agl"></label><input id="ag" type="range" min="0.3" max="1.5" step="0.1" value="0.5"></div>
+<div class="row"><div><label for="d1">d<sub>1</sub> = <b id="d1v"></b> cm</label><input id="d1" type="range" min="5" max="30" step="1" value="10"></div><div><label for="ll">L = <b id="llv"></b> m</label><input id="ll" type="range" min="0.5" max="2" step="0.05" value="1"></div></div>
+<div class="row"><div><label for="md">Ce se măsoară</label><select id="md"><option value="i">Interfranja i</option><option value="a">Imaginile surselor (lentilă)</option></select></div><div id="lpw" style="display:none"><label for="lp">Poziția lentilei</label><select id="lp" ><option value="0">1</option><option value="1">2</option></select></div></div>
+<div><label for="fw">Câmpul vizibil</label><select id="fw"><option value="1">1 mm</option><option value="2">2 mm</option><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="20">20 mm</option><option value="40">40 mm</option></select></div>
+<p class="er">Trage cursoarele pe franje (n interfranje) sau, cu lentila, pe cele două imagini ale surselor virtuale (n = 1).</p>
+<p class="er" id="cv"></p>
+<div class="row"><div><label for="nf">Numărul de interfranje n</label><input id="nf" type="number" min="1" step="1" value="10"></div><div style="align-self:end"><button id="rec">Înregistrează</button></div></div>
+<button id="clr">Golește tabelul</button>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Mărime</th><th>L (cm)</th><th>Δx (mm)</th><th>n</th><th>i sau a<sub>k</sub> (mm)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="res"></p><p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Pe un banc optic se află, în ordine: sursa (o fantă îngustă luminată de o lampă cu sodiu sau un laser cu fasciculul lărgit), dispozitivul interferențial la distanța d<sub>1</sub> de sursă și un ecran (sau un ocular micrometric) la distanța L de sursă. Biprisma Fresnel este formată din două prisme subțiri identice, lipite la bază, cu unghiul de refringență A sub un grad; oglinzile Fresnel sunt două oglinzi plane care fac între ele un unghi α de câteva minute de arc. Pentru măsurarea distanței dintre sursele virtuale, între dispozitiv și ecran se introduce o lentilă convergentă cu f = 10 cm.</p><p>Ce simulează aplicația: geometria surselor virtuale, zona de suprapunere a celor două fascicule (în afara ei nu există franje), franjele de interferență cu interfranja exactă și imaginile celor două surse virtuale date de lentilă în cele două poziții conjugate. Sursa „necunoscută” are o lungime de undă aleasă aleator între 500 și 680 nm.</p></details>
+<details><summary>Teoria</summary><p>Biprisma deviază fiecare jumătate a fasciculului cu unghiul δ = (n − 1)A spre axă: cele două fascicule par să vină din două surse virtuale S<sub>1</sub> și S<sub>2</sub>, aflate practic în planul sursei, la distanța a = 2d<sub>1</sub>(n − 1)A una de alta. La oglinzile Fresnel, sursele virtuale sunt imaginile sursei în cele două oglinzi; ele sunt la distanța a = 2d<sub>1</sub>α. Fiind imagini ale aceleiași surse, S<sub>1</sub> și S<sub>2</sub> sunt coerente.</p><p>Ca la dispozitivul lui Young, pe un ecran aflat la distanța L de surse apar franje echidistante, cu interfranja i = λL/a, în regiunea în care cele două fascicule se suprapun. Distanța a, foarte mică, nu se poate măsura direct. Se folosește o lentilă convergentă: pentru L &gt; 4f există două poziții ale lentilei în care imaginile surselor virtuale sunt clare pe ecran, cu măririle m și 1/m. Distanțele dintre imagini sunt a<sub>1</sub> = ma și a<sub>2</sub> = a/m, deci a = √(a<sub>1</sub>a<sub>2</sub>), fără a cunoaște f sau m.</p></details>
+<details><summary>Modul de lucru</summary><p>Se alege dispozitivul, unghiul, sursa și distanțele d<sub>1</sub> și L. În modul „interfranja” se trag cursoarele pe două franje luminoase cât mai depărtate din zona de interferență, se numără interfranjele și se înregistrează. Se trece apoi în modul „imaginile surselor”: cu lentila în poziția 1 se trag cursoarele pe cele două imagini și se înregistrează a<sub>1</sub>, apoi la fel în poziția 2 pentru a<sub>2</sub>.</p><p>Se repetă pentru mai multe distanțe L (cu d<sub>1</sub> fix) și pentru cealaltă sursă sau celălalt dispozitiv. Se observă cum lărgimea zonei de interferență și interfranja depind de unghiul dispozitivului.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Pentru fiecare configurație, aplicația calculează media interfranjelor, a = √(a<sub>1</sub>a<sub>2</sub>) și λ = ia/L. Pentru d<sub>1</sub> fix, distanța a nu depinde de L, iar dreapta i(L) are panta λ/a. Incertitudinea relativă a lui λ este Δi/i + (Δa<sub>1</sub>/a<sub>1</sub> + Δa<sub>2</sub>/a<sub>2</sub>)/2 + ΔL/L; cea mai mare contribuție o are de obicei imaginea mică a<sub>2</sub>, care trebuie citită cu câmpul vizibil cel mai îngust.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Lungimea de undă obținută pentru lampa cu sodiu (589,3 nm) sau pentru laserul He-Ne trebuie să coincidă cu valoarea cunoscută în limitele incertitudinii; distanța a măsurată poate fi comparată cu cea calculată din geometrie (2d<sub>1</sub>(n − 1)A, respectiv 2d<sub>1</sub>α). Cu cât unghiul dispozitivului este mai mare, cu atât a este mai mare și franjele mai apropiate, dar zona de interferență mai largă.</p><p>Biprisma și oglinzile Fresnel, ca și dispozitivul lui Young, obțin două surse coerente prin divizarea frontului de undă al unei singure surse: așa se ocolește faptul că două surse independente nu sunt coerente. Metoda lentilei în poziții conjugate este un exemplu de măsurare a unei mărimi foarte mici fără a cunoaște caracteristicile instrumentului.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: biprisma și oglinzile Fresnel", "unk": "λ necunoscută: determin-o!", "bpA": "Unghiul de refringență al prismelor A", "mA": "Unghiul dintre oglinzi α", "bp": "biprismă", "mir": "oglinzi", "scr": "ecran", "fitl": "Din dreapta i = (λ/a)·L", "slope": "panta", "nint": "Numărul de interfranje trebuie să fie un întreg pozitiv.", "dn": {"bp": "biprismă", "mi": "oglinzi"}, "ln": {"na": "Na", "hn": "He-Ne", "g532": "532 nm", "unk": "necunoscută"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const LZ={na:589.3e-9,hn:632.8e-9,g532:532e-9,unk:(500+180*Math.random())*1e-9},NB=1.517,F=0.10;   // biprism glass index, lens focal length (m)
+let c=[0.3,0.7],drag=null,rows=[];
+const dev=()=>$('dv').value,lam=()=>LZ[$('ls').value],d1=()=>+$('d1').value/100,L=()=>+$('ll').value,ang=()=>+$('ag').value*Math.PI/180/(dev()==='bp'?1:60),FW=()=>+$('fw').value;
+const dlt=()=>dev()==='bp'?(NB-1)*ang():2*ang();                  // angular separation of each beam from the axis... deviation
+const aS=()=>2*d1()*(dev()==='bp'?(NB-1)*ang():ang());             // distance between the virtual sources
+function lensPos(){const l=L(),D=Math.sqrt(l*l-4*l*F);return[(l-D)/2,(l+D)/2];}   // conjugate positions from the source
+function rgb(l){l*=1e9;let r=0,g=0,b=0;if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=-(l-510)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=-(l-645)/65;}else r=1;return[Math.max(0,r),Math.max(0,g),b];}
+function info(){const g=$('ag');if(dev()==='bp'){g.min=0.3;g.max=1.5;g.step=0.1;}else{g.min=3;g.max=30;g.step=1;}if(+g.value<+g.min||+g.value>+g.max)g.value=dev()==='bp'?0.5:10;
+  $('agl').innerHTML=(dev()==='bp'?T.bpA:T.mA)+` = <b>${dec(+g.value,dev()==='bp'?1:0)}</b>`+(dev()==='bp'?'°':'′');$('d1v').textContent=$('d1').value;$('llv').textContent=dec(L(),2);
+  $('lv').innerHTML=$('ls').value==='unk'?T.unk:`λ = ${dec(lam()*1e9,1)} nm`;$('lpw').style.display=$('md').value==='a'?'':'none';if(L()<4*F+0.01){$('ll').value=0.5;}draw();}
+function I(x){const l=L(),d2=l-d1(),a=aS(),w=dev()==='bp'?2*d2*(NB-1)*ang():2*d2*ang();if(Math.abs(x)>w/2)return 0;const e=Math.min(1,(w/2-Math.abs(x))/(0.08*w+1e-9));return e*Math.cos(Math.PI*a*x/(lam()*l))**2;}
+function drawScheme(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,yc=H/2,s=W*0.9/L(),xs=W*0.05,xd=xs+d1()*s,xe=xs+L()*s,col=rgb(lam()),cs=`rgb(${col.map(q=>q*255|0)})`;cx.clearRect(0,0,W,H);
+  cx.fillStyle=cs;cx.beginPath();cx.arc(xs,yc,4,0,TAU);cx.fill();cx.font='11px "Hanken Grotesk",sans-serif';cx.fillStyle='#f0cfe1';cx.textAlign='center';cx.fillText('S',xs,yc-10);
+  cx.strokeStyle=cs;cx.globalAlpha=0.35;cx.beginPath();cx.moveTo(xs,yc);cx.lineTo(xd,yc-H*0.3);cx.lineTo(xe,yc+H*0.12);cx.moveTo(xs,yc);cx.lineTo(xd,yc+H*0.3);cx.lineTo(xe,yc-H*0.12);cx.stroke();cx.globalAlpha=1;
+  cx.strokeStyle='#9ec5e8';cx.lineWidth=1.5;if(dev()==='bp'){cx.beginPath();cx.moveTo(xd,yc-H*0.35);cx.lineTo(xd+10,yc);cx.lineTo(xd,yc+H*0.35);cx.closePath();cx.stroke();cx.fillStyle='#f0cfe1';cx.fillText(T.bp,xd,yc+H*0.45);}
+  else{cx.beginPath();cx.moveTo(xd-30,yc-H*0.35);cx.lineTo(xd,yc);cx.lineTo(xd+30,yc-H*0.37);cx.stroke();cx.fillStyle='#f0cfe1';cx.fillText(T.mir,xd,yc+H*0.2);}
+  if($('md').value==='a'){const p=lensPos()[+$('lp').value],xl=xs+p*s;cx.strokeStyle='#ffd166';cx.beginPath();cx.ellipse(xl,yc,4,H*0.33,0,0,TAU);cx.stroke();cx.fillStyle='#ffd166';cx.fillText(`L (f = 10 cm), ${dec(p*100,1)} cm`,xl,yc-H*0.38);}
+  cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xe,yc-H*0.38);cx.lineTo(xe,yc+H*0.38);cx.stroke();cx.fillText(T.scr,xe-12,yc+H*0.46);
+  cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.fillText(`d₁ = ${dec(d1()*100,0)} cm, L = ${dec(L()*100,0)} cm`,8,14);}
+function draw(){drawScheme();const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,fw=FW(),col=rgb(lam()),img=cx.createImageData(Math.ceil(W),1);cx.clearRect(0,0,W,H);
+  let prof;if($('md').value==='i')prof=x=>I(x);else{const p=lensPos()[+$('lp').value],m=(L()-p)/p,a=aS()*m,wd=Math.max(0.006e-3,30e-6*m);prof=x=>Math.exp(-(((x-a/2)/wd)**2))+Math.exp(-(((x+a/2)/wd)**2));}
+  for(let i=0;i<W;i++){const k=Math.min(1,prof((i-W/2)/W*fw/1000));img.data[4*i]=255*col[0]*k;img.data[4*i+1]=255*col[1]*k;img.data[4*i+2]=255*col[2]*k;img.data[4*i+3]=255;}
+  const tmp=document.createElement('canvas');tmp.width=img.width;tmp.height=1;tmp.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(tmp,0,0,W,H*0.72);
+  cx.fillStyle='#f4eef2';cx.fillRect(0,H*0.72,W,H*0.28);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font='10px "Hanken Grotesk",sans-serif';cx.textAlign='center';
+  const st=fw<=1?0.02:fw<=2?0.05:fw<=5?0.1:fw<=10?0.2:fw<=20?0.5:1,lb=st*5;for(let m=0;m<=fw+1e-9;m+=st){const x=m/fw*W,big=Math.abs(m/lb-Math.round(m/lb))<1e-6;cx.beginPath();cx.moveTo(x,H*0.72);cx.lineTo(x,H*0.72+(big?12:6));cx.stroke();if(big)cx.fillText(dec(m,st<0.1?2:st<1?1:0),x,H*0.72+24);}
+  c.forEach((p,k)=>{const x=p*W;cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H*0.72);cx.stroke();cx.fillStyle='#ffd166';cx.fillText(k+1,x+7,12);});
+  const xm=c.map(p=>p*fw);$('cv').innerHTML=`x<sub>1</sub> = ${dec(xm[0],3)} mm, x<sub>2</sub> = ${dec(xm[1],3)} mm, Δx = <b>${dec(xm[1]-xm[0],3)} mm</b>`;}
+function results(){const keys=[...new Set(rows.map(r=>r.key))],out=[],pts=[];
+  for(const k of keys){const R=rows.filter(r=>r.key===k),I_=R.filter(r=>r.t==='i'),A1=R.filter(r=>r.t==='a'&&r.p===0),A2=R.filter(r=>r.t==='a'&&r.p===1);const r0=R[0];
+    const mean=x=>x.reduce((a,b)=>a+b,0)/x.length,i=I_.length?mean(I_.map(r=>r.v)):NaN,a1=A1.length?mean(A1.map(r=>r.v)):NaN,a2=A2.length?mean(A2.map(r=>r.v)):NaN,a=Math.sqrt(a1*a2),lm=i*a/(r0.L*1000)*1e6;
+    out.push(`${T.dn[r0.dev]} ${dec(r0.ag,r0.dev==='bp'?1:0)}${r0.dev==='bp'?'°':'′'}, ${T.ln[r0.src]}, d₁ = ${dec(r0.d1*100,0)} cm, L = ${dec(r0.L*100,0)} cm: i = ${dec(i,4)} mm, a₁ = ${dec(a1,3)}, a₂ = ${dec(a2,3)} mm ⇒ a = √(a₁a₂) = <b>${dec(a,4)}</b> mm ⇒ λ = i·a/L = <b>${dec(lm,1)}</b> nm`);if(isFinite(lm))pts.push([r0.L,lm]);}
+  $('res').innerHTML=out.join('<br>');}
+function plot(){const v=CV.c3;if(!v)return;const R=rows.filter(r=>r.t==='i'&&r.key.split('|').slice(0,3).join('|')===`${dev()}|${$('ag').value}|${$('ls').value}`&&+r.key.split('|')[3]===+$('d1').value);
+  if(R.length<1){axes(v,0,200,0,2,'L (cm)','i (mm)');$('fitr').textContent='';return;}const xs=R.map(r=>r.L*100),ys=R.map(r=>r.v);const{X,Y}=axes(v,0,Math.max(...xs)*1.1,0,Math.max(...ys)*1.15,'L (cm)','i (mm)');const cx=v.x;
+  cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+  if(new Set(xs).size>=2){const f=linfit(xs,ys),x1=Math.max(...xs)*1.1;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();$('fitr').innerHTML=`${T.fitl}: λ/a = ${T.slope} = ${dec(f.b*10,5)} mm/m`;}else $('fitr').textContent='';}
+function table(){$('tb').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td>${r.t==='i'?'i':'a'+(r.p+1)}</td><td>${dec(r.L*100,0)}</td><td>${dec(r.dx,3)}</td><td>${r.n}</td><td>${dec(r.v,4)}</td></tr>`).join('');results();plot();
+  mail(rows.map((r,k)=>`${k+1}: ${r.key}, ${r.t}${r.t==='a'?r.p+1:''}, dx = ${r.dx.toFixed(3)} mm, n = ${r.n}`).join('\n'));}
+window.redraw=()=>{draw();plot();};
+['dv','ls','fw','md','lp'].forEach(id=>$(id).onchange=info);['ag','d1','ll'].forEach(id=>$(id).oninput=info);
+const px=e=>{const b=$('c1').getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));};
+$('c1').onpointerdown=e=>{const p=px(e);drag=Math.abs(p-c[0])<Math.abs(p-c[1])?0:1;c[drag]=p;$('c1').setPointerCapture(e.pointerId);draw();};
+$('c1').onpointermove=e=>{if(drag==null)return;c[drag]=px(e);if(c[0]>c[1])c.reverse(),drag=1-drag;draw();};$('c1').onpointerup=()=>{drag=null;};
+$('rec').onclick=()=>{const n=$('md').value==='i'?Math.round(+$('nf').value):1;if(!(n>=1)){$('msg').textContent=T.nint;return;}$('msg').textContent='';const dx=(c[1]-c[0])*FW();
+  rows.push({key:`${dev()}|${$('ag').value}|${$('ls').value}|${$('d1').value}|${$('ll').value}`,dev:dev(),ag:+$('ag').value,src:$('ls').value,d1:d1(),L:L(),t:$('md').value,p:+$('lp').value,dx,n,v:dx/n});table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

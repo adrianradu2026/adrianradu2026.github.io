@@ -1,0 +1,16 @@
+// Quiz questions for the damped and forced oscillations lab (English).
+const MS=0.05,TP=(m,k)=>2*Math.PI*Math.sqrt((m+MS/3)/k);   // spring mass 50 g
+const QUIZ=[
+ {q:"For viscous damping, the logarithmic decrement Λ = ln(A<sub>n</sub>/A<sub>n+1</sub>)…",o:["is the same for any pair of successive maxima", "grows from one oscillation to the next", "is zero, because the period does not change"],a:0,
+  e:"The amplitude decays as A<sub>0</sub>e<sup>−δt</sup>, so the ratio of successive maxima is always e<sup>δT₁</sup>: Λ = δT<sub>1</sub> is constant and ln A(t) is a straight line with slope −δ."},
+ {q:"In the steady state of forced oscillations, at resonance the displacement lags behind the driving shaker by…",o:["90°", "0°", "180°"],a:0,
+  e:"tan φ = 2δΩ/(ω<sub>0</sub>² − Ω²) is infinite at Ω = ω<sub>0</sub>, so φ = 90°: the force is then in phase with the velocity, and the shaker transfers energy with maximum efficiency."},
+ {q:"Predict, then check: which damping medium gives the sharpest and highest resonance curve?",o:["air", "water with the large vane", "glycerol"],a:0,
+  e:"The width of the resonance is Δω ≈ 2δ and Q = ω<sub>0</sub>/(2δ): the weakest damping (air) gives the largest Q, a very narrow and high peak (up to the stops); in glycerol the oscillator is almost critically damped and the resonance nearly disappears."},
+ {q:"Predict, then check: same spring and same medium, but a heavier body. The damping coefficient δ = b/(2m)…",o:["decreases, so the oscillations die out more slowly", "increases, so the oscillations die out faster", "stays the same, since b has not changed"],a:0,
+  e:"The drag coefficient b depends only on the liquid and the vane, not on the mass; δ = b/(2m<sub>eff</sub>) therefore decreases as the mass grows, and the amplitude decays more slowly."},
+ {make(){const a=TP(0.2,20);return{q:`Measure in the app: medium spring (20 N/m), m = 200 g, air, free oscillations. What is the period of the oscillations?`,a,u:"s",tol:0.03,e:`T ≈ 2π√((m + m<sub>s</sub>/3)/k) = 2π√(0.2167/20) ≈ ${qf(a,3)} s, with one third of the 50 g spring mass (accepted within 3%; the spring constant may differ from its nominal value by up to 2%). Measure several periods at once.`};}},
+ {make(){const a=1/TP(0.3,40);return{q:`Measure in the app: stiff spring (40 N/m), m = 300 g, air, forced oscillations. At what shaker frequency is the amplitude maximal?`,a,u:"Hz",tol:0.03,e:`In air the damping is small, so f<sub>r</sub> ≈ f<sub>0</sub> = (1/2π)√(k/(m + m<sub>s</sub>/3)) ≈ ${qf(a,3)} Hz (accepted within 3%). Wait for the steady state at each frequency, with small steps near the peak.`};}},
+ {make(){const A1=qr(40,90)/10,r=1+qr(5,60)/100,A2=Math.round(A1/r*100)/100,L=Math.log(A1/A2),a=Math.PI/L;return{q:`Calculate: two successive maxima of a damped oscillation have the amplitudes ${qf(A1,3)} cm and ${qf(A2,3)} cm. What is the quality factor Q ≈ π/Λ?`,a,u:"",tol:0.02,e:`Λ = ln(A<sub>1</sub>/A<sub>2</sub>) = ${qf(L,3)}, Q ≈ π/Λ = ${qf(a,3)}.`};}},
+ {make(){const s=qr(100,400)/100,a=4*Math.PI**2/s;return{q:`Calculate: for one spring, the graph of T² against the body mass m is a straight line with slope ${qf(s,3)} s²/kg. What is the spring constant?`,a,u:"N/m",tol:0.01,e:`T² = (4π²/k)(m + m<sub>s</sub>/3), so k = 4π²/slope = ${qf(a)} N/m.`};}}
+];

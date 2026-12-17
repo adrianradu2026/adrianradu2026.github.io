@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The velocity distribution of electrons emitted by a metal (virtual lab)</title>
+<meta name="description" content="Virtual lab: a vacuum diode is placed in the magnetic field of a coil, which turns the slow electrons back to the cathode; measure the anode current as a function of the coil current, verify the Maxwell velocity distribution and determine the temperature of the electron gas and the most probable speed.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/electron-speeds/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/electron-speeds/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/electron-speeds/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/electron-speeds/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/electron-speeds/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The velocity distribution of electrons emitted by a metal (virtual lab)">
+<meta property="og:description" content="Virtual lab: a vacuum diode is placed in the magnetic field of a coil, which turns the slow electrons back to the cathode; measure the anode current as a function of the coil current, verify the Maxwell velocity distribution and determine the temperature of the electron gas and the most probable speed.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/electron-speeds/">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/electron-speeds/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8.5}#f1{aspect-ratio:16/7}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#atomic">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The velocity distribution of electrons emitted by a metal</h1>
+<p>The electrons leaving a heated cathode do not all have the same speed: they form a gas with a <span class="hl hw">Maxwell distribution</span>. A <span class="hl hc">magnetic field</span> parallel to the cathode sorts them: only those fast enough still reach the anode. From the decrease of the anode current you find the <span class="hl hb">temperature of the electron gas</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="uf">Filament voltage</label><select id="uf"><option value="5">5 V</option><option value="6" selected>6 V</option><option value="7">7 V</option></select></div><div><label for="ra">Microammeter range</label><select id="ra"><option value="7.5">7.5 µA</option><option value="15" selected>15 µA</option></select></div></div><div><label for="ib">Coil rheostat</label><input id="ib" type="range" min="0" max="200" step="0.5" value="0"></div><p class="er">With no anode voltage, increase the coil current step by step. At each step read the coil current on the milliammeter and the anode current on the microammeter, type them and record.</p><div class="row"><div><label for="bi">I_B (mA)</label><input id="bi" type="number" step="1"></div><div><label for="ia">I_A (µA)</label><input id="ia" type="number" step="0.01"></div><button id="rec">Record</button><button id="clr">Clear</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>I_B (mA)</th><th>I_A (µA)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">From the slope of the line for the chosen filament voltage compute the temperature of the electron gas and the most probable speed, then check.</p><div class="row"><div><label for="tk">T (K)</label><input id="tk" type="number" step="1"></div><div><label for="vp">v_p (10⁵ m/s)</label><input id="vp" type="number" step="0.001"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message contains the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A vacuum diode, with a wire cathode and a coaxial cylindrical anode, is placed inside a long coil, so that the magnetic field of the coil is parallel to the common axis of the electrodes. The filament is supplied with 5, 6 or 7 V. No voltage is applied between anode and cathode: only the electrons that have kinetic energy of their own on leaving the cathode reach the anode. The anode current, a few microamperes, is measured by a microammeter with two ranges.</p><p>The coil is fed through a rheostat, and its current, up to 200 mA, is read on a milliammeter. For this setup, the minimum speed an electron must have to reach the anode is v₀ = α·I<sub>B</sub>, with α = 2.0·10⁶ m/(A·s), a constant that contains the radii of the electrodes and the number of turns per unit length.</p><p>What the app simulates: the anode current due to electrons faster than the threshold speed, for a Maxwell distribution at the cathode temperature, the circular paths of the electrons in the field of the coil and instrument noise. The cathode temperature has a small random deviation each time the page loads. Reading the two instruments and the processing are done by the student.</p></details>
+<details><summary>Theory</summary><p>In the free-electron model, the conduction electrons of a metal form a gas. Those that manage to cross the surface barrier at high temperature are the ones in the tail of the distribution, and their velocities outside the metal obey the Maxwell distribution: the number of electrons with speed between v and v + dv is proportional to exp(−mv²/2k<sub>B</sub>T). The most probable speed is v<sub>p</sub> = √(2k<sub>B</sub>T/m).</p><p>In a magnetic field of induction B perpendicular to the velocity, an electron describes a circle of radius r = mv/(eB). The electron starts from the cathode, on the axis of the anode of radius a; it touches the anode only if the diameter of the circle is at least equal to the distance to be covered, that is r ≥ (a − b)/2, where b is the cathode radius. This gives a threshold speed v₀ = eB(a − b)/(2m), proportional to the induction, hence to the coil current.</p><p>Slower electrons return to the cathode. The anode current is due to those with v > v₀ and, for the Maxwell distribution, it is I<sub>A</sub> = I₀·exp(−mv₀²/2k<sub>B</sub>T) = I₀·exp(−mα²I<sub>B</sub>²/2k<sub>B</sub>T).</p><p>Taking logarithms, ln I<sub>A</sub> = ln I₀ − (mα²/2k<sub>B</sub>T)·I<sub>B</sub>²: as a function of the square of the coil current, ln I<sub>A</sub> is a straight line whose slope is inversely proportional to the temperature. Numerically, mα²/(2k<sub>B</sub>) = 1.319·10⁵ K/A².</p></details>
+<details><summary>Procedure</summary><p>Choose a filament voltage of 5 V. With the rheostat at zero, read the anode current I₀ on a suitable range. Increase the coil current in steps of about 20 mA up to 200 mA; at each step read the two instruments, type the values and record. When the microammeter needle drops below half scale, switch to the more sensitive range.</p><p>Repeat the series for 6 V and 7 V. Watch in the drawing how the paths curve more and more and how the slow electrons no longer touch the anode.</p></details>
+<details><summary>Data processing</summary><p>The app plots ln I<sub>A</sub> against I<sub>B</sub>² (in A²), with one line for each filament voltage. From the slope of the line compute the temperature of the electron gas: T = −1.319·10⁵ K/A²/slope.</p><p>Then compute the most probable speed, v<sub>p</sub> = √(2k<sub>B</sub>T/m), with k<sub>B</sub> = 1.381·10⁻²³ J/K and m = 9.109·10⁻³¹ kg. Type T and v<sub>p</sub> for the chosen filament voltage in the check fields.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The fact that the points lie on a straight line in the coordinates ln I<sub>A</sub> and I<sub>B</sub>² shows that the number of electrons decreases exponentially with their kinetic energy: it is the signature of the Maxwell distribution. A distribution with all speeds equal would give a constant current up to a certain field and then zero.</p><p>The temperatures obtained, between 1100 and 1500 K, are those of an oxide cathode and increase with the filament voltage: the line becomes less steep, because a hotter gas has more fast electrons. The most probable speed, of the order of 2·10⁵ m/s, corresponds to a kinetic energy of only 0.1 eV, tens of times smaller than the work function.</p><p>At large coil currents the anode current becomes small, and noise and reading error weigh more in the logarithm; these points have the largest scatter. The constant α depends on the geometry of the setup: a 1 % error in α shows up as 2 % in the temperature.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: velocity distribution", "coil": "coil", "an": "anode", "view": "the diode seen along its axis, inside the coil", "slope": "slope", "more": "The line requires at least four different values of the coil current, measured correctly.", "need": "Type the two currents you read.", "over": "The microammeter needle is off scale: change the range.", "badb": "The coil current does not match the milliammeter reading: read the scale again.", "bada": "The anode current does not match the microammeter reading: read the scale again.", "needr": "Type at least one computed result.", "okcalc": "calculation correct ✓", "badt": "does not follow from the slope: T = −(mα²/2k_B)/slope, with mα²/(2k_B) = 1.319·10⁵ K/A²", "badv": "does not follow from the temperature: v_p = √(2k_BT/m)"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const AL=2.0e6,KQ=1.319e5,TF={5:1150*(1+0.04*(Math.random()-0.5)),6:1300*(1+0.04*(Math.random()-0.5)),7:1450*(1+0.04*(Math.random()-0.5))},I0={5:6.2,6:9.6,7:13.8},COL={5:'#9ec5e8',6:'#ff4fb0',7:'#ffd166'};   // v0 = α·I_B (m/s); m·α²/(2k_B) = 1.319e5 K/A²
+let rows=[],last=performance.now(),iA=0,iB=0,nz=0,lfit=null;
+const uf=()=>+$('uf').value,IB=()=>+$('ib').value,cur=(ib,u)=>I0[u]*Math.exp(-KQ*(ib/1000)**2/TF[u]);
+window.demo=()=>{rows=[];for(const u of[5,6,7])for(let b=0;b<=200;b+=20)rows.push({u,b,a:+(cur(b,u)*(1+0.006*gauss())).toFixed(2),ok:true,tag:''});$('ib').value=100;table();draw();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const xc=W*0.27,yc=H*0.5,Ra=H*0.3,ib=IB(),T=TF[uf()];
+  cx.strokeStyle='#c98a3a';cx.lineWidth=7;cx.beginPath();cx.arc(xc,yc,Ra+H*0.09,0,TAU);cx.stroke();cx.lineWidth=1;cx.strokeStyle='#8a8a94';cx.lineWidth=4;cx.beginPath();cx.arc(xc,yc,Ra,0,TAU);cx.stroke();cx.lineWidth=1;
+  // electron paths: circles of radius r = v/(α·I_B)·(a − b)/2 tangent to the cathode; those with r below (a − b)/2 return
+  for(let j=0;j<16;j++){const vv=(0.25+2.2*((j*0.618)%1))*Math.sqrt(2*1.380649e-23*T/9.109e-31),r=ib>1?vv/(AL*ib/1000)*Ra/2:1e4,ang=j*TAU/16,hit=r>=Ra/2;cx.strokeStyle=hit?'rgba(141,224,166,0.75)':'rgba(141,224,166,0.3)';cx.beginPath();
+    if(r>Ra*20){cx.moveTo(xc,yc);cx.lineTo(xc+Ra*Math.cos(ang),yc+Ra*Math.sin(ang));}else{const ox=xc+r*Math.cos(ang+Math.PI/2),oy=yc+r*Math.sin(ang+Math.PI/2),a0=ang-Math.PI/2,sw=hit?2*Math.asin(Math.min(1,Ra/(2*r))):TAU;cx.arc(ox,oy,r,a0,a0+sw);}cx.stroke();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(xc,yc,4,0,TAU);cx.fill();lab(cx,T_.coil,xc,yc-Ra-H*0.14,'center','#c98a3a');lab(cx,T_.an,xc+Ra*0.72,yc-Ra*0.82,'left');lab(cx,'⊙ B',xc-Ra*0.6,yc+Ra*0.55,'center','#c98a3a');lab(cx,T_.view,xc,H*0.97);
+  gauge(cx,W*0.76,H*0.46,H*0.38,iA,+$('ra').value,5,'µA');lab(cx,'I_A',W*0.76,H*0.07,'center','#ffd166');gauge(cx,W*0.76,H*0.95,H*0.38,iB,250,5,'mA');lab(cx,'I_B',W*0.76,H*0.56,'center','#c98a3a');}
+const T_=T;
+function plot(){const v=CV.c1;if(!v)return;const cx=v.x,{X,Y}=axes(v,0,0.042,-1.5,3,'I_B² (A²)','ln I_A');lfit=null;let out=[];for(const u of[5,6,7]){const P=rows.filter(r=>r.u===u&&r.ok&&r.a>0);if(!P.length)continue;const xs=P.map(r=>(r.b/1000)**2),ys=P.map(r=>Math.log(r.a));dots(cx,X,Y,xs,ys,COL[u]);
+    if(new Set(P.map(r=>r.b)).size>=4){const f=linfit(xs,ys);if(u===uf())lfit=f;fitline(cx,X,Y,f,0,0.041,COL[u]);out.push(`U_f = ${u} V: ${T.slope} = <b>${dec(f.b,1)}${isFinite(f.sb)?' ± '+dec(f.sb,1):''}</b> A⁻²`);}}$('fitr').innerHTML=out.length?out.join('<br>'):T.more;}
+function table(){$('tb').innerHTML=rows.filter(r=>r.u===uf()).sort((a,b)=>a.b-b.b).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.b,0)}</td><td>${dec(r.a,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: Uf = ${r.u} V, IB = ${r.b} mA, IA = ${r.a} uA${r.ok?'':' (x)'}`).join('\n'));}
+$('rec').onclick=()=>{draw();const a=num('ia'),b=num('bi'),ra=+$('ra').value,tr=cur(IB(),uf());if(!isFinite(a)||!isFinite(b)){$('msg').textContent=T.need;return;}if(tr>ra*1.02){$('msg').textContent=T.over;return;}
+  const oka=near(a,tr,ra*0.025),okb=near(b,IB(),250*0.02);$('msg').textContent=!okb?T.badb:!oka?T.bada:'';rows.push({u:uf(),b,a,ok:oka&&okb,tag:!okb?'I_B':'I_A'});table();$('ia').value='';$('bi').value='';};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.u!==uf());table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const t=num('tk'),vp=num('vp'),out=[];if(!lfit){$('res').textContent=T.more;return;}const Ts=-KQ/lfit.b;
+  if(isFinite(t)){const ok=near(t,Ts,0.015*Ts);out.push(`<span ${okc(ok)}>T: ${ok?T.okcalc:T.badt}</span>`);}if(isFinite(vp)){const s=Math.sqrt(2*1.380649e-23*Ts/9.1093837e-31)/1e5,ok=near(vp,s,0.015*s);out.push(`<span ${okc(ok)}>v_p: ${ok?T.okcalc:T.badv}</span>`);}$('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+$('uf').onchange=()=>{table();$('res').innerHTML='';};
+function draw(){nz=0.9*nz+0.1*gauss();iA=cur(IB(),uf())*(1+0.004*nz)+0.01*nz;iB=IB();scene();}
+window.redraw=()=>{draw();plot();};(function loop(now){last=now;draw();requestAnimationFrame(loop);})(last);table();window._t={cur,TF};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

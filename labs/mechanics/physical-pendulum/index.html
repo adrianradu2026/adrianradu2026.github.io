@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring Gravitational Acceleration with a Physical Pendulum (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a rigid body (ring, bar or disc with holes) oscillates about a horizontal axis; the period measured with a photogate gives the gravitational acceleration, and linearizing T²d against d² gives g and the radius of gyration.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/physical-pendulum/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/physical-pendulum/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Measuring Gravitational Acceleration with a Physical Pendulum (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a rigid body (ring, bar or disc with holes) oscillates about a horizontal axis; the period measured with a photogate gives the gravitational acceleration, and linearizing T²d against d² gives g and the radius of gyration.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/physical-pendulum/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/physical-pendulum/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:4/3}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Gravitational Acceleration with a Physical Pendulum</h1>
+<p>A <span class="hl hw">rigid body</span> hung from a horizontal axis that does not pass through its center of mass oscillates under its own weight. A <span class="hl hc">photogate</span> measures the time of N oscillations, and the period together with the body geometry gives the <span class="hl hb">gravitational acceleration</span>; by changing the suspension point, g and the radius of gyration follow from a straight line.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="bd">Body</label><select id="bd"><option value="ring">Ring (annulus) on a knife edge</option><option value="bar">Bar with holes</option><option value="disc">Disc with holes</option></select></div>
+<div id="g_ring" style="display:contents"><div class="row"><div><label for="r1">R<sub>1</sub> = <b id="r1v"></b> cm</label><input id="r1" type="range" min="5" max="15" step="0.5" value="10.5"></div><div><label for="r2">R<sub>2</sub> = <b id="r2v"></b> cm</label><input id="r2" type="range" min="7" max="30" step="0.5" value="21"></div></div></div>
+<div id="g_bar" style="display:none"><div><label for="bl">Bar length L = <b id="blv"></b> m</label><input id="bl" type="range" min="0.4" max="1.5" step="0.05" value="1"></div><div><label for="bh">Suspension hole (distance d to the center of mass)</label><select id="bh"></select></div></div>
+<div id="g_disc" style="display:none"><div><label for="dr">Disc radius R = <b id="drv"></b> cm</label><input id="dr" type="range" min="10" max="30" step="1" value="20"></div><div><label for="dh">Suspension hole (distance d to the center of mass)</label><select id="dh"></select></div></div>
+<div><label for="a0">Initial amplitude θ<sub>0</sub> = <b id="a0v"></b>°</label><input id="a0" type="range" min="1" max="30" step="1" value="4"></div>
+<div class="row"><button id="rel">Release the pendulum</button><button id="go"></button></div>
+<h2>Time measurement</h2>
+<div><label for="tm">Method</label><select id="tm"><option value="g">Photogate with electronic counter (1 ms)</option><option value="m">Hand stopwatch (0.01 s, operator reaction)</option></select></div>
+<div class="row"><div><label for="nn">Number of periods N</label><select id="nn"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div><div><label for="sp">Time speed</label><select id="sp"><option value="1">×1</option><option value="5">×5</option><option value="20">×20</option></select></div></div>
+<button id="cnt">Start the counter</button>
+<div class="meter" id="mv">—</div>
+<div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Body</th><th>d (cm)</th><th>θ<sub>0</sub></th><th>N</th><th>t (s)</th><th>T (s)</th><th>g (m/s²)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="stat"></p><p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The rigid body rests on a horizontal knife edge (the ring, on its inner rim) or on an axle passing through one of the holes drilled along a line through the center of mass (the bar and the disc). The body dimensions are read on the sliders, as if measured with a caliper. Instead of a hand stopwatch, a photogate is used: a light beam placed below the suspension point is interrupted by the body at every pass through equilibrium, and an electronic counter measures, with one-millisecond resolution, the time taken by N complete periods.</p><p>What the app simulates: the exact equation of motion, I θ″ = −m g d sin θ, with very weak damping, integrated numerically (fourth-order Runge–Kutta, 1 ms step); the gravitational acceleration used is 9.8055 m/s², a typical value for Bucharest. Each photogate pass carries a random timing error of about 0.2 ms. For comparison, a hand stopwatch can also be used: starting and stopping it each carry a random reaction error of about 0.08 s, as for a careful operator. The time speed can be increased to avoid long waits at large N; the measured result does not depend on it.</p></details>
+<details><summary>Theory</summary><p>A physical pendulum is a rigid body rotating without friction about a fixed horizontal axis that does not pass through its center of mass C. If d is the distance from the axis to C, m the mass and I the moment of inertia about the axis, the angular momentum theorem gives I θ″ = −m g d sin θ. For small angles sin θ ≈ θ and the motion is harmonic, with period T = 2π √(I/(m g d)).</p><p>By the parallel-axis (Steiner) theorem, I = m(k² + d²), where k is the radius of gyration about a parallel axis through C: k² = (R<sub>1</sub>² + R<sub>2</sub>²)/2 for a ring with radii R<sub>1</sub> and R<sub>2</sub>, k² = (L² + b²)/12 for a bar of length L and width b, k² = R²/2 for a disc. Hence T = 2π √((k² + d²)/(g d)), so g = 4π²(k² + d²)/(d T²). The physical pendulum has the same period as a simple pendulum of length l = (k² + d²)/d, called the equivalent length.</p><p>If the period is measured for several distances d of the same body, the relation can be written linearly: T²d = (4π²/g)·d² + 4π²k²/g. The line T²d versus d² has slope 4π²/g and intercept 4π²k²/g, so it yields both g and the radius of gyration without knowing the moment of inertia in advance. The period has a minimum at d = k.</p><p>At finite amplitude the period increases: T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16 + …), with θ<sub>0</sub> in radians. At 4° the correction is 0.03%, at 20° it is 0.8%; if it is ignored, the computed g comes out smaller than the true value.</p></details>
+<details><summary>Procedure</summary><p>Choose the body and read its dimensions. Set the initial amplitude (a few degrees), release the pendulum and start the counter: it starts at the first pass through equilibrium and stops after N complete periods. Record the displayed time in the table; repeat several times to see the scatter of the results. A large N reduces the relative error of the period; compare the scatter of the results obtained with the photogate and with the hand stopwatch.</p><p>For the bar or the disc, repeat the measurement for at least five different holes, from those close to the center of mass to those at the edge. Separately, you can repeat a measurement at large amplitude (20–30°) to see the effect of the nonlinearity.</p></details>
+<details><summary>Data processing</summary><p>For each determination the period is T = t/N and g = 4π²(k² + d²)/(d T²), with k computed from the body dimensions; the table performs these calculations. Compute the mean ḡ, the standard deviation s and the standard deviation of the mean s/√n. With the photogate, the uncertainty of the total time is about 1 ms, so its contribution to the relative uncertainty of g, 2Δt/t, is negligible, and the main source of uncertainty is the dimensions: a 1 mm error in R<sub>2</sub> = 21 cm changes g by about 0.5%. With the hand stopwatch Δt ≈ 0.1 s, and at t ≈ 12 s the relative error of g reaches about 1.5%, which shows directly in the standard deviation s.</p><p>For measurements at several holes, the app plots T²d against d² and computes the regression line: g = 4π²/slope, with the uncertainty given by the error of the slope, and k = √(intercept/slope), which is compared with the value obtained from geometry.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The individual values of g should scatter around the mean with a small standard deviation, and the mean should agree, within its uncertainty, with the local value (9.8055 m/s² in the simulation). Points lying on the line T²d = f(d²), with a correlation coefficient very close to 1, and a regression radius of gyration equal to the geometric one validate the physical pendulum model and the parallel-axis theorem.</p><p>A systematically smaller g points to too large an amplitude (the period grows with amplitude) or to wrongly measured dimensions. The linearization method is more robust: it does not require the moment of inertia and uses all the measurements together. A constant error in the position of the center of mass is not compensated, however: it slightly curves the graph, which makes it visible. The physical pendulum shows that the period does not depend on the mass, only on its distribution, through the radius of gyration.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: physical pendulum", "per": "periods", "wait": "waiting for the pass through the vertical…", "norel": "Release the pendulum first.", "nocnt": "First measure the time of N periods.", "need3": "Linearization needs measurements at three or more different holes of the same body (bar or disc).", "fit": "From the line T²d = f(d²)", "kgeo": "from geometry", "bn": {"ring": "ring", "bar": "bar", "disc": "disc"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const G=9.8055,GAM=0.004;              // local g used by the simulation, weak damping (1/s)
+const B={ring:()=>{const r1=+$('r1').value/100,r2=+$('r2').value/100;return{d:r1,k2:(r1*r1+r2*r2)/2,low:r1+r2,key:`ring ${$('r1').value}/${$('r2').value}`};},
+  bar:()=>{const L=+$('bl').value,d=+$('bh').value/100;return{d,k2:(L*L+0.04*0.04)/12,low:d+L/2,L,key:`bar ${L}`};},
+  disc:()=>{const R=+$('dr').value/100,d=+$('dh').value/100;return{d,k2:R*R/2,low:d+R,R,key:`disc ${$('dr').value}`};}};
+let P,th=0,om=0,t=0,run=false,cnt=null,rows=[],last=performance.now(),spd=1;
+function holes(){   // suspension holes: bar every 5 cm from the end, disc every 2 cm along a radius
+  const b=$('bd').value;
+  if(b==='bar'){const L=+$('bl').value,s=$('bh'),o=s.value,ds=[];for(let x=2.5;L*50-x>=2.4;x+=5)ds.push(+(L*50-x).toFixed(1));
+    s.innerHTML=ds.map(d=>`<option value="${d}">${dec(d,1)} cm</option>`).join('');if(ds.map(String).includes(o))s.value=o;}
+  if(b==='disc'){const R=+$('dr').value,s=$('dh'),o=s.value,ds=[];for(let x=2;x<=R-2;x+=2)ds.push(x);
+    s.innerHTML=ds.map(d=>`<option value="${d}">${d} cm</option>`).join('');s.value=ds.includes(+o)?o:ds[ds.length-1];}}
+function setup(){
+  const b=$('bd').value;['ring','bar','disc'].forEach(k=>$('g_'+k).style.display=k===b?'contents':'none');
+  if(+$('r2').value<+$('r1').value+2)$('r2').value=+$('r1').value+2;
+  holes();P=Object.assign(B[b](),{b});P.w2=G*P.d/(P.k2+P.d*P.d);
+  $('r1v').textContent=dec(+$('r1').value,1);$('r2v').textContent=dec(+$('r2').value,1);$('blv').textContent=dec(+$('bl').value,2);$('drv').textContent=$('dr').value;$('a0v').textContent=$('a0').value;
+  th=0;om=0;t=0;run=false;cnt=null;$('mv').textContent='—';$('go').textContent=T.go;draw();}
+function deriv(a,w){return[w,-P.w2*Math.sin(a)-GAM*w];}
+function rk(h){const[a1,b1]=deriv(th,om),[a2,b2]=deriv(th+h/2*a1,om+h/2*b1),[a3,b3]=deriv(th+h/2*a2,om+h/2*b2),[a4,b4]=deriv(th+h*a3,om+h*b3);
+  th+=h/6*(a1+2*a2+2*a3+a4);om+=h/6*(b1+2*b2+2*b3+b4);}
+function advance(D){const n=Math.ceil(D/0.001),h=D/n;
+  for(let i=0;i<n;i++){const a=th;rk(h);t+=h;
+    if(cnt&&!cnt.done&&a<0&&th>=0){const tc=t-h*th/(th-a)+(cnt.man?0.08:0.0002)*gauss();   // photogate: crossing of the vertical in the positive sense
+      if(cnt.t0==null)cnt.t0=tc;else if(++cnt.k>=cnt.N){cnt.t=tc-cnt.t0;cnt.done=true;}}}}
+function show(){if(!cnt){$('mv').textContent='—';return;}
+  $('mv').textContent=cnt.done?`t = ${dec(cnt.t,cnt.man?2:3)} s (${cnt.N} ${T.per})`:cnt.t0==null?T.wait:`${cnt.k} / ${cnt.N} ${T.per}…`;}
+function draw(){
+  const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,sw=Math.max(Math.sin(+$('a0').value*Math.PI/180),0.15);
+  const up=P.b==='ring'?(+$('r2').value-+$('r1').value)/100:P.b==='bar'?P.L/2-P.d:P.R-P.d,s=Math.min(0.84*H/(P.low+up),0.46*W/(P.low*sw+0.08)),px=W/2,py=0.08*H+up*s;cx.clearRect(0,0,W,H);
+  // photogate at the lowest point
+  const yl=py+P.low*s,blk=Math.abs(th)*P.low<0.012;
+  cx.fillStyle='#5c2149';cx.fillRect(px-26,yl-14,10,34);cx.fillRect(px+16,yl-14,10,34);cx.fillRect(px-26,yl+14,52,6);
+  cx.strokeStyle=blk?'#ffd166':'rgba(255,80,80,.8)';cx.lineWidth=blk?3:1.5;cx.beginPath();cx.moveTo(px-16,yl-6);cx.lineTo(px+16,yl-6);cx.stroke();
+  cx.save();cx.translate(px,py);cx.rotate(-th);cx.fillStyle='rgba(255,79,176,.55)';cx.strokeStyle='#ff8ccf';cx.lineWidth=1.5;
+  if(P.b==='ring'){const r1=+$('r1').value/100,r2=+$('r2').value/100;cx.beginPath();cx.arc(0,r1*s,r2*s,0,TAU);cx.moveTo(r1*s,r1*s);cx.arc(0,r1*s,r1*s,0,TAU,true);cx.fill('evenodd');cx.beginPath();cx.arc(0,r1*s,r2*s,0,TAU);cx.stroke();
+    cx.beginPath();cx.moveTo(0,(2*r1)*s);cx.lineTo(0,(r1+r2)*s);cx.stroke();}
+  else if(P.b==='bar'){const L=P.L,b=0.04;cx.beginPath();cx.rect(-b/2*s,(P.d-L/2)*s,b*s,L*s);cx.fill();cx.stroke();
+    cx.fillStyle='#2a0920';for(let x=2.5;x<L*100;x+=5){const y=(P.d-L/2+x/100)*s;cx.beginPath();cx.arc(0,y,Math.max(1.5,0.006*s),0,TAU);cx.fill();}}
+  else{const R=P.R;cx.beginPath();cx.arc(0,P.d*s,R*s,0,TAU);cx.fill();cx.stroke();cx.fillStyle='#2a0920';
+    for(let x=2;x<=R*100-2;x+=2){cx.beginPath();cx.arc(0,(P.d-x/100)*s,Math.max(1.5,0.005*s),0,TAU);cx.fill();}}
+  cx.strokeStyle='#ffffff';cx.lineWidth=1.5;const c=P.d*s;cx.beginPath();cx.moveTo(-5,c);cx.lineTo(5,c);cx.moveTo(0,c-5);cx.lineTo(0,c+5);cx.stroke();cx.restore();
+  cx.fillStyle='#f0cfe1';cx.beginPath();cx.moveTo(px-12,py-12);cx.lineTo(px+12,py-12);cx.lineTo(px,py+2);cx.fill();cx.fillRect(px-40,py-16,80,4);
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='right';cx.fillText(`t = ${dec(t,2)} s`,W-12,22);
+  cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(`d = ${dec(P.d*100,1)} cm`,12,22);cx.fillText(`θ = ${dec(th*180/Math.PI,1)}°`,12,40);}
+function plot(){
+  const v=CV.c2;if(!v)return;const key=rows.length?rows[rows.length-1].key:null,R=rows.filter(r=>r.key===key),ds=new Set(R.map(r=>r.d));
+  if(ds.size>=3){   // linearization T^2 d = (4 pi^2/g)(k^2 + d^2)
+    const xs=R.map(r=>r.d*r.d),ys=R.map(r=>r.T*r.T*r.d),f=linfit(xs,ys),x1=Math.max(...xs)*1.1,y1=Math.max(...ys,f.a+f.b*x1)*1.1;
+    const{X,Y}=axes(v,0,x1,0,y1,'d² (m²)','T²d (s²·m)');const cx=v.x;
+    cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();
+    cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+    const g=4*Math.PI**2/f.b,sg=g*f.sb/f.b,k=Math.sqrt(Math.max(f.a/f.b,0));
+    $('fitr').innerHTML=`${T.fit}: g = <b>${dec(g,3)} ± ${dec(sg,3)}</b> m/s², k = <b>${dec(100*k,1)} cm</b> (${T.kgeo}: ${dec(100*Math.sqrt(R[0].k2),1)} cm), r = ${dec(f.r,5)}`;}
+  else{const gs=rows.map(r=>r.g),n=gs.length;$('fitr').innerHTML=n>=3?'':T.need3;
+    if(!n){axes(v,0,10,9.6,10,'#','g (m/s²)');return;}
+    const lo=Math.min(...gs),hi=Math.max(...gs),pad=Math.max(0.02,(hi-lo)*0.3);const{X,Y}=axes(v,0,Math.max(10,n+1),lo-pad,hi+pad,'#','g (m/s²)');const cx=v.x,m=gs.reduce((a,b)=>a+b)/n;
+    cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(m));cx.lineTo(X(Math.max(10,n+1)),Y(m));cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#ff4fb0';gs.forEach((g,i)=>{cx.beginPath();cx.arc(X(i+1),Y(g),4,0,TAU);cx.fill();});}}
+function table(){
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T.bn[r.b]}</td><td>${dec(r.d*100,1)}</td><td>${r.a0}°</td><td>${r.N}</td><td>${dec(r.t,r.man?2:3)}</td><td>${dec(r.T,4)}</td><td>${dec(r.g,3)}</td></tr>`).join('');
+  const n=rows.length;if(n){const gs=rows.map(r=>r.g),m=gs.reduce((a,b)=>a+b)/n,sd=n>1?Math.sqrt(gs.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):NaN;
+    $('stat').innerHTML=`ḡ = <b>${dec(m,3)}</b> m/s²`+(n>1?`, s = ${dec(sd,3)} m/s², s/√n = <b>${dec(sd/Math.sqrt(n),3)}</b> m/s² (n = ${n})`:'');}else $('stat').textContent='';
+  mail(rows.map((r,i)=>`${i+1}: ${r.key}, d = ${(r.d*100).toFixed(1)} cm, theta0 = ${r.a0} deg, N = ${r.N}, t = ${r.t.toFixed(3)} s`).join('\n'));plot();}
+window.redraw=()=>{draw();plot();};
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(run){advance(D*spd);draw();show();}requestAnimationFrame(loop);}
+$('bd').onchange=setup;['r1','r2','bl','dr'].forEach(id=>$(id).oninput=setup);$('bh').onchange=$('dh').onchange=setup;
+$('a0').oninput=()=>{$('a0v').textContent=$('a0').value;};$('sp').onchange=()=>{spd=+$('sp').value;};
+$('rel').onclick=()=>{th=+$('a0').value*Math.PI/180;om=0;t=0;cnt=null;run=true;$('go').textContent=T.stop;show();};
+$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};
+$('cnt').onclick=()=>{if(!run||Math.abs(th)<1e-4){$('msg').textContent=T.norel;return;}$('msg').textContent='';cnt={N:+$('nn').value,k:0,t0:null,done:false,a0:+$('a0').value,man:$('tm').value==='m'};show();};
+$('rec').onclick=()=>{if(!cnt||!cnt.done){$('msg').textContent=T.nocnt;return;}$('msg').textContent='';if(cnt.man)cnt.t=Math.round(cnt.t*100)/100;const Tp=cnt.t/cnt.N;
+  rows.push({man:cnt.man,b:P.b,key:P.key,d:P.d,k2:P.k2,a0:cnt.a0,N:cnt.N,t:cnt.t,T:Tp,g:4*Math.PI**2*(P.k2+P.d*P.d)/(P.d*Tp*Tp)});cnt=null;show();table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();table();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focal Length of Thin Lenses: Conjugate Points and the Bessel Method (Virtual Lab)</title>
+<meta name="description" content="Virtual lab on an optical bench: you move the lens and the screen until you get a sharp image, read the positions on the ruler and determine the focal length by the conjugate-points method and by the Bessel method; with a cemented system you also find the focal length of a diverging lens.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/thin-lenses/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/thin-lenses/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/thin-lenses/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/thin-lenses/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/thin-lenses/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Focal Length of Thin Lenses: Conjugate Points and the Bessel Method (Virtual Lab)">
+<meta property="og:description" content="Virtual lab on an optical bench: you move the lens and the screen until you get a sharp image, read the positions on the ruler and determine the focal length by the conjugate-points method and by the Bessel method; with a cemented system you also find the focal length of a diverging lens.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/thin-lenses/">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/thin-lenses/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/7}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#optics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Thin Lenses on the Optical Bench</h1>
+<p>A <span class="hl hw">converging lens</span> forms a sharp image of an object on a screen only for certain positions, related to its <span class="hl hc">focal length</span>. You move the lens and the screen, judge the sharpness of the image and read the positions on the ruler. The <span class="hl hb">Bessel</span> method, with two lens positions for the same object–screen distance, removes the error in centering the lens in its holder.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="mt">Method</label><select id="mt"><option value="c">conjugate points</option><option value="b">Bessel</option></select></div><div><label for="ln">Lens</label><select id="ln"><option value="l10">converging f = 10 cm</option><option value="l15" selected>converging f = 15 cm</option><option value="l20">converging f = 20 cm</option><option value="lu">unknown converging</option><option value="ad">cemented: 10 cm + diverging −25 cm</option><option value="au">cemented: 10 cm + unknown diverging</option></select></div></div>
+<div><label for="xls">Lens position</label><input id="xls" type="range" min="7" max="140" step="0.01"></div>
+<div><label for="xss">Screen position</label><input id="xss" type="range" min="10" max="148" step="0.01"></div>
+<div class="row"><button id="lm">◀ lens</button><button id="lp">lens ▶</button></div><div class="row"><button id="sm">◀ screen</button><button id="sp">screen ▶</button></div>
+<p class="er" id="hc">The object is at 5.0 cm. Place the lens, then search with the screen for the sharpest image; read the lens and screen positions on the ruler (to the millimeter) and record. Repeat for other lens positions.</p><p class="er" id="hb" style="display:none">Fix the screen at a distance l > 4f from the object. Find the two lens positions that give a sharp image and record them one after the other, with the same screen position.</p>
+<div class="row"><div><label for="xlr">Lens reading (cm)</label><input id="xlr" type="number" step="0.1"></div><div><label for="xe">Screen reading (cm)</label><input id="xe" type="number" step="0.1"></div></div>
+<div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div>
+<p class="er" id="msg"></p>
+<table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="fitr"></p><p class="er" id="pr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>An optical bench graduated in millimeters carries a luminous object (a cut-out letter F lit from behind), a lens on a movable holder and a movable white screen. The object is at the 5.0 cm mark. The lens holder has an index mark that does not necessarily coincide with the optical center of the lens. Converging lenses of known or unknown focal length and cemented systems (a converging lens glued to a diverging one) can be used.</p><p>What the app simulates: the image on the screen, with the size and orientation given by the lens formula and a blur proportional to the circle of confusion (lens aperture 3 cm), plus the bench ruler read to the millimeter under the lens and under the screen. The unknown focal lengths and the offset of the holder index are random. Judging the sharpness, the readings and the calculations are done by the student.</p></details>
+<details><summary>Theory</summary><p>For a thin lens of focal length f, an object at distance s₁ in front of the lens has its real image at distance s₂ behind it, with 1/s₁ + 1/s₂ = 1/f (distances positive for a real object and a real image). The lateral magnification is β = −s₂/s₁: the real image is inverted. A real image exists only if s₁ > f.</p><p>Conjugate-points method: from the measured s₁ and s₂, f = s₁s₂/(s₁ + s₂). Plotting 1/s₂ against 1/s₁ gives a straight line of slope −1 that cuts both axes at 1/f.</p><p>Bessel method: if the object–screen distance l is larger than 4f, there are two lens positions, a distance d apart, that give sharp images (one enlarged, one reduced), symmetric about the middle of l. Then f = (l² − d²)/(4l). Since only the difference d between the lens positions is measured, the error in centering the lens on its holder cancels.</p><p>For cemented lenses the powers add: 1/f = 1/f₁ + 1/f₂. A diverging lens (which alone gives no real images) is measured by gluing it to a stronger converging lens: from f of the system and the known f₁, f₂ = 1/(1/f − 1/f₁).</p></details>
+<details><summary>Procedure</summary><p>Conjugate points: place the lens at some distance from the object, move the screen to the sharpest image (slowly, back and forth, to find the best position), read the positions and record. Repeat for 6–8 lens positions, from close to the focus to far away.</p><p>Bessel: fix the screen (l > 4f), find the lens position with an enlarged image and record it, then the position with a reduced image and record it. Repeat for several distances l.</p></details>
+<details><summary>Data processing</summary><p>Compute f for each measurement, the mean and the standard error of the mean, for both methods. For conjugate points, plot 1/s₂ against 1/s₁ and compare 1/f from the intercept with the mean. For the cemented systems, compute f₂ of the diverging lens.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>Known focal lengths must be recovered within the uncertainty. If the conjugate-points method gives a result systematically different from the Bessel method, the cause is the offset of the holder index from the optical center: it enters s₁ and s₂, but cancels in the difference d. The sharp image has a “depth” of a few millimeters that limits the precision; it grows when the image is strongly reduced.</p><p>The same relations describe the eye, the camera and the projector; the Bessel method is also used for thick systems, where the position of the principal planes is unknown.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: thin lenses", "scr": "screen", "obj": "object", "lens": "lens", "slope": "slope", "need": "Enter the lens and screen readings.", "bad": "✗ reading", "blur": "✗ blurred", "second": "The first position is noted; find the second lens position (the screen stays in place).", "same": "The screen moved between the two readings: redo the pair.", "same2": "✗ same position"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const XO=5,LN={l10:[10],l15:[15],l20:[20],lu:[12+14*Math.random()],ad:[10,-25],au:[10,-(18+20*Math.random())]},DL=(Math.random()-0.5)*0.6;   // lens holder index offset from the optical center (cm)
+let xl=30,xs=90,hold=null,rows=[],last=performance.now();
+const met=()=>$('mt').value,fs=()=>{const f=LN[$('ln').value];return 1/f.reduce((a,q)=>a+1/q,0);};
+const opt=()=>xl+DL;                                            // optical center
+function ideal(){const s1=opt()-XO,f=fs();return s1>f?s1*f/(s1-f):Infinity;}
+function blurm(){const s2=ideal(),d=xs-opt();if(!isFinite(s2))return 99;return 3*Math.abs(d-s2)/s2;}   // blur-circle diameter on the screen (cm), aperture 3 cm
+function screen(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,cm=W/10,s1=opt()-XO,s2=ideal(),d=xs-opt(),m=isFinite(s2)?-d/s1:0,b=blurm();cx.clearRect(0,0,W,H);
+  cx.fillStyle='#f3eee8';cx.fillRect(W*0.04,H*0.06,W*0.92,H*0.88);cx.save();cx.beginPath();cx.rect(W*0.04,H*0.06,W*0.92,H*0.88);cx.clip();
+  const L=Math.max(0.2,Math.min(1,(s1/(d||1))**2*0.6));cx.globalAlpha=Math.min(1,0.15+0.85/(1+b*b*4));
+  if(isFinite(s2)&&d>0){cx.filter=`blur(${Math.min(40,b*cm*0.5)}px)`;cx.translate(W/2,H/2);cx.scale(m*cm,m*cm);cx.fillStyle=`rgba(40,20,10,${L})`;    // object: an "F" 2 cm high, 1.2 cm wide, centred on the axis
+    cx.beginPath();cx.rect(-0.6,-1,0.3,2);cx.rect(-0.3,-1,0.9,0.3);cx.rect(-0.3,-0.15,0.55,0.3);cx.fill();cx.filter='none';}
+  else{cx.fillStyle='rgba(40,20,10,.08)';cx.fillRect(0,0,W,H);}
+  cx.restore();cx.globalAlpha=1;cx.fillStyle='#f0cfe1';cx.font='12px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText(T.scr,W*0.04,H*0.05-2);}
+function bench(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,X=c=>W*0.03+c/150*W*0.94,yb=H*0.3;cx.clearRect(0,0,W,H);cx.fillStyle='#5c2149';cx.fillRect(X(0),yb+20,X(150)-X(0),6);
+  cx.strokeStyle='rgba(255,140,207,.35)';cx.beginPath();cx.moveTo(X(0),yb);cx.lineTo(X(150),yb);cx.stroke();
+  cx.fillStyle='#ffd166';cx.fillRect(X(XO)-3,yb-22,6,44);cx.strokeStyle='#9ec5e8';cx.lineWidth=3;cx.beginPath();cx.ellipse(X(xl),yb,4,22,0,0,TAU);cx.stroke();cx.fillStyle='#f3eee8';cx.fillRect(X(xs)-2,yb-26,5,52);cx.lineWidth=1;
+  cx.fillStyle='#f0cfe1';cx.font='11px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText(T.obj,X(XO),yb-28);cx.fillText(T.lens,X(xl),yb-28);cx.fillText(T.scr,X(xs),yb-32);
+  for(let c=0;c<=150;c+=(W<520?30:10)){cx.fillText(c,X(c),yb+40);}
+  const zoom=(c,x0,lab)=>{const w=W*0.46,ppm=w/40,Xz=q=>x0+w/2+(q-c)*10*ppm,y0=H*0.64;cx.fillStyle='#e8dfe6';cx.fillRect(x0,y0,w,H*0.3);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.textAlign='center';
+    for(let mm=Math.floor((c-2.1)*10);mm<=(c+2.1)*10;mm++){const xx=Xz(mm/10);if(xx<x0||xx>x0+w)continue;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(mm%10===0?H*0.12:mm%5===0?H*0.08:H*0.05));cx.stroke();if(mm%10===0)cx.fillText(mm/10,xx,y0+H*0.24);}
+    cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(x0+w/2,y0+1);cx.lineTo(x0+w/2-7,y0-10);cx.lineTo(x0+w/2+7,y0-10);cx.fill();cx.fillRect(x0+w/2-0.75,y0,1.5,H*0.14);cx.fillStyle='#f0cfe1';cx.textAlign='left';cx.fillText(lab,x0,y0-6);};
+  zoom(xl,W*0.03,T.lens+' (cm)');zoom(xs,W*0.51,T.scr+' (cm)');}
+const num=id=>parseFloat(($(id).value||'').replace(',','.'));
+function results(){const R=rows.filter(r=>r.key===key());const g=R.filter(r=>r.ok).map(r=>r.f);if(!g.length){$('fitr').textContent='';return;}
+  const n=g.length,m=g.reduce((a,b)=>a+b)/n,s=n>1?Math.sqrt(g.reduce((a,b)=>a+(b-m)**2,0)/(n*(n-1))):NaN,f1=LN[$('ln').value][0],two=LN[$('ln').value].length>1;
+  $('fitr').innerHTML=`f = <b>${dec(m,2)}${n>1?' ± '+dec(s,2):''}</b> cm (${n})`+(two?`<br>1/f₂ = 1/f − 1/f₁ → f₂ = <b>${dec(1/(1/m-1/f1),1)}</b> cm`:'');}
+function plot(){const v=CV.c2;if(!v)return;const R=rows.filter(r=>r.key===key()&&r.m==='c'&&r.ok);if(!R.length){axes(v,0,0.15,0,0.15,'1/s₁ (cm⁻¹)','1/s₂ (cm⁻¹)');$('pr').textContent='';return;}
+  const xs=R.map(r=>1/r.s1),ys=R.map(r=>1/r.s2),mx=Math.max(...xs,...ys)*1.15;const{X,Y}=axes(v,0,mx,0,mx,'1/s₁ (cm⁻¹)','1/s₂ (cm⁻¹)'),cx=v.x;cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});
+  if(R.length>=2&&new Set(xs).size>=2){const f=linfit(xs,ys);cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(mx),Y(f.a+f.b*mx));cx.stroke();$('pr').innerHTML=`${T.slope} = ${dec(f.b,3)}, 1/f = ${dec(f.a,4)} cm⁻¹ → f = <b>${dec(1/f.a,2)}</b> cm`;}else $('pr').textContent='';}
+function key(){return $('ln').value;}
+function table(){const b=met()==='b';$('th').innerHTML=b?'<th>#</th><th>x<sub>e</sub></th><th>x′</th><th>x″</th><th>l</th><th>d</th><th>f</th><th></th>':'<th>#</th><th>x<sub>L</sub></th><th>x<sub>e</sub></th><th>s₁</th><th>s₂</th><th>f</th><th></th>';
+  $('tb').innerHTML=rows.filter(r=>r.key===key()&&r.m===met()).map((r,i)=>(b?`<tr><td>${i+1}</td><td>${dec(r.xe,1)}</td><td>${dec(r.x1,1)}</td><td>${dec(r.x2,1)}</td><td>${dec(r.l,1)}</td><td>${dec(r.d,1)}</td>`:`<tr><td>${i+1}</td><td>${dec(r.xl,1)}</td><td>${dec(r.xe,1)}</td><td>${dec(r.s1,1)}</td><td>${dec(r.s2,1)}</td>`)+`<td>${dec(r.f,2)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':r.why}</td></tr>`).join('');results();plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.key}, ${r.m==='b'?`screen ${r.xe}, lens ${r.x1} / ${r.x2} cm`:`lens ${r.xl}, screen ${r.xe} cm`}`).join('\n'));}
+let pend=null;
+$('rec').onclick=()=>{const xe=num('xe'),xL=num('xlr');if(!isFinite(xe)||!isFinite(xL)){$('msg').textContent=T.need;return;}$('msg').textContent='';
+  const sharp=blurm()<0.08,rd=Math.abs(xe-xs)<0.11&&Math.abs(xL-xl)<0.11,why=!rd?T.bad:!sharp?T.blur:'';
+  if(met()==='c'){const s1=xL-XO,s2=xe-xL;rows.push({key:key(),m:'c',xl:xL,xe,s1,s2,f:s1*s2/(s1+s2),ok:rd&&sharp,why});}
+  else{if(!pend){pend={xe,x1:xL,ok:rd&&sharp,why};$('msg').textContent=T.second;return;}if(Math.abs(xe-pend.xe)>0.15){pend=null;$('msg').textContent=T.same;return;}
+    const l=xe-XO,d=Math.abs(xL-pend.x1);rows.push({key:key(),m:'b',xe,x1:pend.x1,x2:xL,l,d,f:(l*l-d*d)/(4*l),ok:pend.ok&&rd&&sharp&&d>1,why:pend.why||why||(d<=1?T.same2:'')});pend=null;}
+  table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.key!==key()||r.m!==met());pend=null;table();};
+function info(){$('hc').style.display=met()==='c'?'':'none';$('hb').style.display=met()==='b'?'':'none';$('pr').textContent='';pend=null;table();draw();}
+['mt','ln'].forEach(id=>$(id).onchange=info);
+$('xls').oninput=()=>{xl=+$('xls').value;draw();};$('xss').oninput=()=>{xs=+$('xss').value;draw();};
+for(const[id,w,d]of[['lm','l',-1],['lp','l',1],['sm','s',-1],['sp','s',1]]){const b=$(id);b.onpointerdown=e=>{hold=[w,d];try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=null;};}
+function draw(){screen();bench();plot();}
+window.redraw=draw;
+function loop(now){const D=Math.min((now-last)/1000,0.05);last=now;if(hold){const sp=1.2*D*hold[1];if(hold[0]==='l'){xl=Math.max(XO+2,Math.min(xs-1,xl+sp));$('xls').value=xl;}else{xs=Math.max(xl+1,Math.min(148,xs+sp));$('xss').value=xs;}screen();bench();}requestAnimationFrame(loop);}
+$('xls').value=xl;$('xss').value=xs;info();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

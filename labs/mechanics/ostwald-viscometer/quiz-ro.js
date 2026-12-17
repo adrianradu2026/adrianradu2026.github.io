@@ -1,0 +1,16 @@
+// Întrebările quizului pentru laboratorul vâscozimetrul Ostwald (română).
+const ETAW=t=>0.02414*Math.pow(10,247.8/(t+273.15-140)),RHOW=t=>999.97-0.00733*(t-4)**2;
+const QUIZ=[
+ {q:"De ce constanta K a vâscozimetrului nu se calculează din dimensiunile capilarului, ci se elimină prin măsurarea apei?",o:["debitul depinde de puterea a patra a razei capilarului", "lungimea capilarului nu poate fi măsurată deloc", "apa are vâscozitate nulă și servește drept origine a scalei"],a:0,
+  e:"Poiseuille: Q = πR⁴Δp/(8ηl). O eroare de 1% în R dă 4% în η. Prin comparație cu apa în același vâscozimetru, η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>), constanta instrumentului se simplifică."},
+ {q:"Vâscozitatea unui lichid, când temperatura crește…",o:["scade rapid", "crește", "nu se schimbă"],a:0,
+  e:"În lichide moleculele trebuie să treacă peste bariere de energie ca să alunece unele pe lângă altele; η ∝ e<sup>E<sub>a</sub>/(RT)</sup> scade repede cu temperatura (apa: de la 1,14 mPa·s la 15 °C la 0,60 mPa·s la 45 °C)."},
+ {q:"Prezice, apoi verifică: ridici temperatura băii de la 20 °C la 40 °C, pentru același lichid. Timpul de curgere…",o:["devine mai scurt", "devine mai lung", "rămâne același"],a:0,
+  e:"t = ν/K, iar vâscozitatea cinematică ν = η/ρ scade cu temperatura (η scade mult mai repede decât ρ), deci lichidul curge mai repede."},
+ {q:"Prezice, apoi verifică: măsori glicerina 50% în capilarul mai larg (vâscozimetrul nr. 2) în loc de cel subțire. Timpul de curgere este…",o:["de circa 10 ori mai scurt", "practic același", "de circa 10 ori mai lung"],a:0,
+  e:"Constanta vâscozimetrului nr. 2 este de circa 10 ori mai mare, deci t = ν/K este de circa 10 ori mai scurt: convenabil pentru lichidele vâscoase. Fiecare vâscozimetru are constanta lui, așa că măsurătoarea de referință cu apă trebuie repetată în el."},
+ {make(){const a=ETAW(20)/RHOW(20)*1000/0.01;return{q:`Măsoară în aplicație: apă distilată, vâscozimetrul nr. 1, baia la 20 °C. Cât este timpul mediu de curgere între reperele A și B?`,a,u:"s",tol:0.05,e:`t = ν/K cu ν = η/ρ ≈ 1,002 mPa·s / 998,1 kg/m³ ≈ 1,004 mm²/s și K ≈ 0,0100 mm²/s², deci t ≈ ${qf(a,3)} s (se acceptă 5%: constanta reală diferă cu până la 3%, iar tu adaugi eroarea de reacție).`};}},
+ {q:`Măsoară în aplicație: etanol și apă în vâscozimetrul nr. 1, la 20 °C. Ce vâscozitate a etanolului rezultă din η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>)?`,a:1.20,u:"mPa·s",tol:0.04,e:`Metoda relativă dă η ≈ 1,20 mPa·s (se acceptă 4%), independent de constanta vâscozimetrului. Fă media mai multor măsurători pentru fiecare lichid.`},
+ {make(){const t0=qr(900,1100)/10,t=qr(500,3000)/10,r=qr(780,1150),a=1.002*r*t/(998.2*t0);return{q:`Calculează: în același vâscozimetru, apa (η<sub>0</sub> = 1,002 mPa·s, ρ<sub>0</sub> = 998,2 kg/m³) curge în t<sub>0</sub> = ${qf(t0)} s, iar un lichid cu ρ = ${r} kg/m³ în t = ${qf(t)} s. Cât este vâscozitatea lui?`,a,u:"mPa·s",tol:0.01,e:`η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>) = ${qf(a,3)} mPa·s.`};}},
+ {make(){const s=qr(10,40)/10,a=8.314*s;return{q:`Calculează: dreapta ln t în funcție de 1000/T are panta ${qf(s)} K. Cât este energia de activare a curgerii vâscoase?`,a,u:"kJ/mol",tol:0.01,e:`E<sub>a</sub> = R × pantă × 1000 = 8,314 × ${qf(s)} kJ/mol = ${qf(a,3)} kJ/mol.`};}}
+];

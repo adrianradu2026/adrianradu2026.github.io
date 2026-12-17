@@ -1,0 +1,19 @@
+// Preguntas del cuestionario para el laboratorio del tiempo de colisión (español).
+const MAT={st:[210e9,0.30,7850],br:[100e9,0.34,8500],al:[70e9,0.33,2700],cu:[120e9,0.34,8960],wc:[600e9,0.22,15600]},G=9.8055,
+ VI=(d0,L)=>{const th=Math.asin(d0/L);return Math.sqrt(2*G*L*(1-Math.cos(th)));},
+ TAUH=(m,D,L,d0)=>{const[E,n,rho]=MAT[m],r=D/2000,M=rho*4/3*Math.PI*r**3,ms=M/2,Rs=r/2,Es=1/(2*(1-n*n)/E),v=VI(d0/100,L);
+   return 2.94*Math.pow(15*ms*v*v/(16*Es*Math.sqrt(Rs)),0.4)/v*1e6;};   // Hertz, identical balls, µs
+const QUIZ=[
+ {q:"Según la teoría de Hertz, el tiempo de colisión de dos bolas elásticas depende de la velocidad de impacto como…",o:["τ ∝ v<sup>−1/5</sup>: una dependencia débil", "τ ∝ v<sup>−1</sup>: una dependencia fuerte", "τ no depende en absoluto de v"],a:0,
+  e:"La fuerza de contacto crece como δ<sup>3/2</sup>: el «muelle» de contacto se endurece al comprimirse, así que un impacto más rápido, que comprime más, dura un poco menos. Un muelle lineal daría un tiempo de contacto independiente de la velocidad."},
+ {q:"¿Por qué se mide el tiempo de colisión eléctricamente, con un contador de 0,1 µs de resolución?",o:["dura solo decenas o cientos de microsegundos, demasiado poco para un cronómetro", "las bolas se mueven demasiado deprisa para seguirlas con la vista durante el choque", "el contador electrónico mide también la fuerza entre las bolas"],a:0,
+  e:"Las bolas y los hilos cierran un circuito solo mientras se tocan, lo que convierte un suceso mecánico de ~10⁻⁴ s en un pulso eléctrico cuya duración mide directamente el contador."},
+ {q:"Predice y luego comprueba: bolas de acero idénticas, misma suspensión y mismo d<sub>0</sub>; cambias el diámetro de 20 mm a 40 mm. El tiempo de colisión…",o:["se duplica", "se reduce a la mitad", "no cambia"],a:0,
+  e:"τ ∝ (m*/(E*√R*))<sup>2/5</sup> con m* ∝ R³, así que τ ∝ (R<sup>5/2</sup>)<sup>2/5</sup> = R: las bolas más grandes permanecen más tiempo en contacto, en proporción a su radio."},
+ {q:"Predice y luego comprueba: duplicas d<sub>0</sub> (ángulos pequeños, así que la velocidad de impacto se duplica). El tiempo de colisión se hace…",o:["alrededor de un 13% más corto", "aproximadamente un 50% más corto", "aproximadamente un 13% más largo"],a:0,
+  e:"τ ∝ v<sup>−1/5</sup>: duplicar v multiplica τ por 2<sup>−0,2</sup> ≈ 0,87. Hace falta un rango amplio de velocidades para ver con claridad la ley de potencia en la gráfica log–log."},
+ {make(){const a=TAUH("st",30,1,10);return{q:`Mide en la aplicación: dos bolas de acero, diámetro 30 mm, longitud de la suspensión 1,00 m, d<sub>0</sub> = 10 cm. ¿Cuál es el tiempo medio de colisión?`,a,u:"µs",tol:0.05,e:`Hertz: τ = 2,94 (15m*/(16E*√R*))<sup>2/5</sup> v<sup>−1/5</sup> ≈ ${qf(a,3)} µs (se acepta un 5%; cada medida tiene una dispersión de un 2%, así que promedia varias).`};}},
+ {make(){const a=TAUH("br",20,0.5,5);return{q:`Mide en la aplicación: dos bolas de latón, diámetro 20 mm, longitud de la suspensión 0,50 m, d<sub>0</sub> = 5 cm. ¿Cuál es el tiempo medio de colisión?`,a,u:"µs",tol:0.05,e:`La fórmula de Hertz da τ ≈ ${qf(a,3)} µs (se acepta un 5%; promedia varios lanzamientos).`};}},
+ {make(){const L=[0.5,1][qr(0,1)],d=qr(2,25),a=VI(d/100,L);return{q:`Calcula: un péndulo de longitud L = ${qf(L)} m se separa horizontalmente d<sub>0</sub> = ${d} cm y se suelta. ¿Cuál es su velocidad en el punto más bajo? (g = 9,8055 m/s²)`,a,u:"m/s",tol:0.01,e:`sen θ = d<sub>0</sub>/L y v = √(2gL(1 − cos θ)) = ${qf(a)} m/s.`};}},
+ {make(){const t1=qr(60,200),v1=qr(1,5)/10,v2=qr(6,15)/10,a=t1*Math.pow(v2/v1,-0.2);return{q:`Calcula: el tiempo de colisión sigue τ = αv<sup>−0,2</sup>. Para v<sub>1</sub> = ${qf(v1)} m/s vale ${t1} µs. ¿Cuánto vale para v<sub>2</sub> = ${qf(v2)} m/s?`,a,u:"µs",tol:0.01,e:`τ<sub>2</sub> = τ<sub>1</sub>(v<sub>2</sub>/v<sub>1</sub>)<sup>−0,2</sup> = ${qf(a)} µs.`};}}
+];

@@ -1,0 +1,16 @@
+// Quiz questions for the Ostwald viscometer lab (English).
+const ETAW=t=>0.02414*Math.pow(10,247.8/(t+273.15-140)),RHOW=t=>999.97-0.00733*(t-4)**2;
+const QUIZ=[
+ {q:"Why is the viscometer constant K not computed from the dimensions of the capillary, but eliminated by measuring water?",o:["the flow rate depends on the fourth power of the capillary radius", "the length of the capillary cannot be measured at all", "water has zero viscosity and serves as the origin of the scale"],a:0,
+  e:"Poiseuille: Q = πR⁴Δp/(8ηl). A 1% error in R gives 4% in η. Comparing with water in the same viscometer, η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>), the instrument constant cancels."},
+ {q:"The viscosity of a liquid, when the temperature increases…",o:["decreases rapidly", "increases", "does not change"],a:0,
+  e:"In liquids the molecules must overcome energy barriers to slide past each other; η ∝ e<sup>E<sub>a</sub>/(RT)</sup> drops quickly with temperature (water: from 1.14 mPa·s at 15 °C to 0.60 mPa·s at 45 °C)."},
+ {q:"Predict, then check: you raise the bath temperature from 20 °C to 40 °C for the same liquid. The flow time…",o:["becomes shorter", "becomes longer", "stays the same"],a:0,
+  e:"t = ν/K and the kinematic viscosity ν = η/ρ decreases with temperature (η falls much faster than ρ), so the liquid flows faster."},
+ {q:"Predict, then check: you measure glycerol 50% in the wider capillary (viscometer no. 2) instead of the thin one. The flow time is…",o:["about 10 times shorter", "practically the same", "about 10 times longer"],a:0,
+  e:"The constant of viscometer no. 2 is about 10 times larger, so t = ν/K is about 10 times shorter: convenient for viscous liquids. Each viscometer has its own constant, so the reference measurement with water must be repeated in it."},
+ {make(){const a=ETAW(20)/RHOW(20)*1000/0.01;return{q:`Measure in the app: distilled water, viscometer no. 1, bath at 20 °C. What is the mean flow time between marks A and B?`,a,u:"s",tol:0.05,e:`t = ν/K with ν = η/ρ ≈ 1.002 mPa·s / 998.1 kg/m³ ≈ 1.004 mm²/s and K ≈ 0.0100 mm²/s², so t ≈ ${qf(a,3)} s (accepted within 5%: the actual constant differs by up to 3% and you add the reaction error).`};}},
+ {q:`Measure in the app: ethanol and water in viscometer no. 1, at 20 °C. What viscosity of ethanol follows from η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>)?`,a:1.20,u:"mPa·s",tol:0.04,e:`The relative method gives η ≈ 1.20 mPa·s (accepted within 4%), independently of the viscometer constant. Average several times for each liquid.`},
+ {make(){const t0=qr(900,1100)/10,t=qr(500,3000)/10,r=qr(780,1150),a=1.002*r*t/(998.2*t0);return{q:`Calculate: in the same viscometer, water (η<sub>0</sub> = 1.002 mPa·s, ρ<sub>0</sub> = 998.2 kg/m³) flows in t<sub>0</sub> = ${qf(t0)} s, and a liquid with ρ = ${r} kg/m³ in t = ${qf(t)} s. What is its viscosity?`,a,u:"mPa·s",tol:0.01,e:`η = η<sub>0</sub>ρt/(ρ<sub>0</sub>t<sub>0</sub>) = ${qf(a,3)} mPa·s.`};}},
+ {make(){const s=qr(10,40)/10,a=8.314*s;return{q:`Calculate: the line ln t versus 1000/T has the slope ${qf(s)} K. What is the activation energy of viscous flow?`,a,u:"kJ/mol",tol:0.01,e:`E<sub>a</sub> = R × slope × 1000 = 8.314 × ${qf(s)} kJ/mol = ${qf(a,3)} kJ/mol.`};}}
+];

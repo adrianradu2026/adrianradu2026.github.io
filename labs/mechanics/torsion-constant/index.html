@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torsion Constant of a Wire: Static Method (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a known couple twists a metal wire; the angle read on the dial gives the torsion constant, and comparing wires of different materials, diameters and lengths gives the shear modulus.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/torsion-constant/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/torsion-constant/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/torsion-constant/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/torsion-constant/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/torsion-constant/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torsion Constant of a Wire: Static Method (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a known couple twists a metal wire; the angle read on the dial gives the torsion constant, and comparing wires of different materials, diameters and lengths gives the shear modulus.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/torsion-constant/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/torsion-constant/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:16/10}#f2{aspect-ratio:16/5}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Torsion Constant of a Wire: Static Method</h1>
+<p>A vertical metal wire is twisted by a <span class="hl hw">couple</span> produced by two equal weights pulling on threads tangent to a drum. The twist angle is read on a dial; the torque versus angle gives the <span class="hl hc">torsion constant</span>, and its dependence on the wire diameter and length gives the <span class="hl hb">shear modulus</span> of the material.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="mt">Wire material</label><select id="mt"><option value="st">Steel</option><option value="br">Brass</option><option value="cu">Copper</option><option value="al">Aluminum</option><option value="w">Tungsten</option></select></div>
+<div class="row"><div><label for="dd">Diameter d</label><select id="dd"><option value="1.0">1.0 mm</option><option value="1.5">1.5 mm</option><option value="2.0" selected>2.0 mm</option><option value="2.5">2.5 mm</option><option value="3.0">3.0 mm</option></select></div><div><label for="ll">Length L = <b id="llv"></b> cm</label><input id="ll" type="range" min="20" max="100" step="5" value="50"></div></div>
+<p class="er">Drum radius: R = 4.0 cm; g = 9.8055 m/s².</p>
+<div><label for="mm">Mass in each pan m = <b id="mmv"></b> g</label><input id="mm" type="range" min="0" max="200" step="10" value="0"></div>
+<p class="er" id="Mv"></p>
+<div class="row"><div><label for="ar">Dial reading α (°)</label><input id="ar" type="number" step="0.1" placeholder="°"></div><div style="align-self:end"><button id="rec">Record</button></div></div>
+<button id="clr">Clear table</button>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>Material</th><th>d (mm)</th><th>L (cm)</th><th>m (g)</th><th>M (mN·m)</th><th>α (read, °)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A vertical metal wire is rigidly clamped at the top; at the bottom it carries a horizontal drum of radius R with a pointer moving over a dial graduated in degrees. Two threads are wound on the drum in opposite directions, pass over two pulleys and end in pans. Two equal masses m placed in the pans produce a couple of torque M = 2mgR, with no net force on the wire. A magnifier enlarges the part of the dial next to the pointer, so the reading can be made to tenths of a degree.</p><p>What the app simulates: the elastic wire, with torsion constant K = πGd⁴/(32L), for the chosen material, diameter and length. The pointer has a small unknown zero offset, like a real unadjusted dial; the drum settles at its new equilibrium with light damping. Reading the angle and entering it in the table is done by the student.</p></details>
+<details><summary>Theory</summary><p>In the elastic range the torque twisting a wire is proportional to the twist angle: M = Kα, where K is the torsion constant. It depends on the material and on the wire dimensions.</p><p>For a cylindrical wire of length L and diameter d, each thin cylindrical layer of the wire is sheared in proportion to its distance from the axis; integrating the shear stresses over the cross section gives K = πGd⁴/(32L), where G is the shear modulus (modulus of rigidity) of the material. The constant grows with the fourth power of the diameter and decreases in inverse proportion to the length.</p><p>In the static method the torque is applied directly and the angle is measured. Two equal and opposite forces mg, tangent to the drum at the ends of a diameter, form a couple of torque M = 2mgR. The line M(α) has slope K; its intercept only reflects the zero position of the pointer. The dynamic method (the period of torsional oscillations) gives the same constant and is used in other labs.</p></details>
+<details><summary>Procedure</summary><p>Choose the wire. With empty pans, read the zero position of the pointer. Add the same mass to both pans in steps of 10–20 g and, after each step, once the pointer has stopped, read the angle on the magnifier and record it. Take at least five steps.</p><p>Repeat for the same material with other lengths (for example 30, 50, 80 cm) and other diameters, then for other materials. For thin, long wires use small masses so the angle stays within the dial range.</p></details>
+<details><summary>Data processing</summary><p>For each wire, the app plots the torque M = 2mgR against the angle read and computes the regression line: its slope, with the angle in radians, is K, with the uncertainty given by the error of the slope; the intercept with the angle axis is the zero position of the pointer. From K, d and L the shear modulus follows: G = 32KL/(πd⁴).</p><p>The relative uncertainty of G is ΔK/K + ΔL/L + 4Δd/d: the diameter enters to the fourth power, so a 0.01 mm error at d = 2 mm (0.5%) gives 2% in G. The diameter must be measured most precisely, with a micrometer, at several points along the wire.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The points M(α) must lie on a straight line: the torque is proportional to the deformation (Hooke’s law for torsion). For the same material, K must be inversely proportional to L and proportional to d⁴, and the computed modulus G must be the same for all wires, independent of their dimensions: G is a property of the material. Typical values are about 79 GPa for steel, 45 GPa for copper, 37 GPa for brass, 26 GPa for aluminum and 160 GPa for tungsten.</p><p>If the zero position is not subtracted, the individual values K = M/α are wrong, but the slope of the line is unaffected: the regression removes the systematic zero error. The strong dependence on diameter explains why very thin fibers (quartz, tungsten) are used in sensitive torsion balances, from Coulomb and Cavendish to the present day.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: torsion constant", "lens": "Magnifier on the pointer ↓", "noread": "First enter the angle read on the dial.", "moving": "Wait for the pointer to stop.", "range": "The angle exceeds the dial range: reduce the mass.", "xl": "α read (°)", "mn": {"st": "steel", "br": "brass", "cu": "copper", "al": "aluminum", "w": "tungsten"}};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const MAT={st:79e9,br:37e9,cu:45e9,al:26e9,w:161e9},GV=9.8055,R=0.04,Z0=4*(2*Math.random()-1);   // shear moduli (Pa), drum radius, zero offset of the pointer (deg)
+let C,al=0,alv=0,rows=[],last=performance.now();
+function setup(){const d=+$('dd').value/1000,L=+$('ll').value/100,mat=$('mt').value;C={mat,d,L,K:Math.PI*MAT[mat]*d**4/(32*L),m:+$('mm').value/1000,key:`${mat}|${$('dd').value}|${$('ll').value}`};
+  C.M=2*C.m*GV*R;$('llv').textContent=$('ll').value;$('mmv').textContent=$('mm').value;$('Mv').innerHTML=`M = 2mgR = <b>${dec(C.M*1000,2)}</b> mN·m`;}
+function target(){return Z0+C.M/C.K*180/Math.PI;}   // equilibrium reading (deg)
+function settle(D){const tg=target();const a=-(4*Math.PI**2/1.2**2)*(al-tg)-7*alv;alv+=a*D;al+=alv*D;}   // the drum settles with light damping
+function draw(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,xc=W/2,yc=H*0.52,Rd=Math.min(W,H)*0.40,r=Rd*0.42;cx.clearRect(0,0,W,H);
+  cx.font='11px "Hanken Grotesk",sans-serif';cx.fillStyle='#f0cfe1';cx.strokeStyle='#7a2e62';cx.textAlign='center';
+  for(let g=0;g<360;g++){const a=(g-90)*Math.PI/180,r2=g%10?(g%5?Rd-5:Rd-8):Rd-12;cx.beginPath();cx.moveTo(xc+Rd*Math.cos(a),yc+Rd*Math.sin(a));cx.lineTo(xc+r2*Math.cos(a),yc+r2*Math.sin(a));cx.stroke();
+    if(g%30===0)cx.fillText(g,xc+(Rd+14)*Math.cos(a),yc+(Rd+14)*Math.sin(a)+4);}
+  // threads to the pulleys and pans
+  const ang=(al-90)*Math.PI/180;cx.strokeStyle='#f0cfe1';cx.lineWidth=1;cx.beginPath();cx.moveTo(xc,yc-r);cx.lineTo(W*0.06,yc-r);cx.moveTo(xc,yc+r);cx.lineTo(W*0.94,yc+r);cx.stroke();
+  cx.fillStyle='#8a3a70';for(const[x,y]of[[W*0.06,yc-r+8],[W*0.94,yc+r-8]]){cx.beginPath();cx.arc(x,y,8,0,TAU);cx.fill();}
+  cx.fillStyle='#ffd166';cx.textAlign='left';cx.fillText(`m = ${$('mm').value} g`,W*0.02,yc-r-14);cx.textAlign='right';cx.fillText(`m = ${$('mm').value} g`,W*0.98,yc+r+22);
+  cx.fillStyle='rgba(255,79,176,.55)';cx.strokeStyle='#ff8ccf';cx.lineWidth=1.5;cx.beginPath();cx.arc(xc,yc,r,0,TAU);cx.fill();cx.stroke();
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(xc-0.2*Rd*Math.cos(ang),yc-0.2*Rd*Math.sin(ang));cx.lineTo(xc+(Rd-2)*Math.cos(ang),yc+(Rd-2)*Math.sin(ang));cx.stroke();
+  cx.fillStyle='#f0cfe1';cx.beginPath();cx.arc(xc,yc,4,0,TAU);cx.fill();
+  cx.font='600 13px "Hanken Grotesk",sans-serif';cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(T.lens,12,22);}
+function lens(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,ppd=W/12,yb=H*0.62;cx.clearRect(0,0,W,H);   // magnified scale around the pointer, 12 degrees across
+  cx.strokeStyle='#f0cfe1';cx.fillStyle='#f0cfe1';cx.font='13px "Hanken Grotesk",sans-serif';cx.textAlign='center';const c=W/2,a0=al;
+  for(let g=Math.floor(a0-7);g<=a0+7;g++){const x=c+(g-a0)*ppd,gg=((g%360)+360)%360;for(let k=0;k<10;k++){const xs=x+k*ppd/10,h=k===0?(gg%5?H*0.28:H*0.4):k===5?H*0.18:H*0.1;if(xs<0||xs>W)continue;cx.beginPath();cx.moveTo(xs,yb);cx.lineTo(xs,yb-h);cx.stroke();}
+    if(x>10&&x<W-10)cx.fillText(gg,x,yb+18);}
+  cx.strokeStyle='#ffd166';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(c,4);cx.lineTo(c,yb-2);cx.stroke();cx.lineWidth=1;
+  cx.font='600 12px "Hanken Grotesk",sans-serif';cx.textAlign='left';cx.fillText('×12',8,H-8);}
+function plot(){const v=CV.c3;if(!v)return;const keys=[...new Set(rows.map(r=>r.key))],cols=['#ff4fb0','#9ec5e8','#ffd166','#8de0a6','#c9a7ff','#ff9f6e'];
+  if(!rows.length){axes(v,0,90,0,160,'α (°)','M (mN·m)');$('fitr').textContent='';return;}
+  const xs=rows.map(r=>r.a),ys=rows.map(r=>r.M*1000),x0=Math.min(0,...xs),x1=Math.max(...xs)*1.1+1,y1=Math.max(...ys)*1.1+1;const{X,Y}=axes(v,x0,x1,0,y1,T.xl,'M (mN·m)');const cx=v.x,out=[];
+  keys.forEach((k,j)=>{const R_=rows.filter(r=>r.key===k),c=cols[j%6];cx.fillStyle=c;R_.forEach(r=>{cx.beginPath();cx.arc(X(r.a),Y(r.M*1000),4,0,TAU);cx.fill();});
+    if(new Set(R_.map(r=>r.a)).size>=2){const f=linfit(R_.map(r=>r.a*Math.PI/180),R_.map(r=>r.M));cx.strokeStyle=c;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(x0),Y(1000*(f.a+f.b*x0*Math.PI/180)));cx.lineTo(X(x1),Y(1000*(f.a+f.b*x1*Math.PI/180)));cx.stroke();
+      const r0=R_[0],Gm=32*f.b*r0.L/(Math.PI*r0.d**4);
+      out.push(`<span style="color:${c}">${T.mn[r0.mat]}, d = ${dec(r0.d*1000,1)} mm, L = ${dec(r0.L*100,0)} cm: K = <b>${sig(f.b*1000,4)} ± ${sig(f.sb*1000,2)}</b> mN·m/rad, α<sub>0</sub> = ${dec(-f.a/f.b*180/Math.PI,1)}°, G = 32KL/(πd⁴) = <b>${dec(Gm/1e9,1)}</b> GPa</span>`);}});
+  $('fitr').innerHTML=out.join('<br>');}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T.mn[r.mat]}</td><td>${dec(r.d*1000,1)}</td><td>${dec(r.L*100,0)}</td><td>${dec(r.m*1000,0)}</td><td>${dec(r.M*1000,2)}</td><td>${dec(r.a,1)}</td></tr>`).join('');
+  mail(rows.map((r,i)=>`${i+1}: ${r.mat}, d = ${r.d*1000} mm, L = ${r.L*100} cm, m = ${r.m*1000} g, reading = ${r.a} deg`).join('\n'));plot();}
+window.redraw=()=>{draw();lens();plot();};
+function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;const n=10;for(let i=0;i<n;i++)settle(D/n);draw();lens();requestAnimationFrame(loop);}
+['mt','dd'].forEach(id=>$(id).onchange=setup);['ll','mm'].forEach(id=>$(id).oninput=setup);
+$('rec').onclick=()=>{const a=parseFloat(($('ar').value||'').replace(',','.'));if(!isFinite(a)){$('msg').textContent=T.noread;return;}
+  if(Math.abs(al-target())>0.2){$('msg').textContent=T.moving;return;}if(target()>350){$('msg').textContent=T.range;return;}$('msg').textContent='';
+  rows.push({mat:C.mat,d:C.d,L:C.L,m:C.m,M:C.M,a,key:C.key});$('ar').value='';table();};
+$('clr').onclick=()=>{rows=[];table();};
+setup();al=Z0;table();requestAnimationFrame(loop);
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -66,6 +66,13 @@ button:hover{border-color:var(--sky)}:focus-visible{outline:2px solid var(--sky)
 <div class="row"><button id="undo">Deshacer</button><button id="reset">Restablecer</button></div>
 <div class="hist"><h2>Dónde caen las energías actuales entre las 87 500 energías de entrenamiento</h2><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div><div class="hc"><canvas></canvas></div></div>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar comentarios</a> (radu.adrian@upb.ro): el mensaje incluye el pozo y las energías actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,

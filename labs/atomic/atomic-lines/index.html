@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The prism spectroscope: emission and absorption spectra (virtual lab)</title>
+<meta name="description" content="Virtual lab: calibrate a prism spectroscope with the mercury lines, reading positions on the scale seen in the telescope field; then measure the wavelengths of the helium, neon and sodium lines, identify an unknown lamp and delimit the absorption bands of potassium permanganate.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/atomic-lines/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/atomic-lines/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/atomic-lines/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/atomic-lines/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/atomic-lines/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The prism spectroscope: emission and absorption spectra (virtual lab)">
+<meta property="og:description" content="Virtual lab: calibrate a prism spectroscope with the mercury lines, reading positions on the scale seen in the telescope field; then measure the wavelengths of the helium, neon and sodium lines, identify an unknown lamp and delimit the absorption bands of potassium permanganate.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/atomic-lines/">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/atomic-lines/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#atomic">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The prism spectroscope: emission and absorption spectra</h1>
+<p>Each element emits its own set of <span class="hl hw">spectral lines</span>, as characteristic as a fingerprint. With a prism spectroscope calibrated with the <span class="hl hc">mercury lines</span>, you measure the wavelengths emitted by other sources, <span class="hl hb">identify an unknown element</span> and see how a colored solution cuts dark bands out of the continuous spectrum.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="ss">Source</label><select id="ss"><option value="hg">mercury lamp</option><option value="he">helium tube</option><option value="ne">neon tube</option><option value="na">sodium lamp</option><option value="un">unknown lamp</option><option value="ab">bulb + KMnO₄ solution</option></select></div><div><label for="sw">Slit</label><select id="sw"><option value="0.5">narrow</option><option value="1" selected>medium</option><option value="2.5">wide</option></select></div></div><div><label for="ts">Telescope rotation</label><input id="ts" type="range" min="0" max="200" step="0.05" value="100"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fine</button><button id="fp">fine ▶</button><button id="bp">▶▶</button></div><p class="er">Rotate the telescope until the line appears in the field and read its position on the scale, estimating tenths of a division. For mercury also choose the wavelength of the line. For the KMnO₄ solution record the edges of the dark bands.</p><div id="hw"><div><label for="lh">Mercury line</label><select id="lh"><option value="623.4">623.4 nm</option><option value="579.1">579.1 nm</option><option value="577">577.0 nm</option><option value="546.1" selected>546.1 nm</option><option value="491.6">491.6 nm</option><option value="435.8">435.8 nm</option><option value="407.8">407.8 nm</option><option value="404.7">404.7 nm</option></select></div></div><div class="row"><div><label for="xi">x (div)</label><input id="xi" type="number" step="0.1"></div><button id="rec">Record</button><button id="clr">Clear</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>x (div)</th><th>λ (nm)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="uw"><p class="er">Compare the measured wavelengths with the table in the “Data processing” section and choose the element.</p><div class="row"><div><label for="uk">Element in the unknown lamp</label><select id="uk"><option value="h">hydrogen</option><option value="li">lithium</option><option value="na">sodium</option><option value="zn">zinc</option><option value="cd">cadmium</option></select></div><button id="chk">Check</button></div><p class="er" id="res"></p></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message contains the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The spectroscope has three tubes arranged around a prism. The collimator has at one end an adjustable slit, pointed at the source, and at the other a lens that turns the light from the slit into a parallel beam. The prism deviates each wavelength by a different angle. The telescope, which can be rotated, forms one image of the slit for each wavelength: a spectral line. The third tube projects, by reflection on one face of the prism, the image of an illuminated micrometer scale, which is seen superimposed on the spectrum.</p><p>The sources are a mercury vapor lamp, helium and neon discharge tubes, a sodium lamp, a spectral lamp with an unknown element, and an incandescent bulb in front of which a cell with potassium permanganate solution is placed.</p><p>What the app simulates: the positions of the lines on the scale, given by the nonlinear dispersion of the prism (different each time the page loads), their relative intensities, the broadening of the lines when the slit is opened and the absorption bands of the solution. From your readings for mercury, the app builds the calibration curve and reads on it the wavelengths of the other lines. Reading the scale, recognizing the lines and identifying the element are done by the student.</p></details>
+<details><summary>Theory</summary><p>An atom can exist only in states with well-defined energies. On passing from a state of energy E<sub>n</sub> to one of lower energy E<sub>m</sub> it emits a photon whose frequency is given by hν = E<sub>n</sub> − E<sub>m</sub>. All the radiation emitted forms the emission spectrum, which for atoms consists of isolated lines, because the energy levels are discrete. Each element has its own system of levels, hence its own spectrum: spectral analysis is based on this.</p><p>Molecules have, besides the energy of the electrons, vibrational and rotational energies, with very closely spaced levels; their spectra consist of bands. If radiation with a continuous spectrum passes through a substance, the substance absorbs precisely the radiation it could emit, and the continuous spectrum appears crossed by dark lines or bands: the absorption spectrum.</p><p>The prism separates the radiation because its refractive index depends on wavelength: violet is deviated more than red. The dependence is not linear, so the lines are spread out in the violet and crowded in the red, and the spectroscope must be calibrated with a source whose wavelengths are known. The calibration curve is well described by λ = λ₀ + C/(x − x₀).</p><p>The width of the observed lines is set by the slit width: a narrow slit gives fine but faint lines, and a wide one gives bright lines, which may however merge if they are close together.</p></details>
+<details><summary>Procedure</summary><p>With the mercury lamp and the narrow slit, rotate the telescope from one end of the spectrum to the other and recognize the lines by color and intensity: red (623.4 nm), the yellow doublet (579.1 and 577.0 nm), green (546.1 nm), faint blue-green (491.6 nm), blue (435.8 nm) and violet (407.8 and 404.7 nm). For each, read the position on the scale, to tenths of a division, choose the wavelength and record.</p><p>Move on to the helium tube, then the neon tube and the sodium lamp: for each line read the position and record it; the wavelength appears in the table, read on your calibration curve. Also note the color and intensity of the lines. Open the slit and observe what happens to the doublets.</p><p>Then measure the lines of the unknown lamp. Finally place the potassium permanganate solution in front of the bulb and record, for each dark band in the green region, its two edges.</p></details>
+<details><summary>Data processing</summary><p>For each source, make a table with the color, intensity, position and wavelength of the lines. The mean deviation of the calibration lines from the curve, shown under the plot, tells you how well you read the scale; a value above 0.2 divisions means that a line was misread or misassigned.</p><p>The strongest lines of a few elements, in nanometers: hydrogen 656.3, 486.1, 434.0, 410.2. Lithium 670.8, 610.4, 460.3. Sodium 589.0 and 589.6 (doublet), 568.8, 615.4. Zinc 636.2, 481.1, 472.2, 468.0. Cadmium 643.8, 508.6, 480.0, 467.8. Helium 706.5, 667.8, 587.6, 501.6, 492.2, 471.3, 447.1. Neon has a dense group of red and orange lines between 585 and 700 nm.</p><p>Compare the wavelengths measured for the unknown lamp with these values, choose the element and check. For permanganate, compute the center and the width of each band.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The wavelengths obtained for helium and sodium must agree with the tabulated ones within about 1 nm; the deviations are larger in the red, where one scale division covers more nanometers. The yellow helium line (587.6 nm) and the sodium doublet (589.0 and 589.6 nm) are very close: it was precisely such a line, observed in the spectrum of the Sun and not attributable to any known element, that led to the discovery of helium.</p><p>An element is identified not by a single line but by the whole set: two elements may each have a line at almost the same wavelength, but not the same spectrum. The yellow doublets of mercury and of sodium are seen separately only with the narrow slit: the resolving power of the spectroscope is limited by the slit width.</p><p>The permanganate bands are almost equally spaced in frequency: they correspond to the same electronic transition of the ion, accompanied by the excitation of one, two, three vibrational quanta. The solution absorbs green and transmits red and violet, hence its color.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: prism spectroscope", "field": "telescope field, with the micrometer scale", "src": "source", "rms": "Mean deviation of the calibration lines from the curve", "morec": "The calibration curve requires at least four different mercury lines, read correctly.", "need": "Type the position read on the scale.", "far": "The position you typed is not in the telescope field: read the scale next to the line.", "noline": "There is no line (or band edge) of the source at this position: read the scale again.", "badl": "At this position there is a different mercury line from the one chosen.", "moreu": "First measure at least three lines of the unknown lamp.", "oku": "Correct identification ✓", "badu": "The measured lines do not belong to this element: compare with the table again."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// approximate color of a wavelength (nm)
+function wcol(l,a){let r=0,g=0,b=0;if(l<380){r=0.7;g=0.4;b=1;}else if(l<440){r=(440-l)/60*0.7+0.3;g=0.25;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else{r=1;}
+  const f=l<420?0.7+0.3*(l-380)/40:l>680?Math.max(0.35,0.35+0.65*(750-l)/70):1,c=q=>Math.round(255*Math.max(0,Math.min(1,q*Math.max(0.45,f))));return`rgba(${c(r)},${c(g)},${c(b)},${a==null?1:a})`;}
+// Hartmann fit  λ = λ0 + C/(x − x0)  to calibration points: scan λ0, linear fit of x against 1/(λ − λ0)
+function hartmann(xs,ls){let best=null;for(let l0=60;l0<=360;l0+=1){const u=ls.map(l=>1/(l-l0)),f=linfit(u,xs);let s=0;xs.forEach((x,i)=>{s+=(x-f.a-f.b*u[i])**2;});if(!best||s<best.s)best={s,l0,x0:f.a,C:f.b};}
+  best.rms=Math.sqrt(best.s/xs.length);best.lam=x=>best.l0+best.C/(x-best.x0);return best;}
+
+const L0=188+14*Math.random(),XA=8+5*Math.random(),XE=186+6*Math.random(),CC=(XE-XA)/(1/(400-L0)-1/(700-L0)),X0=XA-CC/(700-L0),xof=l=>X0+CC/(l-L0),lof=x=>L0+CC/(x-X0);   // scale division of a wavelength (prism dispersion), different in every session
+const SRC={hg:[[623.4,0.4],[579.1,0.9],[577.0,0.9],[546.1,1],[491.6,0.35],[435.8,1],[407.8,0.5],[404.7,0.8]],
+ he:[[706.5,0.35],[667.8,0.7],[587.6,1],[504.8,0.2],[501.6,0.6],[492.2,0.4],[471.3,0.45],[447.1,0.7],[438.8,0.2],[402.6,0.3]],
+ ne:[[692.9,0.4],[671.7,0.4],[667.8,0.5],[659.9,0.5],[650.6,0.6],[640.2,1],[633.4,0.7],[626.6,0.6],[614.3,0.8],[609.6,0.6],[603.0,0.5],[594.5,0.6],[588.2,0.6],[585.2,1],[540.1,0.4]],
+ na:[[615.4,0.15],[589.6,1],[589.0,1],[568.8,0.25],[498.3,0.12]],h:[[656.3,1],[486.1,0.9],[434.0,0.6],[410.2,0.35]],li:[[670.8,1],[610.4,0.6],[460.3,0.3]],
+ cd:[[643.8,1],[508.6,1],[480.0,0.9],[467.8,0.6],[441.5,0.2]],zn:[[636.2,0.9],[481.1,1],[472.2,0.9],[468.0,0.7]]},
+ BND=[[566,576],[542,552],[521,531],[502,512]],UNK=['h','li','cd','zn'][Math.floor(Math.random()*4)];
+let rows=[],last=performance.now(),cal=null;const ss=()=>$('ss').value,tx=()=>+$('ts').value,lines=()=>ss()==='un'?SRC[UNK]:ss()==='ab'?BND.flat().map(l=>[l,1]):SRC[ss()];
+function calib(){const P=rows.filter(r=>r.s==='hg'&&r.ok),u=[...new Set(P.map(r=>r.l))];cal=u.length>=4?hartmann(P.map(r=>r.x),P.map(r=>r.l)):null;}
+window.demo=()=>{rows=[];for(const[l]of SRC.hg)rows.push({s:'hg',l,x:+(xof(l)+0.04*gauss()).toFixed(1),ok:true});for(const[l]of SRC.he)rows.push({s:'he',x:+(xof(l)+0.04*gauss()).toFixed(1),ok:true});$('ss').value='he';$('ts').value=xof(587.6)+2;setSrc();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const cxm=W*0.5,cym=H*0.5,R=H*0.46,t=tx(),pd=R/10,sl=+$('sw').value,s=ss();
+  cx.save();cx.beginPath();cx.arc(cxm,cym,R,0,TAU);cx.clip();cx.fillStyle='#090207';cx.fillRect(cxm-R,cym-R,2*R,2*R);const y0=cym-R*0.25,hh=R*1.25;
+  if(s==='ab'){for(let p=-R;p<R;p+=2){const l=lof(t+p/pd);if(!(l>385&&l<720))continue;let tr=1;for(const[a,b]of BND){const c=(a+b)/2;tr*=1-0.85*Math.exp(-(((l-c)/4.2)**4));}cx.fillStyle=wcol(l,0.75*tr);cx.fillRect(cxm+p,y0,2,hh);}}
+  else for(const[l,i]of lines()){const p=cxm+(xof(l)-t)*pd;if(p<cxm-R-9||p>cxm+R+9)continue;const w=Math.max(1.5,0.12*sl*pd);cx.fillStyle=wcol(l,Math.min(1,(0.3+0.7*i)*(0.55+0.25*sl)));cx.fillRect(p-w/2,y0,w,hh);}
+  // illuminated scale seen in the same field
+  cx.strokeStyle='#ffe9a8';cx.fillStyle='#ffe9a8';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';for(let k=Math.floor((t-11)*2);k<=(t+11)*2;k++){const d=k/2,p=cxm+(d-t)*pd,big=k%20===0,mid=k%2===0;cx.beginPath();cx.moveTo(p,y0-2);cx.lineTo(p,y0-(big?22:mid?14:8));cx.stroke();if(k%10===0)cx.fillText(d,p,y0-27);}
+  cx.restore();cx.strokeStyle='#9ec5e8';cx.lineWidth=2;cx.beginPath();cx.arc(cxm,cym,R,0,TAU);cx.stroke();cx.lineWidth=1;lab(cx,T.field,cxm,H*0.985);lab(cx,T.src+': '+$('ss').selectedOptions[0].textContent,W*0.02,H*0.08,'left','#ffd166');}
+function plot(){calib();const v=CV.c1;if(!v)return;const cx=v.x,P=rows.filter(r=>r.s==='hg'&&r.ok),{X,Y}=axes(v,0,200,380,720,'x (div)','λ (nm)');if(cal){cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();let st=0;for(let x=0;x<=200;x+=1){const l=cal.lam(x);if(!(l>380&&l<720)){st=0;continue;}st?cx.lineTo(X(x),Y(l)):cx.moveTo(X(x),Y(l));st=1;}cx.stroke();
+    const Q=rows.filter(r=>r.s===ss()&&r.s!=='hg'&&r.ok);dots(cx,X,Y,Q.map(r=>r.x),Q.map(r=>Math.max(380,Math.min(720,cal.lam(r.x)))),'#9ec5e8');}dots(cx,X,Y,P.map(r=>r.x),P.map(r=>r.l));$('fitr').innerHTML=cal?`${T.rms}: <b>${dec(cal.rms,2)}</b> div`:T.morec;}
+function table(){calib();$('tb').innerHTML=rows.filter(r=>r.s===ss()).sort((a,b)=>a.x-b.x).slice(-40).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.x,1)}</td><td>${r.s==='hg'?dec(r.l,1):(cal&&r.ok?'<b>'+dec(cal.lam(r.x),1)+'</b>':'—')}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.s}${r.s==='hg'?' '+r.l+' nm':''}, x = ${r.x} div${r.ok?'':' (x)'}`).join('\n'));}
+function setSrc(){$('hw').style.display=ss()==='hg'?'':'none';$('uw').style.display=ss()==='un'?'':'none';$('msg').textContent='';table();}
+$('rec').onclick=()=>{const x=num('xi'),s=ss();if(!isFinite(x)){$('msg').textContent=T.need;return;}if(Math.abs(x-tx())>11){$('msg').textContent=T.far;return;}const tol=s==='ab'?0.5:0.2;let ok,l;
+  if(s==='hg'){l=+$('lh').value;ok=near(x,xof(l),tol);$('msg').textContent=ok?'':SRC.hg.some(q=>near(x,xof(q[0]),tol))?T.badl:T.noline;rows=rows.filter(r=>!(r.s==='hg'&&r.l===l));}
+  else{ok=lines().some(q=>near(x,xof(q[0]),tol));$('msg').textContent=ok?'':T.noline;}rows.push({s,l,x:+x.toFixed(1),ok});$('xi').value='';table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.s!==ss());table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const n=rows.filter(r=>r.s==='un'&&r.ok).length;if(!cal){$('res').textContent=T.morec;return;}if(n<Math.min(3,SRC[UNK].length)){$('res').textContent=T.moreu;return;}const ok=$('uk').value===UNK;$('res').innerHTML=`<span ${okc(ok)}>${ok?T.oku:T.badu}</span>`;};
+$('ss').onchange=setSrc;holdBtns([['bm',-12],['fm',-1],['fp',1],['bp',12]]);
+window.redraw=()=>{scene();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('ts');s.value=Math.max(0,Math.min(200,+s.value+hold*D));}scene();requestAnimationFrame(loop);})(last);setSrc();window._t={xof,UNK,SRC};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

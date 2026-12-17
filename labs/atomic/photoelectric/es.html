@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El efecto fotoeléctrico y la constante de Planck (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: las líneas de una lámpara de mercurio, seleccionadas con filtros interferenciales, inciden sobre el cátodo de una célula fotoeléctrica; anula la fotocorriente con una tensión de frenado, lee la tensión de corte para cada frecuencia y determina la constante de Planck y el trabajo de extracción.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/photoelectric/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/photoelectric/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/photoelectric/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/photoelectric/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/photoelectric/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El efecto fotoeléctrico y la constante de Planck (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: las líneas de una lámpara de mercurio, seleccionadas con filtros interferenciales, inciden sobre el cátodo de una célula fotoeléctrica; anula la fotocorriente con una tensión de frenado, lee la tensión de corte para cada frecuencia y determina la constante de Planck y el trabajo de extracción.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/photoelectric/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/photoelectric/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/7}#f1{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El efecto fotoeléctrico y la constante de Planck</h1>
+<p>La luz arranca electrones de un <span class="hl hw">fotocátodo</span> solo si su frecuencia supera un umbral, y la energía de los electrones crece linealmente con la frecuencia, por débil o intensa que sea la luz. Anulando la fotocorriente con una <span class="hl hc">tensión de frenado</span> para varias líneas del mercurio obtienes la recta de Einstein, de la que resultan la <span class="hl hb">constante de Planck</span> y el trabajo de extracción.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="cc">Fotocátodo</label><select id="cc"><option value="k">potasio</option><option value="cs">cesio–antimonio</option><option value="na">sodio</option><option value="un">desconocido</option></select></div><div><label for="ll">Filtro interferencial</label><select id="ll"><option value="365">365 nm (ultravioleta)</option><option value="405">405 nm (violeta)</option><option value="436" selected>436 nm (azul)</option><option value="546">546 nm (verde)</option><option value="578">578 nm (amarillo)</option></select></div></div><div><label for="ir">Apertura del diafragma (%)</label><input id="ir" type="range" min="20" max="100" step="1" value="70"></div><div><label for="uu">Tensión de frenado</label><input id="uu" type="range" min="0" max="3" step="0.001" value="0"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><div class="meter" id="uv"></div><div><label for="rg">Escala del nanoamperímetro</label><select id="rg"><option value="0.1">±0,1 nA</option><option value="1">±1 nA</option><option value="10">±10 nA</option><option value="100" selected>±100 nA</option></select></div><p class="er">Aumenta la tensión de frenado hasta que la aguja del nanoamperímetro llegue a cero, pasando poco a poco a escalas más sensibles. Calcula la frecuencia de la línea, ν = c/λ, escríbela y registra: la tensión del voltímetro se anota como U₀.</p><div class="row"><div><label for="nu">ν (10¹⁴ Hz)</label><input id="nu" type="number" step="0.001"></div><button id="rec">Registrar U₀</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>λ (nm)</th><th>ν (10¹⁴ Hz)</th><th>U₀ (V)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos tres líneas, calcula a partir de la pendiente y la ordenada en el origen de la recta la constante de Planck y el trabajo de extracción y comprueba tu cálculo.</p><div class="row"><div><label for="hh">h (10⁻³⁴ J·s)</label><input id="hh" type="number" step="0.001"></div><div><label for="ww">W (eV)</label><input id="ww" type="number" step="0.001"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Sobre un banco óptico se colocan una lámpara de vapor de mercurio, un diafragma iris que regula el flujo luminoso, una lente que concentra la luz, un disco con filtros interferenciales y una célula fotoeléctrica al vacío. Cada filtro deja pasar una sola línea del espectro del mercurio: 365,0 nm, 404,7 nm, 435,8 nm, 546,1 nm o 578,0 nm.</p><p>La célula tiene un fotocátodo metálico depositado en la pared de la ampolla y un ánodo anular, por el que la luz pasa sin tocarlo. Entre ánodo y cátodo se aplica una tensión de frenado ajustable entre 0 y 3 V, medida por un voltímetro electrónico; la corriente de la célula, del orden de nanoamperios, la indica un nanoamperímetro analógico con cero central y cuatro sensibilidades.</p><p>Qué simula la aplicación: la fotocorriente en función de la tensión de frenado para cada línea y cada fotocátodo, proporcional al flujo luminoso; una corriente inversa muy pequeña, debida a los electrones emitidos por el ánodo; el ruido del nanoamperímetro. El trabajo de extracción de cada fotocátodo tiene una pequeña desviación aleatoria, y el del desconocido es aleatorio. La anulación de la corriente, el cálculo de las frecuencias y la determinación de h y W los hace el estudiante.</p></details>
+<details><summary>Teoría</summary><p>La emisión de electrones por un metal iluminado tiene rasgos que la teoría ondulatoria no puede explicar: existe una frecuencia umbral por debajo de la cual no se emite ningún electrón, por intensa que sea la luz; la energía cinética máxima de los electrones depende solo de la frecuencia; la corriente de saturación es proporcional al flujo luminoso; la emisión comienza prácticamente al instante.</p><p>Einstein explicó estas leyes admitiendo que la luz de frecuencia ν cede energía al metal solo en porciones hν, los fotones. Un electrón absorbe un único fotón; parte de la energía, al menos el trabajo de extracción W, se gasta en salir del metal, y el resto queda como energía cinética: E<sub>c,máx</sub> = hν − W. La emisión solo es posible si hν ≥ W, es decir, para ν ≥ ν₀ = W/h o λ ≤ λ₀ = hc/W.</p><p>Si el ánodo es negativo respecto al cátodo, los electrones son frenados. Solo llegan al ánodo los de energía cinética mayor que eU, y la corriente se anula a la tensión de corte U₀, para la cual eU₀ = E<sub>c,máx</sub>. Resulta U₀ = (h/e)·ν − W/e: la tensión de corte es una función lineal de la frecuencia, de pendiente h/e, la misma para cualquier metal, y ordenada en el origen −W/e.</p><p>En una célula real la tensión de corte está desplazada por la diferencia de potencial de contacto entre cátodo y ánodo, de modo que de la ordenada en el origen se obtiene un trabajo de extracción efectivo de la célula. La pendiente no se ve afectada.</p></details>
+<details><summary>Procedimiento</summary><p>Elige el fotocátodo y un filtro. Con tensión de frenado nula, observa la fotocorriente y cómo depende de la apertura del diafragma. Aumenta después la tensión: la corriente disminuye. A medida que la aguja se acerca a cero, pasa a escalas más sensibles y ajusta fino hasta que la aguja esté exactamente en cero; la tensión leída entonces es U₀.</p><p>Calcula la frecuencia de la línea a partir de la longitud de onda del filtro y registra. Repite para todas las líneas que producen fotocorriente. Para al menos una línea, repite la determinación con otra apertura del diafragma y compara los valores de U₀.</p><p>Si para alguna línea el nanoamperímetro no indica ninguna corriente positiva ni en la escala más sensible, la línea está por debajo del umbral: anota la observación, te servirá para comprobar el trabajo de extracción. Repite después las mediciones para otro fotocátodo.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La aplicación representa los puntos (ν, U₀) y, a partir de tres líneas distintas, la recta de regresión, con la pendiente y la ordenada en el origen acompañadas de sus incertidumbres. De la pendiente calculas h = e·pendiente, con e = 1,602·10⁻¹⁹ C (una pendiente de 0,41 V por 10¹⁴ Hz significa 4,1·10⁻¹⁵ V·s), y de la ordenada en el origen W = −e·U₀(ν = 0), que en electronvoltios es numéricamente igual a la ordenada en el origen con el signo cambiado.</p><p>Escribe los dos resultados en los campos de comprobación. La aplicación te confirma si resultan correctamente de tu recta y te muestra la desviación de h respecto al valor aceptado. La incertidumbre relativa de h es igual a la de la pendiente. Calcula también la longitud de onda umbral λ₀ = hc/W.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Comprueba tres cosas. Los puntos deben situarse sobre una recta: la energía de los electrones crece linealmente con la frecuencia. La tensión de corte no debe depender de la apertura del diafragma, aunque la corriente cambie mucho: la energía de un electrón no depende del flujo luminoso. Las rectas obtenidas para fotocátodos distintos deben ser paralelas: la pendiente h/e es universal, solo la ordenada en el origen depende del material.</p><p>El valor de h suele resultar unos pocos por ciento menor que el aceptado. La causa es la corriente inversa del ánodo: la aguja pasa por cero un poco antes de que todos los electrones del cátodo sean detenidos, y el efecto crece con U₀, reduciendo la pendiente. Es un error sistemático, que la incertidumbre de la pendiente no recoge.</p><p>Compara la longitud de onda umbral calculada con tus observaciones: las líneas con λ > λ₀ no deben haber producido fotocorriente. Para el fotocátodo de sodio el umbral está en el visible, y las líneas verde y amarilla no arrancan electrones, por mucho que abras el diafragma. Para el fotocátodo desconocido, el trabajo de extracción hallado te permite decir en qué región espectral empieza a ser sensible.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: efecto fotoeléctrico", "lamp": "lámpara de Hg", "iris": "diafragma", "lens": "lente", "filt": "filtro", "cell": "célula fotoeléctrica", "na": "nanoamperímetro", "slope": "pendiente", "icpt": "ordenada en el origen", "more": "Para la recta se necesitan al menos tres líneas espectrales distintas, medidas correctamente.", "need": "Escribe la frecuencia de la línea, en 10¹⁴ Hz.", "nothr": "No hay fotocorriente para esta línea: su frecuencia está por debajo del umbral del fotocátodo. Anota la observación y pasa a otra línea.", "notzero": "La fotocorriente no está anulada a esta tensión: lleva la aguja exactamente a cero en la escala más sensible.", "badnu": "La frecuencia no corresponde a la longitud de onda del filtro: ν = c/λ.", "needr": "Escribe los valores calculados de h y W.", "okcalc": "cálculo correcto ✓", "badh": "no resulta de la pendiente: h = e·pendiente (atención al factor 10¹⁴)", "badw": "no resulta de la ordenada en el origen: W = −e·U₀(ν = 0)", "devi": "Desviación de h respecto al valor aceptado, 6,626·10⁻³⁴ J·s"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const QE=1.602176634e-19,HP=6.62607015e-34,C0=2.99792458e8;
+const LN={365:[365.0,'#c9b8ff',0.55],405:[404.7,'#9a5cff',0.5],436:[435.8,'#4f78ff',1],546:[546.1,'#4be36b',0.8],578:[578.0,'#ffd94a',0.4]};   // Hg lines: wavelength (nm), color, relative strength
+const WK={k:1.75*(1+0.03*(Math.random()-0.5)),cs:1.45*(1+0.03*(Math.random()-0.5)),na:2.29*(1+0.01*(Math.random()-0.5)),un:1.35+0.55*Math.random()};  // effective work functions (eV)
+let U=0,rows=[],last=performance.now(),nz=0,iC=0,lfit=null;
+const cc=()=>$('cc').value,ll=()=>+$('ll').value,hv=l=>HP*C0/(LN[l][0]*1e-9)/QE,u0=()=>hv(ll())-WK[cc()];
+// noise-free current (nA): cathode photocurrent with a parabolic foot, minus a small anode current
+function cur(u){const l=ll(),s=u0(),ph=(+$('ir').value/100)**2*LN[l][2],Is=s>0?60*ph*Math.min(1,0.25+0.6*s):0;return(s>0&&u<s?Is*(1-u/s)**2:0)-0.024*ph*(1-Math.exp(-u/0.15));}
+function ustar(){const s=u0();if(!(s>0.02))return NaN;let a=0.001,b=s;for(let k=0;k<50;k++){const m=(a+b)/2;if(cur(m)>0)a=m;else b=m;}return(a+b)/2;}
+window.demo=()=>{rows=[];for(const l of[365,405,436,546,578]){$('ll').value=l;const s=ustar();if(isFinite(s))rows.push({c:cc(),l,nu:+(C0/(LN[l][0]*1e-9)/1e14).toFixed(3),u:+(s+0.004*gauss()).toFixed(3),ok:true,tag:''});}$('ll').value=436;U=ustar();$('uu').value=U;$('rg').value='0.1';table();draw();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const l=ll(),col=LN[l][1],yb=H*0.52,op=+$('ir').value/100,x1=W*0.05,xi=W*0.2,xl=W*0.29,xf=W*0.39,xc=W*0.52,hb=H*0.16*op;
+  cx.strokeStyle='#7a5d70';cx.lineWidth=3;cx.beginPath();cx.moveTo(W*0.02,H*0.86);cx.lineTo(W*0.6,H*0.86);cx.stroke();cx.lineWidth=1;for(const q of[x1+W*0.03,xi,xl,xf,xc]){cx.beginPath();cx.moveTo(q,H*0.86);cx.lineTo(q,yb+H*0.2);cx.stroke();}
+  // white beam lamp → filter, monochromatic beam filter → cathode
+  cx.globalAlpha=0.5;cx.fillStyle='#e9e6f5';cx.beginPath();cx.moveTo(x1+W*0.06,yb-H*0.02);cx.lineTo(xi,yb-hb);cx.lineTo(xl,yb-hb);cx.lineTo(xf,yb-hb*0.6);cx.lineTo(xf,yb+hb*0.6);cx.lineTo(xl,yb+hb);cx.lineTo(xi,yb+hb);cx.lineTo(x1+W*0.06,yb+H*0.02);cx.fill();
+  cx.fillStyle=col;cx.globalAlpha=0.35+0.45*op;cx.beginPath();cx.moveTo(xf,yb-hb*0.6);cx.lineTo(xc-W*0.012,yb-hb*0.15);cx.lineTo(xc-W*0.012,yb+hb*0.15);cx.lineTo(xf,yb+hb*0.6);cx.fill();cx.globalAlpha=1;
+  cx.fillStyle='#5c2149';cx.fillRect(x1-W*0.02,yb-H*0.2,W*0.08,H*0.4);cx.fillStyle='#e9e6f5';cx.beginPath();cx.arc(x1+W*0.02,yb,H*0.05,0,TAU);cx.fill();lab(cx,T.lamp,x1+W*0.02,yb-H*0.25);
+  cx.fillStyle='#2a0920';cx.strokeStyle='#f0cfe1';cx.fillRect(xi-3,yb-H*0.24,6,H*0.24-hb);cx.fillRect(xi-3,yb+hb,6,H*0.24-hb);cx.strokeRect(xi-3,yb-H*0.24,6,H*0.24-hb);cx.strokeRect(xi-3,yb+hb,6,H*0.24-hb);lab(cx,T.iris,xi,yb-H*0.29);
+  cx.strokeStyle='#9ec5e8';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(xl,yb,W*0.008,H*0.2,0,0,TAU);cx.stroke();lab(cx,T.lens,xl,yb-H*0.25);
+  cx.lineWidth=1;cx.fillStyle='#3a1630';cx.strokeStyle='#f0cfe1';cx.beginPath();cx.ellipse(xf,yb-H*0.06,W*0.012,H*0.3,0,0,TAU);cx.fill();cx.stroke();cx.fillStyle=col;cx.beginPath();cx.ellipse(xf,yb,W*0.008,H*0.1,0,0,TAU);cx.fill();lab(cx,T.filt+' '+dec(LN[l][0],1)+' nm',xf,yb-H*0.4);
+  // photocell: glass bulb, cathode plate, anode ring
+  cx.strokeStyle='#9ec5e8';cx.beginPath();cx.ellipse(xc+W*0.02,yb,W*0.045,H*0.26,0,0,TAU);cx.stroke();cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.arc(xc-W*0.04,yb,H*0.22,-Math.PI*0.18,Math.PI*0.18);cx.stroke();cx.lineWidth=1.5;cx.strokeStyle='#f0cfe1';cx.beginPath();cx.ellipse(xc-W*0.002,yb,W*0.006,H*0.12,0,0,TAU);cx.stroke();cx.lineWidth=1;
+  lab(cx,T.cell,xc+W*0.02,yb-H*0.3);lab(cx,'K',xc+W*0.056,yb+H*0.34,'center','#ffd166');lab(cx,'A',xc-W*0.002,yb+H*0.34);
+  if(u0()>0&&U<u0()){cx.fillStyle='#8de0a6';const n=Math.min(7,1+Math.round(6*op*(1-U/u0())));for(let k=0;k<n;k++){const t=((performance.now()/900+k/n)%1);cx.beginPath();cx.arc(xc+W*0.05-t*W*0.048,yb+H*0.1*Math.sin(k*2.4),2,0,TAU);cx.fill();}}
+  const rg=+$('rg').value;gauge(cx,W*0.81,H*0.84,H*0.56,iC,rg,5,'nA',1);lab(cx,T.na,W*0.81,H*0.94);}
+function plot(){const v=CV.c1;if(!v)return;const cx=v.x,P=rows.filter(r=>r.c===cc()&&r.ok),xl='ν (10¹⁴ Hz)',yl='U₀ (V)';lfit=null;if(!P.length){axes(v,4.5,9,0,2.2,xl,yl);$('fitr').innerHTML='';return;}
+  const xs=P.map(r=>r.nu),ys=P.map(r=>r.u),{X,Y}=axes(v,Math.min(4.5,...xs),Math.max(9,...xs),0,Math.max(2.2,...ys)+0.1,xl,yl);dots(cx,X,Y,xs,ys);
+  if(new Set(P.map(r=>r.l)).size>=3){const f=linfit(xs,ys);lfit=f;fitline(cx,X,Y,f,Math.max(4.5,-f.a/f.b),Math.max(...xs)+0.2);$('fitr').innerHTML=`${T.slope} = <b>${dec(f.b,4)}${isFinite(f.sb)?' ± '+dec(f.sb,4):''}</b> V/(10¹⁴ Hz); ${T.icpt} = <b>${dec(f.a,3)}${isFinite(f.sa)?' ± '+dec(f.sa,3):''}</b> V`;}else $('fitr').innerHTML=T.more;}
+function table(){$('tb').innerHTML=rows.filter(r=>r.c===cc()).slice(-40).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(LN[r.l][0],1)}</td><td>${dec(r.nu,3)}</td><td>${dec(r.u,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.c}, ${LN[r.l][0]} nm, nu = ${r.nu}e14 Hz, U0 = ${r.u} V${r.ok?'':' (x)'}`).join('\n'));}
+$('rec').onclick=()=>{const nu=num('nu');if(!isFinite(nu)){$('msg').textContent=T.need;return;}const s=ustar();if(!isFinite(s)){$('msg').textContent=T.nothr;return;}
+  const okn=near(nu,C0/(LN[ll()][0]*1e-9)/1e14,0.04),oku=near(U,s,0.015);$('msg').textContent=okn?(oku?'':T.notzero):T.badnu;rows.push({c:cc(),l:ll(),nu,u:+U.toFixed(3),ok:okn&&oku,tag:okn?'U₀':'ν'});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.c!==cc());table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const h=num('hh'),w=num('ww');if(!lfit){$('res').textContent=T.more;return;}if(!isFinite(h)||!isFinite(w)){$('res').textContent=T.needr;return;}
+  const hs=lfit.b*QE*1e20,ws=-lfit.a,okh=near(h,hs,0.015*hs),okw=near(w,ws,0.02*Math.abs(ws)+0.005);
+  $('res').innerHTML=`<span ${okc(okh)}>h: ${okh?T.okcalc:T.badh}</span><br><span ${okc(okw)}>W: ${okw?T.okcalc:T.badw}</span>`+(okh?`<br>${T.devi}: <b>${dec((h-6.626)/6.626*100,1)} %</b>`:'');};
+$('uu').oninput=()=>{U=+$('uu').value;};$('cc').onchange=()=>{table();$('res').innerHTML='';};holdBtns([['bm',-0.25],['fm',-0.012],['fp',0.012],['bp',0.25]]);
+function draw(){nz=0.9*nz+0.1*gauss()*0.012;iC=cur(U)*(1+0.003*gauss())+nz;$('uv').textContent=`U = ${dec(U,3)} V`;scene();}
+window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){U=Math.max(0,Math.min(3,U+hold*D));$('uu').value=U;}draw();requestAnimationFrame(loop);})(last);table();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Schrödinger Equation Modeled by an Electric Circuit (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a chain of ten LC cells is the electrical analog of the Schrödinger equation for a potential well. You look for the frequencies at which the generator current is minimal (the energy levels), measure the voltage at 20 points (the wave function) and compare the infinite well with the finite one.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Schrödinger Equation Modeled by an Electric Circuit (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a chain of ten LC cells is the electrical analog of the Schrödinger equation for a potential well. You look for the frequencies at which the generator current is minimal (the energy levels), measure the voltage at 20 points (the wave function) and compare the infinite well with the finite one.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/schrodinger-circuit/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/5}#f2{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#electromagnetism">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The Schrödinger Equation on a Circuit</h1>
+<p>The voltage along a <span class="hl hw">chain of inductors and capacitors</span> obeys the same equation as the wave function of a particle in a potential well. The frequencies at which the chain “resonates” by itself give the <span class="hl hc">energy levels</span>, and the voltage read from node to node draws the <span class="hl hb">wave function</span>, with nodes, antinodes and penetration into the barrier.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="k2">Switch K₂: the well</label><select id="k2"><option value="inf">infinite (V = ∞)</option><option value="fin">finite (V₀)</option></select></div><div><label for="k1">Switch K₁: the instrument</label><select id="k1"><option value="e">E: generator current</option><option value="psi">Ψ(x): voltage at point B</option></select></div></div><div><label for="fs">Generator frequency</label><input id="fs" type="range" min="1000" max="25000" step="1" value="2000"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fine</button><button id="fp">fine ▶</button><button id="bp">▶▶</button></div><div class="meter" id="fv"></div><p class="er" id="cpv"></p><div><label for="rg">Instrument range</label><select id="rg"><option value="0.01">10 mV</option><option value="0.03">30 mV</option><option value="0.1">100 mV</option><option value="0.3">300 mV</option><option value="1" selected>1 V</option><option value="3">3 V</option><option value="10">10 V</option></select></div><p class="er">With K₁ on E slowly raise the frequency to a deep minimum of the reading (lower the range to catch it exactly). Compute f₀ = 1/(2π√(L_sC_p)) and (f/f₀)², then record the level. At the same minimum, set K₁ to Ψ(x) and note the voltage at all 20 points.</p><div class="row"><div><label for="ni">n</label><input id="ni" type="number" step="1"></div><div><label for="fi">f (kHz)</label><input id="fi" type="number" step="0.001"></div><div><label for="ei">(f/f₀)²</label><input id="ei" type="number" step="0.001"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear</button></div><div><label for="ps">Measuring point B</label><input id="ps" type="range" min="1" max="20" step="1" value="10"></div><div class="row"><button id="rp">Note U(x)</button></div><label><input type="checkbox" id="th"> compare with the exact solution of the chain</label><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th></th><th>n</th><th>f (kHz)</th><th>(f/f₀)²</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the recorded levels and voltages.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The circuit is a chain of 20 nodes joined by identical inductors L<sub>s</sub>; from each node a capacitor C<sub>p</sub> goes to ground. Ten cells cover the interval (0, a), so the step is Δx = a/10, and the measuring points 1…20 correspond to x/a = −0.4…1.5. The potential is modeled by additional connections to ground: a short circuit means V = ∞, an inductor L<sub>p</sub> = L<sub>s</sub> means a finite potential V₀, and no connection means V = 0. Switch K₂ selects the infinite well (short circuits at x = 0 and x = a) or the finite well (inductors L<sub>p</sub> at all nodes outside the well). The generator, of constant voltage and variable frequency, feeds the chain through a resistance R at node 7; the center-zero instrument shows either the voltage across R (the generator current) or the voltage at the point touched with probe B.</p><p>What the app simulates: it solves the node equations of the real chain, with small losses, at the chosen frequency, and displays the instrument reading. Finding the minima, computing the energies and interpreting the wave functions are done by the student; the app only checks the recorded levels.</p></details>
+<details><summary>Theory</summary><p>The sum of the currents entering a node through the two neighboring inductors L<sub>s</sub> equals the sum of the currents leaving to ground through C<sub>p</sub> and, where present, through L<sub>p</sub>. When the generator supplies no current, this gives U<sub>k+1</sub> − 2U<sub>k</sub> + U<sub>k−1</sub> + (ω²L<sub>s</sub>C<sub>p</sub> − L<sub>s</sub>/L<sub>p</sub>)U<sub>k</sub> = 0, the finite-difference form of d²Ψ/dx² + (2m/ħ²)(E − V)Ψ = 0.</p><p>The correspondence is E ↔ (ω/ω₀)² and V ↔ L<sub>s</sub>/L<sub>p</sub>, both in units of ħ²/(2mΔx²), with ω₀ = 1/√(L<sub>s</sub>C<sub>p</sub>). With L<sub>p</sub> = L<sub>s</sub> the barrier height is V₀ = 1 in these units.</p><p>A nonzero solution with no generator current exists only at certain frequencies: the eigenvalues. There the chain oscillates almost by itself, the impedance seen by the generator is maximal and the current minimal.</p><p>For the continuous infinite well, E<sub>n</sub> ∝ n². The chain with N = 10 cells gives exactly E<sub>n</sub> = 4 sin²(nπ/2N) in the units above: for small n it coincides with n²π²/N², but at high levels it stays lower, an effect of the discretization.</p></details>
+<details><summary>Procedure</summary><p>Infinite well: find the first four current minima between 1 and 25 kHz, record the levels and note U(x) for each. Repeat for the finite well; there the minima with (f/f₀)² &lt; 1 are bound states, and only these are recorded, with n = 1, 2, 3.</p></details>
+<details><summary>Data processing</summary><p>Compute f₀ from L<sub>s</sub> and C<sub>p</sub> and, for each minimum, (f/f₀)². The app displays the ratios E<sub>n</sub>/E₁ and plots the noted voltages against x/a. From the values outside the finite well you can compute the ratio of the voltages at two neighboring nodes and, from it, the decay constant.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>In the infinite well the ratios E<sub>n</sub>/E₁ are 1; 3.90; 8.42; 14.1, slightly below 1; 4; 9; 16: the difference measures the error of the ten-cell lattice. The wave function of level n has n − 1 nodes and vanishes at the walls.</p><p>In the finite well the levels are lower than in the infinite one, and the voltage does not vanish at the edges: it decays exponentially in the barrier, the more slowly the closer the level is to V₀. Above V₀ minima still appear, but the function extends over the whole chain: these are the unbound states, made discrete by the finite length of the chain. Some of them have a node right at the feed point and do not show up as minima, so they cannot be numbered by counting; this is why only the bound states are recorded. For the same reason, level 5 of the infinite well is not seen: it has a node at x/a = 0.2, where the generator is connected.</p><p>The same finite-difference scheme underlies the numerical solution of the Schrödinger equation; the circuit is, in fact, an analog computer.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Schrödinger equation on a circuit", "need": "Enter n, f and (f/f₀)².", "nomin": "Set K₁ to Ψ(x) and tune the frequency exactly to a current minimum.", "unb": "This minimum lies above V₀ (unbound state). You can study it with Ψ(x), but it is not recorded as a level: above V₀ some modes are not seen, so their number does not follow from counting minima."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const NN=20,A=6,LS=10e-3,CP=[8.2,10,12][Math.floor(Math.random()*3)]*1e-9,F0=1/(TAU*Math.sqrt(LS*CP)),Q=120,RR=0.1,COL=['#ff4fb0','#9ec5e8','#ffd166','#7dffb0','#c9a0ff','#ff9f6b'];   // 20 nodes, feed node (x/a = 0.2), Ls, Cp, quality factor, R/(ω0·Ls)
+let f=2000,pt=9,rows=[],psi=[];
+const well=()=>$('k2').value,xa=i=>(i-4)/10,vv=i=>(i>4&&i<14)?0:(well()==='inf'?(i===4||i===14?1e9:0):1),dg=i=>(i===0||i===NN-1?1:2)+vv(i);
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+function solve(fr){const e=(fr/F0)**2,w=fr/F0,d=[],r=[];for(let i=0;i<NN;i++){d.push([dg(i)-e,e/Q]);r.push([0,0]);}d[A][1]+=w/RR;r[A]=[0,w/RR];      // node equations of the ladder, generator (1 V) through R at node A
+  for(let i=1;i<NN;i++){const m=cd([-1,0],d[i-1]);d[i]=[d[i][0]+m[0],d[i][1]+m[1]];const t=cm(m,r[i-1]);r[i]=[r[i][0]-t[0],r[i][1]-t[1]];}
+  const U=[];for(let i=NN-1;i>=0;i--){const t=i<NN-1?[r[i][0]+U[i+1][0],r[i][1]+U[i+1][1]]:r[i];U[i]=cd(t,d[i]);}
+  const ua=U[A];return{u0:Math.hypot(1-ua[0],ua[1]),U:U.map(u=>Math.hypot(u[0],u[1])*Math.sign(u[0]*ua[0]+u[1]*ua[1]||1))};}
+function levels(){const idx=[];for(let i=0;i<NN;i++)if(vv(i)<1e8&&(well()!=='inf'||(i>4&&i<14)))idx.push(i);const cnt=e=>{let c=0,q=1;idx.forEach((i,k)=>{q=dg(i)-e-(k?1/q:0);if(q===0)q=1e-12;if(q<0)c++;});return c;},out=[];
+  for(let k=1;k<=idx.length;k++){let a=0,b=5;for(let j=0;j<50;j++){const m=(a+b)/2;cnt(m)>=k?b=m:a=m;}out.push((a+b)/2);}return out;}                    // exact eigenvalues ε_k of the discrete chain (Sturm bisection)
+const lev=()=>{const L=levels();let k=-1;L.forEach((e,i)=>{if(Math.abs(f/(F0*Math.sqrt(e))-1)<0.004)k=i+1;});return k;};
+window.demo=()=>{$('k2').value='fin';$('k1').value='psi';$('rg').value='3';const L=levels();psi=[];for(let k=1;k<=3;k++){const s=solve(F0*Math.sqrt(L[k-1]));for(let i=0;i<NN;i++)psi.push({w:'fin',n:k,i,u:s.U[i]});}f=F0*Math.sqrt(L[2]);$('fs').value=f;draw();};
+function scheme(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,m=W*0.05,X=i=>m+i*(W-2*m)/(NN-1),y=H*0.62,g=H*0.9,inf=well()==='inf';cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();const yt=H*0.08,yb=H*0.36,ym=H*0.2;if(inf){cx.moveTo(X(4),yt);cx.lineTo(X(4),yb);cx.lineTo(X(14),yb);cx.lineTo(X(14),yt);}else{cx.moveTo(X(0),ym);cx.lineTo(X(4),ym);cx.lineTo(X(4),yb);cx.lineTo(X(14),yb);cx.lineTo(X(14),ym);cx.lineTo(X(19),ym);}cx.stroke();lab(cx,inf?'V = ∞':'V₀',X(2),inf?yt+12:ym-6,'center','#ffd166');lab(cx,'V = 0',X(9),yb-6,'center','#ffd166');
+  cx.strokeStyle='#9ec5e8';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(0),y);cx.lineTo(X(19),y);cx.moveTo(X(0),g);cx.lineTo(X(19),g);cx.stroke();
+  for(let i=0;i<NN;i++){const x=X(i),sh=vv(i);if(i<NN-1){cx.fillStyle='#2a0920';cx.strokeStyle='#9ec5e8';const w=(X(1)-X(0))*0.5;cx.fillRect(x+(X(1)-X(0))/2-w/2,y-4,w,8);cx.strokeRect(x+(X(1)-X(0))/2-w/2,y-4,w,8);}
+    cx.strokeStyle=sh>1e8?'#ffd166':'#9ec5e8';cx.lineWidth=sh>1e8?3:1;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,g);cx.stroke();cx.lineWidth=1.3;if(sh<1e8){cx.fillStyle='#3a0f2c';cx.fillRect(x-6,(y+g)/2-3,12,6);cx.strokeStyle='#ff8ccf';cx.beginPath();cx.moveTo(x-6,(y+g)/2-3);cx.lineTo(x+6,(y+g)/2-3);cx.moveTo(x-6,(y+g)/2+3);cx.lineTo(x+6,(y+g)/2+3);cx.stroke();if(sh===1){cx.strokeStyle='#7dffb0';cx.strokeRect(x+3,(y+g)/2-9,5,18);}}
+    cx.fillStyle=i===pt?'#ffd166':'#e8dfe6';cx.beginPath();cx.arc(x,y,i===pt?5:3,0,TAU);cx.fill();lab(cx,String(i+1),x,H-2,'center',i===pt?'#ffd166':'#c9a9bf');}
+  lab(cx,'G',X(A),y-22,'center','#ff4fb0');cx.strokeStyle='#ff4fb0';cx.beginPath();cx.moveTo(X(A),y-18);cx.lineTo(X(A),y-6);cx.stroke();lab(cx,`B → ${pt+1} (x/a = ${dec(xa(pt),1)})`,X(pt),y-34,'center','#ffd166');}
+function meter(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,s=solve(f),rg=+$('rg').value,val=($('k1').value==='e'?s.u0:s.U[pt])*(1+0.003*gauss()),k=rg<1?1000:1;cx.clearRect(0,0,W,H);gauge(cx,W/2,H*1.05,H*0.92,Math.max(-rg,Math.min(rg,val))*k,rg*k,String(Math.round(rg*k))[0]==='3'?3:5,(rg<1?'mV':'V')+($('k1').value==='e'?' · U₀ = R·i':' · U(x)'),true);
+  $('fv').textContent=`f = ${dec(f/1000,3)} kHz`;return val;}
+function plot(){const v=CV.c2;if(!v)return;const cx=v.x,P=psi.filter(p=>p.w===well()),mx=Math.max(1,...P.map(p=>Math.abs(p.u)))*1.15,{X,Y}=axes(v,-0.5,1.6,-mx,mx,'x/a','U (V)');cx.strokeStyle='rgba(255,209,102,.5)';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(-mx));cx.lineTo(X(0),Y(mx));cx.moveTo(X(1),Y(-mx));cx.lineTo(X(1),Y(mx));cx.stroke();cx.setLineDash([]);
+  [...new Set(P.map(p=>p.n))].forEach(n=>{const S=P.filter(p=>p.n===n).sort((a,b)=>a.i-b.i),c=COL[(n-1)%6];if($('th').checked&&S.length>=3){const t=solve(F0*Math.sqrt(levels()[n-1])).U,k=S.reduce((q,p)=>q+p.u*t[p.i],0)/S.reduce((q,p)=>q+t[p.i]**2,0);cx.strokeStyle=c;cx.globalAlpha=.6;cx.beginPath();t.forEach((u,i)=>i?cx.lineTo(X(xa(i)),Y(k*u)):cx.moveTo(X(xa(i)),Y(k*u)));cx.stroke();cx.globalAlpha=1;}
+    dots(cx,X,Y,S.map(p=>xa(p.i)),S.map(p=>p.u),c);lab(cx,'n = '+n,X(1.58),Y(mx)+14*n,'right',c);});}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${r.w==='inf'?'∞':'V₀'}</td><td>${r.n}</td><td>${dec(r.f,3)}</td><td>${dec(r.e,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.why}</td></tr>`).join('');
+  $('fitr').innerHTML=['inf','fin'].map(w=>{const R=rows.filter(r=>r.ok&&r.w===w).sort((a,b)=>a.n-b.n);return R.length>1&&R[0].n===1?`${w==='inf'?'V = ∞':'V₀'}: E<sub>n</sub>/E₁ = ${R.map(r=>dec(r.e/R[0].e,2)).join('; ')}`:'';}).filter(Boolean).join('<br>');
+  mail(rows.map(r=>`${r.w}, n = ${r.n}: f = ${r.f} kHz, (f/f0)^2 = ${r.e}`).join('\n')+'\n'+psi.map(p=>`${p.w} n=${p.n} MP${p.i+1}: ${p.u.toFixed(3)} V`).join('\n'));}
+function draw(){scheme();meter();plot();}
+$('rec').onclick=()=>{const n=num('ni'),fi=num('fi'),e=num('ei'),L=levels();if(!(n>=1)||!isFinite(fi)||!isFinite(e)){$('msg').textContent=T.need;return;}$('msg').textContent='';const j=1+L.findIndex(q=>near(fi,F0*Math.sqrt(q)/1000,0.004)),why=[];if(j&&well()==='fin'&&L[j-1]>=0.995){$('msg').textContent=T.unb;return;}if(!j)why.push('f');else if(n!==j)why.push('n');if(!near(e,(fi*1000/F0)**2,0.03))why.push('(f/f₀)²');
+  rows=rows.filter(r=>!(r.w===well()&&r.n===n));rows.push({w:well(),n,f:fi,e,ok:!why.length,why:why.join(', ')});table();};
+$('rp').onclick=()=>{const n=lev();if(n<0||$('k1').value!=='psi'){$('msg').textContent=T.nomin;return;}$('msg').textContent='';psi=psi.filter(p=>!(p.w===well()&&p.n===n&&p.i===pt));psi.push({w:well(),n,i:pt,u:solve(f).U[pt]*(1+0.01*gauss())});if(pt<NN-1){pt++;$('ps').value=pt+1;}draw();table();};
+$('clr').onclick=()=>{rows=[];psi=[];table();draw();};$('fs').oninput=()=>{f=+$('fs').value;meter();};$('ps').oninput=()=>{pt=+$('ps').value-1;scheme();meter();};['k1','k2','rg'].forEach(i=>$(i).onchange=draw);$('th').onchange=plot;holdBtns([['bm',-15],['fm',-1],['fp',1],['bp',15]]);
+window._t={levels,solve,F0,psi:()=>psi};$('cpv').textContent=`L_s = 10 mH · C_p = ${dec(CP*1e9,1)} nF`;window.redraw=draw;let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){f=Math.max(1000,Math.min(25000,f+hold*12*D));$('fs').value=f;}meter();requestAnimationFrame(loop);})(last);table();draw();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

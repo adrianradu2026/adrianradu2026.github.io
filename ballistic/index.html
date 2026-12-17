@@ -68,6 +68,14 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <table><thead><tr><th id="dgh"></th><th>T (K)</th><th>ρ (kg/m³)</th><th>a (m/s)</th></tr></thead><tbody><tr id="ari" style="color:#ffd166"></tr><tr id="aru" style="color:#5ff5f0"></tr></tbody></table>
 <table><thead><tr><th id="dgf"></th><th id="dgl"></th><th id="dgq"></th></tr></thead><tbody><tr id="dgi" style="color:#ffd166"></tr><tr id="dgu" style="color:#5ff5f0"></tr></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current parameters and results.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
@@ -208,9 +216,11 @@ $('go').onclick=()=>{if(anim){anim=null;$('go').textContent=T.go;dirty=true;}els
 ['v0','al','r'].forEach(id=>$(id).oninput=()=>{anim=null;$('go').textContent=T.go;dirty=true;});
 $('mach').onchange=()=>{anim=null;$('go').textContent=T.go;dirty=true;};$('mat').onchange=$('pl').onchange=()=>{dirty=true;};
 size();requestAnimationFrame(loop);
+window.APP={fly,best,isa,uni,RHO};   // used by the quiz
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
 <script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

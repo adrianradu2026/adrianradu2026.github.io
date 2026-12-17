@@ -38,8 +38,10 @@ section { scroll-margin-top: 70px; }
 .btn { display: inline-block; padding: 8px 18px; border-radius: 20px; text-decoration: none; font: 600 15px sans-serif; }
 .btn.res { background: #0a2540; color: #8fd3ff; border: 1px solid #24486f; }
 .btn.res:hover { background: #0f2f52; border-color: #8fd3ff; }
-.btn.tea { background: #0c4d45; color: #5ff5f0; border: 1px solid #2a8f80; }
+.btn.tea { background: #0c4d45; color: #5ff5f0; border: 1px solid #2a8f80; margin: 6px 6px 6px 0; }
 .btn.tea:hover { background: #126357; border-color: #5ff5f0; }
+.btn.lab { background: #3a0f2c; color: #ff8ccf; border: 1px solid #7a2e62; margin: 6px 0; }
+.btn.lab:hover { background: #4a1639; border-color: #ff8ccf; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Adrian Radu",
@@ -188,7 +190,7 @@ section { scroll-margin-top: 70px; }
   <h2>Activitate didactică</h2>
   <p><b>Cursuri:</b> Fizică generală, Fizică computațională</p>
   <p><b>Seminarii și laboratoare:</b> Fizică generală, Fizică computațională, Electromagnetism, Fizică statistică, Fizica laserilor</p>
-  <p><a class="btn tea" href="apps/ro.html#didactica">Aplicații interactive<span class="nr"></span> →</a></p>
+  <p><a class="btn tea" href="apps/ro.html#didactica">Aplicații interactive<span class="nr"></span> →</a> <a class="btn lab" href="labs/virtual-labs/ro.html">Laboratoare virtuale<span class="nr"></span> →</a></p>
 </section>
 
 <section id="parcurs">
@@ -225,8 +227,8 @@ document.getElementById('cauta').addEventListener('input',function(){
 window.addEventListener('scroll',function(){document.getElementById('sus').style.display=window.scrollY>600?'block':'none';});
 </script>
 <script>   // number of apps on each button, counted from the cards of the selection page
-fetch(document.querySelector('a.btn').getAttribute('href').split('#')[0]).then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html');
-  document.querySelectorAll('a.btn').forEach(a=>{const s=d.getElementById(a.hash.slice(1));if(s)a.querySelector('.nr').textContent=' ('+s.querySelectorAll('.card').length+')';});}).catch(()=>{});
+document.querySelectorAll('a.btn').forEach(a=>fetch(a.getAttribute('href').split('#')[0]).then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html'),s=a.hash?d.getElementById(a.hash.slice(1)):d;
+  if(s)a.querySelector('.nr').textContent=' ('+s.querySelectorAll('.card').length+')';}).catch(()=>{}));
 </script>
 </body>
 </html>

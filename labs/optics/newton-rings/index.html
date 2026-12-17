@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton’s Rings (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a thin air wedge between a plano-convex lens and a glass plate produces interference rings; the ring diameters, measured with a microscope, give the radius of curvature of the lens, the wavelength, or the refractive index of a liquid.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/newton-rings/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/newton-rings/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/newton-rings/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/newton-rings/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/newton-rings/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Newton’s Rings (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a thin air wedge between a plano-convex lens and a glass plate produces interference rings; the ring diameters, measured with a microscope, give the radius of curvature of the lens, the wavelength, or the refractive index of a liquid.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/newton-rings/">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/newton-rings/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f1{aspect-ratio:1/1;max-width:560px;touch-action:none;cursor:ew-resize}#f3{aspect-ratio:16/8}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#optics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Newton’s Rings</h1>
+<p>A <span class="hl hw">plano-convex lens</span> resting on a glass plate leaves a thin layer of air between them, whose thickness grows with the distance from the contact point. Light reflected at the two faces of the layer interferes and gives <span class="hl hc">concentric rings</span>; the squares of their diameters grow linearly with the ring order, and the slope gives the lens <span class="hl hb">radius of curvature</span>, the wavelength, or the refractive index of a liquid placed between lens and plate.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+</div>
+<aside>
+<div><label for="ls">Source</label><select id="ls"><option value="na" selected>Sodium lamp, 589.3 nm</option><option value="hg">Mercury lamp + green filter, 546.1 nm</option><option value="hn">Expanded He-Ne laser, 632.8 nm</option><option value="unk">Unknown source</option></select></div>
+<div class="row"><div><label for="rl">Lens</label><select id="rl"><option value="r05">R = 0.5 m</option><option value="r1" selected>R = 1 m</option><option value="r2">R = 2 m</option><option value="unk">Unknown R</option></select></div><div><label for="lq">Between lens and plate</label><select id="lq"><option value="air" selected>air</option><option value="w">water</option><option value="gl">glycerol</option><option value="unk">unknown liquid</option></select></div></div>
+<div class="row"><div><label for="vw">Viewing</label><select id="vw"><option value="r">in reflected light</option><option value="t">in transmitted light</option></select></div><div><label for="fw">Microscope field</label><select id="fw"><option value="3">3 mm</option><option value="6" selected>6 mm</option><option value="12">12 mm</option></select></div></div>
+<p class="er" id="kv"></p>
+<p class="er">Drag the cursors onto the same dark ring, left and right of the center (on the horizontal line), enter the ring order k and record.</p>
+<p class="er" id="cv"></p>
+<div class="row"><div><label for="kk">Ring order k</label><input id="kk" type="number" min="1" step="1" value="1"></div><div style="align-self:end"><button id="rec">Record</button></div></div>
+<button id="clr">Clear table</button>
+<p class="er" id="msg"></p>
+<table><thead><tr><th>#</th><th>k</th><th>x<sub>1</sub> (mm)</th><th>x<sub>2</sub> (mm)</th><th>D<sub>k</sub> (mm)</th><th>D<sub>k</sub>² (mm²)</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="er" id="fitr"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A plano-convex lens with a large radius of curvature R rests with its convex face on a flat glass plate. The assembly is lit from above, almost normally, with monochromatic light (sodium lamp, filtered mercury lamp, or expanded laser beam) via a half-silvered plate, and viewed through a microscope with a crosshair and a micrometer drum that moves the microscope sideways. A drop of liquid can be placed between lens and plate. The rings can be viewed in reflected light (high contrast) or transmitted light (low contrast).</p><p>What the app simulates: the interference intensity in the thin layer between lens and plate as a function of the distance from the center, for the chosen wavelength, lens radius and liquid index. A small unknown gap (dust) of at most 60 nm remains between lens and plate, so the center is not perfectly black; the “unknown” lens, source and liquid have random values.</p></details>
+<details><summary>Theory</summary><p>At a distance r from the contact point, the layer thickness is e = r²/(2R) (for r ≪ R). Light reflected at the lower face of the lens and light reflected at the plate have a path difference 2ne, plus half a wavelength due to reflection at the denser medium (the plate). In reflected light, minima (dark rings) occur when 2ne = kλ, so r<sub>k</sub>² = kλR/n, and the diameters of the dark rings satisfy D<sub>k</sub>² = 4kλR/n.</p><p>The rings crowd together toward the edge, because the thickness grows quadratically with r. If the lens does not touch the plate perfectly (dust, deformation), the thickness has a constant term e<sub>0</sub> and D<sub>k</sub>² = 4λR(k + k<sub>0</sub>)/n: the absolute numbering of the rings is no longer reliable, but the difference D<sub>k+m</sub>² − D<sub>k</sub>² = 4mλR/n does not depend on e<sub>0</sub>. This is why the slope of the line D<sub>k</sub>² versus k is used. In transmitted light the pattern is complementary: the center is bright and the rings have low contrast.</p></details>
+<details><summary>Procedure</summary><p>Choose the source, the lens and the medium between lens and plate. For the dark rings k = 1, 2, … (at least ten), bring the cursors onto the same ring, on the horizontal line through the center, on the left and on the right, and record the diameter. Count the rings from the center; if the center is not black, the numbering may be shifted, which does not affect the slope.</p><p>Repeat with another source, another lens and a liquid between lens and plate. With one quantity unknown (λ, R or n) and the others known, determine the unknown one.</p></details>
+<details><summary>Data processing</summary><p>The app plots D<sub>k</sub>² against k and computes the regression line; the slope is 4λR/n. With two of the quantities known the third follows: R = n·slope/(4λ), λ = n·slope/(4R) or n = 4λR/slope, with the relative uncertainty of the slope. The intercept reveals the extra thickness e<sub>0</sub>; it does not enter the result.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The points D<sub>k</sub>²(k) must lie on a straight line; the radius of the known lens, obtained with a known source in air, validates the method. With a liquid between lens and plate the rings shrink, and the ratio of the slopes in air and in the liquid gives directly the refractive index of the liquid, independently of λ and R.</p><p>Newton’s rings are an example of interference by division of amplitude (part of the wave is reflected, part transmitted), as opposed to Young’s slits, where the wavefront is divided. The same fringes of equal thickness are used in industry to check the flatness and curvature of optical surfaces, with a precision of fractions of a wavelength.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Newton’s rings", "drum": "Micrometer drum", "need2": "Rings with two or more different orders are needed.", "slope": "Slope", "icpt": "intercept", "toomany": "More than one quantity is unknown: all but one must be known.", "nint": "The ring order must be a positive integer.", "nod": "The two cursors are at the same place: put them on the same ring, on either side of the center."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const LZ={na:589.3e-9,hg:546.1e-9,hn:632.8e-9,unk:(480+200*Math.random())*1e-9},RL={r05:0.5,r1:1.0,r2:2.0,unk:0.6+2.4*Math.random()},NL={air:1,w:1.333,gl:1.47,unk:1.30+0.25*Math.random()},E0=60e-9*Math.random();   // dust gap at the center
+let c=[0.35,0.65],drag=null,rows=[];
+const lam=()=>LZ[$('ls').value],RR=()=>RL[$('rl').value],nn=()=>NL[$('lq').value],FW=()=>+$('fw').value;
+function rgb(l){l*=1e9;let r=0,g=0,b=0;if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=-(l-510)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=-(l-645)/65;}else r=1;return[Math.max(0,r),Math.max(0,g),b];}
+function I(r){const e=E0+r*r/(2*RR()),s=Math.sin(2*Math.PI*nn()*e/lam())**2;return $('vw').value==='r'?s:1-0.15*s;}   // reflected: dark center for e = 0
+let img=null;
+function render(){const v=CV.c1;if(!v)return;const N=360,fw=FW()/1000,col=rgb(lam()),cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),d=x.createImageData(N,N);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const r=Math.hypot(i-N/2+0.5,j-N/2+0.5)/N*fw,k=I(r)*Math.exp(-((r/(fw*0.75))**2)*0.6),p=4*(j*N+i);d.data[p]=255*col[0]*k;d.data[p+1]=255*col[1]*k;d.data[p+2]=255*col[2]*k;d.data[p+3]=255;}
+  x.putImageData(d,0,0);img=cv;draw();}
+function draw(){const v=CV.c1;if(!v||!img)return;const{x:cx,W,H}=v,fw=FW();cx.clearRect(0,0,W,H);cx.save();cx.beginPath();cx.arc(W/2,H/2,W/2-2,0,TAU);cx.clip();cx.drawImage(img,0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();
+  c.forEach((p,k)=>{cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p*W,0);cx.lineTo(p*W,H);cx.stroke();cx.fillStyle='#ffd166';cx.font='12px "Hanken Grotesk",sans-serif';cx.fillText(k+1,p*W+5,H/2-8);});cx.restore();
+  cx.strokeStyle='#7a2e62';cx.lineWidth=2;cx.beginPath();cx.arc(W/2,H/2,W/2-2,0,TAU);cx.stroke();
+  const xm=c.map(p=>p*fw);$('cv').innerHTML=`${T.drum}: x<sub>1</sub> = ${dec(xm[0],3)} mm, x<sub>2</sub> = ${dec(xm[1],3)} mm, D = <b>${dec(xm[1]-xm[0],3)} mm</b>`;}
+function info(){$('kv').innerHTML=[$('ls').value==='unk'?'λ = ?':`λ = ${dec(lam()*1e9,1)} nm`,$('rl').value==='unk'?'R = ?':`R = ${dec(RR(),2)} m`,$('lq').value==='unk'?'n = ?':`n = ${dec(nn(),3)}`].join(', ');render();plot();}
+function plot(){const v=CV.c3;if(!v)return;const key=`${$('ls').value}|${$('rl').value}|${$('lq').value}|${$('vw').value}`,R=rows.filter(r=>r.key===key);
+  if(!R.length){axes(v,0,20,0,10,'k','D² (mm²)');$('fitr').textContent='';return;}const xs=R.map(r=>r.k),ys=R.map(r=>r.D*r.D);const{X,Y}=axes(v,0,Math.max(...xs)+1,0,Math.max(...ys)*1.15,'k','D² (mm²)');const cx=v.x;
+  cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
+  if(new Set(xs).size<2){$('fitr').textContent=T.need2;return;}const f=linfit(xs,ys),x1=Math.max(...xs)+1;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();
+  const s=f.b*1e-6,ss=f.sb*1e-6,unk=['ls','rl','lq'].filter(id=>$(id).value==='unk');let out=`${T.slope}: D²<sub>k+1</sub> − D²<sub>k</sub> = <b>${dec(f.b,4)}${isFinite(f.sb)?' ± '+dec(f.sb,4):''}</b> mm² (= 4λR/n), ${T.icpt}: ${dec(f.a,4)} mm²`;
+  if(unk.length===0||unk.length===1){const id=unk[0]||'rl',q=id==='ls'?['λ',s*nn()/(4*RR())*1e9,ss*nn()/(4*RR())*1e9,'nm',1]:id==='rl'?['R',s*nn()/(4*lam()),ss*nn()/(4*lam()),'m',3]:['n',4*lam()*RR()/s,4*lam()*RR()/s*ss/s,'',3];
+    out+=`<br>⇒ ${q[0]} = <b>${dec(q[1],q[4])} ± ${dec(q[2],q[4])}</b> ${q[3]}`;}else out+=`<br>${T.toomany}`;$('fitr').innerHTML=out;}
+function table(){$('tb').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td>${r.k}</td><td>${dec(r.x1,3)}</td><td>${dec(r.x2,3)}</td><td>${dec(r.D,3)}</td><td>${dec(r.D*r.D,4)}</td></tr>`).join('');plot();
+  mail(rows.map((r,k)=>`${k+1}: ${r.key}, k = ${r.k}, D = ${r.D.toFixed(3)} mm`).join('\n'));}
+window.redraw=()=>{if(!img)render();else draw();plot();};
+['ls','rl','lq','vw','fw'].forEach(id=>$(id).onchange=info);
+const px=e=>{const b=$('c1').getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));};
+$('c1').onpointerdown=e=>{const p=px(e);drag=Math.abs(p-c[0])<Math.abs(p-c[1])?0:1;c[drag]=p;$('c1').setPointerCapture(e.pointerId);draw();};
+$('c1').onpointermove=e=>{if(drag==null)return;c[drag]=px(e);if(c[0]>c[1])c.reverse(),drag=1-drag;draw();};$('c1').onpointerup=()=>{drag=null;};
+$('rec').onclick=()=>{const k=Math.round(+$('kk').value);if(!(k>=1)){$('msg').textContent=T.nint;return;}const fw=FW();if(Math.abs(c[1]-c[0])*fw<0.02){$('msg').textContent=T.nod;return;}$('msg').textContent='';
+  rows.push({key:`${$('ls').value}|${$('rl').value}|${$('lq').value}|${$('vw').value}`,k,x1:c[0]*fw,x2:c[1]*fw,D:Math.abs(c[1]-c[0])*fw});$('kk').value=k+1;table();};
+$('clr').onclick=()=>{rows=[];table();};
+info();table();
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
