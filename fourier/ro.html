@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analiza și sinteza Fourier</title>
+<meta name="description" content="Serii Fourier interactive: descompune un semnal periodic în armonici și reconstruiește-l, cu spectrul de amplitudini și faze, fazori rotitori, fenomenul Gibbs și sunetul semnalului.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/fourier/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/fourier/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/fourier/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/fourier/">
+<link rel="canonical" href="https://adrianradu.com/fourier/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Analiza și sinteza Fourier">
+<meta property="og:description" content="Serii Fourier interactive: descompune un semnal periodic în armonici și reconstruiește-l, cu spectrul de amplitudini și faze, fazori rotitori, fenomenul Gibbs și sunetul semnalului.">
+<meta property="og:url" content="https://adrianradu.com/fourier/ro.html">
+<meta property="og:image" content="https://adrianradu.com/fourier/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--org:#ff5c8a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hf{background:rgba(255,255,255,.18)}.hs{background:rgba(95,245,240,.25)}.hp{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:18px}
+.fig{position:relative;background:#073f3a;border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#c1{aspect-ratio:16/7.4}.pair .fig{aspect-ratio:4/3}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hint{font-size:13px;color:var(--dim);margin:6px 2px 0}
+h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
+aside{display:flex;flex-direction:column;gap:12px}
+aside h2{margin:6px 0 0;font-weight:600;font-size:15px;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px;white-space:normal}
+th{font-weight:600;font-size:14px;color:var(--dim)}
+#co td,#co th{padding:4px 6px;font-size:14px}#co tr.off td{opacity:.45}
+.cap{font-size:13px;color:var(--dim);margin:4px 2px 0}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:40px;margin:0}
+select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+label.ck{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);cursor:pointer;margin:0}label.ck input{width:18px;height:18px;margin:0;accent-color:var(--sky)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.trk{position:relative;height:22px;margin:-6px 8px 0;font-size:12px;color:var(--dim)}
+.trk i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px;background:var(--dim)}.trk span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
+.row{display:flex;gap:8px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
+.fb{color:var(--sky);font-size:14px;margin:0}
+footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
+footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
+@media(max-width:1050px){.pair{grid-template-columns:1fr}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#c1{aspect-ratio:16/11}header p,footer p{max-width:none}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Analiza și sinteza Fourier</h1>
+<p>Orice semnal periodic de perioadă T se poate scrie ca o sumă de cosinusoide cu frecvențele f<sub>0</sub> = 1/T, 2f<sub>0</sub>, 3f<sub>0</sub>, …: seria Fourier. <b>Analiza</b> găsește amplitudinile și fazele acestor armonici (spectrul), iar <b>sinteza</b> reface semnalul adunându-le. Alege sau desenează un <span class="hl hf">semnal f(t)</span>, schimbă numărul N de armonici și urmărește <span class="hl hs">suma parțială</span>, construită de <span class="hl hp">fazorii rotitori</span>, și spectrul ei. Poți modifica direct spectrul și poți asculta rezultatul. Poți analiza chiar și propria voce, captată de microfon.</p></header>
+<main>
+<div class="figs">
+<div><h2>Semnalul și suma parțială a seriei Fourier</h2><div class="fig" id="c1"><canvas id="f1"></canvas></div><p class="hint" id="hint"></p></div>
+<div class="pair">
+<div><h2>Spectrul de amplitudini A<sub>n</sub></h2><div class="fig"><canvas id="f2"></canvas></div></div>
+<div><h2>Spectrul de faze φ<sub>n</sub></h2><div class="fig"><canvas id="f3"></canvas></div></div>
+</div>
+<div><h2>Coeficienții Fourier (primele 10 armonici)</h2><table id="co"><thead><tr><th>n</th><th>a<sub>n</sub></th><th>b<sub>n</sub></th><th>A<sub>n</sub></th><th>φ<sub>n</sub></th></tr></thead><tbody></tbody></table><p class="cap">Pe rândul n = 0, a<sub>n</sub> este valoarea medie a<sub>0</sub>/2, iar A<sub>0</sub> = |a<sub>0</sub>/2|. Rândurile estompate sunt armonicile care nu intră în suma parțială (n &gt; N).</p></div>
+</div>
+<aside>
+<h2>Semnalul</h2>
+<select id="sig"><option value="rect">Dreptunghiular</option><option value="tri">Triunghiular / dinte de fierăstrău</option><option value="half">Sinusoidal redresat monoalternanță</option><option value="full">Sinusoidal redresat bialternanță</option><option value="draw">Desenat de mână</option><option value="spec">Spectru editat (sinteză liberă)</option><option value="mic">Vocea ta (microfon)</option></select>
+<div id="micp" style="display:none"><div class="row"><button id="mic"></button><button id="cap" disabled></button></div><p class="cap" id="mics"></p><p class="cap">Sunetul de la microfon este analizat numai în browserul tău: nu este înregistrat și nu este trimis nicăieri.</p></div>
+<div id="pw"><label for="par"><span id="parl"></span> = <b id="parv"></b></label><input id="par" type="range" min="0" max="1" step="0.01" value="0.5"><div class="trk" id="pt"></div></div>
+<h2>Sinteza</h2>
+<div><label for="N">Numărul de armonici N = <b id="Nv"></b></label><input id="N" type="range" min="0" max="100" step="1" value="7"></div>
+<div><label for="win">Factori de netezire (fereastră)</label><select id="win"><option value="0">fără (suma parțială obișnuită)</option><option value="1">Fejér: 1 − n/(N + 1)</option><option value="2">Lanczos: factorii σ</option></select></div>
+<label class="ck"><input type="checkbox" id="lg">Spectrul de amplitudini în scară logaritmică</label>
+<button id="rp">Faze aleatoare</button>
+<h2>Fazori și sunet</h2>
+<div class="row"><button id="go"></button><button id="snd"></button></div>
+<div><label for="f0">Frecvența fundamentală a sunetului f<sub>0</sub> = <b id="f0v"></b> Hz</label><input id="f0" type="range" min="0" max="4" step="0.01" value="2"></div>
+<table><tbody>
+<tr><td>Valoarea medie a<sub>0</sub>/2</td><td id="r0"></td></tr>
+<tr><td>Valoarea efectivă<small>rădăcina pătrată a mediei lui f²</small></td><td id="r1"></td></tr>
+<tr><td>Puterea din armonicile 0…N<small>teorema lui Parseval</small></td><td id="r2"></td></tr>
+<tr><td>Eroarea pătratică relativă<small>‖f − S<sub>N</sub>‖ / ‖f‖</small></td><td id="r3"></td></tr>
+<tr><td>Depășirea maximă<small>raportată la variația totală a semnalului (Gibbs)</small></td><td id="r4"></td></tr>
+<tr><td>Distorsiunea armonică totală<small>THD = √(A<sub>2</sub>² + A<sub>3</sub>² + …) / A<sub>1</sub></small></td><td id="r5"></td></tr>
+</tbody></table>
+<button id="reset">Resetează</button>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține semnalul, N, primele amplitudini și faze și rezultatele curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+</main>
+<footer>
+<p>Model: f(t) = a<sub>0</sub>/2 + Σ<sub>n≥1</sub> (a<sub>n</sub> cos nωt + b<sub>n</sub> sin nωt) = A<sub>0</sub> + Σ<sub>n≥1</sub> A<sub>n</sub> cos(nωt + φ<sub>n</sub>), cu ω = 2π/T, a<sub>n</sub> = (2/T)∫<sub>T</sub> f(t) cos nωt dt, b<sub>n</sub> = (2/T)∫<sub>T</sub> f(t) sin nωt dt, A<sub>n</sub> = (a<sub>n</sub><sup>2</sup> + b<sub>n</sub><sup>2</sup>)<sup>1/2</sup> și tg φ<sub>n</sub> = −b<sub>n</sub>/a<sub>n</sub>. Semnalele predefinite au amplitudinea 1 și sunt așezate față de t = 0 astfel: pulsurile dreptunghiulare de lățime DT sunt centrate în t = 0, deci a<sub>n</sub> = (4/nπ) sin(nπD); triunghiul are vârful în t = 0, crește pe fracțiunea R din perioadă și scade în rest; cosinusul redresat are maximul în t = 0. Pentru ele coeficienții sunt calculați exact, din formulele analitice. Pentru semnalul desenat sunt calculați numeric, din 8192 de eșantioane pe perioadă. O funcție pară, f(−t) = f(t), are doar termeni în cosinus (fazele sunt 0° sau 180°), iar una impară doar termeni în sinus (fazele sunt ±90°).</p>
+<p>Suma parțială S<sub>N</sub> păstrează armonicile 0…N. Teorema lui Parseval, (1/T)∫<sub>T</sub> f<sup>2</sup> dt = A<sub>0</sub><sup>2</sup> + ½ Σ A<sub>n</sub><sup>2</sup>, dă fracțiunea din puterea medie a semnalului conținută în primele N armonici. Acolo unde semnalul are un salt, suma parțială îl depășește cu aproximativ 8,95 % din mărimea saltului oricât de mare ar fi N, iar vârful doar se îngustează: este fenomenul Gibbs, observat de Wilbraham în 1848 și explicat de Gibbs în 1899. Factorii de netezire înmulțesc armonica n cu 1 − n/(N + 1) (Fejér, media aritmetică a sumelor parțiale, care nu depășește niciodată valorile extreme ale semnalului) sau cu σ<sub>n</sub> = sin(πn/(N + 1))/(πn/(N + 1)) (Lanczos). Ambele elimină aproape complet oscilațiile, cu prețul unor fronturi mai puțin abrupte. THD folosește toate armonicile până la n = 100.</p>
+<p>Fazorii: termenul n este proiecția pe verticală a unui vector de lungime A<sub>n</sub>, care se rotește cu viteza unghiulară nω pornind de la unghiul φ<sub>n</sub>. Vectorii se adună cap la cap, iar vârful lanțului urmărește suma parțială (linia punctată); o perioadă durează 4 s. Sunetul este produs de browser (Web Audio) exact cu coeficienții sumei parțiale, la frecvența fundamentală f<sub>0</sub>, cu amplitudinea normalizată; armonicile de peste aproximativ 20 kHz nu se mai aud. Pentru voce, frecvența fundamentală este estimată cu algoritmul YIN, iar semnalul analizat este media a până la patru perioade consecutive, normalizată la amplitudinea 1 și deplasată în timp astfel încât faza fundamentalei să fie zero.</p>
+<section class="extra">
+<h2>Dincolo de simulator: armonici pe care le auzi, le calculezi și le plătești</h2>
+<p>Lectură facultativă: urechea ca analizor de frecvențe, mașinile care calculau serii Fourier înainte de calculatoare și armonicile din rețeaua electrică.</p>
+<details><summary>Urechea, un analizor Fourier</summary>
+<p><b>Timbrul.</b> Un la cântat la vioară și unul cântat la flaut au aceeași frecvență fundamentală, 440 Hz, dar sună diferit, pentru că amplitudinile armonicilor diferă. Ascultă unda pătrată (doar armonici impare, cu amplitudini care scad ca 1/n), apoi triunghiul (tot armonici impare, dar care scad ca 1/n²): al doilea sună mult mai „rotund”, apropiat de un sinus. În urechea internă, membrana bazilară din cohlee vibrează cel mai puternic în locuri diferite pentru frecvențe diferite, așa că urechea face, mecanic, o analiză în frecvență.</p>
+<p><b>Fazele aproape nu contează.</b> Pornește sunetul și apasă „Faze aleatoare”: forma semnalului se schimbă complet, dar puterea lui (Parseval) rămâne aceeași, iar sunetul rămâne aproape identic. Urechea percepe în principal amplitudinile armonicilor, nu fazele lor; observația este cunoscută ca legea acustică a lui Ohm și a fost studiată de Helmholtz în secolul al XIX-lea.</p>
+<p><b>Fundamentala care lipsește.</b> Alege semnalul dreptunghiular cu D = 0,3, treci la „Spectru editat” și trage la zero bara armonicii 1: înălțimea sunetului aproape nu se schimbă, deși frecvența f<sub>0</sub> nu mai există în semnal. Creierul deduce fundamentala din distanța dintre armonici. Așa recunoști vocile la telefon, deși liniile telefonice clasice nu transmit frecvențele sub aproximativ 300 Hz, unde se află fundamentala multor voci.</p>
+</details>
+<details><summary>Spectru discret, spectru continuu</summary>
+<p>Spectrul unui semnal periodic are linii doar la multiplii frecvenței f<sub>0</sub> = 1/T. Alege semnalul dreptunghiular și micșorează factorul de umplere D: pulsurile se îngustează, iar înfășurătoarea spectrului, proporțională cu |sin(nπD)/(nπD)|, se lărgește și se întinde pe aproximativ 1/D armonici, cu zerouri la n = 1/D, 2/D, … Dacă păstrezi lățimea pulsului și mărești perioada, înfășurătoarea rămâne aceeași, dar liniile se îndesesc sub ea. La limita T → ∞, pulsul izolat are un spectru continuu, chiar această înfășurătoare, iar seria Fourier devine transformata Fourier.</p>
+</details>
+<details><summary>Serii Fourier calculate cu scripeți și arcuri</summary>
+<p><b>Prezicerea mareelor.</b> Nivelul mării într-un port este, cu bună aproximație, o sumă de cosinusoide cu perioade cunoscute, legate de mișcările Lunii și ale Soarelui (de exemplu 12,42 h și 12,00 h), fiecare cu amplitudinea și faza ei, determinate din măsurători. În 1872–1873, William Thomson (lordul Kelvin) a construit o mașină care făcea exact sinteza din această aplicație: fiecare componentă era produsă de un scripete care oscila, iar un fir trecut peste toți scripeții le aduna și desena curba mareei. Prima mașină aduna 10 componente și putea calcula mareele unui an întreg în câteva ore. Mașinile de acest tip au fost folosite până în anii 1960.</p>
+<p><b>Mașina lui Michelson și fenomenul Gibbs.</b> În 1898, Albert Michelson și Samuel Stratton au construit un analizor armonic cu 80 de componente, cu arcuri și pârghii, care putea și să calculeze coeficienții Fourier ai unei curbe, și să refacă o curbă din coeficienți. Tot în 1898, Michelson a pornit în revista <i>Nature</i> o discuție despre convergența seriei Fourier a dintelui de fierăstrău, iar răspunsul lui Josiah Willard Gibbs, din 1899, a explicat depășirea de aproximativ 9 % de lângă salt pe care o vezi în aplicație.</p>
+</details>
+<details><summary>Armonicile din rețeaua electrică</summary>
+<p><b>Curenți care nu sunt sinusoidali.</b> Tensiunea rețelei este aproape sinusoidală, la 50 Hz, dar multe aparate absorb un curent deformat. Sursele de alimentare ale calculatoarelor, încărcătoarele și driverele LED încep cu un redresor urmat de un condensator, care se încarcă numai lângă vârfurile tensiunii, prin pulsuri scurte de curent. Ca orice semnal cu simetrie de semiundă, curentul acesta conține doar armonici impare, la 150, 250, 350 Hz …, iar distorsiunea lui armonică totală poate depăși 100 %. De aceea standardele limitează armonicile de curent ale aparatelor, iar sursele mai puternice au circuite de corecție a factorului de putere.</p>
+<p><b>Nulul care se încălzește.</b> Într-o rețea trifazată echilibrată, curenții fundamentali ai celor trei faze sunt defazați cu 120° și se anulează în conductorul neutru. Armonica a treia are însă perioada de trei ori mai mică, astfel încât defazajul de 120° al fundamentalei devine 360° pentru ea: armonicile a treia ale celor trei faze sunt în fază și se adună în neutru. Într-o clădire cu multe calculatoare, curentul prin neutru poate depăși curentul unei faze, deși teoretic ar trebui să fie aproape zero, iar neutrul trebuie dimensionat în consecință.</p>
+</details>
+</section>
+</footer>
+<script>
+{
+const T={"dec": ",", "go": "Pornește fazorii", "stop": "Oprește fazorii", "snd0": "Ascultă ▶", "snd1": "Oprește sunetul", "ps": "suma parțială", "phas": "fazori", "nax": "armonica n", "pD": "Factorul de umplere D", "pR": "Fracțiunea de creștere R", "sq": "pătrat", "saw": "fierăstrău", "tri": "triunghi", "hN": "Alege „Desenat de mână” ca să desenezi propriul semnal sau „Spectru editat” ca să modifici direct armonicile.", "hD": "Desenează cu mouse-ul (sau cu degetul) pe grafic: ce desenezi într-o perioadă se repetă periodic, iar spectrul se recalculează din mers.", "hS": "Trage barele din spectrul de amplitudini și punctele din spectrul de faze: suma parțială, fazorii și sunetul urmează modificările.", "sigm": "Semnalul", "com": "Comentarii", "subj": "Părere: analiza și sinteza Fourier", "micOn": "Pornește microfonul", "micOff": "Oprește microfonul", "cap": "Captează o perioadă", "res": "Reia analiza live", "micO": "Apasă „Pornește microfonul” și permite accesul la microfon.", "micW": "Rostește lung o vocală, de exemplu „aaa”…", "micF": "Fundamentala vocii: {f} Hz (perioada {p} ms).", "froz": "Perioadă captată.", "micE": "Microfonul nu este disponibil sau accesul a fost refuzat.", "hM": "Rostește lung o vocală (aaa, eee, iii, ooo, uuu) la o înălțime constantă: aplicația găsește perioada vocii și analizează o perioadă medie; armonica n are frecvența n · f₀. „Captează o perioadă” o îngheață, ca să o poți sintetiza și asculta."};
+const $=id=>document.getElementById(id);
+const M=8192,NM=100,PI=Math.PI,TAU=2*PI;   // M samples per period (power of 2), harmonics up to NM
+const CS=new Float64Array(M),SN=new Float64Array(M);
+for(let k=0;k<M;k++){CS[k]=Math.cos(TAU*k/M);SN[k]=Math.sin(TAU*k/M);}
+const f=new Float64Array(M),S=new Float64Array(M);         // one period of the signal and of the partial sum, t = k/M
+const a=new Float64Array(NM+1),b=new Float64Array(NM+1);   // f = a0 + Σ (a_n cos nωt + b_n sin nωt)   (a[0] is the mean, a0/2 in the usual notation)
+const A=new Float64Array(NM+1),PH=new Float64Array(NM+1);  // f = A0 cos φ0 + Σ A_n cos(nωt + φ_n)
+const g=new Float64Array(NM+1);                            // window factors used in the partial sum
+const P2={rect:1,tri:1/3,half:1/4,full:1/2};               // exact mean squares of the built-in signals
+let mode='rect',N=7,ms=1,tt=0,anim=false,dirty=true,cd=true,last=0,ymax=1.6,Amax=1;
+const cur=[];                                              // partial sum on the plot points
+const dec=s=>T.dec===','?String(s).replace('.',','):String(s);
+const fx=(x,d=4)=>{if(Math.abs(x)<0.5*10**-d)x=0;return dec(x.toFixed(d)).replace(/^-(0[.,]?0*)$/,'$1');};
+
+// ---------- signal and coefficients ----------
+function gen(){   // built-in signal: samples and exact coefficients
+  const p=+$('par').value;a.fill(0);b.fill(0);
+  for(let k=0;k<M;k++){let u=k/M;if(u>=0.5)u-=1;let v;   // u in [-1/2, 1/2)
+    if(mode==='rect'){const e=Math.abs(u)-p/2;v=Math.abs(e)<1e-12?0:e<0?1:-1;}
+    else if(mode==='tri'){
+      if(p===1)v=u===0?0:u<0?2*u+1:2*u-1;
+      else if(p===0)v=u===0?0:u<0?-2*u-1:1-2*u;
+      else{const s=u<-p?u+1:u;v=s<0?1+2*s/p:1-2*s/(1-p);}}   // peak +1 at t = 0, minimum -1 at t = -R
+    else if(mode==='half')v=Math.max(CS[k],0);
+    else v=Math.abs(CS[k]);
+    f[k]=v;}
+  for(let n=1;n<=NM;n++){
+    if(mode==='rect')a[n]=4/(n*PI)*Math.sin(n*PI*p);
+    else if(mode==='tri'){
+      if(p===1)b[n]=-2/(n*PI);else if(p===0)b[n]=2/(n*PI);
+      else{const K=2/(p*(1-p))/(2*PI*PI*n*n);a[n]=K*(1-Math.cos(TAU*n*p));b[n]=K*Math.sin(TAU*n*p);}}
+    else if(n%2===0){const c=(n/2%2?1:-1)/(n*n-1)/PI;a[n]=mode==='half'?2*c:4*c;}
+  }
+  if(mode==='rect')a[0]=2*p-1;else if(mode==='half'){a[0]=1/PI;a[1]=0.5;}else if(mode==='full')a[0]=2/PI;
+  ms=P2[mode];
+}
+function dft(){   // drawn signal: coefficients from the samples
+  let m=0,q=0;for(let k=0;k<M;k++){m+=f[k];q+=f[k]*f[k];}a[0]=m/M;b[0]=0;ms=q/M;
+  for(let n=1;n<=NM;n++){let sc=0,ss=0,j=0;for(let k=0;k<M;k++){sc+=f[k]*CS[j];ss+=f[k]*SN[j];j=(j+n)&(M-1);}a[n]=2*sc/M;b[n]=2*ss/M;}
+}
+function polar(){
+  A[0]=Math.abs(a[0]);if(A[0]<1e-12)A[0]=0;PH[0]=a[0]<0&&A[0]?PI:0;
+  for(let n=1;n<=NM;n++){A[n]=Math.hypot(a[n],b[n]);PH[n]=A[n]<1e-12?0:Math.atan2(-b[n],a[n]);if(A[n]<1e-12)A[n]=0;}
+}
+function fromSpec(){   // edited spectrum: coefficients and samples from the amplitudes and phases
+  a[0]=A[0]*Math.cos(PH[0]);b[0]=0;let q=a[0]*a[0];
+  for(let n=1;n<=NM;n++){a[n]=A[n]*Math.cos(PH[n]);b[n]=-A[n]*Math.sin(PH[n]);q+=A[n]*A[n]/2;}
+  ms=q;sum(f,NM,null);
+}
+function sum(out,nmax,w){   // out[k] = a0 + Σ_{n<=nmax} w_n (a_n cos + b_n sin) on the grid
+  out.fill(a[0]);
+  for(let n=1;n<=nmax;n++){const c=(w?w[n]:1)*a[n],s=(w?w[n]:1)*b[n];if(c===0&&s===0)continue;
+    let j=0;for(let k=0;k<M;k++){out[k]+=c*CS[j]+s*SN[j];j=(j+n)&(M-1);}}
+}
+function analyse(){if(mode==='draw'||mode==='mic')dft();else if(mode==='spec')fromSpec();else gen();if(mode!=='spec')polar();update();}
+
+// ---------- partial sum, statistics, table ----------
+function update(){
+  N=+$('N').value;const w=+$('win').value;g.fill(0);g[0]=1;
+  for(let n=1;n<=N;n++){const x=n/(N+1);g[n]=w===1?1-x:w===2?Math.sin(PI*x)/(PI*x):1;}
+  sum(S,N,g);
+  let fmax=-1e9,fmin=1e9,smax=-1e9,smin=1e9,e=0;
+  for(let k=0;k<M;k++){const v=f[k],s=S[k];if(v>fmax)fmax=v;if(v<fmin)fmin=v;if(s>smax)smax=s;if(s<smin)smin=s;e+=(v-s)**2;}
+  e/=M;let pn=a[0]*a[0],h=0;for(let n=1;n<=NM;n++){if(n<=N)pn+=A[n]*A[n]/2;if(n>1)h+=A[n]*A[n];}
+  const rng=fmax-fmin,pk=Math.max(...A);
+  const pc=x=>dec((100*x).toFixed(x>0.9995&&x<1?2:1))+' %';
+  $('r0').textContent=fx(a[0]);$('r1').textContent=fx(Math.sqrt(ms));
+  $('r2').textContent=ms>1e-12?pc(Math.min(1,pn/ms)):'—';
+  $('r3').textContent=ms>1e-12?pc(Math.sqrt(e/ms)):'—';
+  $('r4').textContent=rng>1e-9?pc(Math.max(0,smax-fmax,fmin-smin)/rng):'—';
+  $('r5').textContent=A[1]>1e-6*pk&&A[1]>1e-9?pc(Math.sqrt(h)/A[1]):'—';
+  $('Nv').textContent=N;
+  // coefficient table, n = 0…10
+  let r='';for(let n=0;n<=10;n++)r+=`<tr${n>N?' class="off"':''}><td>${n}</td><td>${fx(a[n])}</td><td>${n?fx(b[n]):''}</td><td>${fx(A[n])}</td><td>${A[n]>0?fx(PH[n]*180/PI,1)+'°':'—'}</td></tr>`;
+  $('co').tBodies[0].innerHTML=r;
+  ymax=Math.max(1.6,1.08*Math.max(fmax,-fmin,smax,-smin));
+  cd=true;wave();mail(pn,e,rng>1e-9?Math.max(0,smax-fmax,fmin-smin)/rng:0);dirty=true;
+}
+function val(t,w){   // partial sum at time t (in periods)
+  let s=a[0];const c1=Math.cos(TAU*t),s1=Math.sin(TAU*t);let c=1,si=0;
+  for(let n=1;n<=N;n++){const cn=c*c1-si*s1;si=si*c1+c*s1;c=cn;s+=g[n]*(a[n]*c+b[n]*si);}
+  return s;
+}
+function mail(pn,e,ov){
+  const sel=$('sig');let p=sel.options[sel.selectedIndex].text;if(mode==='rect'||mode==='tri')p+=`, ${mode==='rect'?'D':'R'} = ${$('par').value}`;if(mode==='mic'&&fv)p+=`, f0 = ${fv.toFixed(1)} Hz`;
+  let s=`${T.sigm}: ${p}\nN = ${N}, ${$('win').options[$('win').selectedIndex].text}\n`;
+  for(let n=0;n<=Math.min(N,10);n++)s+=`A${n} = ${A[n].toPrecision(5)}, φ${n} = ${(PH[n]*180/PI).toFixed(1)}°\n`;
+  s+=`P_N/P = ${ms>0?(100*pn/ms).toFixed(2):'-'} %, err = ${ms>0?(100*Math.sqrt(e/ms)).toFixed(2):'-'} %, Gibbs = ${(100*ov).toFixed(2)} %\n\n${T.com}:\n`;
+  $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(s);
+}
+
+// ---------- sound (Web Audio: the oscillator plays exactly the partial sum) ----------
+let ac=null,osc=null,gn=null;
+const f0=()=>55*2**+$('f0').value;
+function wave(){
+  if(!osc)return;const re=new Float32Array(N+2),im=new Float32Array(N+2);let z=0;
+  for(let n=1;n<=N;n++){re[n]=g[n]*a[n];im[n]=g[n]*b[n];z+=Math.abs(re[n])+Math.abs(im[n]);}
+  gn.gain.setTargetAtTime(z>1e-9?0.15:0,ac.currentTime,0.01);
+  if(z>1e-9)osc.setPeriodicWave(ac.createPeriodicWave(re,im));
+}
+$('snd').onclick=()=>{
+  if(!osc&&mic&&!frozen)freeze(true);
+  if(osc){osc.stop();osc=null;}
+  else{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();gn=ac.createGain();gn.gain.value=0;gn.connect(ac.destination);
+    osc=ac.createOscillator();osc.frequency.value=f0();osc.connect(gn);osc.start();wave();}
+  $('snd').textContent=osc?T.snd1:T.snd0;
+};
+$('f0').oninput=()=>{$('f0v').textContent=Math.round(f0());if(osc)osc.frequency.setTargetAtTime(f0(),ac.currentTime,0.02);};
+
+
+// ---------- the voice: microphone, pitch (YIN) and one period of the waveform; everything stays in the browser ----------
+let mic=null,an=null,buf=null,frozen=false,fv=0,lm=0;
+function micTxt(t){$('mics').textContent=t||(mic?(fv?T.micF.replace('{f}',dec(fv.toFixed(1))).replace('{p}',dec((1000/fv).toFixed(2)))+(frozen?' '+T.froz:''):T.micW):T.micO);
+  $('mic').textContent=mic?T.micOff:T.micOn;$('cap').textContent=frozen?T.res:T.cap;$('cap').disabled=!mic;}
+async function micStart(){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(osc)$('snd').onclick();
+    mic={st,src:ac.createMediaStreamSource(st)};an=ac.createAnalyser();an.fftSize=4096;mic.src.connect(an);buf=new Float32Array(an.fftSize);frozen=false;fv=0;micTxt();}
+  catch(e){mic=null;micTxt(T.micE);}
+}
+function micStop(){if(mic){mic.st.getTracks().forEach(t=>t.stop());mic.src.disconnect();mic=null;}frozen=false;if(mode==='mic')micTxt();}
+$('mic').onclick=()=>{mic?micStop():micStart();};
+function freeze(v){frozen=v;micTxt();}
+$('cap').onclick=()=>freeze(!frozen);
+function listen(){   // one analysis of the last ~85 ms of sound
+  an.getFloatTimeDomainData(buf);const n=buf.length,sr=ac.sampleRate,t0=Math.floor(sr/1000),t1=Math.ceil(sr/60),w=n-t1-2;
+  let e=0;for(let i=0;i<n;i++)e+=buf[i]*buf[i];if(Math.sqrt(e/n)<0.005){fv=0;micTxt();return;}
+  // YIN: cumulative mean normalized difference; first dip below 0.15, refined by a parabola
+  const d=new Float32Array(t1+2);let cs=0,tau=0;
+  for(let t=1;t<=t1+1;t++){let s=0;for(let j=0;j<w;j++){const q=buf[j]-buf[j+t];s+=q*q;}cs+=s;d[t]=cs>0?s*t/cs:1;}
+  for(let t=t0;t<=t1;t++)if(d[t]<0.15){while(t<t1&&d[t+1]<d[t])t++;tau=t;break;}
+  if(!tau){fv=0;micTxt();return;}
+  const den=d[tau-1]-2*d[tau]+d[tau+1],P=tau+(den>0?0.5*(d[tau-1]-d[tau+1])/den:0);
+  fv=sr/P;
+  // average of the whole periods in the buffer, resampled to M points
+  const K=Math.max(1,Math.min(4,Math.floor((n-1)/P)-1)),r=new Float64Array(M);
+  for(let k=0;k<M;k++){let s=0;for(let c=0;c<K;c++){const x=(c+k/M)*P,i=Math.floor(x),u=x-i;s+=buf[i]*(1-u)+buf[i+1]*u;}r[k]=s/K;}
+  let m=0;for(let k=0;k<M;k++)m+=r[k];m/=M;let c1=0,s1=0,mx=1e-12;
+  for(let k=0;k<M;k++){r[k]-=m;c1+=r[k]*CS[k];s1+=r[k]*SN[k];mx=Math.max(mx,Math.abs(r[k]));}
+  const sh=Math.round(-Math.atan2(-s1,c1)/TAU*M);   // shift so that the fundamental has phase 0 (steady picture)
+  for(let k=0;k<M;k++)f[k]=r[((k+sh)%M+M)%M]/mx;
+  $('f0').value=Math.max(0,Math.min(4,Math.log2(fv/55)));$('f0').oninput();
+  micTxt();analyse();
+}
+// ---------- drawing ----------
+const cv=['f1','f2','f3'].map(id=>{const c=$(id);return{c,x:c.getContext('2d'),W:0,H:0};});
+function size(){for(const o of cv){const r=o.c.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;o.W=r.width;o.H=r.height;o.c.width=Math.round(r.width*d);o.c.height=Math.round(r.height*d);o.x.setTransform(d,0,0,d,0,0);}dirty=cd=true;}
+const FONT='12px "Hanken Grotesk",sans-serif';
+function txt(x,s,X,Y,al,col){x.fillStyle=col||'#bfe3da';x.textAlign=al||'center';x.fillText(s,X,Y);}
+function L1(){   // layout of the first figure: phasor panel on the left, time plot on the right
+  const {W,H}=cv[0],pw=Math.min(H,0.36*W),x0=pw+34,x1=W-12,y0=26,y1=H-30;
+  return{pw,x0,x1,y0,y1,X:t=>x0+(t+1)/2*(x1-x0),Y:v=>(y0+y1)/2-v*(y1-y0)/(2*ymax),T:x=>(x-x0)/(x1-x0)*2-1,V:y=>((y0+y1)/2-y)*2*ymax/(y1-y0)};
+}
+function draw1(){
+  const o=cv[0],x=o.x,{W,H}=o;if(W<50)return;const L=L1();x.clearRect(0,0,W,H);x.font=FONT;
+  // grid and axes
+  x.strokeStyle='rgba(191,227,218,.18)';x.lineWidth=1;x.beginPath();
+  const st=ymax>4?2:ymax>2.2?1:0.5;
+  for(let v=-Math.floor(ymax/st)*st;v<=ymax+1e-9;v+=st){x.moveTo(L.x0,L.Y(v));x.lineTo(L.x1,L.Y(v));}
+  for(let t=-1;t<=1.001;t+=0.5){x.moveTo(L.X(t),L.y0);x.lineTo(L.X(t),L.y1);}x.stroke();
+  for(let v=-Math.floor(ymax/st)*st;v<=ymax+1e-9;v+=st)txt(x,dec(+v.toFixed(1)),L.x0-6,L.Y(v)+4,'right');
+  for(let t=-1;t<=1.001;t+=0.5)txt(x,dec(t),L.X(t),L.y1+15);
+  txt(x,'t / T',L.x1,L.y1+27,'right');
+  // signal (exact samples) and partial sum
+  x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.6;x.beginPath();
+  const np=Math.ceil(2*(L.x1-L.x0));
+  for(let i=0;i<=np;i++){const t=-1+2*i/np,k=((Math.round(t*M)%M)+M)%M;i?x.lineTo(L.X(t),L.Y(f[k])):x.moveTo(L.X(t),L.Y(f[k]));}x.stroke();
+  x.strokeStyle='#5ff5f0';x.lineWidth=2;x.beginPath();
+  cur.forEach((v,i)=>{const t=-1+2*i/(cur.length-1);i?x.lineTo(L.X(t),L.Y(v)):x.moveTo(L.X(t),L.Y(v));});x.stroke();
+  // legend
+  x.textAlign='left';x.fillStyle='rgba(255,255,255,.8)';x.fillRect(L.x0+4,9,16,2);txt(x,'f(t)',L.x0+24,14,'left','#fff');
+  x.fillStyle='#5ff5f0';x.fillRect(L.x0+62,9,16,2);txt(x,`${T.ps}, N = ${N}`,L.x0+82,14,'left','#5ff5f0');
+  // rotating phasors: vector n has length g_n A_n and angle nωt + φ_n; its vertical projection is the n-th term
+  const sc=(L.y1-L.y0)/(2*ymax),cx=L.pw/2,ys=L.Y(a[0]);let px=cx,py=ys;
+  x.save();x.beginPath();x.rect(0,0,L.pw+6,H);x.clip();
+  x.strokeStyle='rgba(191,227,218,.35)';x.beginPath();x.moveTo(6,ys);x.lineTo(L.pw,ys);x.stroke();
+  for(let n=1;n<=N;n++){const r=g[n]*A[n]*sc;if(r<0.4)continue;const th=TAU*n*tt+PH[n],qx=px-r*Math.sin(th),qy=py-r*Math.cos(th);
+    if(r>2){x.strokeStyle='rgba(255,209,102,.22)';x.lineWidth=1;x.beginPath();x.arc(px,py,r,0,TAU);x.stroke();}
+    x.strokeStyle='#ffd166';x.lineWidth=n<4?2:1.2;x.beginPath();x.moveTo(px,py);x.lineTo(qx,qy);x.stroke();px=qx;py=qy;}
+  x.restore();
+  txt(x,T.phas,L.pw/2,14,'center','#ffd166');
+  const tw=((tt+1)%2+2)%2-1,s=val(tw);
+  x.strokeStyle='rgba(255,92,138,.7)';x.lineWidth=1;x.beginPath();x.moveTo(L.X(tw),L.y0);x.lineTo(L.X(tw),L.y1);x.stroke();
+  x.setLineDash([4,4]);x.strokeStyle='rgba(255,209,102,.8)';x.beginPath();x.moveTo(px,py);x.lineTo(L.X(tw),L.Y(s));x.stroke();x.setLineDash([]);
+  x.fillStyle='#ffd166';for(const [u,v] of [[px,py],[L.X(tw),L.Y(s)]]){x.beginPath();x.arc(u,v,3.5,0,TAU);x.fill();}
+}
+function nsh(){return Math.min(NM,Math.max(20,Math.ceil(1.25*N)));}
+function L2(o){const n=nsh(),x0=46,x1=o.W-12,y0=14,y1=o.H-34,w=(x1-x0)/(n+1);return{n,x0,x1,y0,y1,w,X:i=>x0+(i+0.5)*w,I:px=>Math.round((px-x0)/w-0.5)};}
+let lgr=null;   // amplitude scale frozen during a drag
+function ascale(L){   // amplitude axis: linear or logarithmic
+  if(lgr)return lgr;
+  if($('lg').checked){let m=0;for(let n=0;n<=L.n;n++)m=Math.max(m,A[n]);m=m||1;const hi=Math.ceil(Math.log10(m)+0.01),lo=hi-4;
+    return{log:1,lo,hi,Y:v=>L.y1-(Math.log10(Math.max(v,10**(lo-1)))-lo)/(hi-lo)*(L.y1-L.y0),V:y=>10**(lo+(L.y1-y)/(L.y1-L.y0)*(hi-lo))};}
+  let m=0;for(let n=0;n<=L.n;n++)m=Math.max(m,A[n]);m=m||1;
+  const e=10**Math.floor(Math.log10(m)),st=[1,2,2.5,5,10].map(s=>s*e).find(s=>m*1.1<=s*5)||e*10,top=Math.max(st*Math.ceil(m*1.1/st),st);
+  return{log:0,top,st,Y:v=>L.y1-v/top*(L.y1-L.y0),V:y=>(L.y1-y)/(L.y1-L.y0)*top};
+}
+function xaxis(x,L){const s=L.n<=20?2:L.n<=50?10:20;for(let i=0;i<=L.n;i+=s)txt(x,i,L.X(i),L.y1+15);txt(x,T.nax,L.x1,L.y1+28,'right');}
+function draw2(){
+  const o=cv[1],x=o.x;if(o.W<50)return;x.clearRect(0,0,o.W,o.H);x.font=FONT;const L=L2(o),Y=ascale(L);
+  x.strokeStyle='rgba(191,227,218,.18)';x.beginPath();
+  if(Y.log)for(let p=Y.lo;p<=Y.hi;p++){x.moveTo(L.x0,Y.Y(10**p));x.lineTo(L.x1,Y.Y(10**p));}
+  else for(let v=0;v<=Y.top+1e-9;v+=Y.st){x.moveTo(L.x0,Y.Y(v));x.lineTo(L.x1,Y.Y(v));}
+  x.stroke();
+  if(Y.log)for(let p=Y.lo;p<=Y.hi;p++)txt(x,p===0?'1':'10'+String(p).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),L.x0-6,Y.Y(10**p)+4,'right');
+  else for(let v=0;v<=Y.top+1e-9;v+=Y.st)txt(x,dec(+v.toFixed(3)),L.x0-6,Y.Y(v)+4,'right');
+  xaxis(x,L);
+  const bw=Math.max(1.5,0.6*L.w);
+  for(let n=0;n<=L.n;n++){if(!(A[n]>0))continue;const xb=L.X(n)-bw/2,yt=Y.Y(A[n]);
+    if(Y.log&&A[n]<10**Y.lo)continue;
+    if(n<=N){x.fillStyle='rgba(95,245,240,.25)';x.fillRect(xb,yt,bw,L.y1-yt);x.fillStyle='#5ff5f0';const yg=Y.Y(g[n]*A[n]);if(g[n]*A[n]>0)x.fillRect(xb,yg,bw,L.y1-yg);}
+    else{x.strokeStyle='rgba(191,227,218,.45)';x.lineWidth=1;x.strokeRect(xb,yt,bw,L.y1-yt);}}
+  if(Y.log){   // reference slopes through the first nonzero harmonic
+    let n1=0;for(let n=1;n<=L.n;n++)if(A[n]>1e-9){n1=n;break;}
+    if(n1)[[1,'∝ 1/n'],[2,'∝ 1/n²']].forEach(([p,l])=>{const C=A[n1]*n1**p;x.setLineDash([5,4]);x.strokeStyle=p===1?'#ff5c8a':'#ffd166';x.lineWidth=1.2;x.beginPath();
+      let lx=0,ly=0;for(let n=n1;n<=L.n;n+=0.25){const v=C/n**p;if(v<10**Y.lo)break;lx=L.X(n);ly=Y.Y(v);n===n1?x.moveTo(lx,ly):x.lineTo(lx,ly);}x.stroke();x.setLineDash([]);
+      txt(x,l,Math.min(lx,L.x1-30),ly-6,'center',p===1?'#ff5c8a':'#ffd166');});
+  }
+}
+function L3(o){const L=L2(o);L.Y=v=>(L.y0+L.y1)/2-v/PI*(L.y1-L.y0)/2;L.V=y=>((L.y0+L.y1)/2-y)/(L.y1-L.y0)*2*PI;return L;}
+function draw3(){
+  const o=cv[2],x=o.x;if(o.W<50)return;x.clearRect(0,0,o.W,o.H);x.font=FONT;const L=L3(o);
+  x.strokeStyle='rgba(191,227,218,.18)';x.beginPath();for(const d of [-180,-90,0,90,180]){x.moveTo(L.x0,L.Y(d*PI/180));x.lineTo(L.x1,L.Y(d*PI/180));}x.stroke();
+  for(const d of [-180,-90,0,90,180])txt(x,(d<0?'−':'')+Math.abs(d)+'°',L.x0-6,L.Y(d*PI/180)+4,'right');
+  xaxis(x,L);let m=0;for(let n=0;n<=L.n;n++)m=Math.max(m,A[n]);
+  for(let n=0;n<=L.n;n++){if(!(A[n]>1e-6*m))continue;const on=n<=N,X=L.X(n),Y=L.Y(PH[n]);
+    x.strokeStyle=on?'#5ff5f0':'rgba(191,227,218,.45)';x.lineWidth=1.5;x.beginPath();x.moveTo(X,L.Y(0));x.lineTo(X,Y);x.stroke();
+    x.fillStyle=on?'#5ff5f0':'rgba(191,227,218,.6)';x.beginPath();x.arc(X,Y,L.n>50?2:3,0,TAU);x.fill();}
+}
+function curve(){const L=L1(),np=Math.max(200,Math.ceil(L.x1-L.x0));cur.length=0;for(let i=0;i<=np;i++)cur.push(val(-1+2*i/np));}
+
+// ---------- interaction ----------
+const NAME={rect:T.pD,tri:T.pR};
+const TK={rect:[[0.5,T.sq]],tri:[[0,T.saw],[0.5,T.tri],[1,T.saw]]};
+function ui(){
+  const p=mode==='rect'||mode==='tri';$('pw').style.display=p?'':'none';
+  if(p){$('parl').textContent=NAME[mode];$('par').min=mode==='rect'?0.02:0;$('par').max=mode==='rect'?0.98:1;
+    $('pt').innerHTML=TK[mode].map(([v,l])=>{const q=(v-+$('par').min)/(+$('par').max-+$('par').min)*100;return`<i style="left:${q}%"></i><span style="left:${q}%;transform:translateX(${q<5?0:q>95?-100:-50}%)">${l}</span>`;}).join('');}
+  $('parv').textContent=dec((+$('par').value).toFixed(2));
+  $('hint').textContent=mode==='draw'?T.hD:mode==='spec'?T.hS:mode==='mic'?T.hM:T.hN;$('micp').style.display=mode==='mic'?'':'none';
+  for(const o of cv)o.c.parentElement.style.touchAction=(mode==='draw'&&o===cv[0])||(mode==='spec'&&o!==cv[0])?'none':'';
+  for(const o of cv)o.c.style.cursor=(mode==='draw'&&o===cv[0])||(mode==='spec'&&o!==cv[0])?'crosshair':'';
+}
+$('sig').onchange=()=>{mode=$('sig').value;if(mode==='rect')$('par').value=0.5;if(mode!=='mic')micStop();else if(!mic){f.fill(0);micTxt();}ui();analyse();};
+$('par').oninput=()=>{ui();analyse();};
+$('N').oninput=$('win').oninput=update;
+$('lg').onchange=()=>{dirty=true;};
+$('rp').onclick=()=>{mode='spec';$('sig').value='spec';for(let n=1;n<=NM;n++)if(A[n]>0)PH[n]=(2*Math.random()-1)*PI;ui();analyse();};
+$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;last=0;};
+$('reset').onclick=()=>{micStop();mode='rect';$('sig').value='rect';$('par').value=0.5;$('N').value=7;$('win').value=0;$('lg').checked=false;tt=0;anim=false;$('go').textContent=T.go;ui();analyse();};
+// drawing the signal (mode "draw") on the time plot; dragging spectrum bars (mode "spec")
+let pk=null;
+cv[0].c.addEventListener('pointerdown',ev=>{if(mode!=='draw')return;const L=L1(),r=cv[0].c.getBoundingClientRect(),px=ev.clientX-r.left;if(px<L.x0-4)return;
+  cv[0].c.setPointerCapture(ev.pointerId);pk=null;paint(ev);});
+cv[0].c.addEventListener('pointermove',ev=>{if(mode==='draw'&&ev.buttons&&cv[0].c.hasPointerCapture(ev.pointerId))paint(ev);});
+function paint(ev){
+  const L=L1(),r=cv[0].c.getBoundingClientRect(),t=Math.max(-1,Math.min(1,L.T(ev.clientX-r.left))),v=Math.max(-1.5,Math.min(1.5,L.V(ev.clientY-r.top))),k=Math.round(t*M);
+  const [k0,v0]=pk||[k,v];const n=Math.abs(k-k0);
+  for(let i=0;i<=n;i++){const kk=n?k0+(k-k0)*i/n:k;f[((Math.round(kk)%M)+M)%M]=n?v0+(v-v0)*i/n:v;}
+  pk=[k,v];dft();polar();update();
+}
+[1,2].forEach(i=>{const c=cv[i].c;
+  const go=ev=>{if(mode!=='spec')return;const o=cv[i],L=i===1?L2(o):L3(o),r=c.getBoundingClientRect(),n=L.I(ev.clientX-r.left);if(n<0||n>L.n)return;
+    const y=Math.max(L.y0,Math.min(L.y1,ev.clientY-r.top));
+    if(i===1){const Y=ascale(L);let v=Y.V(y);if(Y.log&&v<=10**Y.lo*1.05)v=0;A[n]=Math.min(v,10);}
+    else{let p=L.V(y);if(n===0)p=Math.abs(p)>PI/2?PI:0;PH[n]=p;}
+    fromSpec();update();};
+  c.addEventListener('pointerdown',ev=>{if(mode!=='spec')return;c.setPointerCapture(ev.pointerId);
+    if(i===1)lgr=ascale(L2(cv[1]));go(ev);});
+  c.addEventListener('pointermove',ev=>{if(ev.buttons&&c.hasPointerCapture(ev.pointerId))go(ev);});
+  c.addEventListener('pointerup',()=>{lgr=null;dirty=true;});
+});
+function loop(ts){
+  if(anim){if(last)tt+=Math.min(0.1,(ts-last)/1000)/4;last=ts;if(tt>=1)tt-=2;dirty=true;}
+  if(mic&&!frozen&&mode==='mic'&&ts-lm>100){lm=ts;listen();}
+  if(dirty){dirty=false;if(cd){cd=false;curve();}draw1();draw2();draw3();}
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',size);
+$('go').textContent=T.go;$('snd').textContent=T.snd0;micTxt();$('f0').oninput();
+size();ui();analyse();requestAnimationFrame(loop);
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
