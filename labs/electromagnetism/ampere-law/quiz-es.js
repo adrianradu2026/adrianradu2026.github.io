@@ -1,7 +1,7 @@
 // Preguntas del cuestionario para el laboratorio de la ley de Ampère (español).
 const CR=1e4*1e-4*4e-7*Math.PI*2*Math.PI*50;   // V per ampere-turn
 const QUIZ=[
- {q:"La tensión de una bobina de Rogowski cerrada alrededor del haz depende…",o:["solo de la corriente total enlazada por la bobina", "la distancia del haz de hilos a la bobina", "la forma del contorno que sigue la bobina"],a:0,
+ {q:"La tensión de una bobina de Rogowski cerrada alrededor del haz depende…",o:["solo de la corriente total enlazada por la bobina", "de la distancia del haz de hilos a la bobina", "de la forma del contorno que sigue la bobina"],a:0,
   e:"La bobina mide ∮B·dl, que por la ley de Ampère es μ₀ por la corriente encerrada, sea cual sea el contorno."},
  {q:"Si el haz de conductores está fuera del contorno cerrado, la circulación de B es…",o:["cero", "la misma que dentro", "el doble"],a:0,
   e:"Ninguna corriente atraviesa la superficie limitada por el contorno, así que ∮B·dl = 0, aunque B no sea nulo a lo largo del contorno."},

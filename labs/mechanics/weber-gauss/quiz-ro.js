@@ -3,7 +3,7 @@ const JH=2.5e-5,M0=0.1,R0=0.01,JC=a=>2*M0*(0.4*R0*R0+a*a);
 const QUIZ=[
  {q:"De ce sunt necesare în metoda Weber–Gauss două măsurători ale perioadei (fără și cu bile)?",o:["constanta de torsiune K a firului, necunoscută, se simplifică între cele două măsurători", "este nevoie de două măsurători pentru a media erorile întâmplătoare", "perioada depinde de amplitudine, iar bilele o mențin mică"],a:0,
   e:"Din T² = 4π²J/K și T<sub>c</sub>² = 4π²(J + J<sub>c</sub>)/K, K se simplifică: J = J<sub>c</sub>T²/(T<sub>c</sub>² − T²). O singură perioadă ar da doar raportul J/K."},
- {q:"Incertitudinea lui J devine mare când…",o:["T<sub>c</sub> este apropiat de T, fiindcă T<sub>c</sub>² − T² este mic", "bilele sunt departe de axă, fiindcă a² este mare", "se folosește fotopoarta, fiindcă numără semiperioade"],a:0,
+ {q:"Incertitudinea lui J devine mare când…",o:["T<sub>c</sub> este apropiat de T, fiindcă T<sub>c</sub>² − T² este mic", "bilele sunt departe de axă, fiindcă a² este mare", "se folosește poarta optică, fiindcă numără semiperioade"],a:0,
   e:"Numitorul T<sub>c</sub>² − T² amplifică erorile de timp când bilele adaugă puțină inerție; momentul de inerție suplimentar trebuie să fie comparabil cu J."},
  {q:"Prezice, apoi verifică: același corp, bilele mutate de la a = 5 cm la a = 15 cm. Valoarea obținută pentru J…",o:["rămâne aceeași, în limita incertitudinilor", "crește ca a², la fel ca momentul de inerție adăugat", "scade, deoarece perioada devine mai lungă"],a:0,
   e:"J<sub>c</sub> = 2m<sub>0</sub>(2r<sub>0</sub>²/5 + a²) și T<sub>c</sub> se schimbă amândouă, dar J = J<sub>c</sub>T²/(T<sub>c</sub>² − T²) este o proprietate a corpului și nu trebuie să depindă de a: aceasta este o verificare a metodei."},

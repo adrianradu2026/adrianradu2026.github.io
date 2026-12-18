@@ -3,8 +3,8 @@ const G=9.8055,TR=(R1,R2)=>{const k2=(R1*R1+R2*R2)/2,d=R1;return 2*Math.PI*Math.
 const QUIZ=[
  {q:"Pendulul fizic are aceeași perioadă ca un pendul simplu de lungime…",o:["(k² + d²)/d, lungimea redusă", "d, distanța de la axă la centrul de masă", "k, raza de girație"],a:0,
   e:"T = 2π√((k² + d²)/(gd)) este perioada unui pendul simplu de lungime l = (k² + d²)/d, întotdeauna mai mare decât d."},
- {q:"Dacă se neglijează corecția de amplitudine finită, valoarea lui g calculată dintr-o perioadă măsurată la θ<sub>0</sub> = 20°…",o:["iese prea mică, cu circa 0,8%", "iese prea mare, cu circa 0,8%", "nu este afectată de amplitudine"],a:0,
-  e:"La amplitudine finită T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): perioada măsurată este mai mare decât T<sub>0</sub>, iar g ∝ 1/T² iese mai mic. La 4° efectul este doar de 0,03%."},
+ {q:"Dacă se neglijează corecția de amplitudine finită, valoarea lui g calculată dintr-o perioadă măsurată la θ<sub>0</sub> = 20°…",o:["iese prea mică, cu circa 1,5%", "iese prea mare, cu circa 1,5%", "nu este afectată de amplitudine"],a:0,
+  e:"La amplitudine finită T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): la 20° perioada măsurată este cu circa 0,8% mai mare decât T<sub>0</sub>, iar g ∝ 1/T² iese mai mic cu de două ori mai mult, circa 1,5%. La 4° efectul asupra lui g este de doar 0,06%."},
  {q:"Prezice, apoi verifică: la bara cu orificii, pe măsură ce orificiul de suspensie se mută de la centrul de masă spre capăt, perioada…",o:["întâi scade, are un minim la d = k, apoi crește", "scade tot timpul, până la un minim la capăt", "crește tot timpul, până la un maxim la capăt"],a:0,
   e:"T² ∝ (k² + d²)/d = d + k²/d are un minim la d = k: foarte aproape de centrul de masă pendulul este foarte lent, iar departe de el lungimea redusă mare îl face din nou lent."},
  {q:"Prezice, apoi verifică: cu cronometrul manual în loc de poarta optică, pentru același N…",o:["rezultatele pentru g sunt mult mai împrăștiate", "rezultatele sunt mai precise", "rezultatele sunt sistematic mai mari"],a:0,

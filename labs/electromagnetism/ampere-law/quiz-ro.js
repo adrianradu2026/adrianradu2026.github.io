@@ -1,7 +1,7 @@
 // Întrebările quizului pentru laboratorul legea lui Ampère (română).
 const CR=1e4*1e-4*4e-7*Math.PI*2*Math.PI*50;   // V per ampere-turn
 const QUIZ=[
- {q:"Tensiunea unei bobine Rogowski închise în jurul mănunchiului depinde…",o:["doar de curentul total înlănțuit de bobină", "distanța de la mănunchi la bobină", "forma conturului urmat de bobină"],a:0,
+ {q:"Tensiunea unei bobine Rogowski închise în jurul mănunchiului depinde…",o:["doar de curentul total înlănțuit de bobină", "de distanța de la mănunchi la bobină", "de forma conturului urmat de bobină"],a:0,
   e:"Bobina măsoară ∮B·dl, care, conform legii lui Ampère, este egală cu μ₀ înmulțit cu curentul înlănțuit, oricare ar fi conturul."},
  {q:"Dacă mănunchiul de conductoare se află în afara conturului închis, circulația lui B este…",o:["zero", "aceeași ca în interior", "dublă"],a:0,
   e:"Niciun curent nu străbate suprafața mărginită de contur, deci ∮B·dl = 0, deși B însuși nu este zero de-a lungul conturului."},

@@ -12,5 +12,5 @@ const QUIZ=[
  {make(){const a=QDL(5.8e7,5e4);return{q:`Măsoară în aplicație: cupru, f = 50 kHz. Ce adâncime de pătrundere obții din pantă?`,a,u:"mm",tol:0.06,e:`δ = 1/√(πfμ₀σ) ≈ ${qf(a,3)} mm pentru σ = 5,8 × 10⁷ S/m (se acceptă 6%).`};}},
  {q:`Măsoară în aplicație: cupru. Ce conductivitate obții?`,a:5.8,u:"× 10⁷ S/m",tol:0.09,e:`σ = 1/(πfμ₀δ²) ≈ 5,8 × 10⁷ S/m (se acceptă 9%).`},
  {make(){const s=qr(8,60)/10,f=qr(1,20)*10,a=QDL(s*1e7,f*1000);return{q:`Calculează: cât este adâncimea de pătrundere într-un metal cu σ = ${qf(s)} × 10⁷ S/m la f = ${f} kHz? (μ₀ = 4π × 10⁻⁷ H/m)`,a,u:"mm",tol:0.01,e:`δ = 1/√(πfμ₀σ) = ${qf(a,3)} mm.`};}},
- {make(){const d=qr(10,90)/100,dl=qr(15,60)/100,a=Math.exp(-d/dl);return{q:`Calculează: δ = ${qf(dl)} mm. De câte ori (ca factor) se reduce amplitudinea câmpului într-o grosime de ${qf(d)} mm de metal?`,a,u:"",tol:0.01,e:`e<sup>−d/δ</sup> = ${qf(a,3)}.`};}}
+ {make(){const d=qr(10,90)/100,dl=qr(15,60)/100,a=Math.exp(-d/dl);return{q:`Calculează: δ = ${qf(dl)} mm. Ce fracțiune din amplitudinea câmpului rămâne după o grosime de ${qf(d)} mm de metal?`,a,u:"",tol:0.01,e:`e<sup>−d/δ</sup> = ${qf(a,3)}.`};}}
 ];

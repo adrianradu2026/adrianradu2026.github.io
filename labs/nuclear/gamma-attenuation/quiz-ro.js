@@ -1,6 +1,6 @@
-// Întrebările quizului pentru laboratorul atenuarea radiației gama (română).
+// Întrebările quizului pentru laboratorul atenuarea radiației gamma (română).
 const QUIZ=[
- {q:"Intensitatea unui fascicul gama îngust scade exponențial cu grosimea deoarece…",o:["fiecare foton este scos din fascicul într-un singur eveniment", "fotonii sunt frânați treptat de-a lungul drumului", "detectorul se saturează când plăcile sunt prea subțiri"],a:0,
+ {q:"Intensitatea unui fascicul gamma îngust scade exponențial cu grosimea deoarece…",o:["fiecare foton este scos din fascicul într-un singur eveniment", "fotonii sunt frânați treptat de-a lungul drumului", "detectorul se saturează când plăcile sunt prea subțiri"],a:0,
   e:"dN = −μN dx dă N = N₀e<sup>−μx</sup>; particulele încărcate, în schimb, își pierd energia treptat și au un parcurs."},
  {q:"În geometria cu fascicul larg, coeficientul de atenuare aparent este mai mic deoarece…",o:["fotonii împrăștiați în plăci mai ajung la detector", "sursa pare mai intensă când nu este colimată", "plăcile sunt efectiv mai subțiri pentru un fascicul larg"],a:0,
   e:"Fotonii împrăștiați sunt numărați ca și cum nu ar fi interacționat (build-up); colimatorul din fața detectorului îi elimină."},

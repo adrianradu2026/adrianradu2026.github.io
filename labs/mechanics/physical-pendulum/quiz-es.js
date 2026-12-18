@@ -3,8 +3,8 @@ const G=9.8055,TR=(R1,R2)=>{const k2=(R1*R1+R2*R2)/2,d=R1;return 2*Math.PI*Math.
 const QUIZ=[
  {q:"El péndulo físico tiene el mismo periodo que un péndulo simple de longitud…",o:["(k² + d²)/d, la longitud equivalente", "d, la distancia del eje al centro de masas", "k, el radio de giro"],a:0,
   e:"T = 2π√((k² + d²)/(gd)) es el periodo de un péndulo simple de longitud l = (k² + d²)/d, siempre mayor que d."},
- {q:"Si se desprecia la corrección de amplitud finita, el valor de g calculado a partir de un periodo medido con θ<sub>0</sub> = 20°…",o:["resulta demasiado pequeño, en un 0,8% aproximadamente", "sale demasiado grande, aproximadamente un 0,8%", "no se ve afectado por la amplitud"],a:0,
-  e:"Con amplitud finita T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): el periodo medido es mayor que T<sub>0</sub>, y g ∝ 1/T² resulta menor. A 4° el efecto es solo del 0,03%."},
+ {q:"Si se desprecia la corrección de amplitud finita, el valor de g calculado a partir de un periodo medido con θ<sub>0</sub> = 20°…",o:["resulta demasiado pequeño, en un 1,5% aproximadamente", "sale demasiado grande, aproximadamente un 1,5%", "no se ve afectado por la amplitud"],a:0,
+  e:"Con amplitud finita T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): a 20° el periodo medido es aproximadamente un 0,8% mayor que T<sub>0</sub>, y g ∝ 1/T² resulta menor en el doble, alrededor del 1,5%. A 4° el efecto sobre g es solo del 0,06%."},
  {q:"Predice y luego comprueba: en la barra con agujeros, al pasar el agujero de suspensión del centro de masas al extremo, el periodo…",o:["primero disminuye, tiene un mínimo en d = k y luego aumenta", "disminuye todo el tiempo, hasta un mínimo en el extremo", "aumenta todo el tiempo, hasta un máximo en el extremo"],a:0,
   e:"T² ∝ (k² + d²)/d = d + k²/d tiene un mínimo en d = k: muy cerca del centro de masas el péndulo es muy lento, y lejos de él la gran longitud equivalente lo vuelve lento otra vez."},
  {q:"Predice y luego comprueba: con el cronómetro manual en lugar de la fotopuerta, para el mismo N…",o:["los resultados de g se dispersan mucho más", "los resultados son más precisos", "los resultados son sistemáticamente mayores"],a:0,

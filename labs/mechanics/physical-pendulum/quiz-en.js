@@ -3,8 +3,8 @@ const G=9.8055,TR=(R1,R2)=>{const k2=(R1*R1+R2*R2)/2,d=R1;return 2*Math.PI*Math.
 const QUIZ=[
  {q:"The physical pendulum has the same period as a simple pendulum of length…",o:["(k² + d²)/d, the equivalent length", "d, the distance from the axis to the center of mass", "k, the radius of gyration"],a:0,
   e:"T = 2π√((k² + d²)/(gd)) is the period of a simple pendulum of length l = (k² + d²)/d, which is always longer than d."},
- {q:"If the finite amplitude correction is ignored, the value of g computed from a period measured at θ<sub>0</sub> = 20°…",o:["comes out too small, by about 0.8%", "comes out too large, by about 0.8%", "is not affected by the amplitude"],a:0,
-  e:"At finite amplitude T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): the measured period is longer than T<sub>0</sub>, and g ∝ 1/T² comes out smaller. At 4° the effect is only 0.03%."},
+ {q:"If the finite amplitude correction is ignored, the value of g computed from a period measured at θ<sub>0</sub> = 20°…",o:["comes out too small, by about 1.5%", "comes out too large, by about 1.5%", "is not affected by the amplitude"],a:0,
+  e:"At finite amplitude T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): at 20° the measured period is about 0.8% longer than T<sub>0</sub>, and g ∝ 1/T² comes out smaller by twice as much, about 1.5%. At 4° the effect on g is only 0.06%."},
  {q:"Predict, then check: for the bar with holes, as the suspension hole moves from the center of mass to the end, the period…",o:["first decreases, has a minimum at d = k, then increases", "decreases all the way, down to a minimum at the end", "increases all the way, up to a maximum at the end"],a:0,
   e:"T² ∝ (k² + d²)/d = d + k²/d has a minimum at d = k: very close to the center of mass the pendulum is very slow, and far from it the long equivalent length makes it slow again."},
  {q:"Predict, then check: with the hand stopwatch instead of the photogate, for the same N…",o:["the results of g scatter much more", "the results are more precise", "the results are systematically larger"],a:0,

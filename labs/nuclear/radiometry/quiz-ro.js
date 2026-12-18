@@ -1,6 +1,6 @@
 // Întrebările quizului pentru laboratorul de radiometrie (română).
 const QUIZ=[
- {q:"Debitul dozei produs de o sursă gama punctiformă, departe de orice ecran, scade cu distanța…",o:["ca 1/r²", "ca 1/r", "exponențial"],a:0,
+ {q:"Debitul dozei produs de o sursă gamma punctiformă, departe de orice ecran, scade cu distanța…",o:["ca 1/r²", "ca 1/r", "exponențial"],a:0,
   e:"Aceiași fotoni traversează sfere de arie tot mai mare: Ḋ = ΓA/r²."},
  {q:"Cu constanta de timp lungă, acul radiometrului…",o:["oscilează mai puțin, dar ajunge mai greu la noua valoare", "oscilează mai mult, dar ajunge mai repede la noua valoare", "arată un debit al dozei mai mic la orice distanță"],a:0,
   e:"Aparatul mediază pe un timp mai lung: fluctuații mai mici cu prețul unui răspuns lent, util la debite mici."},

@@ -12,5 +12,5 @@ const QUIZ=[
  {make(){const a=QDL(5.8e7,5e4);return{q:`Mide en la aplicación: cobre, f = 50 kHz. ¿Qué profundidad de penetración obtienes de la pendiente?`,a,u:"mm",tol:0.06,e:`δ = 1/√(πfμ₀σ) ≈ ${qf(a,3)} mm para σ = 5,8 × 10⁷ S/m (se acepta un 6%).`};}},
  {q:`Mide en la aplicación: cobre. ¿Qué conductividad obtienes?`,a:5.8,u:"× 10⁷ S/m",tol:0.09,e:`σ = 1/(πfμ₀δ²) ≈ 5,8 × 10⁷ S/m (se acepta un 9%).`},
  {make(){const s=qr(8,60)/10,f=qr(1,20)*10,a=QDL(s*1e7,f*1000);return{q:`Calcula: ¿cuál es la profundidad de penetración en un metal con σ = ${qf(s)} × 10⁷ S/m a f = ${f} kHz? (μ₀ = 4π × 10⁻⁷ H/m)`,a,u:"mm",tol:0.01,e:`δ = 1/√(πfμ₀σ) = ${qf(a,3)} mm.`};}},
- {make(){const d=qr(10,90)/100,dl=qr(15,60)/100,a=Math.exp(-d/dl);return{q:`Calcula: δ = ${qf(dl)} mm. ¿En qué factor se reduce la amplitud del campo en un espesor de ${qf(d)} mm de metal?`,a,u:"",tol:0.01,e:`e<sup>−d/δ</sup> = ${qf(a,3)}.`};}}
+ {make(){const d=qr(10,90)/100,dl=qr(15,60)/100,a=Math.exp(-d/dl);return{q:`Calcula: δ = ${qf(dl)} mm. ¿Qué fracción de la amplitud del campo queda tras un espesor de ${qf(d)} mm de metal?`,a,u:"",tol:0.01,e:`e<sup>−d/δ</sup> = ${qf(a,3)}.`};}}
 ];
