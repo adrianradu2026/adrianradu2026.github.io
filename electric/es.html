@@ -25,12 +25,12 @@ header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
 h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
 .hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hf{background:rgba(95,245,240,.25)}.hv{background:rgba(255,92,138,.32)}.hp{background:rgba(255,209,102,.30)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
 .fig{position:relative;aspect-ratio:1;background:#073f3a;border-radius:10px;touch-action:none;cursor:crosshair}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
-.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
-aside{display:flex;flex-direction:column;gap:14px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start;grid-column:1;grid-row:2}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:2/4}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px}
@@ -43,9 +43,9 @@ label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;m
 .sg{width:auto;min-height:32px;padding:0 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1}.sg:hover{background:var(--panel);border-color:var(--sky)}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .fb{color:var(--sky);font-size:14px;margin:0}
-footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
-footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr}header p,footer p{max-width:none}}
+.notes{grid-column:1;grid-row:3;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:6px 0;text-align:justify}.notes a{color:var(--sky)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.ctl{grid-template-columns:1fr}.ctl,aside,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}td{white-space:normal}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
 </style></head><body>
 <header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Dos cargas puntuales: líneas de campo y equipotenciales</h1>
@@ -96,8 +96,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
 </script>
 </aside>
-</main>
-<footer>
+<div class="notes">
 <p>Modelo: q<sub>1</sub> en (−d/2, 0) y q<sub>2</sub> en (d/2, 0), con E = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>(<b>r</b> − <b>r</b><sub>i</sub>)/|<b>r</b> − <b>r</b><sub>i</sub>|³ y V = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>/|<b>r</b> − <b>r</b><sub>i</sub>|, donde 1/4πε<sub>0</sub> = 8,988 × 10⁹ N·m²/C² y V = 0 en el infinito. La región representada mide 5d × 5d. F = |q<sub>1</sub>q<sub>2</sub>|/(4πε<sub>0</sub>ε<sub>r</sub>d²) y U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub>ε<sub>r</sub>d).</p>
 <p>Las líneas de campo se integran numéricamente. Salen de las cargas positivas y terminan en las negativas o van al infinito; el número de líneas en cada carga es proporcional a |q|, como exige la ley de Gauss. La curva amarilla es la línea de campo que pasa por P y la flecha amarilla da el sentido de <b>E</b> en P. El círculo blanco marca el punto donde el campo se anula, sobre el eje Ox: con s = √(|q<sub>2</sub>|/|q<sub>1</sub>|), está entre las cargas, en x = (d/2)(1 − s)/(1 + s), si tienen el mismo signo, y fuera de ellas, más allá de la menor en valor absoluto, en x = (d/2)(1 + s)/(1 − s), si tienen signos opuestos (para cargas iguales y opuestas no existe). Las equipotenciales se dibujan para V<sub>j</sub> = ±14 V<sub>*</sub>/j (j = 1…14), con V<sub>*</sub> = (|q<sub>1</sub>| + |q<sub>2</sub>|)/(4πε<sub>0</sub>ε<sub>r</sub>R) y R = 2,5√2 d la distancia de O a una esquina de la figura, de modo que 1/V queda equiespaciado; los potenciales positivos son rosas, los negativos azules y V = 0 es blanco. La curva amarilla es la equipotencial que pasa por P.</p>
 <section class="extra" style="max-width:900px">
@@ -122,7 +121,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p><b>Y aún más allá.</b> En la física cuántica, el campo electromagnético está cuantizado, y sus excitaciones son los fotones. En la teoría cuántica de campos, los campos se convierten incluso en los objetos fundamentales, y las partículas, incluidos los electrones, son excitaciones de campos. La pregunta «qué es el campo en sí, más allá de sus efectos medibles» sigue siendo filosófica: la física describe el campo por lo que hace y por las leyes que cumple. Pero la pregunta no carece de sentido: fue precisamente el intento de responderla lo que llevó de las líneas de fuerza de Faraday a las ecuaciones de Maxwell y después a la teoría cuántica de campos.</p>
 </details>
 </section>
-</footer>
+</div>
+</main>
 <script>
 {
 const T={"dec": ",", "ang": "ángulo con Ox:", "air": "aire", "eth": "etanol", "wat": "agua", "com": "Comentarios", "rep": "fuerza entre las cargas: repulsión", "att": "fuerza entre las cargas: atracción", "subj": "Comentarios: dos cargas puntuales"};

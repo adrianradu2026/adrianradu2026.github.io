@@ -25,10 +25,10 @@ header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
 h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
 .hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
 .fig{position:relative;aspect-ratio:1;width:100%;max-width:720px;background:#073f3a;border-radius:10px;touch-action:none;cursor:move}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-aside{display:flex;flex-direction:column;gap:14px}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.fig{grid-column:1;grid-row:1}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px;white-space:normal}
@@ -41,9 +41,9 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .fb{color:var(--sky);font-size:14px;margin:0}
 .bar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#00ffff,#ff00ff)}.bar i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#ffd166;border-radius:2px}.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:3px}
 .lg{font-size:13px;color:var(--dim);margin:6px 0 0}.d{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9f9fff;vertical-align:middle}.d.o{background:none;border:1.5px solid #9f9fff}
-footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
-footer p{margin:6px 0;text-align:justify;max-width:66%}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}header p,footer p{max-width:none}}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:6px 0;text-align:justify}.notes a{color:var(--sky)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.fig,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
 </style></head><body>
 <header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Campo magnético en el centro de una espira modelada a mano</h1>
@@ -86,8 +86,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
 </script>
 </aside>
-</main>
-<footer>
+<div class="notes">
 <p>Modelo: el hilo es una curva plana cerrada con 120 cuentas situadas en ángulos polares fijos (cada 3°) alrededor de O, a distancias entre 1 cm y 50 cm, unidas por segmentos rectos. La corriente circula en sentido antihorario. El campo en O se obtiene con la ley de Biot–Savart, B = (μ<sub>0</sub>I/4π) ∮ (<b>r</b> × d<b>l</b>)/r³, calculada exactamente para cada segmento: un segmento recto a la distancia d de O contribuye con μ<sub>0</sub>I(sen θ<sub>2</sub> − sen θ<sub>1</sub>)/(4πd). Como todo está en un plano, <b>B</b> en O es perpendicular a él: ⊙ saliendo de la página, ⊗ entrando en ella. μ<sub>0</sub> = 4π × 10⁻⁷ H/m.</p>
 <p>Los polígonos regulares están inscritos en la circunferencia de 50 cm; para n lados el resultado es B = nμ<sub>0</sub>I tg(π/n)/(2πR), que tiende al valor de la circunferencia, μ<sub>0</sub>I/(2R), cuando n crece. Con 120 segmentos rectos, la propia circunferencia se reproduce con una precisión de unos 10⁻⁴. Los puntos forman una red con paso de 5 cm dentro de la circunferencia grande; su color da |B| en ese punto en escala logarítmica, de B<sub>circ</sub>/30 a 30 B<sub>circ</sub>. Los puntos llenos indican un campo que sale de la página y los anillos un campo que entra: en el plano de la espira, el campo fuera del hilo tiene sentido opuesto al del interior.</p>
 <section class="extra" style="max-width:900px">
@@ -112,7 +111,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p><b>Y más profundo aún.</b> A energías muy altas, como las que se alcanzan en los aceleradores de partículas, incluso la interacción electromagnética resulta ser parte de una interacción más general, la electrodébil, que la une con la interacción nuclear débil. La pregunta por una «realidad última común» tiene, por tanto, una respuesta parcial: la electricidad y el magnetismo son, con seguridad, la misma realidad; hasta dónde llega esta unificación es una de las preguntas abiertas de la física.</p>
 </details>
 </section>
-</footer>
+</div>
+</main>
 <script>
 {
 const T={"dec": ",", "out": "perpendicular al plano, saliendo de la página (⊙)", "inn": "perpendicular al plano, entrando en la página (⊗)", "pre": ["Triángulo equilátero", "Cuadrado", "Pentágono regular", "Hexágono regular", "Circunferencia", "Curva suave aleatoria"], "com": "Comentarios", "subj": "Comentarios: espira con corriente"};

@@ -25,12 +25,12 @@ header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
 h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
 .hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hf{background:rgba(95,245,240,.25)}.hv{background:rgba(255,92,138,.32)}.hp{background:rgba(255,209,102,.30)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
 .fig{position:relative;aspect-ratio:1;background:#073f3a;border-radius:10px;touch-action:none;cursor:crosshair}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 h2{font-weight:400;font-size:17px;margin:0 0 6px;color:#d9f2ec}
-.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start}
-aside{display:flex;flex-direction:column;gap:14px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start;grid-column:1;grid-row:2}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:2/4}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td:first-child{text-align:left}td small{display:block;color:var(--dim);font-size:13px}
@@ -43,9 +43,9 @@ label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;m
 .sg{width:auto;min-height:32px;padding:0 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1}.sg:hover{background:var(--panel);border-color:var(--sky)}
 button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}
 .fb{color:var(--sky);font-size:14px;margin:0}
-footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px}
-footer p{margin:6px 0;text-align:justify;max-width:66%}footer a{color:var(--sky)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr}header p,footer p{max-width:none}}
+.notes{grid-column:1;grid-row:3;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:6px 0;text-align:justify}.notes a{color:var(--sky)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.ctl{grid-template-columns:1fr}.ctl,aside,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}td{white-space:normal}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
 </style></head><body>
 <header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Două sarcini punctiforme: linii de câmp și echipotențiale</h1>
@@ -96,8 +96,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
 </script>
 </aside>
-</main>
-<footer>
+<div class="notes">
 <p>Model: q<sub>1</sub> în (−d/2, 0) și q<sub>2</sub> în (d/2, 0), cu E = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>(<b>r</b> − <b>r</b><sub>i</sub>)/|<b>r</b> − <b>r</b><sub>i</sub>|³ și V = (1/4πε<sub>0</sub>ε<sub>r</sub>) Σ q<sub>i</sub>/|<b>r</b> − <b>r</b><sub>i</sub>|, unde 1/4πε<sub>0</sub> = 8,988 × 10⁹ N·m²/C², iar V = 0 la infinit. Regiunea reprezentată are 5d × 5d. F = |q<sub>1</sub>q<sub>2</sub>|/(4πε<sub>0</sub>ε<sub>r</sub>d²) și U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub>ε<sub>r</sub>d).</p>
 <p>Liniile de câmp sunt integrate numeric. Ele pleacă din sarcinile pozitive și se termină în cele negative sau merg la infinit; numărul liniilor la fiecare sarcină este proporțional cu |q|, cum cere legea lui Gauss. Curba galbenă este linia de câmp prin P, iar săgeata galbenă dă sensul lui <b>E</b> în P. Cercul alb marchează punctul în care câmpul se anulează, pe axa Ox: cu s = √(|q<sub>2</sub>|/|q<sub>1</sub>|), el se află între sarcini, la x = (d/2)(1 − s)/(1 + s), dacă au același semn, și în afara lor, dincolo de cea mai mică în valoare absolută, la x = (d/2)(1 + s)/(1 − s), dacă au semne opuse (pentru sarcini egale și de semne opuse nu există). Echipotențialele sunt desenate pentru V<sub>j</sub> = ±14 V<sub>*</sub>/j (j = 1…14), cu V<sub>*</sub> = (|q<sub>1</sub>| + |q<sub>2</sub>|)/(4πε<sub>0</sub>ε<sub>r</sub>R), unde R = 2,5√2 d este distanța de la O la un colț al figurii, astfel încât 1/V să fie echidistant; potențialele pozitive sunt roz, cele negative albastre, iar V = 0 este alb. Curba galbenă este echipotențiala prin P.</p>
 <section class="extra" style="max-width:900px">
@@ -122,7 +121,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p><b>Și mai departe.</b> În fizica cuantică, câmpul electromagnetic este cuantificat, iar excitațiile lui sunt fotonii. În teoria cuantică a câmpurilor, câmpurile devin chiar obiectele fundamentale, iar particulele, inclusiv electronii, sunt excitații ale unor câmpuri. Întrebarea „ce este câmpul în sine, dincolo de efectele lui măsurabile” rămâne una filozofică: fizica descrie câmpul prin ceea ce face și prin legile pe care le respectă. Dar întrebarea nu este lipsită de sens: tocmai încercarea de a-i răspunde a dus de la liniile de forță ale lui Faraday la ecuațiile lui Maxwell și apoi la teoria cuantică a câmpurilor.</p>
 </details>
 </section>
-</footer>
+</div>
+</main>
 <script>
 {
 const T={"dec": ",", "ang": "unghiul cu Ox:", "air": "aer", "eth": "etanol", "wat": "apă", "com": "Comentarii", "rep": "forța dintre sarcini: respingere", "att": "forța dintre sarcini: atracție", "subj": "Părere: două sarcini punctiforme"};
