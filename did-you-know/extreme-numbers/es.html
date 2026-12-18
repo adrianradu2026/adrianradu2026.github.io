@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Números extremos en la física — Adrian Radu</title>
+<meta name="description" content="Números extremos en la física, desde lo que cabe en una respiración hasta la escala de Planck: mapas en escalas logarítmicas, estimaciones de Fermi, números adimensionales y los límites de las teorías físicas.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/did-you-know/extreme-numbers/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/did-you-know/extreme-numbers/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/did-you-know/extreme-numbers/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/did-you-know/extreme-numbers/">
+<link rel="canonical" href="https://adrianradu.com/did-you-know/extreme-numbers/es.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Números extremos en la física — Adrian Radu">
+<meta property="og:description" content="Números extremos en la física, desde lo que cabe en una respiración hasta la escala de Planck: mapas en escalas logarítmicas, estimaciones de Fermi, números adimensionales y los límites de las teorías físicas.">
+<meta property="og:url" content="https://adrianradu.com/did-you-know/extreme-numbers/es.html">
+<meta property="og:image" content="https://adrianradu.com/did-you-know/extreme-numbers/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root { --text:#2e2206; --muted:#6b5a2e; --line:#e6cf8f; --bg:#fbefcc; --soft:#f5dc9a; --accent:#8a6414; --tq:#ffc94d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 Georgia, "Times New Roman", serif; color:var(--text); background:var(--bg); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 2.2em; line-height:1.2; margin: 0 0 4px; }
+  .sub { color:var(--muted); font-size:1.15em; margin:0 0 24px; }
+  h2 { font-size:1.55em; margin:56px 0 12px; padding-top:12px; border-top:4px solid var(--tq); }
+  h3 { font-size:1.15em; margin:32px 0 8px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 8px; font-family: system-ui, sans-serif; font-size:14px; }
+  nav a { text-decoration:none; color:var(--text); border:1px solid var(--tq); border-radius:20px; padding:4px 12px; }
+  nav a:hover { background:var(--tq); }
+  .lvl { font-family: system-ui, sans-serif; font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+         color:var(--accent); display:block; margin-bottom:-6px; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { font-family: system-ui, sans-serif; font-size:13px; color:var(--muted); }
+  .wide { overflow-x:auto; }
+  table.intro { table-layout:fixed; }
+  table.intro td:first-child { font-weight:bold; }
+  .box { background:var(--soft); border-left:3px solid var(--accent); padding:12px 16px; margin:16px 0; }
+  .katex-display { overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  ol.problems { padding-left: 1.4em; }
+  ol.problems li { margin: 14px 0; }
+  button.reveal { font-family: system-ui, sans-serif; font-size:13px; cursor:pointer; margin-top:6px;
+         border:1px solid var(--tq); color:var(--text); background:var(--soft); border-radius:16px; padding:3px 12px; }
+  button.reveal:hover { background:var(--tq); }
+  .answer { display:none; background:var(--soft); padding:10px 14px; margin-top:8px; border-radius:6px; }
+  .answer.open { display:block; }
+  figure { margin:24px 0; }
+  figcaption { font-family: system-ui, sans-serif; font-size:13px; color:var(--muted); }
+  svg text { font-family: system-ui, sans-serif; }
+  .refs li { margin:4px 0; font-size:15px; }
+  a { color:var(--accent); }
+  .back { font-family: system-ui, sans-serif; font-size:14px; margin:0 0 16px; }
+  .back a { text-decoration:none; }
+  .back .lang { float:right; }
+  .subnav { font-family: system-ui, sans-serif; font-size:14px; }
+  .subnav a { text-decoration:none; }
+  a.cit { text-decoration:none; font-size:.85em; }
+  li:target { background:var(--soft); }
+  details.lvlsec > summary { list-style:none; cursor:pointer; }
+  details.lvlsec > summary::-webkit-details-marker { display:none; }
+  details.lvlsec > summary h2::after { content:"  ▸"; color:var(--accent); font-size:.8em; }
+  details.lvlsec[open] > summary h2::after { content:"  ▾"; }
+  details.lvlsec > summary:hover h2 { color:var(--accent); }
+  #sus { position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%; border:none;
+         background:var(--tq); color:var(--text); font-size:22px; cursor:pointer; display:none;
+         box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  #sus:hover { background:#e8b030; }
+  .vezi { font-family: system-ui, sans-serif; font-size:14px; color:var(--muted); }
+</style>
+<noscript><style>.answer { display:block; }</style></noscript>
+</head>
+<body>
+<main>
+
+<p class="back"><a href="../../es.html">← Inicio</a> · <a href="../es.html">¿Sabías que…?</a><span class="lang"><a href="index.html" lang="en">English</a> · <a href="ro.html" lang="ro">Română</a> · <a href="es.html" lang="es" aria-current="page">Español</a></span></p>
+
+<h1>Números extremos en la física</h1>
+<p class="sub">Desde lo que cabe en una respiración hasta la escala de Planck</p>
+
+<nav>
+  <a href="#intro">Introducción</a>
+  <a href="#n1">1. El mapa</a>
+  <a href="#n2">2. Estimaciones</a>
+  <a href="#n3">3. Cocientes</a>
+  <a href="#n4">4. Límites</a>
+  <a href="#probleme">Problemas</a>
+  <a href="#bibliografie">Bibliografía</a>
+</nav>
+
+<!-- ============ INTRODUCCIÓN ============ -->
+<details class="lvlsec" id="intro" open><summary><h2>Introducción: la física a lo largo de 62 órdenes de magnitud</h2></summary>
+<p>La física describe longitudes desde unos 10<sup>−35</sup> m (la longitud de Planck) hasta unos 10<sup>27</sup> m (el diámetro del universo observable): un intervalo de unos 62 órdenes de magnitud. Pocos campos del conocimiento trabajan a la vez con números tan grandes y tan pequeños.</p>
+<p>La idea central: <strong>un número extremo no es una curiosidad, sino un mensaje</strong>. Cuando una magnitud resulta 10<sup>20</sup> veces mayor que otra, la física nos está diciendo algo: que una fuerza domina por completo, que una aproximación es excelente, que una teoría ha llegado a su límite o que todavía hay algo que no entendemos.</p>
+<p>El material sube paso a paso, en cuatro niveles. Cada uno puede leerse por separado, pero cada uno se apoya en el anterior.</p>
+<div class="wide"><table class="intro">
+  <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+  <tr><th>Nivel</th><th>Qué necesitas</th><th>Qué te aporta</th></tr>
+  <tr><td>1. El mapa</td><td>las potencias de 10</td><td>el sentido de las escalas: qué tan grande es «grande»</td></tr>
+  <tr><td>2. Estimaciones</td><td>física de bachillerato</td><td>cómo obtener un número extremo a partir de unos pocos datos simples</td></tr>
+  <tr><td>3. Cocientes</td><td>física general, análisis dimensional</td><td>por qué algunos cocientes adimensionales son enormes y qué significa eso</td></tr>
+  <tr><td>4. Límites</td><td>mecánica cuántica, relatividad, termodinámica estadística</td><td>dónde se detienen nuestras teorías y por qué</td></tr>
+</table></div>
+<p><strong>Cómo se lee un número extremo.</strong> Escribimos 10<sup>n</sup> y decimos «orden de magnitud n». Dos magnitudes difieren en «un orden» si su cociente es de aproximadamente 10. Aquí, el signo ≈ significa «aproximadamente igual», y el signo ~ significa «correcto como orden de magnitud».</p>
+
+</details>
+
+<!-- ============ NIVEL 1 ============ -->
+<details class="lvlsec" id="n1"><summary><h2><span class="lvl">Nivel 1</span><br>El mapa: qué tan grande es «grande»</h2></summary>
+<p>En una escala logarítmica de longitudes, una persona de 1,7 m está ~35 órdenes de magnitud por encima de la longitud de Planck y ~27 por debajo del diámetro del universo observable. En la escala del tiempo la posición es más asimétrica: una vida humana (~2·10<sup>9</sup> s) es ~10<sup>31</sup> veces más larga que una colisión nuclear (~10<sup>−22</sup> s), pero solo ~10<sup>8</sup> veces más corta que la edad del universo. No estamos, pues, exactamente en el medio, pero sí lo bastante lejos de ambos extremos como para que nuestra intuición no abarque ninguno.</p>
+<p>En una escala lineal el mapa no se puede dibujar: si un átomo midiera 1 mm en el papel, una persona mediría 10 000 km. En una escala logarítmica cada paso significa «10 veces más», y toda la física cabe en una sola página. <a class="cit" href="#r1">[1]</a></p>
+<div class="wide"><table>
+  <tr><th>Magnitud</th><th>Valores muy pequeños</th><th>A escala humana</th><th>Valores muy grandes</th><th>Órdenes abarcados</th></tr>
+  <tr><td>Longitud (m)</td><td>1,6·10<sup>−35</sup> (longitud de Planck)</td><td>1,7 (una persona)</td><td>8,8·10<sup>26</sup> (diámetro del universo observable)</td><td>~62</td></tr>
+  <tr><td>Tiempo (s)</td><td>5,4·10<sup>−44</sup> (tiempo de Planck); 2,5·10<sup>−19</sup> (un retraso en la fotoionización de la molécula de H<sub>2</sub>, el intervalo más corto medido hasta 2020 <a class="cit" href="#r2">[2]</a>)</td><td>~1 (un latido del corazón)</td><td>4,4·10<sup>17</sup> (edad del universo); ~3·10<sup>29</sup> (semivida del <sup>124</sup>Xe, ~10<sup>22</sup> años, la más larga medida directamente <a class="cit" href="#r3">[3]</a>); ~7·10<sup>31</sup> (<sup>128</sup>Te, deducida por vía geoquímica)</td><td>~75</td></tr>
+  <tr><td>Masa (kg)</td><td>9,1·10<sup>−31</sup> (electrón); &lt;10<sup>−36</sup> (límite superior de la masa del neutrino)</td><td>70 (una persona)</td><td>2·10<sup>30</sup> (el Sol); ~10<sup>53</sup> (materia ordinaria del universo observable)</td><td>~90</td></tr>
+  <tr><td>Temperatura (K)</td><td>1·10<sup>−11</sup> (récord de laboratorio, ~10 pK, la temperatura equivalente de una nube de átomos ultrafríos <a class="cit" href="#r4">[4]</a><a class="cit" href="#r5">[5]</a>); ~1 (nebulosa Boomerang, el objeto natural más frío medido, por debajo de la radiación cósmica de fondo <a class="cit" href="#r6">[6]</a>)</td><td>300 (una habitación)</td><td>5,5·10<sup>12</sup> (plasma de quarks y gluones en el LHC); 1,4·10<sup>32</sup> (temperatura de Planck)</td><td>~43</td></tr>
+  <tr><td>Densidad (kg/m³)</td><td>~10<sup>−27</sup> (media en el espacio intergaláctico)</td><td>1000 (el agua)</td><td>~10<sup>18</sup> (núcleo atómico, estrella de neutrones); 5·10<sup>96</sup> (densidad de Planck)</td><td>~124</td></tr>
+  <tr><td>Intensidad de la luz (W/cm²)</td><td>~10<sup>−17</sup> (umbral de la visión, ojo adaptado a la oscuridad)</td><td>0,1 (el Sol al mediodía)</td><td>1,1·10<sup>23</sup> (récord láser, CoReLS 2021 <a class="cit" href="#r7">[7]</a>)</td><td>~40</td></tr>
+</table></div>
+<p>Los valores de la tabla son de tipos distintos: escalas teóricas (las magnitudes de Planck), límites experimentales (la masa del neutrino), récords de laboratorio y valores astrofísicos representativos. No son límites absolutos de la naturaleza, y los récords cambian.</p>
+<p>Tres observaciones rápidas:</p>
+<ol>
+  <li><strong>Los intervalos más amplios no están en las longitudes, sino en las densidades.</strong> Entre el vacío intergaláctico y la densidad de Planck hay más de 120 órdenes de magnitud.</li>
+  <li><strong>Los récords de laboratorio están lejos de los límites de la naturaleza.</strong> La temperatura más baja alcanzada (~10 pK) es unas 3·10<sup>11</sup> veces menor que la de la radiación cósmica de fondo (2,7 K), pero la más alta alcanzada (5,5·10<sup>12</sup> K) sigue estando 10<sup>19</sup> veces por debajo de la temperatura de Planck.</li>
+  <li><strong>Nuestro ojo es un instrumento extremo.</strong> Un ojo adaptado a la oscuridad puede responder a unos pocos fotones, y la misma retina soporta la luz del día, unas 10<sup>16</sup> veces más intensa.</li>
+</ol>
+<p>Para un catálogo más amplio de extremos, también de astronomía y biología, véase <a class="cit" href="#r8">[8]</a><a class="cit" href="#r9">[9]</a>.</p>
+<div class="box"><strong>Experimento mental.</strong> Comprime la edad del universo (13 800 millones de años) en un solo año natural. El Big Bang ocurre el 1 de enero a medianoche. La Tierra se forma hacia principios de septiembre. Toda la historia escrita de la humanidad ocupa los últimos ~12 segundos del 31 de diciembre.</div>
+
+</details>
+
+<!-- ============ NIVEL 2 ============ -->
+<details class="lvlsec" id="n2"><summary><h2><span class="lvl">Nivel 2</span><br>Estimaciones: números extremos a partir de datos simples</h2></summary>
+<p class="subnav"><a href="#s2-1">2.1</a> · <a href="#s2-2">2.2</a> · <a href="#s2-3">2.3</a> · <a href="#s2-4">2.4</a> · <a href="#s2-5">2.5</a></p>
+<p>Un número extremo se puede obtener sin calculadora y sin tablas, solo a partir de unas pocas magnitudes conocidas y de multiplicaciones por potencias de 10. Enrico Fermi entrenaba así a sus estudiantes: un problema aparentemente imposible se descompone en factores que se pueden estimar, y los errores de los factores se compensan en parte. <a class="cit" href="#r10">[10]</a><a class="cit" href="#r11">[11]</a></p>
+<div class="box"><strong>El método, en cuatro pasos:</strong>
+<ol>
+  <li>Escribe la magnitud buscada como producto o cociente de magnitudes más simples.</li>
+  <li>Estima cada factor con un orden de magnitud, redondeando con valentía.</li>
+  <li>Suma los exponentes de las potencias de 10 (réstalos al dividir); no multipliques todas las cifras.</li>
+  <li>Comprueba el resultado por un segundo camino, si lo hay.</li>
+</ol></div>
+
+<h3 id="s2-1">Problema 2.1 — La última respiración de César</h3>
+<p><em>¿Cuántas de las moléculas que Julio César exhaló en su última respiración inhalas tú ahora, en una sola respiración?</em></p>
+<div class="answer sol">
+<p>Supongamos que, en 2000 años, el aire de aquella respiración se ha mezclado uniformemente en toda la atmósfera. El problema es un clásico; Sam Kean le dedicó un libro entero <a class="cit" href="#r12">[12]</a>. Una respiración tiene ~0,5 L, es decir ~0,02 mol, es decir \(N_r \approx 1{,}3\cdot10^{22}\) moléculas. La atmósfera tiene una masa de ~5·10<sup>18</sup> kg; con una masa molar de 29 g/mol, esto significa \(N_\text{atm} \approx 10^{44}\) moléculas.</p>
+$$N_\text{César} \approx N_r\cdot\frac{N_r}{N_\text{atm}} = \frac{N_r^2}{N_\text{atm}} \approx \frac{(1{,}3\cdot10^{22})^2}{10^{44}} \approx 1{,}7$$
+<p><strong>Conclusión:</strong> en cada respiración inhalas, en promedio, una o dos moléculas de la última respiración de César. Un resultado «normal» (~1) surge del cuadrado de N<sub>r</sub> dividido entre N<sub>atm</sub>, dos números extremos (10<sup>44</sup> y 10<sup>22</sup>), porque 22 es exactamente la mitad de 44. Es un promedio, en un modelo en el que el aire se ha mezclado perfectamente y las moléculas no se han transformado desde entonces.</p>
+</div>
+
+<h3 id="s2-2">Problema 2.2 — Una cucharadita de estrella de neutrones</h3>
+<p><em>Una estrella de neutrones tiene una masa de ~1,4 masas solares y un radio de ~12 km. ¿Cuánto pesa una cucharadita (5 cm³) de su materia?</em></p>
+<div class="answer sol">
+$$\rho = \frac{M}{\tfrac43\pi R^3} \approx \frac{1{,}4\cdot2\cdot10^{30}\ \text{kg}}{\tfrac43\pi\,(1{,}2\cdot10^{4}\ \text{m})^3} \approx 4\cdot10^{17}\ \text{kg/m}^3$$
+<p>La cucharadita, de 5·10<sup>−6</sup> m³, contiene por tanto ~2·10<sup>12</sup> kg: unas cuatro veces la masa de todas las personas de la Tierra (8·10<sup>9</sup> personas × ~60 kg ≈ 5·10<sup>11</sup> kg).</p>
+<p><strong>Comprobación por un segundo camino:</strong> la densidad del núcleo atómico. Un nucleón tiene una masa de 1,7·10<sup>−27</sup> kg y ocupa una esfera de radio ~1,2 fm, así que \(\rho_\text{nuc} \approx 2\cdot10^{17}\) kg/m³. Una estrella de neutrones es, en esencia, un núcleo atómico del tamaño de una ciudad.</p>
+</div>
+
+<h3 id="s2-3">Problema 2.3 — ¿Cuántos átomos eres?</h3>
+<p><em>¿Cuántos átomos tiene el cuerpo de una persona de 70 kg?</em></p>
+<div class="answer sol">
+<p>El cuerpo es ~60 % agua, y el resto es sobre todo carbono, oxígeno y nitrógeno unidos a hidrógeno. La masa media de un átomo del cuerpo es de ~7 unidades atómicas (una molécula de agua tiene 18 u para 3 átomos; el hidrógeno, con 1 u, es el más numeroso).</p>
+$$N \approx \frac{70\ \text{kg}}{7\cdot1{,}66\cdot10^{-27}\ \text{kg}} \approx 6\cdot10^{27}\ \text{átomos}$$
+<p>Para comparar: el número de estrellas del universo observable se estima en ~10<sup>22</sup>–10<sup>24</sup>. Tu cuerpo contiene entre unos miles y unos cientos de miles de veces más átomos que estrellas hay en el universo observable. Un problema relacionado, con las moléculas de un cubito de hielo, aparece en la colección NRICH <a class="cit" href="#r13">[13]</a>.</p>
+</div>
+
+<h3 id="s2-4">Problema 2.4 — El número de Eddington</h3>
+<p><em>¿Cuántos protones (y neutrones) contiene el universo observable?</em></p>
+<div class="answer sol">
+<p>La densidad media de la materia ordinaria es \(\rho_b \approx 4\cdot10^{-28}\) kg/m³, equivalente a ~0,25 protones por metro cúbico. El radio del universo observable es \(R \approx 4{,}4\cdot10^{26}\) m.</p>
+$$N_\text{Edd} \approx \frac{\rho_b\cdot\tfrac43\pi R^3}{m_p} \approx \frac{4\cdot10^{-28}\cdot3{,}6\cdot10^{80}}{1{,}67\cdot10^{-27}} \approx 10^{80}$$
+<p>En 1938 Arthur Eddington anunció un número exacto de protones en el universo, obtenido mediante especulaciones numerológicas <a class="cit" href="#r14">[14]</a>. El valor moderno, ~10<sup>80</sup>, tiene el mismo orden de magnitud, pero se obtiene de mediciones. Este número vuelve en el Nivel 3, donde resulta estar relacionado con otros números grandes de la física.</p>
+</div>
+
+<h3 id="s2-5">Problema 2.5 — Por qué no ves un átomo al microscopio</h3>
+<p><em>Un microscopio óptico de inmersión en aceite tiene una apertura numérica NA ≈ 1,4. ¿Qué tamaño tienen los detalles más finos que puede separar con luz verde (λ = 550 nm)?</em></p>
+<div class="answer sol">
+$$d \approx \frac{\lambda}{2\,\mathrm{NA}} \approx \frac{550\ \text{nm}}{2{,}8} \approx 200\ \text{nm}$$
+<p>Un átomo mide ~0,1 nm, unas 2000 veces menos: más de tres órdenes de magnitud por debajo del límite formulado por Ernst Abbe en 1873 <a class="cit" href="#r15">[15]</a>. El límite no depende de la calidad de las lentes, sino de la naturaleza ondulatoria de la luz. Hay dos maneras de sortearlo: ondas de λ mucho menor (en el microscopio electrónico, a 100 keV, λ ≈ 4 pm) o métodos que no forman la imagen de manera clásica (la microscopía de fluorescencia de superresolución, Premio Nobel de Química 2014).</p>
+</div>
+
+</details>
+
+<!-- ============ NIVEL 3 ============ -->
+<details class="lvlsec" id="n3"><summary><h2><span class="lvl">Nivel 3</span><br>Cocientes: los números adimensionales</h2></summary>
+<p class="subnav"><a href="#s3-1">3.1</a> · <a href="#s3-2">3.2</a> · <a href="#s3-3">3.3</a> · <a href="#s3-4">3.4</a> · <a href="#s3-5">3.5</a> · <a href="#s3-6">3.6</a></p>
+<p>Un número con unidades no es extremo por sí mismo: 10<sup>−15</sup> m es pequeño en metros, pero es 1 en femtómetros. Solo los cocientes adimensionales tienen un valor que no depende de convenciones. Cuando uno de estos cocientes es enorme, dice algo sobre la naturaleza, no sobre nuestras unidades <a class="cit" href="#r16">[16]</a>.</p>
+
+<h3 id="s3-1">3.1 — Por qué no sentimos la gravedad entre los átomos: 10<sup>39</sup></h3>
+<p>Para un electrón y un protón, ambas fuerzas disminuyen como 1/r², así que su cociente no depende de la distancia:</p>
+$$\frac{F_e}{F_g} = \frac{e^2}{4\pi\varepsilon_0\,G\,m_e m_p} \approx \frac{2{,}3\cdot10^{-28}}{1{,}0\cdot10^{-67}} \approx 2{,}3\cdot10^{39}$$
+<p>Para dos protones el cociente es ~1,2·10<sup>36</sup>. La gravedad es, con mucho, la interacción más débil y, sin embargo, da forma a los planetas, las estrellas y las galaxias. La paradoja se resuelve con dos hechos: las cargas eléctricas se compensan (la materia es neutra), mientras que las masas siempre se suman. En un cuerpo con N nucleones, la energía gravitatoria crece más rápido que N (como N<sup>5/3</sup> a densidad constante), mientras que las cargas opuestas anulan casi por completo sus efectos a distancia.</p>
+
+<h3 id="s3-2">3.2 — La constante de estructura fina: 1/137</h3>
+$$\alpha = \frac{e^2}{4\pi\varepsilon_0\,\hbar c} \approx \frac{1}{137{,}036}$$
+<p>No es un número extremo, pero controla números extremos. En el modelo de Bohr, la velocidad del electrón en el átomo de hidrógeno es \(v = \alpha c\), y la energía de ionización es \(\alpha^2 m_e c^2/2 = 13{,}6\) eV. El radio de Bohr, la longitud de onda de Compton reducida y el radio clásico del electrón forman una progresión geométrica de razón α:</p>
+$$r_e : \lambda_C/2\pi : a_0 = \alpha^2 : \alpha : 1 \qquad (2{,}8\ \text{fm} : 386\ \text{fm} : 52\,900\ \text{fm})$$
+<p>Del pequeño valor de α se deriva todo lo que hace posible la química: los átomos ligeros no son relativistas, los enlaces químicos tienen energías de unos pocos eV, muy por debajo de \(m_ec^2 = 511\) keV, y la teoría de perturbaciones en electrodinámica cuántica es muy precisa ya en los primeros órdenes.</p>
+
+<p class="vezi">Véase también: <a href="../physics-oddities/es.html#s2-5">«Lo que no dice el libro de física», 2.5 — El efecto Pauli y la habitación 137</a>; <a href="../physics-oddities/es.html#s4-3">«Lo que no dice el libro de física», 4.3 — El momento magnético del muon: una discrepancia que se redujo</a>.</p>
+
+<h3 id="s3-3">3.3 — El número de nucleones de una estrella: 10<sup>57</sup></h3>
+<p>Construye el análogo gravitatorio de α, usando la masa del protón:</p>
+$$\alpha_G = \frac{G m_p^2}{\hbar c} \approx 5{,}9\cdot10^{-39},\qquad N_\star \sim \alpha_G^{-3/2} \approx 2\cdot10^{57},\qquad M_\star \sim N_\star m_p \approx 4\cdot10^{30}\ \text{kg}$$
+<p>El resultado es una masa del orden de la masa del Sol (2·10<sup>30</sup> kg), obtenida solo a partir de constantes fundamentales. La masa límite de Chandrasekhar (1,4 masas solares) tiene exactamente esta estructura, con un factor numérico del orden de la unidad. Las estrellas tienen la escala de masa que tienen porque \(\alpha_G\) tiene el valor que tiene <a class="cit" href="#r17">[17]</a><a class="cit" href="#r18">[18]</a>.</p>
+
+<h3 id="s3-4">3.4 — La coincidencia de los grandes números: 10<sup>40</sup></h3>
+<p>En 1937 Paul Dirac <a class="cit" href="#r19">[19]</a> observó que tres números sin relación aparente tienen el mismo orden de magnitud:</p>
+<div class="wide"><table>
+  <tr><th>Cociente</th><th>Valor</th></tr>
+  <tr><td>Fuerza eléctrica / fuerza gravitatoria (electrón–protón)</td><td>~2·10<sup>39</sup></td></tr>
+  <tr><td>Edad del universo / tiempo que tarda la luz en recorrer el radio clásico del electrón (r<sub>e</sub>/c ≈ 9·10<sup>−24</sup> s)</td><td>~5·10<sup>40</sup></td></tr>
+  <tr><td>Raíz cuadrada del número de Eddington (√10<sup>80</sup>)</td><td>~10<sup>40</sup></td></tr>
+</table></div>
+<p>Dirac propuso que G disminuye con el tiempo, como 1/t, para que los dos primeros números sigan siendo del mismo orden. La hipótesis ha sido descartada: las mediciones láser de la distancia Tierra–Luna limitan la variación relativa de G a menos de ~10<sup>−12</sup> por año. La explicación aceptada hoy, dada por Robert Dicke en 1961 <a class="cit" href="#r20">[20]</a>, es de otro tipo: observadores como nosotros solo pueden existir después de que las estrellas hayan tenido tiempo de producir elementos pesados, y la vida de una estrella es a su vez ~\(\alpha_G^{-1}\) tiempos atómicos. La coincidencia no es una ley de la naturaleza, sino una consecuencia de que la medimos ahora. Una revisión de la discusión hasta 2019 se encuentra en <a class="cit" href="#r21">[21]</a>.</p>
+
+<h3 id="s3-5">3.5 — El número de Reynolds: la física de la bacteria y la de la ballena</h3>
+<p>Los números extremos no son solo cosa de la cosmología. El número de Reynolds, \(\mathrm{Re} = vL/\nu\), compara la inercia con la viscosidad; para el agua, \(\nu \approx 10^{-6}\) m²/s.</p>
+<div class="wide"><table>
+  <tr><th>Quién nada</th><th>Longitud</th><th>Velocidad</th><th>Re</th></tr>
+  <tr><td>Bacteria <em>E. coli</em></td><td>2 μm</td><td>30 μm/s</td><td>~6·10<sup>−5</sup></td></tr>
+  <tr><td>Persona</td><td>2 m</td><td>1 m/s</td><td>~2·10<sup>6</sup></td></tr>
+  <tr><td>Ballena azul</td><td>25 m</td><td>10 m/s</td><td>~2,5·10<sup>8</sup></td></tr>
+</table></div>
+<p>De la bacteria a la ballena hay casi 13 órdenes de magnitud. Con Re ≪ 1 la inercia no cuenta: si la bacteria detiene su flagelo, se para en menos de una décima de diámetro atómico. Como mostró Edward Purcell en <em>Life at low Reynolds number</em> (1977) <a class="cit" href="#r22">[22]</a>, un movimiento recíproco, del tipo «abrir–cerrar», no produce allí ningún desplazamiento neto, por lo que los microorganismos nadan por rotación o mediante ondas, no con remos.</p>
+
+<p class="vezi">Véase también: <a href="../unsolved-problems/es.html#s1-9">«Problemas sin resolver de la física», I.9 — La turbulencia</a>.</p>
+
+<h3 id="s3-6">3.6 — Los números adimensionales del texto, en un solo eje</h3>
+<figure>
+  <div class="wide"><svg id="chart" style="min-width:620px" viewBox="0 0 760 574" role="img" aria-label="El mayor número de este gráfico, 10^123, mide un desacuerdo"></svg></div>
+  <figcaption>Valores calculados en el texto, Niveles 3 y 4; exponentes redondeados.</figcaption>
+</figure>
+<p>Tres números del centro del gráfico (el cociente de fuerzas electrón–protón, la edad del universo en unidades de r<sub>e</sub>/c y la raíz del número de Eddington) se agrupan en torno a 10<sup>40</sup>: es la coincidencia de Dirac. El último número, 10<sup>123</sup>, no es un cociente entre cosas medidas, sino entre una estimación teórica y una medición (Nivel 4).</p>
+
+</details>
+
+<!-- ============ NIVEL 4 ============ -->
+<details class="lvlsec" id="n4"><summary><h2><span class="lvl">Nivel 4</span><br>Límites: donde se detienen las teorías</h2></summary>
+<p class="subnav"><a href="#s4-1">4.1</a> · <a href="#s4-2">4.2</a> · <a href="#s4-3">4.3</a> · <a href="#s4-4">4.4</a> · <a href="#s4-5">4.5</a> · <a href="#s4-6">4.6</a> · <a href="#s4-7">4.7</a></p>
+<p>En este nivel, los números extremos ya no son cocientes entre cosas que existen, sino umbrales más allá de los cuales una teoría deja de ser válida. Cada umbral se obtiene combinando constantes fundamentales y exigiendo que dos efectos se igualen.</p>
+
+<h3 id="s4-1">4.1 — La escala de Planck: donde la gravedad se vuelve cuántica</h3>
+<p>Una partícula de masa m tiene la longitud de onda de Compton reducida \(\hbar/(mc)\) y el radio de Schwarzschild \(2Gm/c^2\). La primera disminuye con la masa, el segundo aumenta. Se igualan, salvo factores numéricos, en la masa de Planck:</p>
+$$m_P = \sqrt{\frac{\hbar c}{G}} \approx 2{,}2\cdot10^{-8}\ \text{kg},\quad \ell_P = \sqrt{\frac{\hbar G}{c^3}} \approx 1{,}6\cdot10^{-35}\ \text{m},\quad t_P = \frac{\ell_P}{c} \approx 5{,}4\cdot10^{-44}\ \text{s},\quad E_P \approx 1{,}2\cdot10^{19}\ \text{GeV}$$
+<p>Un argumento heurístico dice que, por debajo de \(\ell_P\), un objeto lo bastante localizado como para ser medido formaría su propio horizonte. Allí no valen ni la mecánica cuántica sin gravedad ni la relatividad general sin cuantización. Un detalle sorprendente: la masa de Planck no es pequeña a escala humana (~22 μg, más o menos una mota de polvo grande). Lo extremo no es la masa, sino su concentración en una región de 10<sup>−35</sup> m. El LHC (13,6 TeV) trabaja a energías ~10<sup>15</sup> veces menores que \(E_P\).</p>
+
+<p class="vezi">Véase también: <a href="../unsolved-problems/es.html#s1-1">«Problemas sin resolver de la física», I.1 — La gravedad cuántica</a>.</p>
+
+<h3 id="s4-2">4.2 — El campo de Schwinger: donde el vacío se rompe</h3>
+<p>Un campo eléctrico E realiza sobre un electrón, a lo largo de una longitud de onda de Compton reducida, el trabajo \(eE\cdot\hbar/(m_ec)\). Cuando este trabajo se hace comparable a \(m_ec^2\), un campo eléctrico constante puede arrancar del vacío pares electrón–positrón reales <a class="cit" href="#r23">[23]</a>:</p>
+$$E_S = \frac{m_e^2c^3}{e\hbar} \approx 1{,}3\cdot10^{18}\ \text{V/m},\qquad I_S = \tfrac12\varepsilon_0 c E_S^2 \approx 2\cdot10^{29}\ \text{W/cm}^2$$
+<p>La tasa de producción de pares es proporcional a \(\exp(-\pi E_S/E)\): un efecto túnel, no perturbativo en α. No hay, pues, un umbral nítido: por debajo de \(E_S\) los pares aparecen, pero con extrema rareza. Para \(E = E_S/10\), el factor exponencial ya es ~2·10<sup>−14</sup>. El récord de intensidad láser (1,1·10<sup>23</sup> W/cm²) <a class="cit" href="#r7">[7]</a> sigue estando ~2·10<sup>6</sup> veces por debajo de \(I_S\). El experimento E-144 del SLAC (1997) <a class="cit" href="#r24">[24]</a> observó pares mediante un mecanismo relacionado, multifotónico, haciendo chocar electrones de 46,6 GeV con un pulso láser: en el sistema de referencia del electrón, el campo láser aparece amplificado por aproximadamente el doble del factor de Lorentz.</p>
+<p>En el camino hacia \(E_S\) hay un umbral intermedio, importante en física atómica: la unidad atómica de campo, \(e/(4\pi\varepsilon_0 a_0^2) \approx 5{,}1\cdot10^{11}\) V/m, que corresponde a una intensidad de ~3,5·10<sup>16</sup> W/cm². Por encima de este umbral, el campo láser es comparable al campo del núcleo sobre el electrón, y, a altas frecuencias, los estados ligados se describen convenientemente en el sistema de referencia que oscila con el electrón (el sistema de Kramers–Henneberger): el átomo «vestido» por el láser <a class="cit" href="#r25">[25]</a>.</p>
+
+<h3 id="s4-3">4.3 — La cota de Bekenstein: cuánta información cabe en un volumen</h3>
+<p>Jacob Bekenstein demostró (1973–1981) <a class="cit" href="#r26">[26]</a> que la entropía de un sistema de radio R y energía E está acotada, y que un agujero negro alcanza la cota. Su entropía es proporcional al área del horizonte, no al volumen:</p>
+$$S \le \frac{2\pi k_B R E}{\hbar c},\qquad S_{BH} = \frac{k_B\,A}{4\,\ell_P^2}$$
+<p>Cifras: 1 kg de materia en una esfera de 1 m puede almacenar como máximo ~2,6·10<sup>43</sup> bits. El Sol tiene hoy una entropía \(S/k_B \sim 10^{58}\), pero un agujero negro de la misma masa tendría ~10<sup>77</sup>. El hecho de que la información máxima crezca con el área, y no con el volumen, dio origen al principio holográfico, una de las ideas centrales de la física teórica actual.</p>
+
+<h3 id="s4-4">4.4 — El límite de Landauer: el precio energético de un bit</h3>
+<p>Borrar un bit de información disipa como mínimo (Rolf Landauer, 1961 <a class="cit" href="#r27">[27]</a>)</p>
+$$E_\text{min} = k_B T\ln 2 \approx 2{,}9\cdot10^{-21}\ \text{J}\quad (T = 300\ \text{K})$$
+<p>El límite se comprobó experimentalmente en 2012 (Bérut y colaboradores <a class="cit" href="#r28">[28]</a>), con una partícula coloidal en una trampa óptica doble. Los circuitos lógicos actuales disipan por operación varios órdenes de magnitud más. Un límite relacionado, debido a Margolus y Levitin <a class="cit" href="#r29">[29]</a>, acota la velocidad de cualquier cálculo: como máximo \(2E/(\pi\hbar)\) operaciones por segundo. Para 1 kg de materia (\(E = mc^2\)) esto significa ~5·10<sup>50</sup> operaciones por segundo: el «portátil definitivo» de Seth Lloyd <a class="cit" href="#r30">[30]</a>. Estos límites se discuten conjuntamente en <a class="cit" href="#r31">[31]</a>.</p>
+
+<h3 id="s4-5">4.5 — La catástrofe del vacío: la peor predicción de la física</h3>
+<p>La energía del vacío, deducida de la expansión acelerada del universo, corresponde a una densidad \(\rho_\Lambda \approx 6\cdot10^{-27}\) kg/m³. Una estimación ingenua, que suma las energías de punto cero de los campos cuánticos hasta la escala de Planck, da ~\(\rho_P \approx 5\cdot10^{96}\) kg/m³.</p>
+$$\frac{\rho_P}{\rho_\Lambda} \sim 10^{123}$$
+<p>Es el mayor desacuerdo entre teoría y observación de toda la física, que suele citarse, según la convención, como «10<sup>120</sup>». Aunque cortemos la suma en la escala electrodébil (~100 GeV), el desacuerdo sigue siendo de ~10<sup>55</sup>. Todavía no existe una explicación aceptada <a class="cit" href="#r32">[32]</a>. Este número extremo es, probablemente, el ejemplo más claro de la idea central del material: no mide algo de la naturaleza, sino cuánto no entendemos todavía.</p>
+
+<p class="vezi">Véase también: <a href="../unsolved-problems/es.html#s1-3">«Problemas sin resolver de la física», I.3 — La naturaleza de la energía oscura</a>.</p>
+
+<h3 id="s4-6">4.6 — La luminosidad máxima: c<sup>5</sup>/G</h3>
+<p>Con c y G solo se puede formar una magnitud con dimensiones de potencia:</p>
+$$L_{\max} \sim \frac{c^5}{G} \approx 3{,}6\cdot10^{52}\ \text{W}$$
+<p>La expresión no contiene ħ: es una escala clásica de la relatividad general, que se conjetura que es un límite superior. Intuitivamente, una fuente que intentara radiar más concentraría su energía en un agujero negro antes de poder emitirla. El valor es ~10<sup>26</sup> veces la luminosidad del Sol (3,8·10<sup>26</sup> W). En el máximo de emisión, la fusión de agujeros negros GW150914, la primera detectada mediante ondas gravitacionales (2015) <a class="cit" href="#r33">[33]</a>, emitió ~3,6·10<sup>49</sup> W, aproximadamente una milésima de c<sup>5</sup>/G. Los estallidos de rayos gamma, las fuentes de luz más brillantes, se quedan cuatro o cinco órdenes de magnitud por debajo de este límite (Hogan, 2000) <a class="cit" href="#r18">[18]</a>.</p>
+
+<h3 id="s4-7">4.7 — El problema de la jerarquía: 10<sup>17</sup></h3>
+<p>La escala electrodébil (~246 GeV, el valor del campo de Higgs en el vacío) y la escala de Planck (1,2·10<sup>19</sup> GeV) difieren en un factor de ~10<sup>17</sup>. Las correcciones cuánticas deberían empujar la masa del bosón de Higgs (125 GeV) hacia la escala más alta de la teoría. Para que se mantenga pequeña, los parámetros de la teoría deben compensarse entre sí con una precisión de ~1 parte en 10<sup>34</sup>, el cuadrado del cociente entre la escala de Planck y la masa del Higgs, en una estimación sencilla. La supersimetría se propuso precisamente para explicar esta compensación, pero el LHC no ha encontrado hasta ahora las partículas predichas. Como la catástrofe del vacío, el problema de la jerarquía es un número extremo que mide lo que todavía no entendemos.</p>
+
+</details>
+
+<!-- ============ PROBLEMAS ============ -->
+<details class="lvlsec" id="probleme"><summary><h2>Problemas propuestos</h2></summary>
+<p>Los problemas siguen los mismos cuatro niveles. Inténtalo primero por tu cuenta y luego pulsa el botón para ver la respuesta. Encontrarás más problemas de este tipo en <a class="cit" href="#r10">[10]</a><a class="cit" href="#r11">[11]</a><a class="cit" href="#r13">[13]</a>.</p>
+
+<h3>Nivel 1</h3>
+<ol class="problems">
+  <li>Construye una regla logarítmica con 1 cm por cada orden de magnitud. ¿Qué longitud debe tener para abarcar todas las longitudes de la tabla del Nivel 1? ¿Dónde queda una persona en la regla?
+    <div class="answer">~62 cm. Una persona (10<sup>0</sup> m) queda a 35 cm del extremo izquierdo (la longitud de Planck), un poco pasada la mitad.</div></li>
+  <li>¿Cuántas veces es mayor la masa del Sol que la masa del electrón? ¿Cuántos órdenes de magnitud son?
+    <div class="answer">2·10<sup>30</sup> / 9,1·10<sup>−31</sup> ≈ 2·10<sup>60</sup>, es decir, 60 órdenes de magnitud.</div></li>
+  <li>¿Cuántos segundos has vivido al cumplir 20 años?
+    <div class="answer">20 × 3,15·10<sup>7</sup> s ≈ 6,3·10<sup>8</sup> s.</div></li>
+</ol>
+
+<h3>Nivel 2</h3>
+<ol class="problems" start="4">
+  <li>Estima el número de gotas de agua de los océanos de la Tierra (volumen ~1,3·10<sup>9</sup> km³; una gota tiene ~0,05 mL).
+    <div class="answer">1,3·10<sup>18</sup> m³ / 5·10<sup>−8</sup> m³ ≈ 3·10<sup>25</sup> gotas: más que estrellas en el universo observable.</div></li>
+  <li>¿Cuántos fotones por segundo emite un puntero láser rojo de 1 mW (λ = 650 nm)?
+    <div class="answer">La energía de un fotón es hc/λ ≈ 3,1·10<sup>−19</sup> J, así que ~3·10<sup>15</sup> fotones/s.</div></li>
+  <li>Un gramo de materia se aniquila con un gramo de antimateria. ¿Cuánta energía se libera, en kilotones de TNT (1 kt = 4,2·10<sup>12</sup> J)?
+    <div class="answer">E = 2·10<sup>−3</sup> kg · 9·10<sup>16</sup> m²/s² ≈ 1,8·10<sup>14</sup> J ≈ 43 kt, casi tres veces la bomba de Hiroshima.</div></li>
+</ol>
+
+<h3>Nivel 3</h3>
+<ol class="problems" start="7">
+  <li>Demuestra que el cociente entre la fuerza eléctrica y la gravitatoria entre dos protones no depende de la distancia, y calcúlalo.
+    <div class="answer">Ambas fuerzas varían como 1/r², así que r se simplifica: \(e^2/(4\pi\varepsilon_0 G m_p^2) \approx 1{,}2\cdot10^{36}\).</div></li>
+  <li>En un ion hidrogenoide con carga nuclear Ze, la velocidad del electrón en la primera órbita de Bohr es Zαc. Estima v/c para el U<sup>91+</sup> (Z = 92). ¿Sigue siendo válida aquí la mecánica no relativista?
+    <div class="answer">v/c ≈ 92/137 ≈ 0,67. El factor de Lorentz es ~1,35, así que los efectos relativistas son grandes: la ecuación de Schrödinger ya no basta, hace falta la ecuación de Dirac.</div></li>
+  <li>Calcula el número de Reynolds de una gota de lluvia de 2 mm de diámetro que cae a 6,5 m/s en el aire (ν ≈ 1,5·10<sup>−5</sup> m²/s). ¿Está más cerca de la bacteria o de la ballena?
+    <div class="answer">Re ≈ 6,5 · 2·10<sup>−3</sup> / 1,5·10<sup>−5</sup> ≈ 870 ~ 10<sup>3</sup>. En escala logarítmica está más cerca de la ballena, y la inercia ya domina.</div></li>
+</ol>
+
+<h3>Nivel 4</h3>
+<ol class="problems" start="10">
+  <li>La temperatura de Hawking de un agujero negro es \(T = \hbar c^3/(8\pi G M k_B)\). Calcúlala para un agujero negro de una masa solar y compárala con la temperatura de la radiación cósmica de fondo (2,7 K). ¿El agujero negro se evapora hoy o crece?
+    <div class="answer">T ≈ 6·10<sup>−8</sup> K, muy por debajo de 2,7 K. El agujero negro absorbe más radiación de la que emite, así que crece.</div></li>
+  <li>¿Qué masa debe tener un agujero negro para estar en equilibrio térmico con la radiación cósmica de fondo? Compárala con la masa de la Luna (7,3·10<sup>22</sup> kg).
+    <div class="answer">T ∝ 1/M, así que M ≈ 2·10<sup>30</sup> kg · 6·10<sup>−8</sup> / 2,7 ≈ 4,5·10<sup>22</sup> kg: unas 0,6 veces la masa de la Luna, dentro de un horizonte de radio ~0,07 mm. El equilibrio es inestable: un agujero algo más ligero está más caliente y se evapora cada vez más rápido.</div></li>
+  <li>¿Cuántos borrados de bits en el límite de Landauer pueden hacerse a 300 K con una energía de 1 J?
+    <div class="answer">1 J / 2,9·10<sup>−21</sup> J ≈ 3,5·10<sup>20</sup> borrados.</div></li>
+</ol>
+
+</details>
+
+<!-- ============ BIBLIOGRAFÍA ============ -->
+<details class="lvlsec" id="bibliografie"><summary><h2>Bibliografía</h2></summary>
+<ol class="refs">
+  <li id="r1">P. Morrison, P. Morrison y la Oficina de Charles &amp; Ray Eames, <em>Powers of Ten</em>, Scientific American Library (1982).</li>
+  <li id="r2">S. Grundmann et al., «Zeptosecond birth time delay in molecular photoionization», <em>Science</em> 370, 339 (2020); <a href="https://www.sciencenews.org/article/photon-journey-molecule-shortest-event-zeptosecond-physics">Science News</a>.</li>
+  <li id="r3">XENON Collaboration, «Observation of two-neutrino double electron capture in <sup>124</sup>Xe with XENON1T», <em>Nature</em> 568, 532 (2019); PandaX-4T Collaboration, «<a href="https://doi.org/10.1007/JHEP05(2025)119">Measurement of two-neutrino double electron capture half-life of <sup>124</sup>Xe with PandaX-4T</a>», <em>JHEP</em> 05 (2025) 119.</li>
+  <li id="r4">Science News, «<a href="https://sciencenews.org/article/lowest-temperature-china-space-station">Record-low temperature created on China's space station</a>» (2026); «<a href="https://doi.org/10.1126/science.aea5324">Quantum gases below 10 picokelvin in space</a>», <em>Science</em> (2026).</li>
+  <li id="r5">C. Deppner et al., «Collective-mode enhanced matter-wave optics», <em>Phys. Rev. Lett.</em> 127, 100401 (2021) (38 pK, Bremen; el récord anterior).</li>
+  <li id="r6">R. Sahai, L.-Å. Nyman, «The Boomerang Nebula: the coldest region of the universe?», <em>Astrophys. J.</em> 487, L155 (1997).</li>
+  <li id="r7">J. W. Yoon et al., «Realization of laser intensity over 10<sup>23</sup> W/cm²», <a href="https://doi.org/10.1364/OPTICA.420520"><em>Optica</em> 8, 630 (2021)</a>.</li>
+  <li id="r8">D. Darling, <em>Ka-boom! The Science of Extremes</em>, Oneworld (2024).</li>
+  <li id="r9">B. Gaensler, <em>Extreme Cosmos</em>, Perigee (2012).</li>
+  <li id="r10">L. Weinstein, J. A. Adam, <em>Guesstimation: Solving the World's Problems on the Back of a Cocktail Napkin</em>, Princeton University Press (2008).</li>
+  <li id="r11">C. Swartz, <em>Back-of-the-Envelope Physics</em>, Johns Hopkins University Press (2003).</li>
+  <li id="r12">S. Kean, <em>Caesar's Last Breath: Decoding the Secrets of the Air Around Us</em>, Little, Brown (2017).</li>
+  <li id="r13">NRICH, Universidad de Cambridge, «<a href="https://nrich.maths.org/6504">Big and Small Numbers in Physics</a>».</li>
+  <li id="r14">A. S. Eddington, <em>The Philosophy of Physical Science</em>, Cambridge University Press (1939).</li>
+  <li id="r15">E. Abbe, «Beiträge zur Theorie des Mikroskops und der mikroskopischen Wahrnehmung», <em>Archiv für mikroskopische Anatomie</em> 9, 413 (1873).</li>
+  <li id="r16">J. D. Barrow, <em>The Constants of Nature</em>, Pantheon (2002).</li>
+  <li id="r17">B. J. Carr, M. J. Rees, «The anthropic principle and the structure of the physical world», <em>Nature</em> 278, 605 (1979).</li>
+  <li id="r18">C. J. Hogan, «Why the universe is just so», <em>Rev. Mod. Phys.</em> 72, 1149 (2000); <a href="https://ned.ipac.caltech.edu/level5/Hogan/Hogan3_2.html">capítulo en línea en NED, Caltech</a>.</li>
+  <li id="r19">P. A. M. Dirac, «The cosmological constants», <em>Nature</em> 139, 323 (1937).</li>
+  <li id="r20">R. H. Dicke, «Dirac's cosmology and Mach's principle», <em>Nature</em> 192, 440 (1961).</li>
+  <li id="r21">S. Ray, U. Mukhopadhyay, S. Ray, A. Bhattacharjee, «Dirac's large number hypothesis: A journey from concept to implication», <em>Int. J. Mod. Phys. D</em> 28, 1930014 (2019).</li>
+  <li id="r22">E. M. Purcell, «Life at low Reynolds number», <em>Am. J. Phys.</em> 45, 3 (1977).</li>
+  <li id="r23">J. Schwinger, «On gauge invariance and vacuum polarization», <em>Phys. Rev.</em> 82, 664 (1951).</li>
+  <li id="r24">D. L. Burke et al., «Positron production in multiphoton light-by-light scattering», <em>Phys. Rev. Lett.</em> 79, 1626 (1997).</li>
+  <li id="r25">M. Gavrila, «Atomic stabilization in superintense laser fields», <em>J. Phys. B</em> 35, R147 (2002).</li>
+  <li id="r26">J. D. Bekenstein, «Universal upper bound on the entropy-to-energy ratio for bounded systems», <em>Phys. Rev. D</em> 23, 287 (1981).</li>
+  <li id="r27">R. Landauer, «Irreversibility and heat generation in the computing process», <em>IBM J. Res. Dev.</em> 5, 183 (1961).</li>
+  <li id="r28">A. Bérut et al., «Experimental verification of Landauer's principle linking information and thermodynamics», <em>Nature</em> 483, 187 (2012).</li>
+  <li id="r29">N. Margolus, L. B. Levitin, «The maximum speed of dynamical evolution», <em>Physica D</em> 120, 188 (1998).</li>
+  <li id="r30">S. Lloyd, «Ultimate physical limits to computation», <em>Nature</em> 406, 1047 (2000).</li>
+  <li id="r31">E. Bormashenko, «<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11119825/">Landauer bound in the context of minimal physical principles: meaning, experimental verification, controversies and perspectives</a>», <em>Entropy</em> (2024).</li>
+  <li id="r32">S. Weinberg, «The cosmological constant problem», <em>Rev. Mod. Phys.</em> 61, 1 (1989).</li>
+  <li id="r33">LIGO Scientific Collaboration y Virgo Collaboration, «Observation of gravitational waves from a binary black hole merger», <em>Phys. Rev. Lett.</em> 116, 061102 (2016).</li>
+</ol>
+</details>
+
+</main>
+<button id="sus" title="Volver arriba" aria-label="Volver arriba" onclick="scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+// El botón "arriba" aparece al desplazarse hacia abajo
+const sus = document.getElementById('sus');
+window.addEventListener('scroll', () => { sus.style.display = scrollY > 400 ? 'block' : 'none'; });
+
+// Abre la sección al hacer clic en un enlace del menú
+function openHash() {
+  const el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  const d = el.closest('details');
+  if (d) d.open = true;
+  el.scrollIntoView();
+}
+window.addEventListener('hashchange', openHash);
+openHash();
+
+// Botones para las respuestas
+document.querySelectorAll('.answer').forEach((a, i) => {
+  const b = document.createElement('button');
+  b.className = 'reveal';
+  a.id = 'ans' + i;
+  b.setAttribute('aria-controls', a.id);
+  b.setAttribute('aria-expanded', 'false');
+  const w = a.classList.contains('sol') ? 'la solución' : 'la respuesta';
+  b.textContent = 'Mostrar ' + w;
+  b.onclick = () => {
+    const open = a.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = (open ? 'Ocultar ' : 'Mostrar ') + w;
+  };
+  a.before(b);
+});
+
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  a.href = a.getAttribute('href').split('#')[0] + location.hash;
+}));
+
+// El gráfico de 3.6
+const rows = [
+  ['Constante de estructura fina α', -2.14, '≈ 1/137'],
+  ['m_p / m_e', 3.26, '1836'],
+  ['Re ballena / Re bacteria', 12.6, '~4·10¹²'],
+  ['Escala de Planck / escala electrodébil', 16.7, '~5·10¹⁶'],
+  ['(c⁵/G) / luminosidad del Sol', 26, '~10²⁶'],
+  ['F_e / F_g, dos protones', 36.1, '~10³⁶'],
+  ['F_e / F_g, electron–proton', 39.4, '~2·10³⁹'],
+  ['Edad del universo / (r_e/c)', 40.7, '~5·10⁴⁰'],
+  ['√(número de Eddington)', 40, '~10⁴⁰'],
+  ['Nucleones en una estrella, α_G^(−3/2)', 57.3, '~2·10⁵⁷'],
+  ['Diámetro del universo / ℓ_P', 61.7, '~5·10⁶¹'],
+  ['Número de Eddington', 80, '~10⁸⁰'],
+  ['ρ_Planck / ρ_vacío (observado)', 123, '~10¹²³']
+];
+const x0 = 330, x1 = 700, lo = -5, hi = 130, y0 = 104, rh = 34;
+const x = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+const y = i => y0 + i * rh;
+const yb = y0 + rows.length * rh - 14;
+const grey = '#dcc78f', blue = '#b8860b';
+let s = `<text x="20" y="30" font-size="16" fill="#2e2206">El mayor número de este gráfico, 10¹²³, mide un desacuerdo</text>
+<text x="20" y="52" font-size="12" fill="#6b5a2e">Cocientes adimensionales en escala logarítmica; la longitud de la barra es el exponente de 10</text>
+<rect x="${x(38.6)}" y="${y0 - 26}" width="${x(41.5) - x(38.6)}" height="${yb - y0 + 26}" fill="#f3dfa6"/>
+<text x="${x(40)}" y="${y0 - 30}" text-anchor="middle" font-size="11" fill="#6b5a2e">coincidencia de Dirac, ~10⁴⁰</text>
+<line x1="${x(0)}" x2="${x(0)}" y1="${y0 - 26}" y2="${yb}" stroke="#c4a55a"/>
+<line x1="${x(lo)}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="#c4a55a"/>`;
+[0, 20, 40, 60, 80, 100, 120].forEach(t => {
+  s += `<text x="${x(t)}" y="${yb + 18}" text-anchor="middle" font-size="12" fill="#6b5a2e">10^${t}</text>`;
+});
+rows.forEach(([name, e, show], i) => {
+  const c = i === rows.length - 1 ? blue : grey;
+  s += `<text x="${x0 - 14}" y="${y(i) + 4}" text-anchor="end" font-size="12" fill="#2e2206">${name}</text>
+  <line x1="${x(0)}" x2="${x(e)}" y1="${y(i)}" y2="${y(i)}" stroke="${c}" stroke-width="3"/>
+  <circle cx="${x(e)}" cy="${y(i)}" r="5" fill="${c}"><title>${name}: ${show}</title></circle>
+  <text x="${x(Math.max(e, 0)) + 10}" y="${y(i) + 4}" font-size="12" fill="${c === blue ? blue : '#6b5a2e'}">${show}</text>`;
+});
+document.getElementById('chart').innerHTML = s;
+</script>
+</body>
+</html>

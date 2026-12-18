@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numere extreme în fizică — Adrian Radu</title>
+<meta name="description" content="Numere extreme în fizică, de la ce încape într-o respirație până la scara Planck: hărți pe scări logaritmice, estimări Fermi, numere adimensionale și limitele teoriilor fizice.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/did-you-know/extreme-numbers/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/did-you-know/extreme-numbers/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/did-you-know/extreme-numbers/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/did-you-know/extreme-numbers/">
+<link rel="canonical" href="https://adrianradu.com/did-you-know/extreme-numbers/ro.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Numere extreme în fizică — Adrian Radu">
+<meta property="og:description" content="Numere extreme în fizică, de la ce încape într-o respirație până la scara Planck: hărți pe scări logaritmice, estimări Fermi, numere adimensionale și limitele teoriilor fizice.">
+<meta property="og:url" content="https://adrianradu.com/did-you-know/extreme-numbers/ro.html">
+<meta property="og:image" content="https://adrianradu.com/did-you-know/extreme-numbers/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root { --text:#2e2206; --muted:#6b5a2e; --line:#e6cf8f; --bg:#fbefcc; --soft:#f5dc9a; --accent:#8a6414; --tq:#ffc94d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 Georgia, "Times New Roman", serif; color:var(--text); background:var(--bg); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 2.2em; line-height:1.2; margin: 0 0 4px; }
+  .sub { color:var(--muted); font-size:1.15em; margin:0 0 24px; }
+  h2 { font-size:1.55em; margin:56px 0 12px; padding-top:12px; border-top:4px solid var(--tq); }
+  h3 { font-size:1.15em; margin:32px 0 8px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 8px; font-family: system-ui, sans-serif; font-size:14px; }
+  nav a { text-decoration:none; color:var(--text); border:1px solid var(--tq); border-radius:20px; padding:4px 12px; }
+  nav a:hover { background:var(--tq); }
+  .lvl { font-family: system-ui, sans-serif; font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+         color:var(--accent); display:block; margin-bottom:-6px; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { font-family: system-ui, sans-serif; font-size:13px; color:var(--muted); }
+  .wide { overflow-x:auto; }
+  table.intro { table-layout:fixed; }
+  table.intro td:first-child { font-weight:bold; }
+  .box { background:var(--soft); border-left:3px solid var(--accent); padding:12px 16px; margin:16px 0; }
+  .katex-display { overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  ol.problems { padding-left: 1.4em; }
+  ol.problems li { margin: 14px 0; }
+  button.reveal { font-family: system-ui, sans-serif; font-size:13px; cursor:pointer; margin-top:6px;
+         border:1px solid var(--tq); color:var(--text); background:var(--soft); border-radius:16px; padding:3px 12px; }
+  button.reveal:hover { background:var(--tq); }
+  .answer { display:none; background:var(--soft); padding:10px 14px; margin-top:8px; border-radius:6px; }
+  .answer.open { display:block; }
+  figure { margin:24px 0; }
+  figcaption { font-family: system-ui, sans-serif; font-size:13px; color:var(--muted); }
+  svg text { font-family: system-ui, sans-serif; }
+  .refs li { margin:4px 0; font-size:15px; }
+  a { color:var(--accent); }
+  .back { font-family: system-ui, sans-serif; font-size:14px; margin:0 0 16px; }
+  .back a { text-decoration:none; }
+  .back .lang { float:right; }
+  .subnav { font-family: system-ui, sans-serif; font-size:14px; }
+  .subnav a { text-decoration:none; }
+  a.cit { text-decoration:none; font-size:.85em; }
+  li:target { background:var(--soft); }
+  details.lvlsec > summary { list-style:none; cursor:pointer; }
+  details.lvlsec > summary::-webkit-details-marker { display:none; }
+  details.lvlsec > summary h2::after { content:"  ▸"; color:var(--accent); font-size:.8em; }
+  details.lvlsec[open] > summary h2::after { content:"  ▾"; }
+  details.lvlsec > summary:hover h2 { color:var(--accent); }
+  #sus { position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%; border:none;
+         background:var(--tq); color:var(--text); font-size:22px; cursor:pointer; display:none;
+         box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  #sus:hover { background:#e8b030; }
+  .vezi { font-family: system-ui, sans-serif; font-size:14px; color:var(--muted); }
+</style>
+<noscript><style>.answer { display:block; }</style></noscript>
+</head>
+<body>
+<main>
+
+<p class="back"><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">Știai că…?</a><span class="lang"><a href="index.html" lang="en">English</a> · <a href="ro.html" lang="ro" aria-current="page">Română</a> · <a href="es.html" lang="es">Español</a></span></p>
+
+<h1>Numere extreme în fizică</h1>
+<p class="sub">De la ce încape într-o respirație până la scara Planck</p>
+
+<nav>
+  <a href="#intro">Introducere</a>
+  <a href="#n1">1. Harta</a>
+  <a href="#n2">2. Estimări</a>
+  <a href="#n3">3. Rapoarte</a>
+  <a href="#n4">4. Limite</a>
+  <a href="#probleme">Probleme</a>
+  <a href="#bibliografie">Bibliografie</a>
+</nav>
+
+<!-- ============ INTRODUCERE ============ -->
+<details class="lvlsec" id="intro" open><summary><h2>Introducere: fizica pe 62 de ordine de mărime</h2></summary>
+<p>Fizica descrie lungimi de la aproximativ 10<sup>−35</sup> m (lungimea Planck) până la aproximativ 10<sup>27</sup> m (diametrul universului observabil): un interval de circa 62 de ordine de mărime. Puține domenii ale cunoașterii lucrează cu numere atât de mari și atât de mici în același timp.</p>
+<p>Ideea centrală: <strong>un număr extrem nu este o curiozitate, ci un mesaj</strong>. Când o mărime iese de 10<sup>20</sup> de ori mai mare decât alta, fizica ne spune ceva: că o forță domină complet, că o aproximație e excelentă, că o teorie își atinge limita sau că nu înțelegem încă ceva.</p>
+<p>Materialul urcă treptat, în patru niveluri. Fiecare se poate citi separat, dar fiecare se sprijină pe cel dinainte.</p>
+<div class="wide"><table class="intro">
+  <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+  <tr><th>Nivel</th><th>Ce ai nevoie</th><th>Ce îți dă</th></tr>
+  <tr><td>1. Harta</td><td>puterile lui 10</td><td>simțul scărilor: cât de mare e „mare”</td></tr>
+  <tr><td>2. Estimări</td><td>fizică de liceu</td><td>cum obții un număr extrem din câteva date simple</td></tr>
+  <tr><td>3. Rapoarte</td><td>fizică generală, analiză dimensională</td><td>de ce unele rapoarte adimensionale sunt uriașe și ce înseamnă asta</td></tr>
+  <tr><td>4. Limite</td><td>mecanică cuantică, relativitate, termodinamică statistică</td><td>unde se opresc teoriile noastre și de ce</td></tr>
+</table></div>
+<p><strong>Cum se citește un număr extrem.</strong> Scriem 10<sup>n</sup> și spunem „ordin de mărime n”. Două mărimi diferă cu „un ordin” dacă raportul lor e circa 10. Aici, semnul ≈ înseamnă „aproximativ egal”, iar semnul ~ înseamnă „corect ca ordin de mărime”.</p>
+
+</details>
+
+<!-- ============ NIVELUL 1 ============ -->
+<details class="lvlsec" id="n1"><summary><h2><span class="lvl">Nivelul 1</span><br>Harta: cât de mare e „mare”</h2></summary>
+<p>Pe o scară logaritmică a lungimilor, un om de 1,7 m se află la ~35 de ordine de mărime deasupra lungimii Planck și la ~27 sub diametrul universului observabil. Pe scara timpului, poziția e mai asimetrică: o viață de om (~2·10<sup>9</sup> s) e de ~10<sup>31</sup> ori mai lungă decât o ciocnire nucleară (~10<sup>−22</sup> s), dar numai de ~10<sup>8</sup> ori mai scurtă decât vârsta universului. Nu stăm deci exact la mijloc, dar suficient de departe de ambele capete încât intuiția noastră să nu cuprindă niciunul.</p>
+<p>Pe scară liniară, harta nu se poate desena: dacă atomul ar avea 1 mm pe hârtie, omul ar avea 10 000 km. Pe scară logaritmică, fiecare pas înseamnă „de 10 ori mai mult”, iar întreaga fizică încape pe o singură pagină. <a class="cit" href="#r1">[1]</a></p>
+<div class="wide"><table>
+  <tr><th>Mărime</th><th>Valori foarte mici</th><th>La scara omului</th><th>Valori foarte mari</th><th>Ordine acoperite</th></tr>
+  <tr><td>Lungime (m)</td><td>1,6·10<sup>−35</sup> (lungimea Planck)</td><td>1,7 (un om)</td><td>8,8·10<sup>26</sup> (diametrul universului observabil)</td><td>~62</td></tr>
+  <tr><td>Timp (s)</td><td>5,4·10<sup>−44</sup> (timpul Planck); 2,5·10<sup>−19</sup> (o întârziere la fotoionizarea moleculei H<sub>2</sub>, cel mai scurt interval măsurat până în 2020 <a class="cit" href="#r2">[2]</a>)</td><td>~1 (o bătaie a inimii)</td><td>4,4·10<sup>17</sup> (vârsta universului); ~3·10<sup>29</sup> (timpul de înjumătățire al <sup>124</sup>Xe, ~10<sup>22</sup> ani, cel mai lung măsurat direct <a class="cit" href="#r3">[3]</a>); ~7·10<sup>31</sup> (<sup>128</sup>Te, dedus geochimic)</td><td>~75</td></tr>
+  <tr><td>Masă (kg)</td><td>9,1·10<sup>−31</sup> (electronul); &lt;10<sup>−36</sup> (limită superioară pentru masa neutrinului)</td><td>70 (un om)</td><td>2·10<sup>30</sup> (Soarele); ~10<sup>53</sup> (materia obișnuită din universul observabil)</td><td>~90</td></tr>
+  <tr><td>Temperatură (K)</td><td>1·10<sup>−11</sup> (record de laborator, ~10 pK, temperatura echivalentă a unui nor de atomi ultrareci <a class="cit" href="#r4">[4]</a><a class="cit" href="#r5">[5]</a>); ~1 (Nebuloasa Bumerang, cel mai rece obiect natural măsurat, sub radiația cosmică de fond <a class="cit" href="#r6">[6]</a>)</td><td>300 (temperatura camerei)</td><td>5,5·10<sup>12</sup> (plasmă cuarc-gluon la LHC); 1,4·10<sup>32</sup> (temperatura Planck)</td><td>~43</td></tr>
+  <tr><td>Densitate (kg/m³)</td><td>~10<sup>−27</sup> (media în spațiul intergalactic)</td><td>1000 (apa)</td><td>~10<sup>18</sup> (nucleul, steaua neutronică); 5·10<sup>96</sup> (densitatea Planck)</td><td>~124</td></tr>
+  <tr><td>Intensitatea luminii (W/cm²)</td><td>~10<sup>−17</sup> (pragul vederii, ochi adaptat la întuneric)</td><td>0,1 (Soarele la amiază)</td><td>1,1·10<sup>23</sup> (record laser, CoReLS 2021 <a class="cit" href="#r7">[7]</a>)</td><td>~40</td></tr>
+</table></div>
+<p>Valorile din tabel sunt de tipuri diferite: scări teoretice (mărimile Planck), limite experimentale (masa neutrinului), recorduri de laborator și valori astrofizice reprezentative. Nu sunt limite absolute ale naturii, iar recordurile se schimbă.</p>
+<p>Trei observații rapide:</p>
+<ol>
+  <li><strong>Cele mai mari intervale nu sunt la lungimi, ci la densități.</strong> Între vidul intergalactic și densitatea Planck sunt peste 120 de ordine de mărime.</li>
+  <li><strong>Recordurile de laborator sunt departe de limitele naturii.</strong> Cea mai rece temperatură obținută (~10 pK) e de aproximativ 3·10<sup>11</sup> ori mai mică decât temperatura radiației cosmice de fond (2,7 K), dar cea mai mare temperatură obținută (5,5·10<sup>12</sup> K) e încă de 10<sup>19</sup> ori sub temperatura Planck.</li>
+  <li><strong>Ochiul nostru e un instrument extrem.</strong> Un ochi adaptat la întuneric poate răspunde la câțiva fotoni, iar aceeași retină suportă lumina zilei, de circa 10<sup>16</sup> ori mai intensă.</li>
+</ol>
+<p>Pentru un catalog mai larg de extreme, inclusiv din astronomie și biologie, vezi <a class="cit" href="#r8">[8]</a><a class="cit" href="#r9">[9]</a>.</p>
+<div class="box"><strong>Experiment mental.</strong> Comprimă vârsta universului (13,8 miliarde de ani) într-un singur an calendaristic. Big Bang-ul are loc la 1 ianuarie, ora 0. Pământul se formează pe la începutul lui septembrie. Întreaga istorie scrisă a omenirii ocupă ultimele ~12 secunde din 31 decembrie.</div>
+
+</details>
+
+<!-- ============ NIVELUL 2 ============ -->
+<details class="lvlsec" id="n2"><summary><h2><span class="lvl">Nivelul 2</span><br>Estimări: numere extreme din date simple</h2></summary>
+<p class="subnav"><a href="#s2-1">2.1</a> · <a href="#s2-2">2.2</a> · <a href="#s2-3">2.3</a> · <a href="#s2-4">2.4</a> · <a href="#s2-5">2.5</a></p>
+<p>Un număr extrem se poate obține fără calculator și fără tabele, doar din câteva mărimi cunoscute și din înmulțiri cu puteri ale lui 10. Enrico Fermi își antrena studenții exact așa: o problemă aparent imposibilă se descompune în factori pe care îi poți estima, iar erorile factorilor se compensează parțial. <a class="cit" href="#r10">[10]</a><a class="cit" href="#r11">[11]</a></p>
+<div class="box"><strong>Metoda, în patru pași:</strong>
+<ol>
+  <li>Scrie mărimea căutată ca produs sau raport de mărimi mai simple.</li>
+  <li>Estimează fiecare factor la un ordin de mărime, rotunjind curajos.</li>
+  <li>Adună exponenții puterilor lui 10 (la împărțire îi scazi); nu înmulți toate cifrele.</li>
+  <li>Verifică rezultatul pe o a doua cale, dacă există.</li>
+</ol></div>
+
+<h3 id="s2-1">Problema 2.1 — Ultima respirație a lui Cezar</h3>
+<p><em>Câte dintre moleculele expirate de Iulius Cezar în ultima sa respirație inspiri tu acum, la o singură respirație?</em></p>
+<div class="answer sol">
+<p>Presupunem că, în 2000 de ani, aerul acelei respirații s-a amestecat uniform în toată atmosfera. Problema e un clasic; Sam Kean i-a dedicat o carte întreagă <a class="cit" href="#r12">[12]</a>. O respirație are ~0,5 L, adică ~0,02 mol, adică \(N_r \approx 1{,}3\cdot10^{22}\) molecule. Atmosfera are masa ~5·10<sup>18</sup> kg; la masa molară 29 g/mol, asta înseamnă \(N_\text{atm} \approx 10^{44}\) molecule.</p>
+$$N_\text{Cezar} \approx N_r\cdot\frac{N_r}{N_\text{atm}} = \frac{N_r^2}{N_\text{atm}} \approx \frac{(1{,}3\cdot10^{22})^2}{10^{44}} \approx 1{,}7$$
+<p><strong>Concluzie:</strong> la fiecare respirație inspiri, în medie, una sau două molecule din ultima respirație a lui Cezar. Un rezultat „normal” (~1) apare din pătratul lui N<sub>r</sub> împărțit la N<sub>atm</sub>, două numere extreme (10<sup>44</sup> și 10<sup>22</sup>), pentru că 22 este exact jumătate din 44. E o medie, într-un model în care aerul s-a amestecat perfect, iar moleculele nu s-au transformat între timp.</p>
+</div>
+
+<h3 id="s2-2">Problema 2.2 — O linguriță de stea neutronică</h3>
+<p><em>O stea neutronică are masa ~1,4 mase solare și raza ~12 km. Cât cântărește o linguriță (5 cm³) din materia ei?</em></p>
+<div class="answer sol">
+$$\rho = \frac{M}{\tfrac43\pi R^3} \approx \frac{1{,}4\cdot2\cdot10^{30}\ \text{kg}}{\tfrac43\pi\,(1{,}2\cdot10^{4}\ \text{m})^3} \approx 4\cdot10^{17}\ \text{kg/m}^3$$
+<p>Lingurița, de 5·10<sup>−6</sup> m³, are deci ~2·10<sup>12</sup> kg: cam de patru ori masa tuturor oamenilor de pe Pământ (8·10<sup>9</sup> oameni × ~60 kg ≈ 5·10<sup>11</sup> kg).</p>
+<p><strong>Verificare pe a doua cale:</strong> densitatea nucleului atomic. Un nucleon are masa 1,7·10<sup>−27</sup> kg și ocupă o sferă cu raza ~1,2 fm, deci \(\rho_\text{nuc} \approx 2\cdot10^{17}\) kg/m³. Steaua neutronică este, în esență, un nucleu atomic cu diametrul unui oraș.</p>
+</div>
+
+<h3 id="s2-3">Problema 2.3 — Câți atomi ești?</h3>
+<p><em>Câți atomi are corpul unui om de 70 kg?</em></p>
+<div class="answer sol">
+<p>Corpul e ~60% apă, iar restul e mai ales carbon, oxigen și azot legați cu hidrogen. Masa medie a unui atom din corp este de ~7 unități atomice (molecula de apă are 18 u la 3 atomi; hidrogenul, cu 1 u, e cel mai numeros).</p>
+$$N \approx \frac{70\ \text{kg}}{7\cdot1{,}66\cdot10^{-27}\ \text{kg}} \approx 6\cdot10^{27}\ \text{atomi}$$
+<p>Comparație: numărul de stele din universul observabil este estimat la ~10<sup>22</sup>–10<sup>24</sup>. Corpul tău conține de câteva mii până la câteva sute de mii de ori mai mulți atomi decât stele există în universul observabil. O problemă înrudită, cu moleculele dintr-un cub de gheață, apare în colecția NRICH <a class="cit" href="#r13">[13]</a>.</p>
+</div>
+
+<h3 id="s2-4">Problema 2.4 — Numărul lui Eddington</h3>
+<p><em>Câți protoni (și neutroni) conține universul observabil?</em></p>
+<div class="answer sol">
+<p>Densitatea medie a materiei obișnuite este \(\rho_b \approx 4\cdot10^{-28}\) kg/m³, adică echivalentul a ~0,25 protoni pe metru cub. Raza universului observabil este \(R \approx 4{,}4\cdot10^{26}\) m.</p>
+$$N_\text{Edd} \approx \frac{\rho_b\cdot\tfrac43\pi R^3}{m_p} \approx \frac{4\cdot10^{-28}\cdot3{,}6\cdot10^{80}}{1{,}67\cdot10^{-27}} \approx 10^{80}$$
+<p>Arthur Eddington a anunțat în 1938 un număr exact de protoni în univers, obținut din speculații numerologice <a class="cit" href="#r14">[14]</a>. Valoarea modernă, ~10<sup>80</sup>, are același ordin de mărime, dar se obține din măsurători. Numărul acesta revine la Nivelul 3, unde se dovedește legat de alte numere mari ale fizicii.</p>
+</div>
+
+<h3 id="s2-5">Problema 2.5 — De ce nu vezi un atom la microscop</h3>
+<p><em>Un microscop optic cu imersie în ulei are apertura numerică NA ≈ 1,4. Cât de mici sunt cele mai mici detalii pe care le poate separa, în lumină verde (λ = 550 nm)?</em></p>
+<div class="answer sol">
+$$d \approx \frac{\lambda}{2\,\mathrm{NA}} \approx \frac{550\ \text{nm}}{2{,}8} \approx 200\ \text{nm}$$
+<p>Un atom are ~0,1 nm, adică de ~2000 de ori mai puțin: peste trei ordine de mărime sub limita formulată de Ernst Abbe în 1873 <a class="cit" href="#r15">[15]</a>. Limita nu ține de calitatea lentilelor, ci de natura ondulatorie a luminii. Există două căi de a o ocoli: unde cu λ mult mai mică (în microscopul electronic, la 100 keV, λ ≈ 4 pm) sau metode care nu formează imaginea în mod clasic (microscopia de fluorescență cu superrezoluție, Premiul Nobel pentru chimie, 2014).</p>
+</div>
+
+</details>
+
+<!-- ============ NIVELUL 3 ============ -->
+<details class="lvlsec" id="n3"><summary><h2><span class="lvl">Nivelul 3</span><br>Rapoarte: numerele adimensionale</h2></summary>
+<p class="subnav"><a href="#s3-1">3.1</a> · <a href="#s3-2">3.2</a> · <a href="#s3-3">3.3</a> · <a href="#s3-4">3.4</a> · <a href="#s3-5">3.5</a> · <a href="#s3-6">3.6</a></p>
+<p>Un număr cu unități nu e extrem prin el însuși: 10<sup>−15</sup> m e mic în metri, dar e 1 în femtometri. Numai rapoartele adimensionale au o valoare care nu depinde de convenții. Când un astfel de raport e uriaș, el spune ceva despre natură, nu despre unitățile noastre <a class="cit" href="#r16">[16]</a>.</p>
+
+<h3 id="s3-1">3.1 — De ce nu simțim gravitația dintre atomi: 10<sup>39</sup></h3>
+<p>Pentru un electron și un proton, ambele forțe scad cu 1/r², deci raportul lor nu depinde de distanță:</p>
+$$\frac{F_e}{F_g} = \frac{e^2}{4\pi\varepsilon_0\,G\,m_e m_p} \approx \frac{2{,}3\cdot10^{-28}}{1{,}0\cdot10^{-67}} \approx 2{,}3\cdot10^{39}$$
+<p>Pentru doi protoni raportul e ~1,2·10<sup>36</sup>. Gravitația este de departe cea mai slabă interacțiune, și totuși ea modelează planetele, stelele și galaxiile. Paradoxul se rezolvă prin două fapte: sarcinile electrice se compensează (materia e neutră), iar masele se adună mereu. Într-un corp cu N nucleoni, energia gravitațională crește mai repede decât N (ca N<sup>5/3</sup> la densitate constantă), în timp ce sarcinile opuse își anulează aproape complet efectele la distanță.</p>
+
+<h3 id="s3-2">3.2 — Constanta structurii fine: 1/137</h3>
+$$\alpha = \frac{e^2}{4\pi\varepsilon_0\,\hbar c} \approx \frac{1}{137{,}036}$$
+<p>Nu e un număr extrem, dar controlează numere extreme. În modelul Bohr, viteza electronului în atomul de hidrogen este \(v = \alpha c\), iar energia de ionizare este \(\alpha^2 m_e c^2/2 = 13{,}6\) eV. Raza Bohr, lungimea de undă Compton redusă și raza clasică a electronului formează o progresie geometrică cu rația α:</p>
+$$r_e : \lambda_C/2\pi : a_0 = \alpha^2 : \alpha : 1 \qquad (2{,}8\ \text{fm} : 386\ \text{fm} : 52\,900\ \text{fm})$$
+<p>Din α mic decurge tot ce face chimia posibilă: atomii ușori sunt nerelativiști, legăturile chimice au energii de câțiva eV, mult sub \(m_ec^2 = 511\) keV, iar teoria perturbațiilor în electrodinamica cuantică dă rezultate foarte precise deja la primele ordine.</p>
+
+<p class="vezi">Vezi și: <a href="../physics-oddities/ro.html#s2-5">„Ce nu scrie în manualul de fizică”, 2.5 — Efectul Pauli și camera 137</a>; <a href="../physics-oddities/ro.html#s4-3">„Ce nu scrie în manualul de fizică”, 4.3 — Momentul magnetic al miuonului: o discrepanță care s-a micșorat</a>.</p>
+
+<h3 id="s3-3">3.3 — Numărul de nucleoni dintr-o stea: 10<sup>57</sup></h3>
+<p>Formează analogul gravitațional al lui α, folosind masa protonului:</p>
+$$\alpha_G = \frac{G m_p^2}{\hbar c} \approx 5{,}9\cdot10^{-39},\qquad N_\star \sim \alpha_G^{-3/2} \approx 2\cdot10^{57},\qquad M_\star \sim N_\star m_p \approx 4\cdot10^{30}\ \text{kg}$$
+<p>Rezultatul este o masă de ordinul masei Soarelui (2·10<sup>30</sup> kg), obținută numai din constante fundamentale. Masa limită Chandrasekhar (1,4 mase solare) are exact această structură, cu un factor numeric de ordinul unității. Scara de masă a stelelor este cea pe care o vedem pentru că \(\alpha_G\) are valoarea pe care o are <a class="cit" href="#r17">[17]</a><a class="cit" href="#r18">[18]</a>.</p>
+
+<h3 id="s3-4">3.4 — Coincidența numerelor mari: 10<sup>40</sup></h3>
+<p>În 1937, Paul Dirac <a class="cit" href="#r19">[19]</a> a observat că trei numere fără legătură aparentă au același ordin de mărime:</p>
+<div class="wide"><table>
+  <tr><th>Raport</th><th>Valoare</th></tr>
+  <tr><td>Forța electrică / forța gravitațională (electron–proton)</td><td>~2·10<sup>39</sup></td></tr>
+  <tr><td>Vârsta universului / timpul în care lumina traversează raza clasică a electronului (r<sub>e</sub>/c ≈ 9·10<sup>−24</sup> s)</td><td>~5·10<sup>40</sup></td></tr>
+  <tr><td>Rădăcina pătrată a numărului lui Eddington (√10<sup>80</sup>)</td><td>~10<sup>40</sup></td></tr>
+</table></div>
+<p>Dirac a propus că G scade în timp, ca 1/t, pentru ca primele două numere să rămână de același ordin. Ipoteza a fost infirmată: măsurătorile laser ale distanței Pământ–Lună limitează variația relativă a lui G la mai puțin de ~10<sup>−12</sup> pe an. Explicația acceptată azi, dată de Robert Dicke în 1961 <a class="cit" href="#r20">[20]</a>, e de alt tip: observatori ca noi pot exista doar după ce stelele au avut timp să producă elemente grele, iar durata de viață a unei stele este ea însăși ~\(\alpha_G^{-1}\) timpi atomici. Coincidența nu e o lege a naturii, ci o consecință a faptului că noi o măsurăm acum. O sinteză a discuției, până în 2019, se găsește în <a class="cit" href="#r21">[21]</a>.</p>
+
+<h3 id="s3-5">3.5 — Numărul Reynolds: fizica bacteriei și fizica balenei</h3>
+<p>Numerele extreme nu țin numai de cosmologie. Numărul Reynolds, \(\mathrm{Re} = vL/\nu\), compară inerția cu vâscozitatea; pentru apă, \(\nu \approx 10^{-6}\) m²/s.</p>
+<div class="wide"><table>
+  <tr><th>Ce înoată</th><th>Lungime</th><th>Viteză</th><th>Re</th></tr>
+  <tr><td>Bacteria <em>E. coli</em></td><td>2 μm</td><td>30 μm/s</td><td>~6·10<sup>−5</sup></td></tr>
+  <tr><td>Om</td><td>2 m</td><td>1 m/s</td><td>~2·10<sup>6</sup></td></tr>
+  <tr><td>Balena albastră</td><td>25 m</td><td>10 m/s</td><td>~2,5·10<sup>8</sup></td></tr>
+</table></div>
+<p>De la bacterie la balenă sunt aproape 13 ordine de mărime. La Re ≪ 1 inerția nu contează: dacă bacteria își oprește flagelul, se oprește în mai puțin de o zecime de diametru atomic. Așa cum a arătat Edward Purcell în <em>Life at low Reynolds number</em> (1977) <a class="cit" href="#r22">[22]</a>, o mișcare reciprocă, de tipul „deschide–închide”, nu produce acolo nicio deplasare netă, așa că microorganismele înoată prin rotație sau unde, nu prin vâsle.</p>
+
+<p class="vezi">Vezi și: <a href="../unsolved-problems/ro.html#s1-9">„Probleme nerezolvate ale fizicii”, I.9 — Turbulența</a>.</p>
+
+<h3 id="s3-6">3.6 — Numerele adimensionale din text, pe o singură axă</h3>
+<figure>
+  <div class="wide"><svg id="chart" style="min-width:620px" viewBox="0 0 760 574" role="img" aria-label="Cel mai mare număr din acest grafic, 10^123, măsoară un dezacord"></svg></div>
+  <figcaption>Valori calculate în text, Nivelurile 3 și 4; exponenți rotunjiți.</figcaption>
+</figure>
+<p>Trei numere din mijlocul graficului (raportul forțelor electron–proton, vârsta universului în unități r<sub>e</sub>/c și rădăcina numărului lui Eddington) se adună în jurul lui 10<sup>40</sup>: aceasta e coincidența lui Dirac. Ultimul număr, 10<sup>123</sup>, nu e un raport între lucruri măsurate, ci între o estimare teoretică și o măsurătoare (Nivelul 4).</p>
+
+</details>
+
+<!-- ============ NIVELUL 4 ============ -->
+<details class="lvlsec" id="n4"><summary><h2><span class="lvl">Nivelul 4</span><br>Limite: unde se opresc teoriile</h2></summary>
+<p class="subnav"><a href="#s4-1">4.1</a> · <a href="#s4-2">4.2</a> · <a href="#s4-3">4.3</a> · <a href="#s4-4">4.4</a> · <a href="#s4-5">4.5</a> · <a href="#s4-6">4.6</a> · <a href="#s4-7">4.7</a></p>
+<p>La acest nivel, numerele extreme nu mai sunt rapoarte între lucruri care există, ci praguri dincolo de care o teorie încetează să fie valabilă. Fiecare prag se obține combinând constante fundamentale și cerând ca două efecte să devină egale.</p>
+
+<h3 id="s4-1">4.1 — Scara Planck: unde gravitația devine cuantică</h3>
+<p>O particulă de masă m are lungimea de undă Compton redusă \(\hbar/(mc)\) și raza Schwarzschild \(2Gm/c^2\). Prima scade cu masa, a doua crește. Ele devin egale, până la factori numerici, la masa Planck:</p>
+$$m_P = \sqrt{\frac{\hbar c}{G}} \approx 2{,}2\cdot10^{-8}\ \text{kg},\quad \ell_P = \sqrt{\frac{\hbar G}{c^3}} \approx 1{,}6\cdot10^{-35}\ \text{m},\quad t_P = \frac{\ell_P}{c} \approx 5{,}4\cdot10^{-44}\ \text{s},\quad E_P \approx 1{,}2\cdot10^{19}\ \text{GeV}$$
+<p>Un argument euristic spune că, sub \(\ell_P\), un obiect suficient de localizat pentru a fi măsurat și-ar forma propriul orizont. Nici mecanica cuantică fără gravitație, nici relativitatea generală fără cuantizare nu mai sunt valabile acolo. Un detaliu surprinzător: masa Planck nu e mică la scara omului (~22 μg, cam cât un fir de praf mare). Extremă nu e masa, ci concentrarea ei într-o regiune de 10<sup>−35</sup> m. LHC (13,6 TeV) lucrează la energii de ~10<sup>15</sup> ori sub \(E_P\).</p>
+
+<p class="vezi">Vezi și: <a href="../unsolved-problems/ro.html#s1-1">„Probleme nerezolvate ale fizicii”, I.1 — Gravitația cuantică</a>.</p>
+
+<h3 id="s4-2">4.2 — Câmpul Schwinger: unde vidul se rupe</h3>
+<p>Un câmp electric E efectuează asupra unui electron, pe distanța unei lungimi Compton reduse, lucrul mecanic \(eE\cdot\hbar/(m_ec)\). Când acest lucru mecanic devine comparabil cu \(m_ec^2\), un câmp electric constant poate scoate din vid perechi electron–pozitron reale <a class="cit" href="#r23">[23]</a>:</p>
+$$E_S = \frac{m_e^2c^3}{e\hbar} \approx 1{,}3\cdot10^{18}\ \text{V/m},\qquad I_S = \tfrac12\varepsilon_0 c E_S^2 \approx 2\cdot10^{29}\ \text{W/cm}^2$$
+<p>Rata de producere a perechilor e proporțională cu \(\exp(-\pi E_S/E)\): un efect de tunelare, nonperturbativ în α. Nu există deci un prag net: sub \(E_S\) perechile apar, dar extrem de rar. La \(E = E_S/10\), factorul exponențial este deja ~2·10<sup>−14</sup>. Recordul de intensitate laser (1,1·10<sup>23</sup> W/cm²) <a class="cit" href="#r7">[7]</a> este încă de ~2·10<sup>6</sup> ori sub \(I_S\). Experimentul E-144 de la SLAC (1997) <a class="cit" href="#r24">[24]</a> a observat perechi printr-un mecanism înrudit, multifotonic, ciocnind electroni de 46,6 GeV cu un impuls laser: în sistemul de referință al electronului, câmpul laser apare amplificat de aproximativ două ori factorul Lorentz.</p>
+<p>Pe drumul spre \(E_S\) există un prag intermediar, important în fizica atomică: unitatea atomică de câmp, \(e/(4\pi\varepsilon_0 a_0^2) \approx 5{,}1\cdot10^{11}\) V/m, care corespunde unei intensități de ~3,5·10<sup>16</sup> W/cm². Peste acest prag, câmpul laser e comparabil cu câmpul nucleului asupra electronului, iar, la frecvențe înalte, stările legate se descriu convenabil în sistemul de referință care oscilează cu electronul (cadrul Kramers–Henneberger): atomul „îmbrăcat” de laser <a class="cit" href="#r25">[25]</a>.</p>
+
+<h3 id="s4-3">4.3 — Limita Bekenstein: câtă informație încape într-un volum</h3>
+<p>Jacob Bekenstein a arătat (1973–1981) <a class="cit" href="#r26">[26]</a> că entropia unui sistem de rază R și energie E este mărginită, iar o gaură neagră atinge limita. Entropia ei e proporțională cu aria orizontului, nu cu volumul:</p>
+$$S \le \frac{2\pi k_B R E}{\hbar c},\qquad S_{BH} = \frac{k_B\,A}{4\,\ell_P^2}$$
+<p>Cifre: 1 kg de materie într-o sferă de 1 m poate stoca cel mult ~2,6·10<sup>43</sup> biți. Soarele are azi entropia \(S/k_B \sim 10^{58}\), dar o gaură neagră de aceeași masă ar avea ~10<sup>77</sup>. Faptul că informația maximă crește cu aria, nu cu volumul, a dat naștere principiului holografic, una dintre ideile centrale ale fizicii teoretice actuale.</p>
+
+<h3 id="s4-4">4.4 — Limita Landauer: prețul energetic al unui bit</h3>
+<p>Ștergerea unui bit de informație disipă cel puțin (Rolf Landauer, 1961 <a class="cit" href="#r27">[27]</a>)</p>
+$$E_\text{min} = k_B T\ln 2 \approx 2{,}9\cdot10^{-21}\ \text{J}\quad (T = 300\ \text{K})$$
+<p>Limita a fost verificată experimental în 2012 (Bérut și colaboratorii <a class="cit" href="#r28">[28]</a>), cu o bilă coloidală într-o capcană optică dublă. Circuitele logice actuale disipă la fiecare operație cu câteva ordine de mărime mai mult. O limită înrudită, dată de Margolus și Levitin <a class="cit" href="#r29">[29]</a>, mărginește viteza oricărui calcul: cel mult \(2E/(\pi\hbar)\) operații pe secundă. Pentru 1 kg de materie (\(E = mc^2\)) asta înseamnă ~5·10<sup>50</sup> operații pe secundă: „laptopul suprem” al lui Seth Lloyd <a class="cit" href="#r30">[30]</a>. Aceste limite sunt discutate împreună în <a class="cit" href="#r31">[31]</a>.</p>
+
+<h3 id="s4-5">4.5 — Catastrofa vidului: cea mai proastă predicție din fizică</h3>
+<p>Energia vidului, dedusă din accelerarea expansiunii universului, corespunde unei densități \(\rho_\Lambda \approx 6\cdot10^{-27}\) kg/m³. O estimare naivă, care însumează energiile de punct zero ale câmpurilor cuantice până la scara Planck, dă ~\(\rho_P \approx 5\cdot10^{96}\) kg/m³.</p>
+$$\frac{\rho_P}{\rho_\Lambda} \sim 10^{123}$$
+<p>E cel mai mare dezacord dintre teorie și observație din toată fizica, citat adesea, după convenția de calcul, ca „10<sup>120</sup>”. Chiar dacă tăiem suma la scara electroslabă (~100 GeV), dezacordul rămâne de ~10<sup>55</sup>. Nu există încă o explicație acceptată <a class="cit" href="#r32">[32]</a>. Acest număr extrem e, probabil, cel mai clar exemplu pentru ideea centrală a materialului: el nu măsoară ceva din natură, ci măsoară cât de mult nu înțelegem încă.</p>
+
+<p class="vezi">Vezi și: <a href="../unsolved-problems/ro.html#s1-3">„Probleme nerezolvate ale fizicii”, I.3 — Natura energiei întunecate</a>.</p>
+
+<h3 id="s4-6">4.6 — Luminozitatea maximă: c<sup>5</sup>/G</h3>
+<p>Din c și G se poate forma o singură mărime cu dimensiunea unei puteri:</p>
+$$L_{\max} \sim \frac{c^5}{G} \approx 3{,}6\cdot10^{52}\ \text{W}$$
+<p>Expresia nu conține ħ: e o scară clasică, a relativității generale, despre care se presupune că e o limită superioară. Intuitiv, o sursă care ar încerca să radieze mai mult și-ar concentra energia într-o gaură neagră înainte s-o poată emite. Valoarea e de ~10<sup>26</sup> ori luminozitatea Soarelui (3,8·10<sup>26</sup> W). La vârf, fuziunea de găuri negre GW150914, prima detectată prin unde gravitaționale (2015) <a class="cit" href="#r33">[33]</a>, a emis ~3,6·10<sup>49</sup> W, adică aproximativ o miime din c<sup>5</sup>/G. Exploziile de raze gamma, cele mai strălucitoare surse de lumină, rămân cu patru–cinci ordine de mărime sub această limită (Hogan, 2000) <a class="cit" href="#r18">[18]</a>.</p>
+
+<h3 id="s4-7">4.7 — Problema ierarhiei: 10<sup>17</sup></h3>
+<p>Scara electroslabă (~246 GeV, valoarea câmpului Higgs în vid) și scara Planck (1,2·10<sup>19</sup> GeV) diferă cu un factor de ~10<sup>17</sup>. Corecțiile cuantice ar trebui să împingă masa bosonului Higgs (125 GeV) spre cea mai înaltă scară din teorie. Ca ea să rămână mică, parametrii teoriei trebuie să se compenseze reciproc cu o precizie de ~1 la 10<sup>34</sup>, adică pătratul raportului dintre scara Planck și masa bosonului Higgs, într-o estimare simplă. Supersimetria a fost propusă tocmai pentru a explica această compensare, dar LHC nu a găsit până acum particulele prezise. Ca și catastrofa vidului, problema ierarhiei e un număr extrem care măsoară ce nu înțelegem încă.</p>
+
+</details>
+
+<!-- ============ PROBLEME ============ -->
+<details class="lvlsec" id="probleme"><summary><h2>Probleme propuse</h2></summary>
+<p>Problemele urmează aceleași patru niveluri. Încearcă întâi singur, apoi apasă butonul ca să vezi răspunsul. Mai multe probleme de acest tip găsești în <a class="cit" href="#r10">[10]</a><a class="cit" href="#r11">[11]</a><a class="cit" href="#r13">[13]</a>.</p>
+
+<h3>Nivelul 1</h3>
+<ol class="problems">
+  <li>Construiește o riglă logaritmică cu 1 cm pentru fiecare ordin de mărime. Cât de lungă trebuie să fie ca să cuprindă toate lungimile din tabelul de la Nivelul 1? Unde pe riglă se află omul?
+    <div class="answer">~62 cm. Omul (10<sup>0</sup> m) se află la 35 cm de capătul din stânga (lungimea Planck), adică puțin după mijloc.</div></li>
+  <li>De câte ori e mai mare masa Soarelui decât masa electronului? Câte ordine de mărime înseamnă asta?
+    <div class="answer">2·10<sup>30</sup> / 9,1·10<sup>−31</sup> ≈ 2·10<sup>60</sup>, adică 60 de ordine de mărime.</div></li>
+  <li>Câte secunde ai trăit până la 20 de ani?
+    <div class="answer">20 × 3,15·10<sup>7</sup> s ≈ 6,3·10<sup>8</sup> s.</div></li>
+</ol>
+
+<h3>Nivelul 2</h3>
+<ol class="problems" start="4">
+  <li>Estimează numărul de picături de apă din oceanele Pământului (volum ~1,3·10<sup>9</sup> km³; o picătură are ~0,05 mL).
+    <div class="answer">1,3·10<sup>18</sup> m³ / 5·10<sup>−8</sup> m³ ≈ 3·10<sup>25</sup> picături: mai multe decât stele în universul observabil.</div></li>
+  <li>Câți fotoni pe secundă emite un indicator laser roșu de 1 mW (λ = 650 nm)?
+    <div class="answer">Energia unui foton este hc/λ ≈ 3,1·10<sup>−19</sup> J, deci ~3·10<sup>15</sup> fotoni/s.</div></li>
+  <li>Un gram de materie se anihilează cu un gram de antimaterie. Câtă energie se eliberează, în kilotone de TNT (1 kt = 4,2·10<sup>12</sup> J)?
+    <div class="answer">E = 2·10<sup>−3</sup> kg · 9·10<sup>16</sup> m²/s² ≈ 1,8·10<sup>14</sup> J ≈ 43 kt, de aproape trei ori bomba de la Hiroshima.</div></li>
+</ol>
+
+<h3>Nivelul 3</h3>
+<ol class="problems" start="7">
+  <li>Arată că raportul dintre forța electrică și cea gravitațională dintre doi protoni nu depinde de distanță și calculează-l.
+    <div class="answer">Ambele forțe variază ca 1/r², deci r se simplifică: \(e^2/(4\pi\varepsilon_0 G m_p^2) \approx 1{,}2\cdot10^{36}\).</div></li>
+  <li>Într-un ion hidrogenoid cu sarcina nucleului Ze, viteza electronului pe prima orbită Bohr este Zαc. Estimează v/c pentru U<sup>91+</sup> (Z = 92). Este valabilă aici mecanica nerelativistă?
+    <div class="answer">v/c ≈ 92/137 ≈ 0,67. Factorul Lorentz e ~1,35, deci efectele relativiste sunt mari: ecuația Schrödinger nu mai ajunge, e nevoie de ecuația Dirac.</div></li>
+  <li>Calculează numărul Reynolds pentru o picătură de ploaie cu diametrul 2 mm care cade cu 6,5 m/s prin aer (ν ≈ 1,5·10<sup>−5</sup> m²/s). E mai aproape de bacterie sau de balenă?
+    <div class="answer">Re ≈ 6,5 · 2·10<sup>−3</sup> / 1,5·10<sup>−5</sup> ≈ 870 ~ 10<sup>3</sup>. Pe scară logaritmică e mai aproape de balenă, iar inerția domină deja.</div></li>
+</ol>
+
+<h3>Nivelul 4</h3>
+<ol class="problems" start="10">
+  <li>Temperatura Hawking a unei găuri negre este \(T = \hbar c^3/(8\pi G M k_B)\). Calculeaz-o pentru o gaură neagră de o masă solară și compar-o cu temperatura radiației cosmice de fond (2,7 K). Gaura neagră se evaporă azi sau crește?
+    <div class="answer">T ≈ 6·10<sup>−8</sup> K, mult sub 2,7 K. Gaura neagră absoarbe mai multă radiație decât emite, deci crește.</div></li>
+  <li>Ce masă trebuie să aibă o gaură neagră ca să fie în echilibru termic cu radiația cosmică de fond? Compar-o cu masa Lunii (7,3·10<sup>22</sup> kg).
+    <div class="answer">T ∝ 1/M, deci M ≈ 2·10<sup>30</sup> kg · 6·10<sup>−8</sup> / 2,7 ≈ 4,5·10<sup>22</sup> kg: cam 0,6 din masa Lunii, într-un orizont cu raza de ~0,07 mm. Echilibrul e instabil: o gaură puțin mai ușoară e mai caldă și se evaporă tot mai repede.</div></li>
+  <li>Câte ștergeri de biți la limita Landauer se pot face, la 300 K, cu energia de 1 J?
+    <div class="answer">1 J / 2,9·10<sup>−21</sup> J ≈ 3,5·10<sup>20</sup> ștergeri.</div></li>
+</ol>
+
+</details>
+
+<!-- ============ BIBLIOGRAFIE ============ -->
+<details class="lvlsec" id="bibliografie"><summary><h2>Bibliografie</h2></summary>
+<ol class="refs">
+  <li id="r1">P. Morrison, P. Morrison și biroul Charles &amp; Ray Eames, <em>Powers of Ten</em>, Scientific American Library (1982).</li>
+  <li id="r2">S. Grundmann et al., „Zeptosecond birth time delay in molecular photoionization”, <em>Science</em> 370, 339 (2020); <a href="https://www.sciencenews.org/article/photon-journey-molecule-shortest-event-zeptosecond-physics">Science News</a>.</li>
+  <li id="r3">XENON Collaboration, „Observation of two-neutrino double electron capture in <sup>124</sup>Xe with XENON1T”, <em>Nature</em> 568, 532 (2019); PandaX-4T Collaboration, „<a href="https://doi.org/10.1007/JHEP05(2025)119">Measurement of two-neutrino double electron capture half-life of <sup>124</sup>Xe with PandaX-4T</a>”, <em>JHEP</em> 05 (2025) 119.</li>
+  <li id="r4">Science News, „<a href="https://sciencenews.org/article/lowest-temperature-china-space-station">Record-low temperature created on China's space station</a>” (2026); „<a href="https://doi.org/10.1126/science.aea5324">Quantum gases below 10 picokelvin in space</a>”, <em>Science</em> (2026).</li>
+  <li id="r5">C. Deppner et al., „Collective-mode enhanced matter-wave optics”, <em>Phys. Rev. Lett.</em> 127, 100401 (2021) (38 pK, Bremen; recordul anterior).</li>
+  <li id="r6">R. Sahai, L.-Å. Nyman, „The Boomerang Nebula: the coldest region of the universe?”, <em>Astrophys. J.</em> 487, L155 (1997).</li>
+  <li id="r7">J. W. Yoon et al., „Realization of laser intensity over 10<sup>23</sup> W/cm²”, <a href="https://doi.org/10.1364/OPTICA.420520"><em>Optica</em> 8, 630 (2021)</a>.</li>
+  <li id="r8">D. Darling, <em>Ka-boom! The Science of Extremes</em>, Oneworld (2024).</li>
+  <li id="r9">B. Gaensler, <em>Extreme Cosmos</em>, Perigee (2012).</li>
+  <li id="r10">L. Weinstein, J. A. Adam, <em>Guesstimation: Solving the World's Problems on the Back of a Cocktail Napkin</em>, Princeton University Press (2008).</li>
+  <li id="r11">C. Swartz, <em>Back-of-the-Envelope Physics</em>, Johns Hopkins University Press (2003).</li>
+  <li id="r12">S. Kean, <em>Caesar's Last Breath: Decoding the Secrets of the Air Around Us</em>, Little, Brown (2017).</li>
+  <li id="r13">NRICH, Universitatea Cambridge, „<a href="https://nrich.maths.org/6504">Big and Small Numbers in Physics</a>”.</li>
+  <li id="r14">A. S. Eddington, <em>The Philosophy of Physical Science</em>, Cambridge University Press (1939).</li>
+  <li id="r15">E. Abbe, „Beiträge zur Theorie des Mikroskops und der mikroskopischen Wahrnehmung”, <em>Archiv für mikroskopische Anatomie</em> 9, 413 (1873).</li>
+  <li id="r16">J. D. Barrow, <em>The Constants of Nature</em>, Pantheon (2002).</li>
+  <li id="r17">B. J. Carr, M. J. Rees, „The anthropic principle and the structure of the physical world”, <em>Nature</em> 278, 605 (1979).</li>
+  <li id="r18">C. J. Hogan, „Why the universe is just so”, <em>Rev. Mod. Phys.</em> 72, 1149 (2000); <a href="https://ned.ipac.caltech.edu/level5/Hogan/Hogan3_2.html">capitol online în NED, Caltech</a>.</li>
+  <li id="r19">P. A. M. Dirac, „The cosmological constants”, <em>Nature</em> 139, 323 (1937).</li>
+  <li id="r20">R. H. Dicke, „Dirac's cosmology and Mach's principle”, <em>Nature</em> 192, 440 (1961).</li>
+  <li id="r21">S. Ray, U. Mukhopadhyay, S. Ray, A. Bhattacharjee, „Dirac's large number hypothesis: A journey from concept to implication”, <em>Int. J. Mod. Phys. D</em> 28, 1930014 (2019).</li>
+  <li id="r22">E. M. Purcell, „Life at low Reynolds number”, <em>Am. J. Phys.</em> 45, 3 (1977).</li>
+  <li id="r23">J. Schwinger, „On gauge invariance and vacuum polarization”, <em>Phys. Rev.</em> 82, 664 (1951).</li>
+  <li id="r24">D. L. Burke et al., „Positron production in multiphoton light-by-light scattering”, <em>Phys. Rev. Lett.</em> 79, 1626 (1997).</li>
+  <li id="r25">M. Gavrila, „Atomic stabilization in superintense laser fields”, <em>J. Phys. B</em> 35, R147 (2002).</li>
+  <li id="r26">J. D. Bekenstein, „Universal upper bound on the entropy-to-energy ratio for bounded systems”, <em>Phys. Rev. D</em> 23, 287 (1981).</li>
+  <li id="r27">R. Landauer, „Irreversibility and heat generation in the computing process”, <em>IBM J. Res. Dev.</em> 5, 183 (1961).</li>
+  <li id="r28">A. Bérut et al., „Experimental verification of Landauer's principle linking information and thermodynamics”, <em>Nature</em> 483, 187 (2012).</li>
+  <li id="r29">N. Margolus, L. B. Levitin, „The maximum speed of dynamical evolution”, <em>Physica D</em> 120, 188 (1998).</li>
+  <li id="r30">S. Lloyd, „Ultimate physical limits to computation”, <em>Nature</em> 406, 1047 (2000).</li>
+  <li id="r31">E. Bormashenko, „<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11119825/">Landauer bound in the context of minimal physical principles: meaning, experimental verification, controversies and perspectives</a>”, <em>Entropy</em> (2024).</li>
+  <li id="r32">S. Weinberg, „The cosmological constant problem”, <em>Rev. Mod. Phys.</em> 61, 1 (1989).</li>
+  <li id="r33">LIGO Scientific Collaboration și Virgo Collaboration, „Observation of gravitational waves from a binary black hole merger”, <em>Phys. Rev. Lett.</em> 116, 061102 (2016).</li>
+</ol>
+</details>
+
+</main>
+<button id="sus" title="Sus" aria-label="Sus" onclick="scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+// Butonul „sus” apare după ce cobori în pagină
+const sus = document.getElementById('sus');
+window.addEventListener('scroll', () => { sus.style.display = scrollY > 400 ? 'block' : 'none'; });
+
+// Deschide secțiunea la clic pe un link din meniu
+function openHash() {
+  const el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  const d = el.closest('details');
+  if (d) d.open = true;
+  el.scrollIntoView();
+}
+window.addEventListener('hashchange', openHash);
+openHash();
+
+// Butoane pentru răspunsuri
+document.querySelectorAll('.answer').forEach((a, i) => {
+  const b = document.createElement('button');
+  b.className = 'reveal';
+  a.id = 'ans' + i;
+  b.setAttribute('aria-controls', a.id);
+  b.setAttribute('aria-expanded', 'false');
+  const w = a.classList.contains('sol') ? 'rezolvarea' : 'răspunsul';
+  b.textContent = 'Arată ' + w;
+  b.onclick = () => {
+    const open = a.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = (open ? 'Ascunde ' : 'Arată ') + w;
+  };
+  a.before(b);
+});
+
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  a.href = a.getAttribute('href').split('#')[0] + location.hash;
+}));
+
+// Graficul de la 3.6
+const rows = [
+  ['Constanta structurii fine α', -2.14, '≈ 1/137'],
+  ['m_p / m_e', 3.26, '1836'],
+  ['Re balenă / Re bacterie', 12.6, '~4·10¹²'],
+  ['Scara Planck / scara electroslabă', 16.7, '~5·10¹⁶'],
+  ['(c⁵/G) / luminozitatea Soarelui', 26, '~10²⁶'],
+  ['F_e / F_g, doi protoni', 36.1, '~10³⁶'],
+  ['F_e / F_g, electron–proton', 39.4, '~2·10³⁹'],
+  ['Vârsta universului / (r_e/c)', 40.7, '~5·10⁴⁰'],
+  ['√(numărul lui Eddington)', 40, '~10⁴⁰'],
+  ['Nucleoni într-o stea, α_G^(−3/2)', 57.3, '~2·10⁵⁷'],
+  ['Diametrul universului / ℓ_P', 61.7, '~5·10⁶¹'],
+  ['Numărul lui Eddington', 80, '~10⁸⁰'],
+  ['ρ_Planck / ρ_vid (observat)', 123, '~10¹²³']
+];
+const x0 = 330, x1 = 700, lo = -5, hi = 130, y0 = 104, rh = 34;
+const x = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+const y = i => y0 + i * rh;
+const yb = y0 + rows.length * rh - 14;
+const grey = '#dcc78f', blue = '#b8860b';
+let s = `<text x="20" y="30" font-size="16" fill="#2e2206">Cel mai mare număr din acest grafic, 10¹²³, măsoară un dezacord</text>
+<text x="20" y="52" font-size="12" fill="#6b5a2e">Rapoarte adimensionale pe scară logaritmică; lungimea barei este exponentul lui 10</text>
+<rect x="${x(38.6)}" y="${y0 - 26}" width="${x(41.5) - x(38.6)}" height="${yb - y0 + 26}" fill="#f3dfa6"/>
+<text x="${x(40)}" y="${y0 - 30}" text-anchor="middle" font-size="11" fill="#6b5a2e">coincidența Dirac, ~10⁴⁰</text>
+<line x1="${x(0)}" x2="${x(0)}" y1="${y0 - 26}" y2="${yb}" stroke="#c4a55a"/>
+<line x1="${x(lo)}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="#c4a55a"/>`;
+[0, 20, 40, 60, 80, 100, 120].forEach(t => {
+  s += `<text x="${x(t)}" y="${yb + 18}" text-anchor="middle" font-size="12" fill="#6b5a2e">10^${t}</text>`;
+});
+rows.forEach(([name, e, show], i) => {
+  const c = i === rows.length - 1 ? blue : grey;
+  s += `<text x="${x0 - 14}" y="${y(i) + 4}" text-anchor="end" font-size="12" fill="#2e2206">${name}</text>
+  <line x1="${x(0)}" x2="${x(e)}" y1="${y(i)}" y2="${y(i)}" stroke="${c}" stroke-width="3"/>
+  <circle cx="${x(e)}" cy="${y(i)}" r="5" fill="${c}"><title>${name}: ${show}</title></circle>
+  <text x="${x(Math.max(e, 0)) + 10}" y="${y(i) + 4}" font-size="12" fill="${c === blue ? blue : '#6b5a2e'}">${show}</text>`;
+});
+document.getElementById('chart').innerHTML = s;
+</script>
+</body>
+</html>
