@@ -50,15 +50,20 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.notes summary{cursor:pointer;color:var(--sky);font-weight:600}.notes details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style></head><body>
-<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Counting gamma rays: Poisson statistics</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Counting gamma rays: Poisson statistics</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
 <p>A <span class="hl hw">point gamma source</span> of adjustable activity faces a <span class="hl hc">Geiger–Müller detector</span> at a variable distance. The electronic counter records the pulses in successive time windows, the background is measured separately and subtracted, and the <span class="hl hb">histogram of the counts</span> builds up in real time next to the Poisson and Gauss distributions.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="f1"><canvas id="c1"></canvas></div>
-<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Counting gamma rays: Poisson statistics — figure 1 of 3: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Counting gamma rays: Poisson statistics — figure 2 of 3: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 <p class="lg" id="lg"></p>
-<div class="fig" id="f3"><canvas id="c3"></canvas></div>
+<div class="fig" id="f3"><canvas id="c3" role="img" aria-label="Counting gamma rays: Poisson statistics — figure 3 of 3: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 </div>
 <aside>
 <p class="sub">Source</p>
@@ -89,14 +94,15 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
-  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
 let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
 const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
 if(v)show();else{d.append(L[0]+' ');const bs=[];
   for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
     b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
     b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
-    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
       v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
     bs.push(b);d.append(b);}
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
@@ -106,7 +112,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>Model: an isotropic point source of activity A emits yA gamma photons per second (y is the yield: 0.851 photons of 662 keV per decay for <sup>137</sup>Cs, 2 photons of 1.17 and 1.33 MeV for <sup>60</sup>Co). The circular detector window of diameter d at distance r on the axis subtends the fraction Ω/4π = [1 − r/(r<sup>2</sup> + d<sup>2</sup>/4)<sup>1/2</sup>]/2 of all directions (≈ d<sup>2</sup>/16r<sup>2</sup> far away: the inverse-square law), and the Geiger–Müller counter registers a fraction ε (the intrinsic efficiency, of the order of 1 % for gamma rays) of the photons that enter it. The count rate due to the source is R<sub>s</sub> = yAεΩ/4π; the background (cosmic rays, natural radioactivity) adds B. Absorption in air and the size of the source are neglected.</p>
 <p>Statistics: the decays are independent, so the number of pulses in a window Δt follows the Poisson distribution P(k) = λ<sup>k</sup>e<sup>−λ</sup>/k!, with λ = (R<sub>s</sub> + B)Δt (without dead time) and the variance equal to the mean; for large λ it approaches a Gauss distribution with μ = λ and σ = √λ. The histogram of relative frequencies is compared with the Poisson and Gauss distributions computed with the experimental mean; the table gives the mean, the sample variance s<sup>2</sup>, the ratio s<sup>2</sup>/mean (≈ 1 for Poisson statistics) and χ<sup>2</sup> per degree of freedom (≈ 1 for good agreement; bins with fewer than 5 expected events are merged). At small λ the Poisson distribution is asymmetric and the Gauss curve does not describe it; for λ ≳ 20 the two practically coincide. The lower graph shows the counts of the last 150 windows, with the mean and the ±σ band.</p>
 <details><summary>Dead time</summary><p>After each pulse the Geiger–Müller counter is insensitive for a dead time τ (typically 50–300 µs), while the discharge is quenched; photons arriving then are lost. In the non-paralyzable model used here, the measured rate is m = n/(1 + nτ) for a true rate n, and the true rate is recovered as n = m/(1 − mτ); the table gives the expected losses and the processing applies this correction to the gross and background rates before subtracting them. The pulses are simulated one by one: each recorded pulse is followed by τ, then by an exponential waiting time with the true rate. The counts are no longer Poisson distributed: the regular gaps make them less dispersed, with variance/mean → (1 − mτ)<sup>2</sup> (the Fano factor of the renewal process), so at high rates the histogram is narrower than the Poisson and Gauss curves and s<sup>2</sup>/⟨k⟩ drops below 1. Try, for example, 10 MBq at 1–2 cm with τ = 300 µs.</p></details>
-<details><summary>Processing and background</summary><p>The checkbox “source in place” switches between two registers: gross (with the source) and background (without it). Each rate is N/t ± √N/t (Poisson error of the total count). The net rate is n<sub>s</sub> = n<sub>gross</sub> − n<sub>bg</sub>, with the error (N<sub>g</sub>/t<sub>g</sub><sup>2</sup> + N<sub>b</sub>/t<sub>b</sub><sup>2</sup>)<sup>1/2</sup>, and the estimated activity is A = n<sub>s</sub>/(yεΩ/4π). For a fixed total time the error of the net rate is smallest when t<sub>b</sub>/t<sub>g</sub> = (n<sub>bg</sub>/n<sub>gross</sub>)<sup>1/2</sup>. Changing the source, the efficiency or the geometry resets the gross register; changing the background or the window resets both. Simulation: the number of pulses in every time interval is drawn from the Poisson distribution (Knuth’s method for small means, Hörmann’s PTRS for large ones), so the statistics are exact at any time speed; the speed only shortens the waiting.</p></details>
+<details><summary>Processing and background</summary><p>The checkbox “source in place” switches between two registers: gross (with the source) and background (without it). Each rate is N/t ± √(F·N)/t: the Poisson error of the total count, √N, multiplied by √F, where F = (1 − mτ)<sup>2</sup> is the Fano factor due to the dead time (F = 1 without dead time). The net rate is n<sub>s</sub> = n<sub>gross</sub> − n<sub>bg</sub>, with the error (F<sub>g</sub>N<sub>g</sub>/t<sub>g</sub><sup>2</sup> + F<sub>b</sub>N<sub>b</sub>/t<sub>b</sub><sup>2</sup>)<sup>1/2</sup> (before the dead-time correction), and the estimated activity is A = n<sub>s</sub>/(yεΩ/4π). For a fixed total time the error of the net rate is smallest when t<sub>b</sub>/t<sub>g</sub> = (n<sub>bg</sub>/n<sub>gross</sub>)<sup>1/2</sup>. Changing the source, the efficiency or the geometry resets the gross register; changing the background or the window resets both. Simulation: the number of pulses in every time interval is drawn from the Poisson distribution (Knuth’s method for small means, Hörmann’s PTRS for large ones), so the statistics are exact at any time speed; the speed only shortens the waiting.</p></details>
 <section class="extra">
 <h2>Beyond the simulator: gamma radiation in the real world</h2>
 <p>Optional reading: where the energy of gamma photons comes from, how radioactive sources arise, where we use them, and whether we can influence decay.</p>
@@ -181,7 +187,9 @@ function bins(st){                      // histogram bins: width 1, or wider for
 function chi(w,st,b){                   // χ² of the Poisson and Gauss fits, merging bins with fewer than 5 expected counts
   const obs=new Array(b.nb).fill(0);w.forEach(k=>{const i=Math.floor((k-b.lo)/b.w);if(i>=0&&i<b.nb)obs[i]++;});
   const res=[];for(const typ of[0,1]){let c=0,dof=-1-1,acc=0,ao=0;const ex=i=>{let p=0;for(let k=b.lo+i*b.w;k<b.lo+(i+1)*b.w;k++)p+=typ?Math.exp(-((k-st.m)**2)/(2*st.m))/Math.sqrt(2*Math.PI*st.m):pk(k,st.m);return p*st.n;};
-    for(let i=0;i<b.nb;i++){acc+=ex(i);ao+=obs[i];if(acc>=5){c+=(ao-acc)**2/acc;dof++;acc=0;ao=0;}}if(acc>0&&dof>=0){c+=(ao-acc)**2/Math.max(acc,1e-9);}res.push(dof>0?[c,dof]:null);}
+    const gr=[];for(let i=0;i<b.nb;i++){acc+=ex(i);ao+=obs[i];if(acc>=5){gr.push([acc,ao]);acc=0;ao=0;}}
+    if(acc>0||ao>0){if(gr.length){gr[gr.length-1][0]+=acc;gr[gr.length-1][1]+=ao;}else gr.push([acc,ao]);}   // the last incomplete group joins the previous one
+    for(const[e,o]of gr)if(e>0){c+=(o-e)**2/e;dof++;}res.push(dof>0?[c,dof]:null);}
   return res;}
 
 const cs=['f1','f2','f3'].map((id,k)=>({f:$(id),c:$('c'+(k+1)),x:$('c'+(k+1)).getContext('2d'),W:0,H:0}));
@@ -242,9 +250,10 @@ function draw3(){                       // the counts in the last windows
 function table(){
   const r=(n,v,c)=>`<tr${c?` style="color:${c}"`:''}><td${c?` style="color:${c}"`:''}>${n}</td><td>${v}</td></tr>`,pm=(x,e,u)=>u==='s⁻¹'?`${rt(x,4)} ± ${rt(e,2)} ${u}`:`${si(x,u,4)} ± ${si(e,u,2)}`;
   let h=r(T.t[0],dec((100*P.om).toPrecision(3))+' %')+r(T.t[1],rt(P.Rs)+' s⁻¹',CG)+r(T.t[2],rt(P.B)+' s⁻¹',CB);
-  const mt=mrate(),fano=(1-mt*P.tau)**2;h+=r(T.t[13],`${rt(mt)} s⁻¹<br>${T.loss} ${fx(100*(1-mt/Math.max(rate(),1e-300)),2)} %`)+r(T.t[14],fx(fano,4));
+  const mt=mrate(),fano=(1-mt*P.tau)**2;h+=r(T.t[13],`${rt(mt)} s⁻¹<br>${T.loss} ${rate()>0?fx(100*(1-mt/rate()),2)+' %':'—'}`)+r(T.t[14],fx(fano,4));
   const cor=([m,e])=>{const q=1-m*P.tau;return q>0?[m/q,e/(q*q)]:[Infinity,Infinity];};   // dead-time correction n = m/(1 − mτ)
-  const rg0=G.t>0?[G.N/G.t,Math.sqrt(G.N)/G.t]:null,rb0=Bg.t>0?[Bg.N/Bg.t,Math.sqrt(Bg.N)/Bg.t]:null,rg=rg0&&cor(rg0),rb=rb0&&cor(rb0);
+  const ru=R=>{const m=R.N/R.t,F=Math.max(0,1-m*P.tau)**2;return[m,Math.sqrt(F*R.N)/R.t];};   // with dead time the count variance is F·N, F = (1 − mτ)² (Fano factor of the renewal process)
+  const rg0=G.t>0?ru(G):null,rb0=Bg.t>0?ru(Bg):null,rg=rg0&&cor(rg0),rb=rb0&&cor(rb0);
   const cc=(a,b)=>P.tau>0?`<br>${T.corr} ${pm(b[0],b[1],'s⁻¹')}`:'';h+=r(T.t[3],rg?`${G.N} / ${fx(G.t,1)} s<br>${pm(rg0[0],rg0[1],'s⁻¹')}${cc(rg0,rg)}`:'—',CG)+r(T.t[4],rb?`${Bg.N} / ${fx(Bg.t,1)} s<br>${pm(rb0[0],rb0[1],'s⁻¹')}${cc(rb0,rb)}`:'—',CB);
   if(rg&&rb){const ns=rg[0]-rb[0],es=Math.hypot(rg[1],rb[1]),k=P.y*P.ef*P.om;h+=r(T.t[5],pm(ns,es,'s⁻¹'),CN)+r(T.t[6],`${pm(ns/k,es/k,'Bq')}<br>(${T.set} ${si(P.A,'Bq')})`,CN);}
   const st=stats((P.on?G:Bg).w);
@@ -271,8 +280,8 @@ $('on').onchange=()=>{dirty=true;full=true;};
 requestAnimationFrame(loop);
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

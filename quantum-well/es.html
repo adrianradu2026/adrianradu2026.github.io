@@ -49,12 +49,17 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .m3 label{font-size:12px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}.fig{height:420px}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style></head><body>
-<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Estados ligados de un pozo cuántico modelado a mano</h1>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Estados ligados de un pozo cuántico modelado a mano</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
 <p>Elige un <span class="hl hw">pozo cuántico</span>, fija la anchura, la masa efectiva y las dos barreras, y arrastra la cadena de cuentas hacia arriba o hacia abajo para dar forma al fondo del pozo. Los <span class="hl hc">estados ligados</span> se recalculan por diferencias finitas en cada movimiento: cada nivel se dibuja a su energía junto con su función de onda, y la tabla da los <span class="hl hb">elementos de matriz</span> de las transiciones de cada nivel excitado al nivel fundamental.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="fig"><canvas id="cv"></canvas></div>
+<div class="fig" id="fig"><canvas id="cv" role="img" aria-label="Estados ligados de un pozo cuántico modelado a mano — figura 1 de 1: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
 <p class="cap">Líneas discontinuas: los niveles de energía E<sub>n</sub>; curvas: las funciones de onda normalizadas ψ<sub>n</sub>(x) (o |ψ<sub>n</sub>|<sup>2</sup>), a una escala común, con su cero en E<sub>n</sub>. Arrastra dentro del pozo para modelarlo.</p>
 </div>
 <aside>
@@ -86,14 +91,15 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
-  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
 let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
 const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
 if(v)show();else{d.append(L[0]+' ');const bs=[];
   for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
     b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
     b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
-    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
       v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
     bs.push(b);d.append(b);}
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
@@ -127,7 +133,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 {
-const T={"dec": ",", "xl": "x (nm)", "yl": "V, E (meV)", "subj": "Comentarios: pozo cuántico", "com": "Comentarios", "pre": ["Rectangular", "Parabólico", "Triangular", "Semiparabólico", "Semitriangular", "Rampa (trapezoidal)", "Escalón rectangular", "Escalón parabólico", "Escalón triangular", "Parabólico invertido", "Triangular invertido", "Aleatorio"], "sum": "Σ f<sub>1n</sub> sobre los estados ligados: <b>#1</b> (regla de suma: 1 con todos los estados).", "w3": "Por encima de V = 337 meV (x &gt; 0,45) el AlGaAs pasa a tener banda prohibida indirecta y la relación m*(V) deja de ser válida; se extrapola linealmente.", "w4": "Algunos niveles son prácticamente degenerados (pozos separados por una barrera gruesa): el desdoblamiento por efecto túnel queda por debajo de la precisión numérica y cada uno de esos estados está localizado en un solo pozo.", "w0": "No hay ningún estado ligado: sube las barreras o ensancha el pozo.", "w1": "Hay #1 estados ligados; solo se muestran los 12 más bajos.", "w2": "Al menos un estado llega a los extremos del dominio: su energía depende del grosor de las barreras y de las condiciones en los extremos."};
+const T={"dec": ",", "xl": "x (nm)", "yl": "V, E (meV)", "subj": "Comentarios: pozo cuántico", "com": "Comentarios", "pre": ["Rectangular", "Parabólico", "Triangular", "Semiparabólico", "Semitriangular", "Rampa (trapezoidal)", "Escalón rectangular", "Escalón parabólico", "Escalón triangular", "Parabólico invertido", "Triangular invertido", "Aleatorio"], "sum": "Σ f<sub>1n</sub> sobre los estados ligados: <b>#1</b> (regla de suma: 1 con todos los estados, exacta solo para masa efectiva constante; con una masa dependiente de la posición aparecen desviaciones).", "w3": "Por encima de V = 337 meV (x &gt; 0,45) el AlGaAs pasa a tener banda prohibida indirecta y la relación m*(V) deja de ser válida; se extrapola linealmente.", "w4": "Algunos niveles son prácticamente degenerados (pozos separados por una barrera gruesa): el desdoblamiento por efecto túnel queda por debajo de la precisión numérica y cada uno de esos estados está localizado en un solo pozo.", "w0": "No hay ningún estado ligado: sube las barreras o ensancha el pozo.", "w1": "Hay #1 estados ligados; solo se muestran los 12 más bajos.", "w2": "Al menos un estado llega a los extremos del dominio: su energía depende del grosor de las barreras y de las condiciones en los extremos."};
 const $=id=>document.getElementById(id),A0=38.09982,NB=81,NMAX=12;let NG;   // ħ²/(2m0) in meV·nm²
 const dec=s=>s.replace('.',T.dec).replace('-','−');
 const COL=n=>`hsl(${(180+38*n)%360},90%,68%)`;
@@ -231,8 +237,8 @@ $('mm').onchange=()=>{['mL','ms','mR'].forEach(id=>$(id).disabled=+$('mm').value
 $('mm').onchange();load();requestAnimationFrame(loop);   // also after the browser restores the form state
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

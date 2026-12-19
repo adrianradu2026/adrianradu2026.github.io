@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermodynamic Cycles: Carnot, Otto, Diesel, Stirling, Rankine</title>
+<meta name="description" content="Interactive app: the Carnot, Otto, Diesel and Stirling cycles for an ideal or van der Waals gas and the Rankine steam cycle, in the p–V and T–S diagrams, with the heats, the work and the efficiency compared with the Carnot limit.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/thermo-cycles/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/thermo-cycles/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/thermo-cycles/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/thermo-cycles/">
+<link rel="canonical" href="https://adrianradu.com/thermo-cycles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thermodynamic Cycles: Carnot, Otto, Diesel, Stirling, Rankine">
+<meta property="og:description" content="Interactive app: the Carnot, Otto, Diesel and Stirling cycles for an ideal or van der Waals gas and the Rankine steam cycle, in the p–V and T–S diagrams, with the heats, the work and the efficiency compared with the Carnot limit.">
+<meta property="og:url" content="https://adrianradu.com/thermo-cycles/">
+<meta property="og:image" content="https://adrianradu.com/thermo-cycles/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/index.html#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Thermodynamic Cycles</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A heat engine takes heat from a hot source, gives part of it to a cold source and turns the difference into <span class="hl hw">work</span>: the area of the cycle in the p–V diagram. No cycle can beat the <span class="hl hc">Carnot efficiency</span>, and the <span class="hl hb">T–S</span> diagram shows why.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Thermodynamic Cycles — figure 1 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Thermodynamic Cycles — figure 2 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenario 1. The Carnot efficiency does not depend on the substance</h3><ol><li>Carnot cycle, T<sub>min</sub> = 300 K, T<sub>max</sub> = 1500 K, logarithmic scales.</li><li>Change the gas (helium, air, CO₂), then the model (ideal, van der Waals) and the maximum molar volume.</li></ol>
+<p><b>What you see:</b> the shape of the cycle, the heats and the work change, but the efficiency stays 1 − T<sub>min</sub>/T<sub>max</sub> = 80 %. In the T–S diagram the Carnot cycle is always a rectangle.</p>
+<h3>Scenario 2. Otto and Diesel</h3><ol><li>Otto cycle, air, ideal gas, T<sub>max</sub> = 1800 K. Raise the compression ratio from 6 to 12.</li><li>Switch to Diesel with the same ratio, then raise it to 18–20.</li></ol>
+<p><b>What you see:</b> the Otto efficiency depends only on r and γ. At the same r, Diesel is less efficient than Otto, but a Diesel engine can work at much higher ratios because only air is compressed. Both stay below the Carnot efficiency between the same extreme temperatures: the heat is not received at the maximum temperature.</p>
+<h3>Scenario 3. The Stirling regenerator</h3><ol><li>Stirling cycle with an ideal regenerator: compare the efficiency with Carnot’s.</li><li>Untick the regenerator.</li></ol>
+<p><b>What you see:</b> with a regenerator, the heat given up in the isochoric cooling is returned to the gas in the isochoric heating, and the efficiency is Carnot’s. Without it, the same heat must come from the hot source and the efficiency drops a lot.</p>
+<h3>Scenario 4. The real gas</h3><ol><li>Otto cycle, CO₂, maximum molar volume 1 L/mol, r = 15, tick the comparison with the other model.</li><li>Switch between ideal gas and van der Waals.</li></ol>
+<p><b>What you see:</b> at high densities the pressures of the two models differ a lot (the covolume raises them, the attraction lowers them), and the efficiency departs from the ideal-gas formula.</p>
+<h3>Scenario 5. The Rankine cycle</h3><ol><li>Rankine cycle, 8 MPa, condenser at 40 °C. Lower the superheat to the minimum, then raise it to 500–600 °C.</li><li>Change the boiler pressure and the condenser temperature.</li><li>Choose a turbine efficiency of 80 %.</li></ol>
+<p><b>What you see:</b> superheating raises the mean temperature at which heat is received (hence the efficiency) and dries the steam leaving the turbine; a colder condenser increases the efficiency; the pump work is negligible compared with the turbine work, the great advantage of cycles with a phase change.</p></div>
+</div>
+<aside>
+<div><label for="cy">Cycle</label><select id="cy"><option value="ca">Carnot</option><option value="ot" selected>Otto (petrol engine)</option><option value="di">Diesel</option><option value="st">Stirling</option><option value="rk">Rankine (steam)</option></select></div><div id="wg"><div class="row"><div><label for="ga">Gas (1 mol)</label><select id="ga"><option value="he">helium</option><option value="n2" selected>air (N₂)</option><option value="co">CO₂</option></select></div><div><label for="mo">Model</label><select id="mo"><option value="i" selected>ideal gas</option><option value="w">van der Waals</option></select></div></div><div><label for="v0">Maximum molar volume</label><select id="v0"><option value="25" selected>25 L/mol (≈ 1 bar at 300 K)</option><option value="2.5">2.5 L/mol (≈ 10 bar)</option><option value="1">1 L/mol (dense gas)</option></select></div><div><label for="tl">Minimum temperature: <b id="tlv"></b></label><input id="tl" type="range" min="250" max="450" step="10" value="300"></div><div><label for="th">Maximum temperature: <b id="thv"></b></label><input id="th" type="range" min="500" max="2500" step="50" value="1800"></div><div><label for="rr">Volume ratio r: <b id="rrv"></b></label><input id="rr" type="range" min="2" max="20" step="0.5" value="8"></div><div id="wrg"><label class="ck"><input type="checkbox" id="rg" checked><span>ideal regenerator</span></label></div><label class="ck"><input type="checkbox" id="cmp"><span>also show the other model (dashed line)</span></label><label class="ck"><input type="checkbox" id="lg"><span>logarithmic scales in p–V</span></label></div><div id="wr"><div><label for="pb">Boiler pressure: <b id="pbv"></b></label><input id="pb" type="range" min="0.5" max="15" step="0.5" value="8"></div><div><label for="tc">Condenser temperature: <b id="tcv"></b></label><input id="tc" type="range" min="25" max="100" step="5" value="40"></div><div><label for="ts">Superheat up to: <b id="tsv"></b></label><input id="ts" type="range" min="100" max="600" step="10" value="500"></div><div><label for="et">Isentropic efficiency of the turbine</label><select id="et"><option value="1" selected>100 %</option><option value="0.9">90 %</option><option value="0.8">80 %</option></select></div></div><p class="cap" id="hi"></p><p class="st" id="st" style="color:#ff5c8a;font-size:14px;margin:0"></p><button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>The model: for the gas cycles, one mole of gas with a constant molar heat C<sub>V</sub> (3R/2 for helium, 5R/2 for air, 7R/2 for CO₂) goes quasi-statically through the processes of the cycle. The states have pressure p = RT/(V − b) − a/V² and entropy S = C<sub>V</sub> ln T + R ln(V − b) + const; for the ideal gas a = b = 0. The heat and work of each process are obtained numerically, Q = ∫T dS and W = ∫p dV, along the path drawn, so the same formulas serve both models.</p>
+<details><summary>The p–V and T–S diagrams</summary><p>In the p–V diagram the area under a curve is the work of the process, and the area enclosed by the cycle, traversed clockwise, is the useful work. In the T–S diagram the area under a curve is the heat exchanged, and the area of the cycle is the net heat, equal to the work (first law). Isotherms are horizontal and reversible adiabats vertical: the Carnot cycle becomes a rectangle, and its efficiency, 1 − T<sub>min</sub>/T<sub>max</sub>, is read as a ratio of areas. Any other cycle between the same extreme temperatures fills only part of this rectangle: it receives heat also at temperatures below T<sub>max</sub> and rejects heat also at temperatures above T<sub>min</sub>.</p></details>
+<details><summary>The gas cycles</summary><p><b>Otto.</b> The ideal-gas efficiency is η = 1 − r<sup>1−γ</sup>, with r the compression ratio and γ = C<sub>p</sub>/C<sub>V</sub>: it does not depend on the heat supplied. Petrol engines are limited to r ≈ 8–12 by the self-ignition of the mixture.</p><p><b>Diesel.</b> Isobaric combustion gives η = 1 − r<sup>1−γ</sup>(r<sub>c</sub><sup>γ</sup> − 1)/(γ(r<sub>c</sub> − 1)), with r<sub>c</sub> = V₃/V₂ the cut-off ratio; at the same r it is below Otto, but r can reach 14–22.</p><p><b>Stirling.</b> The heats exchanged on the two isochores are equal and opposite; an ideal regenerator transfers them internally, and the efficiency becomes Carnot’s.</p></details>
+<details><summary>The van der Waals gas</summary><p>The covolume b accounts for the volume of the molecules themselves, and the term a/V² for the attraction between them. The internal energy becomes U = C<sub>V</sub>T − a/V and the adiabat T(V − b)<sup>R/C<sub>V</sub></sup> = const. For Otto this gives η = 1 − ((V₂ − b)/(V₁ − b))<sup>R/C<sub>V</sub></sup>, slightly different from the ideal-gas formula; the Carnot efficiency stays exactly the same, as the second law requires.</p></details>
+<details><summary>The Rankine cycle</summary><p>Water is compressed as a liquid by a pump, heated, evaporated and possibly superheated in the boiler at constant pressure, expanded in the turbine and condensed. The efficiency is η = (w<sub>t</sub> − w<sub>p</sub>)/q<sub>in</sub>, from the enthalpies of the states. If the expansion ends in the two-phase region, the quality x (the mass fraction of vapour) must stay above about 0.88, otherwise droplets erode the turbine blades: that is why steam is superheated. A real turbine has an isentropic efficiency below 100 %: entropy increases in the expansion.</p><p>The properties of water are computed with simple correlations: the saturation pressure from the IAPWS formula, the latent heat from Watson’s correlation, the vapour volume from the Clapeyron equation, superheated steam with a constant specific heat at the given pressure. Compared with the standard IAPWS-IF97 formulation, the enthalpies and entropies of saturated steam usually differ by at most 1–2.5 %, and the cycle efficiency by less than half a percentage point; close to the critical point (above about 360 °C) the deviations grow to a few percent.</p></details>
+<p>Simplifications: quasi-static processes, no friction and no heat losses; constant molar heats; in the Otto and Diesel cycles combustion is replaced by heating from outside and the exhaust by cooling at constant volume; for water, approximate correlations.</p>
+<section class="extra">
+<h2>Beyond the simulator: thermodynamic cycles in the real world</h2>
+<p>Optional reading: how close real machines come to the limits in the app, where the losses come from, and how reversed cycles work.</p>
+<details><summary>From Carnot to real engines</summary>
+<p><b>A small print run and a big idea.</b> Sadi Carnot, a French military engineer, published “Reflections on the Motive Power of Fire” in 1824, a book that went almost unnoticed. He understood that a heat engine produces work only if there is a temperature difference and that the maximum efficiency depends only on the two temperatures, not on the working substance. Carnot died of cholera in 1832, aged 36; his ideas were rediscovered by Clapeyron, then by Kelvin and Clausius, who built the second law on them.</p>
+<p><b>What real engines achieve.</b> A car petrol engine reaches an efficiency of 35–40 % at its optimal load, but much less in city traffic, because it often works at low load. Large, slow marine diesel engines exceed 50 %. Real cycles lose relative to ideal ones through friction, heat losses through the walls, combustion that is not instantaneous, and exhaust gases that are still hot. The highest efficiency for electricity generation is achieved by combined-cycle plants, in which the hot gases leaving a gas turbine raise steam for a steam turbine. The record recognised by Guinness World Records is 64.18 %, achieved in 2024 at the Keadby 2 plant in the United Kingdom.</p>
+</details>
+<details><summary>Why nuclear plants have lower efficiencies</summary>
+<p><b>Steam temperature matters.</b> A nuclear plant works on the Rankine cycle in the app, but its steam is cooler than in a modern coal plant, because the water in the reactor cannot be heated indefinitely without compromising pressure and safety. At Cernavodă (nuclear power plant in Romania), the steam is at about 260 °C and the efficiency is roughly one third: a thermal power of 2 062 MW yields around 700 MW of electricity. A modern coal plant, with supercritical steam above 600 °C, reaches 45 %.</p>
+<p><b>“Lost” heat is not necessarily lost.</b> The two thirds rejected at the condenser must be released to the environment, into the Danube at Cernavodă. They can nevertheless be partly used: the plant also heats the town of Cernavodă. Cogeneration, the simultaneous production of electricity and useful heat, raises the overall fuel utilisation to 80–90 %, even if the electrical efficiency drops slightly. The second law does not forbid using low-temperature heat; it only says that heat cannot be converted entirely into work.</p>
+</details>
+<details><summary>Reversed cycles: the refrigerator and the heat pump</summary>
+<p><b>The same cycle, run backwards.</b> If a cycle is traversed anticlockwise on the p–V diagram, it consumes work and moves heat from the cold reservoir to the hot one. A refrigerator extracts heat from its interior; a heat pump extracts heat from the outdoor air or the ground and delivers it into the house. Most use a cycle with evaporation and condensation, close to a reversed Rankine cycle.</p>
+<p><b>More than 100 %?</b> The performance of a heat pump is measured by its coefficient of performance, COP = heat delivered / work consumed, which for a reversed Carnot cycle is T<sub>hot</sub>/(T<sub>hot</sub> − T<sub>cold</sub>). For 35 °C in the radiators and 0 °C outside, the theoretical limit is almost 9; real heat pumps reach 3–5. One kilowatt-hour of electricity thus brings 3–5 kWh of heat into the house, with no contradiction of energy conservation: the difference is heat taken from the outdoors. As it gets colder outside, the temperature difference grows and the COP falls, which is why heat pumps are most efficient with underfloor heating, at low temperatures.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: thermodynamic cycles", "ops": ["Operating instructions", "Hide the instructions"], "lin": "heat in", "lout": "heat out", "lad": "adiabat", "lreg": "regenerator", "lcmp": "other model", "errb": "The minimum volume would be below the molecules’ own volume (b): reduce r or increase the volume.", "wtm": "The maximum temperature was adjusted to # K so that the cycle can close.", "wvdw": "Warning: some states of the cycle computed with the van der Waals model are not stable equilibrium states of the gas: the pressure comes out negative, the gas is mechanically unstable (∂p/∂V > 0), or the state lies in the liquid–vapour coexistence region given by the Maxwell construction. The efficiency shown has no physical meaning for this cycle; increase the volume or the minimum temperature.", "nos": "none (saturated steam)", "qin": "Heat received", "qout": "Heat rejected", "qreg": "Regenerator heat", "wn": "Work per cycle", "etf": "η from the ideal-gas formula", "etc": "Carnot limit 1 − T<sub>min</sub>/T<sub>max</sub>", "rc": "Cut-off ratio V₃/V₂", "etb": "η with the other model", "r1": "saturated liquid", "r2": "after the pump", "r3": "turbine inlet", "r4": "turbine outlet", "tsb": "Boiling temperature in the boiler", "x4": "Steam quality at the outlet", "sup": "superheated steam", "wt": "Turbine work", "wp": "Pump work", "tm": "Mean temperature of heat addition", "h_ca": "Two isotherms and two adiabats; r is the volume ratio on the hot isotherm. The yellow dot goes round the cycle.", "h_ot": "Adiabatic compression (1→2), combustion at constant volume (2→3), adiabatic expansion (3→4), exhaust at constant volume (4→1). r is the compression ratio.", "h_di": "As in Otto, but the combustion (2→3) takes place at constant pressure while the piston moves down.", "h_st": "Two isotherms and two isochores; the regenerator stores the heat of the isochores from one step to the next.", "h_rk": "Pump (1→2), boiler: heating, boiling and superheating (2→3), turbine (3→4), condenser (4→1). The thin curve is the saturation curve of water."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Thermodynamic cycles: Carnot, Otto, Diesel, Stirling for 1 mol of ideal or van der Waals gas (paths integrated numerically), Rankine for water/steam.
+const R=8.314462,N=60,F12='12px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CD='#e8f5f1';
+const GAS={he:{cv:1.5,a:0.00346,b:2.38e-5},n2:{cv:2.5,a:0.137,b:3.87e-5},co:{cv:3.5,a:0.3658,b:4.29e-5}};
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#bfe3da';cx.font=F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+const cfg=()=>({cy:$('cy').value,ga:$('ga').value,mo:$('mo').value,v0:+$('v0').value,tl:+$('tl').value,th:+$('th').value,r:+$('rr').value,rg:$('rg').checked,cmp:$('cmp').checked,lg:$('lg').checked,
+  pb:+$('pb').value,tc:+$('tc').value,ts:+$('ts').value,et:+$('et').value});
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+// ---------- gas: state functions and processes; a point is [T, V, p, S] ----------
+const P=(m,T,V)=>R*T/(V-m.b)-m.a/(V*V),S=(m,T,V)=>m.cv*Math.log(T/300)+R*Math.log((V-m.b)/1e-3),gv=(m,a,b,i)=>m.b+(a-m.b)*Math.pow((b-m.b)/(a-m.b),i/N);
+function isoT(m,T,Va,Vb){const o=[];for(let i=0;i<=N;i++)o.push([T,gv(m,Va,Vb,i)]);return o;}
+function adV(m,T0,Va,Vb){const o=[];for(let i=0;i<=N;i++){const V=gv(m,Va,Vb,i);o.push([T0*Math.pow((Va-m.b)/(V-m.b),R/m.cv),V]);}return o;}
+function isoV(m,V,Ta,Tb){const o=[];for(let i=0;i<=N;i++)o.push([Ta+(Tb-Ta)*i/N,V]);return o;}
+function isoP(m,Ta,Va,Tb){const p=P(m,Ta,Va),o=[];let V=Va;for(let i=0;i<=N;i++){const T=Ta+(Tb-Ta)*i/N;
+  for(let k=0;k<50;k++){const f=P(m,T,V)-p,d=-R*T/((V-m.b)**2)+2*m.a/V**3;let Vn=V-f/d;if(Vn<=m.b)Vn=(V+m.b)/2;const e=Math.abs(Vn-V);V=Vn;if(e<1e-15)break;}o.push([T,V]);}return o;}
+// van der Waals validity: coexistence volumes from the Maxwell equal-area construction, spinodal, p > 0
+const SATC={};
+function sat(m,T){if(!m.a)return null;const b=m.b,Tc=8*m.a/(27*R*b);if(T>=Tc)return null;const key=T.toFixed(6);if(key in SATC)return SATC[key];
+  const bis=(f,lo,hi)=>{const s=f(lo)>0;for(let i=0;i<80;i++){const c=(lo+hi)/2;(f(c)>0)===s?lo=c:hi=c;}return(lo+hi)/2;},dp=V=>-R*T/((V-b)**2)+2*m.a/V**3;
+  const s1=bis(dp,b*(1+1e-9),3*b),s2=bis(dp,3*b,1e3),pl=Math.max(P(m,T,s1),1e-3),ph=P(m,T,s2);
+  if(!(ph>pl))return SATC[key]=null;
+  const roots=ps=>[bis(V=>P(m,T,V)-ps,b*(1+1e-12),s1),bis(V=>P(m,T,V)-ps,s2,b+2*R*T/ps)],
+    area=ps=>{const[l,g]=roots(ps);return R*T*Math.log((g-b)/(l-b))+m.a*(1/g-1/l)-ps*(g-l);};
+  return SATC[key]=roots(bis(area,pl,ph));}
+function invalid(m,pts){for(const q of pts){const T=q[0],V=q[1],p=q[2];if(!(p>0))return true;if(-R*T/((V-m.b)**2)+2*m.a/V**3>=0)return true;
+  const s=sat(m,T);if(s&&V>s[0]*(1+1e-6)&&V<s[1]*(1-1e-6))return true;}return false;}
+function cycle(c,ideal){const g=GAS[c.ga],m={cv:g.cv*R,a:ideal?0:g.a,b:ideal?0:g.b},V0=c.v0*1e-3,Tl=c.tl,r=c.r,k=m.cv/R;let Th=c.th,sg,warn='',reg=false,rc=0,etaF;
+  if(c.cy==='ca'){const V2=m.b+(V0-m.b)*Math.pow(Tl/Th,k),V1=m.b+(V2-m.b)/r,V4=m.b+(V1-m.b)*Math.pow(Th/Tl,k);sg=[isoT(m,Th,V1,V2),adV(m,Th,V2,V0),isoT(m,Tl,V0,V4),adV(m,Tl,V4,V1)];etaF=1-Tl/Th;}
+  else{const V2=V0/r;if(V2<=1.1*m.b)return{err:true};
+    if(c.cy==='st'){sg=[isoT(m,Th,V2,V0),isoV(m,V0,Th,Tl),isoT(m,Tl,V0,V2),isoV(m,V2,Tl,Th)];reg=c.rg;etaF=reg?1-Tl/Th:R*Math.log(r)*(Th-Tl)/(R*Th*Math.log(r)+m.cv*(Th-Tl));}
+    else{const a=adV(m,Tl,V0,V2),T2=a[N][0];if(Th<T2+50){Th=T2+50;warn='tm';}
+      if(c.cy==='ot'){const e=adV(m,Th,V2,V0);sg=[a,isoV(m,V2,T2,Th),e,isoV(m,V0,e[N][0],Tl)];etaF=1-Math.pow(r,-R/m.cv);}
+      else{let h=isoP(m,T2,V2,Th),it=0;while(h[N][1]>0.9*V0&&it++<80){Th=T2+(Th-T2)*0.9;h=isoP(m,T2,V2,Th);warn='tm';}const V3=h[N][1],e=adV(m,Th,V3,V0);sg=[a,h,e,isoV(m,V0,e[N][0],Tl)];rc=V3/V2;const ga=1+R/m.cv;etaF=1-Math.pow(r,1-ga)*(Math.pow(rc,ga)-1)/(ga*(rc-1));}}}
+  let Qin=0,Qout=0,W=0,Qreg=0,Tmax=0,Tmin=1e9;const segs=sg.map((pts,i)=>{pts.forEach(q=>{q[2]=P(m,q[0],q[1]);q[3]=S(m,q[0],q[1]);Tmax=Math.max(Tmax,q[0]);Tmin=Math.min(Tmin,q[0]);});let Q=0,w=0;
+    for(let j=1;j<pts.length;j++){const Ta=pts[j-1][0],Tb=pts[j][0],Tm=Math.abs(Tb-Ta)<1e-9?Ta:(Tb-Ta)/Math.log(Tb/Ta);Q+=Tm*(pts[j][3]-pts[j-1][3]);w+=(pts[j][2]+pts[j-1][2])/2*(pts[j][1]-pts[j-1][1]);}W+=Q;const rgs=reg&&i%2===1;   // net work = net heat (first law); logarithmic-mean T makes Q exact on isochores
+    if(rgs)Qreg=Math.abs(Q);else if(Q>0)Qin+=Q;else Qout+=Q;return{pts,Q,W:w,col:rgs?CG:Q>1e-6?CP:Q<-1e-6?CS:CD};});
+  return{segs,Qin,Qout,W,Qreg,reg,eta:W/Qin,etaF,etaC:1-Tmin/Tmax,warn,Th,rc,inv:m.a>0&&segs.some(s=>invalid(m,s.pts))};}
+// ---------- water / steam (approximate correlations); a point is [T, v, p, s], per kg, p in MPa ----------
+const TCW=647.096,PCW=22.064;
+function psat(T){const t=1-T/TCW;return PCW*Math.exp(TCW/T*(-7.85951783*t+1.84408259*t**1.5-11.7866497*t**3+22.6807411*t**3.5-15.9618719*t**4+1.80122502*t**7.5));}
+function tsat(p){let a=273.16,b=TCW;for(let i=0;i<60;i++){const m=(a+b)/2;psat(m)<p?a=m:b=m;}return a;}
+const hfg=T=>2257*Math.pow(Math.max(0,(TCW-T)/(TCW-373.15)),0.38),cl=T=>4.19+1.16*((T-273.15)/300)**3,hf=T=>{const t=T-273.15;return 4.19*t+87*(t/300)**4;};
+function sf(T){const n=20,h=(T-273.15)/n;let s=0;for(let i=0;i<=n;i++){const x=273.15+i*h;s+=(i===0||i===n?1:i%2?4:2)*cl(x)/x;}return s*h/3;}
+const hg=T=>hf(T)+hfg(T),sgs=T=>sf(T)+hfg(T)/T,vf=T=>1e-3*(1+4.5e-6*(T-273.15)**2),vg=T=>vf(T)+hfg(T)/(T*(psat(T+0.05)-psat(T-0.05))*1e4);
+function rankine(c){const Tc=c.tc+273.15,pb=c.pb,Tb=tsat(pb),pc=psat(Tc),T3=Math.max(Tb,c.ts+273.15),cpb=2+0.145*pb,cpc=2+0.145*pc,h1=hf(Tc),s1=sf(Tc),vfc=vf(Tc),vgc=vg(Tc),wp=vfc*(pb-pc)*1000,h2=h1+wp,
+    sgb=sgs(Tb),vgb=vg(Tb),h3=hg(Tb)+cpb*(T3-Tb),s3=sgb+cpb*Math.log(T3/Tb),v3=vgb*T3/Tb,sgc=sgs(Tc),hgc=hg(Tc),L=hfg(Tc);
+  const h4s=s3<=sgc?h1+(s3-s1)*Tc:hgc+cpc*Tc*(Math.exp((s3-sgc)/cpc)-1),h4=h3-c.et*(h3-h4s);let x4,T4,s4,v4;
+  if(h4<=hgc){x4=(h4-h1)/L;T4=Tc;s4=s1+x4*L/Tc;v4=vfc+x4*(vgc-vfc);}else{x4=1.01;T4=Tc+(h4-hgc)/cpc;s4=sgc+cpc*Math.log(T4/Tc);v4=vgc*T4/Tc;}
+  const A=[[Tc,vfc,pc,s1],[Tc,vfc,pb,s1]],B=[],E=[],D=[[T4,v4,pc,s4]];
+  for(let i=0;i<=30;i++){const T=Tc+(Tb-Tc)*i/30;B.push([T,vf(T),pb,sf(T)]);}const sfb=sf(Tb),vfb=vf(Tb),Lb=hfg(Tb);for(let i=1;i<=10;i++)B.push([Tb,vfb+i/10*(vgb-vfb),pb,sfb+i/10*Lb/Tb]);
+  if(T3>Tb+0.01)for(let i=1;i<=15;i++){const T=Tb+(T3-Tb)*i/15;B.push([T,vgb*T/Tb,pb,sgb+cpb*Math.log(T/Tb)]);}
+  for(let i=0;i<=20;i++){const f=i/20;E.push([T3*Math.pow(T4/T3,f),v3*Math.pow(v4/v3,f),pb*Math.pow(pc/pb,f),s3+(s4-s3)*f]);}
+  if(T4>Tc)for(let i=1;i<=10;i++){const T=T4+(Tc-T4)*i/10;D.push([T,vgc*T/Tc,pc,sgc+cpc*Math.log(T/Tc)]);}const xs=Math.min(1,x4);for(let i=1;i<=10;i++){const x=xs*(1-i/10);D.push([Tc,vfc+x*(vgc-vfc),pc,s1+x*L/Tc]);}
+  const wt=h3-h4,qin=h3-h2;return{segs:[{pts:A,col:CD},{pts:B,col:CP},{pts:E,col:CD},{pts:D,col:CS}],st:[[Tc,pc,h1,s1],[Tc,pb,h2,s1],[T3,pb,h3,s3],[T4,pc,h4,s4]],Tb,x4,wt,wp,qin,qout:h4-h1,eta:(wt-wp)/qin,etaC:1-Tc/T3,Tm:qin/(s3-s1)};}
+const DOME=(()=>{const f=[],g=[];for(let T=273.16;T<TCW;T+=T>630?1:5){const p=psat(T);f.push([T,vf(T),p,sf(T)]);g.push([T,vg(T),p,sgs(T)]);}return f.concat(g.reverse());})();
+// ---------- drawing ----------
+let CUR=null,ph=0;
+function calc(){const c=cfg();if(c.cy==='rk')CUR={rk:true,A:rankine(c)};else{const A=cycle(c,c.mo==='i');CUR={A,B:c.cmp&&!A.err?cycle(c,c.mo!=='i'):null};if(CUR.B&&CUR.B.err)CUR.B=null;}}
+function drawCyc(cx,C,X,Y,fx,fy,ghost){if(!C)return;const px=q=>X(fx(q)),py=q=>Y(fy(q));if(!ghost){cx.fillStyle='rgba(255,209,102,.10)';cx.beginPath();let f=1;for(const s of C.segs)for(const q of s.pts){f?cx.moveTo(px(q),py(q)):cx.lineTo(px(q),py(q));f=0;}cx.closePath();cx.fill();}
+  C.segs.forEach((s,i)=>{cx.strokeStyle=ghost?'rgba(255,209,102,.75)':s.col;cx.lineWidth=ghost?1:2.2;cx.setLineDash(ghost?[5,4]:[]);cx.beginPath();s.pts.forEach((q,j)=>{j?cx.lineTo(px(q),py(q)):cx.moveTo(px(q),py(q));});cx.stroke();cx.setLineDash([]);
+    if(!ghost){const q=s.pts[0];cx.fillStyle='#fff';cx.beginPath();cx.arc(px(q),py(q),3.5,0,TAU);cx.fill();lab(cx,String(i+1),px(q)+8,py(q)+(i%2?16:-8),'left','#fff');}});cx.lineWidth=1;}
+function plot(v,fx,fy,xl,yl,zero,rng){if(!v)return;const cx=v.x,{A,B,rk}=CUR;if(A.err){cx.clearRect(0,0,v.W,v.H);lab(cx,T.errb,v.W/2,v.H/2,'center',CP);return;}
+  let x0=1e99,x1=-1e99,y0=1e99,y1=-1e99;for(const C of[A,B])if(C)for(const s of C.segs)for(const q of s.pts){if(!Number.isFinite(fx(q))||!Number.isFinite(fy(q)))continue;x0=Math.min(x0,fx(q));x1=Math.max(x1,fx(q));y0=Math.min(y0,fy(q));y1=Math.max(y1,fy(q));}
+  if(rng)[x0,x1,y0,y1]=[rng[0],rng[1],rng[2],Math.max(rng[3],y1+rng[4])];else if(zero){x0=0;y0=0;x1*=1.08;y1*=1.08;}else{const dx=(x1-x0)*0.08||1,dy=(y1-y0)*0.08||1;x0-=dx;x1+=dx;y0-=dy;y1+=dy;}
+  const{X,Y}=axes(v,x0,x1,y0,y1,xl,yl);if(rk){cx.strokeStyle='rgba(191,227,218,.55)';cx.beginPath();DOME.forEach((q,j)=>{j?cx.lineTo(X(fx(q)),Y(fy(q))):cx.moveTo(X(fx(q)),Y(fy(q)));});cx.stroke();}
+  drawCyc(cx,B,X,Y,fx,fy,true);drawCyc(cx,A,X,Y,fx,fy,false);const all=A.segs.flatMap(s=>s.pts),q=all[((Math.floor(ph)%all.length)+all.length)%all.length];cx.fillStyle=CG;cx.beginPath();cx.arc(X(fx(q)),Y(fy(q)),6,0,TAU);cx.fill();}
+function draw(){const c=cfg(),l10=Math.log10;if(!CUR)return;
+  if(CUR.rk){plot(CV.c0,q=>q[3],q=>q[0]-273.15,'s (kJ/(kg·K))','t (°C)',false,[0,9.6,0,420,60]);plot(CV.c1,q=>l10(q[1]),q=>l10(q[2]),'lg v (m³/kg)','lg p (MPa)',false,[-3.2,2.2,-2.8,1.6,0.2]);}
+  else{c.lg?plot(CV.c0,q=>l10(q[1]*1e3),q=>l10(q[2]/1e5),'lg V (L/mol)','lg p (bar)'):plot(CV.c0,q=>q[1]*1e3,q=>q[2]/1e5,'V (L/mol)','p (bar)',true);plot(CV.c1,q=>q[3],q=>q[0],'S (J/(mol·K))','T (K)');}
+  const v=CV.c0;if(v&&!CUR.A.err){let x=v.W-10;for(const[t,col]of[[T.lad,CD],[T.lout,CS],[T.lin,CP]].concat(CUR.A.reg?[[T.lreg,CG]]:[]).concat(CUR.B?[[T.lcmp,CG]]:[])){lab(v.x,t,x,16,'right',col);x-=v.x.measureText(t).width+14;}}}
+function table(){const c=cfg(),A=CUR.A,pc=x=>dec(100*x,2)+' %';let r;
+  if(CUR.rk){const n=[T.r1,T.r2,T.r3,T.r4];r=A.st.map((q,i)=>[`${i+1} · ${n[i]}`,`${dec(q[0]-273.15,1)} °C; ${sig(q[1],3)} MPa<br>h = ${dec(q[2],0)} kJ/kg; s = ${dec(q[3],3)}`]);
+    r.push([T.tsb,dec(A.Tb-273.15,1)+' °C'],[T.x4,A.x4>1?T.sup:dec(A.x4,3)],[T.wt,dec(A.wt,0)+' kJ/kg'],[T.wp,dec(A.wp,1)+' kJ/kg'],[T.qin,dec(A.qin,0)+' kJ/kg'],[T.qout,dec(A.qout,0)+' kJ/kg'],['η',pc(A.eta)],[T.tm,dec(A.Tm-273.15,0)+' °C'],[T.etc,pc(A.etaC)]);}
+  else if(A.err)r=[['',T.errb]];
+  else{r=A.segs.map((s,i)=>{const q=s.pts[0];return[`${i+1}`,`${dec(q[0],0)} K; ${sig(q[2]/1e5,4)} bar; ${sig(q[1]*1e3,4)} L/mol`];});
+    r.push([T.qin,sig(A.Qin/1e3,4)+' kJ/mol'],[T.qout,sig(A.Qout/1e3,4)+' kJ/mol']);if(A.reg)r.push([T.qreg,sig(A.Qreg/1e3,4)+' kJ/mol']);r.push([T.wn,sig(A.W/1e3,4)+' kJ/mol'],['η = W/Q',pc(A.eta)],[T.etf,pc(A.etaF)],[T.etc,pc(A.etaC)]);
+    if(c.cy==='di')r.push([T.rc,dec(A.rc,3)]);if(CUR.B)r.push([T.etb,pc(CUR.B.eta)]);}
+  $('tb').innerHTML=rows(r);$('st').textContent=[A.warn?T.wtm.replace('#',dec(A.Th,0)):'',!CUR.rk&&(A.inv||(CUR.B&&CUR.B.inv))?T.wvdw:''].filter(Boolean).join(' ');}
+function upd(){const c=cfg(),rk=c.cy==='rk';$('wg').style.display=rk?'none':'';$('wr').style.display=rk?'':'none';$('wrg').style.display=c.cy==='st'?'':'none';
+  $('tlv').textContent=c.tl+' K';$('thv').textContent=c.th+' K';$('rrv').textContent=dec(c.r,1);$('pbv').textContent=dec(c.pb,1)+' MPa';$('tcv').textContent=c.tc+' °C';$('tsv').textContent=c.ts+273.15<=tsat(c.pb)?T.nos:c.ts+' °C';
+  $('hi').innerHTML=T['h_'+c.cy];calc();table();draw();mail(`cycle ${c.cy}, gas ${c.ga}, model ${c.mo}, V0 = ${c.v0} L/mol, Tmin = ${c.tl} K, Tmax = ${c.th} K, r = ${c.r}, regenerator ${c.rg}; Rankine: ${c.pb} MPa, condenser ${c.tc} C, superheat ${c.ts} C, turbine ${c.et}`);}
+['cy','ga','mo','v0','tl','th','rr','rg','cmp','lg','pb','tc','ts','et'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
+let last=performance.now();function loop(now){ph+=Math.max(0,Math.min(0.05,(now-last)/1000))*45;last=now;draw();requestAnimationFrame(loop);}
+window.redraw=draw;window._demo=()=>{$('cy').value='ot';upd();ph=75;};window._t={cycle,rankine,cfg,psat,tsat,hg,sgs,vg,CUR:()=>CUR};
+upd();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

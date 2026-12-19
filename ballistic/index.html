@@ -48,15 +48,20 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style></head><body>
-<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The ballistic curve in a real atmosphere</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The ballistic curve in a real atmosphere</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
 <p>A spherical <span class="hl hw">projectile</span> is launched with speed v<sub>0</sub> at the angle α<sub>0</sub>. Air slows it down with a viscous force, linear in the speed, and a pressure drag, quadratic in the speed. The trajectory is computed in <span class="hl hc">air of constant density</span> and in the <span class="hl hb">International Standard Atmosphere</span>, where the air thins out with altitude.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The ballistic curve in a real atmosphere — figure 1 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 <p class="lg"><span><i class="ln" style="border-color:#5ff5f0;border-top-style:dashed"></i>constant density</span><span><i class="ln" style="border-color:#ffd166"></i>standard atmosphere</span></p>
 <div><select id="pl" aria-label="Second plot"></select></div>
-<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The ballistic curve in a real atmosphere — figure 2 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 </div>
 <aside>
 <div><label for="mat">Material</label><select id="mat"></select></div>
@@ -80,21 +85,22 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
-  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
 let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
 const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
 if(v)show();else{d.append(L[0]+' ');const bs=[];
   for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
     b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
     b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
-    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
       v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
     bs.push(b);d.append(b);}
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
 </script>
 </aside>
 <div class="notes">
-<p>Drag: <b>F</b> = −6πηr<b>v</b> − ½cρπr²|<b>v</b>|<b>v</b>, where η is the viscosity of the air, ρ its density and πr² the cross-section of the sphere. The ratio of the linear (Stokes) term to the quadratic one is 12η/(cρrv) = 24/(c·Re), with the Reynolds number Re = 2ρrv/η: 10⁻⁶–10⁻⁵ for the initial values and only a few per cent even for a 1 mm sphere at 10 m/s, so the quadratic term always dominates. For a sphere c ≈ 0.47 well below the speed of sound; with the Mach option on, c follows a typical drag curve of a sphere, which rises steeply near Mach 1 (0.86 at M = 1), reaches about 1 at Mach 1.5 and decreases slowly to 0.92 above Mach 5.</p>
+<p>Drag: <b>F</b> = −6πηr<b>v</b> − ½cρπr²|<b>v</b>|<b>v</b>, where η is the viscosity of the air, ρ its density and πr² the cross-section of the sphere. The ratio of the linear (Stokes) term to the quadratic one is 12η/(cρrv) = 24/(c·Re), with the Reynolds number Re = 2ρrv/η: 10⁻⁶–10⁻⁵ for the initial values and a few per cent for a 1 mm sphere at 10 m/s, so the quadratic term usually dominates. The ratio grows, however, as the speed falls: for a 1 mm cork sphere falling at its terminal speed of about 3 m/s it reaches roughly 10 %, which is why the app keeps both terms. For a sphere c ≈ 0.47 well below the speed of sound; with the Mach option on, c follows a typical drag curve of a sphere, which rises steeply near Mach 1 (0.86 at M = 1), reaches about 1 at Mach 1.5 and decreases slowly to 0.92 above Mach 5.</p>
 <p>Air: in the constant-density model the sea-level values hold everywhere, T = 288.15 K, ρ = 1.225 kg/m³, η = 1.789 × 10⁻⁵ Pa·s and a speed of sound of 340.3 m/s. In the International Standard Atmosphere (ISA, identical to the US Standard Atmosphere 1976 up to 86 km) the temperature varies linearly in layers (−6.5 K/km up to 11 km, constant up to 20 km, +1 K/km up to 32 km, …); at the altitude of the projectile the pressure follows from hydrostatic equilibrium, ρ = p/(R<sub>s</sub>T), η = 1.458 × 10⁻⁶ T<sup>3/2</sup>/(T + 110.4) (Sutherland's law) and the speed of sound a = √(γR<sub>s</sub>T), γ = 1.4.</p>
 <p>Calculation: fourth-order Runge–Kutta in 4000 steps, landing point by interpolation, g = 9.80665 m/s² constant. The optimal angle gives the largest range for the current parameters (golden-section search); the dissipated energy is the loss of kinetic energy between launch and landing. The small ring on each trajectory marks the point where the projectile becomes subsonic (M = 1); during the launch the projectile flashes there.</p>
 <section class="extra">
@@ -149,20 +155,23 @@ const snd=T=>Math.sqrt(1.4*RS*T);
 const SEA=isa(0);const uni=()=>SEA;
 
 function fly(air,P,ns=NS){                       // RK4; returns samples and landing data
-  const{v0,a,r,m,c}=P,A=Math.PI*r*r,dt=2*v0*Math.sin(a)/G0/ns;
-  const f=(s)=>{const[rho,eta,Tk]=air(s[1]),v=Math.hypot(s[2],s[3]),k=(6*Math.PI*eta*r+0.5*(P.mach?cf(v/snd(Tk)):c)*rho*A*v)/m;return[s[2],s[3],-k*s[2],-G0-k*s[3]];};
-  let s=[0,0,v0*Math.cos(a),v0*Math.sin(a)],t=0;const S=[[0,...s]];let tu=0,h=0;
-  for(let n=0;n<10*ns;n++){
+  const{v0,a,r,m,c}=P,A=Math.PI*r*r,d0=2*v0*Math.sin(a)/G0/ns;
+  const kf=(s)=>{const[rho,eta,Tk]=air(s[1]),v=Math.hypot(s[2],s[3]);return(6*Math.PI*eta*r+0.5*(P.mach?cf(v/snd(Tk)):c)*rho*A*v)/m;};
+  const f=(s)=>{const k=kf(s);return[s[2],s[3],-k*s[2],-G0-k*s[3]];};
+  let s=[0,0,v0*Math.cos(a),v0*Math.sin(a)],t=0;const S=[[0,...s]];let tu=0,h=0,ok=false;
+  for(let n=0;n<20*ns;n++){
+    const dt=Math.min(d0,0.05/kf(s));   // adaptive step: resolves the drag time 1/k of small, fast spheres
     const k1=f(s),k2=f(s.map((u,i)=>u+dt/2*k1[i])),k3=f(s.map((u,i)=>u+dt/2*k2[i])),k4=f(s.map((u,i)=>u+dt*k3[i]));
     const q=s.map((u,i)=>u+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
     if(s[3]>0&&q[3]<=0){const w=s[3]/(s[3]-q[3]);tu=t+w*dt;}
-    if(q[1]<0){const w=s[1]/(s[1]-q[1]),e=s.map((u,i)=>u+w*(q[i]-u));e[1]=0;S.push([t+w*dt,...e]);break;}
+    if(!q.every(Number.isFinite))break;
+    if(q[1]<0){const w=s[1]/(s[1]-q[1]),e=s.map((u,i)=>u+w*(q[i]-u));e[1]=0;S.push([t+w*dt,...e]);ok=true;break;}
     t+=dt;s=q;S.push([t,...s]);h=Math.max(h,s[1]);}
   if(ns===NS)S.forEach(p=>{const d=f(p.slice(1,5));p.push(d[2],d[3]);});   // ax, ay
   const L=S[S.length-1],vf=Math.hypot(L[3],L[4]);
-  return{S,tf:L[0],R:L[1],h,tu,vf,Q:0.5*m*(v0*v0-vf*vf)};}
+  return{S,tf:L[0],R:L[1],h,tu,vf,Q:0.5*m*(v0*v0-vf*vf),ok};}
 function best(air,P){                     // golden-section search of the angle of maximum range
-  const g=(Math.sqrt(5)-1)/2,R=a=>fly(air,{...P,a},800).R;let lo=0.02,hi=1.55,a1=hi-g*(hi-lo),a2=lo+g*(hi-lo),f1=R(a1),f2=R(a2);
+  const g=(Math.sqrt(5)-1)/2,R=a=>{const o=fly(air,{...P,a},800);return o.ok?o.R:-1;};let lo=0.02,hi=1.55,a1=hi-g*(hi-lo),a2=lo+g*(hi-lo),f1=R(a1),f2=R(a2);
   while(hi-lo>5e-4){if(f1<f2){lo=a1;a1=a2;f1=f2;a2=lo+g*(hi-lo);f2=R(a2);}else{hi=a2;a2=a1;f2=f1;a1=hi-g*(hi-lo);f1=R(a1);}}
   const a=(lo+hi)/2;return[a*180/Math.PI,fly(air,{...P,a}).R];}
 
@@ -220,7 +229,7 @@ function compute(){
   for(const[o,air]of[[res.u,uni],[res.i,isa]]){const M=s=>Math.hypot(s[3],s[4])/snd(air(s[2])[2]),q=M(o.S[0])>=1?o.S.find(s=>M(s)<1):null;o.tM=q?q[0]:null;o.pM=q;}
   $('v0v').textContent=v0;$('alv').textContent=$('al').value;$('rv').textContent=dec((+$('r').value).toFixed(1));
   $('mv').textContent=`(${T.mass} ${m<1?num(m*1e3,3)+' g':m<1e3?num(m,3)+' kg':num(m/1e3,3)+' t'})`;
-  const row=(n,g)=>`<tr><td>${T.rows[n]}</td>${[res.i,res.u].map(o=>`<td>${g(o)}</td>`).join('')}</tr>`;
+  const row=(n,g)=>`<tr><td>${T.rows[n]}</td>${[res.i,res.u].map(o=>`<td>${o.ok?g(o):'—'}</td>`).join('')}</tr>`;
   $('tb').innerHTML=[row(0,o=>num(o.tf)+' s'),row(1,o=>len(o.R)),row(2,o=>len(o.h)),row(3,o=>num(o.tu)+' s'),row(4,o=>num(o.tf-o.tu)+' s'),row(5,o=>num(o.vf)+' m/s'),row(6,o=>en(o.Q)),row(7,o=>dec(o.opt[0].toFixed(1))+'°<br>'+len(o.opt[1]))].join('');
   const b=`v0 = ${v0} m/s, alpha0 = ${$('al').value} deg, r = ${$('r').value} cm, ${T.mat[+$('mat').value]}, c = ${mach?'C(M), sphere':c}\n`+
     ['constant density','ISA'].map((s,i)=>{const o=[res.u,res.i][i];return `${s}: tf = ${o.tf.toPrecision(5)} s, range = ${o.R.toPrecision(5)} m, hmax = ${o.h.toPrecision(5)} m, optimal angle = ${o.opt[0].toFixed(1)} deg`;}).join('\n')+`\n\n${T.com}:\n`;
@@ -242,8 +251,8 @@ size();requestAnimationFrame(loop);
 window.APP={fly,best,isa,uni,RHO};   // used by the quiz
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

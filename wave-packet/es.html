@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El paquete de ondas y el efecto túnel: ecuación de Schrödinger dependiente del tiempo</title>
+<meta name="description" content="Aplicación interactiva de mecánica cuántica: un paquete de ondas gaussiano de un electrón evoluciona según la ecuación de Schrödinger dependiente del tiempo y se encuentra con un escalón, una barrera, un pozo, una doble barrera, un potencial parabólico o una pared. Se ven el ensanchamiento del paquete, la reflexión y la transmisión, el efecto túnel y las resonancias, junto al coeficiente de transmisión T(E).">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/wave-packet/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/wave-packet/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/wave-packet/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/wave-packet/">
+<link rel="canonical" href="https://adrianradu.com/wave-packet/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El paquete de ondas y el efecto túnel: ecuación de Schrödinger dependiente del tiempo">
+<meta property="og:description" content="Aplicación interactiva de mecánica cuántica: un paquete de ondas gaussiano de un electrón evoluciona según la ecuación de Schrödinger dependiente del tiempo y se encuentra con un escalón, una barrera, un pozo, una doble barrera, un potencial parabólico o una pared. Se ven el ensanchamiento del paquete, la reflexión y la transmisión, el efecto túnel y las resonancias, junto al coeficiente de transmisión T(E).">
+<meta property="og:url" content="https://adrianradu.com/wave-packet/es.html">
+<meta property="og:image" content="https://adrianradu.com/wave-packet/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:4/3.4}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El paquete de ondas y el efecto túnel</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un electrón no es ni un punto ni una onda infinita, sino un <span class="hl hw">paquete de ondas</span> que se mueve y se ensancha. Envíalo hacia una barrera y observa cómo una parte vuelve y otra <span class="hl hc">la atraviesa</span>, aunque la energía no alcance; después encuentra las energías a las que dos barreras se vuelven <span class="hl hb">transparentes</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El paquete de ondas y el efecto túnel — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El paquete de ondas y el efecto túnel — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. El ensanchamiento del paquete libre</h3><ol><li>Potencial «partícula libre», E₀ = 0,1 eV. Compara un paquete estrecho (σ = 1,5 nm) con uno ancho (σ = 8 nm).</li><li>Fíjate en los colores: cada color es un valor de la fase.</li></ol>
+<p><b>Qué observas:</b> el centro del paquete avanza con la velocidad de grupo ħk₀/m, como una partícula clásica, pero el paquete se ensancha. El estrecho se ensancha mucho más deprisa: al estar bien localizado tiene una gran dispersión de momentos (relación de indeterminación). En la parte delantera las bandas de color están más juntas: ahí han llegado las componentes rápidas, de menor longitud de onda.</p>
+<h3>Escenario 2. El escalón de potencial</h3><ol><li>Escalón con V₀ = 0,15 eV y E₀ = 0,2 eV (por encima del escalón), y luego E₀ = 0,1 eV (por debajo).</li><li>Pon V₀ = −0,4 eV: un escalón hacia abajo.</li></ol>
+<p><b>Qué observas:</b> aunque tiene energía suficiente, parte del paquete retrocede: clásicamente la partícula pasaría siempre. Más allá del escalón el paquete va más despacio y tiene mayor longitud de onda. Por debajo del escalón la reflexión es total para una onda monocromática, pero la onda penetra un poco en la zona prohibida. Sin embargo, un paquete tiene una distribución de energías: si la energía media está solo un poco por debajo del escalón, las componentes con energía mayor que el escalón pasan y una pequeña parte del paquete se transmite. También un escalón hacia abajo refleja: importa el cambio brusco de la longitud de onda, no su sentido.</p>
+<h3>Escenario 3. El efecto túnel</h3><ol><li>Barrera con V₀ = 0,3 eV, a = 1 nm, E₀ = 0,2 eV. Espera al final de la colisión y lee las probabilidades.</li><li>Duplica la anchura de la barrera. Después cambia E₀.</li><li>Compara «T del paquete» con «T(E₀)» para un paquete estrecho y para uno ancho.</li></ol>
+<p><b>Qué observas:</b> parte del paquete aparece al otro lado de la barrera aunque la energía sea menor que su altura. La probabilidad disminuye de forma aproximadamente exponencial con la anchura, como e^(−2κa). El paquete transmitido es algo más rápido que el incidente: la barrera deja pasar con más facilidad las componentes de mayor energía. Un paquete ancho (energía bien definida) se acerca al valor T(E₀) de la onda plana.</p>
+<h3>Escenario 4. Resonancias</h3><ol><li>La misma barrera, pero con E₀ = 0,45 eV, por encima; varía la anchura a entre 2 y 5 nm y sigue la curva T(E).</li><li>Elige el pozo (V₀ = −0,4 eV).</li><li>Elige la doble barrera: V₀ = 0,5 eV, a = 0,6 nm, separación 4 nm, paquete ancho. Ajusta E₀ a un pico de la curva T(E) y luego entre picos.</li></ol>
+<p><b>Qué observas:</b> por encima de una barrera y sobre un pozo la transmisión oscila y llega a 1 cuando en la barrera cabe un número entero de semilongitudes de onda. En la doble barrera, los picos estrechos son los niveles cuasiestacionarios entre las barreras: en resonancia el paquete atraviesa casi por completo dos barreras que, cada una por separado, lo detendrían casi del todo, y parte de él queda atrapada un tiempo entre ellas.</p>
+<h3>Escenario 5. El oscilador y la pared</h3><ol><li>El pozo parabólico, E₀ = 0,02 eV, σ = 2,8 nm; después σ = 6 nm.</li><li>La pared: observa las franjas delante de ella durante la reflexión.</li></ol>
+<p><b>Qué observas:</b> con la anchura del estado fundamental (2,76 nm) el paquete oscila sin deformarse, exactamente como una partícula clásica: es un estado coherente. Con otra anchura «respira» dos veces por período. En la pared, la onda incidente y la reflejada interfieren y dan una onda estacionaria pasajera, con nodos separados media longitud de onda.</p></div>
+</div>
+<aside>
+<div><label for="pt">Potencial</label><select id="pt"><option value="fr">partícula libre</option><option value="st">escalón</option><option value="ba" selected>barrera o pozo</option><option value="db">doble barrera</option><option value="ho">pozo parabólico (oscilador)</option><option value="wl">pared</option></select></div><div><label for="ee">Energía media E₀: <b id="eev"></b></label><input id="ee" type="range" min="0.02" max="0.5" step="0.005" value="0.2"></div><div><label for="sg">Anchura del paquete σ: <b id="sgv"></b></label><input id="sg" type="range" min="1.5" max="8" step="0.1" value="4"></div><div id="w_v"><div><label for="vv">Altura V₀: <b id="vvv"></b></label><input id="vv" type="range" min="-0.5" max="0.6" step="0.01" value="0.3"></div></div><div id="w_a"><div><label for="aa">Anchura a: <b id="aav"></b></label><input id="aa" type="range" min="0.2" max="5" step="0.1" value="1"></div></div><div id="w_w"><div><label for="ww">Separación entre barreras: <b id="wwv"></b></label><input id="ww" type="range" min="1" max="10" step="0.1" value="4"></div></div><div class="row"><div><label for="vw">Representación</label><select id="vw"><option value="pc" selected>|ψ|² coloreado por la fase</option><option value="ri">|ψ|² y Re ψ</option></select></div><div><label for="zm">Ventana</label><select id="zm"><option value="100">±100 nm</option><option value="50" selected>±50 nm</option><option value="25">±25 nm</option></select></div></div><div class="row"><div><label for="sp">Velocidad</label><select id="sp"><option value="5">×¼</option><option value="10">×½</option><option value="20" selected>×1</option><option value="40">×2</option><option value="80">×4</option></select></div><button id="rs">Empezar de nuevo</button></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>El estado de un electrón se describe mediante la función de onda ψ(x, t), cuya evolución viene dada por la ecuación de Schrödinger, iħ ∂ψ/∂t = −(ħ²/2m) ∂²ψ/∂x² + V(x)ψ. La densidad de probabilidad de encontrar el electrón en x es |ψ|². La aplicación resuelve la ecuación numéricamente para un paquete gaussiano, ψ ∝ exp[−(x − x₀)²/(4σ²)]·exp(ik₀x), con energía media E₀ = ħ²k₀²/(2m).</p>
+<details><summary>El paquete libre: velocidad de grupo y ensanchamiento</summary><p>Un paquete es una superposición de ondas planas con números de onda en torno a k₀, con una anchura Δk = 1/(2σ): cuanto más estrecho es en el espacio, más ancho es en momento, Δx·Δp ≥ ħ/2. Como ω = ħk²/(2m), las ondas de distinto k viajan a velocidades distintas: el paquete se desplaza con la velocidad de grupo dω/dk = ħk₀/m (la velocidad clásica de la partícula) y se ensancha según Δx(t) = σ·√(1 + (ħt/(2mσ²))²). La velocidad de fase, ħk₀/(2m), es la mitad.</p></details>
+<details><summary>El escalón: reflexión sin obstáculo</summary><p>Para una onda plana de energía E por encima de un escalón de altura V₀, el coeficiente de reflexión es R = [(k₁ − k₂)/(k₁ + k₂)]², con k₁ = √(2mE)/ħ y k₂ = √(2m(E − V₀))/ħ, y T = 1 − R. La reflexión nace del cambio brusco de la longitud de onda, igual que en la superficie de separación entre dos medios ópticos, y existe también en un escalón hacia abajo. Para E &lt; V₀, R = 1, pero la función de onda penetra en la región clásicamente prohibida y decae como e^(−κx).</p></details>
+<details><summary>La barrera: el efecto túnel</summary><p>A través de una barrera de altura V₀ y anchura a, para E &lt; V₀, T = [1 + V₀²·senh²(κa)/(4E(V₀ − E))]⁻¹, con κ = √(2m(V₀ − E))/ħ; para barreras gruesas, T ≈ 16·(E/V₀)(1 − E/V₀)·e^(−2κa). La dependencia exponencial con la anchura y con la raíz de la altura explica la extrema sensibilidad del microscopio de efecto túnel, las vidas medias tan distintas de los núcleos emisores alfa y la corriente a través de las uniones delgadas de los dispositivos semiconductores. Para E &gt; V₀ (y sobre un pozo) la transmisión oscila y es total cuando k₂·a = nπ.</p><p>Un paquete contiene un intervalo de energías; su probabilidad de transmisión es el promedio de T(E) ponderado con la distribución de energía. Como T crece deprisa con la energía, el paquete transmitido queda enriquecido en componentes rápidas.</p></details>
+<details><summary>La doble barrera: túnel resonante</summary><p>Entre dos barreras existen estados cuasiestacionarios, con energías próximas a los niveles de un pozo de la misma anchura. Si la energía del electrón coincide con una de ellas, las ondas reflejadas por las dos barreras se cancelan y la transmisión llega a 1 aunque cada barrera, por sí sola, sea casi opaca. La anchura de la resonancia es ħ dividido por la vida media del estado. En este principio se basa el diodo de efecto túnel resonante, con su tramo de resistencia diferencial negativa.</p></details>
+<details><summary>El oscilador armónico y el estado coherente</summary><p>En un potencial parabólico, el valor medio ⟨x⟩ sigue exactamente la trayectoria clásica (teorema de Ehrenfest). Un paquete gaussiano con la anchura del estado fundamental, σ₀ = √(ħ/(2mω)), oscila sin deformarse: es el estado coherente, el más cercano al movimiento clásico. Con otra anchura, el paquete se estrecha y se ensancha periódicamente.</p></details>
+<p>Simplificaciones y método: electrón con la masa libre, en una dimensión; esquema de Crank–Nicolson en 2001 puntos con paso de 0,1 nm y paso de tiempo de 0,02 fs, unitario y estable; en los bordes del dominio un potencial imaginario absorbe la onda, y la parte absorbida se suma a las probabilidades de reflexión y de transmisión.</p>
+<section class="extra">
+<h2>Más allá del simulador: el efecto túnel en acción</h2>
+<p>Lectura opcional: dónde encontramos el efecto túnel en la naturaleza y en la tecnología, desde los núcleos radiactivos hasta la memoria del teléfono.</p>
+<details><summary>La desintegración alfa y el Sol</summary>
+<p><b>La primera aplicación.</b> En 1928, George Gamow y, de forma independiente, Ronald Gurney y Edward Condon explicaron la desintegración alfa mediante el efecto túnel. Una partícula alfa dentro de un núcleo de uranio tiene una energía de unos pocos MeV, muy por debajo de la altura de la barrera de Coulomb, de unos 30 MeV, así que clásicamente nunca podría salir. Cuánticamente, «choca» con la barrera unas 10<sup>21</sup> veces por segundo y cada vez tiene una probabilidad muy pequeña de atravesarla. La probabilidad depende exponencialmente de la anchura y la altura de la barrera; por eso los periodos de semidesintegración varían enormemente: desde fracciones de microsegundo hasta miles de millones de años, para energías alfa que difieren solo en un factor de dos aproximadamente.</p>
+<p><b>La luz del Sol.</b> En el centro del Sol, a unos 15 millones de kelvin, la energía media de los protones es de solo alrededor de 1 keV, cientos de veces inferior a la barrera de Coulomb entre dos protones. Sin el efecto túnel, la fusión no se produciría a esa temperatura. La probabilidad de túnel, muy pequeña, es precisamente la razón por la que el Sol arde despacio, durante miles de millones de años.</p>
+</details>
+<details><summary>El microscopio de efecto túnel y el diodo túnel</summary>
+<p><b>Ver los átomos.</b> En 1981, Gerd Binnig y Heinrich Rohrer, de IBM Zúrich, construyeron el microscopio de efecto túnel: una punta metálica muy afilada se acerca a pocas décimas de nanómetro de una superficie, y entre ambas circula una corriente túnel. La corriente disminuye unas diez veces por cada 0,1 nm adicional, de modo que, manteniéndola constante mientras la punta barre la superficie, se obtiene un mapa de la superficie con resolución atómica. Binnig y Rohrer recibieron el Premio Nobel en 1986.</p>
+<p><b>El diodo túnel.</b> En 1957, Leo Esaki, entonces en Sony, observó que una unión p–n muy fuertemente dopada, con una zona de transición de solo unos nanómetros, tiene un tramo en el que la corriente disminuye al aumentar la tensión: resistencia diferencial negativa, debida al paso de los electrones por efecto túnel a través de la unión. Esaki recibió el Premio Nobel en 1973, junto con Ivar Giaever y Brian Josephson, que estudiaron el efecto túnel en superconductores. El diodo de efecto túnel resonante, descrito en la barrera doble, también lo propuso Esaki, con Raphael Tsu y Leroy Chang, en 1974.</p>
+</details>
+<details><summary>La memoria flash y los transistores demasiado pequeños</summary>
+<p><b>Una carga atrapada entre barreras.</b> En una celda de memoria flash, sobre el canal del transistor hay una «puerta flotante», aislada por completo por una capa delgada de óxido. Para escribir o borrar la información se aplica un campo eléctrico intenso, que inclina la barrera de óxido de modo que los electrones la atraviesan por efecto túnel (efecto Fowler–Nordheim). Al desaparecer el campo, la barrera vuelve a ser lo bastante gruesa para que los electrones queden atrapados durante años. Cada memoria USB y cada teléfono usa así, miles de millones de veces, exactamente el fenómeno de la aplicación. Cada paso por el óxido lo degrada un poco; por eso las celdas flash soportan un número limitado de escrituras.</p>
+<p><b>Cuando el efecto túnel se convierte en un problema.</b> En los procesadores, el óxido bajo la puerta de los transistores había llegado a mediados de la década de 2000 a un grosor de unos 1,2 nm, apenas unas capas atómicas. La corriente túnel a través de él se había convertido en una fuente importante de pérdidas de potencia. La solución fue sustituir el óxido de silicio por materiales de alta permitividad basados en hafnio: el mismo efecto eléctrico con una capa más gruesa, que los electrones atraviesan por efecto túnel con mucha más dificultad.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: paquete de ondas y efecto túnel", "ops": ["Instrucciones", "Ocultar"], "l_t": "coeficiente de transmisión T(E)", "l_g": "distribución de energía del paquete", "l_x": "posición media ⟨x⟩", "l_d": "anchura Δx", "l_c": "teoría (línea discontinua)", "tim": "Tiempo", "k0": "Número de onda k₀", "lam": "Longitud de onda λ", "vg": "Velocidad de grupo ħk₀/m", "mx": "Posición media ⟨x⟩", "dx": "Anchura Δx", "de": "Dispersión de energía ΔE", "pr": "Probabilidad de reflexión (izquierda)", "ptm": "Probabilidad de transmisión (derecha)", "pin": "Probabilidad en el interior", "te0": "T(E₀) para la onda plana", "tav": "T promediado sobre el paquete (teoría)", "per": "Período del oscilador", "s0": "Anchura del estado fundamental", "kap": "κ = √(2m(V₀ − E₀))/ħ", "nrm": "Norma (con la parte absorbida en los bordes)", "h_fr": "El paquete parte de la izquierda. El color indica la fase de la función de onda; la altura, la densidad de probabilidad.", "h_st": "El escalón está en x = 0. La línea amarilla discontinua es la energía media del paquete.", "h_ba": "La barrera (o el pozo, con V₀ negativo) empieza en x = 0. Abajo: T(E) para una onda plana y, en amarillo, las energías del paquete.", "h_db": "Dos barreras idénticas. Los picos de la curva T(E) son las resonancias; un paquete ancho tiene la energía bien definida y puede acertar en ellas.", "h_ho": "Potencial parabólico con ħω = 5 meV; el paquete parte de −30 nm. Abajo: posición media y anchura en función del tiempo.", "h_wl": "Una pared prácticamente impenetrable en x = 20 nm."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Time-dependent Schrödinger equation for an electron in 1D (Crank–Nicolson, 2001 points, 0.1 nm, 0.02 fs); units nm, eV, fs.
+const C=0.0380998,HB=0.6582119,N=2001,DX=0.1,XL=-100,DT=0.02,AL=DT*C/(2*HB*DX*DX),KH=0.005*0.005/(4*C),TP=['fr','st','ba','db','ho','wl'];
+let re=new Float64Array(N),im=new Float64Array(N),Vr=new Float64Array(N),Vi=new Float64Array(N),cpr=new Float64Array(N),cpi=new Float64Array(N),ivr=new Float64Array(N),ivi=new Float64Array(N),dr=new Float64Array(N),di=new Float64Array(N);
+let t=0,absL=0,absR=0,hist=[],pm0=1,xa=0,xb=0,segs=[],VR=0,frame=0;
+const cfg=()=>({pt:$('pt').value,E:+$('ee').value,s:+$('sg').value,V:+$('vv').value,a:+$('aa').value,w:+$('ww').value,sp:+$('sp').value,vw:$('vw').value,zm:+$('zm').value});
+const k0f=c=>Math.sqrt(c.E/C),x0f=c=>c.pt==='ho'?-30:c.pt==='fr'?-60:-40;
+function init(c){segs=[];VR=0;xa=xb=0;for(let j=0;j<N;j++){const x=XL+j*DX;let V=0;if(c.pt==='st'){if(x>=0)V=c.V;}else if(c.pt==='ba'){if(x>=0&&x<c.a)V=c.V;}else if(c.pt==='db'){if((x>=0&&x<c.a)||(x>=c.a+c.w&&x<2*c.a+c.w))V=c.V;}else if(c.pt==='ho')V=KH*x*x;else if(c.pt==='wl'){if(x>=20)V=5;}
+    Vr[j]=V;const d=Math.abs(x)-85;Vi[j]=c.pt!=='ho'&&d>0?-0.6*(d/15)*(d/15):0;}
+  if(c.pt==='st'){VR=c.V;segs=[];xb=0;}else if(c.pt==='ba'){segs=[[0,c.a,c.V]];xb=c.a;}else if(c.pt==='db'){segs=[[0,c.a,c.V],[c.a,c.a+c.w,0],[c.a+c.w,2*c.a+c.w,c.V]];xb=2*c.a+c.w;}else if(c.pt==='wl'){xa=xb=20;}
+  // LU factors of the constant tridiagonal matrix (off-diagonals −iα)
+  for(let j=0;j<N;j++){const g=DT/(2*HB),br=1-g*Vi[j],bi=2*AL+g*Vr[j];let er=br,ei=bi;if(j){er-=AL*cpi[j-1];ei-=-AL*cpr[j-1];}const m=er*er+ei*ei;ivr[j]=er/m;ivi[j]=-ei/m;cpr[j]=AL*ivi[j];cpi[j]=-AL*ivr[j];}
+  const k0=k0f(c),x0=x0f(c);let nrm=0;for(let j=0;j<N;j++){const x=XL+j*DX,g=Math.exp(-(x-x0)*(x-x0)/(4*c.s*c.s));re[j]=g*Math.cos(k0*x);im[j]=g*Math.sin(k0*x);nrm+=g*g*DX;}const q=1/Math.sqrt(nrm);pm0=0;for(let j=0;j<N;j++){re[j]*=q;im[j]*=q;pm0=Math.max(pm0,re[j]*re[j]+im[j]*im[j]);}
+  t=0;absL=absR=0;hist=[];}
+function absorb(){let a=0,b=0,nn=0;for(let j=0;j<N;j++)nn+=re[j]*re[j]+im[j]*im[j];for(let j=0;j<160;j++)a-=Vi[j]*(re[j]*re[j]+im[j]*im[j]);for(let j=N-160;j<N;j++)b-=Vi[j]*(re[j]*re[j]+im[j]*im[j]);return[a,b,nn*DX];}
+function stepn(n){const g=DT/(2*HB);let A0=absorb();for(let s=0;s<n;s++){
+    for(let j=0;j<N;j++){const lr=(j>0?re[j-1]:0)+(j<N-1?re[j+1]:0)-2*re[j],li=(j>0?im[j-1]:0)+(j<N-1?im[j+1]:0)-2*im[j],br=g*Vr[j],bi=g*Vi[j];dr[j]=re[j]-AL*li+bi*re[j]+br*im[j];di[j]=im[j]+AL*lr+bi*im[j]-br*re[j];}
+    let pr=dr[0]*ivr[0]-di[0]*ivi[0],pi=dr[0]*ivi[0]+di[0]*ivr[0];dr[0]=pr;di[0]=pi;for(let j=1;j<N;j++){const ar=dr[j]-AL*pi,ai=di[j]+AL*pr;pr=ar*ivr[j]-ai*ivi[j];pi=ar*ivi[j]+ai*ivr[j];dr[j]=pr;di[j]=pi;}
+    re[N-1]=dr[N-1];im[N-1]=di[N-1];for(let j=N-2;j>=0;j--){re[j]=dr[j]-(cpr[j]*re[j+1]-cpi[j]*im[j+1]);im[j]=di[j]-(cpr[j]*im[j+1]+cpi[j]*re[j+1]);}
+    const A1=absorb(),dn=A0[2]-A1[2],wa=A0[0]+A1[0],wb=A0[1]+A1[1];   // the norm lost in this step is exactly the absorbed probability,
+    if(wa+wb>0){absL+=dn*wa/(wa+wb);absR+=dn*wb/(wa+wb);}A0=A1;t+=DT;}}   // shared between the two absorbing edges
+function meas(){let n=0,sx=0,sxx=0,pl=0,pr=0,pin=0;for(let j=0;j<N;j++){const x=XL+j*DX,p=(re[j]*re[j]+im[j]*im[j])*DX;n+=p;sx+=p*x;sxx+=p*x*x;if(x<xa)pl+=p;else if(x>=xb)pr+=p;else pin+=p;}const mx=sx/n;return{n,mx,dx:Math.sqrt(Math.max(0,sxx/n-mx*mx)),R:Math.max(0,pl+absL),Tm:Math.max(0,pr+absR),pin};}
+// ---------- stationary transmission through piecewise-constant potentials (transfer matrices, complex k) ----------
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cdv=(a,b)=>{const m=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/m,(a[1]*b[0]-a[0]*b[1])/m];},cex=z=>{const e=Math.exp(z[0]);return[e*Math.cos(z[1]),e*Math.sin(z[1])];},ksq=u=>u>=0?[Math.sqrt(u/C),0]:[0,Math.sqrt(-u/C)];
+function Tan(E,pt){if(pt==='wl')return 0;if(E<=VR)return 0;E+=1e-9;const reg=[[-1e9,0]].concat(segs.map(s=>[s[0],s[2]]),[[xb,VR]]);let A=[1,0],B=[0,0],k2=ksq(E-VR);for(let m=reg.length-1;m>=1;m--){const x=reg[m][0],k1=ksq(E-reg[m-1][1]),e2=cex(cm([0,1],[k2[0]*x,k2[1]*x])),e2m=cex(cm([0,-1],[k2[0]*x,k2[1]*x])),S=[A[0]*e2[0]-A[1]*e2[1]+B[0]*e2m[0]-B[1]*e2m[1],A[0]*e2[1]+A[1]*e2[0]+B[0]*e2m[1]+B[1]*e2m[0]],
+      Dm=cm(cm([0,1],k2),[A[0]*e2[0]-A[1]*e2[1]-(B[0]*e2m[0]-B[1]*e2m[1]),A[0]*e2[1]+A[1]*e2[0]-(B[0]*e2m[1]+B[1]*e2m[0])]),q=cdv(Dm,cm([0,1],k1)),e1=cex(cm([0,1],[k1[0]*x,k1[1]*x])),e1m=cex(cm([0,-1],[k1[0]*x,k1[1]*x]));
+    A=cm(e1m,[(S[0]+q[0])/2,(S[1]+q[1])/2]);B=cm(e1,[(S[0]-q[0])/2,(S[1]-q[1])/2]);k2=k1;}
+  const kR=ksq(E-VR)[0],kL=Math.sqrt(E/C);return Math.min(1,kR/kL/(A[0]*A[0]+A[1]*A[1]));}
+function Tavg(c){const k0=k0f(c);let a=0,b=0;for(let i=-60;i<=60;i++){const k=k0+i/60*3/c.s;if(k<=0)continue;const w=Math.exp(-2*c.s*c.s*(k-k0)*(k-k0));a+=w*Tan(C*k*k,c.pt);b+=w;}return a/b;}
+function hue(h){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(1-0.75*Math.max(0,Math.min(k,4-k,1))));};return`rgb(${f(5)},${f(3)},${f(1)})`;}
+function draw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,xm=c.zm,X=x=>(x+xm)/(2*xm)*W,neg=c.pt!=='ho'&&c.pt!=='wl'&&c.pt!=='fr'&&c.V<0,base=neg?H*0.7:H-26,vs=(base-24)/(1.35*Math.max(Math.abs(c.pt==='fr'?0:c.V),c.E,0.12)),ps=(base-24)/(pm0*(c.pt==='fr'||c.pt==='ho'?1.9:3.8));cx.clearRect(0,0,W,H);
+  // potential
+  cx.fillStyle='rgba(95,245,240,.13)';cx.strokeStyle=CS;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,base);for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX)));cx.lineTo(px,Math.max(4,base-Math.min(Vr[j],9)*vs));}cx.lineTo(W,base);cx.closePath();cx.fill();cx.stroke();cx.lineWidth=1;
+  line(cx,0,base-c.E*vs,W,base-c.E*vs,'rgba(255,209,102,.8)',1,[6,4]);lab(cx,`E₀ = ${dec(c.E,3)} eV`,8,base-c.E*vs-5,'left',CG);
+  // probability density (phase-coloured columns or filled curve), optionally Re ψ
+  const sc=Math.sqrt(pm0);if(c.vw==='pc'){for(let px=0;px<W;px++){const x=-xm+2*xm*(px+0.5)/W,j=Math.round((x-XL)/DX);if(j<0||j>=N)continue;const p=re[j]*re[j]+im[j]*im[j];if(p<pm0*2e-4)continue;cx.fillStyle=hue((Math.atan2(im[j],re[j])*180/Math.PI+360)%360);cx.fillRect(px,base-p*ps,1.2,p*ps);}}
+  else{cx.fillStyle='rgba(255,92,138,.35)';cx.strokeStyle=CP;cx.beginPath();cx.moveTo(0,base);for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX)));cx.lineTo(px,base-(re[j]*re[j]+im[j]*im[j])*ps);}cx.lineTo(W,base);cx.closePath();cx.fill();cx.stroke();
+    cx.strokeStyle='rgba(255,255,255,.75)';cx.beginPath();for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX))),y=base-(base-24)*0.28-re[j]/sc*(base-24)*0.25;px?cx.lineTo(px,y):cx.moveTo(px,y);}cx.stroke();}
+  line(cx,0,base,W,base,'rgba(191,227,218,.6)');for(let x=-xm+xm/5;x<xm-1e-9;x+=xm/5){line(cx,X(x),base,X(x),base+5,CD);lab(cx,dec(x,0),X(x),base+18,'center',CD,F11);}lab(cx,'x (nm)',W-8,base-6,'right');lab(cx,`t = ${dec(t,1)} fs`,W-8,18,'right');}
+function lower(c){const v=CV.c1;if(!v)return;const cx=v.x;if(c.pt==='st'||c.pt==='ba'||c.pt==='db'){const Em=0.8,{X,Y}=axes(v,0,Em,0,1.05,'E (eV)','T(E)'),k0=k0f(c);
+    cx.fillStyle='rgba(255,209,102,.3)';cx.beginPath();cx.moveTo(X(0),Y(0));for(let E=0.001;E<=Em;E+=0.002){const k=Math.sqrt(E/C);cx.lineTo(X(E),Y(0.95*Math.exp(-2*c.s*c.s*(k-k0)*(k-k0))));}cx.lineTo(X(Em),Y(0));cx.closePath();cx.fill();
+    cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let E=0.001;E<=Em;E+=0.001){const y=Y(Tan(E,c.pt));E<0.0015?cx.moveTo(X(E),y):cx.lineTo(X(E),y);}cx.stroke();cx.lineWidth=1;if(c.V>0&&c.V<Em){line(cx,X(c.V),12,X(c.V),v.H-30,'rgba(255,255,255,.4)',1,[4,4]);lab(cx,'V₀',X(c.V)+4,v.H-36,'left');}
+    cx.font=F12;const lw=Math.max(cx.measureText(T.l_t).width,cx.measureText(T.l_g).width);cx.fillStyle='rgba(7,63,58,.85)';cx.fillRect(v.W-26-lw,14,lw+12,34);lab(cx,T.l_t,v.W-20,26,'right',CS);lab(cx,T.l_g,v.W-20,42,'right',CG);}
+  else{const tm=Math.max(100,t),x0=x0f(c),vg=2*C*k0f(c)/HB;let lo=-100,hi=100;const{X,Y}=axes(v,0,tm,lo,hi,'t (fs)','nm');
+    for(const[i,col]of[[1,CS],[2,CP]]){cx.strokeStyle=col;cx.lineWidth=1.8;cx.beginPath();hist.forEach((h,k)=>{k?cx.lineTo(X(h[0]),Y(h[i])):cx.moveTo(X(h[0]),Y(h[i]));});cx.stroke();}cx.lineWidth=1;
+    cx.setLineDash([5,4]);cx.strokeStyle='rgba(255,255,255,.6)';if(c.pt==='fr'){cx.beginPath();for(let q=0;q<=tm;q+=tm/100){const y=Y(c.s*Math.sqrt(1+Math.pow(HB*q*2*C/(HB*HB)/(2*c.s*c.s),2)));q?cx.lineTo(X(q),y):cx.moveTo(X(q),y);}cx.stroke();}
+    if(c.pt==='ho'){const om=0.005/HB;cx.beginPath();for(let q=0;q<=tm;q+=tm/200){const y=Y(x0*Math.cos(om*q)+vg/om*Math.sin(om*q));q?cx.lineTo(X(q),y):cx.moveTo(X(q),y);}cx.stroke();}cx.setLineDash([]);
+    lab(cx,T.l_x,v.W-20,26,'right',CS);lab(cx,T.l_d,v.W-20,42,'right',CP);if(c.pt!=='wl')lab(cx,T.l_c,v.W-20,58,'right','#fff');}}
+function table(c){const m=meas(),k0=k0f(c),vg=2*C*k0/HB,R=[[T.tim,dec(t,1)+' fs'],[T.k0,dec(k0,3)+' nm⁻¹'],[T.lam,k0>0?dec(TAU/k0,2)+' nm':'∞'],[T.vg,dec(vg,3)+' nm/fs'],[T.mx,dec(m.mx,2)+' nm'],[T.dx,dec(m.dx,2)+' nm'],[T.de,dec(2*C*k0/(2*c.s)*1000,1)+' meV']];
+  if(c.pt==='st'||c.pt==='ba'||c.pt==='db'||c.pt==='wl'){R.push([T.pr,dec(m.R,4)],[T.ptm,dec(m.Tm,4)]);if(c.pt!=='st'&&c.pt!=='wl')R.push([T.pin,dec(m.pin,4)]);if(c.pt!=='wl')R.push([T.te0,sig(Tan(c.E,c.pt),3)],[T.tav,sig(Tavg(c),3)]);}
+  if(c.pt==='ho')R.push([T.per,dec(TAU*HB/0.005,0)+' fs'],[T.s0,dec(Math.sqrt(C/0.005),2)+' nm']);if(c.pt==='ba'&&c.V>c.E)R.push([T.kap,dec(Math.sqrt((c.V-c.E)/C),3)+' nm⁻¹']);
+  R.push([T.nrm,dec(m.n+absL+absR,4)]);$('tb').innerHTML=rows(R);return m;}
+function still(){const c=cfg();draw(c);lower(c);table(c);}
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';$('w_v').style.display=(c.pt==='st'||c.pt==='ba'||c.pt==='db')?'':'none';$('w_a').style.display=(c.pt==='ba'||c.pt==='db')?'':'none';$('w_w').style.display=c.pt==='db'?'':'none';
+  $('eev').textContent=dec(c.E,3)+' eV';$('sgv').textContent=dec(c.s,1)+' nm';$('vvv').textContent=dec(c.V,2)+' eV';$('aav').textContent=dec(c.a,1)+' nm';$('wwv').textContent=dec(c.w,1)+' nm';
+  if(id!=='sp'&&id!=='vw'&&id!=='zm')init(c);$('hi').innerHTML=T['h_'+c.pt];still();mail(`potential ${c.pt}, E0 = ${c.E} eV, sigma = ${c.s} nm, V0 = ${c.V} eV, a = ${c.a} nm, w = ${c.w} nm`);}
+['pt','ee','sg','vv','aa','ww','sp','vw','zm'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});$('rs').onclick=()=>{init(cfg());still();};
+wire();
+function loop(){const c=cfg();if(anim){stepn(c.sp);frame++;if(frame%3===0){const m=meas();hist.push([t,m.mx,m.dx]);if(hist.length>3000)hist.splice(0,2);}const lim=c.pt==='ho'?1e9:c.pt==='fr'?700:Math.max(350,95/Math.max(0.02,2*C*k0f(c)/HB)*2.6);if(t>lim)init(c);}draw(c);if(frame%4===0||!anim){lower(c);table(c);}requestAnimationFrame(loop);}
+window.redraw=still;window._demo=()=>{$('pt').value='ba';$('ee').value='0.2';$('vv').value='0.3';$('aa').value='1';$('sg').value='4';upd({target:{id:'pt'}});stepn(9800);still();anim=false;};
+window._t={cfg,init,stepn,meas,Tan,Tavg,C,HB,t:()=>t};
+upd({target:{id:'pt'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ondas mecánicas: reflexión, ondas estacionarias, dispersión, Doppler</title>
+<meta name="description" content="Aplicación interactiva sobre ondas mecánicas: pulsos en una cuerda y su reflexión en un extremo fijo, libre o en la unión con otra cuerda, ondas estacionarias y resonancias, dispersión con velocidad de fase y de grupo, el efecto Doppler y el cono de Mach.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/waves/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/waves/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/waves/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/waves/">
+<link rel="canonical" href="https://adrianradu.com/waves/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ondas mecánicas: reflexión, ondas estacionarias, dispersión, Doppler">
+<meta property="og:description" content="Aplicación interactiva sobre ondas mecánicas: pulsos en una cuerda y su reflexión en un extremo fijo, libre o en la unión con otra cuerda, ondas estacionarias y resonancias, dispersión con velocidad de fase y de grupo, el efecto Doppler y el cono de Mach.">
+<meta property="og:url" content="https://adrianradu.com/waves/es.html">
+<meta property="og:image" content="https://adrianradu.com/waves/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Ondas mecánicas</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una onda transporta energía sin transportar materia. Qué le ocurre en el <span class="hl hw">extremo de la cuerda</span>, por qué una cuerda vibra con fuerza solo a <span class="hl hc">ciertas frecuencias</span>, por qué un grupo de olas avanza más despacio que sus crestas y qué oye un observador cuando la <span class="hl hb">fuente se mueve</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Ondas mecánicas — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Ondas mecánicas — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. Reflexión en el extremo</h3><ol><li>Tema «Pulsos y reflexión», pulso gaussiano, extremo fijo. Observa el pulso y el diagrama espacio–tiempo de abajo.</li><li>Elige el extremo libre y luego el adaptado (sin reflexión).</li></ol>
+<p><b>Qué observas:</b> en el extremo fijo el pulso vuelve invertido, en el libre vuelve sin invertir y el extremo libre sube al doble de la altura del pulso. En el extremo adaptado el pulso desaparece: toda la energía se absorbe. En el diagrama espacio–tiempo el pulso es una recta cuya pendiente es la velocidad; su color cambia al reflejarse en el extremo fijo.</p>
+<h3>Escenario 2. Paso a otra cuerda</h3><ol><li>Elige «continúa con una cuerda más pesada» y luego «más ligera».</li></ol>
+<p><b>Qué observas:</b> parte del pulso pasa y parte se refleja. Hacia la cuerda más pesada el pulso reflejado se invierte y el transmitido va más despacio y es más estrecho; hacia la más ligera el reflejado no se invierte y el transmitido es más alto y más largo. La energía se reparte según los coeficientes de la tabla.</p>
+<h3>Escenario 3. Las resonancias de una cuerda</h3><ol><li>Tema «Ondas estacionarias», tensión 100 N, extremo fijo, amortiguamiento débil. Sube la frecuencia de 20 a 220 Hz.</li><li>Detente en 50, 100, 150 Hz y cuenta los vientres; luego en 75 Hz.</li><li>Elige el extremo libre y busca de nuevo las resonancias.</li><li>Cambia la tensión.</li></ol>
+<p><b>Qué observas:</b> la amplitud solo crece mucho cuando en la cuerda cabe un número entero de semilongitudes de onda (extremo fijo) o un número impar de cuartos (extremo libre). Las resonancias se desplazan como √T.</p>
+<h3>Escenario 4. Velocidad de fase y velocidad de grupo</h3><ol><li>Tema «Dispersión», medio no dispersivo, luego «olas en agua profunda» y luego «ondas de flexión».</li><li>Sigue el punto rosa (una cresta) y el triángulo amarillo (el centro del paquete).</li></ol>
+<p><b>Qué observas:</b> sin dispersión la cresta y el paquete viajan juntos y el paquete no se deforma. En agua profunda las crestas aparecen detrás del paquete, lo atraviesan y desaparecen delante (v<sub>g</sub> = v<sub>f</sub>/2); en las ondas de flexión ocurre al revés. En ambos casos el paquete se ensancha.</p>
+<h3>Escenario 5. Doppler y el cono de Mach</h3><ol><li>Tema «Efecto Doppler», M = 0, luego 0,5, luego 0,9, 1 y 2.</li></ol>
+<p><b>Qué observas:</b> los frentes se aprietan delante de la fuente y se separan detrás. Con M = 1 se acumulan todos en un solo frente (la barrera del sonido); para M &gt; 1 su envolvente es un cono con el ángulo dado por sin θ = 1/M.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="pu" selected>pulsos y reflexión</option><option value="st">ondas estacionarias</option><option value="gr">dispersión y velocidad de grupo</option><option value="do">efecto Doppler y cono de Mach</option></select></div><div id="w_pu"><div><label for="sh">Forma</label><select id="sh"><option value="g" selected>pulso gaussiano</option><option value="w">tren de ondas</option></select></div><div><label for="en">Extremo derecho</label><select id="en"><option value="fx" selected>fijo</option><option value="fr">libre</option><option value="ab">adaptado (sin reflexión)</option><option value="hv">continúa con una cuerda más pesada</option><option value="lt">continúa con una cuerda más ligera</option></select></div><button id="ps">Enviar de nuevo</button></div><div id="w_st"><div><label for="te">Tensión de la cuerda: <b id="tev"></b></label><input id="te" type="range" min="20" max="200" step="5" value="100"></div><div><label for="ff">Frecuencia: <b id="ffv"></b></label><input id="ff" type="range" min="5" max="500" step="1" value="50"></div><div class="row"><button id="fm">◀ 0,5 Hz</button><button id="fp">0,5 Hz ▶</button></div><div class="row"><div><label for="e2">Extremo derecho</label><select id="e2"><option value="fx" selected>fijo</option><option value="fr">libre</option></select></div><div><label for="qq">Amortiguamiento</label><select id="qq"><option value="20" selected>débil</option><option value="60">medio</option><option value="200">fuerte</option></select></div></div></div><div id="w_gr"><div><label for="md">Medio</label><select id="md"><option value="nd">no dispersivo (cuerda ideal)</option><option value="dw" selected>olas en agua profunda</option><option value="cp">ondas capilares</option><option value="bm">ondas de flexión (barra)</option><option value="pl">guía de ondas (con frecuencia de corte)</option></select></div><div><label for="k0">Número de onda central k₀: <b id="k0v"></b></label><input id="k0" type="range" min="40" max="120" step="2" value="80"></div><div><label for="sk">Anchura espectral Δk: <b id="skv"></b></label><input id="sk" type="range" min="4" max="20" step="1" value="8"></div></div><div id="w_do"><div><label for="mm">Velocidad de la fuente M = v/c: <b id="mmv"></b></label><input id="mm" type="range" min="0" max="2.5" step="0.05" value="0.5"></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Todos los temas parten de la ecuación de ondas en una dimensión, ∂²y/∂t² = c² ∂²y/∂x², cuyas soluciones son superposiciones de formas que se desplazan sin deformarse hacia la derecha y hacia la izquierda, y = f(x − ct) + g(x + ct). Para una cuerda, c = √(T/μ), con T la tensión y μ la masa por unidad de longitud.</p>
+<details><summary>Pulsos y reflexión</summary><p>La simulación integra la ecuación de ondas por diferencias finitas en 400 puntos. En un extremo fijo el desplazamiento es nulo: el pulso reflejado debe anular al incidente, así que vuelve invertido. En un extremo libre la fuerza transversal es nula (la pendiente de la cuerda se anula): el pulso vuelve sin invertir y el extremo sube al doble de la amplitud. Un extremo adaptado (por ejemplo, unido a un amortiguador adecuado) absorbe toda la energía.</p><p>En la unión de dos cuerdas con la misma tensión, el desplazamiento y la pendiente son continuos. De ahí los coeficientes de amplitud R = (c₂ − c₁)/(c₂ + c₁) y T = 2c₂/(c₁ + c₂); la fracción de energía reflejada es R². El extremo fijo y el libre son los casos límite c₂ → 0 y c₂ → ∞.</p></details>
+<details><summary>Ondas estacionarias y resonancia</summary><p>El extremo izquierdo de una cuerda de 1 m (μ = 10 g/m) se mueve sinusoidalmente con amplitud y₀. Las ondas reflejadas en el extremo derecho se superponen a las incidentes y forman ondas estacionarias, con nodos y vientres. La solución estacionaria, con un amortiguamiento proporcional a la velocidad, es y = y₀·Re[sin(k(L − x))/sin(kL)·e^(−iωt)] para el extremo fijo (con cosenos para el libre), donde k es complejo. La amplitud se hace grande cuando sin(kL) es casi nulo: L = nλ/2 para el extremo fijo, L = (2n − 1)λ/4 para el libre. El amortiguamiento limita la altura de las resonancias y las ensancha.</p></details>
+<details><summary>Dispersión, velocidad de fase y velocidad de grupo</summary><p>Si la frecuencia no es proporcional al número de onda, las ondas sinusoidales de longitudes distintas tienen velocidades de fase ω/k distintas y un paquete de ondas se deforma: el medio es dispersivo. La envolvente del paquete se desplaza con la velocidad de grupo v<sub>g</sub> = dω/dk, la pendiente de la tangente a la curva ω(k), que es también la velocidad a la que se transporta la energía. Esta interpretación vale para medios sin absorción y con dispersión moderada, como los modelos de la aplicación; en medios fuertemente dispersivos o absorbentes, la velocidad de grupo puede superar c o incluso hacerse negativa, y el transporte de la energía y de la información requiere un análisis más cuidadoso. En agua profunda ω = √(gk) y v<sub>g</sub> = v<sub>f</sub>/2; para las ondas capilares v<sub>g</sub> = 3v<sub>f</sub>/2; para las ondas de flexión en una barra v<sub>g</sub> = 2v<sub>f</sub>; en una guía de ondas v<sub>f</sub> &gt; c, pero v<sub>g</sub> &lt; c y v<sub>f</sub>·v<sub>g</sub> = c². El paquete se ensancha tanto más deprisa cuanto más ancho es su espectro.</p></details>
+<details><summary>El efecto Doppler y el cono de Mach</summary><p>Una fuente que se mueve con velocidad v = Mc emite frentes de onda esféricos, cada uno centrado en el punto donde estaba la fuente al emitirlo. Delante de la fuente la separación entre frentes es λ(1 − M) y la frecuencia percibida f/(1 − M); detrás, λ(1 + M) y f/(1 + M). Con M = 1 los frentes se acumulan delante de la fuente. Para M &gt; 1 la fuente adelanta a sus propias ondas; la envolvente de los frentes es un cono de semiángulo θ dado por sin θ = 1/M, la onda de choque, y un observador no oye nada hasta que el cono pasa sobre él. Si es el observador quien se mueve con velocidad u hacia una fuente en reposo, la frecuencia percibida es f(1 + u/c): las dos situaciones no son equivalentes, porque las ondas mecánicas tienen un medio de referencia.</p></details>
+<p>Simplificaciones: cuerda perfectamente flexible, amplitudes pequeñas, una dimensión (dos para Doppler, sin la disminución de la amplitud con la distancia); en el tema de la dispersión las magnitudes son adimensionales.</p>
+<section class="extra">
+<h2>Más allá del simulador: las ondas mecánicas en el mundo real</h2>
+<p>Lectura opcional: cómo las ondas sísmicas revelan el interior de la Tierra, cómo vemos con ultrasonidos, qué da el sonido de un instrumento y qué le pasó realmente al puente de Tacoma.</p>
+<details><summary>Las ondas sísmicas y el interior de la Tierra</summary>
+<p><b>Dos tipos de ondas.</b> Un terremoto produce ondas longitudinales (P, de «primarias»), que en la corteza se propagan a 5–8 km/s, y ondas transversales (S, «secundarias»), a 3–4,5 km/s. La diferencia entre sus tiempos de llegada da la distancia al foco, y con tres estaciones se localiza el terremoto. En esa misma diferencia se basan los sistemas de alerta temprana: las ondas P, más rápidas y más débiles, pueden anunciar con unos segundos, o decenas de segundos a grandes distancias, la llegada de las ondas S, más destructivas. Para los terremotos de Vrancea (la principal zona sísmica de Rumanía), Bucarest recibe así un aviso de unos 25 segundos.</p>
+<p><b>Una Tierra «radiografiada» con ondas.</b> Las ondas S no pueden propagarse por los líquidos, porque estos no oponen resistencia a la cizalla. La observación de que las ondas S no llegan al lado opuesto de la Tierra mostró que el núcleo externo es líquido; Beno Gutenberg estableció su profundidad, casi 2 900 km, en 1914. En 1936, la sismóloga danesa Inge Lehmann descubrió, a partir de ondas P débiles que llegaban donde no deberían, que dentro del núcleo líquido hay un núcleo sólido. Todo lo que sabemos de la estructura profunda del planeta viene de la reflexión, la refracción y la velocidad de las ondas, exactamente los fenómenos de la aplicación.</p>
+</details>
+<details><summary>Ultrasonidos, tsunamis e instrumentos musicales</summary>
+<p><b>La ecografía.</b> Un ecógrafo médico emite pulsos de frecuencias de unos pocos megahercios y escucha los ecos reflejados por las superficies entre tejidos de impedancias acústicas distintas, exactamente la reflexión en la unión de dos cuerdas de la aplicación. El tiempo de vuelta da la profundidad, y el efecto Doppler, la velocidad de la sangre. La frecuencia es un compromiso: las frecuencias altas dan imágenes más finas, pero se absorben antes.</p>
+<p><b>Los tsunamis.</b> Las olas largas, con longitudes de onda de cientos de kilómetros, son ondas en aguas poco profundas en relación con su longitud, con velocidad √(gh). A la profundidad media del océano, de unos 4 km, esto supone unos 200 m/s, la velocidad de un avión. Cerca de la costa, la onda se frena, se acorta y crece en altura, y la energía transportada en un frente cada vez más corto causa la destrucción.</p>
+<p><b>El sonido de un instrumento.</b> Una cuerda de guitarra o de violín vibra a la vez en varios modos propios, con frecuencias casi múltiplos enteros de la fundamental; su mezcla da el timbre. Sin embargo, la cuerda sola radia muy poco sonido: la energía pasa por el puente a la tapa armónica, que tiene una gran superficie. En el piano, las cuerdas gruesas y rígidas tienen armónicos un poco más agudos que los múltiplos enteros (inarmonicidad); por eso los afinadores estiran ligeramente las octavas.</p>
+</details>
+<details><summary>El puente de Tacoma: ¿resonancia o algo más?</summary>
+<p><b>Una explicación repetida en muchos libros.</b> El puente colgante de Tacoma Narrows, en el estado de Washington, se derrumbó el 7 de noviembre de 1940, cuatro meses después de su inauguración, tras oscilar verticalmente durante horas y, en su última hora, en torsión, con un viento de 65–68 km/h. La filmación del derrumbe suele mostrarse como ejemplo de resonancia: el viento habría «golpeado» el puente con su frecuencia propia. La explicación es incorrecta: un viento constante no tiene una frecuencia propia que pueda coincidir con la del puente.</p>
+<p><b>El flameo aeroelástico.</b> La causa fue una inestabilidad llamada flameo (flutter): la torsión del tablero cambiaba la forma en que el aire fluía a su alrededor, y las fuerzas aerodinámicas resultantes empujaban el movimiento en fase con él, como un amortiguamiento negativo. La oscilación se automantiene con energía tomada de un flujo constante, igual que un arco hace vibrar la cuerda del violín. Desde entonces, los puentes colgantes se ensayan en túnel de viento y los tableros se diseñan con perfil aerodinámico o con rigidización a torsión.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: ondas mecánicas", "ops": ["Instrucciones", "Ocultar"], "s1": "cuerda 1", "s_hv": "cuerda 2 (4 veces más pesada)", "s_lt": "cuerda 2 (4 veces más ligera)", "e_fx": "extremo fijo", "e_fr": "extremo libre", "e_ab": "extremo adaptado", "e_hv": "unión con una cuerda más pesada", "e_lt": "unión con una cuerda más ligera", "spt": "diagrama espacio–tiempo (rosa: desplazamiento hacia arriba, turquesa: hacia abajo)", "end": "Extremo", "rc": "Coeficiente de reflexión (amplitud)", "invd": "pulso invertido", "tc": "Coeficiente de transmisión (amplitud)", "er": "Energía reflejada", "et": "Energía transmitida", "drv": "vibrador", "slow": "el movimiento se muestra ralentizado", "amp": "amplificación Amáx/y₀", "spd": "Velocidad de las ondas c = √(T/μ)", "f1": "Fundamental f₁", "res": "Resonancias en", "genv": "▼ centro del paquete (velocidad de grupo)", "gcr": "● una cresta (velocidad de fase)", "dch": "cuerda desde el origen: velocidad de fase ω/k", "dtg": "tangente: velocidad de grupo dω/dk", "med": "Medio", "vp": "Velocidad de fase v<sub>f</sub>", "vg": "Velocidad de grupo v<sub>g</sub>", "wid": "Anchura inicial del paquete 1/Δk", "sprd": "El paquete se ensancha", "yes": "sí", "no": "no", "m_nd": "no dispersivo", "m_dw": "agua profunda", "m_cp": "ondas capilares", "m_bm": "flexión", "m_pl": "guía de ondas", "w_nd": "ω = ck", "w_dw": "ω = √(gk)", "w_cp": "ω ∝ k^(3/2)", "w_bm": "ω ∝ k²", "w_pl": "ω = √(ω₀² + c²k²)", "mang": "ángulo de Mach", "dah": "delante: 1/(1 − M)", "dbh": "detrás: 1/(1 + M)", "fa": "f′/f delante de la fuente (A)", "fb": "f′/f detrás de la fuente (B)", "la": "Longitud de onda delante", "lb": "Longitud de onda detrás", "nosnd": "el sonido llega con el cono", "reg": "Régimen", "sub": "subsónico", "son": "sónico", "sup": "supersónico", "h_pu": "Un pulso sale hacia la derecha; el extremo izquierdo está adaptado, así que lo que vuelve no se refleja por segunda vez.", "h_st": "El extremo izquierdo lo mueve un vibrador con amplitud y₀; la zona sombreada muestra la amplitud de la oscilación en cada punto.", "h_gr": "Un paquete de ondas es la suma de muchas ondas sinusoidales con números de onda próximos a k₀; las unidades se eligen de modo que la velocidad de fase sea 1 para k = 80.", "h_do": "La fuente (rosa) emite un frente de onda a intervalos iguales y se mueve hacia la derecha; A y B son observadores en reposo."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Mechanical waves: pulses and reflection (finite differences), driven standing waves (analytic, damped), dispersion and group velocity (sum of modes), Doppler effect and Mach cone.
+const F12='12px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||CD;cx.font=F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+const cfg=()=>({tp:$('tp').value,sh:$('sh').value,en:$('en').value,te:+$('te').value,f:+$('ff').value,e2:$('e2').value,q:+$('qq').value,md:$('md').value,k0:+$('k0').value,sk:+$('sk').value,M:+$('mm').value});
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+// ---------- pulses on a string: leapfrog scheme, y_new = 2y − y_old + r²(y[i+1] − 2y[i] + y[i−1]) ----------
+const NP=400,HR=150;let Y,Yo,Yn,R2,rr=[1,1],J=NP,hist=[],ns=0;const off=document.createElement('canvas');off.width=NP/2+1;off.height=HR;
+function pinit(){const c=cfg();let r1=1,r2=1;J=NP;if(c.en==='hv'){J=240;r2=0.5;}else if(c.en==='lt'){J=240;r1=0.5;}rr=[r1,r2];R2=new Float64Array(NP+1);for(let i=0;i<=NP;i++)R2[i]=i<J?r1*r1:i>J?r2*r2:2/(1/(r1*r1)+1/(r2*r2));
+  const f=x=>c.sh==='g'?Math.exp(-(((x-60)/14)**2)):x>20&&x<120?Math.sin((x-20)*TAU/25)*Math.sin((x-20)*Math.PI/100)**2:0;Y=new Float64Array(NP+1);Yo=new Float64Array(NP+1);Yn=new Float64Array(NP+1);for(let i=0;i<=NP;i++){Y[i]=f(i);Yo[i]=f(i+r1);}hist=[];ns=0;}
+function pstep(){const c=cfg(),n=NP;for(let i=1;i<n;i++)Yn[i]=2*Y[i]-Yo[i]+R2[i]*(Y[i+1]-2*Y[i]+Y[i-1]);Yn[0]=Y[1]+(rr[0]-1)/(rr[0]+1)*(Yn[1]-Y[0]);const r=rr[1];
+  if(c.en==='fx')Yn[n]=0;else if(c.en==='fr')Yn[n]=2*Y[n]-Yo[n]+2*r*r*(Y[n-1]-Y[n]);else Yn[n]=Y[n-1]+(r-1)/(r+1)*(Yn[n-1]-Y[n]);
+  const t=Yo;Yo=Y;Y=Yn;Yn=t;ns++;if(ns%2===0){const h=new Float32Array(NP/2+1);for(let i=0;i<=NP/2;i++)h[i]=Y[2*i];hist.unshift(h);if(hist.length>HR)hist.pop();}}
+function pulse(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),x0=W*0.05,x1=W*0.93,X=i=>x0+(x1-x0)*i/NP,ym=H*0.52,A=H*0.3;cx.clearRect(0,0,W,H);line(cx,x0,ym,x1,ym,'rgba(191,227,218,.2)',1,[4,4]);
+  for(const[a,b,w]of J<NP?[[0,J,c.en==='lt'?4:2],[J,NP,c.en==='lt'?1.5:5]]:[[0,NP,2.5]]){cx.strokeStyle=a?CG:CS;cx.lineWidth=w;cx.beginPath();for(let i=a;i<=b;i++){i>a?cx.lineTo(X(i),ym-A*Y[i]):cx.moveTo(X(i),ym-A*Y[i]);}cx.stroke();}cx.lineWidth=1;
+  if(J<NP){line(cx,X(J),H*0.12,X(J),H*0.9,'rgba(255,209,102,.5)',1,[3,3]);lab(cx,T.s1,(x0+X(J))/2,H*0.94,'center',CS);lab(cx,T['s_'+c.en],(X(J)+x1)/2,H*0.94,'center',CG);}
+  const ye=ym-A*Y[NP];if(c.en==='fx'){cx.fillStyle='#2a8f80';cx.fillRect(x1,H*0.2,W*0.02,H*0.64);}else if(c.en==='fr'){line(cx,x1+4,H*0.15,x1+4,H*0.89,CD,3);cx.strokeStyle=CG;cx.lineWidth=2.5;cx.beginPath();cx.arc(x1+4,ye,7,0,TAU);cx.stroke();cx.lineWidth=1;}else lab(cx,'→',x1+14,ym+4,'center',CD);
+  lab(cx,T['e_'+c.en],8,16,'left',CG);}
+function spacetime(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,o=off.getContext('2d'),im=o.createImageData(off.width,HR),w=off.width;
+  for(let j=0;j<HR;j++){const h=hist[j];for(let i=0;i<w;i++){const q=h?Math.max(-1,Math.min(1,h[i]*1.6)):0,k=(j*w+i)*4,a=Math.abs(q);im.data[k]=7+(q>0?248:88)*a;im.data[k+1]=63+(q>0?29:182)*a;im.data[k+2]=58+(q>0?80:182)*a;im.data[k+3]=255;}}
+  o.putImageData(im,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(off,W*0.05,H*0.1,W*0.88,H*0.82);if(J<NP)line(cx,W*0.05+W*0.88*J/NP,H*0.1,W*0.05+W*0.88*J/NP,H*0.92,'rgba(255,209,102,.5)',1,[3,3]);
+  lab(cx,T.spt,8,16,'left');lab(cx,'x →',W*0.93,H*0.985,'right');lab(cx,'t ↓',W*0.045,H*0.5,'right');}
+function tabP(){const c=cfg(),c2=rr[1]/rr[0],Rr=c.en==='fx'?-1:c.en==='fr'?1:c.en==='ab'?0:(c2-1)/(c2+1);const r=[[T.end,T['e_'+c.en]],[T.rc,dec(Rr,3)+(Rr<0?` (${T.invd})`:'')]];
+  if(J<NP)r.push(['c₂/c₁',dec(c2,2)],['μ₂/μ₁',dec(1/(c2*c2),2)],[T.tc,dec(2*c2/(c2+1),3)],[T.er,dec(100*Rr*Rr,1)+' %'],[T.et,dec(100*(1-Rr*Rr),1)+' %']);return rows(r);}
+// ---------- standing waves: string driven at x = 0, y = y0·Re[S(k(L−x))/S(kL)·e^(−iωt)], k² = (ω² + iγω)/c² ----------
+const MU=0.01,LS=1;let phs=0;
+function stand(c,f){const cc=Math.sqrt(c.te/MU),w=TAU*f,a=w*w/(cc*cc),b=c.q*w/(cc*cc),m=Math.hypot(a,b),kr=Math.sqrt((m+a)/2),ki=Math.sqrt((m-a)/2),fr=c.e2==='fr',
+    S=(x,y)=>fr?[Math.cos(x)*Math.cosh(y),-Math.sin(x)*Math.sinh(y)]:[Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)],d=S(kr*LS,ki*LS),dd=d[0]*d[0]+d[1]*d[1];
+  return{cc,at:x=>{const n=S(kr*(LS-x),ki*(LS-x));return[(n[0]*d[0]+n[1]*d[1])/dd,(n[1]*d[0]-n[0]*d[1])/dd];},amax:()=>{let m2=0;for(let i=0;i<=200;i++){const n=S(kr*LS*i/200,ki*LS*i/200);m2=Math.max(m2,(n[0]*n[0]+n[1]*n[1])/dd);}return Math.sqrt(m2);}};}
+function standing(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),s=stand(c,c.f),x0=W*0.07,x1=W*0.93,ym=H*0.52,sc=H*0.38/15,n=300,P=[];cx.clearRect(0,0,W,H);line(cx,x0,ym,x1,ym,'rgba(191,227,218,.2)',1,[4,4]);
+  for(let i=0;i<=n;i++)P.push(s.at(LS*i/n));const cl=q=>Math.max(-H*0.42,Math.min(H*0.42,q));cx.fillStyle='rgba(95,245,240,.10)';cx.beginPath();P.forEach((q,i)=>{const e=cl(Math.hypot(q[0],q[1])*sc),x=x0+(x1-x0)*i/n;i?cx.lineTo(x,ym-e):cx.moveTo(x,ym-e);});for(let i=n;i>=0;i--)cx.lineTo(x0+(x1-x0)*i/n,ym+cl(Math.hypot(P[i][0],P[i][1])*sc));cx.fill();
+  cx.strokeStyle=CS;cx.lineWidth=2.2;cx.beginPath();P.forEach((q,i)=>{const y=cl((q[0]*Math.cos(phs)+q[1]*Math.sin(phs))*sc),x=x0+(x1-x0)*i/n;i?cx.lineTo(x,ym-y):cx.moveTo(x,ym-y);});cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CP;cx.fillRect(x0-10,ym-cl(Math.cos(phs)*sc)-8,10,16);lab(cx,T.drv,x0,H*0.95,'center',CP);if(c.e2==='fx'){cx.fillStyle='#2a8f80';cx.fillRect(x1,H*0.2,W*0.02,H*0.64);}else line(cx,x1+4,H*0.15,x1+4,H*0.89,CD,3);
+  lab(cx,`f = ${dec(c.f,1)} Hz`,8,16,'left',CG);lab(cx,T.slow,W-8,16,'right');}
+function plotS(){const v=CV.c1,c=cfg(),{X,Y}=axes(v,0,500,0,16,'f (Hz)',T.amp),cx=v.x;cx.strokeStyle=CS;cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<=490;i++){const f=5+i,a=Math.min(16,stand(c,f).amax());i?cx.lineTo(X(f),Y(a)):cx.moveTo(X(f),Y(a));}cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CG;cx.beginPath();cx.arc(X(c.f),Y(Math.min(16,stand(c,c.f).amax())),5,0,TAU);cx.fill();}
+function tabS(){const c=cfg(),s=stand(c,c.f),f1=c.e2==='fx'?s.cc/(2*LS):s.cc/(4*LS);return rows([[T.spd,dec(s.cc,1)+' m/s'],['λ = c/f',dec(s.cc/c.f,3)+' m'],['2L/λ',dec(2*LS*c.f/s.cc,2)],[T.f1,dec(f1,1)+' Hz'],[T.res,c.e2==='fx'?'f₁, 2f₁, 3f₁, …':'f₁, 3f₁, 5f₁, …'],['f/f₁',dec(c.f/f1,2)],[T.amp,dec(s.amax(),2)]]);}
+// ---------- dispersion: Gaussian packet as a sum of 61 modes, ω(k) normalised so that v_phase = 1 at k = 80 ----------
+const DISP={nd:k=>k,dw:k=>80*Math.sqrt(k/80),cp:k=>80*Math.pow(k/80,1.5),bm:k=>k*k/80,pl:k=>0.8*Math.sqrt(3600+k*k)},DK=Math.PI/1.6;let tg=0;
+const vph=(c,k)=>DISP[c.md](k)/k,vgr=(c,k)=>(DISP[c.md](k+0.01)-DISP[c.md](k-0.01))/0.02;
+function group(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),w=DISP[c.md],k0=c.k0,w0=w(k0),vg=vgr(c,k0),vp=w0/k0,x0=0.12,M=[];let sa=0;cx.clearRect(0,0,W,H);
+  for(let j=-30;j<=30;j++){const k=k0+j*DK;if(k<=1)continue;const a=Math.exp(-((k-k0)**2)/(2*c.sk*c.sk));M.push([k,w(k),a]);sa+=a;}const ym=H*0.52,A=H*0.36,n=Math.round(W),ys=[],es=[];
+  for(let i=0;i<=n;i++){const x=i/n-x0;let re=0,er=0,ei=0;for(const[k,wk,a]of M){re+=a*Math.cos(k*x-wk*tg);const p=(k-k0)*x-(wk-w0)*tg;er+=a*Math.cos(p);ei+=a*Math.sin(p);}ys.push(re/sa);es.push(Math.hypot(er,ei)/sa);}
+  line(cx,0,ym,W,ym,'rgba(191,227,218,.2)',1,[4,4]);for(const sg of[1,-1]){cx.strokeStyle='rgba(255,209,102,.7)';cx.setLineDash([4,3]);cx.beginPath();es.forEach((e,i)=>{i?cx.lineTo(i,ym-sg*A*e):cx.moveTo(i,ym-sg*A*e);});cx.stroke();}cx.setLineDash([]);
+  cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();ys.forEach((y,i)=>{i?cx.lineTo(i,ym-A*y):cx.moveTo(i,ym-A*y);});cx.stroke();cx.lineWidth=1;
+  const xe=(x0+vg*tg)*W,xc=(x0+vp*tg)*W;cx.fillStyle=CG;cx.beginPath();cx.moveTo(xe,H*0.08);cx.lineTo(xe-7,H*0.03);cx.lineTo(xe+7,H*0.03);cx.fill();cx.fillStyle=CP;cx.beginPath();cx.arc(xc,H*0.94,5,0,TAU);cx.fill();
+  lab(cx,T.genv,8,16,'left',CG);lab(cx,T.gcr,W-8,16,'right',CP);if(x0+Math.max(vg,0.2)*tg>0.97||tg>12)tg=0;}
+function plotD(){const v=CV.c1,c=cfg(),w=DISP[c.md],k0=c.k0,{X,Y}=axes(v,0,160,0,220,'k','ω'),cx=v.x;cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let k=1;k<=160;k++){const y=Math.min(220,w(k));k>1?cx.lineTo(X(k),Y(y)):cx.moveTo(X(k),Y(y));}cx.stroke();cx.lineWidth=1;
+  const w0=w(k0),vg=vgr(c,k0),cl=(k,y)=>[X(k),Y(Math.max(0,Math.min(220,y)))];line(cx,X(0),Y(0),...cl(160,Math.min(220,w0/k0*160)),CP,1,[5,4]);const a=cl(k0-50,w0-50*vg),b=cl(k0+50,w0+50*vg);line(cx,a[0],a[1],b[0],b[1],CG,1.5);
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(k0),Y(w0),5,0,TAU);cx.fill();lab(cx,T.dch,X(156),Y(34),'right',CP);lab(cx,T.dtg,X(156),Y(14),'right',CG);}
+function tabG(){const c=cfg(),vp=vph(c,c.k0),vg=vgr(c,c.k0);return rows([[T.med,T['m_'+c.md]],['ω(k)',T['w_'+c.md]],[T.vp,dec(vp,3)],[T.vg,dec(vg,3)],['v<sub>g</sub>/v<sub>f</sub>',dec(vg/vp,3)],[T.wid,dec(1/c.sk,3)],[T.sprd,Math.abs(vgr(c,c.k0+1)-vgr(c,c.k0-1))<1e-6?T.no:T.yes]]);}
+// ---------- Doppler effect and Mach cone ----------
+let td=0,FR=[];const CW=0.25,TE=0.11;
+function doppler(dt){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),M=c.M,xs0=M<0.03?0.5:0.1;td+=dt;const ne=Math.floor(td/TE);while(FR.length<=ne){const te=FR.length*TE;FR.push({x:xs0+M*CW*te,t:te});}
+  const xs=xs0+M*CW*td,ym=H/2;cx.clearRect(0,0,W,H);for(const f of FR){const r=CW*(td-f.t)*W;if(r>W*1.6)continue;cx.strokeStyle='rgba(95,245,240,.55)';cx.beginPath();cx.arc(f.x*W,ym,r,0,TAU);cx.stroke();}
+  if(M>1){const th=Math.asin(1/M),Lc=W;line(cx,xs*W,ym,xs*W-Lc*Math.cos(th),ym-Lc*Math.sin(th),CG,1.5);line(cx,xs*W,ym,xs*W-Lc*Math.cos(th),ym+Lc*Math.sin(th),CG,1.5);lab(cx,`${T.mang}: ${dec(th*180/Math.PI,1)}°`,8,16,'left',CG);}
+  cx.fillStyle=CP;cx.beginPath();cx.arc(xs*W,ym,6,0,TAU);cx.fill();for(const[x,t]of[[0.03,'B'],[0.97,'A']]){cx.fillStyle=CN;cx.fillRect(x*W-5,ym-5,10,10);lab(cx,t,x*W,ym-12,'center',CN);}
+  lab(cx,`M = v/c = ${dec(M,2)}`,W-8,16,'right',CG);if(xs>1.15||td>40){td=0;FR=[];}}
+function plotM(){const v=CV.c1,c=cfg(),{X,Y}=axes(v,0,2.5,0,6,'M = v/c',"f′/f"),cx=v.x;line(cx,X(1),Y(0),X(1),Y(6),'rgba(255,209,102,.5)',1,[5,4]);
+  cx.lineWidth=1.8;cx.strokeStyle=CP;cx.beginPath();for(let i=0;i<=83;i++){const m=i/100;i?cx.lineTo(X(m),Y(1/(1-m))):cx.moveTo(X(m),Y(1));}cx.stroke();cx.strokeStyle=CS;cx.beginPath();for(let i=0;i<=250;i++){const m=i/100;i?cx.lineTo(X(m),Y(1/(1+m))):cx.moveTo(X(m),Y(1));}cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CG;if(c.M<1){cx.beginPath();cx.arc(X(c.M),Y(Math.min(6,1/(1-c.M))),5,0,TAU);cx.fill();}cx.beginPath();cx.arc(X(c.M),Y(1/(1+c.M)),5,0,TAU);cx.fill();lab(cx,T.dah,X(0.45),Y(3.2),'left',CP);lab(cx,T.dbh,X(1.4),Y(0.9),'left',CS);}
+function tabD(){const c=cfg(),M=c.M;return rows([['M = v/c',dec(M,2)],[T.fa,M<1?dec(1/(1-M),3):T.nosnd],[T.fb,dec(1/(1+M),3)],[T.la,M<1?dec(1-M,3)+' λ':'—'],[T.lb,dec(1+M,3)+' λ'],[T.mang,M>1?dec(Math.asin(1/M)*180/Math.PI,1)+'°':'—'],[T.reg,M<0.995?T.sub:M<=1.005?T.son:T.sup]]);}
+// ---------- main ----------
+const TAB={pu:tabP,st:tabS,gr:tabG,'do':tabD};
+function still(){const c=cfg();if(!CV.c1)return;if(c.tp==='st')plotS();else if(c.tp==='gr')plotD();else if(c.tp==='do')plotM();$('tb').innerHTML=TAB[c.tp]();}
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';for(const k of['pu','st','gr','do'])$('w_'+k).style.display=c.tp===k?'':'none';if(id==='tp'||id==='sh'||id==='en'||!Y)pinit();if(id==='tp'||id==='md'||id==='k0'||id==='sk')tg=0;if(id==='tp'||id==='mm'){td=0;FR=[];}
+  $('tev').textContent=c.te+' N';$('ffv').textContent=dec(c.f,1)+' Hz';$('k0v').textContent=c.k0;$('skv').textContent=c.sk;$('mmv').textContent=dec(c.M,2);$('hi').innerHTML=T['h_'+c.tp];still();
+  mail(`topic ${c.tp}, pulse ${c.sh}, end ${c.en}, tension ${c.te} N, f = ${c.f} Hz, end ${c.e2}, damping ${c.q}, medium ${c.md}, k0 = ${c.k0}, dk = ${c.sk}, M = ${c.M}`);}
+['tp','sh','en','te','ff','e2','qq','md','k0','sk','mm'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('ps').onclick=()=>pinit();$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+for(const[id,d]of[['fm',-0.5],['fp',0.5]])$(id).onclick=()=>{$('ff').value=Math.max(5,Math.min(500,+$('ff').value+d));upd();};
+$('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
+let last=performance.now();function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;const c=cfg();
+  if(c.tp==='pu'){if(dt){const k=rr[0]<1?4:2;for(let i=0;i<k;i++)pstep();if(ns>1500)pinit();}pulse();spacetime();}else if(c.tp==='st'){phs+=dt*5;standing();}else if(c.tp==='gr'){tg+=dt*0.1;group();}else doppler(dt);requestAnimationFrame(loop);}
+window.redraw=still;window._demo=()=>{$('tp').value='pu';$('en').value='hv';upd({target:{id:'tp'}});};window._t={cfg,stand,vph,vgr,Y:()=>Y,ns:()=>ns,pstep,pinit};
+upd({target:{id:'tp'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,11 @@
+// Preguntas del cuestionario de la aplicación sobre el modelo de Kronig–Penney (español).
+const QUIZ=[
+ {q:"¿Por qué aparecen bandas prohibidas en el borde de la zona de Brillouin?",o:["la onda del electrón sufre reflexión de Bragg en la red y se forman ondas estacionarias de energías distintas","los electrones se repelen entre sí","allí la energía cinética es nula"],a:0,e:"En k = n·π/d las reflexiones de todas las celdas se suman en fase."},
+ {q:"¿Qué le ocurre a un nivel de un pozo cuando se juntan N pozos idénticos?",o:["se desdobla en N niveles próximos","sigue siendo un solo nivel, N veces más profundo","desaparece"],a:0,e:"El acoplamiento por efecto túnel rompe la degeneración: N niveles, que para N grande forman una banda."},
+ {q:"Predice y luego comprueba: si engrosas las barreras, las bandas permitidas…",o:["se estrechan","se ensanchan","no cambian"],a:0,e:"El efecto túnel disminuye, el acoplamiento entre pozos disminuye y las bandas se acercan a los niveles del pozo aislado."},
+ {q:"Predice y luego comprueba: si subes la barrera, la masa efectiva en el fondo de la primera banda…",o:["aumenta","disminuye","sigue igual a la masa del electrón libre"],a:0,e:"La banda se aplana, y m* es inversamente proporcional a la curvatura."},
+ {q:"Mide en la aplicación: ¿cuánto vale la banda prohibida entre las bandas 1 y 2 para V₀ = 8 eV, a = 0,40 nm, b = 0,10 nm (en eV)?",a:2.311,u:"eV",tol:0.02,e:"Se lee en la tabla del tema «Bandas de energía»."},
+ {q:"Mide en la aplicación: ¿cuánto vale la masa efectiva en el fondo de la banda 1 para los mismos valores (en masas del electrón libre)?",a:1.370,u:"mₑ",tol:0.03,e:"Se lee en la tabla del tema «Masa efectiva y llenado de bandas»."},
+ {make(){const d=qr(30,80,5)/100,E=0.0381*(Math.PI/d)**2;return{q:`Calcula: la energía del electrón libre en el borde de la primera zona de Brillouin, k = π/d, para d = ${qf(d,2)} nm (en eV; ħ²/(2mₑ) = 0,0381 eV·nm²).`,a:E,u:"eV",tol:0.03,e:`E = (ħ²/2mₑ)·(π/d)² = ${qf(E,3)} eV.`};}},
+ {make(){const W=qr(5,30)/10,d=qr(30,80,5)/100,m=0.1524/(W*d*d);return{q:`Calcula: la masa efectiva en el fondo de una banda de enlace fuerte de anchura W = ${qf(W,2)} eV y d = ${qf(d,2)} nm, en masas del electrón libre (ħ²/mₑ = 0,0762 eV·nm²).`,a:m,u:"mₑ",tol:0.03,e:`m*/mₑ = 2·(ħ²/mₑ)/(W·d²) = ${qf(m,3)}.`};}}
+];

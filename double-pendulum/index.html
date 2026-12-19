@@ -47,14 +47,19 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 .notes p{margin:0 0 6px;text-align:justify}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style></head><body>
-<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>The double pendulum and chaos</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The double pendulum and chaos</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
 <p>Two <span class="hl hw">point masses</span> hang one below the other on massless rods, without friction. The motion follows from Lagrange’s equations and is <span class="hl hc">chaotic</span>: a <span class="hl hb">twin pendulum</span>, started with an initial angle larger by only δ, moves together with the first for a few seconds, and then the two separate completely.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The double pendulum and chaos — figure 1 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 <div><select id="pl" aria-label="Second graph"></select></div>
-<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The double pendulum and chaos — figure 2 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 </div>
 <aside>
 <div class="row"><div><label for="l1">L<sub>1</sub> = <b id="l1v"></b> m</label><input id="l1" type="range" min="0.5" max="3" step="0.1" value="2.2"></div>
@@ -82,14 +87,15 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
-  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
 let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
 const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
 if(v)show();else{d.append(L[0]+' ');const bs=[];
   for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
     b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
     b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
-    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
       v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
     bs.push(b);d.append(b);}
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
@@ -98,7 +104,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <p>Equations of motion (angles from the vertical, μ = 1 + m<sub>1</sub>/m<sub>2</sub>, r = L<sub>2</sub>/L<sub>1</sub>): μθ<sub>1</sub>″ + r cos(θ<sub>2</sub> − θ<sub>1</sub>)θ<sub>2</sub>″ = r ω<sub>2</sub><sup>2</sup> sin(θ<sub>2</sub> − θ<sub>1</sub>) − μ(g/L<sub>1</sub>) sin θ<sub>1</sub> and cos(θ<sub>2</sub> − θ<sub>1</sub>)θ<sub>1</sub>″ + rθ<sub>2</sub>″ = −ω<sub>1</sub><sup>2</sup> sin(θ<sub>2</sub> − θ<sub>1</sub>) − (g/L<sub>1</sub>) sin θ<sub>2</sub>, a linear system for the angular accelerations, solved exactly at every step. The bobs can also be dragged with the mouse to set θ<sub>10</sub> and θ<sub>20</sub>; the line behind body 2 is its path over the last 3 s.</p>
 <p>Calculation: fourth-order Runge–Kutta method on (θ<sub>1</sub>, θ<sub>2</sub>, ω<sub>1</sub>, ω<sub>2</sub>), with steps of 0.02 ms of simulated time, g = 9.80665 m/s². The total energy E = E<sub>c</sub> + E<sub>p</sub> must stay constant: the last row of the table shows the relative numerical error (E − E<sub>0</sub>)/(E<sub>0</sub> − E<sub>min</sub>), where E<sub>min</sub> = −g[(m<sub>1</sub> + m<sub>2</sub>)L<sub>1</sub> + m<sub>2</sub>L<sub>2</sub>] is the energy at rest at the bottom, so E<sub>0</sub> − E<sub>min</sub> is the energy available for the motion, independent of the zero of the potential energy. The simulation stops when this error exceeds 10<sup>−9</sup>, which happens quickly only for extreme parameters (short rods, a heavy lower body and large angular velocities). Lower-order schemes, such as the second-order recurrence with backward-difference angular velocities, lose the true trajectory after only a few seconds.</p>
-<p>Chaos: the distance d = [(Δθ<sub>1</sub>)<sup>2</sup> + (Δθ<sub>2</sub>)<sup>2</sup>]<sup>1/2</sup> between the two pendulums grows on average as e<sup>λt</sup>, so lg d increases roughly linearly in time; the slope gives the Lyapunov exponent λ (λ ≈ slope × ln 10). At small energies the motion is quasi-periodic and d grows only slowly.</p>
+<p>Chaos: the distance d = [(Δθ<sub>1</sub>)<sup>2</sup> + (Δθ<sub>2</sub>)<sup>2</sup>]<sup>1/2</sup> between the two pendulums grows on average as e<sup>λt</sup>, so lg d increases roughly linearly in time; the slope gives an estimate of the Lyapunov exponent λ (λ ≈ slope × ln 10), valid only over the stretch where the separation is still small and grows exponentially; once d becomes comparable to the size of the system the curve saturates and the slope loses this meaning. At small energies the motion is quasi-periodic and d grows only slowly.</p>
 <section class="extra">
 <h2>Beyond the simulator: what is misunderstood about the double pendulum</h2>
 <p>Optional reading: a few intuitive but false ideas about the double pendulum and about chaos.</p>
@@ -226,8 +232,8 @@ c1.onpointerup=c1.onpointercancel=()=>{drag=null;};
 plots();size();requestAnimationFrame(loop);
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keplerian Orbits: Kepler’s Laws, Manoeuvres, Gravity Assist</title>
+<meta name="description" content="Interactive app on motion in a central gravitational field: launching a satellite and the shape of the orbit as a function of speed, Kepler’s laws, the cosmic velocities, orbital manoeuvres and the Hohmann transfer, gravity assist at Jupiter and the third law in the Solar System.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/kepler/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/kepler/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/kepler/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/kepler/">
+<link rel="canonical" href="https://adrianradu.com/kepler/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keplerian Orbits: Kepler’s Laws, Manoeuvres, Gravity Assist">
+<meta property="og:description" content="Interactive app on motion in a central gravitational field: launching a satellite and the shape of the orbit as a function of speed, Kepler’s laws, the cosmic velocities, orbital manoeuvres and the Hohmann transfer, gravity assist at Jupiter and the third law in the Solar System.">
+<meta property="og:url" content="https://adrianradu.com/kepler/">
+<meta property="og:image" content="https://adrianradu.com/kepler/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:1}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/index.html#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Keplerian Orbits</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A single force, the 1/r² attraction, produces circles, ellipses, parabolas and hyperbolas. Choose the <span class="hl hw">launch speed</span> and see which orbit results, move a satellite to the <span class="hl hc">geostationary orbit</span> with two impulses and steal a little energy from <span class="hl hb">Jupiter</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Keplerian Orbits — figure 1 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Keplerian Orbits — figure 2 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenario 1. Newton’s cannon</h3><ol><li>Topic “Launch into orbit”, altitude 200 km, angle 0°. Set the speed to 0.8 of the circular speed, then to 1.00, 1.20, 1.41 and 1.50.</li><li>Look at the coloured sectors and at the energy graph.</li></ol>
+<p><b>What you see:</b> below the circular speed the satellite descends and, if the perigee drops below the surface, it falls. At exactly the circular speed the orbit is a circle; above it, the launch point becomes the perigee and the orbit stretches. At √2 ≈ 1.414 of the circular speed the ellipse opens into a parabola: this is the escape speed. The sectors, covered in equal times, have equal areas (the second law): the satellite is fast at perigee and slow at apogee. Kinetic and potential energy turn into each other while their sum stays constant.</p>
+<h3>Scenario 2. Oblique launch</h3><ol><li>Keep the speed at 1.00 and change the angle to +20°, then to −20°.</li></ol>
+<p><b>What you see:</b> the semi-major axis and the period do not change (they depend only on the energy), but the orbit becomes elliptical and the perigee drops: the direction of the velocity changes the shape, not the size, of the orbit.</p>
+<h3>Scenario 3. The Hohmann transfer</h3><ol><li>Topic “Orbital manoeuvres”: the satellite is on a circular orbit at 300 km and the target is the geostationary orbit.</li><li>Set Δv to the first impulse in the table and press “Fire the engine”. Wait until apogee (A).</li><li>Give the second impulse there. If your timing was off, correct with small impulses.</li></ol>
+<p><b>What you see:</b> an impulse along the motion raises the opposite point of the orbit, not the one where it was given. Two tangential impulses, at the perigee and the apogee of the transfer ellipse, are the most economical way between two circular orbits. A braking impulse (negative Δv) lowers the orbit; large enough, it brings the satellite back into the atmosphere.</p>
+<h3>Scenario 4. The gravitational slingshot</h3><ol><li>Topic “Gravity assist”, arrival at 90° to the planet’s velocity, passing behind the planet, then in front of it.</li><li>Reduce the closest distance and watch the velocity triangle.</li></ol>
+<p><b>What you see:</b> relative to the planet, the probe leaves at exactly the speed at which it came; the planet only rotates its velocity. Relative to the Sun, the planet’s velocity is added to this rotated velocity: passing behind the planet the probe gains speed; passing in front it loses speed.</p>
+<h3>Scenario 5. The third law</h3><ol><li>Topic “Solar System”: change the semi-major axis of the yellow body and follow its point on the logarithmic graph.</li><li>Change the eccentricity at fixed semi-major axis.</li></ol>
+<p><b>What you see:</b> all bodies lie on the same line of slope 3/2: T² is proportional to a³. The eccentricity does not change the period but strongly changes the speed at perihelion and aphelion: this is how a comet moves.</p></div>
+</div>
+<aside>
+<div><label for="tp">Topic</label><select id="tp"><option value="or" selected>launch into orbit</option><option value="mn">orbital manoeuvres (Hohmann)</option><option value="ga">gravity assist</option><option value="ss">the Solar System and the third law</option></select></div><div id="w_or" style="display:flex;flex-direction:column;gap:14px"><div><label for="hh">Launch altitude: <b id="hhv"></b></label><input id="hh" type="range" min="0" max="100" step="1" value="13"></div><div><label for="kk">Launch speed: <b id="kkv"></b></label><input id="kk" type="range" min="0.5" max="1.6" step="0.005" value="1"></div><div><label for="gm">Angle to the horizontal: <b id="gmv"></b></label><input id="gm" type="range" min="-40" max="40" step="1" value="0"></div><button id="ra">Launch again</button></div><div id="w_mn" style="display:flex;flex-direction:column;gap:14px"><div><label for="r2">Radius of the target orbit: <b id="r2v"></b></label><input id="r2" type="range" min="7000" max="42164" step="1" value="42164"></div><div><label for="dv">Impulse Δv (along the motion): <b id="dvv"></b></label><input id="dv" type="range" min="-2500" max="2500" step="5" value="0"></div><div class="row"><button id="bn">Fire the engine</button><button id="rs">Start over</button></div></div><div id="w_ga" style="display:flex;flex-direction:column;gap:14px"><div><label for="vi">Arrival speed relative to the planet, v∞: <b id="viv"></b></label><input id="vi" type="range" min="3" max="20" step="0.1" value="8"></div><div><label for="rp">Closest distance from the centre: <b id="rpv"></b></label><input id="rp" type="range" min="1.1" max="30" step="0.1" value="3"></div><div><label for="al">Arrival direction relative to the planet’s velocity: <b id="alv"></b></label><input id="al" type="range" min="0" max="180" step="1" value="90"></div><div><label for="sd">Passage</label><select id="sd"><option value="1">in front of the planet</option><option value="-1" selected>behind the planet</option></select></div></div><div id="w_ss" style="display:flex;flex-direction:column;gap:14px"><div><label for="vw">View</label><select id="vw"><option value="in">inner planets</option><option value="out">whole system</option><option value="fit" selected>fitted to the chosen body</option></select></div><div><label for="aa">Semi-major axis of the body: <b id="aav"></b></label><input id="aa" type="range" min="0" max="100" step="0.5" value="50"></div><div><label for="ee">Eccentricity: <b id="eev"></b></label><input id="ee" type="range" min="0" max="0.95" step="0.01" value="0.6"></div><div><label for="ys">Years per second: <b id="ysv"></b></label><input id="ys" type="range" min="0.05" max="20" step="0.05" value="1"></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>A light body in the gravitational field of a much heavier one moves under a central 1/r² force. Energy and angular momentum are conserved, and the trajectory is a conic with the attracting centre at one focus: r = p/(1 + e·cos θ). Everything is determined by the initial position and velocity.</p>
+<details><summary>Launch into orbit and the cosmic velocities</summary><p>The energy per unit mass, ε = v²/2 − GM/r, fixes the semi-major axis: a = −GM/(2ε). Hence the vis-viva relation, v² = GM·(2/r − 1/a). For ε &lt; 0 the orbit is an ellipse (a circle if v = √(GM/r) and the velocity is perpendicular to the radius), for ε = 0 a parabola (escape speed, √(2GM/r)), and for ε &gt; 0 a hyperbola. At the Earth’s surface the circular speed is 7.9 km/s (the first cosmic velocity) and the escape speed 11.2 km/s (the second). The eccentricity also depends on the angular momentum, hence on the direction of the velocity.</p><p>Kepler’s second law (the radius vector sweeps equal areas in equal times) is just conservation of angular momentum: dA/dt = L/(2m). The third law, T² = 4π²a³/(GM), shows that the period depends only on the semi-major axis.</p></details>
+<details><summary>Orbital manoeuvres and the Hohmann transfer</summary><p>A rocket engine burns for a time short compared with the orbital period, so a manoeuvre can be treated as an instantaneous change of velocity, Δv. A tangential impulse changes the energy most efficiently and alters the height of the diametrically opposite point. The Hohmann transfer between two circular orbits of radii r₁ and r₂ uses half an ellipse tangent to both: Δv₁ = √(GM/r₁)·[√(2r₂/(r₁ + r₂)) − 1], Δv₂ = √(GM/r₂)·[1 − √(2r₁/(r₁ + r₂))], and it lasts half the period of the transfer ellipse. Reaching the geostationary orbit takes about 3.9 km/s on top of the 7.7 km/s of low orbit.</p></details>
+<details><summary>Gravity assist</summary><p>In the planet’s frame the probe follows a hyperbola: it arrives at speed v∞, passes at the closest distance r_p and leaves again at v∞, deflected by the angle δ given by sin(δ/2) = 1/e, where e = 1 + r_p·v∞²/(GM). Relative to the Sun, the probe’s velocity is the sum of the planet’s velocity U and the relative velocity. Rotating the relative velocity changes the magnitude of the sum: the probe can gain at most 2U (a complete turn-around, like a ball hit by a tennis racket). The energy gained is taken from the orbital motion of the planet, which slows imperceptibly. Voyager, Cassini and many other probes have used planets in this way.</p></details>
+<details><summary>The Solar System and the third law</summary><p>With a in astronomical units and T in years, the third law becomes T² = a³ for any body orbiting the Sun: planets, asteroids, comets, probes. On a logarithmic graph they all lie on a line of slope 3/2. The orbital speed follows from the vis-viva relation: v = 29.8 km/s·√(2/r − 1/a), with r and a in AU.</p></details>
+<p>Simplifications: the two-body problem with a fixed central body, no atmosphere, no flattening of the Earth and no perturbations; instantaneous impulses; planets on circular coplanar orbits; the gravity assist in the plane of the planet’s orbit, with the sphere of influence treated as a point.</p>
+<section class="extra">
+<h2>Beyond the simulator: the people behind the orbits</h2>
+<p>Optional reading: how the laws in the app were born from the collaboration of two very different men, how Newton explained them, and what has been discovered with them since.</p>
+<details><summary>Tycho Brahe and Johannes Kepler</summary>
+<p><b>The observer.</b> The Danish nobleman Tycho Brahe (1546–1601) built the Uraniborg observatory on the island of Hven, a gift from the king, with huge instruments but no telescope, which had not yet been invented. For more than two decades he measured planetary positions with a precision of about one arcminute, several times better than his predecessors. He was an eccentric figure: he had lost part of his nose in a duel and wore a metal prosthesis. In 1599 he moved to Prague as astronomer to Emperor Rudolf II, and in 1600 he took on the young Kepler as an assistant.</p>
+<p><b>The mathematician.</b> Johannes Kepler (1571–1630), from a modest family in Württemberg, with poor eyesight after childhood smallpox, was convinced that the Universe has a harmonious mathematical structure. After Tycho's death in 1601 he inherited his observations and worked for years on the orbit of Mars. The best model with circles he could find deviated from Tycho's data by 8 arcminutes. Kepler did not blame the difference on errors: he abandoned circles and found the ellipse. The first two laws appeared in “Astronomia nova” (1609), the third in “Harmonices mundi” (1619). Meanwhile his mother was accused of witchcraft, and Kepler personally led her defence in a trial that lasted several years and ended with her release in 1621.</p>
+</details>
+<details><summary>Newton: why ellipses?</summary>
+<p><b>A question from Halley.</b> In 1684 Edmond Halley visited Isaac Newton in Cambridge and asked him what curve a planet would describe if attracted by the Sun with a force inversely proportional to the square of the distance. Newton answered at once that it would be an ellipse: he had already calculated it but could not find the paper. He redid the proof, and the work grew into the “Philosophiae Naturalis Principia Mathematica” (1687), published at Halley's expense. Kepler's laws became consequences of a single law of gravitation and the laws of motion, the same for an apple and for the Moon.</p>
+<p><b>More than Kepler.</b> Newton also showed that Kepler's laws are only approximate: the planets attract one another too, and the Sun itself moves around the common centre of mass. These very small deviations became the most powerful tools of discovery.</p>
+</details>
+<details><summary>Neptune, Mercury and exoplanets</summary>
+<p><b>A planet found with a pencil.</b> Uranus, discovered by William Herschel in 1781, did not follow its calculated orbit exactly. Urbain Le Verrier in France and John Couch Adams in England independently assumed that an unknown planet was perturbing it and calculated its position. On 23 September 1846, Johann Galle in Berlin found Neptune on the first night of searching, about one degree from the position predicted by Le Verrier.</p>
+<p><b>A success that was not repeated.</b> Le Verrier then noticed that Mercury's perihelion advances slightly faster than the perturbations of the other planets predict, by about 43 arcseconds per century, and proposed a new planet, Vulcan, between Mercury and the Sun. Vulcan was never found. The explanation came in 1915 from Einstein's general theory of relativity: Newton's law itself needs a small correction near the Sun.</p>
+<p><b>Kepler's laws at other stars.</b> In 1995, Michel Mayor and Didier Queloz discovered the planet 51 Pegasi b by watching its star move periodically back and forth around their common centre of mass; they received the Nobel Prize in 2019. The number of confirmed planets around other stars passed 6 000 in September 2025. Their masses and orbits are calculated with Kepler's third law, in the form generalised by Newton.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Pause", "reset": "Reset", "com": "Comments", "subj": "Feedback: Keplerian orbits", "ops": ["Instructions", "Hide"], "days": "days", "yr": "years", "au": "AU", "imp": "impact with the surface", "tgt": "target orbit", "typ": "Trajectory", "t_ci": "circle", "t_el": "ellipse", "t_pa": "parabola", "t_hy": "hyperbola", "t_im": "falls to Earth", "sma": "Semi-major axis a", "ecc": "Eccentricity e", "hp": "Perigee altitude", "ha": "Apogee altitude", "per": "Period T", "spd": "Speed now", "vc": "Circular speed here", "ve": "Escape speed here", "en": "Total energy per unit mass", "dvs": "Σ|Δv| used", "hoh": "Ideal Hohmann: Δv₁ + Δv₂", "tof": "Transfer time", "ek": "kinetic energy", "ep": "potential energy", "et": "total energy", "pfr": "in the planet’s frame", "sfr": "velocities relative to the Sun", "l_in": "v before", "l_out": "v after", "dfl": "Deflection angle δ", "rpj": "Closest distance", "vpj": "Speed at periapsis (relative to the planet)", "vin": "Speed relative to the Sun, before", "vout": "Speed relative to the Sun, after", "gain": "Speed gain", "de": "Energy change", "peri": "Perihelion", "aph": "Aphelion", "vq": "Speed at perihelion", "vQ": "Speed at aphelion", "rat": "T²/a³ (yr²/AU³)", "sl": "slope 3/2", "p_me": "Mercury", "p_ve": "Venus", "p_ea": "Earth", "p_ma": "Mars", "p_ju": "Jupiter", "p_sa": "Saturn", "p_ur": "Uranus", "p_ne": "Neptune", "h_or": "The satellite starts to the right of the Earth with the chosen speed (as a multiple of the circular speed at that altitude). The coloured sectors are covered in equal times; the pink arrow is the velocity.", "h_mn": "The satellite starts on a circular orbit at 300 km. Each press of “Fire the engine” instantly changes its speed by Δv along the motion (negative: braking). P and A are the perigee and the apogee.", "h_ga": "Top: the probe passing Jupiter, seen from the planet (yellow arrow: the planet’s velocity relative to the Sun). Bottom: velocities relative to the Sun, before (green) and after (pink).", "h_ss": "The planets are drawn on circular orbits; the yellow body moves on the chosen ellipse according to Kepler’s laws. Its coloured sectors are covered in equal times."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Keplerian orbits: launch from a given altitude, manoeuvres (Hohmann transfer), gravity assist at Jupiter, the Solar System and Kepler's third law.
+const MU=398600.44,RE=6371,MJ=1.26687e8,RJ=71492,UJ=13.07,TP=['or','mn','ga','ss'];
+const PL=[['me',0.387,0.241,'#b9b3a8'],['ve',0.723,0.615,'#e8cf8a'],['ea',1,1,'#6fb6ff'],['ma',1.524,1.881,'#ff8a5c'],['ju',5.203,11.86,'#e0b890'],['sa',9.537,29.45,'#eedc9a'],['ur',19.19,84.02,'#9fe3e3'],['ne',30.07,164.8,'#6f8cff']];
+let S={x:0,y:0,vx:0,vy:0,t:0},crash=false,dvsum=0,hist=[],gth=0,ty=0;
+const alt=()=>Math.round(200*Math.pow(180,+$('hh').value/100)/10)*10,aau=()=>0.3*Math.pow(120,+$('aa').value/100);
+const cfg=()=>({tp:$('tp').value,h:alt(),k:+$('kk').value,gm:+$('gm').value,r2:+$('r2').value,dv:+$('dv').value,vi:+$('vi').value,rp:+$('rp').value,al:+$('al').value,sd:+$('sd').value,vw:$('vw').value,a:aau(),e:+$('ee').value,ys:+$('ys').value});
+function elem(s){const r=Math.hypot(s.x,s.y),v2=s.vx*s.vx+s.vy*s.vy,h=s.x*s.vy-s.y*s.vx,E=v2/2-MU/r,a=-MU/(2*E),ex=s.vy*h/MU-s.x/r,ey=-s.vx*h/MU-s.y/r,e=Math.hypot(ex,ey),p=h*h/MU;
+  return{r,v:Math.sqrt(v2),h,E,a,e,w:Math.atan2(ey,ex),p,rp:p/(1+e),ra:e<1?p/(1-e):Infinity,T:e<1?TAU*Math.sqrt(a*a*a/MU):Infinity};}
+function adv(s,dt){let rem=dt,n=0;while(rem>1e-9&&n<100000){   // the cap only guards against a hang; normally the whole interval dt is integrated
+  const r=Math.hypot(s.x,s.y);if(r<RE){crash=true;return;}const h=Math.min(rem,0.004*Math.sqrt(r*r*r/MU));let q=-MU/(r*r*r);s.vx+=q*s.x*h/2;s.vy+=q*s.y*h/2;s.x+=s.vx*h;s.y+=s.vy*h;const r2=Math.hypot(s.x,s.y);q=-MU/(r2*r2*r2);s.vx+=q*s.x*h/2;s.vy+=q*s.y*h/2;s.t+=h;rem-=h;n++;}}
+const kep=(M,e)=>{let E=M;for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E;};
+function conic(cx,el,X,Y,col,rmax,w){cx.strokeStyle=col;cx.lineWidth=w||1.5;cx.beginPath();let pen=false;for(let k=0;k<=720;k++){const th=k/720*TAU,d=1+el.e*Math.cos(th-el.w),r=el.p/d;if(d<0.02||r>rmax){pen=false;continue;}const x=X(r*Math.cos(th)),y=Y(r*Math.sin(th));pen?cx.lineTo(x,y):cx.moveTo(x,y);pen=true;}cx.stroke();cx.lineWidth=1;}
+function wedges(cx,a,e,w,X,Y){const b=a*Math.sqrt(1-e*e),P=[];for(let k=0;k<=12;k++){const E=kep(k/12*TAU,e),x=a*(Math.cos(E)-e),y=b*Math.sin(E);P.push([x*Math.cos(w)-y*Math.sin(w),x*Math.sin(w)+y*Math.cos(w)]);}
+  for(let k=0;k<12;k+=2){cx.fillStyle='rgba(95,245,240,.14)';cx.beginPath();cx.moveTo(X(0),Y(0));const n=24;for(let i=0;i<=n;i++){const E=kep((k+i/n)/12*TAU,e),x=a*(Math.cos(E)-e),y=b*Math.sin(E);cx.lineTo(X(x*Math.cos(w)-y*Math.sin(w)),Y(x*Math.sin(w)+y*Math.cos(w)));}cx.closePath();cx.fill();}}
+const tfmt=s=>!isFinite(s)?'∞':s<7200?dec(s/60,1)+' min':s<172800?dec(s/3600,2)+' h':dec(s/86400,2)+' '+T.days;
+function start(c){const r=RE+c.h,vc=Math.sqrt(MU/r),g=c.gm*Math.PI/180;S={x:r,y:0,vx:c.k*vc*Math.sin(g),vy:c.k*vc*Math.cos(g),t:0};crash=false;hist=[];}
+function startm(){const r=RE+300;S={x:r,y:0,vx:0,vy:Math.sqrt(MU/r),t:0};crash=false;dvsum=0;hist=[];}
+// ---------- orbit around the Earth (topics 'or' and 'mn') ----------
+function orbit(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,el=elem(S),mn=c.tp==='mn';cx.clearRect(0,0,W,H);let Rv=el.e<1?Math.max(1.2*el.ra,2.2*RE):Math.max(8*(RE+c.h),1.5*el.r);if(mn)Rv=Math.max(Rv,1.15*c.r2);Rv=Math.min(Rv,400000);
+  const sc=Math.min(W,H)/2/Rv,ox=W/2,oy=H/2,X=q=>ox+q*sc,Y=q=>oy-q*sc;
+  if(!mn&&el.e<1&&el.rp>RE)wedges(cx,el.a,el.e,el.w,X,Y);
+  if(mn){cx.strokeStyle=CG;cx.setLineDash([5,5]);cx.beginPath();cx.arc(ox,oy,c.r2*sc,0,TAU);cx.stroke();cx.setLineDash([]);lab(cx,T.tgt,ox,oy-c.r2*sc-5,'center',CG);}
+  conic(cx,el,X,Y,CS,Rv*1.5,1.8);const g=cx.createRadialGradient(ox-RE*sc*0.3,oy-RE*sc*0.3,1,ox,oy,Math.max(3,RE*sc));g.addColorStop(0,'#8fd0ff');g.addColorStop(1,'#1c5fa8');cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,Math.max(3,RE*sc),0,TAU);cx.fill();
+  if(el.e>1e-3&&el.e<1){const px=el.rp*Math.cos(el.w),py=el.rp*Math.sin(el.w),ax=-el.ra*Math.cos(el.w),ay=-el.ra*Math.sin(el.w);cx.fillStyle=CD;for(const[q,r,t]of[[px,py,'P'],[ax,ay,'A']]){cx.beginPath();cx.arc(X(q),Y(r),3,0,TAU);cx.fill();lab(cx,t,X(q)+(q>=0?10:-10),Y(r)-6);}}
+  const sx=X(S.x),sy=Y(S.y);if(!crash){const vs=Math.min(W,H)*0.035;arrow(cx,sx,sy,sx+S.vx*vs,sy-S.vy*vs,CP,2);}cx.fillStyle=crash?'#ff5c8a':'#fff';cx.beginPath();cx.arc(sx,sy,5,0,TAU);cx.fill();if(crash)lab(cx,T.imp,W/2,24,'center',CP);
+  const vc=Math.sqrt(MU/el.r),typ=crash?T.t_im:el.e<0.003?T.t_ci:el.e<1?(el.rp<RE?T.t_im:T.t_el):el.e<1.003?T.t_pa:T.t_hy,R=[[T.typ,typ],[T.sma,isFinite(el.a)&&el.a>0?dec(el.a,0)+' km':'—'],[T.ecc,dec(el.e,3)],[T.hp,dec(el.rp-RE,0)+' km'],[T.ha,isFinite(el.ra)?dec(el.ra-RE,0)+' km':'∞'],[T.per,el.rp<RE?'—':tfmt(el.T)],[T.spd,dec(el.v,3)+' km/s'],[T.vc,dec(vc,3)+' km/s'],[T.ve,dec(vc*Math.SQRT2,3)+' km/s'],[T.en,dec(el.E,2)+' MJ/kg']];
+  if(mn){const r1=RE+300,r2=c.r2,d1=Math.sqrt(MU/r1)*(Math.sqrt(2*r2/(r1+r2))-1),d2=Math.sqrt(MU/r2)*(1-Math.sqrt(2*r1/(r1+r2)));R.push([T.dvs,dec(dvsum,0)+' m/s'],[T.hoh,`${dec(d1*1000,0)} + ${dec(d2*1000,0)} m/s`],[T.tof,tfmt(Math.PI*Math.sqrt(Math.pow((r1+r2)/2,3)/MU))]);}
+  $('tb').innerHTML=rows(R);}
+function energy(){const v=CV.c1;if(!v)return;const cx=v.x;if(hist.length<2){axes(v,0,1,-60,60,'t','MJ/kg');return;}const t0=hist[0][0],t1=hist[hist.length-1][0];let lo=0,hi=0;for(const h of hist){lo=Math.min(lo,h[2]);hi=Math.max(hi,h[1]);}
+  const{X,Y}=axes(v,t0/3600,Math.max(t1,t0+60)/3600,lo*1.1,hi*1.15+1,'t (h)','MJ/kg');for(const[i,col]of[[1,CP],[2,CS],[3,CG]]){cx.strokeStyle=col;cx.lineWidth=1.6;cx.beginPath();hist.forEach((h,k)=>{const y=Y(i===3?h[1]+h[2]:h[i]);k?cx.lineTo(X(h[0]/3600),y):cx.moveTo(X(h[0]/3600),y);});cx.stroke();}cx.lineWidth=1;
+  lab(cx,T.ek,v.W-20,26,'right',CP);lab(cx,T.ep,v.W-20,42,'right',CS);lab(cx,T.et,v.W-20,58,'right',CG);}
+// ---------- gravity assist ----------
+function gas(c){const vi=c.vi,rp=c.rp*RJ,e=1+rp*vi*vi/MJ,ti=Math.acos(-1/e),del=2*Math.asin(1/e),a=MJ/(vi*vi),p=a*(e*e-1),s=c.sd,al=c.al*Math.PI/180,phi=al-s*(Math.PI-ti);   // rotation of the hyperbola frame
+  const ui=[Math.cos(al),Math.sin(al)],uo=[Math.cos(al+s*del),Math.sin(al+s*del)],vin=[UJ+vi*ui[0],vi*ui[1]],vout=[UJ+vi*uo[0],vi*uo[1]];return{e,ti,del,p,phi,s,ui,uo,vin,vout,rp,h:Math.sqrt(MJ*p)};}
+function flyby(c,dt){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,g=gas(c);cx.clearRect(0,0,W,H);const Rv=Math.max(14*RJ,3.5*g.rp),sc=Math.min(W,H)/2/Rv,ox=W/2,oy=H/2,pos=th=>{const r=g.p/(1+g.e*Math.cos(th)),a=g.s*th+g.phi;return[ox+r*Math.cos(a)*sc,oy-r*Math.sin(a)*sc,r];};
+  cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();let f=1;for(let k=-200;k<=200;k++){const th=k/200*g.ti*0.985,q=pos(th);if(q[2]>Rv*2.2)continue;f?cx.moveTo(q[0],q[1]):cx.lineTo(q[0],q[1]);f=0;}cx.stroke();cx.lineWidth=1;
+  const gr=cx.createRadialGradient(ox-4,oy-4,1,ox,oy,RJ*sc);gr.addColorStop(0,'#f2d2a8');gr.addColorStop(1,'#a8743c');cx.fillStyle=gr;cx.beginPath();cx.arc(ox,oy,Math.max(4,RJ*sc),0,TAU);cx.fill();arrow(cx,ox,oy,ox+Math.min(W,H)*0.16,oy,CG,2);lab(cx,'U',ox+Math.min(W,H)*0.16+10,oy+4,'left',CG);
+  if(dt){const r=g.p/(1+g.e*Math.cos(gth));gth+=g.h/(r*r)*dt*g.rp/c.vi*2.2;if(gth>g.ti*0.9||!isFinite(gth))gth=-g.ti*0.9;}if(Math.abs(gth)>g.ti*0.9)gth=-g.ti*0.9;const q=pos(gth);cx.fillStyle='#fff';cx.beginPath();cx.arc(q[0],q[1],5,0,TAU);cx.fill();
+  lab(cx,T.pfr,W/2,18,'center');for(const[th,col]of[[-0.62*g.ti,CN],[0.62*g.ti,CP]]){const p0=pos(th-0.02),p1=pos(th+0.02),d=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])||1,ux=(p1[0]-p0[0])/d,uy=(p1[1]-p0[1])/d,m0=pos(th);if(m0[2]<Rv*2)arrow(cx,m0[0]-ux*16+uy*14,m0[1]-uy*16-ux*14,m0[0]+ux*16+uy*14,m0[1]+uy*16-ux*14,col,2);}
+  const vi=Math.hypot(...g.vin),vo=Math.hypot(...g.vout);$('tb').innerHTML=rows([[T.ecc,dec(g.e,3)],[T.dfl,dec(g.del*180/Math.PI,1)+'°'],[T.rpj,dec(c.rp,1)+' R_J'],[T.vpj,dec(Math.sqrt(c.vi*c.vi+2*MJ/g.rp),2)+' km/s'],[T.vin,dec(vi,2)+' km/s'],[T.vout,dec(vo,2)+' km/s'],[T.gain,(vo>=vi?'+':'−')+dec(Math.abs(vo-vi),2)+' km/s'],[T.de,(vo>=vi?'+':'−')+dec(Math.abs(vo*vo-vi*vi)/2,1)+' MJ/kg']]);return g;}
+function vtri(c){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,g=gas(c);cx.clearRect(0,0,W,H);const m=Math.max(UJ+c.vi,c.vi)*1.1,sc=Math.min(W*0.42/m,H*0.42/c.vi,H*0.03),ox=W*0.5-UJ*sc*0.5,oy=H*0.55,P=q=>[ox+q[0]*sc,oy-q[1]*sc],O=[ox,oy],Uu=P([UJ,0]),a=P(g.vin),b=P(g.vout);
+  cx.strokeStyle='rgba(191,227,218,.35)';cx.setLineDash([4,4]);cx.beginPath();cx.arc(Uu[0],Uu[1],c.vi*sc,0,TAU);cx.stroke();cx.setLineDash([]);arrow(cx,O[0],O[1],Uu[0],Uu[1],CG,2);arrow(cx,Uu[0],Uu[1],a[0],a[1],'rgba(139,227,107,.6)',1.5);arrow(cx,Uu[0],Uu[1],b[0],b[1],'rgba(255,92,138,.6)',1.5);arrow(cx,O[0],O[1],a[0],a[1],CN,2.5);arrow(cx,O[0],O[1],b[0],b[1],CP,2.5);
+  lab(cx,'U',(O[0]+Uu[0])/2,O[1]+16,'center',CG);lab(cx,T.l_in,a[0]+8,a[1]-4,'left',CN);lab(cx,T.l_out,b[0]+8,b[1]+12,'left',CP);lab(cx,T.sfr,W/2,16,'center');}
+// ---------- Solar System ----------
+function solar(c,dt){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);if(dt)ty+=dt*c.ys;const Rv=c.vw==='in'?1.9:c.vw==='out'?33:Math.max(1.9,1.15*c.a*(1+c.e)),sc=Math.min(W,H)/2/Rv,ox=W/2,oy=H/2,X=q=>ox+q*sc,Y=q=>oy-q*sc;
+  wedges(cx,c.a,c.e,0,X,Y);for(const[k,a,Tt,col]of PL){if(a*sc<4)continue;cx.strokeStyle='rgba(191,227,218,.3)';cx.beginPath();cx.arc(ox,oy,a*sc,0,TAU);cx.stroke();const an=TAU*ty/Tt+a*7;cx.fillStyle=col;cx.beginPath();cx.arc(X(a*Math.cos(an)),Y(a*Math.sin(an)),k==='ju'||k==='sa'?5:3.5,0,TAU);cx.fill();if(a*sc>42)lab(cx,T['p_'+k],X(a*Math.cos(an))+7,Y(a*Math.sin(an))-6,'left',col,F11);}
+  const el={e:c.e,p:c.a*(1-c.e*c.e),w:0};conic(cx,el,X,Y,CG,1e9,1.8);const Tc=Math.pow(c.a,1.5),E=kep(((ty/Tc)%1)*TAU,c.e),bx=c.a*(Math.cos(E)-c.e),by=c.a*Math.sqrt(1-c.e*c.e)*Math.sin(E);cx.fillStyle=CG;cx.beginPath();cx.arc(X(bx),Y(by),5,0,TAU);cx.fill();
+  cx.fillStyle='#ffe27a';cx.beginPath();cx.arc(ox,oy,6,0,TAU);cx.fill();lab(cx,`t = ${dec(ty,2)} ${T.yr}`,10,18,'left');
+  const q=c.a*(1-c.e),Q=c.a*(1+c.e),vv=r=>29.785*Math.sqrt(2/r-1/c.a);$('tb').innerHTML=rows([[T.sma,dec(c.a,3)+' '+T.au],[T.ecc,dec(c.e,2)],[T.per,dec(Tc,3)+' '+T.yr],[T.peri,dec(q,3)+' '+T.au],[T.aph,dec(Q,3)+' '+T.au],[T.vq,dec(vv(q),2)+' km/s'],[T.vQ,dec(vv(Q),2)+' km/s'],[T.rat,dec(Tc*Tc/(c.a*c.a*c.a),3)]]);}
+function third(c){const v=CV.c1;if(!v)return;const cx=v.x,{X,Y}=axes(v,-0.6,1.7,-0.9,2.5,'lg a ('+T.au+')','lg T ('+T.yr+')');line(cx,X(-0.6),Y(-0.9),X(1.6667),Y(2.5),'rgba(255,209,102,.6)',1.2,[5,4]);
+  for(const[k,a,Tt,col]of PL){cx.fillStyle=col;cx.beginPath();cx.arc(X(Math.log10(a)),Y(Math.log10(Tt)),4,0,TAU);cx.fill();}cx.fillStyle=CG;cx.beginPath();cx.arc(X(Math.log10(c.a)),Y(1.5*Math.log10(c.a)),6,0,TAU);cx.fill();lab(cx,T.sl,60,44,'left',CG);}
+function still(){const c=cfg();if(c.tp==='ga'){flyby(c,0);vtri(c);}else if(c.tp==='ss'){solar(c,0);third(c);}else{orbit(c);energy();}}
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';show(TP,c.tp);if(id==='tp'){if(c.tp==='mn')startm();gth=-9;}if(c.tp==='or'&&(id==='tp'||id==='hh'||id==='kk'||id==='gm'||!S.x))start(c);
+  $('hhv').textContent=c.h+' km';$('kkv').textContent=dec(c.k,2)+' · v_c';$('gmv').textContent=c.gm+'°';$('r2v').textContent=dec(c.r2,0)+' km';$('dvv').textContent=(c.dv>0?'+':'')+c.dv+' m/s';$('viv').textContent=dec(c.vi,1)+' km/s';$('rpv').textContent=dec(c.rp,1)+' R_J';$('alv').textContent=c.al+'°';$('aav').textContent=dec(c.a,2)+' '+T.au;$('eev').textContent=dec(c.e,2);$('ysv').textContent=dec(c.ys,2);
+  $('hi').innerHTML=T['h_'+c.tp];still();mail(`topic ${c.tp}, h = ${c.h} km, v/vc = ${c.k}, gamma = ${c.gm}, r2 = ${c.r2} km, dv = ${c.dv} m/s, vinf = ${c.vi} km/s, rp = ${c.rp} RJ, alpha = ${c.al}, side ${c.sd}, a = ${c.a} AU, e = ${c.e}`);}
+['tp','hh','kk','gm','r2','dv','vi','rp','al','sd','vw','aa','ee','ys'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('bn').onclick=()=>{if(crash)return;const c=cfg(),v=Math.hypot(S.vx,S.vy),f=1+c.dv/1000/v;S.vx*=f;S.vy*=f;dvsum+=Math.abs(c.dv);still();};$('rs').onclick=()=>{startm();still();};$('ra').onclick=()=>{start(cfg());still();};
+wire();
+let last=performance.now();function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;const c=cfg();
+  if(c.tp==='ga'){flyby(c,dt);vtri(c);}else if(c.tp==='ss'){solar(c,dt);third(c);}
+  else{if(dt&&!crash){const el=elem(S),ts=el.e<1?el.T/10:1.2*el.r/el.v;adv(S,dt*ts);const r=Math.hypot(S.x,S.y),v2=S.vx*S.vx+S.vy*S.vy;hist.push([S.t,v2/2,-MU/r]);if(hist.length>900)hist.shift();if(el.e>=1&&r>400000&&c.tp==='or')start(c);}orbit(c);energy();}
+  requestAnimationFrame(loop);}
+window.redraw=still;window._demo=()=>{$('tp').value='or';$('hh').value='40';$('kk').value='1.25';upd({target:{id:'tp'}});adv(S,elem(S).T*0.3);for(let k=0;k<200;k++){adv(S,elem(S).T/300);hist.push([S.t,(S.vx*S.vx+S.vy*S.vy)/2,-MU/Math.hypot(S.x,S.y)]);}still();};
+window._t={cfg,elem,adv,gas,kep,S:()=>S,start,startm,MU,RE};
+upd({target:{id:'tp'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

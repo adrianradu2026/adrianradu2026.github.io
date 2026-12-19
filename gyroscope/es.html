@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El trompo y el giróscopo: precesión, nutación, ecuaciones de Euler</title>
+<meta name="description" content="Aplicación interactiva sobre la rotación del sólido rígido: el trompo pesado con precesión y nutación, el cuerpo libre simétrico con el cono del cuerpo y el cono espacial, y la inestabilidad de la rotación en torno al eje intermedio, todo integrado numéricamente a partir de las ecuaciones de Euler y Lagrange.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/gyroscope/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/gyroscope/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/gyroscope/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/gyroscope/">
+<link rel="canonical" href="https://adrianradu.com/gyroscope/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El trompo y el giróscopo: precesión, nutación, ecuaciones de Euler">
+<meta property="og:description" content="Aplicación interactiva sobre la rotación del sólido rígido: el trompo pesado con precesión y nutación, el cuerpo libre simétrico con el cono del cuerpo y el cono espacial, y la inestabilidad de la rotación en torno al eje intermedio, todo integrado numéricamente a partir de las ecuaciones de Euler y Lagrange.">
+<meta property="og:url" content="https://adrianradu.com/gyroscope/es.html">
+<meta property="og:image" content="https://adrianradu.com/gyroscope/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:1}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El trompo y el giróscopo</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un trompo que gira <span class="hl hw">no se cae</span>: su eje rodea lentamente la vertical. Un plato lanzado al aire <span class="hl hc">cabecea</span> dos veces más rápido de lo que gira. Una raqueta de tenis lanzada en torno al eje «equivocado» <span class="hl hb">se voltea</span> sola. Las tres cosas son consecuencia de las mismas ecuaciones, escritas por Euler en 1758.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El trompo y el giróscopo — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El trompo y el giróscopo — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. Precesión regular</h3><ol><li>Tema «Trompo pesado», 60 vueltas/s, inclinación 45°, inicio «precesión regular».</li><li>Cambia la velocidad de giro y sigue en la tabla la velocidad de precesión.</li></ol>
+<p><b>Qué observas:</b> el eje describe un cono alrededor de la vertical con ángulo constante. La velocidad de precesión es inversamente proporcional al giro propio y no depende de la inclinación: Ω = m·g·l/(I₃·ω₃). El peso no vuelca el trompo: hace girar su momento angular.</p>
+<h3>Escenario 2. Nutación</h3><ol><li>Inicio «soltado desde el reposo», 14 vueltas/s. Observa la traza amarilla del extremo del eje y la gráfica θ(t).</li><li>Pasa sucesivamente a «ondulaciones» y «bucles». Sube después el giro a 100 vueltas/s.</li></ol>
+<p><b>Qué observas:</b> soltado desde el reposo, el trompo cae un poco y vuelve: el extremo dibuja arcos con puntas agudas. Con una precesión inicial en el sentido adecuado aparecen ondulaciones; en sentido contrario, bucles. Con giro rápido, la nutación se reduce a un temblor de décimas de grado, con la frecuencia I₃·ω₃/I₁, y la precesión parece regular.</p>
+<h3>Escenario 3. El cuerpo libre: los dos conos</h3><ol><li>Tema «Cuerpo libre simétrico», I₃/I₁ = 2 (disco), ángulo 15°.</li><li>Cambia el cociente a 0,3 (barra).</li></ol>
+<p><b>Qué observas:</b> el momento angular L es fijo. El eje de simetría y la velocidad angular ω giran a su alrededor: el cono del cuerpo (turquesa) rueda sin deslizar sobre el cono espacial (amarillo). Para un disco, el cono espacial queda dentro del cono del cuerpo; para una barra, fuera. En el sistema del cuerpo, ω₁ y ω₂ oscilan en cuadratura.</p>
+<h3>Escenario 4. El eje intermedio</h3><ol><li>Tema «Cuerpo libre asimétrico». Gira en torno al eje 1 y luego al 3, con una perturbación de 1°.</li><li>Elige el eje 2. Reduce la perturbación a 0,1°.</li></ol>
+<p><b>Qué observas:</b> en torno a los ejes de momento de inercia mínimo y máximo, la rotación es estable. En torno al eje intermedio, el cuerpo se voltea periódicamente 180°, por pequeña que sea la perturbación; una perturbación menor solo retrasa el primer volteo. La energía y el momento angular se mantienen constantes.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="top" selected>trompo pesado</option><option value="free">cuerpo libre simétrico</option><option value="rack">cuerpo libre asimétrico</option></select></div><div id="w_top" style="display:flex;flex-direction:column;gap:14px"><div><label for="ff">Giro propio: <b id="ffv"></b></label><input id="ff" type="range" min="8" max="120" step="1" value="30"></div><div><label for="t0">Inclinación inicial: <b id="t0v"></b></label><input id="t0" type="range" min="10" max="80" step="1" value="45"></div><div><label for="sm">Inicio</label><select id="sm"><option value="c" selected>soltado desde el reposo (puntas)</option><option value="s">precesión regular</option><option value="w">ondulaciones</option><option value="l">bucles</option></select></div></div><div id="w_free" style="display:flex;flex-direction:column;gap:14px"><div><label for="kk">Cociente I₃/I₁: <b id="kkv"></b></label><input id="kk" type="range" min="0.2" max="2" step="0.05" value="2"></div><div><label for="al">Ángulo entre ω y el eje: <b id="alv"></b></label><input id="al" type="range" min="2" max="40" step="1" value="15"></div><div><label for="ww">Velocidad angular: <b id="wwv"></b></label><input id="ww" type="range" min="0.2" max="2" step="0.05" value="1"></div></div><div id="w_rack" style="display:flex;flex-direction:column;gap:14px"><div><label for="ax">Eje de rotación</label><select id="ax"><option value="1">eje 1 (I mínimo)</option><option value="2" selected>eje 2 (I intermedio)</option><option value="3">eje 3 (I máximo)</option></select></div><div><label for="pe">Perturbación inicial: <b id="pev"></b></label><input id="pe" type="range" min="0.1" max="10" step="0.1" value="1"></div><div><label for="wr">Velocidad angular: <b id="wrv"></b></label><input id="wr" type="range" min="0.2" max="2" step="0.05" value="1"></div></div><div><label for="sl">Cámara lenta: <b id="slv"></b></label><input id="sl" type="range" min="0.05" max="1" step="0.05" value="0.25"></div><div class="row"><button id="rs">Reiniciar</button></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>La rotación de un sólido está gobernada por la ley dL/dt = M: el momento de las fuerzas cambia el momento angular. Como L = I·ω, con I un tensor, el momento angular y la velocidad angular no son en general paralelos, y de ahí vienen todas las sorpresas.</p>
+<details><summary>Las ecuaciones de Euler</summary><p>En el sistema de ejes principales del cuerpo, con momentos de inercia I₁, I₂, I₃: I₁·dω₁/dt = (I₂ − I₃)·ω₂·ω₃ + M₁ y las permutaciones cíclicas. Los términos cuadráticos aparecen porque el sistema de referencia gira con el cuerpo. Para el cuerpo libre y para el eje intermedio, la aplicación integra estas ecuaciones con el método de Runge–Kutta de orden 4 y sigue la orientación con un cuaternión. Para la peonza pesada usa en cambio las ecuaciones reducidas en los ángulos de Euler (la formulación de Lagrange), en las que los momentos angulares p<sub>φ</sub> y p<sub>ψ</sub> son constantes y solo queda por integrar el ángulo de inclinación θ.</p></details>
+<details><summary>El trompo pesado (Lagrange)</summary><p>Para un trompo simétrico con la punta fija se conservan la energía y dos componentes del momento angular: la vertical y la del eje del trompo. Queda una sola ecuación, para la inclinación θ, que oscila entre dos valores (nutación) mientras el eje rodea la vertical (precesión). Con giro rápido, la precesión media es Ω = m·g·l/(I₃·ω₃), y la nutación tiene la pulsación I₃·ω₃/I₁ y la amplitud 2·m·g·l·I₁·sen θ/(I₃·ω₃)². La forma de la traza (puntas, ondulaciones o bucles) depende de la velocidad de precesión inicial. Un trompo vertical solo es estable si ω₃ &gt; 2·√(I₁·m·g·l)/I₃.</p></details>
+<details><summary>El cuerpo libre simétrico</summary><p>Sin momentos exteriores, L es constante. En el sistema del cuerpo, ω gira en torno al eje de simetría con la velocidad Ω_c = (I₃ − I₁)·ω₃/I₁; en el espacio, el eje de simetría gira en torno a L con la velocidad L/I₁. Geométricamente, el cono del cuerpo rueda sobre el cono espacial (construcción de Poinsot). Para un disco delgado, I₃ = 2·I₁ y el cabeceo es dos veces más rápido que el giro. La Tierra, ligeramente achatada, tiene una precesión libre así de su eje de rotación respecto al eje de figura: el período de Chandler, de unos 433 días.</p></details>
+<details><summary>El eje intermedio</summary><p>Linealizando las ecuaciones de Euler en torno a la rotación sobre un eje principal, las perturbaciones oscilan si el momento de inercia de ese eje es el mayor o el menor, y crecen exponencialmente si es el intermedio. El cuerpo no deja de voltearse: el movimiento es periódico, con un período tanto más largo cuanto menor es la perturbación inicial. El efecto se ve fácilmente con una raqueta de tenis o un teléfono, y fue filmado en ingravidez por el cosmonauta Dzhanibékov.</p></details>
+<p>Simplificaciones: sin rozamiento en la punta ni con el aire, punta fija, cuerpo perfectamente rígido; en el tema del cuerpo asimétrico las magnitudes están en unidades arbitrarias.</p>
+<section class="extra">
+<h2>Más allá del simulador: los giroscopios en el mundo real</h2>
+<p>Lectura opcional: cómo nos orientamos con giroscopios, qué tipo de «giroscopio» lleva el teléfono, cómo se tambalea el eje de la Tierra y cómo se usaron giroscopios para poner a prueba la relatividad general.</p>
+<details><summary>La navegación inercial</summary>
+<p><b>Un instrumento que «recuerda» la dirección.</b> Léon Foucault dio nombre al giroscopio en 1852, cuando usó un rotor rápido para mostrar la rotación de la Tierra, un año después de su célebre péndulo. Un rotor suspendido libremente mantiene la dirección de su eje en el espacio, se mueva como se mueva el soporte. A comienzos del siglo XX, Hermann Anschütz-Kaempfe construyó la girobrújula, que se orienta sola hacia el norte geográfico por efecto de la rotación de la Tierra y, a diferencia de la brújula magnética, no se ve afectada por el hierro del barco.</p>
+<p><b>Sin ninguna señal exterior.</b> Una plataforma inercial combina giroscopios, que miden las rotaciones, con acelerómetros, que miden las aceleraciones; integrando dos veces las aceleraciones se obtiene la posición. Así se guiaron los misiles, los submarinos y las naves Apolo hacia la Luna, sin GPS. Los errores se acumulan, sin embargo, con el tiempo; por eso los sistemas modernos combinan la navegación inercial con el GPS. En muchas aplicaciones, los giroscopios de rotor se han sustituido por giroscopios ópticos de láser o de fibra óptica, basados en el efecto Sagnac: la luz que recorre un circuito cerrado en sentidos opuestos llega con un pequeño retraso relativo cuando el circuito gira.</p>
+</details>
+<details><summary>El giroscopio del teléfono y la bicicleta</summary>
+<p><b>Nada gira.</b> Los giroscopios de los teléfonos, mandos de videojuegos y drones son microestructuras de silicio (MEMS), del tamaño de un grano de arena, sin ninguna pieza giratoria. Una masa diminuta vibra rápidamente hacia adelante y hacia atrás; cuando el teléfono gira, la fuerza de Coriolis la empuja perpendicularmente a la dirección de vibración, y este movimiento, de fracciones de nanómetro, se detecta de forma capacitiva. El principio es el del péndulo de Foucault, no el de la peonza.</p>
+<p><b>La bicicleta no se mantiene en pie gracias al giroscopio.</b> Se dice a menudo que las ruedas en rotación mantienen la bicicleta derecha por efecto giroscópico. El efecto existe, pero es pequeño. En 2011, un grupo de las universidades de Delft y Cornell construyó una bicicleta con ruedas adicionales que giraban en sentido contrario, anulando el momento angular, y sin «avance» (trail), la distancia entre el punto de contacto de la rueda delantera y la prolongación del eje de dirección, que también contribuye a la estabilidad. La bicicleta era, aun así, autoestable: la estabilidad viene del acoplamiento entre la inclinación del cuadro y el giro de la rueda delantera, al que contribuyen varios factores, entre ellos la distribución de las masas.</p>
+</details>
+<details><summary>El eje de la Tierra y Gravity Probe B</summary>
+<p><b>La Tierra, una peonza gigante.</b> La Tierra está achatada por los polos, y el Sol y la Luna tiran del abultamiento ecuatorial, intentando llevar el ecuador al plano de la órbita. Como en la peonza de la aplicación, el resultado no es un vuelco, sino una precesión: el eje de la Tierra describe un cono con un periodo de unos 26 000 años. Hiparco advirtió el efecto en el siglo II a. C. comparando posiciones de estrellas con observaciones más antiguas. Debido a la precesión, la Estrella Polar dejará de ser «polar» dentro de unos miles de años, y los signos del zodiaco ya no coinciden con las constelaciones del mismo nombre. A la precesión se superpone una pequeña nutación de 18,6 años de periodo, producida por la inclinación de la órbita lunar.</p>
+<p><b>Las esferas más perfectas jamás fabricadas.</b> El satélite Gravity Probe B, lanzado en 2004, llevó a la órbita cuatro giroscopios hechos de esferas de cuarzo recubiertas de niobio superconductor, entre los objetos más redondos jamás construidos, para medir dos efectos predichos por la relatividad general: la precesión del eje debida a la curvatura del espacio-tiempo alrededor de la Tierra y el «arrastre» del espacio-tiempo por la rotación terrestre. Los resultados finales, publicados en 2011, dieron una precesión geodésica de −6601,8 ± 18,3 milisegundos de arco por año y un arrastre de −37,2 ± 7,2 milisegundos de arco por año, frente a las predicciones de −6606,1 y −39,2. Un milisegundo de arco es el ángulo con el que se vería un pelo humano a unos 10 km.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: el trompo y el giróscopo", "ops": ["Instrucciones", "Ocultar"], "rps": "vueltas/s", "spin": "Giro propio", "ome": "Precesión del trompo rápido, m·g·l/(I₃·ω₃)", "tpr": "Período de precesión", "omm": "Precesión media medida", "wn": "Frecuencia de nutación, I₃·ω₃/(2π·I₁)", "thr": "Intervalo de la inclinación θ", "amp": "Amplitud de la nutación (estimación)", "slp": "Giro mínimo para el trompo vertical", "ene": "Energía total", "obl": "cuerpo achatado (disco)", "prl": "cuerpo alargado (barra)", "rat": "I₃/I₁", "awe": "Ángulo entre ω y el eje de simetría", "ale": "Ángulo entre el eje y L", "alw": "Ángulo entre ω y L", "ob": "Precesión de ω en el sistema del cuerpo", "tb": "Período en el sistema del cuerpo", "os": "Precesión del eje en torno a L", "ts": "Período en el espacio", "mom": "Momentos de inercia I₁ : I₂ : I₃", "axs": "Eje", "stb": ["estable", "inestable", "estable"], "ek": "Energía cinética (unidades arbitrarias)", "lm": "Momento angular (unidades arbitrarias)", "o1": "ω₁", "o2": "ω₂", "o3": "ω₃", "h_top": "Trompo con la punta fija: disco de 100 g de masa y 3 cm de radio, con el centro a 2,5 cm de la punta. Amarillo: la traza del extremo del eje. El punto rosa muestra el giro propio. Abajo: la inclinación θ en los últimos 0,6 segundos.", "h_free": "Cuerpo simétrico sin momentos exteriores. Amarillo: el momento angular L (fijo) y el cono espacial. Turquesa: el eje de simetría y el cono del cuerpo. Rosa: la velocidad angular ω, sobre la línea de contacto de los conos. Abajo: las componentes de ω en el sistema ligado al cuerpo.", "h_rack": "Cuerpo con tres momentos de inercia distintos, sin momentos exteriores, lanzado casi exactamente en torno al eje elegido. Los ejes punteados son los ejes principales. Abajo: las componentes de ω en el sistema del cuerpo."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Spinning top and gyroscope: heavy symmetric top (Lagrange), torque-free symmetric body (body and space cones), asymmetric body (intermediate-axis instability).
+const rad=d=>d*Math.PI/180,TP=['top','free','rack'],G=9.81,MT=0.1,LT=0.025,RT=0.03,I3T=0.5*MT*RT*RT,I1T=0.25*MT*RT*RT+MT*LT*LT,MGL=MT*G*LT,AZ=0.65,EL=0.32;
+const cfg=()=>({tp:$('tp').value,f:+$('ff').value,th0:+$('t0').value,sm:$('sm').value,slow:+$('sl').value,k:+$('kk').value,al:+$('al').value,w:+$('ww').value,ax:+$('ax').value,pe:+$('pe').value,wr:+$('wr').value});
+const pr=(v,S,x0,y0)=>{const xr=v[0]*Math.cos(AZ)-v[1]*Math.sin(AZ),yr=v[0]*Math.sin(AZ)+v[1]*Math.cos(AZ);return[x0+S*xr,y0-S*(v[2]*Math.cos(EL)-yr*Math.sin(EL)),yr*Math.cos(EL)+v[2]*Math.sin(EL)];};
+const add=(a,b,k)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const n=Math.hypot(...a)||1;return[a[0]/n,a[1]/n,a[2]/n];};
+function frame(cx,S,x0,y0){for(const[v,t]of[[[1.15,0,0],'x'],[[0,1.15,0],'y'],[[0,0,1.25],'z']]){const p=pr(v,S,x0,y0);line(cx,x0,y0,p[0],p[1],'rgba(191,227,218,.35)');lab(cx,t,p[0]+6,p[1]+4,'left','rgba(191,227,218,.7)',F11);}cx.strokeStyle='rgba(191,227,218,.18)';cx.beginPath();for(let a=0;a<=TAU+0.01;a+=0.1){const p=pr([Math.cos(a),Math.sin(a),0],S,x0,y0);a?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);}cx.stroke();}
+function ring(cx,c,u,w,r,S,x0,y0,col,fill){cx.beginPath();for(let a=0;a<=TAU+0.01;a+=0.15){const p=pr(add(add(c,u,r*Math.cos(a)),w,r*Math.sin(a)),S,x0,y0);a?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);}cx.closePath();if(fill){cx.fillStyle=fill;cx.fill();}cx.strokeStyle=col;cx.stroke();}
+// ---------- heavy top ----------
+let st=null,trail=[],hist=[],tt=0,ph0=0;
+function topInit(c){const th=rad(c.th0),w3=TAU*c.f,pps=I3T*w3,Om=MGL/pps;let pd=0;if(c.sm==='s'){const D=pps*pps-4*I1T*MGL*Math.cos(th);pd=Math.abs(Math.cos(th))<1e-3?Om:(pps-Math.sqrt(Math.max(0,D)))/(2*I1T*Math.cos(th));}else if(c.sm==='w')pd=0.5*Om;else if(c.sm==='l')pd=-1.2*Om;
+  st={th,td:0,ph:0,ps:0,pps,pph:I1T*pd*Math.sin(th)**2+pps*Math.cos(th),w3};trail=[];hist=[];tt=0;ph0=0;}
+const phd=s=>(s.pph-s.pps*Math.cos(s.th))/(I1T*Math.sin(s.th)**2);
+function topStep(h){const f=(th,td)=>{const s=Math.sin(th),pd=(st.pph-st.pps*Math.cos(th))/(I1T*s*s);return[td,(I1T*pd*pd*s*Math.cos(th)-st.pps*pd*s+MGL*s)/I1T];};
+  const k1=f(st.th,st.td),k2=f(st.th+h/2*k1[0],st.td+h/2*k1[1]),k3=f(st.th+h/2*k2[0],st.td+h/2*k2[1]),k4=f(st.th+h*k3[0],st.td+h*k3[1]);const pd=phd(st);
+  st.th+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);st.td+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);st.th=Math.max(0.02,Math.min(Math.PI-0.02,st.th));st.ph+=pd*h;st.ps+=(st.w3-pd*Math.cos(st.th))*h;tt+=h;}
+const e3=()=>[Math.sin(st.th)*Math.cos(st.ph),Math.sin(st.th)*Math.sin(st.ph),Math.cos(st.th)];
+function topDraw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,S=Math.min(W,H)*0.36,x0=W/2,y0=H*0.62;cx.clearRect(0,0,W,H);frame(cx,S,x0,y0);
+  cx.strokeStyle=CG;cx.lineWidth=1.4;cx.beginPath();trail.forEach((q,i)=>{const p=pr(q,S,x0,y0);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);});cx.stroke();cx.lineWidth=1;
+  const e=e3(),u=[Math.cos(st.th)*Math.cos(st.ph),Math.cos(st.th)*Math.sin(st.ph),-Math.sin(st.th)],w=[-Math.sin(st.ph),Math.cos(st.ph),0],c0=add([0,0,0],e,0.62),tip=pr(e,S,x0,y0);
+  line(cx,x0,y0,tip[0],tip[1],'#fff',3);ring(cx,c0,u,w,0.42,S,x0,y0,CS,'rgba(95,245,240,.25)');const m=pr(add(add(c0,u,0.36*Math.cos(st.ps)),w,0.36*Math.sin(st.ps)),S,x0,y0);cx.fillStyle=CP;cx.beginPath();cx.arc(m[0],m[1],4,0,TAU);cx.fill();
+  const g=pr(add(c0,[0,0,-1],0.35),S,x0,y0),cc=pr(c0,S,x0,y0);arrow(cx,cc[0],cc[1],g[0],g[1],CP,2);lab(cx,'mg',g[0]+8,g[1],'left',CP,F11);lab(cx,`θ = ${dec(st.th*180/Math.PI,1)}°`,12,20,'left','#fff');lab(cx,`t = ${dec(tt,2)} s`,W-12,20,'right');}
+function topPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(0.6,tt),t0=t1-0.6,S=hist.filter(p=>p[0]>=t0),ys=S.map(p=>p[1]),lo=Math.min(c.th0-2,...ys),hi=Math.max(c.th0+2,...ys),{X,Y}=axes(v,t0,t1,lo,hi,'t (s)','θ (°)');cx.strokeStyle=CS;cx.lineWidth=1.6;cx.beginPath();S.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.stroke();cx.lineWidth=1;}
+function topTable(c){const Om=MGL/st.pps,wn=st.pps/I1T,ys=hist.map(p=>p[1]),E=0.5*I1T*(st.td**2+phd(st)**2*Math.sin(st.th)**2)+0.5*I3T*st.w3**2+MGL*Math.cos(st.th);
+  $('tb').innerHTML=rows([[T.spin,dec(c.f,1)+' '+T.rps],[T.ome,dec(Om,3)+' rad/s'],[T.tpr,dec(TAU/Om,2)+' s'],[T.omm,tt>0.3?dec(st.ph/tt,3)+' rad/s':'–'],[T.wn,dec(wn/TAU,2)+' Hz'],[T.thr,ys.length?dec(Math.min(...ys),2)+'° … '+dec(Math.max(...ys),2)+'°':'–'],[T.amp,dec(2*MGL*I1T*Math.sin(rad(c.th0))/st.pps**2*180/Math.PI,2)+'°'],[T.slp,dec(2*Math.sqrt(I1T*MGL)/I3T/TAU,1)+' '+T.rps],[T.ene,dec(E*1000,3)+' mJ']]);}
+// ---------- free symmetric body ----------
+let tf=0;
+function freeGeo(c){const a=rad(c.al),w=TAU*c.w,w3=w*Math.cos(a),wp=w*Math.sin(a),k=c.k,L=Math.hypot(wp,k*w3),thL=Math.atan2(wp,k*w3),Ob=(k-1)*w3,Os=L;return{a,w,w3,wp,k,L,thL,Ob,Os};}
+function freeDraw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,S=Math.min(W,H)*0.36,x0=W/2,y0=H*0.6,q=freeGeo(c),p=q.Os*tf;cx.clearRect(0,0,W,H);frame(cx,S,x0,y0);
+  const e=[Math.sin(q.thL)*Math.cos(p),Math.sin(q.thL)*Math.sin(p),Math.cos(q.thL)],aw=q.thL-q.a,wv=[Math.sin(aw)*Math.cos(p),Math.sin(aw)*Math.sin(p),Math.cos(aw)];
+  const cone=(axis,half,col)=>{const u=nrm(cross(axis,[0.3,0.2,0.9])),w=cross(axis,u),h=0.95*Math.cos(half),r=0.95*Math.sin(Math.abs(half));ring(cx,add([0,0,0],axis,h),u,w,r,S,x0,y0,col);for(const a of[0,Math.PI/2,Math.PI,3*Math.PI/2]){const t=pr(add(add(add([0,0,0],axis,h),u,r*Math.cos(a)),w,r*Math.sin(a)),S,x0,y0);line(cx,x0,y0,t[0],t[1],col);}};
+  cone([0,0,1],aw,'rgba(255,209,102,.5)');cone(e,q.a,'rgba(95,245,240,.5)');
+  const u=nrm(cross(e,[0,0,1].map((z,i)=>i===2?1:0.001))),w=cross(e,u),sp=-q.Ob*tf+p;if(q.k>1)ring(cx,[0,0,0],u,w,0.5,S,x0,y0,CN,'rgba(139,227,107,.18)');else{const A=pr(add([0,0,0],e,0.6),S,x0,y0),B=pr(add([0,0,0],e,-0.6),S,x0,y0);line(cx,A[0],A[1],B[0],B[1],'rgba(139,227,107,.55)',9);}
+  const V=(vv,len,col,t)=>{const t1=pr([vv[0]*len,vv[1]*len,vv[2]*len],S,x0,y0);arrow(cx,x0,y0,t1[0],t1[1],col,2.5);lab(cx,t,t1[0]+8,t1[1]-4,'left',col);};V([0,0,1],1.1,CG,'L');V(wv,0.95,CP,'ω');V(e,1.0,CS,'e₃');
+  lab(cx,q.k>1?T.obl:T.prl,12,20,'left','#fff');lab(cx,`t = ${dec(tf,2)} s`,W-12,20,'right');}
+function freePlot(c){const v=CV.c1;if(!v)return;const cx=v.x,q=freeGeo(c),t1=Math.max(2,tf),t0=t1-2,m=Math.max(q.wp,Math.abs(q.w3))*1.15,{X,Y}=axes(v,t0,t1,-m,m,'t (s)','ω (rad/s)');for(const[f,col]of[[t=>q.wp*Math.cos(q.Ob*t),CS],[t=>q.wp*Math.sin(q.Ob*t),CP],[t=>q.w3,CG]]){cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();for(let t=t0;t<=Math.min(t1,tf+1e-9);t+=0.005)t===t0?cx.moveTo(X(t),Y(f(t))):cx.lineTo(X(t),Y(f(t)));cx.stroke();}cx.lineWidth=1;lab(cx,'ω₁',v.W-70,16,'right',CS);lab(cx,'ω₂',v.W-44,16,'right',CP);lab(cx,'ω₃',v.W-18,16,'right',CG);}
+function freeTable(c){const q=freeGeo(c);$('tb').innerHTML=rows([[T.rat,dec(q.k,2)+(q.k>1?' ('+T.obl+')':' ('+T.prl+')')],[T.awe,dec(c.al,1)+'°'],[T.ale,dec(q.thL*180/Math.PI,2)+'°'],[T.alw,dec(Math.abs(q.thL-q.a)*180/Math.PI,2)+'°'],[T.ob,dec(q.Ob,3)+' rad/s'],[T.tb,dec(TAU/Math.abs(q.Ob),3)+' s'],[T.os,dec(q.Os,3)+' rad/s'],[T.ts,dec(TAU/q.Os,3)+' s']]);}
+// ---------- asymmetric body ----------
+const IR=[1,2.2,3];let om=[0,0,0],Q=[1,0,0,0],tr_=0,oh=[];
+function rackInit(c){const p=rad(c.pe),w=TAU*c.wr;om=[0,0,0];om[c.ax-1]=w*Math.cos(p);om[c.ax%3]=w*Math.sin(p)*0.7;om[(c.ax+1)%3]=w*Math.sin(p)*0.7;Q=[1,0,0,0];tr_=0;oh=[];}
+function rackStep(h){const f=o=>[(IR[1]-IR[2])*o[1]*o[2]/IR[0],(IR[2]-IR[0])*o[2]*o[0]/IR[1],(IR[0]-IR[1])*o[0]*o[1]/IR[2]],a=(o,k,s)=>[o[0]+s*k[0],o[1]+s*k[1],o[2]+s*k[2]],k1=f(om),k2=f(a(om,k1,h/2)),k3=f(a(om,k2,h/2)),k4=f(a(om,k3,h));
+  const o=om;om=[0,1,2].map(i=>om[i]+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));const[w,x,y,z]=Q,dq=[-0.5*(x*o[0]+y*o[1]+z*o[2]),0.5*(w*o[0]+y*o[2]-z*o[1]),0.5*(w*o[1]+z*o[0]-x*o[2]),0.5*(w*o[2]+x*o[1]-y*o[0])];Q=Q.map((q,i)=>q+h*dq[i]);const n=Math.hypot(...Q);Q=Q.map(q=>q/n);tr_+=h;}
+const rot=p=>{const[w,x,y,z]=Q;return[(1-2*(y*y+z*z))*p[0]+2*(x*y-w*z)*p[1]+2*(x*z+w*y)*p[2],2*(x*y+w*z)*p[0]+(1-2*(x*x+z*z))*p[1]+2*(y*z-w*x)*p[2],2*(x*z-w*y)*p[0]+2*(y*z+w*x)*p[1]+(1-2*(x*x+y*y))*p[2]];};
+function rackDraw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,S=Math.min(W,H)*0.34,x0=W/2,y0=H*0.55,D=[0.72,0.48,0.14];cx.clearRect(0,0,W,H);frame(cx,S,x0,y0);
+  const F=[[0,1,2,[1,0,0]],[0,1,2,[-1,0,0]],[1,0,2,[0,1,0]],[1,0,2,[0,-1,0]],[2,0,1,[0,0,1]],[2,0,1,[0,0,-1]]],cols=['rgba(95,245,240,.55)','rgba(95,245,240,.3)','rgba(255,92,138,.55)','rgba(255,92,138,.3)','rgba(255,209,102,.6)','rgba(255,209,102,.3)'];
+  const fs=F.map(([a,b,d,n],i)=>{const s=n[a],P=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([p,q])=>{const pt=[0,0,0];pt[a]=s*D[a];pt[b]=p*D[b];pt[d]=q*D[d];return pr(rot(pt),S,x0,y0);});return{P,z:P.reduce((m,p)=>m+p[2],0)/4,col:cols[i]};}).sort((p,q)=>q.z-p.z);
+  for(const f of fs){cx.beginPath();f.P.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=f.col;cx.fill();cx.strokeStyle='rgba(255,255,255,.6)';cx.stroke();}
+  for(const[i,col]of[[0,CS],[1,CP],[2,CG]]){const pt=[0,0,0];pt[i]=1.25;const p=pr(rot(pt),S,x0,y0);line(cx,x0,y0,p[0],p[1],col,1.5,[4,3]);lab(cx,String(i+1),p[0]+6,p[1],'left',col);}
+  lab(cx,`${T.axs} ${c.ax}: ${T.stb[c.ax-1]}`,12,20,'left','#fff');lab(cx,`t = ${dec(tr_,2)} s`,W-12,20,'right');}
+function rackPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(6,tr_),t0=t1-6,S=oh.filter(p=>p[0]>=t0),m=TAU*c.wr*1.15,{X,Y}=axes(v,t0,t1,-m,m,'t (s)','ω (rad/s)');for(const[i,col]of[[1,CS],[2,CP],[3,CG]]){cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();S.forEach((p,k)=>k?cx.lineTo(X(p[0]),Y(p[i])):cx.moveTo(X(p[0]),Y(p[i])));cx.stroke();}cx.lineWidth=1;lab(cx,'ω₁',v.W-70,16,'right',CS);lab(cx,'ω₂',v.W-44,16,'right',CP);lab(cx,'ω₃',v.W-18,16,'right',CG);}
+function rackTable(c){const E=0.5*(IR[0]*om[0]**2+IR[1]*om[1]**2+IR[2]*om[2]**2),L=Math.hypot(IR[0]*om[0],IR[1]*om[1],IR[2]*om[2]);$('tb').innerHTML=rows([[T.mom,'1 : 2,2 : 3'.replace(',',T.dec)],[T.axs,c.ax+' ('+T.stb[c.ax-1]+')'],[T.ek,dec(E,3)],[T.lm,dec(L,3)],[T.o1,dec(om[0],2)+' rad/s'],[T.o2,dec(om[1],2)+' rad/s'],[T.o3,dec(om[2],2)+' rad/s']]);}
+// ---------- common ----------
+function still(){const c=cfg();if(c.tp==='top'){topDraw(c);topPlot(c);topTable(c);}else if(c.tp==='free'){freeDraw(c);freePlot(c);freeTable(c);}else{rackDraw(c);rackPlot(c);rackTable(c);}}
+function upd(e){const id=e&&e.target?e.target.id:'';show(TP,$('tp').value);const c=cfg();$('ffv').textContent=dec(c.f,1)+' '+T.rps;$('t0v').textContent=c.th0+'°';$('slv').textContent='×'+dec(c.slow,2);$('kkv').textContent=dec(c.k,2);$('alv').textContent=c.al+'°';$('wwv').textContent=dec(c.w,2)+' '+T.rps;$('pev').textContent=dec(c.pe,1)+'°';$('wrv').textContent=dec(c.wr,2)+' '+T.rps;
+  if(['tp','ff','t0','sm'].includes(id)||!st)topInit(c);if(['tp','kk','al','ww'].includes(id))tf=0;if(['tp','ax','pe','wr'].includes(id)||!oh)rackInit(c);
+  $('hi').innerHTML=T['h_'+c.tp];still();mail(`topic ${c.tp}, spin ${c.f}, theta0 ${c.th0}, start ${c.sm}, I3/I1 ${c.k}, alpha ${c.al}, axis ${c.ax}, perturbation ${c.pe}`);}
+['tp','ff','t0','sm','sl','kk','al','ww','ax','pe','wr'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});$('rs').onclick=()=>upd({target:{id:'tp'}});
+let last=performance.now(),tick=0;function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;const c=cfg();
+  if(dt>0){if(c.tp==='top'){let r=dt*c.slow;while(r>1e-9){const h=Math.min(0.0004,r);topStep(h);r-=h;}trail.push(e3());if(trail.length>900)trail.shift();hist.push([tt,st.th*180/Math.PI]);if(hist.length>4000)hist.shift();}
+    else if(c.tp==='free')tf+=dt*c.slow;else{let r=dt*c.slow*4;while(r>1e-9){const h=Math.min(0.002,r);rackStep(h);r-=h;}oh.push([tr_,om[0],om[1],om[2]]);if(oh.length>4000)oh.shift();}}
+  if(dt>0||tick++%30===0)still();requestAnimationFrame(loop);}
+wire();window.redraw=still;
+window._demo=()=>{$('tp').value='top';$('ff').value='14';$('t0').value='50';$('sm').value='c';upd({target:{id:'tp'}});for(let k=0;k<9000;k++){topStep(0.0004);if(k%6===0){trail.push(e3());hist.push([tt,st.th*180/Math.PI]);}}anim=false;still();};
+window._t={cfg,topInit,topStep,st:()=>st,tt:()=>tt,MGL,I1T,I3T,freeGeo,rackInit,rackStep,om:()=>om,IR,phd:()=>phd(st)};
+upd({target:{id:'tp'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

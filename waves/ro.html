@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unde mecanice: reflexie, unde staționare, dispersie, Doppler</title>
+<meta name="description" content="Aplicație interactivă despre unde mecanice: pulsuri pe o coardă și reflexia lor la capăt fix, liber sau la trecerea pe altă coardă, unde staționare și rezonanțe, dispersia cu viteza de fază și de grup, efectul Doppler și conul Mach.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/waves/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/waves/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/waves/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/waves/">
+<link rel="canonical" href="https://adrianradu.com/waves/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unde mecanice: reflexie, unde staționare, dispersie, Doppler">
+<meta property="og:description" content="Aplicație interactivă despre unde mecanice: pulsuri pe o coardă și reflexia lor la capăt fix, liber sau la trecerea pe altă coardă, unde staționare și rezonanțe, dispersia cu viteza de fază și de grup, efectul Doppler și conul Mach.">
+<meta property="og:url" content="https://adrianradu.com/waves/ro.html">
+<meta property="og:image" content="https://adrianradu.com/waves/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Unde mecanice</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>O undă duce energie fără să ducă substanță. Ce se întâmplă cu ea la <span class="hl hw">capătul coardei</span>, de ce o coardă vibrează puternic doar la <span class="hl hc">anumite frecvențe</span>, de ce un grup de valuri merge mai încet decât crestele lui și ce aude un observator când <span class="hl hb">sursa se mișcă</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Unde mecanice — figura 1 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Unde mecanice — figura 2 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenariul 1. Reflexia la capăt</h3><ol><li>Tema „Pulsuri și reflexie”, puls gaussian, capăt fix. Urmărește pulsul și diagrama spațiu–timp de dedesubt.</li><li>Alege capătul liber, apoi cel adaptat (fără reflexie).</li></ol>
+<p><b>Ce observi:</b> la capătul fix pulsul se întoarce răsturnat, la cel liber se întoarce nerăsturnat, iar capătul liber urcă la dublul înălțimii pulsului. La capătul adaptat pulsul dispare: toată energia este absorbită. În diagrama spațiu–timp, pulsul este o linie dreaptă a cărei pantă este viteza; culoarea ei se schimbă la reflexia pe capătul fix.</p>
+<h3>Scenariul 2. Trecerea pe altă coardă</h3><ol><li>Alege „continuă cu o coardă mai grea”, apoi „mai ușoară”.</li></ol>
+<p><b>Ce observi:</b> o parte din puls trece, o parte se reflectă. Spre coarda mai grea, pulsul reflectat este răsturnat și cel transmis merge mai încet și este mai îngust; spre coarda mai ușoară, cel reflectat nu se răstoarnă, iar cel transmis este mai înalt și mai lung. Energia se împarte după coeficienții din tabel.</p>
+<h3>Scenariul 3. Rezonanțele unei coarde</h3><ol><li>Tema „Unde staționare”, tensiune 100 N, capăt fix, amortizare slabă. Crește frecvența de la 20 la 220 Hz.</li><li>Oprește-te la 50, 100, 150 Hz și numără ventrele; apoi la 75 Hz.</li><li>Alege capătul liber și caută din nou rezonanțele.</li><li>Schimbă tensiunea.</li></ol>
+<p><b>Ce observi:</b> amplitudinea crește mult doar când pe coardă încape un număr întreg de semilungimi de undă (capăt fix) sau un număr impar de sferturi (capăt liber). Rezonanțele se mută cu √T.</p>
+<h3>Scenariul 4. Viteza de fază și viteza de grup</h3><ol><li>Tema „Dispersie”, mediul nedispersiv, apoi „valuri pe apă adâncă”, apoi „unde de încovoiere”.</li><li>Urmărește punctul roz (o creastă) și triunghiul galben (centrul pachetului).</li></ol>
+<p><b>Ce observi:</b> fără dispersie, creasta și pachetul merg împreună, iar pachetul nu se deformează. Pe apă adâncă, crestele apar în spatele pachetului, îl străbat și dispar în față (v<sub>g</sub> = v<sub>f</sub>/2); la undele de încovoiere este invers. În ambele cazuri pachetul se lățește.</p>
+<h3>Scenariul 5. Doppler și conul Mach</h3><ol><li>Tema „Efectul Doppler”, M = 0, apoi 0,5, apoi 0,9, 1 și 2.</li></ol>
+<p><b>Ce observi:</b> fronturile se înghesuie în fața sursei și se răresc în spate. La M = 1 se adună toate într-un singur front (bariera sonică); pentru M &gt; 1 înfășurătoarea lor este un con cu unghiul dat de sin θ = 1/M.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="pu" selected>pulsuri și reflexie</option><option value="st">unde staționare</option><option value="gr">dispersie și viteză de grup</option><option value="do">efectul Doppler și conul Mach</option></select></div><div id="w_pu"><div><label for="sh">Forma</label><select id="sh"><option value="g" selected>puls gaussian</option><option value="w">tren de unde</option></select></div><div><label for="en">Capătul din dreapta</label><select id="en"><option value="fx" selected>fix</option><option value="fr">liber</option><option value="ab">adaptat (fără reflexie)</option><option value="hv">continuă cu o coardă mai grea</option><option value="lt">continuă cu o coardă mai ușoară</option></select></div><button id="ps">Trimite din nou</button></div><div id="w_st"><div><label for="te">Tensiunea din coardă: <b id="tev"></b></label><input id="te" type="range" min="20" max="200" step="5" value="100"></div><div><label for="ff">Frecvența: <b id="ffv"></b></label><input id="ff" type="range" min="5" max="500" step="1" value="50"></div><div class="row"><button id="fm">◀ 0,5 Hz</button><button id="fp">0,5 Hz ▶</button></div><div class="row"><div><label for="e2">Capătul din dreapta</label><select id="e2"><option value="fx" selected>fix</option><option value="fr">liber</option></select></div><div><label for="qq">Amortizarea</label><select id="qq"><option value="20" selected>slabă</option><option value="60">medie</option><option value="200">puternică</option></select></div></div></div><div id="w_gr"><div><label for="md">Mediul</label><select id="md"><option value="nd">nedispersiv (coardă ideală)</option><option value="dw" selected>valuri pe apă adâncă</option><option value="cp">unde capilare</option><option value="bm">unde de încovoiere (bară)</option><option value="pl">ghid de undă (cu frecvență de tăiere)</option></select></div><div><label for="k0">Numărul de undă central k₀: <b id="k0v"></b></label><input id="k0" type="range" min="40" max="120" step="2" value="80"></div><div><label for="sk">Lățimea spectrului Δk: <b id="skv"></b></label><input id="sk" type="range" min="4" max="20" step="1" value="8"></div></div><div id="w_do"><div><label for="mm">Viteza sursei M = v/c: <b id="mmv"></b></label><input id="mm" type="range" min="0" max="2.5" step="0.05" value="0.5"></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Toate temele pornesc de la ecuația undelor într-o dimensiune, ∂²y/∂t² = c² ∂²y/∂x², ale cărei soluții sunt suprapuneri de forme care se deplasează fără deformare spre dreapta și spre stânga, y = f(x − ct) + g(x + ct). Pentru o coardă, c = √(T/μ), cu T tensiunea și μ masa pe unitatea de lungime.</p>
+<details><summary>Pulsuri și reflexie</summary><p>Simularea integrează ecuația undelor cu diferențe finite pe 400 de puncte. La un capăt fix deplasarea este zero: pulsul reflectat trebuie să anuleze pulsul incident, deci se întoarce răsturnat. La un capăt liber forța transversală este zero (panta coardei este nulă): pulsul se întoarce nerăsturnat, iar capătul urcă la dublul amplitudinii. Un capăt adaptat (de exemplu legat de un amortizor potrivit) absoarbe toată energia.</p><p>La joncțiunea a două corzi sub aceeași tensiune, deplasarea și panta sunt continue. Rezultă coeficienții de amplitudine R = (c₂ − c₁)/(c₂ + c₁) și T = 2c₂/(c₁ + c₂); fracțiunea de energie reflectată este R². Capătul fix și cel liber sunt cazurile-limită c₂ → 0 și c₂ → ∞.</p></details>
+<details><summary>Unde staționare și rezonanță</summary><p>Capătul din stânga al unei coarde de 1 m (μ = 10 g/m) este mișcat sinusoidal cu amplitudinea y₀. Undele reflectate la capătul din dreapta se suprapun peste cele incidente și formează unde staționare, cu noduri și ventre. Soluția staționară, cu o amortizare proporțională cu viteza, este y = y₀·Re[sin(k(L − x))/sin(kL)·e^(−iωt)] pentru capătul fix (cu cosinus pentru cel liber), unde k este complex. Amplitudinea devine mare când sin(kL) este aproape zero: L = nλ/2 pentru capătul fix, L = (2n − 1)λ/4 pentru cel liber. Amortizarea limitează înălțimea rezonanțelor și le lățește.</p></details>
+<details><summary>Dispersie, viteză de fază și viteză de grup</summary><p>Dacă frecvența nu este proporțională cu numărul de undă, undele sinusoidale de lungimi diferite au viteze de fază ω/k diferite, iar un pachet de unde se deformează: mediul este dispersiv. Înfășurătoarea pachetului se deplasează cu viteza de grup v<sub>g</sub> = dω/dk, panta tangentei la curba ω(k), care este și viteza cu care este transportată energia. Interpretarea este valabilă pentru mediile fără absorbție și pentru dispersie moderată, ca în modelele din aplicație; în mediile puternic dispersive sau absorbante, viteza de grup poate depăși c sau chiar deveni negativă, iar transportul energiei și al informației trebuie analizat mai atent. Pe apă adâncă ω = √(gk) și v<sub>g</sub> = v<sub>f</sub>/2; pentru undele capilare v<sub>g</sub> = 3v<sub>f</sub>/2; pentru undele de încovoiere dintr-o bară v<sub>g</sub> = 2v<sub>f</sub>; într-un ghid de undă v<sub>f</sub> &gt; c, dar v<sub>g</sub> &lt; c și v<sub>f</sub>·v<sub>g</sub> = c². Pachetul se lățește cu atât mai repede cu cât spectrul lui este mai larg.</p></details>
+<details><summary>Efectul Doppler și conul Mach</summary><p>O sursă care se mișcă cu viteza v = Mc emite fronturi de undă sferice, fiecare centrat în punctul în care se afla sursa la emisie. În fața sursei, distanța dintre fronturi este λ(1 − M), iar frecvența percepută f/(1 − M); în spate, λ(1 + M) și f/(1 + M). La M = 1 fronturile se suprapun în fața sursei. Pentru M &gt; 1 sursa își depășește propriile unde; fronturile au ca înfășurătoare un con cu semiunghiul θ dat de sin θ = 1/M, unda de șoc, iar un observator nu aude nimic până când conul nu trece peste el. Dacă se mișcă observatorul cu viteza u spre o sursă în repaus, frecvența percepută este f(1 + u/c): cele două situații nu sunt echivalente, pentru că undele mecanice au un mediu de referință.</p></details>
+<p>Simplificări: coardă perfect flexibilă, amplitudini mici, o singură dimensiune (două pentru Doppler, fără scăderea amplitudinii cu distanța); în tema dispersiei mărimile sunt adimensionale.</p>
+<section class="extra">
+<h2>Dincolo de simulator: undele mecanice în lumea reală</h2>
+<p>Lectură facultativă: cum ne arată undele seismice interiorul Pământului, cum vedem cu ultrasunete, ce face sunetul unui instrument și ce s-a întâmplat de fapt cu podul Tacoma.</p>
+<details><summary>Undele seismice și interiorul Pământului</summary>
+<p><b>Două feluri de unde.</b> Un cutremur produce unde longitudinale (P, de la „primare”), care în scoarță se propagă cu 5–8 km/s, și unde transversale (S, „secundare”), cu 3–4,5 km/s. Diferența dintre momentele de sosire ale celor două dă distanța până la focar, iar cu trei stații se află locul cutremurului. Pe aceeași diferență se bazează sistemele de avertizare timpurie: undele P, mai rapide și mai slabe, pot anunța cu câteva secunde, sau zeci de secunde la distanțe mari, sosirea undelor S, mai distructive. Pentru cutremurele din Vrancea, Bucureștiul primește astfel un avertisment de aproximativ 25 de secunde.</p>
+<p><b>Un Pământ „radiografiat” cu unde.</b> Undele S nu se pot propaga prin lichide, pentru că acestea nu opun rezistență forfecării. Observația că undele S nu ajung în partea opusă a Pământului a arătat că nucleul exterior este lichid; Beno Gutenberg a stabilit în 1914 adâncimea lui, aproape 2 900 km. În 1936, seismologa daneză Inge Lehmann a descoperit, din unde P slabe care ajungeau unde nu ar fi trebuit, că în interiorul nucleului lichid există un nucleu solid. Tot ce știm despre structura adâncă a planetei vine din reflexia, refracția și viteza undelor, exact fenomenele din aplicație.</p>
+</details>
+<details><summary>Ultrasunete, tsunami și instrumente muzicale</summary>
+<p><b>Ecografia.</b> Un ecograf medical emite pulsuri cu frecvențe de câțiva megahertzi și ascultă ecourile reflectate de suprafețele dintre țesuturi cu impedanțe acustice diferite, adică exact reflexia la joncțiunea a două corzi din aplicație. Timpul de întoarcere dă adâncimea, iar efectul Doppler dă viteza sângelui. Frecvența este un compromis: frecvențele mari dau imagini mai fine, dar sunt absorbite mai repede.</p>
+<p><b>Tsunami.</b> Valurile lungi, cu lungimi de undă de sute de kilometri, sunt unde în apă puțin adâncă în raport cu lungimea lor, cu viteza √(gh). La adâncimea medie a oceanului, de circa 4 km, aceasta înseamnă aproximativ 200 m/s, viteza unui avion. Aproape de țărm, unda încetinește, se scurtează și crește în înălțime, iar energia transportată pe un front din ce în ce mai scurt produce distrugerile.</p>
+<p><b>Sunetul unui instrument.</b> O coardă de chitară sau de vioară vibrează simultan pe mai multe moduri proprii, cu frecvențe aproape multiple întregi ale fundamentalei; amestecul lor dă timbrul. Coarda singură radiază însă foarte puțin sunet: energia trece prin căluș în placa de rezonanță, care are o suprafață mare. La pian, corzile groase și rigide au armonici puțin mai înalte decât multiplii întregi (inarmonicitate), de aceea acordorii întind ușor octavele.</p>
+</details>
+<details><summary>Podul Tacoma: rezonanță sau altceva?</summary>
+<p><b>O explicație repetată în multe manuale.</b> Podul suspendat Tacoma Narrows, din statul Washington, s-a prăbușit pe 7 noiembrie 1940, la patru luni după inaugurare, după ce a oscilat ore întregi pe verticală, iar în ultima oră în torsiune, la un vânt de 65–68 km/h. Filmul prăbușirii apare des ca exemplu de rezonanță: vântul ar fi „lovit” podul cu frecvența lui proprie. Explicația este incorectă: vântul constant nu are o frecvență proprie care să coincidă cu a podului.</p>
+<p><b>Flutterul aeroelastic.</b> Cauza a fost o instabilitate numită flutter: mișcarea de torsiune a tablierului schimba felul în care aerul curgea în jurul lui, iar forțele aerodinamice rezultate împingeau mișcarea în fază cu ea, ca o amortizare negativă. Oscilația se autoîntreține, cu energie luată dintr-un flux constant, la fel cum vibrează un arcuș pe coarda viorii. De atunci, podurile suspendate se testează în tunel aerodinamic, iar tablierele se proiectează cu profil aerodinamic sau cu rigidizare la torsiune.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Pauză", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: unde mecanice", "ops": ["Instrucțiuni", "Ascunde"], "s1": "coarda 1", "s_hv": "coarda 2 (de 4 ori mai grea)", "s_lt": "coarda 2 (de 4 ori mai ușoară)", "e_fx": "capăt fix", "e_fr": "capăt liber", "e_ab": "capăt adaptat", "e_hv": "trecere spre o coardă mai grea", "e_lt": "trecere spre o coardă mai ușoară", "spt": "diagrama spațiu–timp (roz: deplasare în sus, turcoaz: în jos)", "end": "Capătul", "rc": "Coeficientul de reflexie (amplitudine)", "invd": "puls răsturnat", "tc": "Coeficientul de transmisie (amplitudine)", "er": "Energia reflectată", "et": "Energia transmisă", "drv": "vibrator", "slow": "mișcarea este arătată încetinit", "amp": "amplificarea Amax/y₀", "spd": "Viteza undelor c = √(T/μ)", "f1": "Fundamentala f₁", "res": "Rezonanțe la", "genv": "▼ centrul pachetului (viteza de grup)", "gcr": "● o creastă (viteza de fază)", "dch": "coarda din origine: viteza de fază ω/k", "dtg": "tangenta: viteza de grup dω/dk", "med": "Mediul", "vp": "Viteza de fază v<sub>f</sub>", "vg": "Viteza de grup v<sub>g</sub>", "wid": "Lățimea inițială a pachetului 1/Δk", "sprd": "Pachetul se lățește", "yes": "da", "no": "nu", "m_nd": "nedispersiv", "m_dw": "apă adâncă", "m_cp": "unde capilare", "m_bm": "încovoiere", "m_pl": "ghid de undă", "w_nd": "ω = ck", "w_dw": "ω = √(gk)", "w_cp": "ω ∝ k^(3/2)", "w_bm": "ω ∝ k²", "w_pl": "ω = √(ω₀² + c²k²)", "mang": "unghiul Mach", "dah": "în față: 1/(1 − M)", "dbh": "în spate: 1/(1 + M)", "fa": "f′/f în fața sursei (A)", "fb": "f′/f în spatele sursei (B)", "la": "Lungimea de undă în față", "lb": "Lungimea de undă în spate", "nosnd": "sunetul ajunge odată cu conul", "reg": "Regimul", "sub": "subsonic", "son": "sonic", "sup": "supersonic", "h_pu": "Un puls pleacă spre dreapta; capătul din stânga este adaptat, deci ce se întoarce nu se mai reflectă a doua oară.", "h_st": "Capătul din stânga este mișcat de un vibrator cu amplitudinea y₀; zona umbrită arată amplitudinea oscilației în fiecare punct.", "h_gr": "Un pachet de unde este suma multor unde sinusoidale cu numere de undă apropiate de k₀; unitățile sunt alese astfel încât viteza de fază să fie 1 la k = 80.", "h_do": "Sursa (roz) emite un front de undă la intervale egale și se mișcă spre dreapta; A și B sunt observatori în repaus."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Mechanical waves: pulses and reflection (finite differences), driven standing waves (analytic, damped), dispersion and group velocity (sum of modes), Doppler effect and Mach cone.
+const F12='12px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||CD;cx.font=F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+const cfg=()=>({tp:$('tp').value,sh:$('sh').value,en:$('en').value,te:+$('te').value,f:+$('ff').value,e2:$('e2').value,q:+$('qq').value,md:$('md').value,k0:+$('k0').value,sk:+$('sk').value,M:+$('mm').value});
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+// ---------- pulses on a string: leapfrog scheme, y_new = 2y − y_old + r²(y[i+1] − 2y[i] + y[i−1]) ----------
+const NP=400,HR=150;let Y,Yo,Yn,R2,rr=[1,1],J=NP,hist=[],ns=0;const off=document.createElement('canvas');off.width=NP/2+1;off.height=HR;
+function pinit(){const c=cfg();let r1=1,r2=1;J=NP;if(c.en==='hv'){J=240;r2=0.5;}else if(c.en==='lt'){J=240;r1=0.5;}rr=[r1,r2];R2=new Float64Array(NP+1);for(let i=0;i<=NP;i++)R2[i]=i<J?r1*r1:i>J?r2*r2:2/(1/(r1*r1)+1/(r2*r2));
+  const f=x=>c.sh==='g'?Math.exp(-(((x-60)/14)**2)):x>20&&x<120?Math.sin((x-20)*TAU/25)*Math.sin((x-20)*Math.PI/100)**2:0;Y=new Float64Array(NP+1);Yo=new Float64Array(NP+1);Yn=new Float64Array(NP+1);for(let i=0;i<=NP;i++){Y[i]=f(i);Yo[i]=f(i+r1);}hist=[];ns=0;}
+function pstep(){const c=cfg(),n=NP;for(let i=1;i<n;i++)Yn[i]=2*Y[i]-Yo[i]+R2[i]*(Y[i+1]-2*Y[i]+Y[i-1]);Yn[0]=Y[1]+(rr[0]-1)/(rr[0]+1)*(Yn[1]-Y[0]);const r=rr[1];
+  if(c.en==='fx')Yn[n]=0;else if(c.en==='fr')Yn[n]=2*Y[n]-Yo[n]+2*r*r*(Y[n-1]-Y[n]);else Yn[n]=Y[n-1]+(r-1)/(r+1)*(Yn[n-1]-Y[n]);
+  const t=Yo;Yo=Y;Y=Yn;Yn=t;ns++;if(ns%2===0){const h=new Float32Array(NP/2+1);for(let i=0;i<=NP/2;i++)h[i]=Y[2*i];hist.unshift(h);if(hist.length>HR)hist.pop();}}
+function pulse(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),x0=W*0.05,x1=W*0.93,X=i=>x0+(x1-x0)*i/NP,ym=H*0.52,A=H*0.3;cx.clearRect(0,0,W,H);line(cx,x0,ym,x1,ym,'rgba(191,227,218,.2)',1,[4,4]);
+  for(const[a,b,w]of J<NP?[[0,J,c.en==='lt'?4:2],[J,NP,c.en==='lt'?1.5:5]]:[[0,NP,2.5]]){cx.strokeStyle=a?CG:CS;cx.lineWidth=w;cx.beginPath();for(let i=a;i<=b;i++){i>a?cx.lineTo(X(i),ym-A*Y[i]):cx.moveTo(X(i),ym-A*Y[i]);}cx.stroke();}cx.lineWidth=1;
+  if(J<NP){line(cx,X(J),H*0.12,X(J),H*0.9,'rgba(255,209,102,.5)',1,[3,3]);lab(cx,T.s1,(x0+X(J))/2,H*0.94,'center',CS);lab(cx,T['s_'+c.en],(X(J)+x1)/2,H*0.94,'center',CG);}
+  const ye=ym-A*Y[NP];if(c.en==='fx'){cx.fillStyle='#2a8f80';cx.fillRect(x1,H*0.2,W*0.02,H*0.64);}else if(c.en==='fr'){line(cx,x1+4,H*0.15,x1+4,H*0.89,CD,3);cx.strokeStyle=CG;cx.lineWidth=2.5;cx.beginPath();cx.arc(x1+4,ye,7,0,TAU);cx.stroke();cx.lineWidth=1;}else lab(cx,'→',x1+14,ym+4,'center',CD);
+  lab(cx,T['e_'+c.en],8,16,'left',CG);}
+function spacetime(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,o=off.getContext('2d'),im=o.createImageData(off.width,HR),w=off.width;
+  for(let j=0;j<HR;j++){const h=hist[j];for(let i=0;i<w;i++){const q=h?Math.max(-1,Math.min(1,h[i]*1.6)):0,k=(j*w+i)*4,a=Math.abs(q);im.data[k]=7+(q>0?248:88)*a;im.data[k+1]=63+(q>0?29:182)*a;im.data[k+2]=58+(q>0?80:182)*a;im.data[k+3]=255;}}
+  o.putImageData(im,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(off,W*0.05,H*0.1,W*0.88,H*0.82);if(J<NP)line(cx,W*0.05+W*0.88*J/NP,H*0.1,W*0.05+W*0.88*J/NP,H*0.92,'rgba(255,209,102,.5)',1,[3,3]);
+  lab(cx,T.spt,8,16,'left');lab(cx,'x →',W*0.93,H*0.985,'right');lab(cx,'t ↓',W*0.045,H*0.5,'right');}
+function tabP(){const c=cfg(),c2=rr[1]/rr[0],Rr=c.en==='fx'?-1:c.en==='fr'?1:c.en==='ab'?0:(c2-1)/(c2+1);const r=[[T.end,T['e_'+c.en]],[T.rc,dec(Rr,3)+(Rr<0?` (${T.invd})`:'')]];
+  if(J<NP)r.push(['c₂/c₁',dec(c2,2)],['μ₂/μ₁',dec(1/(c2*c2),2)],[T.tc,dec(2*c2/(c2+1),3)],[T.er,dec(100*Rr*Rr,1)+' %'],[T.et,dec(100*(1-Rr*Rr),1)+' %']);return rows(r);}
+// ---------- standing waves: string driven at x = 0, y = y0·Re[S(k(L−x))/S(kL)·e^(−iωt)], k² = (ω² + iγω)/c² ----------
+const MU=0.01,LS=1;let phs=0;
+function stand(c,f){const cc=Math.sqrt(c.te/MU),w=TAU*f,a=w*w/(cc*cc),b=c.q*w/(cc*cc),m=Math.hypot(a,b),kr=Math.sqrt((m+a)/2),ki=Math.sqrt((m-a)/2),fr=c.e2==='fr',
+    S=(x,y)=>fr?[Math.cos(x)*Math.cosh(y),-Math.sin(x)*Math.sinh(y)]:[Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)],d=S(kr*LS,ki*LS),dd=d[0]*d[0]+d[1]*d[1];
+  return{cc,at:x=>{const n=S(kr*(LS-x),ki*(LS-x));return[(n[0]*d[0]+n[1]*d[1])/dd,(n[1]*d[0]-n[0]*d[1])/dd];},amax:()=>{let m2=0;for(let i=0;i<=200;i++){const n=S(kr*LS*i/200,ki*LS*i/200);m2=Math.max(m2,(n[0]*n[0]+n[1]*n[1])/dd);}return Math.sqrt(m2);}};}
+function standing(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),s=stand(c,c.f),x0=W*0.07,x1=W*0.93,ym=H*0.52,sc=H*0.38/15,n=300,P=[];cx.clearRect(0,0,W,H);line(cx,x0,ym,x1,ym,'rgba(191,227,218,.2)',1,[4,4]);
+  for(let i=0;i<=n;i++)P.push(s.at(LS*i/n));const cl=q=>Math.max(-H*0.42,Math.min(H*0.42,q));cx.fillStyle='rgba(95,245,240,.10)';cx.beginPath();P.forEach((q,i)=>{const e=cl(Math.hypot(q[0],q[1])*sc),x=x0+(x1-x0)*i/n;i?cx.lineTo(x,ym-e):cx.moveTo(x,ym-e);});for(let i=n;i>=0;i--)cx.lineTo(x0+(x1-x0)*i/n,ym+cl(Math.hypot(P[i][0],P[i][1])*sc));cx.fill();
+  cx.strokeStyle=CS;cx.lineWidth=2.2;cx.beginPath();P.forEach((q,i)=>{const y=cl((q[0]*Math.cos(phs)+q[1]*Math.sin(phs))*sc),x=x0+(x1-x0)*i/n;i?cx.lineTo(x,ym-y):cx.moveTo(x,ym-y);});cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CP;cx.fillRect(x0-10,ym-cl(Math.cos(phs)*sc)-8,10,16);lab(cx,T.drv,x0,H*0.95,'center',CP);if(c.e2==='fx'){cx.fillStyle='#2a8f80';cx.fillRect(x1,H*0.2,W*0.02,H*0.64);}else line(cx,x1+4,H*0.15,x1+4,H*0.89,CD,3);
+  lab(cx,`f = ${dec(c.f,1)} Hz`,8,16,'left',CG);lab(cx,T.slow,W-8,16,'right');}
+function plotS(){const v=CV.c1,c=cfg(),{X,Y}=axes(v,0,500,0,16,'f (Hz)',T.amp),cx=v.x;cx.strokeStyle=CS;cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<=490;i++){const f=5+i,a=Math.min(16,stand(c,f).amax());i?cx.lineTo(X(f),Y(a)):cx.moveTo(X(f),Y(a));}cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CG;cx.beginPath();cx.arc(X(c.f),Y(Math.min(16,stand(c,c.f).amax())),5,0,TAU);cx.fill();}
+function tabS(){const c=cfg(),s=stand(c,c.f),f1=c.e2==='fx'?s.cc/(2*LS):s.cc/(4*LS);return rows([[T.spd,dec(s.cc,1)+' m/s'],['λ = c/f',dec(s.cc/c.f,3)+' m'],['2L/λ',dec(2*LS*c.f/s.cc,2)],[T.f1,dec(f1,1)+' Hz'],[T.res,c.e2==='fx'?'f₁, 2f₁, 3f₁, …':'f₁, 3f₁, 5f₁, …'],['f/f₁',dec(c.f/f1,2)],[T.amp,dec(s.amax(),2)]]);}
+// ---------- dispersion: Gaussian packet as a sum of 61 modes, ω(k) normalised so that v_phase = 1 at k = 80 ----------
+const DISP={nd:k=>k,dw:k=>80*Math.sqrt(k/80),cp:k=>80*Math.pow(k/80,1.5),bm:k=>k*k/80,pl:k=>0.8*Math.sqrt(3600+k*k)},DK=Math.PI/1.6;let tg=0;
+const vph=(c,k)=>DISP[c.md](k)/k,vgr=(c,k)=>(DISP[c.md](k+0.01)-DISP[c.md](k-0.01))/0.02;
+function group(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),w=DISP[c.md],k0=c.k0,w0=w(k0),vg=vgr(c,k0),vp=w0/k0,x0=0.12,M=[];let sa=0;cx.clearRect(0,0,W,H);
+  for(let j=-30;j<=30;j++){const k=k0+j*DK;if(k<=1)continue;const a=Math.exp(-((k-k0)**2)/(2*c.sk*c.sk));M.push([k,w(k),a]);sa+=a;}const ym=H*0.52,A=H*0.36,n=Math.round(W),ys=[],es=[];
+  for(let i=0;i<=n;i++){const x=i/n-x0;let re=0,er=0,ei=0;for(const[k,wk,a]of M){re+=a*Math.cos(k*x-wk*tg);const p=(k-k0)*x-(wk-w0)*tg;er+=a*Math.cos(p);ei+=a*Math.sin(p);}ys.push(re/sa);es.push(Math.hypot(er,ei)/sa);}
+  line(cx,0,ym,W,ym,'rgba(191,227,218,.2)',1,[4,4]);for(const sg of[1,-1]){cx.strokeStyle='rgba(255,209,102,.7)';cx.setLineDash([4,3]);cx.beginPath();es.forEach((e,i)=>{i?cx.lineTo(i,ym-sg*A*e):cx.moveTo(i,ym-sg*A*e);});cx.stroke();}cx.setLineDash([]);
+  cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();ys.forEach((y,i)=>{i?cx.lineTo(i,ym-A*y):cx.moveTo(i,ym-A*y);});cx.stroke();cx.lineWidth=1;
+  const xe=(x0+vg*tg)*W,xc=(x0+vp*tg)*W;cx.fillStyle=CG;cx.beginPath();cx.moveTo(xe,H*0.08);cx.lineTo(xe-7,H*0.03);cx.lineTo(xe+7,H*0.03);cx.fill();cx.fillStyle=CP;cx.beginPath();cx.arc(xc,H*0.94,5,0,TAU);cx.fill();
+  lab(cx,T.genv,8,16,'left',CG);lab(cx,T.gcr,W-8,16,'right',CP);if(x0+Math.max(vg,0.2)*tg>0.97||tg>12)tg=0;}
+function plotD(){const v=CV.c1,c=cfg(),w=DISP[c.md],k0=c.k0,{X,Y}=axes(v,0,160,0,220,'k','ω'),cx=v.x;cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let k=1;k<=160;k++){const y=Math.min(220,w(k));k>1?cx.lineTo(X(k),Y(y)):cx.moveTo(X(k),Y(y));}cx.stroke();cx.lineWidth=1;
+  const w0=w(k0),vg=vgr(c,k0),cl=(k,y)=>[X(k),Y(Math.max(0,Math.min(220,y)))];line(cx,X(0),Y(0),...cl(160,Math.min(220,w0/k0*160)),CP,1,[5,4]);const a=cl(k0-50,w0-50*vg),b=cl(k0+50,w0+50*vg);line(cx,a[0],a[1],b[0],b[1],CG,1.5);
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(k0),Y(w0),5,0,TAU);cx.fill();lab(cx,T.dch,X(156),Y(34),'right',CP);lab(cx,T.dtg,X(156),Y(14),'right',CG);}
+function tabG(){const c=cfg(),vp=vph(c,c.k0),vg=vgr(c,c.k0);return rows([[T.med,T['m_'+c.md]],['ω(k)',T['w_'+c.md]],[T.vp,dec(vp,3)],[T.vg,dec(vg,3)],['v<sub>g</sub>/v<sub>f</sub>',dec(vg/vp,3)],[T.wid,dec(1/c.sk,3)],[T.sprd,Math.abs(vgr(c,c.k0+1)-vgr(c,c.k0-1))<1e-6?T.no:T.yes]]);}
+// ---------- Doppler effect and Mach cone ----------
+let td=0,FR=[];const CW=0.25,TE=0.11;
+function doppler(dt){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),M=c.M,xs0=M<0.03?0.5:0.1;td+=dt;const ne=Math.floor(td/TE);while(FR.length<=ne){const te=FR.length*TE;FR.push({x:xs0+M*CW*te,t:te});}
+  const xs=xs0+M*CW*td,ym=H/2;cx.clearRect(0,0,W,H);for(const f of FR){const r=CW*(td-f.t)*W;if(r>W*1.6)continue;cx.strokeStyle='rgba(95,245,240,.55)';cx.beginPath();cx.arc(f.x*W,ym,r,0,TAU);cx.stroke();}
+  if(M>1){const th=Math.asin(1/M),Lc=W;line(cx,xs*W,ym,xs*W-Lc*Math.cos(th),ym-Lc*Math.sin(th),CG,1.5);line(cx,xs*W,ym,xs*W-Lc*Math.cos(th),ym+Lc*Math.sin(th),CG,1.5);lab(cx,`${T.mang}: ${dec(th*180/Math.PI,1)}°`,8,16,'left',CG);}
+  cx.fillStyle=CP;cx.beginPath();cx.arc(xs*W,ym,6,0,TAU);cx.fill();for(const[x,t]of[[0.03,'B'],[0.97,'A']]){cx.fillStyle=CN;cx.fillRect(x*W-5,ym-5,10,10);lab(cx,t,x*W,ym-12,'center',CN);}
+  lab(cx,`M = v/c = ${dec(M,2)}`,W-8,16,'right',CG);if(xs>1.15||td>40){td=0;FR=[];}}
+function plotM(){const v=CV.c1,c=cfg(),{X,Y}=axes(v,0,2.5,0,6,'M = v/c',"f′/f"),cx=v.x;line(cx,X(1),Y(0),X(1),Y(6),'rgba(255,209,102,.5)',1,[5,4]);
+  cx.lineWidth=1.8;cx.strokeStyle=CP;cx.beginPath();for(let i=0;i<=83;i++){const m=i/100;i?cx.lineTo(X(m),Y(1/(1-m))):cx.moveTo(X(m),Y(1));}cx.stroke();cx.strokeStyle=CS;cx.beginPath();for(let i=0;i<=250;i++){const m=i/100;i?cx.lineTo(X(m),Y(1/(1+m))):cx.moveTo(X(m),Y(1));}cx.stroke();cx.lineWidth=1;
+  cx.fillStyle=CG;if(c.M<1){cx.beginPath();cx.arc(X(c.M),Y(Math.min(6,1/(1-c.M))),5,0,TAU);cx.fill();}cx.beginPath();cx.arc(X(c.M),Y(1/(1+c.M)),5,0,TAU);cx.fill();lab(cx,T.dah,X(0.45),Y(3.2),'left',CP);lab(cx,T.dbh,X(1.4),Y(0.9),'left',CS);}
+function tabD(){const c=cfg(),M=c.M;return rows([['M = v/c',dec(M,2)],[T.fa,M<1?dec(1/(1-M),3):T.nosnd],[T.fb,dec(1/(1+M),3)],[T.la,M<1?dec(1-M,3)+' λ':'—'],[T.lb,dec(1+M,3)+' λ'],[T.mang,M>1?dec(Math.asin(1/M)*180/Math.PI,1)+'°':'—'],[T.reg,M<0.995?T.sub:M<=1.005?T.son:T.sup]]);}
+// ---------- main ----------
+const TAB={pu:tabP,st:tabS,gr:tabG,'do':tabD};
+function still(){const c=cfg();if(!CV.c1)return;if(c.tp==='st')plotS();else if(c.tp==='gr')plotD();else if(c.tp==='do')plotM();$('tb').innerHTML=TAB[c.tp]();}
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';for(const k of['pu','st','gr','do'])$('w_'+k).style.display=c.tp===k?'':'none';if(id==='tp'||id==='sh'||id==='en'||!Y)pinit();if(id==='tp'||id==='md'||id==='k0'||id==='sk')tg=0;if(id==='tp'||id==='mm'){td=0;FR=[];}
+  $('tev').textContent=c.te+' N';$('ffv').textContent=dec(c.f,1)+' Hz';$('k0v').textContent=c.k0;$('skv').textContent=c.sk;$('mmv').textContent=dec(c.M,2);$('hi').innerHTML=T['h_'+c.tp];still();
+  mail(`topic ${c.tp}, pulse ${c.sh}, end ${c.en}, tension ${c.te} N, f = ${c.f} Hz, end ${c.e2}, damping ${c.q}, medium ${c.md}, k0 = ${c.k0}, dk = ${c.sk}, M = ${c.M}`);}
+['tp','sh','en','te','ff','e2','qq','md','k0','sk','mm'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('ps').onclick=()=>pinit();$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+for(const[id,d]of[['fm',-0.5],['fp',0.5]])$(id).onclick=()=>{$('ff').value=Math.max(5,Math.min(500,+$('ff').value+d));upd();};
+$('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
+let last=performance.now();function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;const c=cfg();
+  if(c.tp==='pu'){if(dt){const k=rr[0]<1?4:2;for(let i=0;i<k;i++)pstep();if(ns>1500)pinit();}pulse();spacetime();}else if(c.tp==='st'){phs+=dt*5;standing();}else if(c.tp==='gr'){tg+=dt*0.1;group();}else doppler(dt);requestAnimationFrame(loop);}
+window.redraw=still;window._demo=()=>{$('tp').value='pu';$('en').value='hv';upd({target:{id:'tp'}});};window._t={cfg,stand,vph,vgr,Y:()=>Y,ns:()=>ns,pstep,pinit};
+upd({target:{id:'tp'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

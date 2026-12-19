@@ -1,0 +1,11 @@
+// Preguntas del cuestionario de la aplicación sobre el paquete de ondas y el efecto túnel (español).
+const QUIZ=[
+ {q:"¿Por qué un paquete de ondas estrecho se ensancha más deprisa que uno ancho?",o:["tiene mayor dispersión de momentos","tiene más energía","tiene menor masa"],a:0,e:"Δp ≥ ħ/(2Δx): las componentes de distinto momento se separan."},
+ {q:"¿Por qué una doble barrera puede ser completamente transparente a ciertas energías?",o:["las ondas reflejadas por las dos barreras se cancelan en la resonancia","las barreras se cortocircuitan","el electrón salta por encima de las barreras"],a:0,e:"A la energía de un estado cuasiestacionario entre las barreras, la transmisión llega a 1."},
+ {q:"Predice y luego comprueba: un paquete con E₀ = 0,2 eV encuentra un escalón hacia abajo (V₀ = −0,4 eV). ¿Qué ocurre?",o:["una parte se refleja","pasa por completo, como una partícula clásica","se refleja por completo"],a:0,e:"R = [(k₁ − k₂)/(k₁ + k₂)]² no es nulo para ningún cambio brusco de k: aquí alrededor del 7 %."},
+ {q:"Predice y luego comprueba: si duplicas la anchura de una barrera gruesa, la probabilidad de túnel…",o:["cae aproximadamente al cuadrado de su valor inicial","se reduce a la mitad","no cambia"],a:0,e:"T ∝ e^(−2κa): duplicar a eleva al cuadrado el factor exponencial."},
+ {q:"Mide en la aplicación: ¿cuánto vale T(E₀) para una barrera con V₀ = 0,3 eV, a = 1 nm y E₀ = 0,2 eV? (aproximadamente)",a:0.131,u:"",tol:0.06,e:"La fórmula con senh(κa), κ = 1,62 nm⁻¹, da T ≈ 0,13."},
+ {q:"Mide en la aplicación: ¿cuánto vale la velocidad de grupo de un electrón con E₀ = 0,2 eV (nm/fs)? (aproximadamente)",a:0.265,u:"nm/fs",tol:0.03,e:"v = ħk₀/m = √(2E₀/m) ≈ 0,265 nm/fs, es decir, 265 km/s."},
+ {make(){const E=qr(5,45)/100,k=Math.sqrt(E/0.0381),l=2*Math.PI/k;return{q:`Calcula: la longitud de onda de De Broglie de un electrón con una energía cinética de ${qf(E,2)} eV (ħ²/2m = 0,0381 eV·nm²), en nm.`,a:l,u:"nm",tol:0.01,e:`λ = 2π/k, k = √(E/0,0381) = ${qf(k,4)} nm⁻¹; λ = ${qf(l,4)} nm.`};}},
+ {make(){const V=qr(4,10)/10,E=qr(1,3)/10,a=qr(5,20)/10,ka=Math.sqrt((V-E)/0.0381),x=Math.exp(-2*ka*a);return{q:`Calcula: el factor e^(−2κa) para V₀ = ${qf(V,2)} eV, E = ${qf(E,2)} eV y a = ${qf(a,2)} nm (ħ²/2m = 0,0381 eV·nm²).`,a:x,u:"",tol:0.03,e:`κ = √((V₀ − E)/0,0381) = ${qf(ka,4)} nm⁻¹; e^(−2κa) = ${qf(x,3)}.`};}}
+];

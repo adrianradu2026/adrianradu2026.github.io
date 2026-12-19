@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El modelo de Kronig–Penney: bandas de energía, bandas prohibidas, masa efectiva</title>
+<meta name="description" content="Aplicación interactiva sobre el electrón en un potencial periódico: formación de las bandas de energía a partir de los niveles de N pozos, bandas prohibidas, relación de dispersión E(k), velocidad de grupo, masa efectiva y la diferencia entre metal, semiconductor y aislante.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/kronig-penney/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/kronig-penney/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/kronig-penney/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/kronig-penney/">
+<link rel="canonical" href="https://adrianradu.com/kronig-penney/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El modelo de Kronig–Penney: bandas de energía, bandas prohibidas, masa efectiva">
+<meta property="og:description" content="Aplicación interactiva sobre el electrón en un potencial periódico: formación de las bandas de energía a partir de los niveles de N pozos, bandas prohibidas, relación de dispersión E(k), velocidad de grupo, masa efectiva y la diferencia entre metal, semiconductor y aislante.">
+<meta property="og:url" content="https://adrianradu.com/kronig-penney/es.html">
+<meta property="og:image" content="https://adrianradu.com/kronig-penney/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:1}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El modelo de Kronig–Penney</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un electrón en un pozo tiene <span class="hl hw">niveles discretos</span>. En una fila de pozos idénticos, cada nivel se ensancha en una <span class="hl hc">banda</span>, y entre las bandas quedan energías <span class="hl hb">prohibidas</span>. De estos dos hechos sale casi toda la física de los semiconductores.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El modelo de Kronig–Penney — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El modelo de Kronig–Penney — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. Del electrón libre a las bandas</h3><ol><li>Tema «Bandas de energía». Baja V₀ a 0,5 eV y súbelo poco a poco hasta 15 eV.</li><li>Observa dónde aparecen las bandas prohibidas respecto a la parábola punteada del electrón libre.</li></ol>
+<p><b>Qué observas:</b> con un potencial débil, E(k) sigue la parábola del electrón libre, plegada en la primera zona de Brillouin, salvo en los bordes y en el centro de la zona: allí la onda sufre reflexión de Bragg y se abre una banda prohibida. Al crecer V₀, las bandas prohibidas se ensanchan y las permitidas se aplanan. En la gráfica inferior, las energías permitidas son aquellas para las que la función queda entre −1 y 1.</p>
+<h3>Escenario 2. El límite de enlace fuerte</h3><ol><li>V₀ = 15 eV. Aumenta el grosor de la barrera de 0,05 nm a 0,3 nm.</li><li>Cambia después la anchura del pozo.</li></ol>
+<p><b>Qué observas:</b> con barreras gruesas, los electrones pasan con dificultad de un pozo a otro y las bandas se estrechan casi hasta los niveles de un pozo aislado. La anchura de la banda mide el acoplamiento entre pozos vecinos. Los pozos más anchos bajan todos los niveles.</p>
+<h3>Escenario 3. Cómo nacen las bandas</h3><ol><li>Tema «Del átomo al cristal», V₀ = 10 eV, barrera de 0,1 nm. Empieza con N = 1 y añade pozos de uno en uno.</li><li>Mira la gráfica inferior.</li></ol>
+<p><b>Qué observas:</b> un pozo tiene unos pocos niveles. Con dos pozos, cada nivel se desdobla en dos; con N pozos, en N niveles. Los grupos de niveles no salen de los intervalos de las bandas del cristal infinito (los rectángulos de color) y los llenan cada vez más densamente: una banda es un nivel atómico desdoblado N veces.</p>
+<h3>Escenario 4. La masa efectiva</h3><ol><li>Tema «Masa efectiva y llenado de bandas», banda 1. Mueve el punto desde k = 0 hacia el borde de la zona.</li><li>Sube V₀ y sigue la masa efectiva en el fondo de la banda. Pasa a la banda 2.</li></ol>
+<p><b>Qué observas:</b> en el fondo de la banda, el electrón responde a una fuerza como una partícula libre de masa m*, dada por la curvatura de E(k). Una banda más plana significa una masa mayor. Hacia el techo de la banda la curvatura cambia de signo y la masa efectiva se hace negativa: de ahí la idea de hueco. La velocidad de grupo es nula en ambos bordes de la banda.</p>
+<h3>Escenario 5. Metal, semiconductor o aislante</h3><ol><li>Elige 1 electrón por celda y luego 2.</li><li>Con 2 electrones, cambia V₀ y la anchura de la barrera hasta que la banda prohibida sea de alrededor de 1 eV.</li></ol>
+<p><b>Qué observas:</b> cada banda admite dos electrones por celda. Con un número impar, la última banda está medio llena y el nivel de Fermi queda dentro de ella: metal. Con un número par, las bandas están llenas y decide la banda prohibida: pequeña en un semiconductor, grande en un aislante.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="bands" selected>bandas de energía</option><option value="form">del átomo al cristal</option><option value="mass">masa efectiva y llenado de bandas</option></select></div><div><label for="v0">Altura de la barrera, V₀: <b id="v0v"></b></label><input id="v0" type="range" min="0.5" max="20" step="0.5" value="8"></div><div><label for="aa">Anchura del pozo, a: <b id="aav"></b></label><input id="aa" type="range" min="0.1" max="1" step="0.02" value="0.4"></div><div><label for="bb">Grosor de la barrera, b: <b id="bbv"></b></label><input id="bb" type="range" min="0.02" max="0.4" step="0.01" value="0.1"></div><div id="w_form" style="display:flex;flex-direction:column;gap:14px"><div><label for="nn">Número de pozos, N: <b id="nnv"></b></label><input id="nn" type="range" min="1" max="12" step="1" value="5"></div></div><div id="w_mass" style="display:flex;flex-direction:column;gap:14px"><div><label for="nb">Banda: <b id="nbv"></b></label><input id="nb" type="range" min="1" max="4" step="1" value="1"></div><div><label for="kk">Posición del punto, k: <b id="kkv"></b></label><input id="kk" type="range" min="0" max="1" step="0.01" value="0"></div><div><label for="ne">Electrones por celda: <b id="nev"></b></label><input id="ne" type="range" min="1" max="6" step="1" value="2"></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>El modelo de Kronig–Penney (1931) es el potencial periódico más sencillo que se resuelve de forma exacta: pozos rectangulares de anchura a separados por barreras de grosor b y altura V₀. Muestra de dónde vienen las bandas y las bandas prohibidas, sin ninguna aproximación.</p>
+<details><summary>El teorema de Bloch y la ecuación de las bandas</summary><p>En un potencial de período d = a + b, las soluciones son ondas de Bloch, ψ(x + d) = e^{ikd}·ψ(x). Empalmando las soluciones del pozo y de la barrera se obtiene cos k·d = cos αa·cosh βb + [(β² − α²)/(2αβ)]·sen αa·senh βb, con α = √(2mE)/ħ y β = √(2m(V₀ − E))/ħ (por encima de la barrera, β se hace imaginario). El segundo miembro depende solo de la energía; hay soluciones únicamente cuando queda entre −1 y 1. La aplicación lo calcula como la mitad de la traza de la matriz de transferencia en un período.</p></details>
+<details><summary>Las bandas prohibidas</summary><p>En k = n·π/d la onda reflejada por cada celda se suma en fase con las demás (condición de Bragg): se forman dos ondas estacionarias, una con el electrón sobre todo en los pozos y otra sobre todo en las barreras. Su diferencia de energía es la banda prohibida. Para un potencial débil, es el doble de la componente de Fourier correspondiente del potencial.</p></details>
+<details><summary>De los niveles a las bandas</summary><p>N pozos idénticos acoplados por efecto túnel tienen, por cada nivel del pozo aislado, N niveles próximos. En un cristal N es del orden de 10²³ por mol y los niveles forman prácticamente un continuo. En el límite de enlace fuerte, E(k) = E₀ − (W/2)·cos k·d, con W = 4|t| la anchura de la banda, donde t es la integral de acoplamiento entre los estados de dos pozos vecinos. t es proporcional a la amplitud de túnel a través de la barrera, aproximadamente e<sup>−βb</sup>, no a la probabilidad de túnel, que varía como e<sup>−2βb</sup>. La aplicación busca los niveles de la cadena finita solo por debajo de la altura de la barrera, es decir, para los estados ligados de los pozos.</p></details>
+<details><summary>Velocidad de grupo y masa efectiva</summary><p>Un paquete de ondas de Bloch se mueve con la velocidad v = (1/ħ)·dE/dk. Bajo una fuerza F, ħ·dk/dt = F, de modo que la aceleración es F/m*, con 1/m* = (1/ħ²)·d²E/dk². En el fondo de la banda m* es positiva; en el techo es negativa, y la ausencia de un electrón allí se comporta como una partícula positiva de masa positiva, el hueco. En el límite de enlace fuerte, m* = 2·ħ²/(W·d²) en el fondo de la banda.</p></details>
+<details><summary>La relación con los semiconductores</summary><p>Cada banda tiene 2N estados (con espín). Si las bandas están llenas o vacías, los electrones no pueden tomar energía de un campo débil: aislante. Si la banda prohibida es pequeña (alrededor de 1 eV: 1,12 eV en el silicio, 0,67 eV en el germanio, 1,42 eV en el GaAs), la agitación térmica o la luz suben electrones a la banda de conducción y dejan huecos en la banda de valencia: semiconductor. Las superredes de GaAs/AlGaAs son realizaciones casi exactas del modelo, con la masa del electrón libre sustituida por la masa efectiva del material.</p></details>
+<p>Simplificaciones: una sola dimensión, electrones independientes, barreras rectangulares; en tres dimensiones las bandas pueden solaparse, y el límite de 3,5 eV entre semiconductor y aislante es convencional.</p>
+<section class="extra">
+<h2>Más allá del simulador: lo que deja fuera el modelo de Kronig–Penney</h2>
+<p>Lectura opcional: qué cambia en un cristal real, cuándo falla la propia idea de bandas de energía y una breve historia de los dos autores.</p>
+<details><summary>De una dimensión al cristal real</summary>
+<p><b>Tres dimensiones y una red real.</b> En un cristal real, el potencial es periódico en tres direcciones, y el número de onda k se convierte en un vector. La energía depende también de la dirección de propagación, y la zona de Brillouin, el intervalo [−π/d, π/d] de la aplicación, se convierte en un poliedro: para el silicio, un octaedro truncado. Las bandas pueden solaparse en algunas direcciones, y el mínimo de la banda de conducción puede estar en un k distinto del máximo de la banda de valencia. Así ocurre en el silicio (banda prohibida indirecta); por eso el silicio emite luz muy débilmente: un electrón no puede pasar a la banda de valencia emitiendo solo un fotón, sino que necesita además una vibración de la red que absorba la diferencia de momento. El GaAs, de banda directa, es en cambio un buen material para LED y láseres.</p>
+<p><b>El potencial real.</b> Los átomos no crean barreras rectangulares, sino potenciales coulombianos apantallados, y las bandas reales se calculan con métodos numéricos: pseudopotenciales, ondas planas, teoría del funcional de la densidad. Estos métodos dan formas de las bandas muy próximas a las medidas, pero subestiman sistemáticamente la anchura de la banda prohibida, a veces en un 30–50 %, porque tratan de forma aproximada la interacción entre electrones.</p>
+</details>
+<details><summary>Cuando los electrones dejan de ser independientes o la red deja de ser perfecta</summary>
+<p><b>Aislantes de Mott.</b> La teoría de bandas predice que un material con una banda medio llena es un metal. Algunos óxidos de metales de transición, como el NiO, están exactamente en esa situación y son, sin embargo, muy buenos aislantes. Nevill Mott explicó en las décadas de 1930 y 1940 que, cuando la repulsión entre dos electrones en el mismo átomo es grande, los electrones quedan localizados, uno por átomo, y ya no pueden conducir. Es un efecto de la interacción, imposible de describir con electrones independientes. Los superconductores de alta temperatura descubiertos en 1986 son materiales emparentados con los aislantes de Mott.</p>
+<p><b>El desorden y las superficies.</b> El teorema de Bloch exige una periodicidad perfecta e infinita. Philip Anderson mostró en 1958 que un desorden suficientemente grande, por ejemplo átomos de impurezas colocados al azar, puede localizar por completo las ondas electrónicas, incluso a energías en las que un cristal perfecto sería conductor. En la superficie de un cristal finito se interrumpe la periodicidad y pueden aparecer estados localizados en la superficie, con energías dentro de la banda prohibida, predichos por Igor Tamm en 1932 y por William Shockley en 1939; son importantes en los dispositivos semiconductores.</p>
+</details>
+<details><summary>Las superredes y las oscilaciones de Bloch</summary>
+<p><b>El modelo construido de verdad.</b> En 1970, Leo Esaki y Raphael Tsu propusieron fabricar cristales artificiales con capas alternas de dos semiconductores, de unos pocos nanómetros de grosor: las superredes. Su periodo es decenas de veces mayor que el de la red atómica, de modo que las bandas de la aplicación, de decenas de meV de anchura, se forman dentro de la banda de conducción del material. Las técnicas de crecimiento capa a capa, como la epitaxia por haces moleculares, hicieron posibles estas estructuras.</p>
+<p><b>Un electrón que oscila en un campo constante.</b> Un electrón de una banda, acelerado por un campo eléctrico constante, aumenta su k hasta el borde de la zona de Brillouin, donde su velocidad de grupo se anula; después se refleja por Bragg y vuelve: debería oscilar en lugar de acelerarse sin fin. En los cristales ordinarios, las colisiones detienen al electrón mucho antes de que llegue al borde de la zona. En las superredes, con su periodo grande, estas oscilaciones de Bloch se observaron en 1992, a frecuencias de terahercios.</p>
+<p><b>Los dos autores.</b> Ralph Kronig había propuesto la idea del espín del electrón en 1925, antes que Uhlenbeck y Goudsmit, pero renunció a publicarla después de que Wolfgang Pauli la criticara. William Penney llegó a ser un destacado físico matemático y dirigió el programa británico de armas nucleares.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: modelo de Kronig–Penney", "ops": ["Instrucciones", "Ocultar"], "per": "Período de la red, d = a + b", "bnd": "Banda", "wid": "anchura", "gap": "Banda prohibida", "nw": "Número de pozos", "nl": "Niveles ligados (por debajo de V₀)", "lvb": "Niveles en el grupo", "inf": "Banda del cristal infinito", "mb": "Masa efectiva en el fondo de la banda", "mt": "Masa efectiva en el techo de la banda", "ek": "Energía en el punto elegido", "vg": "Velocidad de grupo en el punto elegido", "mk": "Masa efectiva en el punto elegido", "fil": "Electrones por celda", "ch": ["metal (banda medio llena)", "semiconductor", "aislante"], "eg": "Banda prohibida sobre las bandas llenas", "ef": "Nivel de Fermi", "h_bands": "Arriba: la energía en función del vector de onda, en la primera zona de Brillouin. Las zonas grises son las bandas prohibidas; la línea punteada es la parábola del electrón libre, plegada. Abajo: la función cos k·d de la ecuación de Kronig–Penney; las energías permitidas son aquellas para las que queda entre −1 y 1.", "h_form": "Arriba: una fila de N pozos idénticos y sus niveles de energía; los rectángulos de la derecha muestran las bandas del cristal infinito. Abajo: los niveles para N de 1 a 12.", "h_mass": "Arriba: las bandas, con los estados ocupados en trazo grueso y el nivel de Fermi. El punto blanco se mueve con el cursor k sobre la banda elegida. Abajo: la masa efectiva a lo largo de la banda, en masas del electrón libre."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Kronig–Penney model: electron in a periodic array of rectangular wells (width a) and barriers (width b, height V0). Transfer matrices give cos(k·d) = F(E), the bands, the levels of a finite chain of N wells, group velocity and effective mass.
+const C=0.0380998,BC=[CS,CP,CG,CN],TP=['bands','form','mass']; // C = ħ²/(2·mₑ) in eV·nm²
+const cfg=()=>({tp:$('tp').value,V:+$('v0').value,a:+$('aa').value,b:+$('bb').value,nn:+$('nn').value,nb:+$('nb').value,kk:+$('kk').value,ne:+$('ne').value});
+function seg(E,U,L){const q2=(E-U)/C;if(q2>1e-12){const q=Math.sqrt(q2),c=Math.cos(q*L),s=Math.sin(q*L);return[c,s/q,-q*s,c];}if(q2<-1e-12){const q=Math.sqrt(-q2),c=Math.cosh(q*L),s=Math.sinh(q*L);return[c,s/q,q*s,c];}return[1,L,0,1];}
+const Ff=(E,c)=>{const A=seg(E,c.V,c.b),B=seg(E,0,c.a);return(A[0]*B[0]+A[1]*B[2]+A[2]*B[1]+A[3]*B[3])/2;};
+function bands(c){const d=c.a+c.b,dE=C*(Math.PI/d)**2/200,mids=[];let E=1e-9,f=Ff(E,c);for(let i=0;i<80000&&mids.length<5;i++){const E2=E+dE,f2=Ff(E2,c);if(f*f2<0){let lo=E,hi=E2;for(let k=0;k<50;k++){const m=(lo+hi)/2;Ff(m,c)*f>0?lo=m:hi=m;}mids.push((lo+hi)/2);}E=E2;f=f2;}
+  const edge=(p,q)=>{if(Math.abs(Ff(q,c))<=1)return q;let A=p,B=q;for(let k=0;k<60;k++){const m=(A+B)/2;Math.abs(Ff(m,c))<1?A=m:B=m;}return(A+B)/2;},ext=[];
+  for(let n=0;n<4;n++){let A=mids[n],B=mids[n+1];for(let k=0;k<60;k++){const m1=A+(B-A)/3,m2=B-(B-A)/3;Math.abs(Ff(m1,c))<Math.abs(Ff(m2,c))?A=m1:B=m2;}ext.push((A+B)/2);}
+  return[0,1,2,3].map(n=>({lo:n?edge(mids[n],ext[n-1]):edge(mids[0],1e-9),hi:edge(mids[n],ext[n]),mid:mids[n]}));}
+// E(k) of each band at k·d = j·π/100
+function ek(c,B){return B.map(bd=>{const s=Ff(bd.lo,c)>Ff(bd.hi,c)?1:-1,arr=[];for(let j=0;j<=100;j++){const t=Math.cos(Math.PI*j/100);let A=bd.lo,Q=bd.hi;for(let k=0;k<50;k++){const m=(A+Q)/2;(Ff(m,c)-t)*s>0?A=m:Q=m;}arr.push((A+Q)/2);}return arr;});}
+function mass(arr,d){const h=Math.PI/(100*d),m=[],v=[];for(let j=0;j<=100;j++){const e0=arr[j],em=arr[j?j-1:1],ep=arr[j<100?j+1:99];m.push(2*C*h*h/(ep-2*e0+em));v.push(j&&j<100?(ep-em)/(2*h)*1.5193e6:0);}return{m,v};}
+function levels(c,N,B){const out=[];for(let n=0;n<B.length;n++){const w=B[n].hi-B[n].lo,lo=Math.max(1e-6,B[n].lo-0.3*w-1e-4,n?(B[n-1].hi+B[n].lo)/2:0),hi=Math.min(c.V-1e-9,B[n].hi+0.3*w+1e-4,n<3?(B[n].hi+B[n+1].lo)/2:1e9);if(hi<=lo)continue;
+    const g=E=>{const be=Math.sqrt((c.V-E)/C),W=seg(E,0,c.a),R=seg(E,c.V,c.b);let p=1,q=be;for(let i=0;i<N;i++){let t=W[0]*p+W[1]*q;q=W[2]*p+W[3]*q;p=t;if(i<N-1){t=R[0]*p+R[1]*q;q=R[2]*p+R[3]*q;p=t;}const s=Math.hypot(p,q);p/=s;q/=s;}return q+be*p;};
+    let E=lo,f=g(E);const K=600;for(let i=1;i<=K;i++){const E2=lo+(hi-lo)*i/K,f2=g(E2);if(f*f2<0){let A=E,Q=E2;for(let k=0;k<45;k++){const m=(A+Q)/2;g(m)*f>0?A=m:Q=m;}out.push({E:(A+Q)/2,n});}E=E2;f=f2;}}return out;}
+let B=[],EK=[];
+const fermi=c=>{const n=Math.ceil(c.ne/2);return c.ne%2?{metal:true,n,E:B[n-1].mid}:{metal:false,n,E:(B[n-1].hi+B[n].lo)/2,gap:B[n].lo-B[n-1].hi};};
+function ekDraw(c,ms){const v=CV.c0;if(!v)return;const cx=v.x,Em=B[3].hi*1.05,d=c.a+c.b,{X,Y}=axes(v,-1,1,0,Em,'k·d/π','E (eV)');
+  for(let n=0;n<3;n++){cx.fillStyle='rgba(255,255,255,.07)';cx.fillRect(X(-1),Y(B[n+1].lo),X(1)-X(-1),Y(B[n].hi)-Y(B[n+1].lo));}
+  cx.strokeStyle='rgba(255,255,255,.45)';cx.setLineDash([5,4]);for(let m=-4;m<=4;m++){cx.beginPath();let on=false;for(let j=-100;j<=100;j++){const k=j/100,e=C*((k+2*m)*Math.PI/d)**2;if(e>Em){on=false;continue;}on?cx.lineTo(X(k),Y(e)):cx.moveTo(X(k),Y(e));on=true;}cx.stroke();}cx.setLineDash([]);
+  if(c.V<Em){line(cx,X(-1),Y(c.V),X(1),Y(c.V),'rgba(191,227,218,.6)',1,[2,4]);lab(cx,'V₀',X(1)-6,Y(c.V)-5,'right');}
+  const fm=ms?fermi(c):null;EK.forEach((arr,n)=>{const path=(j0,j1,w)=>{cx.strokeStyle=BC[n];cx.lineWidth=w;for(const sg of[-1,1]){cx.beginPath();for(let j=j0;j<=j1;j++){const x=X(sg*j/100),y=Y(arr[j]);j>j0?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();}};path(0,100,ms?1.2:2.2);
+    if(ms){if(n<fm.n-1||(!fm.metal&&n===fm.n-1))path(0,100,4.5);else if(fm.metal&&n===fm.n-1){const up=arr[0]<arr[100];up?path(0,50,4.5):path(50,100,4.5);}}});cx.lineWidth=1;
+  if(ms){line(cx,X(-1),Y(fm.E),X(1),Y(fm.E),'#fff',1,[8,4]);lab(cx,T.ef,X(-1)+8,Y(fm.E)-5,'left','#fff',F11);const j=Math.round(c.kk*100),arr=EK[c.nb-1];cx.fillStyle='#fff';cx.beginPath();cx.arc(X(c.kk),Y(arr[j]),6,0,TAU);cx.fill();cx.fillStyle=BC[c.nb-1];cx.beginPath();cx.arc(X(c.kk),Y(arr[j]),3.5,0,TAU);cx.fill();}
+  else for(let n=0;n<3;n++){const g=B[n+1].lo-B[n].hi;if(Y(B[n].hi)-Y(B[n+1].lo)>13)lab(cx,'Eg = '+dec(g,2)+' eV',X(0),(Y(B[n].hi)+Y(B[n+1].lo))/2+4,'center','#fff',F11);}}
+function fPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,Em=B[3].hi*1.05,{X,Y}=axes(v,0,Em,-2.6,2.6,'E (eV)','cos k·d');B.forEach((bd,n)=>{cx.fillStyle=BC[n];cx.globalAlpha=0.22;cx.fillRect(X(bd.lo),Y(1),Math.max(1.5,X(bd.hi)-X(bd.lo)),Y(-1)-Y(1));cx.globalAlpha=1;});
+  line(cx,X(0),Y(1),X(Em),Y(1),'rgba(255,255,255,.6)',1,[4,4]);line(cx,X(0),Y(-1),X(Em),Y(-1),'rgba(255,255,255,.6)',1,[4,4]);cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.beginPath();let on=false;for(let i=1;i<=1200;i++){const E=Em*i/1200,f=Ff(E,c);if(Math.abs(f)>2.6){on=false;continue;}on?cx.lineTo(X(E),Y(f)):cx.moveTo(X(E),Y(f));on=true;}cx.stroke();cx.lineWidth=1;}
+function bandsTable(c){const r=[[T.per,dec(c.a+c.b,2)+' nm']];B.forEach((bd,n)=>{r.push([T.bnd+' '+(n+1),dec(bd.lo,3)+' … '+dec(bd.hi,3)+' eV ('+T.wid+' '+dec(bd.hi-bd.lo,3)+' eV)']);if(n<3)r.push([T.gap+' '+(n+1)+'–'+(n+2),dec(B[n+1].lo-bd.hi,3)+' eV']);});$('tb').innerHTML=rows(r);}
+function formDraw(c){const v=CV.c0;if(!v)return;const cx=v.x,N=c.nn,L=N*c.a+(N-1)*c.b,mg=Math.max(0.35,0.12*L),top=c.V*1.15,{X,Y}=axes(v,-mg,L+2*mg,0,top,'x (nm)','E (eV)'),lv=levels(c,N,B);
+  B.forEach((bd,n)=>{if(bd.lo>=c.V)return;cx.fillStyle=BC[n];cx.globalAlpha=0.35;cx.fillRect(X(L+1.2*mg),Y(Math.min(bd.hi,c.V)),X(L+1.9*mg)-X(L+1.2*mg),Math.max(1.5,Y(bd.lo)-Y(Math.min(bd.hi,c.V))));cx.globalAlpha=1;});
+  for(const l of lv)line(cx,X(-0.06),Y(l.E),X(L+0.06),Y(l.E),BC[l.n],1.3);
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(-mg),Y(c.V));for(let i=0;i<N;i++){const x=i*(c.a+c.b);cx.lineTo(X(x),Y(c.V));cx.lineTo(X(x),Y(0));cx.lineTo(X(x+c.a),Y(0));cx.lineTo(X(x+c.a),Y(c.V));}cx.lineTo(X(L+mg),Y(c.V));cx.stroke();cx.lineWidth=1;lab(cx,`N = ${N}`,v.W-12,18,'right','#fff');return lv;}
+function formPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,{X,Y}=axes(v,0.4,12.6,0,c.V*1.05,'N','E (eV)');B.forEach((bd,n)=>{if(bd.lo>=c.V)return;cx.fillStyle=BC[n];cx.globalAlpha=0.18;cx.fillRect(X(0.4),Y(Math.min(bd.hi,c.V)),X(12.6)-X(0.4),Math.max(1.5,Y(bd.lo)-Y(Math.min(bd.hi,c.V))));cx.globalAlpha=1;});
+  cx.fillStyle='rgba(255,255,255,.1)';cx.fillRect(X(c.nn-0.4),Y(c.V*1.05),X(c.nn+0.4)-X(c.nn-0.4),Y(0)-Y(c.V*1.05));for(let N=1;N<=12;N++)for(const l of levels(c,N,B))line(cx,X(N-0.3),Y(l.E),X(N+0.3),Y(l.E),BC[l.n],1.3);}
+function formTable(c,lv){const r=[[T.nw,c.nn],[T.nl,lv.length]];for(let n=0;n<4;n++){const q=lv.filter(l=>l.n===n).map(l=>l.E);if(!q.length)continue;r.push([T.lvb+' '+(n+1),q.length+': '+dec(q[0],3)+(q.length>1?' … '+dec(q[q.length-1],3):'')+' eV']);r.push([T.inf+' '+(n+1),dec(B[n].lo,3)+' … '+dec(B[n].hi,3)+' eV']);}$('tb').innerHTML=rows(r);}
+function massPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,d=c.a+c.b,q=mass(EK[c.nb-1],d),ym=Math.min(50,Math.max(0.5,4*Math.max(Math.abs(q.m[0]),Math.abs(q.m[100])))),{X,Y}=axes(v,0,1,-ym,ym,'k·d/π','m*/mₑ');line(cx,X(0),Y(0),X(1),Y(0),'rgba(255,255,255,.5)');
+  cx.strokeStyle=BC[c.nb-1];cx.lineWidth=1.8;cx.beginPath();let on=false;for(let j=0;j<=100;j++){const m=q.m[j];if(!isFinite(m)||Math.abs(m)>ym){on=false;continue;}on?cx.lineTo(X(j/100),Y(m)):cx.moveTo(X(j/100),Y(m));on=true;}cx.stroke();cx.lineWidth=1;
+  const j=Math.round(c.kk*100);line(cx,X(c.kk),Y(-ym),X(c.kk),Y(ym),'rgba(255,255,255,.6)',1,[4,4]);return q;}
+function massTable(c,q){const arr=EK[c.nb-1],j=Math.round(c.kk*100),bd=B[c.nb-1],up=arr[0]<arr[100],fm=fermi(c),mf=x=>isFinite(x)&&Math.abs(x)<1e4?dec(x,3)+' mₑ':'∞';
+  $('tb').innerHTML=rows([[T.bnd+' '+c.nb,dec(bd.lo,3)+' … '+dec(bd.hi,3)+' eV ('+T.wid+' '+dec(bd.hi-bd.lo,3)+' eV)'],[T.mb,mf(q.m[up?0:100])],[T.mt,mf(q.m[up?100:0])],[T.ek,dec(arr[j],3)+' eV'],[T.vg,dec(q.v[j]/1e5,2)+'·10⁵ m/s'],[T.mk,mf(q.m[j])],[T.fil,c.ne+' → '+(fm.metal?T.ch[0]:fm.gap<3.5?T.ch[1]:T.ch[2])],[T.eg,fm.metal?'–':dec(fm.gap,3)+' eV'],[T.ef,dec(fm.E,3)+' eV']]);}
+function still(){const c=cfg();if(c.tp==='bands'){ekDraw(c,false);fPlot(c);bandsTable(c);}else if(c.tp==='form'){const lv=formDraw(c);formPlot(c);if(lv)formTable(c,lv);}else{ekDraw(c,true);const q=massPlot(c);if(q)massTable(c,q);}}
+function upd(){const c=cfg();$('w_form').style.display=c.tp==='form'?'flex':'none';$('w_mass').style.display=c.tp==='mass'?'flex':'none';$('v0v').textContent=dec(c.V,1)+' eV';$('aav').textContent=dec(c.a,2)+' nm';$('bbv').textContent=dec(c.b,2)+' nm';$('nnv').textContent=c.nn;$('nbv').textContent=c.nb;$('kkv').textContent=dec(c.kk,2)+' π/d';$('nev').textContent=c.ne;
+  B=bands(c);EK=ek(c,B);$('hi').innerHTML=T['h_'+c.tp];still();mail(`topic ${c.tp}, V0 ${c.V} eV, a ${c.a} nm, b ${c.b} nm, N ${c.nn}, band ${c.nb}, k ${c.kk}, electrons ${c.ne}`);}
+['tp','v0','aa','bb','nn','nb','kk','ne'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+wire();$('go').style.display='none';window.redraw=still;
+window._demo=()=>{$('tp').value='bands';upd();};
+window._t={Ff,bands,ek,mass,levels,cfg,B:()=>B,EK:()=>EK,C};
+upd();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

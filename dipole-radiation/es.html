@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radiación del dipolo: campos, vector de Poynting, diagrama de radiación</title>
+<meta name="description" content="Aplicación interactiva sobre la radiación del dipolo eléctrico oscilante: las líneas del campo eléctrico que se desprenden de la fuente, los campos E y B en la zona próxima y en la zona de onda, el vector de Poynting, la polarización y el diagrama de radiación de la antena lineal.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/dipole-radiation/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/dipole-radiation/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/dipole-radiation/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/dipole-radiation/">
+<link rel="canonical" href="https://adrianradu.com/dipole-radiation/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radiación del dipolo: campos, vector de Poynting, diagrama de radiación">
+<meta property="og:description" content="Aplicación interactiva sobre la radiación del dipolo eléctrico oscilante: las líneas del campo eléctrico que se desprenden de la fuente, los campos E y B en la zona próxima y en la zona de onda, el vector de Poynting, la polarización y el diagrama de radiación de la antena lineal.">
+<meta property="og:url" content="https://adrianradu.com/dipole-radiation/es.html">
+<meta property="og:image" content="https://adrianradu.com/dipole-radiation/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:1}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Radiación del dipolo</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una carga que oscila <span class="hl hw">radia</span>. Junto a ella, el campo se parece al de un dipolo estático y la energía solo <span class="hl hc">va y viene</span>. A más de una longitud de onda, las líneas de campo se han desprendido y forman una <span class="hl hb">onda esférica</span> que se lleva la energía para siempre. Así es cualquier antena, desde la de radio hasta un átomo.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Radiación del dipolo — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Radiación del dipolo — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. Cómo se desprenden las líneas de campo</h3><ol><li>Tema «Líneas del campo eléctrico», campo visual 1,5 λ. Sigue un bucle desde que nace.</li><li>Reduce el campo visual a 0,3 λ y después auméntalo a 5 λ.</li></ol>
+<p><b>Qué observas:</b> junto al dipolo, las líneas salen de una carga y terminan en la otra, como en un dipolo estático. Cuando las cargas se acercan y cambian de signo, las líneas se estrangulan, se cierran en bucles y se alejan a la velocidad de la luz. Lejos, los bucles son arcos casi circulares, separados λ/2, y no hay campo sobre el eje del dipolo.</p>
+<h3>Escenario 2. La zona próxima y la zona de onda</h3><ol><li>Mira la gráfica inferior: los campos E y c·B en el plano ecuatorial, multiplicados por k·r.</li><li>Mueve la sonda de 0,05 λ a 2 λ y sigue en la tabla la impedancia de onda y el desfase.</li></ol>
+<p><b>Qué observas:</b> lejos, E y c·B son iguales y están en fase: onda esférica, impedancia de 377 Ω. Cerca (k·r &lt; 1), el campo eléctrico crece como 1/r³ y supera con mucho al magnético, y el desfase tiende a 90°: la energía más bien oscila que se marcha.</p>
+<h3>Escenario 3. El vector de Poynting</h3><ol><li>Tema «Flujo de energía». Sonda a 0,5 λ, ángulo 90°.</li><li>Acerca la sonda a 0,08 λ. Después lleva el ángulo hacia 20°.</li></ol>
+<p><b>Qué observas:</b> lejos, el flujo radial es siempre positivo y pulsa dos veces por período. Cerca, el flujo cambia de signo: la energía sale y vuelve (verde y rosa), con una media pequeña. La media multiplicada por r² no depende de la distancia y decrece como sen²θ: sobre el eje no se radia nada.</p>
+<h3>Escenario 4. La antena real y la polarización</h3><ol><li>Tema «Antena lineal». Compara L = 0,1 λ, 0,5 λ y 1 λ. Después 1,5 λ.</li><li>Gira la antena receptora de 0° a 90°.</li></ol>
+<p><b>Qué observas:</b> el dipolo corto tiene el diagrama sen²θ (línea de puntos), con directividad 1,5. El dipolo de media onda es algo más directivo (1,64) y tiene una resistencia de radiación de 73 Ω. Con L = λ el lóbulo se estrecha, y con 1,5 λ aparecen varios lóbulos. La onda está polarizada linealmente en el plano que contiene al dipolo: la señal recibida decrece como cos²ψ y se anula cuando las antenas son perpendiculares.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="lines" selected>líneas del campo eléctrico</option><option value="poynt">flujo de energía</option><option value="pat">antena lineal</option></select></div><div id="w_fld" style="display:flex;flex-direction:column;gap:14px"><div><label for="zm">Campo visual (semianchura): <b id="zmv"></b></label><input id="zm" type="range" min="0.3" max="5" step="0.1" value="1.5"></div><div><label for="pr">Distancia de la sonda: <b id="prv"></b></label><input id="pr" type="range" min="0.03" max="3" step="0.01" value="0.5"></div><div><label for="pa">Ángulo de la sonda respecto al eje, θ: <b id="pav"></b></label><input id="pa" type="range" min="5" max="90" step="1" value="90"></div><div><label for="sl">Velocidad de la animación: <b id="slv"></b></label><input id="sl" type="range" min="0.05" max="1" step="0.05" value="0.3"></div></div><div id="w_pat" style="display:flex;flex-direction:column;gap:14px"><div><label for="ln">Longitud de la antena, L: <b id="lnv"></b></label><input id="ln" type="range" min="0.05" max="2" step="0.05" value="0.5"></div><div><label for="tr">Dirección del receptor, θ: <b id="trv"></b></label><input id="tr" type="range" min="0" max="180" step="1" value="90"></div><div><label for="ps">Giro de la antena receptora, ψ: <b id="psv"></b></label><input id="ps" type="range" min="0" max="90" step="1" value="0"></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>El campo de un dipolo eléctrico oscilante p(t) = p₀·cos ωt puede escribirse de forma exacta. Tiene tres clases de términos, que decrecen con la distancia como 1/r³, 1/r² y 1/r; solo el último lleva energía al infinito.</p>
+<details><summary>Los campos exactos</summary><p>Con u = ωt − k·r y en unidades de k³·p₀/(4π·ε₀): E_r = 2·cos θ·[cos u/(kr)³ − sen u/(kr)²], E_θ = sen θ·[cos u/(kr)³ − sen u/(kr)² − cos u/(kr)], c·B_φ = −sen θ·[sen u/(kr)² + cos u/(kr)]. El campo eléctrico está en el plano meridiano y el magnético es azimutal. Las líneas del campo eléctrico son las curvas sen²θ·[cos u/(kr) − sen u] = constante, que la aplicación traza directamente.</p></details>
+<details><summary>La zona próxima y la zona de onda</summary><p>Para k·r ≪ 1 dominan los términos en 1/r³: el campo de un dipolo estático que cambia de signo, con un campo magnético débil desfasado 90°. El cociente E/H supera con mucho los 377 Ω, por eso un dipolo eléctrico corto es una fuente de «alta impedancia». Para k·r ≫ 1 quedan los términos en 1/r: E_θ = c·B_φ, en fase, perpendiculares entre sí y a la dirección de propagación. La frontera no es nítida; suele tomarse r ≈ λ/2π.</p></details>
+<details><summary>La energía radiada</summary><p>El vector de Poynting S = E × H tiene una parte que oscila (energía reactiva, almacenada junto al dipolo) y una media radial ⟨S⟩ = μ₀·p₀²·ω⁴·sen²θ/(32π²·c·r²). La potencia total es P = μ₀·p₀²·ω⁴/(12π·c): crece con la cuarta potencia de la frecuencia, lo que explica también el color azul del cielo.</p></details>
+<details><summary>La antena lineal</summary><p>Una antena de longitud L alimentada en el centro, con corriente sinusoidal, tiene el factor de forma F(θ) = [cos(π·L·cos θ/λ) − cos(π·L/λ)]/sen θ. La directividad es D = 2·F²máx/∫F²·sen θ dθ, y la resistencia de radiación referida a la corriente máxima, R = 60 Ω·∫F²·sen θ dθ. Para el dipolo corto, R en los bornes ≈ 20·π²·(L/λ)²; para el de media onda, 73,1 Ω.</p></details>
+<p>Simplificaciones: dipolo puntual en el vacío para los campos; antena delgada, sin pérdidas, con distribución ideal de corriente; la recepción solo tiene en cuenta la polarización.</p>
+<section class="extra">
+<h2>Más allá del simulador: las personas de las ondas de radio y el color del cielo</h2>
+<p>Lectura opcional: cómo se demostró la existencia de las ondas electromagnéticas, cómo llegaron a cruzar el océano y por qué unos dipolos diminutos en el aire colorean el cielo.</p>
+<details><summary>Heinrich Hertz y unas «ondas que no sirven para nada»</summary>
+<p><b>La confirmación de Maxwell.</b> Maxwell había predicho en 1865 que las oscilaciones de los campos eléctrico y magnético se propagan como ondas a la velocidad de la luz. Durante más de dos décadas nadie consiguió producirlas y detectarlas. Entre 1886 y 1888, Heinrich Hertz, profesor en Karlsruhe, construyó un oscilador de chispa: dos varillas metálicas con un pequeño hueco entre ellas, cargadas por una bobina de inducción, exactamente el dipolo de la aplicación. Como receptor usaba un lazo de alambre con un hueco diminuto, en el que saltaba una chispa débil cuando llegaba la onda. Midió la longitud de onda a partir de las ondas estacionarias formadas por reflexión en una pared metálica y mostró que las ondas se reflejan, se refractan y están polarizadas, igual que la luz.</p>
+<p><b>Una vida corta.</b> Se cuenta que, cuando sus estudiantes le preguntaron para qué podría servir el descubrimiento, Hertz respondió que para nada, que era solo un experimento que daba la razón a Maxwell. La cita es dudosa, pero Hertz no parece haber previsto las comunicaciones por radio. Murió en 1894, con solo 36 años, tras una enfermedad dolorosa. La unidad de frecuencia lleva su nombre.</p>
+</details>
+<details><summary>Marconi, Popov y al otro lado del océano</summary>
+<p><b>Del laboratorio a la telegrafía.</b> Pocos meses después de la muerte de Hertz, varios inventores convirtieron el experimento en un medio de comunicación. En Rusia, Alexander Popov presentó en 1895 un receptor de ondas electromagnéticas, usado también como detector de rayos. El joven italiano Guglielmo Marconi, autodidacta y muy buen empresario, aumentó las distancias paso a paso, con antenas largas conectadas a tierra, y desarrolló su negocio en Inglaterra.</p>
+<p><b>12 de diciembre de 1901.</b> Marconi anunció que había recibido en St. John's, en Terranova, la letra S en código Morse enviada desde Poldhu, en Cornualles, a más de 3000 km. Los físicos creían que las ondas, al propagarse en línea recta, no podían rodear la curvatura de la Tierra. La explicación llegó más tarde: la ionosfera, una capa de gas ionizado de la alta atmósfera, refleja las ondas cortas y medias. Marconi y Karl Ferdinand Braun recibieron el Premio Nobel en 1909. El resultado de 1901, obtenido con receptores sensibles al ruido, ha sido cuestionado por algunos historiadores, pero en pocos años llegaron las transmisiones transatlánticas regulares.</p>
+</details>
+<details><summary>Larmor, Rayleigh y el cielo azul</summary>
+<p><b>Toda carga acelerada radia.</b> En 1897, Joseph Larmor mostró que la potencia radiada por una carga acelerada es proporcional al cuadrado de su aceleración. En un dipolo oscilante, la aceleración crece con el cuadrado de la frecuencia; de ahí el factor ω<sup>4</sup> de la fórmula de la aplicación. Ese mismo resultado fue el gran problema del modelo planetario del átomo: un electrón en órbita debería radiar y caer sobre el núcleo en menos de un nanosegundo.</p>
+<p><b>Por qué el cielo es azul y no violeta.</b> La luz del Sol hace oscilar los electrones de las moléculas del aire, que se convierten en pequeños dipolos y reemiten la luz en todas direcciones. Lord Rayleigh mostró en 1871 que, para partículas mucho más pequeñas que la longitud de onda, la intensidad dispersada varía como 1/λ<sup>4</sup>: el azul (450 nm) se dispersa unas 4,4 veces más que el rojo (650 nm). El violeta se dispersaría aún más, pero el Sol emite menos violeta, una parte se absorbe en la alta atmósfera y el ojo es poco sensible a él. Al atardecer, la luz atraviesa mucho aire, el azul se dispersa lateralmente por el camino y queda la luz rojiza y anaranjada.</p>
+<p><b>El cielo polarizado.</b> El diagrama sen<sup>2</sup>θ de la aplicación tiene una consecuencia visible: la luz dispersada a 90° de la dirección del Sol está fuertemente polarizada, porque un dipolo no radia a lo largo de su eje. Las abejas y otros insectos ven esta polarización y se orientan con ella, y los fotógrafos la usan para oscurecer el cielo con un filtro polarizador.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: radiación del dipolo", "ops": ["Instrucciones", "Ocultar"], "cb": "color: campo magnético (rosa: hacia ti; azul: alejándose de ti)", "cs": "color: flujo radial (verde: hacia fuera; rosa: hacia el dipolo)", "ax1": "campo × k·r", "ax2": "S·(k·r)²", "ax3": "P/Pmáx", "avg": "media", "ref": "punteado: dipolo corto, sen²θ", "rp": "Distancia de la sonda", "kr": "k·r = 2π·r/λ", "zn": "Zona", "zs": ["próxima (cuasiestática)", "intermedia", "de onda"], "zw": "Impedancia de onda en el plano ecuatorial, E/H", "dph": "Desfase entre E y B (plano ecuatorial)", "sm": "Flujo radial medio × (k·r)²", "sr": "Flujo radial instantáneo × (k·r)²", "sn": "Fracción del tiempo con flujo hacia el dipolo", "len": "Longitud de la antena", "dir": "Directividad", "tmx": "Dirección del máximo", "bw": "Anchura del lóbulo a media potencia", "rr": "Resistencia de radiación (referida a la corriente máxima)", "rin": "Resistencia de radiación en los bornes", "gth": "Potencia relativa en la dirección del receptor", "pol": "Factor de polarización, cos²ψ", "rec": "Señal recibida (relativa)", "h_lines": "Sección por el eje del dipolo (vertical, en el centro). Líneas blancas y amarillas: las líneas del campo eléctrico, con sentidos de circulación opuestos. Círculo punteado: k·r = 1. Círculo amarillo: la sonda. Abajo: los campos en el plano ecuatorial, multiplicados por k·r para que no decrezcan con la distancia.", "h_poynt": "Las mismas líneas de campo sobre el mapa del flujo radial de energía multiplicado por r². Flecha amarilla: el vector de Poynting en la sonda. Abajo: el flujo radial en la sonda durante dos períodos y su media.", "h_pat": "Diagrama de radiación (potencia) de una antena lineal alimentada en el centro, con distribución sinusoidal de corriente. Segmento amarillo: la antena receptora; su longitud aparente muestra el giro ψ alrededor de la dirección de propagación. Abajo: el mismo diagrama en coordenadas cartesianas."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Radiation of an oscillating electric dipole: exact Hertz-dipole fields (near and far zone), Poynting vector, and the pattern of a centre-fed linear antenna.
+const TP=['lines','poynt','pat'],rad=d=>d*Math.PI/180,Z0=376.73;
+const cfg=()=>({tp:$('tp').value,zm:+$('zm').value,pr:+$('pr').value,pa:+$('pa').value,ln:+$('ln').value,tr:+$('tr').value,ps:+$('ps').value,sl:+$('sl').value});
+let wt=0;
+// fields at x = k·r, polar angle th, phase wt = ω·t, in units of k³·p₀/(4π·ε₀); B stands for c·B_φ; psi is the stream function of the E lines
+function fld(x,th,w){const u=w-x,c=Math.cos(u),s=Math.sin(u),st=Math.sin(th),ct=Math.cos(th);return{Er:2*ct*(c/x**3-s/(x*x)),Et:st*(c/x**3-s/(x*x)-c/x),B:st*(-s/(x*x)-c/x),psi:st*st*(c/x-s)};}
+const LV=[0.15,0.4,0.65,0.9,1.4,2.2,3.5,6,10];let off=null;
+function fieldDraw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,NX=140,NY=Math.max(20,Math.round(NX*H/W)),hw=TAU*c.zm,sx=W/(NX-1),sy=H/(NY-1),P=new Float32Array(NX*NY);
+  if(!off||off.width!==NX||off.height!==NY){off=document.createElement('canvas');off.width=NX;off.height=NY;}const ox=off.getContext('2d'),im=ox.createImageData(NX,NY),d=im.data,pt=c.tp==='poynt';
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const X=(i/(NX-1)*2-1)*hw,Zc=(1-2*j/(NY-1))*hw*H/W,x=Math.max(0.12,Math.hypot(X,Zc)),th=Math.atan2(Math.abs(X),Zc),f=fld(x,th,wt);P[j*NX+i]=f.psi;
+    const q=pt?f.Et*f.B*x*x:f.B*x*(X<0?-1:1),a=Math.tanh(Math.abs(q)*(pt?1.4:0.9)),k=4*(j*NX+i),col=pt?(q>0?[139,227,107]:[255,92,138]):(q>0?[255,92,138]:[80,150,255]);d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=Math.round(150*a);}
+  ox.putImageData(im,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,W,H);
+  for(const sg of[1,-1]){cx.strokeStyle=sg>0?'rgba(255,255,255,.85)':'rgba(255,209,102,.85)';cx.lineWidth=1.1;cx.beginPath();
+    for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=P[j*NX+i],b=P[j*NX+i+1],e=P[(j+1)*NX+i+1],g=P[(j+1)*NX+i],lo=Math.min(a,b,e,g),hi=Math.max(a,b,e,g);
+      for(const l0 of LV){const l=sg*l0;if(l<lo||l>hi)continue;const p=[];if((a-l)*(b-l)<0)p.push([i+(l-a)/(b-a),j]);if((b-l)*(e-l)<0)p.push([i+1,j+(l-b)/(e-b)]);if((g-l)*(e-l)<0)p.push([i+(l-g)/(e-g),j+1]);if((a-l)*(g-l)<0)p.push([i,j+(l-a)/(g-a)]);
+        for(let k=0;k+1<p.length;k+=2){cx.moveTo(p[k][0]*sx,p[k][1]*sy);cx.lineTo(p[k+1][0]*sx,p[k+1][1]*sy);}}}cx.stroke();}
+  const S=W/(2*hw),x0=W/2,y0=H/2;cx.strokeStyle='rgba(191,227,218,.5)';cx.setLineDash([4,4]);cx.beginPath();cx.arc(x0,y0,S,0,TAU);cx.stroke();cx.setLineDash([]);line(cx,x0,y0-7,x0,y0+7,'#fff',4);
+  line(cx,14,H-14,14+TAU*S,H-14,'#fff',2);lab(cx,'λ',14+Math.PI*S,H-20,'center','#fff');
+  const xp=TAU*c.pr,tp=rad(c.pa),px=x0+S*xp*Math.sin(tp),py=y0-S*xp*Math.cos(tp);cx.strokeStyle=CG;cx.lineWidth=2;cx.beginPath();cx.arc(px,py,6,0,TAU);cx.stroke();cx.lineWidth=1;
+  if(pt){const f=fld(xp,tp,wt),sr=f.Et*f.B*xp*xp,stt=-f.Er*f.B*xp*xp,er=[Math.sin(tp),-Math.cos(tp)],et=[Math.cos(tp),Math.sin(tp)],k=45/Math.max(1,Math.hypot(sr,stt));arrow(cx,px,py,px+k*(sr*er[0]+stt*et[0]),py+k*(sr*er[1]+stt*et[1]),CG,2.5);}
+  lab(cx,pt?T.cs:T.cb,12,20,'left','#fff');lab(cx,`ωt = ${dec((wt%TAU)*180/Math.PI,0)}°`,W-12,H-12,'right','#fff');}
+function fieldPlot(c){const v=CV.c1;if(!v)return;const cx=v.x;
+  if(c.tp==='lines'){const{X,Y}=axes(v,0,c.zm,-2.6,2.6,'r/λ',T.ax1);for(const[k,col]of[['Et',CS],['B',CP]]){cx.strokeStyle=col;cx.lineWidth=1.6;cx.beginPath();let on=false;for(let r=0.03;r<=c.zm;r+=c.zm/400){const x=TAU*r,y=fld(x,Math.PI/2,wt)[k]*x;if(Math.abs(y)>2.6){on=false;continue;}on?cx.lineTo(X(r),Y(y)):cx.moveTo(X(r),Y(y));on=true;}cx.stroke();}cx.lineWidth=1;
+    line(cx,X(1/TAU),Y(-2.6),X(1/TAU),Y(2.6),'rgba(191,227,218,.5)',1,[4,4]);lab(cx,'k·r·E',v.W-70,16,'right',CS);lab(cx,'k·r·c·B',v.W-14,16,'right',CP);}
+  else{const xp=TAU*c.pr,tp=rad(c.pa),m=sstat(xp,tp),top=Math.max(0.6,m.max*1.1),bot=Math.min(-0.1,m.min*1.1),{X,Y}=axes(v,0,2,bot,top,'t/T',T.ax2);cx.strokeStyle=CN;cx.lineWidth=1.6;cx.beginPath();for(let t=0;t<=2;t+=0.005){const f=fld(xp,tp,TAU*t),y=f.Et*f.B*xp*xp;t?cx.lineTo(X(t),Y(y)):cx.moveTo(X(t),Y(y));}cx.stroke();cx.lineWidth=1;
+    line(cx,X(0),Y(m.mean),X(2),Y(m.mean),CG,1.5,[6,4]);line(cx,X(0),Y(0),X(2),Y(0),'rgba(255,255,255,.5)');const tn=(wt/TAU)%2;line(cx,X(tn),Y(bot),X(tn),Y(top),'rgba(255,255,255,.6)');lab(cx,'S·(k·r)²',v.W-70,16,'right',CN);lab(cx,T.avg,v.W-14,16,'right',CG);}}
+function sstat(x,th){let s=0,mn=1e9,mx=-1e9,ng=0;const N=720;for(let i=0;i<N;i++){const f=fld(x,th,TAU*i/N),y=f.Et*f.B*x*x;s+=y;mn=Math.min(mn,y);mx=Math.max(mx,y);if(y<0)ng++;}return{mean:s/N,min:mn,max:mx,neg:ng/N};}
+function zstat(x){const a=1/(x*x)-1,b=-1/x,r=Math.hypot(a,b)/Math.hypot(1,1/x);let d=(Math.atan2(b,a)-Math.atan2(-1/x,-1))*180/Math.PI;while(d>180)d-=360;while(d<-180)d+=360;return{r,d};}
+function fieldTable(c){const x=TAU*c.pr,z=zstat(x),m=sstat(x,rad(c.pa));$('tb').innerHTML=rows([[T.rp,dec(c.pr,2)+' λ'],[T.kr,dec(x,3)],[T.zn,x<0.5?T.zs[0]:x<5?T.zs[1]:T.zs[2]],[T.zw,dec(Z0*z.r,0)+' Ω'],[T.dph,dec(Math.abs(z.d),1)+'°'],[T.sm,dec(m.mean,4)],[T.sr,dec(m.min,3)+' … '+dec(m.max,3)],[T.sn,dec(100*m.neg,1)+' %']]);}
+// ---------- linear antenna ----------
+const Fa=(th,L)=>{const s=Math.sin(th);return s<1e-6?0:(Math.cos(Math.PI*L*Math.cos(th))-Math.cos(Math.PI*L))/s;};
+function pstat(L){const N=3600;let I=0,mx=0,tm=Math.PI/2;for(let i=1;i<N;i++){const th=Math.PI*i/N,f=Fa(th,L)**2;I+=f*Math.sin(th)*Math.PI/N;if(th<=Math.PI/2+1e-9&&f>mx*(1+1e-9)){mx=f;tm=th;}}
+  let a=tm,b=tm;while(a>0&&Fa(a,L)**2>=mx/2)a-=Math.PI/N;while(b<Math.PI&&Fa(b,L)**2>=mx/2)b+=Math.PI/N;return{I,mx,tm,D:2*mx/I,R:60*I,bw:(b-a)*180/Math.PI,Rin:60*I/Math.sin(Math.PI*L)**2};}
+function patDraw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,R=Math.min(W,H)*0.42,x0=W/2,y0=H/2,p=pstat(c.ln);cx.clearRect(0,0,W,H);
+  for(const k of[0.25,0.5,0.75,1]){cx.strokeStyle='rgba(191,227,218,.2)';cx.beginPath();cx.arc(x0,y0,R*k,0,TAU);cx.stroke();}for(let a=0;a<180;a+=30)line(cx,x0-R*Math.sin(rad(a)),y0-R*Math.cos(rad(a)),x0+R*Math.sin(rad(a)),y0+R*Math.cos(rad(a)),'rgba(191,227,218,.2)');
+  const curve=(f,col,w,dsh)=>{cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dsh||[]);cx.beginPath();for(let i=0;i<=720;i++){const a=TAU*i/720,r=R*f(a);i?cx.lineTo(x0+r*Math.sin(a),y0-r*Math.cos(a)):cx.moveTo(x0+r*Math.sin(a),y0-r*Math.cos(a));}cx.stroke();cx.setLineDash([]);cx.lineWidth=1;};
+  curve(a=>Math.sin(a)**2,'rgba(255,255,255,.55)',1,[5,4]);curve(a=>Fa(a>Math.PI?TAU-a:a,c.ln)**2/p.mx,CS,2.2);
+  const hl=Math.min(R*0.9,R*0.22*c.ln/0.5);line(cx,x0,y0-hl,x0,y0+hl,'#fff',4);
+  const t=rad(c.tr),rx=x0+R*1.08*Math.sin(t),ry=y0-R*1.08*Math.cos(t),l=11*Math.cos(rad(c.ps))+2;line(cx,x0,y0,rx,ry,'rgba(255,209,102,.5)',1,[3,3]);line(cx,rx-l*Math.cos(t),ry-l*Math.sin(t),rx+l*Math.cos(t),ry+l*Math.sin(t),CG,4);
+  lab(cx,'θ = 0°',x0,y0-R-8,'center');lab(cx,'90°',x0+R+16,y0+4,'center');lab(cx,`L = ${dec(c.ln,2)} λ`,12,20,'left','#fff');lab(cx,T.ref,W-12,H-10,'right','rgba(255,255,255,.7)');}
+function patPlot(c){const v=CV.c1;if(!v)return;const cx=v.x,p=pstat(c.ln),{X,Y}=axes(v,0,180,0,1.05,'θ (°)',T.ax3);cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let a=0;a<=180;a+=0.5){const y=Fa(rad(a),c.ln)**2/p.mx;a?cx.lineTo(X(a),Y(y)):cx.moveTo(X(a),Y(y));}cx.stroke();cx.lineWidth=1;line(cx,X(0),Y(0.5),X(180),Y(0.5),'rgba(255,255,255,.4)',1,[4,4]);
+  const y=Fa(rad(c.tr),c.ln)**2/p.mx;cx.fillStyle=CG;cx.beginPath();cx.arc(X(c.tr),Y(y),5,0,TAU);cx.fill();}
+function patTable(c){const p=pstat(c.ln),g=Fa(rad(c.tr),c.ln)**2/p.mx,pl=Math.cos(rad(c.ps))**2;$('tb').innerHTML=rows([[T.len,dec(c.ln,2)+' λ'],[T.dir,dec(p.D,3)+' ('+dec(10*Math.log10(p.D),2)+' dBi)'],[T.tmx,dec(p.tm*180/Math.PI,1)+'°'],[T.bw,dec(p.bw,1)+'°'],[T.rr,dec(p.R,p.R<10?3:1)+' Ω'],[T.rin,Math.sin(Math.PI*c.ln)**2>0.05?dec(p.Rin,p.Rin<10?3:1)+' Ω':'–'],[T.gth,dec(g,4)],[T.pol,dec(pl,4)],[T.rec,dec(g*pl,4)]]);}
+function still(){const c=cfg();if(c.tp==='pat'){patDraw(c);patPlot(c);patTable(c);}else{fieldDraw(c);fieldPlot(c);fieldTable(c);}}
+function upd(){const c=cfg();$('w_fld').style.display=c.tp==='pat'?'none':'flex';$('w_pat').style.display=c.tp==='pat'?'flex':'none';
+  $('zmv').textContent=dec(c.zm,2)+' λ';$('prv').textContent=dec(c.pr,2)+' λ';$('pav').textContent=c.pa+'°';$('lnv').textContent=dec(c.ln,2)+' λ';$('trv').textContent=c.tr+'°';$('psv').textContent=c.ps+'°';$('slv').textContent=dec(c.sl,2)+' T/s';
+  $('hi').innerHTML=T['h_'+c.tp];still();mail(`topic ${c.tp}, view ${c.zm} lambda, probe ${c.pr} lambda at ${c.pa} deg, L ${c.ln} lambda, receiver ${c.tr} deg, tilt ${c.ps} deg`);}
+['tp','zm','pr','pa','ln','tr','ps','sl'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+let last=performance.now();function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;const c=cfg();if(dt>0&&c.tp!=='pat'){wt+=TAU*c.sl*dt;still();}requestAnimationFrame(loop);}
+wire();window.redraw=still;
+window._demo=()=>{$('tp').value='lines';$('zm').value='2';wt=1.1;anim=false;upd();};
+window._t={fld,sstat,zstat,pstat,Fa,Z0};
+upd();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

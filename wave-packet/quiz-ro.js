@@ -1,0 +1,11 @@
+// Întrebările quizului pentru aplicația despre pachetul de undă și efectul tunel (română).
+const QUIZ=[
+ {q:"De ce se lățește mai repede un pachet de undă îngust decât unul lat?",o:["are o împrăștiere mai mare a impulsurilor","are energie mai mare","are masă mai mică"],a:0,e:"Δp ≥ ħ/(2Δx): componentele cu impulsuri diferite se depărtează unele de altele."},
+ {q:"De ce o barieră dublă poate fi complet transparentă la anumite energii?",o:["undele reflectate de cele două bariere se anulează la rezonanță","barierele se scurtcircuitează","electronul sare peste bariere"],a:0,e:"La energia unei stări cvasistaționare dintre bariere, transmisia ajunge la 1."},
+ {q:"Prezice, apoi verifică: un pachet cu E₀ = 0,2 eV întâlnește o treaptă în jos (V₀ = −0,4 eV). Ce se întâmplă?",o:["o parte se reflectă","trece complet, ca o particulă clasică","se reflectă complet"],a:0,e:"R = [(k₁ − k₂)/(k₁ + k₂)]² este nenul pentru orice schimbare bruscă a lui k: aici circa 7 %."},
+ {q:"Prezice, apoi verifică: dacă dublezi lățimea unei bariere groase, probabilitatea de tunelare…",o:["scade aproximativ la pătratul valorii inițiale","se înjumătățește","rămâne aceeași"],a:0,e:"T ∝ e^(−2κa): dublarea lui a ridică factorul exponențial la pătrat."},
+ {q:"Măsoară în aplicație: cât este T(E₀) pentru o barieră cu V₀ = 0,3 eV, a = 1 nm și E₀ = 0,2 eV? (aproximativ)",a:0.131,u:"",tol:0.06,e:"Formula cu sh(κa), κ = 1,62 nm⁻¹, dă T ≈ 0,13."},
+ {q:"Măsoară în aplicație: cât este viteza de grup a unui electron cu E₀ = 0,2 eV (nm/fs)? (aproximativ)",a:0.265,u:"nm/fs",tol:0.03,e:"v = ħk₀/m = √(2E₀/m) ≈ 0,265 nm/fs, adică 265 km/s."},
+ {make(){const E=qr(5,45)/100,k=Math.sqrt(E/0.0381),l=2*Math.PI/k;return{q:`Calculează: lungimea de undă de Broglie a unui electron cu energia cinetică de ${qf(E,2)} eV (ħ²/2m = 0,0381 eV·nm²), în nm.`,a:l,u:"nm",tol:0.01,e:`λ = 2π/k, k = √(E/0,0381) = ${qf(k,4)} nm⁻¹; λ = ${qf(l,4)} nm.`};}},
+ {make(){const V=qr(4,10)/10,E=qr(1,3)/10,a=qr(5,20)/10,ka=Math.sqrt((V-E)/0.0381),x=Math.exp(-2*ka*a);return{q:`Calculează: factorul e^(−2κa) pentru V₀ = ${qf(V,2)} eV, E = ${qf(E,2)} eV și a = ${qf(a,2)} nm (ħ²/2m = 0,0381 eV·nm²).`,a:x,u:"",tol:0.03,e:`κ = √((V₀ − E)/0,0381) = ${qf(ka,4)} nm⁻¹; e^(−2κa) = ${qf(x,3)}.`};}}
+];

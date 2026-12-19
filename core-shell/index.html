@@ -46,11 +46,17 @@ button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);bord
 @media(max-width:820px){main,header,footer{grid-template-columns:minmax(0,1fr)}.fig{height:560px}}
 footer{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:auto;color:var(--dim);font-size:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px}
 footer p{grid-column:1;margin:6px 0;text-align:justify}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+header>#termsText{grid-column:1}
 </style></head><body>
-<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#research">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Electron and hole in a CdSe/ZnTe core/shell dot</h1>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/#research">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Electron and hole in a CdSe/ZnTe core/shell dot</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use this application online, free of charge, solely for teaching, learning and research. You may share direct links to the application with students, colleagues, researchers and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
 <p>Move the sliders to change the shell and core radii. The ground-state energies of the <span class="hl he">electron</span> and the <span class="hl hh">hole</span>, without Coulomb interaction, are recomputed at every move and drawn on the band diagram together with their probability densities.</p></header>
 <main>
-<div class="fig"><canvas id="cv"></canvas></div>
+<div class="fig"><canvas id="cv" role="img" aria-label="Electron and hole in a CdSe/ZnTe core/shell dot — figure 1 of 1: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
 <aside>
 <table><tbody>
 <tr><td><span class="sw" style="background:var(--org)"></span>E<sub>e</sub><sup>(0)</sup><small id="se"></small></td><td id="ve"></td></tr>
@@ -74,14 +80,15 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
 const d=document.getElementById('rate'),A=document.querySelector('link[rel=canonical]').href.split('/')[3],K='rated-'+A,
-  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
 let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
 const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
 if(v)show();else{d.append(L[0]+' ');const bs=[];
   for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
     b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
     b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
-    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
       v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
     bs.push(b);d.append(b);}
   d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
@@ -91,7 +98,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <footer>
 <p>Model: spherical CdSe core of radius R<sub>c</sub> inside a ZnTe shell of outer radius R<sub>s</sub>, with infinite barriers outside the dot. Effective masses m*<sub>e</sub> = 0.13 / 0.15 m<sub>0</sub> and m*<sub>h</sub> = 0.4 / 0.2 m<sub>0</sub> (CdSe / ZnTe); band offsets V<sub>0,e</sub> = 1.27 eV and V<sub>0,h</sub> = 0.84 eV; reference gap E<sub>g,r</sub> = E<sub>g,ZnTe</sub> − V<sub>0,e</sub> = 0.91 eV. The vertical axis is to scale.</p>
 <p>For each particle, the Schrödinger equation in the effective-mass approximation is solved separately in the core and in the shell. In each region the radial solution is a spherical wave (a spherical Bessel function), or its exponential counterpart where the energy lies below the barrier. The wave function and the quantity (1/m*)dψ/dr must be continuous at the core/shell interface, r = R<sub>c</sub>, and the wave function must vanish at the outer surface, r = R<sub>s</sub>. These conditions give an equation for the energy, whose lowest root is found numerically, by scanning followed by bisection. A critical radius is the core radius at which the ground-state energy of a particle equals its band offset: there the particle passes from being bound in one material to being spread over both. On the energy axis the electron energy is measured upward from the CdSe conduction-band edge and the hole energy downward from the ZnTe valence-band edge.</p>
-<p>Each curve shows the cube root of the probability density |ψ|² (in nm⁻¹), drawn with its baseline at the energy level; both particles use the same scale (bar on the right). The cube root only tempers the very different amplitudes and has no direct physical meaning. The confinement type uses the weak energy criterion: type II when the electron is bound in the core and the hole in the shell. The yellow band under the core slider marks this interval.</p>
+<p>Each curve shows the cube root of the probability density, ∛|ψ|² (the density |ψ|² is measured in nm⁻³, so its cube root in nm⁻¹), drawn with its baseline at the energy level; both particles use the same scale (bar on the right). The cube root only tempers the very different amplitudes and has no direct physical meaning. The confinement type uses the weak energy criterion: type II when the electron is bound in the core and the hole in the shell. The yellow band under the core slider marks this interval.</p>
 <p>M. Kria, A. Radu, E. Feddi, Self-consistent calculation of exciton binding energy and radiative decay time in CdSe/ZnTe type-II core/shell quantum dots, <a href="https://arxiv.org/abs/2612.01754">arXiv:2612.01754</a> (2026).</p>
 </footer>
 <script>
@@ -215,7 +222,7 @@ rs.oninput=()=>{rc.max=rs.value;dirty=true;};rc.oninput=()=>{dirty=true;};$('res
 size();loop();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Last updated: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

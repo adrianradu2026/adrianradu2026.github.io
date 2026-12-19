@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pachetul de undă și efectul tunel: ecuația Schrödinger dependentă de timp</title>
+<meta name="description" content="Aplicație interactivă de mecanică cuantică: un pachet de undă gaussian al unui electron evoluează după ecuația Schrödinger dependentă de timp și întâlnește o treaptă, o barieră, o groapă, o barieră dublă, un potențial parabolic sau un perete. Se văd împrăștierea pachetului, reflexia și transmisia, efectul tunel și rezonanțele, alături de coeficientul de transmisie T(E).">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/wave-packet/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/wave-packet/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/wave-packet/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/wave-packet/">
+<link rel="canonical" href="https://adrianradu.com/wave-packet/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pachetul de undă și efectul tunel: ecuația Schrödinger dependentă de timp">
+<meta property="og:description" content="Aplicație interactivă de mecanică cuantică: un pachet de undă gaussian al unui electron evoluează după ecuația Schrödinger dependentă de timp și întâlnește o treaptă, o barieră, o groapă, o barieră dublă, un potențial parabolic sau un perete. Se văd împrăștierea pachetului, reflexia și transmisia, efectul tunel și rezonanțele, alături de coeficientul de transmisie T(E).">
+<meta property="og:url" content="https://adrianradu.com/wave-packet/ro.html">
+<meta property="og:image" content="https://adrianradu.com/wave-packet/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:4/3.4}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Pachetul de undă și efectul tunel</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un electron nu este nici punct, nici undă infinită, ci un <span class="hl hw">pachet de undă</span> care se mișcă și se lățește. Trimite-l spre o barieră și vezi cum o parte se întoarce, iar o parte <span class="hl hc">trece prin ea</span>, chiar dacă energia nu ajunge; apoi găsește energiile la care două bariere devin <span class="hl hb">transparente</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Pachetul de undă și efectul tunel — figura 1 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Pachetul de undă și efectul tunel — figura 2 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenariul 1. Împrăștierea pachetului liber</h3><ol><li>Potențialul „particulă liberă”, E₀ = 0,1 eV. Compară un pachet îngust (σ = 1,5 nm) cu unul lat (σ = 8 nm).</li><li>Privește culorile: fiecare culoare este o valoare a fazei.</li></ol>
+<p><b>Ce observi:</b> centrul pachetului merge cu viteza de grup ħk₀/m, ca o particulă clasică, dar pachetul se lățește. Cel îngust se lățește mult mai repede: fiind bine localizat, are o împrăștiere mare a impulsurilor (relația de nedeterminare). În față benzile de culoare sunt mai dese: acolo au ajuns componentele rapide, cu lungime de undă mai mică.</p>
+<h3>Scenariul 2. Treapta de potențial</h3><ol><li>Treaptă cu V₀ = 0,15 eV și E₀ = 0,2 eV (peste treaptă), apoi E₀ = 0,1 eV (sub treaptă).</li><li>Pune V₀ = −0,4 eV: o treaptă în jos.</li></ol>
+<p><b>Ce observi:</b> deși are energie destulă, o parte din pachet se întoarce: clasic, particula ar trece mereu. Dincolo de treaptă pachetul merge mai încet și are lungimea de undă mai mare. Sub treaptă reflexia este totală pentru o undă monocromatică, dar unda pătrunde puțin în zona interzisă. Un pachet are însă o distribuție de energii: dacă energia medie este doar puțin sub treaptă, componentele cu energie mai mare decât treapta trec, iar o mică parte din pachet este transmisă. Și o treaptă în jos reflectă: contează schimbarea bruscă a lungimii de undă, nu sensul ei.</p>
+<h3>Scenariul 3. Efectul tunel</h3><ol><li>Barieră cu V₀ = 0,3 eV, a = 1 nm, E₀ = 0,2 eV. Așteaptă sfârșitul ciocnirii și citește probabilitățile.</li><li>Dublează lățimea barierei. Apoi schimbă E₀.</li><li>Compară „T al pachetului” cu „T(E₀)” pentru un pachet îngust și pentru unul lat.</li></ol>
+<p><b>Ce observi:</b> o parte din pachet apare dincolo de barieră, deși energia este sub înălțimea ei. Probabilitatea scade aproximativ exponențial cu lățimea, ca e^(−2κa). Pachetul transmis este puțin mai rapid decât cel incident: bariera lasă să treacă mai ușor componentele de energie mare. Un pachet lat (energie bine definită) se apropie de valoarea T(E₀) a undei plane.</p>
+<h3>Scenariul 4. Rezonanțe</h3><ol><li>Aceeași barieră, dar cu E₀ = 0,45 eV, peste barieră; variază lățimea a între 2 și 5 nm și urmărește curba T(E).</li><li>Alege groapa (V₀ = −0,4 eV).</li><li>Alege bariera dublă: V₀ = 0,5 eV, a = 0,6 nm, distanța 4 nm, pachet lat. Potrivește E₀ pe un vârf al curbei T(E), apoi între vârfuri.</li></ol>
+<p><b>Ce observi:</b> peste barieră și deasupra unei gropi transmisia oscilează și ajunge la 1 când în barieră încape un număr întreg de semilungimi de undă. La bariera dublă, vârfurile înguste sunt nivelele cvasistaționare dintre bariere: la rezonanță pachetul trece aproape complet prin două bariere care, fiecare, l-ar opri aproape de tot, iar o parte rămâne un timp prinsă între ele.</p>
+<h3>Scenariul 5. Oscilatorul și peretele</h3><ol><li>Groapa parabolică, E₀ = 0,02 eV, σ = 2,8 nm; apoi σ = 6 nm.</li><li>Peretele: privește franjele din fața lui în timpul reflexiei.</li></ol>
+<p><b>Ce observi:</b> cu lățimea stării fundamentale (2,76 nm) pachetul oscilează fără să se deformeze, exact ca o particulă clasică: este o stare coerentă. Cu altă lățime „respiră” de două ori pe perioadă. La perete, unda incidentă și cea reflectată interferă și dau o undă staționară trecătoare, cu noduri la jumătate de lungime de undă.</p></div>
+</div>
+<aside>
+<div><label for="pt">Potențialul</label><select id="pt"><option value="fr">particulă liberă</option><option value="st">treaptă</option><option value="ba" selected>barieră sau groapă</option><option value="db">barieră dublă</option><option value="ho">groapă parabolică (oscilator)</option><option value="wl">perete</option></select></div><div><label for="ee">Energia medie E₀: <b id="eev"></b></label><input id="ee" type="range" min="0.02" max="0.5" step="0.005" value="0.2"></div><div><label for="sg">Lățimea pachetului σ: <b id="sgv"></b></label><input id="sg" type="range" min="1.5" max="8" step="0.1" value="4"></div><div id="w_v"><div><label for="vv">Înălțimea V₀: <b id="vvv"></b></label><input id="vv" type="range" min="-0.5" max="0.6" step="0.01" value="0.3"></div></div><div id="w_a"><div><label for="aa">Lățimea a: <b id="aav"></b></label><input id="aa" type="range" min="0.2" max="5" step="0.1" value="1"></div></div><div id="w_w"><div><label for="ww">Distanța dintre bariere: <b id="wwv"></b></label><input id="ww" type="range" min="1" max="10" step="0.1" value="4"></div></div><div class="row"><div><label for="vw">Reprezentarea</label><select id="vw"><option value="pc" selected>|ψ|² colorat după fază</option><option value="ri">|ψ|² și Re ψ</option></select></div><div><label for="zm">Fereastra</label><select id="zm"><option value="100">±100 nm</option><option value="50" selected>±50 nm</option><option value="25">±25 nm</option></select></div></div><div class="row"><div><label for="sp">Viteza</label><select id="sp"><option value="5">×¼</option><option value="10">×½</option><option value="20" selected>×1</option><option value="40">×2</option><option value="80">×4</option></select></div><button id="rs">De la capăt</button></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Starea unui electron este descrisă de funcția de undă ψ(x, t), a cărei evoluție este dată de ecuația Schrödinger, iħ ∂ψ/∂t = −(ħ²/2m) ∂²ψ/∂x² + V(x)ψ. Densitatea de probabilitate de a găsi electronul în x este |ψ|². Aplicația rezolvă ecuația numeric pentru un pachet gaussian, ψ ∝ exp[−(x − x₀)²/(4σ²)]·exp(ik₀x), cu energia medie E₀ = ħ²k₀²/(2m).</p>
+<details><summary>Pachetul liber: viteza de grup și împrăștierea</summary><p>Un pachet este o suprapunere de unde plane cu numere de undă în jurul lui k₀, pe o lățime Δk = 1/(2σ): cu cât este mai îngust în spațiu, cu atât este mai lat în impuls, Δx·Δp ≥ ħ/2. Fiindcă ω = ħk²/(2m), undele cu k diferit au viteze diferite: pachetul se deplasează cu viteza de grup dω/dk = ħk₀/m (viteza clasică a particulei) și se lățește după legea Δx(t) = σ·√(1 + (ħt/(2mσ²))²). Viteza de fază, ħk₀/(2m), este de două ori mai mică.</p></details>
+<details><summary>Treapta: reflexie fără obstacol</summary><p>Pentru o undă plană cu energia E peste o treaptă de înălțime V₀, coeficientul de reflexie este R = [(k₁ − k₂)/(k₁ + k₂)]², cu k₁ = √(2mE)/ħ și k₂ = √(2m(E − V₀))/ħ, iar T = 1 − R. Reflexia apare din schimbarea bruscă a lungimii de undă, la fel ca la suprafața de separare dintre două medii optice, și există și pentru o treaptă în jos. Pentru E &lt; V₀, R = 1, dar funcția de undă pătrunde în zona interzisă clasic și scade ca e^(−κx).</p></details>
+<details><summary>Bariera: efectul tunel</summary><p>Printr-o barieră de înălțime V₀ și lățime a, pentru E &lt; V₀, T = [1 + V₀²·sh²(κa)/(4E(V₀ − E))]⁻¹, cu κ = √(2m(V₀ − E))/ħ; pentru bariere groase, T ≈ 16·(E/V₀)(1 − E/V₀)·e^(−2κa). Dependența exponențială de lățime și de rădăcina înălțimii explică sensibilitatea extremă a microscopului cu efect tunel, timpii de viață foarte diferiți ai nucleelor care emit particule alfa și curentul prin joncțiunile subțiri ale dispozitivelor semiconductoare. Pentru E &gt; V₀ (și deasupra unei gropi), transmisia oscilează și este totală când k₂·a = nπ.</p><p>Un pachet conține un interval de energii; probabilitatea lui de transmisie este media lui T(E) ponderată cu distribuția de energie. Cum T crește repede cu energia, pachetul transmis este îmbogățit în componente rapide.</p></details>
+<details><summary>Bariera dublă: tunelare rezonantă</summary><p>Între două bariere există stări cvasistaționare, cu energii apropiate de nivelele unei gropi de aceeași lățime. Dacă energia electronului coincide cu una dintre ele, undele reflectate de cele două bariere se anulează, iar transmisia ajunge la 1 chiar dacă fiecare barieră, singură, este aproape opacă. Lățimea rezonanței este ħ împărțit la timpul de viață al stării. Pe acest principiu funcționează dioda cu tunelare rezonantă, cu porțiunea ei de rezistență diferențială negativă.</p></details>
+<details><summary>Oscilatorul armonic și starea coerentă</summary><p>Într-un potențial parabolic, valoarea medie ⟨x⟩ urmează exact traiectoria clasică (teorema lui Ehrenfest). Un pachet gaussian cu lățimea stării fundamentale, σ₀ = √(ħ/(2mω)), oscilează fără să se deformeze: este starea coerentă, cea mai apropiată de mișcarea clasică. Cu altă lățime, pachetul se strânge și se lățește periodic.</p></details>
+<p>Simplificări și metodă: electron cu masa liberă, într-o singură dimensiune; schema Crank–Nicolson pe 2001 puncte cu pasul de 0,1 nm și pasul de timp de 0,02 fs, unitară și stabilă; la marginile domeniului un potențial imaginar absoarbe unda, iar partea absorbită este adăugată la probabilitățile de reflexie și de transmisie.</p>
+<section class="extra">
+<h2>Dincolo de simulator: efectul tunel la lucru</h2>
+<p>Lectură facultativă: unde întâlnim efectul tunel în natură și în tehnologie, de la nucleele radioactive la memoria din telefon.</p>
+<details><summary>Dezintegrarea alfa și Soarele</summary>
+<p><b>Prima aplicație.</b> În 1928, George Gamow și, independent, Ronald Gurney și Edward Condon au explicat dezintegrarea alfa prin efectul tunel. O particulă alfa dintr-un nucleu de uraniu are o energie de câțiva MeV, mult sub înălțimea barierei coulombiene, de circa 30 MeV, deci clasic nu ar putea ieși niciodată. Cuantic, ea „lovește” bariera de aproximativ 10<sup>21</sup> ori pe secundă și are de fiecare dată o probabilitate foarte mică de a trece. Probabilitatea depinde exponențial de lățimea și înălțimea barierei, de aceea timpii de înjumătățire variază enorm: de la fracțiuni de microsecundă la miliarde de ani, pentru energii alfa care diferă doar de vreo două ori.</p>
+<p><b>Lumina Soarelui.</b> În centrul Soarelui, la circa 15 milioane de kelvin, energia medie a protonilor este de numai circa 1 keV, de sute de ori sub bariera coulombiană dintre doi protoni. Fără efectul tunel, fuziunea nu ar avea loc la această temperatură. Probabilitatea foarte mică de tunelare este tocmai motivul pentru care Soarele arde încet, timp de miliarde de ani.</p>
+</details>
+<details><summary>Microscopul cu efect tunel și dioda tunel</summary>
+<p><b>Vedem atomii.</b> În 1981, Gerd Binnig și Heinrich Rohrer, de la IBM Zürich, au construit microscopul cu efect tunel: un vârf metalic foarte ascuțit este adus la câteva zecimi de nanometru de o suprafață, iar între ele trece un curent de tunelare. Curentul scade de aproximativ zece ori pentru fiecare 0,1 nm în plus, astfel că, păstrându-l constant în timp ce vârful baleiază suprafața, se obține o hartă a suprafeței cu rezoluție atomică. Binnig și Rohrer au primit Premiul Nobel în 1986.</p>
+<p><b>Dioda tunel.</b> În 1957, Leo Esaki, pe atunci la Sony, a observat că o joncțiune p–n foarte puternic dopată, cu zona de trecere de numai câțiva nanometri, are o porțiune în care curentul scade când tensiunea crește: rezistență diferențială negativă, datorată tunelării electronilor prin joncțiune. Esaki a primit Premiul Nobel în 1973, împreună cu Ivar Giaever și Brian Josephson, care au studiat tunelarea în supraconductori. Dioda cu tunelare rezonantă, descrisă la bariera dublă, a fost propusă tot de Esaki, cu Raphael Tsu și Leroy Chang, în 1974.</p>
+</details>
+<details><summary>Memoria flash și tranzistorii prea mici</summary>
+<p><b>O sarcină prinsă între bariere.</b> Într-o celulă de memorie flash, deasupra canalului tranzistorului se află o „poartă flotantă”, izolată complet de un strat subțire de oxid. Pentru a scrie sau a șterge informația, se aplică un câmp electric intens, care înclină bariera de oxid astfel încât electronii trec prin ea prin tunelare (efectul Fowler–Nordheim). Când câmpul dispare, bariera redevine destul de groasă pentru ca electronii să rămână prinși ani de zile. Fiecare stick USB și fiecare telefon folosește deci, de miliarde de ori, exact fenomenul din aplicație. Fiecare trecere prin oxid îl degradează puțin, de aceea celulele flash suportă un număr limitat de scrieri.</p>
+<p><b>Când tunelarea devine o problemă.</b> În procesoare, oxidul de sub poarta tranzistorilor ajunsese pe la mijlocul anilor 2000 la o grosime de circa 1,2 nm, doar câteva straturi atomice. Curentul de tunelare prin el devenise o sursă majoră de pierderi de putere. Soluția a fost înlocuirea oxidului de siliciu cu materiale cu permitivitate mare, pe bază de hafniu: același efect electric cu un strat mai gros, prin care se tunelează mult mai greu.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Pauză", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: pachetul de undă și efectul tunel", "ops": ["Instrucțiuni", "Ascunde"], "l_t": "coeficientul de transmisie T(E)", "l_g": "distribuția de energie a pachetului", "l_x": "poziția medie ⟨x⟩", "l_d": "lățimea Δx", "l_c": "teoria (linie întreruptă)", "tim": "Timpul", "k0": "Numărul de undă k₀", "lam": "Lungimea de undă λ", "vg": "Viteza de grup ħk₀/m", "mx": "Poziția medie ⟨x⟩", "dx": "Lățimea Δx", "de": "Împrăștierea energiei ΔE", "pr": "Probabilitatea de reflexie (stânga)", "ptm": "Probabilitatea de transmisie (dreapta)", "pin": "Probabilitatea în interior", "te0": "T(E₀) pentru unda plană", "tav": "T mediat pe pachet (teorie)", "per": "Perioada oscilatorului", "s0": "Lățimea stării fundamentale", "kap": "κ = √(2m(V₀ − E₀))/ħ", "nrm": "Norma (cu partea absorbită la margini)", "h_fr": "Pachetul pornește din stânga. Culoarea arată faza funcției de undă; înălțimea, densitatea de probabilitate.", "h_st": "Treapta este în x = 0. Linia galbenă întreruptă este energia medie a pachetului.", "h_ba": "Bariera (sau groapa, pentru V₀ negativ) începe în x = 0. Jos: T(E) pentru o undă plană și, cu galben, energiile din pachet.", "h_db": "Două bariere identice. Vârfurile curbei T(E) sunt rezonanțele; un pachet lat are energia bine definită și le poate nimeri.", "h_ho": "Potențial parabolic cu ħω = 5 meV; pachetul pornește de la −30 nm. Jos: poziția medie și lățimea în timp.", "h_wl": "Un perete practic impenetrabil în x = 20 nm."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Time-dependent Schrödinger equation for an electron in 1D (Crank–Nicolson, 2001 points, 0.1 nm, 0.02 fs); units nm, eV, fs.
+const C=0.0380998,HB=0.6582119,N=2001,DX=0.1,XL=-100,DT=0.02,AL=DT*C/(2*HB*DX*DX),KH=0.005*0.005/(4*C),TP=['fr','st','ba','db','ho','wl'];
+let re=new Float64Array(N),im=new Float64Array(N),Vr=new Float64Array(N),Vi=new Float64Array(N),cpr=new Float64Array(N),cpi=new Float64Array(N),ivr=new Float64Array(N),ivi=new Float64Array(N),dr=new Float64Array(N),di=new Float64Array(N);
+let t=0,absL=0,absR=0,hist=[],pm0=1,xa=0,xb=0,segs=[],VR=0,frame=0;
+const cfg=()=>({pt:$('pt').value,E:+$('ee').value,s:+$('sg').value,V:+$('vv').value,a:+$('aa').value,w:+$('ww').value,sp:+$('sp').value,vw:$('vw').value,zm:+$('zm').value});
+const k0f=c=>Math.sqrt(c.E/C),x0f=c=>c.pt==='ho'?-30:c.pt==='fr'?-60:-40;
+function init(c){segs=[];VR=0;xa=xb=0;for(let j=0;j<N;j++){const x=XL+j*DX;let V=0;if(c.pt==='st'){if(x>=0)V=c.V;}else if(c.pt==='ba'){if(x>=0&&x<c.a)V=c.V;}else if(c.pt==='db'){if((x>=0&&x<c.a)||(x>=c.a+c.w&&x<2*c.a+c.w))V=c.V;}else if(c.pt==='ho')V=KH*x*x;else if(c.pt==='wl'){if(x>=20)V=5;}
+    Vr[j]=V;const d=Math.abs(x)-85;Vi[j]=c.pt!=='ho'&&d>0?-0.6*(d/15)*(d/15):0;}
+  if(c.pt==='st'){VR=c.V;segs=[];xb=0;}else if(c.pt==='ba'){segs=[[0,c.a,c.V]];xb=c.a;}else if(c.pt==='db'){segs=[[0,c.a,c.V],[c.a,c.a+c.w,0],[c.a+c.w,2*c.a+c.w,c.V]];xb=2*c.a+c.w;}else if(c.pt==='wl'){xa=xb=20;}
+  // LU factors of the constant tridiagonal matrix (off-diagonals −iα)
+  for(let j=0;j<N;j++){const g=DT/(2*HB),br=1-g*Vi[j],bi=2*AL+g*Vr[j];let er=br,ei=bi;if(j){er-=AL*cpi[j-1];ei-=-AL*cpr[j-1];}const m=er*er+ei*ei;ivr[j]=er/m;ivi[j]=-ei/m;cpr[j]=AL*ivi[j];cpi[j]=-AL*ivr[j];}
+  const k0=k0f(c),x0=x0f(c);let nrm=0;for(let j=0;j<N;j++){const x=XL+j*DX,g=Math.exp(-(x-x0)*(x-x0)/(4*c.s*c.s));re[j]=g*Math.cos(k0*x);im[j]=g*Math.sin(k0*x);nrm+=g*g*DX;}const q=1/Math.sqrt(nrm);pm0=0;for(let j=0;j<N;j++){re[j]*=q;im[j]*=q;pm0=Math.max(pm0,re[j]*re[j]+im[j]*im[j]);}
+  t=0;absL=absR=0;hist=[];}
+function absorb(){let a=0,b=0,nn=0;for(let j=0;j<N;j++)nn+=re[j]*re[j]+im[j]*im[j];for(let j=0;j<160;j++)a-=Vi[j]*(re[j]*re[j]+im[j]*im[j]);for(let j=N-160;j<N;j++)b-=Vi[j]*(re[j]*re[j]+im[j]*im[j]);return[a,b,nn*DX];}
+function stepn(n){const g=DT/(2*HB);let A0=absorb();for(let s=0;s<n;s++){
+    for(let j=0;j<N;j++){const lr=(j>0?re[j-1]:0)+(j<N-1?re[j+1]:0)-2*re[j],li=(j>0?im[j-1]:0)+(j<N-1?im[j+1]:0)-2*im[j],br=g*Vr[j],bi=g*Vi[j];dr[j]=re[j]-AL*li+bi*re[j]+br*im[j];di[j]=im[j]+AL*lr+bi*im[j]-br*re[j];}
+    let pr=dr[0]*ivr[0]-di[0]*ivi[0],pi=dr[0]*ivi[0]+di[0]*ivr[0];dr[0]=pr;di[0]=pi;for(let j=1;j<N;j++){const ar=dr[j]-AL*pi,ai=di[j]+AL*pr;pr=ar*ivr[j]-ai*ivi[j];pi=ar*ivi[j]+ai*ivr[j];dr[j]=pr;di[j]=pi;}
+    re[N-1]=dr[N-1];im[N-1]=di[N-1];for(let j=N-2;j>=0;j--){re[j]=dr[j]-(cpr[j]*re[j+1]-cpi[j]*im[j+1]);im[j]=di[j]-(cpr[j]*im[j+1]+cpi[j]*re[j+1]);}
+    const A1=absorb(),dn=A0[2]-A1[2],wa=A0[0]+A1[0],wb=A0[1]+A1[1];   // the norm lost in this step is exactly the absorbed probability,
+    if(wa+wb>0){absL+=dn*wa/(wa+wb);absR+=dn*wb/(wa+wb);}A0=A1;t+=DT;}}   // shared between the two absorbing edges
+function meas(){let n=0,sx=0,sxx=0,pl=0,pr=0,pin=0;for(let j=0;j<N;j++){const x=XL+j*DX,p=(re[j]*re[j]+im[j]*im[j])*DX;n+=p;sx+=p*x;sxx+=p*x*x;if(x<xa)pl+=p;else if(x>=xb)pr+=p;else pin+=p;}const mx=sx/n;return{n,mx,dx:Math.sqrt(Math.max(0,sxx/n-mx*mx)),R:Math.max(0,pl+absL),Tm:Math.max(0,pr+absR),pin};}
+// ---------- stationary transmission through piecewise-constant potentials (transfer matrices, complex k) ----------
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cdv=(a,b)=>{const m=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/m,(a[1]*b[0]-a[0]*b[1])/m];},cex=z=>{const e=Math.exp(z[0]);return[e*Math.cos(z[1]),e*Math.sin(z[1])];},ksq=u=>u>=0?[Math.sqrt(u/C),0]:[0,Math.sqrt(-u/C)];
+function Tan(E,pt){if(pt==='wl')return 0;if(E<=VR)return 0;E+=1e-9;const reg=[[-1e9,0]].concat(segs.map(s=>[s[0],s[2]]),[[xb,VR]]);let A=[1,0],B=[0,0],k2=ksq(E-VR);for(let m=reg.length-1;m>=1;m--){const x=reg[m][0],k1=ksq(E-reg[m-1][1]),e2=cex(cm([0,1],[k2[0]*x,k2[1]*x])),e2m=cex(cm([0,-1],[k2[0]*x,k2[1]*x])),S=[A[0]*e2[0]-A[1]*e2[1]+B[0]*e2m[0]-B[1]*e2m[1],A[0]*e2[1]+A[1]*e2[0]+B[0]*e2m[1]+B[1]*e2m[0]],
+      Dm=cm(cm([0,1],k2),[A[0]*e2[0]-A[1]*e2[1]-(B[0]*e2m[0]-B[1]*e2m[1]),A[0]*e2[1]+A[1]*e2[0]-(B[0]*e2m[1]+B[1]*e2m[0])]),q=cdv(Dm,cm([0,1],k1)),e1=cex(cm([0,1],[k1[0]*x,k1[1]*x])),e1m=cex(cm([0,-1],[k1[0]*x,k1[1]*x]));
+    A=cm(e1m,[(S[0]+q[0])/2,(S[1]+q[1])/2]);B=cm(e1,[(S[0]-q[0])/2,(S[1]-q[1])/2]);k2=k1;}
+  const kR=ksq(E-VR)[0],kL=Math.sqrt(E/C);return Math.min(1,kR/kL/(A[0]*A[0]+A[1]*A[1]));}
+function Tavg(c){const k0=k0f(c);let a=0,b=0;for(let i=-60;i<=60;i++){const k=k0+i/60*3/c.s;if(k<=0)continue;const w=Math.exp(-2*c.s*c.s*(k-k0)*(k-k0));a+=w*Tan(C*k*k,c.pt);b+=w;}return a/b;}
+function hue(h){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(1-0.75*Math.max(0,Math.min(k,4-k,1))));};return`rgb(${f(5)},${f(3)},${f(1)})`;}
+function draw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,xm=c.zm,X=x=>(x+xm)/(2*xm)*W,neg=c.pt!=='ho'&&c.pt!=='wl'&&c.pt!=='fr'&&c.V<0,base=neg?H*0.7:H-26,vs=(base-24)/(1.35*Math.max(Math.abs(c.pt==='fr'?0:c.V),c.E,0.12)),ps=(base-24)/(pm0*(c.pt==='fr'||c.pt==='ho'?1.9:3.8));cx.clearRect(0,0,W,H);
+  // potential
+  cx.fillStyle='rgba(95,245,240,.13)';cx.strokeStyle=CS;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,base);for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX)));cx.lineTo(px,Math.max(4,base-Math.min(Vr[j],9)*vs));}cx.lineTo(W,base);cx.closePath();cx.fill();cx.stroke();cx.lineWidth=1;
+  line(cx,0,base-c.E*vs,W,base-c.E*vs,'rgba(255,209,102,.8)',1,[6,4]);lab(cx,`E₀ = ${dec(c.E,3)} eV`,8,base-c.E*vs-5,'left',CG);
+  // probability density (phase-coloured columns or filled curve), optionally Re ψ
+  const sc=Math.sqrt(pm0);if(c.vw==='pc'){for(let px=0;px<W;px++){const x=-xm+2*xm*(px+0.5)/W,j=Math.round((x-XL)/DX);if(j<0||j>=N)continue;const p=re[j]*re[j]+im[j]*im[j];if(p<pm0*2e-4)continue;cx.fillStyle=hue((Math.atan2(im[j],re[j])*180/Math.PI+360)%360);cx.fillRect(px,base-p*ps,1.2,p*ps);}}
+  else{cx.fillStyle='rgba(255,92,138,.35)';cx.strokeStyle=CP;cx.beginPath();cx.moveTo(0,base);for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX)));cx.lineTo(px,base-(re[j]*re[j]+im[j]*im[j])*ps);}cx.lineTo(W,base);cx.closePath();cx.fill();cx.stroke();
+    cx.strokeStyle='rgba(255,255,255,.75)';cx.beginPath();for(let px=0;px<=W;px++){const x=-xm+2*xm*px/W,j=Math.max(0,Math.min(N-1,Math.round((x-XL)/DX))),y=base-(base-24)*0.28-re[j]/sc*(base-24)*0.25;px?cx.lineTo(px,y):cx.moveTo(px,y);}cx.stroke();}
+  line(cx,0,base,W,base,'rgba(191,227,218,.6)');for(let x=-xm+xm/5;x<xm-1e-9;x+=xm/5){line(cx,X(x),base,X(x),base+5,CD);lab(cx,dec(x,0),X(x),base+18,'center',CD,F11);}lab(cx,'x (nm)',W-8,base-6,'right');lab(cx,`t = ${dec(t,1)} fs`,W-8,18,'right');}
+function lower(c){const v=CV.c1;if(!v)return;const cx=v.x;if(c.pt==='st'||c.pt==='ba'||c.pt==='db'){const Em=0.8,{X,Y}=axes(v,0,Em,0,1.05,'E (eV)','T(E)'),k0=k0f(c);
+    cx.fillStyle='rgba(255,209,102,.3)';cx.beginPath();cx.moveTo(X(0),Y(0));for(let E=0.001;E<=Em;E+=0.002){const k=Math.sqrt(E/C);cx.lineTo(X(E),Y(0.95*Math.exp(-2*c.s*c.s*(k-k0)*(k-k0))));}cx.lineTo(X(Em),Y(0));cx.closePath();cx.fill();
+    cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let E=0.001;E<=Em;E+=0.001){const y=Y(Tan(E,c.pt));E<0.0015?cx.moveTo(X(E),y):cx.lineTo(X(E),y);}cx.stroke();cx.lineWidth=1;if(c.V>0&&c.V<Em){line(cx,X(c.V),12,X(c.V),v.H-30,'rgba(255,255,255,.4)',1,[4,4]);lab(cx,'V₀',X(c.V)+4,v.H-36,'left');}
+    cx.font=F12;const lw=Math.max(cx.measureText(T.l_t).width,cx.measureText(T.l_g).width);cx.fillStyle='rgba(7,63,58,.85)';cx.fillRect(v.W-26-lw,14,lw+12,34);lab(cx,T.l_t,v.W-20,26,'right',CS);lab(cx,T.l_g,v.W-20,42,'right',CG);}
+  else{const tm=Math.max(100,t),x0=x0f(c),vg=2*C*k0f(c)/HB;let lo=-100,hi=100;const{X,Y}=axes(v,0,tm,lo,hi,'t (fs)','nm');
+    for(const[i,col]of[[1,CS],[2,CP]]){cx.strokeStyle=col;cx.lineWidth=1.8;cx.beginPath();hist.forEach((h,k)=>{k?cx.lineTo(X(h[0]),Y(h[i])):cx.moveTo(X(h[0]),Y(h[i]));});cx.stroke();}cx.lineWidth=1;
+    cx.setLineDash([5,4]);cx.strokeStyle='rgba(255,255,255,.6)';if(c.pt==='fr'){cx.beginPath();for(let q=0;q<=tm;q+=tm/100){const y=Y(c.s*Math.sqrt(1+Math.pow(HB*q*2*C/(HB*HB)/(2*c.s*c.s),2)));q?cx.lineTo(X(q),y):cx.moveTo(X(q),y);}cx.stroke();}
+    if(c.pt==='ho'){const om=0.005/HB;cx.beginPath();for(let q=0;q<=tm;q+=tm/200){const y=Y(x0*Math.cos(om*q)+vg/om*Math.sin(om*q));q?cx.lineTo(X(q),y):cx.moveTo(X(q),y);}cx.stroke();}cx.setLineDash([]);
+    lab(cx,T.l_x,v.W-20,26,'right',CS);lab(cx,T.l_d,v.W-20,42,'right',CP);if(c.pt!=='wl')lab(cx,T.l_c,v.W-20,58,'right','#fff');}}
+function table(c){const m=meas(),k0=k0f(c),vg=2*C*k0/HB,R=[[T.tim,dec(t,1)+' fs'],[T.k0,dec(k0,3)+' nm⁻¹'],[T.lam,k0>0?dec(TAU/k0,2)+' nm':'∞'],[T.vg,dec(vg,3)+' nm/fs'],[T.mx,dec(m.mx,2)+' nm'],[T.dx,dec(m.dx,2)+' nm'],[T.de,dec(2*C*k0/(2*c.s)*1000,1)+' meV']];
+  if(c.pt==='st'||c.pt==='ba'||c.pt==='db'||c.pt==='wl'){R.push([T.pr,dec(m.R,4)],[T.ptm,dec(m.Tm,4)]);if(c.pt!=='st'&&c.pt!=='wl')R.push([T.pin,dec(m.pin,4)]);if(c.pt!=='wl')R.push([T.te0,sig(Tan(c.E,c.pt),3)],[T.tav,sig(Tavg(c),3)]);}
+  if(c.pt==='ho')R.push([T.per,dec(TAU*HB/0.005,0)+' fs'],[T.s0,dec(Math.sqrt(C/0.005),2)+' nm']);if(c.pt==='ba'&&c.V>c.E)R.push([T.kap,dec(Math.sqrt((c.V-c.E)/C),3)+' nm⁻¹']);
+  R.push([T.nrm,dec(m.n+absL+absR,4)]);$('tb').innerHTML=rows(R);return m;}
+function still(){const c=cfg();draw(c);lower(c);table(c);}
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';$('w_v').style.display=(c.pt==='st'||c.pt==='ba'||c.pt==='db')?'':'none';$('w_a').style.display=(c.pt==='ba'||c.pt==='db')?'':'none';$('w_w').style.display=c.pt==='db'?'':'none';
+  $('eev').textContent=dec(c.E,3)+' eV';$('sgv').textContent=dec(c.s,1)+' nm';$('vvv').textContent=dec(c.V,2)+' eV';$('aav').textContent=dec(c.a,1)+' nm';$('wwv').textContent=dec(c.w,1)+' nm';
+  if(id!=='sp'&&id!=='vw'&&id!=='zm')init(c);$('hi').innerHTML=T['h_'+c.pt];still();mail(`potential ${c.pt}, E0 = ${c.E} eV, sigma = ${c.s} nm, V0 = ${c.V} eV, a = ${c.a} nm, w = ${c.w} nm`);}
+['pt','ee','sg','vv','aa','ww','sp','vw','zm'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});$('rs').onclick=()=>{init(cfg());still();};
+wire();
+function loop(){const c=cfg();if(anim){stepn(c.sp);frame++;if(frame%3===0){const m=meas();hist.push([t,m.mx,m.dx]);if(hist.length>3000)hist.splice(0,2);}const lim=c.pt==='ho'?1e9:c.pt==='fr'?700:Math.max(350,95/Math.max(0.02,2*C*k0f(c)/HB)*2.6);if(t>lim)init(c);}draw(c);if(frame%4===0||!anim){lower(c);table(c);}requestAnimationFrame(loop);}
+window.redraw=still;window._demo=()=>{$('pt').value='ba';$('ee').value='0.2';$('vv').value='0.3';$('aa').value='1';$('sg').value='4';upd({target:{id:'pt'}});stepn(9800);still();anim=false;};
+window._t={cfg,init,stepn,meas,Tan,Tavg,C,HB,t:()=>t};
+upd({target:{id:'pt'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

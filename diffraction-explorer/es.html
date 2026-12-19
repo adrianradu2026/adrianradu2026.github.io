@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorador de difracción: Fresnel y Fraunhofer mediante la transformada de Fourier</title>
+<meta name="description" content="Aplicación interactiva de difracción: dibujas rendijas, orificios y redes en una pantalla y ves la figura de difracción calculada con la transformada de Fourier, desde la sombra del régimen de Fresnel hasta la figura de Fraunhofer, con el número de Fresnel y un cursor de medida.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/diffraction-explorer/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/diffraction-explorer/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/diffraction-explorer/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/diffraction-explorer/">
+<link rel="canonical" href="https://adrianradu.com/diffraction-explorer/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Explorador de difracción: Fresnel y Fraunhofer mediante la transformada de Fourier">
+<meta property="og:description" content="Aplicación interactiva de difracción: dibujas rendijas, orificios y redes en una pantalla y ves la figura de difracción calculada con la transformada de Fourier, desde la sombra del régimen de Fresnel hasta la figura de Fraunhofer, con el número de Fresnel y un cursor de medida.">
+<meta property="og:url" content="https://adrianradu.com/diffraction-explorer/es.html">
+<meta property="og:image" content="https://adrianradu.com/diffraction-explorer/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:2/1}#f1{aspect-ratio:16/6}#tb td:first-child{white-space:normal;color:var(--dim)}@media(max-width:600px){#f0{aspect-ratio:1/2}#f1{aspect-ratio:4/3}}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../apps/es.html#teaching">← Aplicaciones interactivas</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Explorador de difracción</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>La luz que atraviesa una abertura <span class="hl hw">no va solo en línea recta</span>. Justo detrás de la pantalla se ve su sombra, con <span class="hl hc">franjas</span> en los bordes. Lejos, la sombra desaparece y queda una figura que es la <span class="hl hb">transformada de Fourier</span> de la abertura. Aquí dibujas tú la pantalla y eliges la distancia.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Explorador de difracción — figura 1 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Explorador de difracción — figura 2 de 2: gráfico interactivo; los parámetros se eligen con los controles contiguos y los valores numéricos aparecen en la tabla"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Escenario 1. La rendija: cuanto más estrecha, más ancha la figura</h3><ol><li>Pantalla «rendija», anchura 200 µm, 550 nm, distancia 1 m.</li><li>Reduce la anchura a 100 µm y después auméntala a 400 µm. Mide con el cursor la posición del primer mínimo.</li></ol>
+<p><b>Qué observas:</b> el máximo central es dos veces más ancho que los laterales, y el primer mínimo está en x = λ·z/a. Reducir la rendija a la mitad duplica la anchura de la figura: los detalles pequeños de la pantalla dan estructuras grandes en la figura de difracción. La luz roja se dispersa más que la azul.</p>
+<h3>Escenario 2. De la sombra a la figura de Fraunhofer</h3><ol><li>Rendija de 400 µm. Empieza a 2 mm de distancia y aleja la pantalla de observación hasta 2 m.</li><li>Sigue en la tabla el número de Fresnel.</li></ol>
+<p><b>Qué observas:</b> cerca se ve la sombra geométrica de la rendija, con franjas en los bordes; el número de oscilaciones en el interior es del orden del número de Fresnel. Cuando N_F baja hacia 1, las franjas se funden en un solo máximo, y para N_F ≪ 1 la figura ya no cambia de forma: solo se ensancha en proporción a la distancia. Es el régimen de Fraunhofer.</p>
+<h3>Escenario 3. El orificio circular y la mancha de Poisson</h3><ol><li>Pantalla «orificio circular», diámetro 400 µm. Varía la distancia entre 15 mm y 100 mm y sigue la intensidad en el centro.</li><li>Elige «disco opaco», 400 µm, a 20–40 mm.</li></ol>
+<p><b>Qué observas:</b> en el eje del orificio, la intensidad pasa de cero (N_F par) a cuatro veces la intensidad incidente (N_F impar): zonas de Fresnel. En el centro de la sombra del disco opaco hay siempre una mancha brillante. Para un disco iluminado por una onda plana ilimitada, sería exactamente tan intensa como la luz incidente; en la aplicación la luz pasa solo por una ventana cuadrada de 2,56 mm, y el disco está dibujado sobre celdas de 10 µm, por lo que la razón mostrada oscila alrededor de 1 (entre 0,7 y 1 a 20–40 mm) y se aparta más a grandes distancias, donde también importa la difracción en los bordes de la ventana. Lejos, el orificio da el disco de Airy, con el primer anillo oscuro en 1,22·λ·z/D.</p>
+<h3>Escenario 4. Dos rendijas y la red</h3><ol><li>Pantalla «dos rendijas», anchura 100 µm, separación 300 µm, a 1 m. Cambia la separación entre rendijas.</li><li>Elige «red» con los mismos valores.</li></ol>
+<p><b>Qué observas:</b> las franjas tienen el paso λ·z/d y están moduladas por la figura de una sola rendija. La red tiene los máximos en los mismos sitios, pero mucho más estrechos, tanto más cuantas más rendijas haya: de ahí su poder de resolución.</p>
+<h3>Escenario 5. Dibuja tu propia pantalla</h3><ol><li>Pantalla «totalmente opaca», pincel en «abrir». Dibuja dos puntos, luego un anillo, una letra.</li><li>Elige una pantalla ya hecha y tápale una parte con el pincel en «tapar».</li></ol>
+<p><b>Qué observas:</b> a gran distancia, la figura es el cuadrado del módulo de la transformada de Fourier de la pantalla. Tiene siempre centro de simetría, aunque el dibujo no lo tenga. Dos puntos dan franjas perpendiculares a la línea que los une; una línea da una banda perpendicular a ella.</p></div>
+</div>
+<aside>
+<div><label for="ap">Pantalla</label><select id="ap"><option value="slit" selected>rendija</option><option value="dbl">dos rendijas</option><option value="circ">orificio circular</option><option value="rect">orificio cuadrado</option><option value="grat">red</option><option value="disc">disco opaco</option><option value="edge">borde recto</option><option value="blank">totalmente opaca (para dibujar)</option></select></div><div><label for="sz">Anchura o diámetro: <b id="szv"></b></label><input id="sz" type="range" min="20" max="800" step="20" value="200"></div><div><label for="sp">Separación entre rendijas (paso): <b id="spv"></b></label><input id="sp" type="range" min="60" max="820" step="20" value="400"></div><div><label for="lm">Longitud de onda: <b id="lmv"></b></label><input id="lm" type="range" min="400" max="700" step="10" value="550"></div><div><label for="zz">Distancia al plano de observación: <b id="zzv"></b></label><input id="zz" type="range" min="0" max="3.7" step="0.01" value="3"></div><div><label for="gm">Presentación de la intensidad</label><select id="gm"><option value="lin">lineal</option><option value="enh" selected>realzada (se ven los máximos débiles)</option></select></div><div><label for="zo">Aumento de la figura</label><select id="zo"><option value="auto" selected>automático</option><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option><option value="8">×8</option></select></div><div><label for="cu">Cursor: <b id="cuv"></b></label><input id="cu" type="range" min="-100" max="100" step="0.5" value="0"></div><div><label for="br">Pincel</label><select id="br"><option value="off" selected>desactivado</option><option value="open">abrir</option><option value="close">tapar</option></select></div><div><label for="bw">Diámetro del pincel: <b id="bwv"></b></label><input id="bw" type="range" min="20" max="300" step="10" value="60"></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>La difracción es la propagación de una onda después de haber sido limitada por un obstáculo. En la aproximación escalar paraxial, el campo en el plano de observación se obtiene del campo en el plano de la pantalla mediante la integral de Fresnel, que se calcula de forma eficiente con la transformada rápida de Fourier.</p>
+<details><summary>El número de Fresnel</summary><p>N_F = a²/(λ·z), con a la semianchura de la abertura, cuenta las zonas de Fresnel vistas desde el punto de observación. Para N_F ≫ 1 la figura se parece a la sombra geométrica, con franjas en los bordes; para N_F ≪ 1 hay difracción de Fraunhofer y la figura depende solo del ángulo.</p></details>
+<details><summary>El régimen de Fraunhofer</summary><p>Lejos, la amplitud es la transformada de Fourier de la transmisión de la pantalla, evaluada en las frecuencias espaciales x/(λ·z) e y/(λ·z). La rendija de anchura a da sinc², con mínimos en x = m·λ·z/a. Dos rendijas separadas d dan franjas de paso λ·z/d. El orificio circular de diámetro D da el disco de Airy, con el primer anillo oscuro en 1,22·λ·z/D. Una red de paso p da máximos en sen θ = m·λ/p.</p></details>
+<details><summary>El régimen de Fresnel</summary><p>Cerca de la pantalla cuenta también la fase cuadrática π·(x² + y²)/(λ·z). En el eje de un orificio circular la intensidad es 4·I₀·sen²(π·N_F/2): máxima para un número impar de zonas de Fresnel y nula para un número par. Detrás de un disco opaco, todas las zonas restantes contribuyen en fase sobre el eje y dan la mancha de Poisson (Arago), predicha como argumento contra la teoría ondulatoria y observada después.</p></details>
+<details><summary>Cómo se calcula</summary><p>La pantalla tiene 256 × 256 celdas de 10 µm. A distancias menores que N·Δx²/λ (unos 47 mm a 550 nm) se usa la función de transferencia del espacio libre: se transforma el campo, se multiplica por exp(−i·π·λ·z·(f_x² + f_y²)) y se transforma de vuelta; la zona mostrada es igual a la pantalla. A distancias mayores se calcula la integral de Fresnel con una sola transformada; la zona calculada crece en proporción a la distancia, λ·z/Δx, y el aumento automático muestra su cuarto central.</p></details>
+<p>Simplificaciones: onda plana monocromática en incidencia normal, teoría escalar paraxial, pantalla delgada; el cálculo es periódico, por lo que pueden aparecer artefactos en el borde de la zona mostrada.</p>
+<section class="extra">
+<h2>Más allá del simulador: cómo ganó la luz el derecho a ser onda</h2>
+<p>Lectura opcional: la historia de la difracción, desde un jesuita hasta una mancha brillante que debía refutar una teoría y acabó confirmándola, y lo que vino después.</p>
+<details><summary>Grimaldi, Newton y Young</summary>
+<p><b>El nombre del fenómeno.</b> El jesuita italiano Francesco Maria Grimaldi observó que las sombras de los objetos pequeños tienen bordes con franjas de colores y que la luz que pasa por una abertura pequeña se ensancha más de lo que permitiría la propagación rectilínea. Llamó al fenómeno «difracción», en un libro publicado póstumamente en 1665. Isaac Newton conocía estas observaciones, pero prefirió una teoría de «corpúsculos» de luz, y su autoridad mantuvo al margen la teoría ondulatoria de Huygens durante más de un siglo.</p>
+<p><b>El experimento de la doble rendija.</b> Thomas Young, médico inglés de intereses asombrosamente amplios (contribuyó también a descifrar los jeroglíficos), mostró en los primeros años del siglo XIX que la luz que pasa por dos aberturas próximas forma franjas brillantes y oscuras alternas: interferencia. A partir de la separación de las franjas calculó las longitudes de onda de los colores, menores de un micrómetro. Su trabajo fue recibido con hostilidad en Inglaterra, donde la autoridad de Newton era enorme.</p>
+</details>
+<details><summary>Fresnel y la mancha de Poisson</summary>
+<p><b>Un concurso de la Academia.</b> En 1818, la Academia Francesa de Ciencias convocó un premio para explicar la difracción. La comisión estaba dominada por partidarios de la teoría corpuscular, entre ellos Laplace, Biot y Poisson. Augustin-Jean Fresnel, ingeniero de caminos, presentó una memoria en la que calculaba las figuras de difracción sumando las contribuciones de las ondas secundarias emitidas desde cada punto de la abertura, con sus fases: el principio de Huygens–Fresnel, en el que se basa también el cálculo de la aplicación.</p>
+<p><b>Una objeción que se volvió en contra.</b> Siméon Denis Poisson dedujo de la teoría de Fresnel una consecuencia que le parecía absurda: en el centro de la sombra de un disco opaco debería aparecer una mancha brillante, porque todas las ondas que vienen del borde del disco llegan allí en fase. François Arago, miembro de la comisión, hizo el experimento y encontró la mancha. Fresnel ganó el premio. La ironía es que la mancha ya había sido observada un siglo antes, por Maraldi, pero nadie había comprendido su importancia. Hoy se llama mancha de Poisson o de Arago, y la aplicación la muestra en el régimen de Fresnel.</p>
+</details>
+<details><summary>Del límite de resolución a los cristales</summary>
+<p><b>Los límites de los instrumentos.</b> George Airy calculó en 1835 la figura de difracción de una abertura circular, el disco que lleva su nombre, y Lord Rayleigh formuló en 1879 el criterio para separar dos fuentes puntuales. Ernst Abbe, que trabajaba con Carl Zeiss en Jena, mostró en 1873 que la resolución del microscopio está limitada por la longitud de onda, no solo por la calidad de las lentes. Todos los instrumentos ópticos, desde el ojo hasta los telescopios espaciales, están limitados en última instancia por la difracción.</p>
+<p><b>La difracción por átomos.</b> En 1912, Max von Laue tuvo la idea de que la red regular de átomos de un cristal debería difractar los rayos X, si estos son ondas con una longitud de onda comparable a la distancia entre átomos. El experimento funcionó enseguida, y William Henry Bragg y su hijo William Lawrence Bragg convirtieron la difracción de rayos X en un método para determinar la estructura de los cristales. Con ella se descubrió, en 1953, la estructura del ADN. En 1927, Clinton Davisson y Lester Germer observaron la difracción de electrones en un cristal de níquel, lo que confirmó la hipótesis de De Broglie de que también las partículas son ondas.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Pausa", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: explorador de difracción", "ops": ["Instrucciones", "Ocultar"], "pa": "pantalla", "pb": "figura de difracción", "dist": "Distancia z", "ae": "Semianchura de la abertura, a", "nf": "Número de Fresnel, a²/(λ·z)", "reg": "Régimen", "rg": ["Fresnel (campo próximo)", "intermedio", "Fraunhofer (campo lejano)"], "met": "Método de cálculo", "mt": ["función de transferencia de Fresnel (dos FFT)", "integral de Fresnel con una sola FFT"], "win": "Anchura de la zona mostrada", "cx": "Posición del cursor, x", "ci": "Intensidad relativa en el cursor", "i0": "Intensidad en el centro / intensidad incidente", "h_view": "Izquierda (o arriba): la pantalla, de 2,56 mm de ancho, iluminada con una onda plana. Derecha: la intensidad en el plano de observación. Abajo: el perfil de intensidad sobre la línea horizontal central. La línea punteada es el cursor. Elige un pincel para dibujar en la pantalla.", "h_draw": "El pincel está activo: arrastra con el dedo o el ratón sobre la pantalla (panel izquierdo o superior) para abrir o tapar. La figura se recalcula al instante."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+const F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.closePath();cx.fill();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true;
+function wire(topics){$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+  $('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+function show(topics,cur){for(const k of topics)$('w_'+k).style.display=cur===k?'flex':'none';}
+
+// Diffraction explorer: a 256 × 256 screen (2.56 mm wide, 10 µm cells) that can be drawn on; the field behind it is computed with FFTs: Fresnel transfer function at short distance, single-FFT Fresnel integral (which becomes Fraunhofer) at long distance.
+const N=256,DX=10e-6,M=new Uint8Array(N*N);let I=new Float32Array(N*N),Imax=1,wout=N*DX,meth=0,aeff=NaN,pend=false;
+const cfg=()=>({ap:$('ap').value,sz:+$('sz').value,sp:+$('sp').value,lam:+$('lm').value,zz:+$('zz').value,gm:$('gm').value,zo:$('zo').value,cu:+$('cu').value,br:$('br').value,bw:+$('bw').value});
+function fft1(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t;}}
+  for(let len=2;len<=n;len<<=1){const an=(inv?TAU:-TAU)/len,wr=Math.cos(an),wi=Math.sin(an);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const a=i+k,b=a+len/2,xr=re[b]*cr-im[b]*ci,xi=re[b]*ci+im[b]*cr;re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}
+  if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n;}}
+function fft2(re,im,inv){for(let j=0;j<N;j++)fft1(re.subarray(j*N,(j+1)*N),im.subarray(j*N,(j+1)*N),inv);const r=new Float64Array(N),q=new Float64Array(N);for(let i=0;i<N;i++){for(let j=0;j<N;j++){r[j]=re[j*N+i];q[j]=im[j*N+i];}fft1(r,q,inv);for(let j=0;j<N;j++){re[j*N+i]=r[j];im[j*N+i]=q[j];}}}
+function gen(c){const h=c.sz/2,sp=Math.max(c.sp,c.sz+20);let ns=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i-N/2+0.5)*10,y=(j-N/2+0.5)*10,r=Math.hypot(x,y),ty=Math.abs(y)<500;let o=0;
+    if(c.ap==='slit')o=ty&&Math.abs(x)<h;else if(c.ap==='dbl')o=ty&&Math.abs(Math.abs(x)-sp/2)<h;else if(c.ap==='circ')o=r<h;else if(c.ap==='rect')o=Math.abs(x)<h&&Math.abs(y)<h;
+    else if(c.ap==='grat'){const m=Math.round(x/sp);o=ty&&Math.abs(x-m*sp)<h&&Math.abs(m)*sp+h<=1000;}else if(c.ap==='disc')o=r<1100&&r>h;else if(c.ap==='edge')o=x>0;M[j*N+i]=o?1:0;}
+  ns=2*Math.floor((1000-h)/sp)+1;aeff=c.ap==='slit'||c.ap==='circ'||c.ap==='rect'||c.ap==='disc'?h:c.ap==='dbl'?sp/2+h:c.ap==='grat'?(ns-1)/2*sp+h:NaN;}
+function bbox(){let a=N,b=-1;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(M[j*N+i]){if(i<a)a=i;if(i>b)b=i;}aeff=b<0?NaN:(b-a+1)*5;}
+function compute(c){const lam=c.lam*1e-9,z=1e-3*10**c.zz,re=new Float64Array(N*N),im=new Float64Array(N*N),zc=N*DX*DX/lam;
+  if(z<zc){for(let k=0;k<N*N;k++)re[k]=M[k];fft2(re,im,false);for(let j=0;j<N;j++){const fy=(j<N/2?j:j-N)/(N*DX);for(let i=0;i<N;i++){const fx=(i<N/2?i:i-N)/(N*DX),p=-Math.PI*lam*z*(fx*fx+fy*fy),cs=Math.cos(p),sn=Math.sin(p),k=j*N+i,a=re[k];re[k]=a*cs-im[k]*sn;im[k]=a*sn+im[k]*cs;}}fft2(re,im,true);for(let k=0;k<N*N;k++)I[k]=re[k]*re[k]+im[k]*im[k];wout=N*DX;meth=0;}
+  else{for(let j=0;j<N;j++){const y=(j-N/2)*DX;for(let i=0;i<N;i++){const k=j*N+i;if(!M[k])continue;const x=(i-N/2)*DX,p=Math.PI*(x*x+y*y)/(lam*z),s=((i+j)&1)?-1:1;re[k]=s*Math.cos(p);im[k]=s*Math.sin(p);}}fft2(re,im,false);const f=(DX*DX/(lam*z))**2;for(let k=0;k<N*N;k++)I[k]=(re[k]*re[k]+im[k]*im[k])*f;wout=lam*z/DX;meth=1;}
+  Imax=0;for(let k=0;k<N*N;k++)if(I[k]>Imax)Imax=I[k];}
+const wrgb=l=>{let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;return[r,g,b].map(q=>255*(0.12+0.88*q));};
+function panels(W,H){if(W>=H*1.2){const s=Math.min(W/2-6,H);return[{x:(W/2-s)/2,y:(H-s)/2,s},{x:W/2+(W/2-s)/2,y:(H-s)/2,s}];}const s=Math.min(W,H/2-6);return[{x:(W-s)/2,y:(H/2-s)/2,s},{x:(W-s)/2,y:H/2+(H/2-s)/2,s}];}
+const offA=document.createElement('canvas'),offB=document.createElement('canvas');offA.width=offA.height=offB.width=offB.height=N;
+const zo=c=>c.zo==='auto'?(meth?4:1):+c.zo,mm=x=>dec(x*1000,x<2e-3?3:x<0.02?2:1)+' mm';
+function draw(c){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,[A,B]=panels(W,H),col=wrgb(c.lam),g=c.gm==='enh'?0.4:1;cx.clearRect(0,0,W,H);
+  let ox=offA.getContext('2d'),im=ox.createImageData(N,N),d=im.data;for(let k=0;k<N*N;k++){const o=M[k];d[4*k]=o?col[0]:22;d[4*k+1]=o?col[1]:34;d[4*k+2]=o?col[2]:34;d[4*k+3]=255;}ox.putImageData(im,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(offA,A.x,A.y,A.s,A.s);
+  ox=offB.getContext('2d');im=ox.createImageData(N,N);d=im.data;for(let k=0;k<N*N;k++){const q=Imax>0?Math.pow(I[k]/Imax,g):0;d[4*k]=col[0]*q;d[4*k+1]=col[1]*q;d[4*k+2]=col[2]*q;d[4*k+3]=255;}ox.putImageData(im,0,0);const zf=zo(c);cx.imageSmoothingEnabled=true;cx.drawImage(offB,N/2-N/(2*zf),N/2-N/(2*zf),N/zf,N/zf,B.x,B.y,B.s,B.s);
+  for(const[P,t,w]of[[A,T.pa,N*DX],[B,T.pb,wout/zf]]){cx.strokeStyle='rgba(191,227,218,.5)';cx.strokeRect(P.x+0.5,P.y+0.5,P.s-1,P.s-1);cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(P.x+1,P.y+1,P.s-2,20);lab(cx,t+': '+mm(w),P.x+8,P.y+15,'left','#fff');}
+  const xc=B.x+B.s*(0.5+c.cu/200);line(cx,xc,B.y+22,xc,B.y+B.s,'rgba(255,255,255,.7)',1,[4,4]);line(cx,B.x,B.y+B.s/2,B.x+8,B.y+B.s/2,'#fff');line(cx,B.x+B.s-8,B.y+B.s/2,B.x+B.s,B.y+B.s/2,'#fff');}
+const ic=c=>Math.max(0,Math.min(N-1,Math.round(N/2+c.cu/100*N/(2*zo(c)))));
+function plot(c){const v=CV.c1;if(!v)return;const cx=v.x,zf=zo(c),hw=wout*500/zf,i0=N/2-N/(2*zf),{X,Y}=axes(v,-hw,hw,0,1.05,'x (mm)','I/Imax');cx.strokeStyle=CS;cx.lineWidth=1.6;cx.beginPath();for(let i=i0;i<=Math.min(N-1,N-i0);i++){const x=(i-N/2)/N*wout*1000,y=Imax>0?I[(N/2)*N+i]/Imax:0;i>i0?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();cx.lineWidth=1;
+  const i=ic(c),x=(i-N/2)/N*wout*1000;line(cx,X(x),Y(0),X(x),Y(1.05),'rgba(255,255,255,.7)',1,[4,4]);cx.fillStyle=CG;cx.beginPath();cx.arc(X(x),Y(Imax>0?I[(N/2)*N+i]/Imax:0),4,0,TAU);cx.fill();}
+function table(c){const lam=c.lam*1e-9,z=1e-3*10**c.zz,nf=aeff*aeff*1e-12/(lam*z),i=ic(c),x=(i-N/2)/N*wout;
+  $('tb').innerHTML=rows([[T.dist,z<1?dec(z*1000,z<0.01?2:1)+' mm':dec(z,2)+' m'],[T.ae,isNaN(aeff)?'–':dec(aeff,0)+' µm'],[T.nf,isNaN(nf)?'–':dec(nf,nf<0.1?4:nf<10?3:1)],[T.reg,isNaN(nf)?'–':nf>1?T.rg[0]:nf>0.1?T.rg[1]:T.rg[2]],[T.met,T.mt[meth]],[T.win,mm(wout/zo(c))],[T.cx,dec(x*1000,Math.abs(x)<0.02?3:2)+' mm'],[T.ci,Imax>0?dec(I[(N/2)*N+i]/Imax,4):'–'],[T.i0,dec(I[(N/2)*N+N/2],3)]]);}
+function still(){const c=cfg();draw(c);plot(c);table(c);}
+function upd(e){{const q=$('sp'),w=+$('sz').value+20;if(+q.value<w)q.value=w;}   // slits never overlap; the slider shows the separation actually used
+  const id=e&&e.target?e.target.id:'',c=cfg();$('szv').textContent=c.sz+' µm';$('spv').textContent=c.sp+' µm';$('lmv').textContent=c.lam+' nm';const z=10**c.zz;$('zzv').textContent=z<1000?dec(z,z<10?2:1)+' mm':dec(z/1000,2)+' m';$('cuv').textContent=dec(c.cu,1)+' %';$('bwv').textContent=c.bw+' µm';
+  if(['ap','sz','sp',''].includes(id))gen(c);$('c0').style.touchAction=c.br==='off'?'':'none';$('c0').style.cursor=c.br==='off'?'':'crosshair';if(!['cu','gm','br','bw','zo'].includes(id))compute(c);
+  $('hi').innerHTML=c.br==='off'?T.h_view:T.h_draw;still();mail(`screen ${c.ap}, size ${c.sz} um, spacing ${c.sp} um, lambda ${c.lam} nm, log10 z(mm) ${c.zz}, brush ${c.br}`);}
+['ap','sz','sp','lm','zz','gm','zo','cu','br','bw'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+// drawing on the screen with the pointer
+let down=false;function paint(ev){const c=cfg(),v=CV.c0;if(!v||c.br==='off')return;const r=$('c0').getBoundingClientRect(),[A]=panels(v.W,v.H),px=(ev.clientX-r.left)/r.width*v.W,py=(ev.clientY-r.top)/r.height*v.H,ci=(px-A.x)/A.s*N,cj=(py-A.y)/A.s*N,rb=c.bw/20;if(ci<-rb||cj<-rb||ci>N+rb||cj>N+rb)return;
+  for(let j=Math.max(0,Math.floor(cj-rb));j<=Math.min(N-1,Math.ceil(cj+rb));j++)for(let i=Math.max(0,Math.floor(ci-rb));i<=Math.min(N-1,Math.ceil(ci+rb));i++)if(Math.hypot(i+0.5-ci,j+0.5-cj)<=rb)M[j*N+i]=c.br==='open'?1:0;
+  if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;bbox();compute(cfg());still();});}}
+$('c0').addEventListener('pointerdown',ev=>{if(cfg().br==='off')return;down=true;$('c0').setPointerCapture(ev.pointerId);paint(ev);ev.preventDefault();});$('c0').addEventListener('pointermove',ev=>{if(down)paint(ev);});['pointerup','pointercancel'].forEach(k=>$('c0').addEventListener(k,()=>{down=false;}));
+wire();$('go').style.display='none';window.redraw=still;
+window._demo=()=>{$('ap').value='dbl';$('sz').value='100';$('sp').value='300';$('zz').value='3';upd({target:{id:''}});};
+window._t={I:()=>I,Imax:()=>Imax,wout:()=>wout,aeff:()=>aeff,M,N,meth:()=>meth,paintAt:(i,j,r,o)=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(Math.hypot(x-i,y-j)<=r)M[y*N+x]=o;bbox();compute(cfg());still();}};
+upd({target:{id:''}});
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

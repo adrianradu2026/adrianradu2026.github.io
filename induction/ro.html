@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inducția electromagnetică: Faraday, Lenz, generator, transformator</title>
+<meta name="description" content="Aplicație interactivă despre inducția electromagnetică: un magnet mișcat printr-o bobină, cu fluxul, tensiunea indusă și regula lui Lenz, o tijă care alunecă pe șine în câmp magnetic, generatorul cu bobină rotitoare și transformatorul cu diferite miezuri.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/induction/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/induction/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/induction/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/induction/">
+<link rel="canonical" href="https://adrianradu.com/induction/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inducția electromagnetică: Faraday, Lenz, generator, transformator">
+<meta property="og:description" content="Aplicație interactivă despre inducția electromagnetică: un magnet mișcat printr-o bobină, cu fluxul, tensiunea indusă și regula lui Lenz, o tijă care alunecă pe șine în câmp magnetic, generatorul cu bobină rotitoare și transformatorul cu diferite miezuri.">
+<meta property="og:url" content="https://adrianradu.com/induction/ro.html">
+<meta property="og:image" content="https://adrianradu.com/induction/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky)}
+.eq{margin:0;text-align:center;font-size:16px;line-height:1.7}.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px;--line:#4a6a9a;--sky:#ffd166}.extra h2{margin:2px 0 4px;font-size:18px;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}#c0{touch-action:none}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Inducția electromagnetică</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un flux magnetic care <span class="hl hw">se schimbă în timp</span> produce o tensiune electrică: aceasta este <span class="hl hc">legea lui Faraday</span>. Curentul indus se opune întotdeauna schimbării care l-a produs (<span class="hl hb">regula lui Lenz</span>). Pe aceste două idei se sprijină generatoarele, transformatoarele și frânele electromagnetice.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Inducția electromagnetică — figura 1 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Inducția electromagnetică — figura 2 din 2: grafic interactiv; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="ops" id="ops" hidden><h3>Scenariul 1. Legea lui Faraday</h3><ol><li>Tema „Magnet și bobină”, mișcare cu mâna. Trage magnetul încet spre bobină, apoi repede.</li><li>Ține magnetul nemișcat în mijlocul bobinei.</li><li>Alege „trecere cu viteză constantă” și dublează viteza; apoi dublează numărul de spire.</li></ol>
+<p><b>Ce observi:</b> tensiunea apare doar cât timp fluxul se schimbă; un magnet nemișcat, oricât de puternic ar fi fluxul lui, nu induce nimic. Tensiunea este proporțională cu viteza de variație a fluxului și cu numărul de spire. La trecerea prin bobină, tensiunea își schimbă semnul în mijloc, unde fluxul este maxim.</p>
+<h3>Scenariul 2. Regula lui Lenz</h3><ol><li>Circuit închis. Apropie polul N de bobină și urmărește polii care apar pe fețele bobinei și săgeata galbenă a forței.</li><li>Îndepărtează magnetul. Întoarce magnetul și repetă.</li><li>Deschide circuitul.</li></ol>
+<p><b>Ce observi:</b> curentul indus creează un câmp care se opune variației fluxului: bobina respinge magnetul care se apropie și îl atrage pe cel care se îndepărtează. Lucrul mecanic făcut împotriva acestei forțe este energia electrică disipată pe rezistor. Cu circuitul deschis există tensiune, dar nu există curent și nici forță.</p>
+<h3>Scenariul 3. Frâna electromagnetică</h3><ol><li>Tema „Tijă pe șine”, forță constantă de 20 mN, B = 0,5 T, R = 0,5 Ω, „Repornește din repaus”.</li><li>Repetă cu B = 1 T, apoi cu R = 2 Ω.</li></ol>
+<p><b>Ce observi:</b> tija accelerează până când forța magnetică de frânare, B²L²v/R, egalează forța aplicată; viteza-limită este FR/(B²L²). Un câmp mai puternic frânează mai tare; o rezistență mai mare, mai slab. La viteza-limită, toată puterea mecanică devine căldură în rezistor.</p>
+<h3>Scenariul 4. Generatorul</h3><ol><li>Tema „Generatorul”. Urmărește poziția bobinei când tensiunea este maximă și când este zero.</li><li>Dublează frecvența. Alege colectorul (curent continuu pulsatoriu).</li></ol>
+<p><b>Ce observi:</b> tensiunea este maximă când fluxul prin bobină este zero (planul bobinei paralel cu câmpul) și zero când fluxul este maxim. Amplitudinea NBAω crește cu turația. Colectorul inversează legăturile la fiecare jumătate de rotație și redresează tensiunea.</p>
+<h3>Scenariul 5. De ce are nevoie transformatorul de curent alternativ</h3><ol><li>Tema „Transformatorul”, miez de fier închis, sursă sinusoidală. Schimbă N₂ și compară u₂ cu valoarea ideală.</li><li>Alege sursa dreptunghiulară (tensiune continuă pornită și oprită).</li><li>Alege miezul deschis, apoi fără miez.</li></ol>
+<p><b>Ce observi:</b> cu miez închis, u₂/u₁ ≈ N₂/N₁. La tensiune continuă, secundarul dă doar impulsuri scurte la pornire și la oprire, cât timp curentul primar (deci fluxul) se schimbă. Fără miez, inductanța primarului este mică, cuplajul slab, iar tensiunea din secundar scade mult.</p></div>
+</div>
+<aside>
+<div><label for="tp">Tema</label><select id="tp"><option value="mg" selected>magnet și bobină</option><option value="rl">tijă pe șine</option><option value="ge">generatorul</option><option value="tr">transformatorul</option></select></div><div id="w_mg"><div class="row"><div><label for="mm">Mișcarea magnetului</label><select id="mm"><option value="d" selected>cu mâna (trage magnetul)</option><option value="o">oscilație</option><option value="f">trecere cu viteză constantă</option></select></div><div><label for="nn">Spire</label><select id="nn"><option value="100">100</option><option value="200">200</option><option value="500" selected>500</option><option value="1000">1000</option></select></div></div><div id="wsp"><div><label for="sp">Viteza (maximă): <b id="spv"></b></label><input id="sp" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div></div><label class="ck"><input type="checkbox" id="cl" checked><span>circuit închis (R = 10 Ω)</span></label><label class="ck"><input type="checkbox" id="pl"><span>magnet întors (polul S înainte)</span></label></div><div id="w_rl"><div><label for="rm">Regimul</label><select id="rm"><option value="v" selected>viteză impusă</option><option value="F">forță constantă</option></select></div><div><label for="bb">Inducția magnetică B: <b id="bbv"></b></label><input id="bb" type="range" min="0.1" max="1" step="0.05" value="0.5"></div><div id="wrv"><div><label for="rv">Viteza tijei: <b id="rvv"></b></label><input id="rv" type="range" min="-2" max="2" step="0.05" value="1"></div></div><div id="wrf"><div><label for="rf">Forța aplicată: <b id="rfv"></b></label><input id="rf" type="range" min="0" max="0.05" step="0.001" value="0.02"></div><button id="rs">Repornește din repaus</button></div><div><label for="rr">R</label><select id="rr"><option value="0.1">0,1 Ω</option><option value="0.5" selected>0,5 Ω</option><option value="2">2 Ω</option></select></div></div><div id="w_ge"><div><label for="gb">Inducția magnetică B: <b id="gbv"></b></label><input id="gb" type="range" min="0.1" max="1" step="0.05" value="0.5"></div><div><label for="gf">Frecvența de rotație: <b id="gfv"></b></label><input id="gf" type="range" min="1" max="60" step="1" value="50"></div><div class="row"><div><label for="gn">Spire</label><select id="gn"><option value="10">10</option><option value="50">50</option><option value="100" selected>100</option><option value="200">200</option><option value="500">500</option></select></div><div><label for="gt">Ieșirea</label><select id="gt"><option value="ac" selected>inele (alternativ)</option><option value="dc">colector (continuu)</option></select></div></div></div><div id="w_tr"><div><label for="n1">Spire în primar N₁: <b id="n1v"></b></label><input id="n1" type="range" min="100" max="1000" step="50" value="500"></div><div><label for="n2">Spire în secundar N₂: <b id="n2v"></b></label><input id="n2" type="range" min="50" max="2000" step="50" value="1000"></div><div class="row"><div><label for="co">Miezul</label><select id="co"><option value="fe" selected>fier, închis</option><option value="op">fier, deschis</option><option value="ai">fără miez</option></select></div><div><label for="sr">Sursa (10 V)</label><select id="sr"><option value="s" selected>sinusoidală, 50 Hz</option><option value="q">dreptunghiulară 0–10 V</option></select></div></div></div><p class="cap" id="hi"></p><div class="row"><button id="go"></button><button id="opb"></button></div><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Legea lui Faraday: tensiunea electromotoare indusă într-un circuit este egală cu viteza de variație a fluxului magnetic prin el, cu semn schimbat, ε = −N dΦ/dt, unde Φ = ∫B·dA este fluxul printr-o spiră. Semnul minus exprimă regula lui Lenz: curentul indus creează un câmp care se opune variației fluxului. Altfel energia nu s-ar conserva.</p>
+<details><summary>Magnetul și bobina</summary><p>Magnetul este tratat ca un dipol aflat pe axa unei bobine scurte de rază a = 3 cm; fluxul printr-o spiră este Φ = Φ₀/(1 + z²/a²)<sup>3/2</sup>, cu z distanța dintre magnet și centrul bobinei. Tensiunea ε = −N (dΦ/dz)·v este zero când magnetul stă pe loc și când trece prin centrul bobinei, unde fluxul este maxim. Dacă circuitul este închis pe un rezistor, curentul I = ε/R face din bobină un electromagnet care respinge magnetul ce se apropie și îl atrage pe cel care se îndepărtează; forța este F = −ε²/(Rv), astfel încât puterea mecanică cheltuită, −F·v = |F|·|v| (cu v mărime algebrică), este egală cu puterea disipată ε²/R.</p></details>
+<details><summary>Tija pe șine</summary><p>Când tija de lungime L se mișcă cu viteza v, aria circuitului crește cu Lv pe secundă, deci ε = BLv; același rezultat se obține din forța Lorentz asupra sarcinilor din tijă. Curentul I = BLv/R trece prin tijă, iar câmpul acționează asupra ei cu forța BIL = B²L²v/R, opusă mișcării. Sub o forță constantă F, viteza tinde exponențial spre FR/(B²L²), cu constanta de timp mR/(B²L²). Pe acest principiu funcționează frânele cu curenți turbionari.</p></details>
+<details><summary>Generatorul</summary><p>O bobină cu N spire de arie A, rotită cu viteza unghiulară ω într-un câmp uniform B, are fluxul NBA cos ωt și tensiunea indusă ε = NBAω sin ωt, defazată cu un sfert de perioadă față de flux. Cu inele colectoare se obține tensiune alternativă; cu un colector din două jumătăți, legăturile se inversează la fiecare trecere prin zero și tensiunea are mereu același semn.</p></details>
+<details><summary>Transformatorul</summary><p>Curentul din primar creează în miez un flux care trece și prin secundar. Dacă întreg fluxul este comun, tensiunile pe spiră sunt egale și u₂/u₁ = N₂/N₁. Simularea integrează circuitul primarului, u₁ = r₁i₁ + L₁ di₁/dt, cu L₁ proporțional cu N₁² și mult mai mare pentru miezul de fier închis, și calculează tensiunea din secundarul în gol, u₂ = k (N₂/N₁) L₁ di₁/dt, unde k este factorul de cuplaj. Tensiunea din secundar există doar cât timp curentul primar se schimbă: de aceea un transformator nu transmite o tensiune continuă. Fără miez, la 50 Hz, reactanța ωL₁ este mică față de rezistența înfășurării, curentul este limitat de rezistență, iar raportul tensiunilor scade mult sub N₂/N₁.</p></details>
+<p>Simplificări: magnetul este un dipol punctiform, iar bobina este scurtă; inductanța proprie a bobinei și a circuitului cu șine este neglijată; miezul transformatorului este liniar (fără saturație și histerezis), iar secundarul este în gol.</p>
+<section class="extra">
+<h2>Dincolo de simulator: oamenii inducției electromagnetice</h2>
+<p>Lectură facultativă: cine a descoperit inducția, cum a devenit ea baza rețelei electrice și o anecdotă celebră care probabil nu s-a întâmplat.</p>
+<details><summary>Faraday, ucenicul legător de cărți</summary>
+<p><b>Un drum neobișnuit.</b> Michael Faraday (1791–1867) s-a născut într-o familie săracă din Londra și a avut doar câțiva ani de școală elementară. La 14 ani a devenit ucenic la un legător de cărți și a citit cărțile pe care le lega. În 1812 a asistat la prelegerile lui Humphry Davy la Royal Institution, le-a transcris cu grijă într-un volum legat de el și i l-a trimis lui Davy. Câteva luni mai târziu a devenit asistentul lui. A rămas toată viața la Royal Institution, unde a ajuns director, și a refuzat titlul de cavaler.</p>
+<p><b>29 august 1831.</b> După ce Ørsted arătase în 1820 că un curent produce un câmp magnetic, mulți căutaseră efectul invers: un magnet care să producă un curent. Faraday a înfășurat două bobine pe un inel de fier și a observat că acul galvanometrului legat la a doua bobină se mișca doar în momentele în care curentul din prima era pornit sau oprit. Efectul nu venea din câmp, ci din variația lui. În lunile următoare a obținut curent mișcând un magnet într-o bobină și a construit primul generator, un disc de cupru rotit între polii unui magnet. Faraday nu știa matematică avansată; a descris fenomenele prin „linii de forță”, imagine pe care Maxwell a transformat-o apoi în ecuații.</p>
+</details>
+<details><summary>Henry, Lenz și ceilalți</summary>
+<p><b>Joseph Henry.</b> Profesorul american Joseph Henry a observat inducția aproape în același timp cu Faraday, poate chiar înainte, dar a publicat mai târziu. A descoperit autoinducția, iar unitatea de inductanță, henry, îi poartă numele. A construit electromagneți puternici și un releu care a ajutat la dezvoltarea telegrafului.</p>
+<p><b>Heinrich Lenz.</b> Fizicianul Emil (Heinrich) Lenz, născut la Tartu și profesor la Sankt Petersburg, a formulat în 1834 regula care îi poartă numele: curentul indus are un sens astfel încât efectele lui se opun cauzei care l-a produs. Regula este, de fapt, o consecință a conservării energiei, după cum arată și aplicația: dacă curentul indus ar ajuta mișcarea magnetului, am obține energie din nimic.</p>
+</details>
+<details><summary>Transformatorul și „războiul curenților”</summary>
+<p><b>De ce curent alternativ.</b> Pentru a transporta energie electrică la distanță cu pierderi mici, este nevoie de tensiuni înalte, iar pentru a o folosi în case, de tensiuni joase. Transformatorul, care funcționează numai în curent alternativ, face exact această conversie. Primele transformatoare practice au apărut în anii 1880: Gaulard și Gibbs (1882), apoi inginerii maghiari Zipernowsky, Bláthy și Déri, la uzinele Ganz din Budapesta (1885), au realizat transformatorul cu miez închis, folosit și astăzi.</p>
+<p><b>Edison contra Westinghouse.</b> La sfârșitul anilor 1880, sistemul de curent continuu al lui Thomas Edison a concurat cu cel de curent alternativ susținut de George Westinghouse, care cumpărase brevetele lui Nikola Tesla pentru motorul cu câmp învârtitor. Edison a dus o campanie publică despre pericolele curentului alternativ, inclusiv demonstrații cu animale electrocutate. Curentul alternativ a câștigat: centrala de la Cascada Niagara, pusă în funcțiune în 1895–1896, a transmis energie la Buffalo, la circa 40 km. Astăzi, curentul continuu revine pentru distanțe foarte mari și pentru cabluri submarine, unde liniile de înaltă tensiune în curent continuu au pierderi mai mici, iar conversia se face cu electronică de putere.</p>
+<p><b>„Într-o zi o veți putea taxa.”</b> Se povestește că, întrebat de un ministru, probabil Gladstone, la ce folosește electricitatea, Faraday ar fi răspuns că într-o zi guvernul o va putea taxa. Anecdota apare în multe cărți, dar istoricii nu i-au găsit nicio sursă contemporană; ea a apărut abia la decenii după moartea lui Faraday. Ca multe citate celebre, este probabil inventată, dar spune ceva adevărat: aplicațiile unei descoperiri fundamentale sunt greu de prevăzut.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Pauză", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: inducția electromagnetică", "ops": ["Instrucțiuni", "Ascunde"], "open": "circuit deschis", "rep": "bobina respinge magnetul", "att": "bobina atrage magnetul", "fla": "fluxul NΦ (scară arbitrară)", "zz": "Poziția magnetului", "vv": "Viteza magnetului", "flx": "Fluxul total NΦ", "pw": "Puterea disipată", "frc": "Forța asupra magnetului", "bin": "× câmp B, intră în pagină", "fmag": "→ forța magnetică", "fext": "→ forța exterioară", "fbr": "Forța magnetică BIL", "pel": "Puterea electrică I²R", "pme": "Puterea mecanică Fv", "vlim": "Viteza-limită FR/(B²L²)", "tau": "Constanta de timp mR/(B²L²)", "slow": "rotația este arătată încetinit", "turns": "rotații", "fls": "fluxul (scară arbitrară)", "fmax": "Fluxul maxim NBA (A = 20 cm²)", "emax": "Tensiunea maximă NBAω", "erms": "Tensiunea efectivă", "emean": "Valoarea medie", "per": "Perioada", "c_fe": "miez de fier închis", "c_op": "miez de fier deschis", "c_ai": "fără miez (bobine în aer)", "kk": "Factorul de cuplaj k", "uid": "u₂ ideal = 10 V · N₂/N₁", "um": "u₂ maxim", "im": "i₁ maxim", "h_mg": "Trage magnetul cu mouse-ul (sau cu degetul) de-a lungul axei bobinei. Săgeata albă este viteza, cea galbenă forța cu care bobina acționează asupra magnetului.", "h_rl": "O tijă metalică de 0,2 m și 100 g alunecă fără frecare pe două șine legate printr-un rezistor, într-un câmp magnetic perpendicular pe planul șinelor.", "h_ge": "O bobină se rotește între polii unui magnet; n este normala la planul bobinei. Cercurile arată sensul curentului în cele două laturi ale bobinei.", "h_tr": "Primarul este alimentat de sursă; secundarul este în gol, legat la un osciloscop. Linia verticală de pe grafic arată momentul curent."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Electromagnetic induction: magnet moving through a coil (dipole flux on the axis), rod on rails, rotating-coil generator, transformer (primary RL circuit integrated in time).
+const F12='12px "Hanken Grotesk",sans-serif',FB='600 15px "Hanken Grotesk",sans-serif',CS='#5ff5f0',CP='#ff5c8a',CG='#ffd166',CN='#8be36b',CD='#bfe3da';
+function lab(cx,t,x,y,al,c,f){cx.fillStyle=c||CD;cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+function line(cx,x0,y0,x1,y1,c,w,d){cx.strokeStyle=c;cx.lineWidth=w||1;cx.setLineDash(d||[]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function arrow(cx,x0,y0,x1,y1,c,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<3)return;line(cx,x0,y0,x1,y1,c,w||2);cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-9*Math.cos(a-0.4),y1-9*Math.sin(a-0.4));cx.lineTo(x1-9*Math.cos(a+0.4),y1-9*Math.sin(a+0.4));cx.fill();}
+function io(cx,x,y,out,c){cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,7,0,TAU);cx.stroke();if(out){cx.beginPath();cx.arc(x,y,2.5,0,TAU);cx.fill();}else{cx.beginPath();cx.moveTo(x-4,y-4);cx.lineTo(x+4,y+4);cx.moveTo(x+4,y-4);cx.lineTo(x-4,y+4);cx.stroke();}cx.lineWidth=1;}
+const cfg=()=>({tp:$('tp').value,mm:$('mm').value,nn:+$('nn').value,pol:$('pl').checked?-1:1,cl:$('cl').checked,sp:+$('sp').value,rm:$('rm').value,bb:+$('bb').value,rv:+$('rv').value,rf:+$('rf').value,rr:+$('rr').value,
+  gb:+$('gb').value,gn:+$('gn').value,gf:+$('gf').value,gt:$('gt').value,n1:+$('n1').value,n2:+$('n2').value,co:$('co').value,sr:$('sr').value});
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+let anim=true,tm=0,HI=[];
+function traces(v,ya,yl,ka,kb,norm){if(!v)return;const cx=v.x,t1=Math.max(8,tm),t0=t1-8;let m=ya;for(const h of HI)m=Math.max(m,Math.abs(h.a),norm?0:Math.abs(h.b));let mb=1e-12;if(norm)for(const h of HI)mb=Math.max(mb,Math.abs(h.b));
+  const{X,Y}=axes(v,t0,t1,-m*1.1,m*1.1,'t (s)',yl);for(const[k,col,sc,d]of[['b',CS,norm?m/mb:1,norm?[5,4]:[]],['a',CP,1,[]]]){cx.strokeStyle=col;cx.lineWidth=1.6;cx.setLineDash(d);cx.beginPath();let f=1;for(const h of HI){if(h.t<t0)continue;f?cx.moveTo(X(h.t),Y(h[k]*sc)):cx.lineTo(X(h.t),Y(h[k]*sc));f=0;}cx.stroke();}cx.setLineDash([]);cx.lineWidth=1;
+  lab(cx,ka,v.W-18,18,'right',CP);lab(cx,kb,v.W-18,34,'right',CS);}
+// ---------- magnet and coil: flux of a dipole through a turn of radius a, Φ = Φ0/(1 + z²/a²)^(3/2) ----------
+const AC=0.03,PH0=2e-4,RC=10;let z=-0.12,zt=-0.12,MG={e:0,I:0,F:0,v:0,ph:0};
+function mstep(dt){const c=cfg();let zn,v;if(c.mm==='d'){zn=z+(zt-z)*Math.min(1,dt*10);v=dt?(zn-z)/dt:0;}else if(c.mm==='o'){zn=0.09*Math.sin(c.sp/0.09*tm);v=c.sp*Math.cos(c.sp/0.09*tm);}else{zn=-0.16+((c.sp*tm)%0.32);v=c.sp;}
+  z=zn;const q=1+z*z/(AC*AC),ph=c.pol*PH0/Math.pow(q,1.5),dp=-3*c.pol*PH0*z/(AC*AC)/Math.pow(q,2.5),e=-c.nn*dp*v,I=c.cl?e/RC:0;MG={e,I,v,ph,F:c.cl&&Math.abs(v)>1e-4?-e*e/(RC*v):0};if(dt)HI.push({t:tm,a:e,b:c.nn*ph});}
+function magnet(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),s=W/0.4,x0=W/2,y0=H*0.5,hc=AC*s,wc=0.035*s;cx.clearRect(0,0,W,H);line(cx,0,y0,W,y0,'rgba(191,227,218,.15)',1,[4,4]);
+  cx.strokeStyle='#d9a441';cx.lineWidth=2;for(let i=0;i<=8;i++){const x=x0-wc/2+wc*i/8;cx.beginPath();cx.ellipse(x,y0,hc*0.18,hc,0,0,TAU);cx.stroke();}cx.lineWidth=1;lab(cx,`N = ${c.nn}`,x0,y0+hc+34);
+  const I=MG.I,al=Math.min(1,Math.abs(I)/0.02);if(al>0.03){cx.globalAlpha=al;io(cx,x0,y0-hc-12,I>0,CG);io(cx,x0,y0+hc+12,I<0,CG);lab(cx,I>0?'S':'N',x0-wc/2-16,y0-hc*0.5,'center',I>0?CS:CP,FB);lab(cx,I>0?'N':'S',x0+wc/2+16,y0-hc*0.5,'center',I>0?CP:CS,FB);cx.globalAlpha=1;}
+  const xm=x0+z*s,lm=0.05*s,hm=0.018*s;for(const[sg,t]of[[-1,c.pol>0?'S':'N'],[1,c.pol>0?'N':'S']]){cx.fillStyle=t==='N'?CP:CS;cx.fillRect(sg<0?xm-lm/2:xm,y0-hm/2,lm/2,hm);lab(cx,t,xm+sg*lm/4,y0+5,'center','#073f3a',FB);}
+  if(MG.F)arrow(cx,xm,y0-hm,xm+Math.sign(MG.F)*Math.min(90,20+Math.abs(MG.F)*4000),y0-hm,CG,3);arrow(cx,xm,y0+hm*1.2,xm+Math.max(-90,Math.min(90,MG.v*80)),y0+hm*1.2,CD,2);
+  lab(cx,`ε = ${dec(MG.e,3)} V`,10,18,'left',CP);lab(cx,c.cl?`I = ${dec(MG.I*1000,1)} mA`:T.open,10,36,'left',CG);lab(cx,c.cl?Math.abs(MG.I)<1e-4?'':MG.F*MG.v<0&&Math.abs(z)>0?(Math.sign(-z)===Math.sign(MG.v)?T.rep:T.att):'':'',W-10,18,'right',CG);}
+const mpos=e=>{const v=CV.c0,r=$('c0').getBoundingClientRect();return((e.clientX-r.left)*v.W/r.width-v.W/2)/(v.W/0.4);};let dr=false;
+$('c0').onpointerdown=e=>{const c=cfg();if(c.tp!=='mg'||c.mm!=='d')return;dr=true;zt=Math.max(-0.18,Math.min(0.18,mpos(e)));$('c0').setPointerCapture(e.pointerId);};$('c0').onpointermove=e=>{if(dr)zt=Math.max(-0.18,Math.min(0.18,mpos(e)));};$('c0').onpointerup=$('c0').onpointercancel=()=>{dr=false;};
+function tabM(){const c=cfg();return rows([[T.zz,dec(z*100,1)+' cm'],[T.vv,dec(MG.v,2)+' m/s'],[T.flx,sig(c.nn*MG.ph*1000,3)+' mWb'],['ε = −N dΦ/dt',dec(MG.e,3)+' V'],['I = ε/R (R = 10 Ω)',c.cl?dec(MG.I*1000,1)+' mA':'—'],[T.pw,c.cl?sig(MG.e*MG.I*1000,3)+' mW':'—'],[T.frc,c.cl?sig(MG.F*1000,3)+' mN':'—']]);}
+// ---------- rod on rails: ε = BLv, braking force B²L²v/R ----------
+const LR=0.2,MR=0.1;let xr=0.2,vr=1,RL={};
+function rstep(dt){const c=cfg(),k=c.bb*c.bb*LR*LR/c.rr;if(c.rm==='v')vr=c.rv;else vr+=(c.rf-k*vr)/MR*dt;xr=((xr+vr*dt*0.25)%1+1)%1;const e=c.bb*LR*vr,I=e/c.rr;RL={e,I,Fm:c.bb*I*LR,k};if(dt)HI.push({t:tm,a:vr,b:I});}
+function rails(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),xa=W*0.12,xb=W*0.96,ya=H*0.24,yb=H*0.78,xx=xa+W*0.06+xr*(xb-xa-W*0.08);cx.clearRect(0,0,W,H);
+  for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=xa+W*0.05+i*(xb-xa-W*0.06)/8,y=ya+(j+0.5)*(yb-ya)/4;cx.strokeStyle=`rgba(95,245,240,${0.15+0.45*c.bb})`;cx.beginPath();cx.moveTo(x-4,y-4);cx.lineTo(x+4,y+4);cx.moveTo(x+4,y-4);cx.lineTo(x-4,y+4);cx.stroke();}
+  line(cx,xa,ya,xb,ya,CD,3);line(cx,xa,yb,xb,yb,CD,3);line(cx,xa,ya,xa,H*0.42,CD,2);line(cx,xa,H*0.6,xa,yb,CD,2);cx.strokeStyle=CG;cx.lineWidth=2;cx.strokeRect(xa-8,H*0.42,16,H*0.18);cx.lineWidth=1;lab(cx,'R',xa-18,H*0.52,'right',CG);
+  line(cx,xx,ya-10,xx,yb+10,'#d9a441',6);const I=RL.I,ym=(ya+yb)/2;if(Math.abs(I)>1e-3){const d=I>0?-1:1,al=Math.min(60,15+Math.abs(I)*60);arrow(cx,xx+14,ym-d*al/2,xx+14,ym+d*al/2,CG,2.5);lab(cx,'I',xx+28,ym+4,'left',CG);arrow(cx,xa+22,ym+d*al/2,xa+22,ym-d*al/2,CG,2.5);}
+  if(Math.abs(RL.Fm)>1e-5)arrow(cx,xx,ya-22,xx-Math.sign(RL.Fm)*Math.min(110,15+Math.abs(RL.Fm)*2500),ya-22,CP,3);const Fe=c.rm==='v'?RL.Fm:c.rf;if(Math.abs(Fe)>1e-5)arrow(cx,xx,yb+24,xx+Math.sign(Fe)*Math.min(110,15+Math.abs(Fe)*2500),yb+24,CN,3);
+  lab(cx,T.bin,W-10,18,'right',CS);lab(cx,T.fmag,10,18,'left',CP);lab(cx,T.fext,10,H-8,'left',CN);}
+function tabR(){const c=cfg();return rows([['v',dec(vr,3)+' m/s'],['ε = BLv (L = 0,2 m)'.replace(',',T.dec),sig(RL.e*1000,3)+' mV'],['I = ε/R',sig(RL.I*1000,3)+' mA'],[T.fbr,sig(RL.Fm*1000,3)+' mN'],[T.pel,sig(RL.I*RL.I*c.rr*1000,3)+' mW'],[T.pme,sig(RL.Fm*vr*1000,3)+' mW'],[T.vlim,c.rm==='F'?dec(c.rf/RL.k,2)+' m/s':'—'],[T.tau,dec(MR/RL.k,2)+' s']]);}
+// ---------- generator: coil of N turns and area A rotating in a uniform field ----------
+const AG=0.002;let th=0;
+function gen(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),x0=W/2,y0=H/2,r=H*0.28,s=Math.sin(th),co=Math.cos(th);cx.clearRect(0,0,W,H);
+  cx.fillStyle=CP;cx.fillRect(W*0.1,H*0.18,W*0.12,H*0.64);cx.fillStyle=CS;cx.fillRect(W*0.78,H*0.18,W*0.12,H*0.64);lab(cx,'N',W*0.16,y0+6,'center','#073f3a','600 22px "Hanken Grotesk",sans-serif');lab(cx,'S',W*0.84,y0+6,'center','#073f3a','600 22px "Hanken Grotesk",sans-serif');
+  for(let j=-2;j<=2;j++)arrow(cx,W*0.24,y0+j*H*0.13,W*0.76,y0+j*H*0.13,`rgba(95,245,240,${0.12+0.4*c.gb})`,1);
+  const px=-s*r,py=-co*r;line(cx,x0-px,y0+py,x0+px,y0-py,'#d9a441',5);const e=Math.sin(th),al=Math.abs(e);cx.globalAlpha=0.25+0.75*al;io(cx,x0+px,y0-py,e>0,CG);io(cx,x0-px,y0+py,e<0,CG);cx.globalAlpha=1;
+  arrow(cx,x0,y0,x0+co*r*0.7,y0-s*r*0.7,CN,2);lab(cx,'n',x0+co*r*0.8,y0-s*r*0.8,'center',CN);cx.fillStyle=CD;cx.beginPath();cx.arc(x0,y0,3,0,TAU);cx.fill();
+  const E0=c.gn*c.gb*AG*TAU*c.gf,ev=c.gt==='dc'?Math.abs(e)*E0:e*E0;lab(cx,`ε = ${dec(ev,2)} V`,10,18,'left',CP);lab(cx,T.slow,W-10,18,'right');}
+function plotG(){const v=CV.c1,c=cfg(),E0=c.gn*c.gb*AG*TAU*c.gf,{X,Y}=axes(v,0,2,-E0*1.15,E0*1.15,T.turns,'ε (V)'),cx=v.x,f=u=>c.gt==='dc'?Math.abs(Math.sin(TAU*u)):Math.sin(TAU*u);
+  cx.strokeStyle=CS;cx.setLineDash([5,4]);cx.lineWidth=1.5;cx.beginPath();for(let i=0;i<=200;i++){const u=i/100;i?cx.lineTo(X(u),Y(E0*Math.cos(TAU*u))):cx.moveTo(X(u),Y(E0));}cx.stroke();cx.setLineDash([]);cx.strokeStyle=CP;cx.lineWidth=1.8;cx.beginPath();for(let i=0;i<=400;i++){const u=i/200;i?cx.lineTo(X(u),Y(E0*f(u))):cx.moveTo(X(u),Y(0));}cx.stroke();cx.lineWidth=1;
+  const u=(th/TAU)%2;cx.fillStyle=CG;cx.beginPath();cx.arc(X(u),Y(E0*f(u)),5,0,TAU);cx.fill();lab(cx,'ε',v.W-18,18,'right',CP);lab(cx,T.fls,v.W-18,34,'right',CS);}
+function tabG(){const c=cfg(),w=TAU*c.gf,E0=c.gn*c.gb*AG*w;return rows([['ω = 2πf',dec(w,1)+' rad/s'],[T.fmax,sig(c.gn*c.gb*AG*1000,3)+' mWb'],[T.emax,dec(E0,2)+' V'],[T.erms,dec(E0/Math.SQRT2,2)+' V'],[T.emean,c.gt==='dc'?dec(2*E0/Math.PI,2)+' V':'0'],[T.per,dec(1000/c.gf,1)+' ms']]);}
+// ---------- transformer: primary u1 = r1·i1 + L1·di1/dt (implicit Euler), open secondary u2 = k·(N2/N1)·L1·di1/dt; the switched DC source uses a 10 times longer window ----------
+let TR=null,tc=0;
+function trsim(){const c=cfg(),LC={fe:2e-6,op:2e-7,ai:2e-8}[c.co],K={fe:0.99,op:0.6,ai:0.15}[c.co],L1=LC*c.n1*c.n1,r1=2+0.01*c.n1,P=c.sr==='s'?0.04:0.4,dt=P/2000,n=2000;let i=0,m2=0,mi=0;const U=[],I=[],V=[];
+  for(let w=0;w<8;w++)for(let s=0;s<n;s++){const t=s*dt,u=c.sr==='s'?10*Math.sin(TAU*50*t):t<P/2?10:0,ni=(i+u*dt/L1)/(1+r1*dt/L1),u2=K*c.n2/c.n1*L1*(ni-i)/dt;i=ni;if(w===7){m2=Math.max(m2,Math.abs(u2));mi=Math.max(mi,Math.abs(i));if(s%5===0){U.push(u);I.push(i);V.push(u2);}}}
+  TR={U,I,V,L1,r1,K,m2,mi,P:P*1000};}
+function trafo(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),x0=W*0.3,x1=W*0.7,y0=H*0.2,y1=H*0.8,t=H*0.09;cx.clearRect(0,0,W,H);cx.strokeStyle=c.co==='ai'?'rgba(191,227,218,.25)':'#7d8f8a';cx.lineWidth=c.co==='ai'?1:t;cx.setLineDash(c.co==='ai'?[5,5]:[]);
+  cx.beginPath();if(c.co==='op'){cx.moveTo(x1,y0);cx.lineTo(x0,y0);cx.lineTo(x0,y1);cx.lineTo(x1,y1);cx.moveTo(x1,y0+H*0.12);cx.lineTo(x1,y1-H*0.12);}else cx.rect(x0,y0,x1-x0,y1-y0);cx.stroke();cx.setLineDash([]);cx.lineWidth=1;
+  for(const[x,n,col,nm]of[[x0,c.n1,CD,'N₁'],[x1,c.n2,CP,'N₂']]){const k=Math.max(3,Math.min(22,Math.round(n/50)));cx.strokeStyle=col;cx.lineWidth=2;for(let j=0;j<k;j++){const y=H*0.5+(j-(k-1)/2)*Math.min(9,H*0.42/k);cx.beginPath();cx.ellipse(x,y,t*0.85,3,0,0,TAU);cx.stroke();}cx.lineWidth=1;lab(cx,`${nm} = ${n}`,x+(x===x0?-t-12:t+12),H*0.5+4,x===x0?'right':'left',col);}
+  const j=Math.floor(tc)%TR.U.length;lab(cx,`u₁ = ${dec(TR.U[j],1)} V`,10,18,'left',CD);lab(cx,`i₁ = ${dec(TR.I[j],2)} A`,10,36,'left',CG);lab(cx,`u₂ = ${dec(TR.V[j],1)} V`,W-10,18,'right',CP);lab(cx,T['c_'+c.co],W/2,H*0.95);
+  if(c.co!=='ai'){const a=Math.min(1,Math.abs(TR.I[j])/Math.max(1e-9,TR.mi)),d=TR.I[j]>0?1:-1;cx.globalAlpha=0.2+0.8*a;arrow(cx,W*0.5-d*30,y0,W*0.5+d*30,y0,CS,2);arrow(cx,W*0.5+d*30,y1,W*0.5-d*30,y1,CS,2);cx.globalAlpha=1;lab(cx,'Φ',W*0.5,y0-10,'center',CS);}}
+function plotT(){const v=CV.c1,m=Math.max(10,TR.m2,TR.mi)*1.1,{X,Y}=axes(v,0,TR.P,-m,m,'t (ms)','u (V), i (A)'),cx=v.x,n=TR.U.length;for(const[a,col,w]of[[TR.U,CD,1.3],[TR.I,CG,1.3],[TR.V,CP,1.9]]){cx.strokeStyle=col;cx.lineWidth=w;cx.beginPath();a.forEach((q,i)=>{i?cx.lineTo(X(TR.P*i/n),Y(q)):cx.moveTo(X(0),Y(q));});cx.stroke();}cx.lineWidth=1;
+  const j=Math.floor(tc)%n;line(cx,X(TR.P*j/n),Y(-m),X(TR.P*j/n),Y(m),'rgba(255,255,255,.4)');lab(cx,'u₁',v.W-18,18,'right',CD);lab(cx,'i₁',v.W-18,34,'right',CG);lab(cx,'u₂',v.W-18,50,'right',CP);}
+function tabT(){const c=cfg();return rows([['N₂/N₁',dec(c.n2/c.n1,3)],[T.kk,dec(TR.K,2)],[T.uid,dec(10*c.n2/c.n1,1)+' V'],[T.um,dec(TR.m2,1)+' V'],[T.im,dec(TR.mi,2)+' A'],['L₁',sig(TR.L1*1000,3)+' mH'],['r₁',dec(TR.r1,1)+' Ω'],['τ = L₁/r₁',sig(TR.L1/TR.r1*1000,3)+' ms'],['ωL₁ (50 Hz)',sig(TAU*50*TR.L1,3)+' Ω']]);}
+// ---------- main ----------
+const TAB={mg:tabM,rl:tabR,ge:tabG,tr:tabT};let lastTab=0;
+function upd(e){const c=cfg(),id=e&&e.target?e.target.id:'';for(const k of['mg','rl','ge','tr'])$('w_'+k).style.display=c.tp===k?'':'none';if(id==='tp'||id==='mm'||id==='rm'){HI=[];tm=0;if(id==='rm')vr=0;}trsim();
+  $('wsp').style.display=c.mm==='d'?'none':'';$('wrv').style.display=c.rm==='v'?'':'none';$('wrf').style.display=c.rm==='F'?'':'none';
+  $('spv').textContent=dec(c.sp,2)+' m/s';$('bbv').textContent=dec(c.bb,2)+' T';$('rvv').textContent=dec(c.rv,2)+' m/s';$('rfv').textContent=dec(c.rf*1000,0)+' mN';$('gbv').textContent=dec(c.gb,2)+' T';$('gfv').textContent=c.gf+' Hz';$('n1v').textContent=c.n1;$('n2v').textContent=c.n2;
+  $('hi').innerHTML=T['h_'+c.tp];frame(0);mail(`topic ${c.tp}; magnet: mode ${c.mm}, N = ${c.nn}, closed ${c.cl}; rails: ${c.rm}, B = ${c.bb} T, v = ${c.rv}, F = ${c.rf} N, R = ${c.rr}; generator: B = ${c.gb} T, N = ${c.gn}, f = ${c.gf} Hz, ${c.gt}; transformer: N1 = ${c.n1}, N2 = ${c.n2}, core ${c.co}, source ${c.sr}`);}
+function frame(dt){const c=cfg();tm+=dt;if(c.tp==='mg'){mstep(dt);magnet();traces(CV.c1,0.5,'ε (V)','ε',T.fla,true);}else if(c.tp==='rl'){rstep(dt);rails();traces(CV.c1,0.5,'v (m/s), I (A)','v','I',false);}
+  else if(c.tp==='ge'){th+=dt*TAU*0.3;gen();if(CV.c1)plotG();}else{tc+=dt*50;trafo();if(CV.c1)plotT();}while(HI.length&&HI[0].t<tm-9)HI.shift();
+  if(performance.now()-lastTab>200||!dt){lastTab=performance.now();$('tb').innerHTML=TAB[c.tp]();}}
+['tp','mm','nn','pl','cl','sp','rm','bb','rv','rf','rr','gb','gn','gf','gt','n1','n2','co','sr'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('rs').onclick=()=>{vr=0;HI=[];tm=0;};$('go').textContent=T.stop;$('go').onclick=()=>{anim=!anim;$('go').textContent=anim?T.stop:T.go;};
+$('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
+let last=performance.now();function loop(now){const dt=anim?Math.max(0,Math.min(0.05,(now-last)/1000)):0;last=now;frame(dt);requestAnimationFrame(loop);}
+window.redraw=()=>frame(0);window._demo=()=>{$('tp').value='mg';$('mm').value='o';upd({target:{id:'tp'}});};window._t={cfg,MG:()=>MG,RL:()=>RL,TR:()=>TR,frame,vr:()=>vr};
+upd({target:{id:'tp'}});requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-19T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
