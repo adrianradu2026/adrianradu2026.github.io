@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energia cristalului ionic: constanta Madelung</title>
+<meta name="description" content="Aplicație interactivă: energia electrostatică a rețelelor ionice în 1D, 2D și 3D (lanț, rețea pătrată, rețea hexagonală, NaCl, CsCl, ZnS), constanta Madelung, convergența condiționată a sumelor pe sfere și pe cuburi neutre (Evjen), cristale finite cu fețe polare și nepolare, modelul Born–Mayer și energia rețelei comparată cu valorile termochimice (Born–Haber).">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/ionic-crystal/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/ionic-crystal/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/ionic-crystal/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/ionic-crystal/">
+<link rel="canonical" href="https://adrianradu.com/ionic-crystal/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energia cristalului ionic: constanta Madelung">
+<meta property="og:description" content="Aplicație interactivă: energia electrostatică a rețelelor ionice în 1D, 2D și 3D (lanț, rețea pătrată, rețea hexagonală, NaCl, CsCl, ZnS), constanta Madelung, convergența condiționată a sumelor pe sfere și pe cuburi neutre (Evjen), cristale finite cu fețe polare și nepolare, modelul Born–Mayer și energia rețelei comparată cu valorile termochimice (Born–Haber).">
+<meta property="og:url" content="https://adrianradu.com/ionic-crystal/ro.html">
+<meta property="og:image" content="https://adrianradu.com/ionic-crystal/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/11}#f1,#f2{aspect-ratio:16/8}@media(max-width:600px){#f0{aspect-ratio:1/1}#f1{aspect-ratio:4/3}#f2{aspect-ratio:4/5}}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Energia cristalului ionic</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un cristal ionic este o rețea de sarcini pozitive și negative. Energia lui electrostatică este o sumă pe toate perechile de ioni, rezumată de un singur număr, <span class="hl hw">constanta Madelung</span>. Suma este însă subtilă: rezultatul depinde de <span class="hl hc">ordinea adunării</span>, iar <span class="hl hb">stabilitatea</span> cristalului cere, pe lângă atracția electrică, și o respingere de altă natură.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Energia cristalului ionic — figura 1 din 3: grafic interactiv; rețeaua de ioni din jurul ionului de referință și regiunea peste care se face suma; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Energia cristalului ionic — figura 2 din 3: grafic interactiv; sumele parțiale ale constantei Madelung în funcție de mărimea regiunii, pentru mai multe ordini de sumare; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Energia cristalului ionic — figura 3 din 3: grafic interactiv; energia pe ion a unui cristal finit și energia potențială Born–Mayer în funcție de distanța dintre ioni; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. În desenele 3D poți roti rețeaua trăgând cu mouse-ul sau cu degetul ori, după ce selectezi desenul cu tasta Tab, cu tastele săgeți.</p>
+<p>În desen, un ion plin intră în sumă cu toată sarcina, un sector plin arată fracțiunea de sarcină luată în calcul (la celulele neutre), iar ionii palizi sunt în afara regiunii. Mărimea R este raza sferei (a discului în 2D, jumătatea intervalului în 1D) sau, pentru celulele neutre, jumătatea laturii cubului ori a pătratului, respectiv raza hexagonului. Regiunile neutre există numai la anumite mărimi; tabelul afișează suma pentru cea mai mare regiune neutră care încape în R.</p>
+<h3>Scenariul 1. Lanțul de ioni</h3><ol><li>Structura „lanț 1D”, desenul „intervale simetrice”, R = 1. Apasă <b>Mărește regiunea</b>.</li><li>Readu R la 1, comută desenul pe „celule neutre” și apasă din nou <b>Mărește regiunea</b>.</li></ol>
+<p><b>Ce observi:</b> sumele parțiale pe intervale simetrice sar alternativ deasupra și dedesubtul valorii 2 ln 2 ≈ 1,386, cu salturi tot mai mici: seria alternantă converge, dar încet, cu o eroare care scade ca 1/R. Dacă ionii de la capete intră cu jumătate din sarcină, regiunea este neutră, iar eroarea scade ca 1/R².</p>
+<h3>Scenariul 2. Sare gemă: sfere și cuburi</h3><ol><li>Structura NaCl, scara graficului „toate sumele”. Mărește încet regiunea și urmărește în graficul sumelor parțiale punctele „sfere” și curba „cuburi neutre”.</li><li>Schimbă scara graficului pe „detaliu lângă valoarea exactă”.</li></ol>
+<p><b>Ce observi:</b> suma pe sfere sare la fiecare nou strat sferic de ioni cu valori de ordinul unităților, între aproximativ −10 și +13 pe domeniul desenat, și nu se liniștește la raze mari: nu converge. În scara de detaliu, sumele care ies din grafic sunt marcate cu triunghiuri pe marginea lui. Suma pe cuburi cu ionii de pe fețe, muchii și colțuri luați cu 1/2, 1/4 și 1/8 din sarcină se apropie repede de 1,7476: dă 1,7470 după trei straturi (eroare de ordinul 10⁻³) și 1,7477 după patru (eroare de ordinul 10⁻⁴). Ionii din cristal sunt aceiași; diferă doar ordinea în care sunt adunați.</p>
+<h3>Scenariul 3. Când cuburile neutre greșesc</h3><ol><li>Structura CsCl, apoi ZnS (blenda de zinc), scara „detaliu lângă valoarea exactă”. Urmărește curbele „cuburi neutre” și „cuburi + corecție”.</li><li>Alege rețeaua hexagonală 2D și compară curbele „hexagoane neutre” și „hexagoane + corecție”.</li></ol>
+<p><b>Ce observi:</b> suma pe cuburi neutre converge, dar spre o valoare greșită: aproximativ 0,402 în loc de 1,763 pentru CsCl și 2,318 în loc de 1,638 pentru ZnS. Celula neutră folosită nu are dipol, dar are un moment de ordinul doi, Σqr², diferit de zero, care adaugă un potențial constant în interiorul regiunii. După scăderea acestui termen, sumele se apropie de valoarea Ewald, cu un rest care scade ca 1/R²: la cea mai mare regiune desenată, +0,001 pentru CsCl și −0,0006 pentru ZnS. În rețeaua hexagonală efectul există și el, dar scade lent, ca 1/R. Corecția folosită acolo este doar termenul dominant: eroarea rămasă scade de la 2·10⁻³ la prima regiune la sub 10⁻⁵ la cele mai mari.</p>
+<h3>Scenariul 4. Cristale bidimensionale</h3><ol><li>Compară rețeaua pătrată cu cea hexagonală (de tip fagure) și cu NaCl.</li></ol>
+<p><b>Ce observi:</b> pentru structurile comparate aici, constanta Madelung crește odată cu numărul de vecini apropiați de semn opus: 2 în lanț, 3 în rețeaua hexagonală, 4 în cea pătrată, 6 în NaCl, 8 în CsCl. Este o tendință a acestui set, nu o lege generală: constanta depinde de toată rețeaua, nu doar de primii vecini (ZnS, cu 4 vecini, are o constantă mai mare decât rețeaua pătrată, tot cu 4). Rețeaua pătrată 2D are geometria unui plan (100) al cristalului NaCl.</p>
+<h3>Scenariul 5. Cristalul finit și suprafața lui</h3><ol><li>Structura NaCl, apoi rețeaua pătrată și cea hexagonală. Privește graficul energiei pe ion a cristalului finit și rândul „Extrapolare liniară” din tabel.</li></ol>
+<p><b>Ce observi:</b> ionii de la suprafață au mai puțini vecini, deci sunt legați mai slab. Energia pe ion se apropie de valoarea cristalului infinit, −M/2, aproximativ liniar în 1/L, adică proporțional cu fracțiunea de ioni aflați la suprafață. Dreapta dusă prin ultimele două puncte dă doar o estimare: abaterea ei față de −M/2 este de aproximativ 0,1 % pentru NaCl, 0,02 % pentru rețeaua pătrată și 0,6 % pentru rețeaua hexagonală.</p>
+<h3>Scenariul 6. Fețe polare</h3><ol><li>Structura CsCl, apoi ZnS, la cristalul finit.</li></ol>
+<p><b>Ce observi:</b> cuburile finite de CsCl și ZnS au fețe formate alternativ numai din ioni pozitivi sau numai din ioni negativi, deci un moment dipolar proporțional cu volumul. Energia suplimentară a câmpului de depolarizare crește tot proporțional cu volumul, așa că surplusul pe ion rămâne finit. Energia pe ion tinde spre −M/2 + πr<sub>0</sub>/(4a), cu a latura celulei cubice, adică −0,201 pentru CsCl și −0,479 pentru ZnS, nu spre −M/2 (−0,881 și −0,819). Suprafețele polare reale sunt de regulă stabilizate prin reconstrucție, adsorbție sau redistribuirea sarcinii.</p>
+<h3>Scenariul 7. De ce nu se prăbușește cristalul</h3><ol><li>Compusul NaCl. Privește curba Born–Mayer și curba doar electrostatică.</li><li>Schimbă parametrul ρ al respingerii între 0,25 și 0,40 Å.</li><li>Alege CsI și coboară ρ până la valoarea din rândul „ρ pentru care calculul egalează valoarea Born–Haber”.</li></ol>
+<p><b>Ce observi:</b> energia electrostatică singură scade nelimitat când ionii se apropie: fără respingere nu există poziție de echilibru. Respingerea exponențială creează un minim local la distanța măsurată r<sub>0</sub> (el există cât timp r<sub>0</sub> &gt; 2ρ, condiție îndeplinită aici). Modelul nu este valabil la distanțe foarte mici, unde termenul −A/r ar domina din nou. Energia calculată diferă de valoarea termochimică de referință cu câteva procente. Pentru NaI și pentru compușii cesiului, valoarea lui ρ care ar anula diferența este mult mai mică decât cele obișnuite (0,12–0,20 Å): potrivirea într-un singur punct este o calibrare empirică, iar abaterea are acolo și alte cauze.</p>
+<h3>Scenariul 8. Sarcina dublă</h3><ol><li>Compară NaCl cu MgO și CaO.</li></ol>
+<p><b>Ce observi:</b> MgO are aceeași structură ca NaCl, dar ioni de sarcină ±2e și o distanță între ioni mai mică: energia Madelung este, în modul, de 5,4 ori mai mare, iar valoarea termochimică de 4,8 ori. Energia mare a rețelei se regăsește în temperatura de topire: aproximativ 2850 °C pentru MgO, față de 801 °C pentru NaCl.</p></div>
+</div>
+<aside>
+<h2>Rețeaua</h2>
+<div><label for="st">Structura</label><select id="st"><option value="c1">lanț 1D (ioni alternanți)</option><option value="sq">rețea pătrată 2D</option><option value="hc">rețea hexagonală 2D (fagure)</option><option value="nacl" selected>NaCl (sare gemă)</option><option value="cscl">CsCl</option><option value="zns">ZnS (blenda de zinc)</option></select></div>
+<div><label for="rr">Mărimea regiunii: <b id="rrv"></b></label><input id="rr" type="range" min="1" max="10" step="0.05" value="3"></div>
+<div class="row"><div><label for="me">Desenul arată</label><select id="me"><option value="s">sfere</option><option value="e" selected>celule neutre (Evjen)</option></select></div><div style="display:flex;align-items:flex-end"><button id="go"></button></div></div>
+<div><label for="zs">Scara graficului sumelor parțiale</label><select id="zs"><option value="a" selected>toate sumele</option><option value="z">detaliu lângă valoarea exactă</option></select></div>
+<h2>Compusul real</h2>
+<p class="cap" style="margin:0">Calculul de mai jos folosește structura reală a compusului ales și constanta ei Madelung, indiferent de structura selectată în secțiunea „Rețeaua”.</p>
+<div><label for="cp">Compusul</label><select id="cp"></select></div>
+<div><label for="rh">Parametrul respingerii ρ: <b id="rhv"></b></label><input id="rh" type="range" min="0.1" max="0.45" step="0.005" value="0.33"></div>
+<p class="cap" id="hi"></p><p class="st" id="stt" style="color:#ff5c8a;font-size:14px;margin:0"></p><button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Modelul: ionii sunt sarcini punctiforme ±ze așezate pe o rețea perfectă, cu distanța r<sub>0</sub> dintre vecinii cei mai apropiați. Pentru distribuții de sarcină cu simetrie sferică, care nu se suprapun, interacțiunea electrostatică este exact cea a unor sarcini punctiforme: o distribuție sferică de sarcină creează în exterior același câmp ca o sarcină punctiformă. Energia electrostatică a unui sistem de sarcini este U = ½ Σ<sub>i</sub> Σ<sub>j≠i</sub> q<sub>i</sub>q<sub>j</sub>/(4πε<sub>0</sub>r<sub>ij</sub>). Într-un cristal mare, fără câmp electric macroscopic necompensat (vezi fețele polare, mai jos), toți ionii din interior au același mediu înconjurător, așa că energia este N ori energia de interacțiune a unui ion cu toți ceilalți, împărțită la 2 (fiecare pereche apare de două ori): U = −N M z²e²/(8πε<sub>0</sub>r<sub>0</sub>), cu M constanta Madelung.</p>
+<details><summary>Constanta Madelung</summary><p>Pentru un ion de referință cu sarcina +ze, M = −Σ<sub>j</sub> (q<sub>j</sub>/ze)/(r<sub>j</sub>/r<sub>0</sub>): suma, pe toți ceilalți ioni, a sarcinilor lor relative împărțite la distanțele r<sub>j</sub> până la ionul de referință, măsurate în unități r<sub>0</sub>. După această normare la sarcina ionului și la r<sub>0</sub>, M depinde numai de geometria rețelei, nu de natura ionilor sau de mărimea lui r<sub>0</sub>. Valorile, raportate la distanța dintre vecinii cei mai apropiați, sunt: lanțul 1D 2 ln 2 = 1,38629; rețeaua hexagonală 2D 1,54222; rețeaua pătrată 2D 1,61554; ZnS (blenda) 1,63806; NaCl 1,74756; CsCl 1,76267. Pentru aceste structuri, constanta crește cu numărul de vecini de semn opus, dar mult mai încet decât acesta, pentru că vecinii următori, de același semn, compensează o mare parte din atracție.</p><p>Pentru lanțul 1D, suma este seria alternantă 2(1 − 1/2 + 1/3 − 1/4 + …) = 2 ln 2, o valoare analitică. Valorile pentru celelalte rețele au fost calculate pentru această aplicație prin metoda Ewald (cu varianta ei pentru rețele plane în 2D), cu ambele serii trunchiate la termeni mai mici de 10⁻¹²; rezultatul nu depinde de parametrul de separare al metodei și coincide cu valorile din literatură la toate zecimalele afișate.</p></details>
+<details><summary>O sumă care depinde de ordine</summary><p>Numărul ionilor dintr-un strat de grosime dată, aflat la distanța r de ionul de referință, crește ca r<sup>d−1</sup>: este constant în 1D, crește ca r în 2D și ca r² în 3D. Fiecare ion contribuie cu un termen de mărime 1/r, așa că suma valorilor absolute ale termenilor diverge: logaritmic în 1D, liniar în 2D și pătratic în 3D. Suma este doar condiționat convergentă: rezultatul depinde de ordinea în care sunt adunați termenii, iar, după teorema de reordonare a lui Riemann, o astfel de serie poate fi reordonată încât să tindă spre orice valoare dată. Pentru NaCl s-a demonstrat că suma pe sfere tot mai mari nu converge (Borwein, Borwein și Taylor, 1985): fiecare strat sferic nou aduce o sarcină netă mare, de un semn sau de altul. Pentru CsCl și ZnS, graficul arată numeric același comportament pe domeniul calculat. În rețelele plane, salturile sumelor pe discuri scad, dar foarte lent (numeric, aproximativ ca R<sup>−1/2</sup> pentru rețeaua pătrată).</p><p>În aplicație, „sferele” sunt, pentru rețelele plane, discuri (intersecția sferei de rază R cu planul rețelei), iar pentru lanț, intervale simetrice. Metoda lui Evjen (1932) adună pe cuburi tot mai mari, centrate pe ionul de referință, în care ionii de pe fețe intră cu 1/2 din sarcină, cei de pe muchii cu 1/4 și cei din colțuri cu 1/8. Fiecare cub este astfel neutru și fără dipol, iar suma converge repede. Pentru rețelele 2D se folosesc pătrate cu 1/2 pe laturi și 1/4 în colțuri; pentru rețeaua hexagonală, hexagoane formate din celule neutre (un ion și cei trei vecini ai lui, fiecare cu 1/3 din sarcină), așa că ionii de la margine intră cu 1/3 sau 2/3 din sarcină.</p><p>Mărimea R a unei regiuni neutre este jumătatea laturii cubului sau a pătratului (jumătatea lungimii intervalului, în 1D), iar pentru rețeaua hexagonală, raza hexagonului pe care se află centrele celulelor de la margine. Regiunile neutre există numai la anumite mărimi: multipli de r<sub>0</sub> pentru lanț, rețeaua pătrată și NaCl; 1,73 r<sub>0</sub>, 2,89 r<sub>0</sub>, 4,04 r<sub>0</sub>, … pentru CsCl; multipli de 2,31 r<sub>0</sub> pentru ZnS și de 1,73 r<sub>0</sub> pentru rețeaua hexagonală. Sub prima dintre aceste mărimi nu încape nicio regiune neutră: desenul arată numai ionul de referință, iar tabelul afișează „—”.</p><p>Și această metodă are o capcană: dacă celula neutră are un moment de ordinul doi Σqr² nenul, regiunea mare se comportă ca un strat dublu de sarcină la suprafață și adaugă în interior un potențial constant, care nu dispare oricât de mare ar fi regiunea. Corecția este ΔM = −(2πr<sub>0</sub>/3V)·Σqr²/q<sub>ref</sub>, cu V volumul celulei, iar valoarea ei depinde de cum este aleasă celula neutră. Pentru NaCl, cu cuburi centrate pe ionul de referință, este zero. Pentru CsCl, cu cuburi centrate pe ionul de referință și cu ionii de semn opus în colțuri, este +π√3/4 ≈ +1,360. Pentru ZnS, cu cuburi formate din celule cubice convenționale, care au în colțuri și în centrele fețelor ioni de același semn cu ionul de referință, este −π√3/8 ≈ −0,680. Fără corecție, sumele tind spre 0,402 (CsCl) și 2,318 (ZnS); cu ea, se apropie de valoarea Ewald, cu un rest care scade ca 1/R². În 2D, același efect scade proporțional cu 1/R: pentru rețeaua pătrată, celula neutră are Σqr² = 0, dar pentru cea hexagonală nu, iar sumele pe hexagoane converg lent. Termenul dominant al corecției este acolo −3r<sub>0</sub>Σqr²/(2Ah·q<sub>ref</sub>), cu A aria celulei și h apotema hexagonului regulat care are aceeași arie ca regiunea. El este aproximativ: eroarea rămasă scade de la 2·10⁻³ la prima regiune la sub 10⁻⁵ la cele mai mari.</p><p>Metoda Ewald (1921), folosită pentru valorile exacte, împarte potențialul fiecărui ion în două: o parte cu rază scurtă, obținută înconjurând fiecare ion cu un nor gaussian de sarcină opusă, adunată direct, și o parte lentă, netedă, adunată în spațiul reciproc, ca serie Fourier. Ambele serii converg rapid și absolut.</p></details>
+<details><summary>Cristalul finit</summary><p>Graficul din stânga calculează direct energia tuturor perechilor de ioni dintr-un cristal cu L ioni (sau L celule) pe latură și o împarte la numărul de ioni. Ionii de la suprafață au mai puțini vecini, deci contribuie mai puțin la energia de legătură; fracțiunea lor scade ca 1/L, de aceea punctele se așază aproximativ pe o dreaptă în funcție de 1/L. Prelungirea până la 1/L = 0 a dreptei duse prin ultimele două puncte dă o estimare a energiei pe ion a cristalului infinit, −M/2 (în unități z²e²/(4πε<sub>0</sub>r<sub>0</sub>)). Extrapolarea este ilustrativă, pentru că la aceste mărimi contează și termenii următori (muchii, colțuri); tabelul afișează valoarea extrapolată și abaterea ei.</p><p>Cuburile de CsCl și ZnS construite aici au fețe (100) polare: planurile paralele cu fața conțin alternativ numai ioni pozitivi sau numai negativi. Un astfel de cristal are un moment dipolar proporțional cu volumul. Trebuie deosebite trei mărimi: energia suplimentară totală a câmpului de depolarizare, care crește proporțional cu volumul; surplusul pe ion, care rămâne de aceea finit, πr<sub>0</sub>/(4a) pentru un cub cu celula de latură a (+0,680 pentru CsCl, +0,340 pentru ZnS, în unitățile graficului); și, pentru o placă cu fețe polare, energia pe unitatea de suprafață, care crește cu grosimea plăcii. Energia pe ion a cubului polar tinde astfel spre −M/2 + πr<sub>0</sub>/(4a), linia întreruptă indicată în legenda graficului, nu spre valoarea de volum, −M/2. Diferența depinde de forma cristalului, de planul în care este tăiat și de condițiile de la margine. Suprafețele polare reale sunt de regulă stabilizate prin reconstrucție, prin specii adsorbite sau prin redistribuirea sarcinii.</p></details>
+<details><summary>Stabilitatea: modelul Born–Mayer</summary><p>Un sistem de sarcini punctiforme aflat numai sub acțiunea forțelor electrostatice nu poate avea un echilibru stabil (teorema lui Earnshaw, 1842); în plus, energia Madelung, −A/r, scade nelimitat la micșorarea distanței. Ionii nu se prăbușesc unii peste alții pentru că norii lor electronici, odată suprapuși, se resping puternic: un efect cuantic, legat de principiul lui Pauli. Born și Mayer (1932) l-au descris printr-un termen exponențial, U(r) = −A/r + C e<sup>−r/ρ</sup>, cu ρ de câteva zecimi de ångström. Aici U este energia pe mol de unități de formulă AB, A = N<sub>A</sub>Mz²e²/(4πε<sub>0</sub>), iar C este o amplitudine efectivă, care include numărul de vecini apropiați.</p><p>Constanta C rezultă din condiția ca derivata energiei să se anuleze la distanța măsurată r<sub>0</sub>; atunci U(r<sub>0</sub>) = −(N<sub>A</sub>Mz²e²/(4πε<sub>0</sub>r<sub>0</sub>))(1 − ρ/r<sub>0</sub>). Punctul r<sub>0</sub> este un minim local dacă r<sub>0</sub> &gt; 2ρ, condiție îndeplinită pentru toți compușii și toate valorile lui ρ din aplicație. Minimul nu este global: la distanțe mult mai mici, termenul −A/r ar domina din nou, dar acolo modelul nu mai este valabil. Cu ρ ≈ 0,33 Å, modelul reproduce valorile termochimice de referință cu o abatere de câteva procente. Pentru halogenurile alcaline, energia rezultă puțin prea mică în modul; printre cauze sunt atracția van der Waals dintre norii electronici, care lipsește din model, și faptul că ρ diferă de la un compus la altul. Pentru oxizi rezultă puțin prea mare în modul; contează, între altele, faptul că ionul O²⁻ nu este stabil ca ion liber, polarizarea ionilor și caracterul parțial covalent al legăturii. Valoarea lui ρ pentru care calculul egalează valoarea de referință este o calibrare empirică într-un singur punct, nu o măsurare a respingerii: pentru NaI și pentru compușii cesiului ea coboară la 0,12–0,20 Å.</p></details>
+<details><summary>Energia pe mol, pe pereche de ioni și pe kilogram</summary><p>Energia rețelei se dă de obicei pe mol de unități de formulă AB (perechi de ioni): pentru NaCl, valoarea termochimică este de aproximativ −786 kJ/mol, adică 8,15 eV pe pereche de ioni, în modul. Densitatea rezultă din constanta rețelei, ρ<sub>m</sub> = Zμ/(N<sub>A</sub>a³), cu Z numărul de perechi de ioni din celula cubică (4 pentru NaCl, 1 pentru CsCl). Împărțind energia pe mol la masa molară μ se obține energia pe kilogram. Pentru NaCl, aceasta este de circa 13 MJ/kg, de același ordin de mărime ca puterea calorifică a lemnului. Comparația este doar una de scară numerică: energia rețelei nu poate fi folosită ca sursă de energie, pentru că se eliberează la formarea cristalului din ioni liberi, nu la descompunerea lui.</p></details>
+<details><summary>Datele</summary><p>Constantele rețelelor sunt valori la temperatura camerei, din tabele cristalografice uzuale; de la o sursă la alta ele diferă cu până la aproximativ 0,01 Å. Energiile rețelelor nu pot fi măsurate direct: sunt valori termochimice de referință, obținute prin ciclul Born–Haber, care combină mărimi măsurate (căldura de formare, energia de sublimare, energia de ionizare, afinitatea electronică). Valorile folosite sunt cele întâlnite frecvent în tabelele de referință (de exemplu, CRC Handbook of Chemistry and Physics); alte compilații dau valori ușor diferite. Unele tabele dau energia rețelei cu semn pozitiv (energia necesară pentru separarea ionilor), altele cu semn negativ (energia eliberată la formarea cristalului); aici este negativă.</p></details>
+<p>Simplificări: ionii sunt sarcini punctiforme într-o rețea rigidă, fără vibrații termice și fără energia de punct zero a vibrațiilor rețelei; legătura este considerată pur ionică; respingerea Born–Mayer are forma cea mai simplă, cu un singur parametru ρ, ales din cursor; cristalul finit nu se relaxează la suprafață. Structurile 1D și 2D sunt modele: sarcinile se află pe o dreaptă sau într-un plan, dar interacționează în spațiul tridimensional, cu legea lui Coulomb obișnuită.</p>
+<p>Surse: E. Madelung, Phys. Z. 19, 524 (1918); P. P. Ewald, Ann. Phys. 369, 253 (1921); H. M. Evjen, Phys. Rev. 39, 675 (1932); M. Born și J. E. Mayer, Z. Phys. 75, 1 (1932); D. Borwein, J. M. Borwein și K. F. Taylor, J. Math. Phys. 26, 2999 (1985); C. Kittel, <i>Introduction to Solid State Physics</i>, cap. 3. Aplicații înrudite pe acest site: <a href="../electric/ro.html" style="color:var(--sky)">câmpul electric al sarcinilor punctiforme</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: cristalele ionice</h2>
+<p>Lectură facultativă: de unde vin metodele de calcul, cum se obține energia rețelei și unde contează azi sumele lui Madelung și suprafețele polare.</p>
+<details><summary>Madelung, Ewald și Evjen</summary>
+<p><b>Primul calcul.</b> Erwin Madelung a calculat în 1918 energia electrostatică a rețelelor ionice, pornind de la structurile tocmai descoperite prin difracția razelor X de W. H. și W. L. Bragg. Constanta care îi poartă numele este și azi primul pas în orice discuție despre coeziunea cristalelor ionice.</p>
+<p><b>O metodă care a supraviețuit un secol.</b> Paul Peter Ewald a publicat în 1921 metoda care separă suma în două serii rapid convergente, una în spațiul direct și una în spațiul reciproc. Ewald a fost și unul dintre fondatorii cristalografiei moderne, iar metoda lui este folosită azi în aproape toate simulările de dinamică moleculară cu sarcini electrice: varianta Particle Mesh Ewald (1993) calculează interacțiunile electrostatice din proteine, membrane și soluții cu sute de mii de atomi. Metoda lui Evjen (1932) a rămas populară în manuale pentru că se poate face cu creionul: câteva cuburi neutre dau deja constanta pentru NaCl cu o eroare mai mică de o miime.</p>
+</details>
+<details><summary>Cum se obține energia rețelei</summary>
+<p><b>Un ocol termochimic.</b> Nimeni nu poate dezasambla un cristal în ioni liberi și măsura energia necesară. Max Born și Fritz Haber (și, independent, Kasimir Fajans) au propus în 1919 un ciclu: metalul și nemetalul sunt transformați în gaze de atomi, atomii în ioni, iar ionii în cristal. Toate etapele se pot măsura în afară de ultima, iar legea lui Hess dă energia rețelei ca diferență. Pentru NaCl rezultă aproximativ −786 kJ/mol, la câteva procente de valoarea dată de modelul Born–Mayer.</p>
+<p><b>Ce lipsește modelului.</b> Diferențele de câteva procente dintre calcul și valorile termochimice au fost atribuite în timp atracției van der Waals dintre norii electronici, energiei de punct zero a vibrațiilor rețelei, polarizării ionilor și caracterului parțial covalent al legăturii. Pentru compuși ca AgCl sau ZnS, diferențele sunt mai mari: legătura lor are un caracter covalent important.</p>
+</details>
+<details><summary>Suprafețele polare și catastrofa polară</summary>
+<p><b>Clasificarea lui Tasker.</b> În 1979, P. W. Tasker a împărțit suprafețele cristalelor ionice în trei tipuri: cele cu straturi neutre, cele cu straturi încărcate dar simetrice, fără dipol, și cele polare, în care fiecare unitate care se repetă are un dipol perpendicular pe suprafață (J. Phys. C 12, 4977). Ultimele au o energie electrostatică pe unitatea de suprafață care crește cu grosimea cristalului, efect înrudit cu cel din graficul cristalului finit pentru CsCl și ZnS, și nu sunt stabile fără o compensare.</p>
+<p><b>Un gaz de electroni la interfață.</b> În 2004, Akira Ohtomo și Harold Hwang au crescut straturi subțiri de LaAlO₃, un oxid cu plane atomice încărcate alternativ, pe SrTiO₃, un oxid cu plane neutre (Nature 427, 423). Deși ambele materiale sunt izolatoare, la interfață a apărut un strat conductor. O explicație posibilă este o redistribuire a electronilor spre interfață, care compensează potențialul ce ar crește altfel cu grosimea stratului polar („catastrofa polară”). La conducție pot contribui însă și defectele, vacanțele de oxigen și condițiile de creștere, iar rolul fiecărui mecanism este încă discutat (de exemplu, L. Yu și A. Zunger, Nat. Commun. 5, 5118 (2014)). Fenomenul a deschis un domeniu întreg al electronicii cu oxizi.</p>
+</details>
+<details><summary>Cristale ionice bidimensionale</summary>
+<p><b>Sare pe metal.</b> Filmele de NaCl groase de unul sau câteva straturi atomice, crescute pe suprafețe de cupru sau de argint, sunt folosite în microscopia cu efect tunel ca un izolator ultrasubțire: moleculele așezate pe ele sunt decuplate electronic de metal, iar orbitalii lor pot fi văzuți direct (J. Repp și colab., Phys. Rev. Lett. 94, 026803 (2005)). Rețeaua pătrată din aplicație are geometria unui astfel de strat.</p>
+<p><b>Rețele hexagonale.</b> Nitrura de bor hexagonală, cu atomi de bor și azot alternanți într-o rețea de tip fagure, este un izolator bidimensional folosit ca substrat pentru grafenă. Asemănarea cu rețeaua din aplicație este numai geometrică: legătura ei are un caracter covalent important. Calcule din primele principii (S. Ono, arXiv:2203.02122, 2022) au găsit că, din 20 de halogenuri alcaline, 8 ar fi stabile dinamic ca strat bidimensional hexagonal și 16 ca strat tetragonal.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "▶ Mărește regiunea", "stop": "■ Oprește", "com": "Comentarii", "subj": "Părere: energia cristalului ionic", "ops": ["Instrucțiuni de operare", "Ascunde instrucțiunile"],
+ "S": {"c1": "lanț 1D", "sq": "rețea pătrată", "hc": "rețea hexagonală", "nacl": "NaCl", "cscl": "CsCl", "zns": "ZnS"}, "rs": "sare gemă", "csst": "CsCl",
+ "ps": "Sumele parțiale ale constantei Madelung", "lsp": ["", "intervale simetrice", "discuri", "sfere"], "lev": "cuburi neutre", "lev1": "intervale neutre", "lev2": "pătrate neutre", "lhx": "hexagoane neutre", "lco": "cuburi + corecție", "lhc": "hexagoane + corecție", "lex": "valoarea exactă (Ewald)", "lex1": "valoarea exactă (2 ln 2)", "loff": "▲▼ sume în afara scării", "xr": "R / r₀", "yM": "M",
+ "pf": "Cristalul finit: energia pe ion", "xf": "N^(−1/d) ∝ 1/L", "yf": "U/N (z²e²/4πε₀r₀)", "lfin": "cristal finit", "lbulk": "cristal infinit, −M/2", "lfit": "extrapolare (ultimele 2 puncte)", "lpol": "limita cubului polar, −M/2 + πr₀/(4a)", "calc": "se calculează…",
+ "pb": "Born–Mayer", "xb": "r (Å)", "yb": "U (kJ/mol)", "lc": "doar electrostatic", "lrep": "respingere", "ltot": "total", "lexp": "valoare Born–Haber",
+ "view": "Desenul arată numai ionii din fereastra cubică cu semilatura 4,5 r₀; suma folosește toată regiunea aleasă.", "ref": "ion de referință",
+ "wt": {"c1": "ponderi: capete 1/2", "sq": "ponderi: laturi 1/2 · colțuri 1/4", "hc": "ponderi la margine: 1/3 sau 2/3", "d3": "ponderi: fețe 1/2 · muchii 1/4 · colțuri 1/8"},
+ "none": "prima regiune neutră:", "noreg": "La această mărime nu încape încă nicio regiune neutră; prima are", "shp": {"c1": "interval cu semilungimea", "sq": "pătrat cu semilatura", "hc": "hexagon cu raza", "d3": "cub cu semilatura"},
+ "h_c1": "Ioni +e și −e alternanți, la distanța r₀; fiecare ion are 2 vecini de semn opus.", "h_sq": "Rețea pătrată plană, cu geometria unui plan (100) al cristalului NaCl; 4 vecini de semn opus.", "h_hc": "Rețea plană de tip fagure, cu geometria nitrurii de bor hexagonale; 3 vecini de semn opus.",
+ "h_nacl": "Structura sării geme: două rețele cubice cu fețe centrate întrepătrunse; 6 vecini de semn opus.", "h_cscl": "Structura CsCl: un ion în centrul unui cub cu 8 ioni de semn opus în colțuri.", "h_zns": "Blenda de zinc: fiecare ion are 4 vecini de semn opus, în vârfurile unui tetraedru.",
+ "rM": "Constanta Madelung M (Ewald)", "rM1": "Constanta Madelung M (2 ln 2)", "rR": "Mărimea regiunii, R", "rS": ["", "Suma pe intervalul |x| ≤ R", "Suma pe discul de rază R", "Suma pe sfera de rază R"], "rE": "Suma pe celule neutre (Evjen)", "rC": "Suma pe celule neutre + corecție", "rF": "Cristal finit cel mai mare: N ioni; U/N", "rB": "U/N pentru cristalul infinit (−M/2)",
+ "rPl": "Limita cubului polar, −M/2 + πr₀/(4a)", "rXt": "Extrapolare liniară (ultimele 2 puncte)", "vsb": "față de −M/2:", "vsp": "față de limita polară:",
+ "rcp": "Compusul; structura lui; M folosit", "ra": "Constanta rețelei a; r₀", "rd": "Densitatea calculată", "rUM": "Energia Madelung", "rBM": "Energia Born–Mayer (ρ ales)", "rX": "Energia rețelei, valoare termochimică (Born–Haber)", "rdev": "Abaterea Born–Mayer", "rfit": "ρ pentru care calculul egalează valoarea Born–Haber", "rkg": "Energia Madelung / valoarea Born–Haber, pe kilogram"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+function tick(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;[['f0','1/1','16/11'],['f1','4/3','16/8'],['f2','4/5','16/8']].forEach(([i,a,b])=>{const f=$(i);f.style.aspectRatio=f.clientWidth<560?a:b;});document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Electrostatic energy of ionic lattices. Lengths in units of the nearest-neighbour distance r0; the reference ion (+1) sits at the origin.
+// Madelung constants M (relative to r0) computed for this app with the Ewald method (2D Ewald for the planar lattices).
+const S3=Math.sqrt(3),F12='12px "Hanken Grotesk",sans-serif',CP='#ff6b8a',CN='#5ff5f0',CG='#ffd166';
+const ST={c1:{d:1,M:2*Math.LN2,Rm:40,cn:2},sq:{d:2,M:1.6155426267,Rm:24,cn:4},hc:{d:2,M:1.5422197217,Rm:24,cn:3},nacl:{d:3,M:1.7475645946,Rm:10,cn:6},
+  cscl:{d:3,M:1.7626747731,Rm:10,cn:8,a:2/S3,corr:Math.PI*S3/4},zns:{d:3,M:1.6380550534,Rm:10,cn:4,a:4/S3,corr:-Math.PI*S3/8}};
+// ions inside the box |x_k| <= B: arrays of positions, charges, and (honeycomb) the indices of the neutral cells that share the ion
+function ions(s,B){const P=[],Q=[],H=[];const add=(x,y,z,q,h)=>{if(Math.abs(x)<=B+1e-9&&Math.abs(y)<=B+1e-9&&Math.abs(z)<=B+1e-9&&(x*x+y*y+z*z>1e-12)){P.push(x,y,z);Q.push(q);if(h)H.push(h);}};
+  const n=Math.ceil(B)+1;
+  if(s==='c1')for(let i=-n;i<=n;i++)add(i,0,0,i%2?-1:1);
+  else if(s==='sq')for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)add(i,j,0,(i+j)%2?-1:1);
+  else if(s==='nacl')for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(let k=-n;k<=n;k++)add(i,j,k,(i+j+k)%2?-1:1);
+  else if(s==='cscl'){const a=ST.cscl.a,m=Math.ceil(B/a)+1;for(let i=-m;i<=m;i++)for(let j=-m;j<=m;j++)for(let k=-m;k<=m;k++){add(a*i,a*j,a*k,1);add(a*(i+.5),a*(j+.5),a*(k+.5),-1);}}
+  else if(s==='zns'){const h=ST.zns.a/2,m=Math.ceil(B/h)+2;for(let i=-m;i<=m;i++)for(let j=-m;j<=m;j++)for(let k=-m;k<=m;k++)if(!((i+j+k)&1)){add(h*i,h*j,h*k,1);add(h*(i+.5),h*(j+.5),h*(k+.5),-1);}}
+  else{const m=Math.ceil(B/1.5)+2;   // honeycomb: A at i*a1 + j*a2 (a = sqrt3), B = A + (sqrt3/2, 1/2); B belongs to the cells of A(i,j), A(i+1,j), A(i,j+1)
+    for(let i=-2*m;i<=2*m;i++)for(let j=-2*m;j<=2*m;j++){const x=S3*i+S3/2*j,y=1.5*j;add(x,y,0,1,[[i,j]]);add(x+S3/2,y+.5,0,-1,[[i,j],[i+1,j],[i,j+1]]);}}
+  return{P:Float64Array.from(P),Q:Float64Array.from(Q),H,n:Q.length};}
+const HCA=1.5*S3,hexd=(i,j)=>(Math.abs(i)+Math.abs(j)+Math.abs(i+j))/2;
+// partial sums over growing spheres: step function (radius, M)
+function sphereSums(L){const n=L.n,idx=new Int32Array(n),d=new Float64Array(n);for(let k=0;k<n;k++){idx[k]=k;d[k]=Math.hypot(L.P[3*k],L.P[3*k+1],L.P[3*k+2]);}
+  idx.sort((a,b)=>d[a]-d[b]);const R=[],M=[];let m=0;for(let k=0;k<n;k++){const i=idx[k];m-=L.Q[i]/d[i];if(k===n-1||d[idx[k+1]]-d[i]>1e-7){R.push(d[i]);M.push(m);}}return{R,M,d};}
+// neutral-cell (Evjen) weights for a region of size n
+function evW(s,L,n){const w=new Float64Array(L.n);
+  if(s==='hc'){for(let k=0;k<L.n;k++){const h=L.H[k];let c=0;for(const[i,j]of h)if(hexd(i,j)<=n)c++;w[k]=c/h.length;}return{w,size:n*S3};}
+  const h=s==='cscl'?(n+.5)*ST.cscl.a:s==='zns'?n*ST.zns.a:n,d=ST[s].d;
+  for(let k=0;k<L.n;k++){let f=1;for(let c=0;c<d;c++){const x=Math.abs(L.P[3*k+c]);if(x>h+1e-9){f=0;break;}if(Math.abs(x-h)<1e-9)f*=.5;}w[k]=f;}return{w,size:h};}
+function evSum(L,w){let m=0;for(let k=0;k<L.n;k++)if(w[k]){const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];m-=w[k]*L.Q[k]/Math.sqrt(x*x+y*y+z*z);}return m;}
+const CACHE={};
+function prep(s){if(CACHE[s])return CACHE[s];const S=ST[s],L=ions(s,S.Rm),sp=sphereSums(L),ev=[];
+  for(let n=1;;n++){const e=evW(s,L,n);if(e.size>S.Rm+1e-9)break;const m=evSum(L,e.w);
+    // honeycomb cells have a second moment sum(q r^2) = -1: the cells beyond the region add, to leading order, 3/(2 A_cell h),
+    // with h the apothem of the regular hexagon that has the area of the region, i.e. 2/(3 sqrt(1+3n(n+1)))
+    ev.push([e.size,m,n,s==='hc'?m+2/(3*Math.sqrt(1+3*n*(n+1))):NaN]);}
+  return CACHE[s]={L,sp,ev,V:ions(s,4.6)};}
+// ---------- finite crystals: exact pair sums, energy per ion in units z^2 e^2/(4 pi eps0 r0) ----------
+function crystal(s,L){const P=[],Q=[];const a=ST[s].a;
+  if(s==='c1')for(let i=0;i<L;i++){P.push(i,0,0);Q.push(i%2?-1:1);}
+  else if(s==='sq')for(let i=0;i<L;i++)for(let j=0;j<L;j++){P.push(i,j,0);Q.push((i+j)%2?-1:1);}
+  else if(s==='hc')for(let i=0;i<L;i++)for(let j=0;j<L;j++){const x=S3*i+S3/2*j,y=1.5*j;P.push(x,y,0,x+S3/2,y+.5,0);Q.push(1,-1);}
+  else if(s==='nacl')for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++){P.push(i,j,k);Q.push((i+j+k)%2?-1:1);}
+  else if(s==='cscl')for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++){P.push(a*i,a*j,a*k,a*(i+.5),a*(j+.5),a*(k+.5));Q.push(1,-1);}
+  else{const f=[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]];for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++)for(const[u,v,w]of f){P.push(a*(i+u),a*(j+v),a*(k+w),a*(i+u+.25),a*(j+v+.25),a*(k+w+.25));Q.push(1,-1);}}
+  const n=Q.length,X=Float64Array.from(P);let e=0;
+  for(let i=0;i<n;i++){const xi=X[3*i],yi=X[3*i+1],zi=X[3*i+2],qi=Q[i];let s2=0;for(let j=i+1;j<n;j++){const dx=X[3*j]-xi,dy=X[3*j+1]-yi,dz=X[3*j+2]-zi;s2+=Q[j]/Math.sqrt(dx*dx+dy*dy+dz*dz);}e+=qi*s2;}
+  return[n,e/n];}
+const SIZES={c1:[4,8,16,32,64,128,256,512,1024,2048],sq:[4,8,12,16,24,32,40,48],hc:[3,4,6,8,12,16,24,32],nacl:[2,4,6,8,10,12,14],cscl:[2,3,4,6,8,10],zns:[1,2,3,4,5,6]},POLAR={cscl:1,zns:1};
+const FIN={};let finBusy=false;
+function finStep(){for(const s of[cfg().st]){const f=FIN[s]||(FIN[s]=[]);if(f.length<SIZES[s].length){const L=SIZES[s][f.length],[n,e]=crystal(s,L);f.push([L,n,e]);draw();table();setTimeout(finStep,0);return;}}finBusy=false;}
+function finStart(){if(!finBusy){finBusy=true;setTimeout(finStep,30);}}
+// ---------- compounds: lattice constant (Å, room temperature), charge number, molar mass (g/mol), experimental lattice energy (kJ/mol, Born–Haber) ----------
+const CMP={LiF:['nacl',4.0263,1,25.94,-1030],NaCl:['nacl',5.6402,1,58.44,-786],NaBr:['nacl',5.9772,1,102.89,-747],NaI:['nacl',6.4728,1,149.89,-704],CsCl:['cscl',4.123,1,168.36,-657],CsBr:['cscl',4.291,1,212.81,-632],CsI:['cscl',4.567,1,259.81,-600],MgO:['nacl',4.212,2,40.30,-3795],CaO:['nacl',4.811,2,56.08,-3414],SrO:['nacl',5.160,2,103.62,-3217]};
+$('cp').innerHTML=Object.keys(CMP).map(k=>`<option value="${k}"${k==='NaCl'?' selected':''}>${k.replace(/([A-Za-z])(\d)/g,'$1$2')}</option>`).join('');
+const KC=1389.3546,NA=6.02214076e23,EVM=96.485332;   // e^2 N_A/(4 pi eps0) in kJ/mol·Å; kJ/mol per eV
+function comp(c,rho){const[s,a,z,mu,ex]=CMP[c],r0=s==='nacl'?a/2:a*S3/2,M=ST[s].M,A=KC*M*z*z,Um=-A/r0,Ub=Um*(1-rho/r0),Z=s==='nacl'?4:1,dens=Z*mu/(NA*Math.pow(a*1e-8,3));
+  return{s,a,z,mu,ex,r0,M,A,Um,Ub,dens,rho,rfit:r0*(1-ex/Um),C:A/(r0*r0)*rho*Math.exp(r0/rho)};}
+let RR=+$('rr').value;   // region size: continuous, so that the animation does not depend on the slider step
+const cfg=()=>({st:$('st').value,R:RR,me:$('me').value,zs:$('zs').value,cp:$('cp').value,rho:+$('rh').value});
+function tri(cx,x,y,up){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-4,y+(up?7:-7));cx.lineTo(x+4,y+(up?7:-7));cx.closePath();cx.fill();}
+// straight line through the two largest finite crystals, extended to N -> infinity
+function extr(s){const f=FIN[s]||[],d=ST[s].d;if(f.length<2)return null;const a=f[f.length-1],b=f[f.length-2],x1=Math.pow(a[1],-1/d),x2=Math.pow(b[1],-1/d);return{x2,y2:b[2],y0:a[2]-(a[2]-b[2])/(x1-x2)*x1};}
+const polar=s=>POLAR[s]?-ST[s].M/2+Math.PI/(4*ST[s].a):NaN;   // uniformly polarized cube: depolarization energy pi/(4a) per ion
+// ---------- drawing ----------
+function lab(cx,tx,x,y,al,c,f){cx.fillStyle=c||'#bfe3da';cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(tx,x,y);}
+function pax(v,ox,w,x0,x1,y0,y1,xl,yl,ti,oy=0,hh=v.H,mt=26){const cx=v.x,H=oy+hh,m={l:52,r:12,t:oy+mt,b:30};if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const X=s=>ox+m.l+(s-x0)/(x1-x0)*(w-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);cx.font=F12;cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=tick(x1-x0),sy=tick(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(ox+m.l,Y(s));cx.lineTo(ox+w-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),ox+m.l-6,Y(s)+4);}
+  cx.lineWidth=4;cx.strokeStyle='#073f3a';cx.strokeText(xl,ox+w-m.r-4,H-m.b-6);cx.fillText(xl,ox+w-m.r-4,H-m.b-6);cx.textAlign='left';cx.strokeText(yl,ox+m.l+6,m.t+14);cx.fillText(yl,ox+m.l+6,m.t+14);cx.lineWidth=1;
+  lab(cx,ti,ox+m.l,oy+16,'left','#5ff5f0','600 13px "Hanken Grotesk",sans-serif');
+  cx.save();cx.beginPath();cx.rect(ox+m.l,m.t,w-m.l-m.r,H-m.t-m.b);cx.clip();return{X,Y,L:ox+m.l,R:ox+w-m.r,T:m.t,B:H-m.b,H};}
+function line(cx,pts,col,lw,dash){cx.strokeStyle=col;cx.lineWidth=lw||1.8;cx.setLineDash(dash||[]);cx.beginPath();let f=1;for(const[a,b]of pts){if(!isFinite(a)||!isFinite(b)){f=1;continue;}f?cx.moveTo(a,b):cx.lineTo(a,b);f=0;}cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function legendV(cx,items,x,y){cx.font=F12;cx.lineWidth=4;cx.strokeStyle='#073f3a';for(const[tx,col]of items){cx.textAlign='right';cx.strokeText(tx,x,y);lab(cx,tx,x,y,'right',col);y-=16;}cx.lineWidth=1;}
+function legend(cx,items,x,y,xmin=0,dry){cx.font=F12;cx.textAlign='right';cx.lineWidth=4;cx.strokeStyle='#073f3a';const x0=x;for(const[tx,col]of items){const w=cx.measureText(tx).width;if(x-w<xmin&&x<x0){x=x0;y+=16;}if(!dry){cx.strokeText(tx,x,y);lab(cx,tx,x,y,'right',col);}x-=w+12;}cx.lineWidth=1;return y;}
+let yaw=0.6,pitch=0.42;
+function scene(){const v=CV.c0;if(!v)return;const cx=v.x,c=cfg(),S=ST[c.st],D=prep(c.st),R=c.R;cx.clearRect(0,0,v.W,v.H);
+  // weights of the drawn region
+  const show=S.d===3?Math.min(R,4.5):Math.min(R,S.d===1?40:24),L=S.d===3?D.V:D.L;let W=null,sz=R;
+  if(c.me==='e'){let best=null;for(const e of D.ev)if(e[0]<=R+1e-9)best=e;const n=best?best[2]:0;sz=best?best[0]:0;if(n){const e=evW(c.st,L,n);W=e.w;}else W=new Float64Array(L.n);}
+  const wOf=k=>{if(W)return W[k];const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];return x*x+y*y+z*z<=R*R+1e-9?1:0;};
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const prj=(x,y,z)=>S.d<3?[x,y,0]:[cy*x-sy*y,(sy*x+cy*y)*sp+z*cp,(sy*x+cy*y)*cp-z*sp];   // rotate about z, then tilt
+  const ext=S.d===1?Math.max(show,3)+1:S.d===2?Math.max(show,2)+1:Math.max(show,1.5)*1.6+0.6,sc=S.d===1?(v.W-40)/(2*ext):Math.min(v.W,v.H-30)/(2*ext),ox=v.W/2,oy=S.d===1?v.H/2:(v.H+14)/2;
+  const items=[];const lim=S.d===3?Math.max(show,1.5)+0.01:ext;
+  for(let k=0;k<L.n;k++){const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];if(Math.abs(x)>lim||Math.abs(y)>lim||Math.abs(z)>lim)continue;const w=wOf(k);if(S.d===3&&!w)continue;const p=prj(x,y,z);items.push([p[2],p[0],p[1],L.Q[k],w]);}
+  items.push([prj(0,0,0)[2],0,0,1,2]);items.sort((a,b)=>b[0]-a[0]);
+  const rad=Math.max(1.5,Math.min(9,sc*(S.d===3?0.22:0.3)));
+  // region outline
+  cx.strokeStyle=CG;cx.setLineDash([5,4]);cx.lineWidth=1.5;
+  if(c.me==='s'){cx.beginPath();if(S.d===1){cx.moveTo(ox-R*sc,oy-20);cx.lineTo(ox-R*sc,oy+20);cx.moveTo(ox+R*sc,oy-20);cx.lineTo(ox+R*sc,oy+20);}else cx.arc(ox,oy,Math.min(R,ext)*sc,0,TAU);cx.stroke();}
+  else if(sz>0){if(S.d===3){const h=sz,E=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a,b,d])=>prj(a*h,b*h,d*h));if(h<=4.6){for(const[a,b]of[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]){cx.beginPath();cx.moveTo(ox+E[a][0]*sc,oy-E[a][1]*sc);cx.lineTo(ox+E[b][0]*sc,oy-E[b][1]*sc);cx.stroke();}}}
+    else if(c.st==='hc'){const n=Math.round(sz/S3),r=n*S3+0.8;cx.beginPath();for(let k=0;k<=6;k++){const a=k*Math.PI/3;const px=ox+r*Math.cos(a)*sc,py=oy-r*Math.sin(a)*sc;k?cx.lineTo(px,py):cx.moveTo(px,py);}cx.stroke();}
+    else if(S.d===2)cx.strokeRect(ox-sz*sc,oy-sz*sc,2*sz*sc,2*sz*sc);else{cx.beginPath();cx.moveTo(ox-sz*sc,oy-20);cx.lineTo(ox-sz*sc,oy+20);cx.moveTo(ox+sz*sc,oy-20);cx.lineTo(ox+sz*sc,oy+20);cx.stroke();}}
+  cx.setLineDash([]);cx.lineWidth=1;
+  // ions: full colour = weight 1, a filled sector = fractional weight (neutral cells), faint = outside the region
+  for(const[dz,x,y,q,w]of items){const px=ox+x*sc,py=oy-y*sc,col=q>0?CP:CN;const shade=S.d===3?0.55+0.45*Math.max(0,Math.min(1,0.5-dz/(2*ext))):1;
+    if(w===2){cx.fillStyle=CG;cx.beginPath();cx.arc(px,py,rad*1.25,0,TAU);cx.fill();continue;}
+    cx.globalAlpha=shade;
+    if(w>=1){cx.fillStyle=col;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();}
+    else if(w>0){cx.fillStyle=col;cx.globalAlpha=0.25*shade;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();cx.globalAlpha=shade;cx.beginPath();cx.moveTo(px,py);cx.arc(px,py,rad,-Math.PI/2,-Math.PI/2+TAU*w);cx.closePath();cx.fill();}
+    else{cx.globalAlpha=0.22;cx.fillStyle=col;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();}
+    cx.globalAlpha=1;}
+  lab(cx,`${T.S[c.st]} · +ze`,10,18,'left',CP,'600 12px "Hanken Grotesk",sans-serif');lab(cx,'−ze',10+cx.measureText(`${T.S[c.st]} · +ze`).width+8,18,'left',CN,'600 12px "Hanken Grotesk",sans-serif');lab(cx,T.ref,10,34,'left',CG);
+  if(c.me==='e'){lab(cx,T.wt[S.d===3?'d3':c.st],10,50,'left');if(!sz)lab(cx,`${T.none} ${dec(D.ev[0][0],2)} r₀`,10,66,'left',CP);}
+  if(S.d===3&&R>4.5)lab(cx,T.view,10,v.H-10,'left');}
+function plots(){const c=cfg(),S=ST[c.st],D=prep(c.st);
+  let v=CV.c1;if(v){const cx=v.x;cx.clearRect(0,0,v.W,v.H);
+    const sp=[];for(let k=0;k<D.sp.R.length&&D.sp.R[k]<=S.Rm;k++)sp.push([D.sp.R[k],D.sp.M[k]]);   // one point for each new shell of ions
+    const hasC=S.corr||c.st==='hc',cv=e=>S.corr?e[1]+S.corr:e[3];
+    let y0,y1;if(c.zs==='a'){y0=y1=S.M;for(const p of sp.concat(D.ev)){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}const p=(y1-y0)*0.06;y0-=p;y1+=p;}
+    else{const span=S.d===3?2.6:S.d===2?1.2:0.7;y0=S.M-span;y1=S.M+span;}
+    const off=sp.some(p=>p[1]>y1||p[1]<y0),leg=[[S.d===1?T.lex1:T.lex,'#fff'],[T.lsp[S.d],CN]].concat(off?[[T.loff,CN]]:[],[[c.st==='hc'?T.lhx:S.d===2?T.lev2:S.d===1?T.lev1:T.lev,CG]],S.corr?[[T.lco,CP]]:c.st==='hc'?[[T.lhc,CP]]:[]);
+    cx.font=F12;const nar=v.W<700||leg.length>3,A=pax(v,0,v.W,0,S.Rm,y0,y1,T.xr,T.yM,T.ps,0,v.H,nar?legend(cx,leg,v.W-14,36,8,1)+22:26);
+    line(cx,[[A.L,A.Y(S.M)],[A.R,A.Y(S.M)]],'#ffffff',1.4,[6,4]);
+    cx.fillStyle=CN;for(const[r,m]of sp){if(m>y1||m<y0){tri(cx,A.X(r),m>y1?A.T+1:A.B-1,m>y1);}else{cx.beginPath();cx.arc(A.X(r),A.Y(m),S.d===1?2.5:1.8,0,TAU);cx.fill();}}
+    line(cx,D.ev.map(e=>[A.X(e[0]),A.Y(e[1])]),CG,2);D.ev.forEach(e=>{cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(e[0]),A.Y(e[1]),3,0,TAU);cx.fill();});
+    if(hasC){line(cx,D.ev.map(e=>[A.X(e[0]),A.Y(cv(e))]),CP,2);D.ev.forEach(e=>{cx.fillStyle=CP;cx.beginPath();cx.arc(A.X(e[0]),A.Y(cv(e)),3,0,TAU);cx.fill();});}
+    line(cx,[[A.X(c.R),A.T],[A.X(c.R),A.B]],'#bfe3da',1,[2,3]);
+    cx.restore();legend(cx,leg,v.W-14,nar?36:16,nar?8:330);}
+  v=CV.c2;if(v){const cx=v.x,vert=v.W<560,w=vert?v.W:v.W/2,hh=vert?v.H/2:v.H,o2=vert?[0,hh]:[w,0];cx.clearRect(0,0,v.W,v.H);
+    // finite crystal
+    const f=FIN[c.st]||[],xs=f.map(r=>Math.pow(r[1],-1/S.d)),pl=polar(c.st),ex=extr(c.st);let lo=-S.M/2,hi=-S.M/2;f.forEach(r=>{lo=Math.min(lo,r[2]);hi=Math.max(hi,r[2]);});const pad=(hi-lo)*0.15+0.02;
+    let A=pax(v,0,w,0,Math.max(0.55,...xs.map(x=>x*1.05)),lo-pad,hi+pad,T.xf,T.yf,T.pf,0,hh);
+    line(cx,[[A.L,A.Y(-S.M/2)],[A.R,A.Y(-S.M/2)]],'#ffffff',1.4,[6,4]);
+    if(isFinite(pl))line(cx,[[A.L,A.Y(pl)],[A.R,A.Y(pl)]],CN,1.4,[6,4]);
+    if(ex)line(cx,[[A.X(0),A.Y(ex.y0)],[A.X(ex.x2),A.Y(ex.y2)]],CP,1.2,[3,3]);
+    line(cx,f.map((r,i)=>[A.X(xs[i]),A.Y(r[2])]),CG,1.6);f.forEach((r,i)=>{cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(xs[i]),A.Y(r[2]),3.5,0,TAU);cx.fill();});
+    if(f.length<SIZES[c.st].length)lab(cx,T.calc,(A.L+A.R)/2,A.T+40,'center');
+    cx.restore();legendV(cx,[[T.lbulk,'#fff']].concat(isFinite(pl)?[[T.lpol,CN]]:[],[[T.lfin,CG],[T.lfit,CP]]),w-16,A.Y(-S.M/2)-10);
+    // Born–Mayer: the window shows the whole electrostatic curve; curves that leave it at the top are marked with a triangle
+    const k=comp(c.cp,c.rho),r0=k.r0,ra=0.62*r0,rb=2.3*r0,rep=r=>k.C*Math.exp(-r/k.rho),Uc=r=>-k.A/r,U=r=>Uc(r)+rep(r);
+    const ymin=Math.min(k.Um/0.62*1.04,k.ex*1.1),ymax=-ymin*0.4,dr=(rb-ra)/200;
+    A=pax(v,o2[0],w,ra,rb,ymin,ymax,T.xb,T.yb,`${T.pb}: ${c.cp}`,o2[1],hh);
+    const pts=f2=>{const p=[];for(let j=0;j<=200;j++){const r=ra+dr*j;p.push([A.X(r),A.Y(f2(r))]);}return p;};
+    const mark=(f2,col)=>{cx.fillStyle=col;for(let j=0;j<200;j++){const r=ra+dr*j;if((f2(r)>ymax)!==(f2(r+dr)>ymax))tri(cx,A.X(r+dr/2),A.T+1,true);}};
+    line(cx,[[A.L,A.Y(0)],[A.R,A.Y(0)]],'#bfe3da',1);line(cx,pts(Uc),CN,1.4,[6,4]);line(cx,pts(rep),'#bfe3da',1.2,[2,3]);line(cx,pts(U),CG,2.2);mark(rep,'#bfe3da');mark(U,CG);
+    line(cx,[[A.X(r0-0.25),A.Y(k.ex)],[A.X(r0+0.25),A.Y(k.ex)]],CP,3);cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(r0),A.Y(k.Ub),4,0,TAU);cx.fill();
+    cx.restore();legendV(cx,[[T.lexp,CP],[T.ltot,CG],[T.lrep,'#bfe3da'],[T.lc,CN]],v.W-16,v.H-38);}}
+function draw(){scene();plots();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+const pct=(x,r)=>{const p=100*(x-r)/Math.abs(r);return(p>0?'+':'')+dec(p,2)+' %';};
+function table(){const c=cfg(),S=ST[c.st],D=prep(c.st);let sp=NaN;for(let k=0;k<D.sp.R.length&&D.sp.R[k]<=c.R+1e-9;k++)sp=D.sp.M[k];let ev=null;for(const e of D.ev)if(e[0]<=c.R+1e-9)ev=e;
+  const f=FIN[c.st]||[],fl=f[f.length-1],k=comp(c.cp,c.rho),u=x=>`${dec(x,0)} kJ/mol; ${dec(x/EVM,2)} eV`,pl=polar(c.st),ex=extr(c.st),no=`— (${T.none} ${dec(D.ev[0][0],2)} r₀)`;
+  const r=[[S.d===1?T.rM1:T.rM,dec(S.M,5)],[T.rR,dec(c.R,2)+' r₀'],[T.rS[S.d],dec(sp,4)],[T.rE,ev?`${dec(ev[1],5)} (${T.shp[S.d===3?'d3':c.st]} ${dec(ev[0],2)} r₀)`:no]];
+  if(S.corr)r.push([T.rC,ev?dec(ev[1]+S.corr,5):'—']);if(c.st==='hc')r.push([T.rC,ev?dec(ev[3],5):'—']);
+  r.push([T.rF,fl?`${fl[1]}; ${dec(fl[2],4)}`:T.calc],[T.rB,dec(-S.M/2,4)]);if(isFinite(pl))r.push([T.rPl,dec(pl,4)]);
+  r.push([T.rXt,ex&&f.length===SIZES[c.st].length?`${dec(ex.y0,4)}; ${isFinite(pl)?T.vsp:T.vsb} ${pct(ex.y0,isFinite(pl)?pl:-S.M/2)}`:T.calc],
+    [T.rcp,`${c.cp}; ${k.s==='nacl'?T.rs:T.csst}; M = ${dec(k.M,5)}`],[T.ra,`${dec(k.a,3)} Å; ${dec(k.r0,3)} Å`],[T.rd,`${dec(k.dens,3)} g/cm³`],[T.rUM,u(k.Um)],[T.rBM,u(k.Ub)],[T.rX,u(k.ex)],[T.rdev,dec(100*(k.Ub-k.ex)/k.ex,1)+' %'],[T.rfit,dec(k.rfit,3)+' Å'],
+    [T.rkg,`${dec(k.Um/k.mu,1)} / ${dec(k.ex/k.mu,1)} MJ/kg`]);
+  $('tb').innerHTML=rows(r);}
+function upd(){const st=$('st').value,S=ST[st],rr=$('rr');rr.max=S.Rm;RR=Math.min(RR,S.Rm);rr.value=RR;const c=cfg(),e0=prep(st).ev[0][0];
+  $('rrv').textContent=`R = ${dec(RR,2)} r₀`;$('rhv').textContent=dec(c.rho,3)+' Å';$('me').options[0].textContent=T.lsp[S.d];$('c0').style.touchAction=S.d===3?'none':'';
+  $('hi').textContent=T['h_'+st];$('stt').textContent=c.me==='e'&&RR<e0-1e-9?`${T.noreg} ${dec(e0,2)} r₀.`:'';finStart();draw();table();
+  mail(`structure ${st}, R = ${dec(RR,2)} r0, drawing ${c.me}, scale ${c.zs}, compound ${c.cp}, rho = ${c.rho} A`);}
+// growing the region: one animation loop at most; moving the slider or changing the structure stops it
+let raf=0,last=0;$('go').textContent=T.go;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;$('go').textContent=T.go;}
+function loop(now){const Rm=ST[$('st').value].Rm;RR=Math.min(Rm,RR+Math.min(0.1,Math.max(0,now-last)/1000)*Rm/12);last=now;raf=0;upd();if(RR<Rm)raf=requestAnimationFrame(loop);else stop();}
+$('go').onclick=()=>{if(raf)return stop();if(RR>=ST[$('st').value].Rm-1e-9){RR=1;upd();}$('go').textContent=T.stop;last=performance.now();raf=requestAnimationFrame(loop);};
+$('rr').oninput=()=>{stop();RR=+$('rr').value;upd();};$('st').onchange=()=>{stop();upd();};
+['me','zs','cp','rh'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+// rotate the 3D lattice by dragging, or with the arrow keys when the drawing has the focus
+{const c=$('c0');let drag=null;const turn=(a,b)=>{yaw+=a;pitch=Math.max(-1.4,Math.min(1.4,pitch+b));scene();};c.tabIndex=0;
+ c.onpointerdown=e=>{if(ST[$('st').value].d<3)return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};
+ c.onpointermove=e=>{if(!drag)return;turn((e.clientX-drag[0])*0.01,(e.clientY-drag[1])*0.01);drag=[e.clientX,e.clientY];};c.onpointerup=c.onpointercancel=()=>{drag=null;};
+ c.onkeydown=e=>{const k={ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,-0.1],ArrowDown:[0,0.1]}[e.key];if(!k||ST[$('st').value].d<3)return;e.preventDefault();turn(k[0],k[1]);};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window.redraw=draw;window._t={prep,comp,crystal,FIN,ST,cfg,extr,polar};
+upd();
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-19T23:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

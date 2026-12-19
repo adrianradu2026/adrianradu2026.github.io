@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy of an Ionic Crystal: the Madelung Constant</title>
+<meta name="description" content="Interactive app: the electrostatic energy of ionic lattices in 1D, 2D and 3D (chain, square lattice, honeycomb lattice, NaCl, CsCl, ZnS), the Madelung constant, the conditional convergence of sums over spheres and neutral cubes (Evjen), finite crystals with polar and nonpolar faces, the Born–Mayer model and the lattice energy compared with thermochemical (Born–Haber) values.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/ionic-crystal/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/ionic-crystal/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/ionic-crystal/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/ionic-crystal/">
+<link rel="canonical" href="https://adrianradu.com/ionic-crystal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energy of an Ionic Crystal: the Madelung Constant">
+<meta property="og:description" content="Interactive app: the electrostatic energy of ionic lattices in 1D, 2D and 3D (chain, square lattice, honeycomb lattice, NaCl, CsCl, ZnS), the Madelung constant, the conditional convergence of sums over spheres and neutral cubes (Evjen), finite crystals with polar and nonpolar faces, the Born–Mayer model and the lattice energy compared with thermochemical (Born–Haber) values.">
+<meta property="og:url" content="https://adrianradu.com/ionic-crystal/">
+<meta property="og:image" content="https://adrianradu.com/ionic-crystal/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/11}#f1,#f2{aspect-ratio:16/8}@media(max-width:600px){#f0{aspect-ratio:1/1}#f1{aspect-ratio:4/3}#f2{aspect-ratio:4/5}}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../index.html">← Home</a> · <a href="../apps/index.html#teaching">← Interactive apps</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Energy of an Ionic Crystal</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>An ionic crystal is a lattice of positive and negative charges. Its electrostatic energy is a sum over all pairs of ions, summarized by a single number, the <span class="hl hw">Madelung constant</span>. The sum is subtle, though: the result depends on the <span class="hl hc">order of summation</span>, and the <span class="hl hb">stability</span> of the crystal requires, besides electric attraction, a repulsion of a different nature.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Energy of an Ionic Crystal — figure 1 of 3: interactive graph; the lattice of ions around the reference ion and the region over which the sum is taken; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Energy of an Ionic Crystal — figure 2 of 3: interactive graph; partial sums of the Madelung constant versus the size of the region, for several orders of summation; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Energy of an Ionic Crystal — figure 3 of 3: interactive graph; the energy per ion of a finite crystal and the Born–Mayer potential energy versus the distance between ions; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. In the 3D drawings you can rotate the lattice by dragging with the mouse or a finger or, after selecting the drawing with the Tab key, with the arrow keys.</p>
+<p>In the drawing, a full ion enters the sum with its whole charge, a filled sector shows the fraction of the charge that is counted (for neutral cells), and pale ions are outside the region. The size R is the radius of the sphere (of the disc in 2D, half of the interval in 1D) or, for neutral cells, half the side of the cube or square, or the radius of the hexagon. Neutral regions exist only at certain sizes; the table shows the sum for the largest neutral region that fits inside R.</p>
+<h3>Scenario 1. The chain of ions</h3><ol><li>Structure “1D chain”, drawing “symmetric intervals”, R = 1. Press <b>Grow the region</b>.</li><li>Return R to 1, switch the drawing to “neutral cells” and press <b>Grow the region</b> again.</li></ol>
+<p><b>What you see:</b> the partial sums over symmetric intervals jump alternately above and below 2 ln 2 ≈ 1.386, with ever smaller jumps: the alternating series converges, but slowly, with an error that decreases as 1/R. If the ions at the ends enter with half of their charge, the region is neutral and the error decreases as 1/R².</p>
+<h3>Scenario 2. Rock salt: spheres and cubes</h3><ol><li>Structure NaCl, graph scale “all sums”. Grow the region slowly and follow the “spheres” points and the “neutral cubes” curve in the partial-sum graph.</li><li>Switch the graph scale to “detail near the exact value”.</li></ol>
+<p><b>What you see:</b> the sum over spheres jumps with each new spherical shell of ions by amounts of order one, between about −10 and +13 over the plotted range, and does not settle at large radii: it does not converge. In the detail scale, the sums that leave the graph are marked with triangles on its edge. The sum over cubes, with the ions on faces, edges and corners taken with 1/2, 1/4 and 1/8 of their charge, quickly approaches 1.7476: it gives 1.7470 after three layers (an error of order 10⁻³) and 1.7477 after four (an error of order 10⁻⁴). The ions in the crystal are the same; only the order in which they are added differs.</p>
+<h3>Scenario 3. When neutral cubes go wrong</h3><ol><li>Structure CsCl, then ZnS (zinc blende), scale “detail near the exact value”. Follow the “neutral cubes” and “cubes + correction” curves.</li><li>Choose the 2D honeycomb lattice and compare the “neutral hexagons” and “hexagons + correction” curves.</li></ol>
+<p><b>What you see:</b> the sum over neutral cubes converges, but to a wrong value: about 0.402 instead of 1.763 for CsCl, and 2.318 instead of 1.638 for ZnS. The neutral cell used has no dipole, but it has a nonzero second moment, Σqr², which adds a constant potential inside the region. After subtracting this term, the sums approach the Ewald value, with a remainder that decreases as 1/R²: at the largest region plotted, +0.001 for CsCl and −0.0006 for ZnS. In the honeycomb lattice the effect is also present, but it decays slowly, as 1/R. The correction used there is only the leading term: the remaining error decreases from 2·10⁻³ at the first region to below 10⁻⁵ at the largest ones.</p>
+<h3>Scenario 4. Two-dimensional crystals</h3><ol><li>Compare the square lattice with the honeycomb lattice and with NaCl.</li></ol>
+<p><b>What you see:</b> for the structures compared here, the Madelung constant grows with the number of nearest neighbors of opposite sign: 2 in the chain, 3 in the honeycomb lattice, 4 in the square lattice, 6 in NaCl, 8 in CsCl. This is a trend within this set, not a general law: the constant depends on the whole lattice, not only on the first neighbors (ZnS, with 4 neighbors, has a larger constant than the square lattice, also with 4). The 2D square lattice has the geometry of a (100) plane of the NaCl crystal.</p>
+<h3>Scenario 5. The finite crystal and its surface</h3><ol><li>Structure NaCl, then the square and the honeycomb lattices. Look at the graph of the energy per ion of the finite crystal and at the “Linear extrapolation” row of the table.</li></ol>
+<p><b>What you see:</b> the ions at the surface have fewer neighbors, so they are bound more weakly. The energy per ion approaches the value of the infinite crystal, −M/2, roughly linearly in 1/L, that is, in proportion to the fraction of ions at the surface. The straight line through the last two points gives only an estimate: it deviates from −M/2 by about 0.1% for NaCl, 0.02% for the square lattice and 0.6% for the honeycomb lattice.</p>
+<h3>Scenario 6. Polar faces</h3><ol><li>Structure CsCl, then ZnS, for the finite crystal.</li></ol>
+<p><b>What you see:</b> finite cubes of CsCl and ZnS have faces made alternately of only positive or only negative ions, hence a dipole moment proportional to the volume. The additional depolarization energy also grows in proportion to the volume, so the excess per ion stays finite. The energy per ion tends to −M/2 + πr<sub>0</sub>/(4a), with a the side of the cubic cell, that is, −0.201 for CsCl and −0.479 for ZnS, not to −M/2 (−0.881 and −0.819). Real polar surfaces are usually stabilized by reconstruction, adsorption or charge redistribution.</p>
+<h3>Scenario 7. Why the crystal does not collapse</h3><ol><li>Compound NaCl. Look at the Born–Mayer curve and at the purely electrostatic curve.</li><li>Change the repulsion parameter ρ between 0.25 and 0.40 Å.</li><li>Choose CsI and lower ρ to the value in the row “ρ for which the calculation equals the Born–Haber value”.</li></ol>
+<p><b>What you see:</b> the electrostatic energy alone decreases without limit as the ions approach: without repulsion there is no equilibrium position. The exponential repulsion creates a local minimum at the measured distance r<sub>0</sub> (it exists as long as r<sub>0</sub> &gt; 2ρ, a condition satisfied here). The model is not valid at very small distances, where the −A/r term would dominate again. The calculated energy differs from the thermochemical reference value by a few percent. For NaI and the cesium compounds, the value of ρ that would cancel the difference is much smaller than the usual ones (0.12–0.20 Å): a fit at a single point is an empirical calibration, and there the deviation also has other causes.</p>
+<h3>Scenario 8. Double charge</h3><ol><li>Compare NaCl with MgO and CaO.</li></ol>
+<p><b>What you see:</b> MgO has the same structure as NaCl, but ions of charge ±2e and a smaller distance between ions: its Madelung energy is 5.4 times larger in magnitude, and the thermochemical value 4.8 times. The large lattice energy shows up in the melting point: about 2850 °C for MgO, compared with 801 °C for NaCl.</p></div>
+</div>
+<aside>
+<h2>The lattice</h2>
+<div><label for="st">Structure</label><select id="st"><option value="c1">1D chain (alternating ions)</option><option value="sq">2D square lattice</option><option value="hc">2D honeycomb lattice</option><option value="nacl" selected>NaCl (rock salt)</option><option value="cscl">CsCl</option><option value="zns">ZnS (zinc blende)</option></select></div>
+<div><label for="rr">Region size: <b id="rrv"></b></label><input id="rr" type="range" min="1" max="10" step="0.05" value="3"></div>
+<div class="row"><div><label for="me">The drawing shows</label><select id="me"><option value="s">spheres</option><option value="e" selected>neutral cells (Evjen)</option></select></div><div style="display:flex;align-items:flex-end"><button id="go"></button></div></div>
+<div><label for="zs">Scale of the partial-sum graph</label><select id="zs"><option value="a" selected>all sums</option><option value="z">detail near the exact value</option></select></div>
+<h2>The real compound</h2>
+<p class="cap" style="margin:0">The calculation below uses the real structure of the chosen compound and its Madelung constant, whatever structure is selected under “The lattice”.</p>
+<div><label for="cp">Compound</label><select id="cp"></select></div>
+<div><label for="rh">Repulsion parameter ρ: <b id="rhv"></b></label><input id="rh" type="range" min="0.1" max="0.45" step="0.005" value="0.33"></div>
+<p class="cap" id="hi"></p><p class="st" id="stt" style="color:#ff5c8a;font-size:14px;margin:0"></p><button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>The model: the ions are point charges ±ze placed on a perfect lattice, with distance r<sub>0</sub> between nearest neighbors. For spherically symmetric, non-overlapping charge distributions, the electrostatic interaction equals that of point charges: a spherical charge distribution creates outside the same field as a point charge. The electrostatic energy of a system of charges is U = ½ Σ<sub>i</sub> Σ<sub>j≠i</sub> q<sub>i</sub>q<sub>j</sub>/(4πε<sub>0</sub>r<sub>ij</sub>). In a large crystal without an uncompensated macroscopic electric field (see polar faces, below), all interior ions have the same surroundings, so the energy is N times the interaction energy of one ion with all the others, divided by 2 (each pair appears twice): U = −N M z²e²/(8πε<sub>0</sub>r<sub>0</sub>), with M the Madelung constant.</p>
+<details><summary>The Madelung constant</summary><p>For a reference ion with charge +ze, M = −Σ<sub>j</sub> (q<sub>j</sub>/ze)/(r<sub>j</sub>/r<sub>0</sub>): the sum, over all the other ions, of their relative charges divided by their distances r<sub>j</sub> from the reference ion, measured in units of r<sub>0</sub>. After this normalization to the ion charge and to r<sub>0</sub>, M depends only on the geometry of the lattice, not on the nature of the ions or on the size of r<sub>0</sub>. The values, referred to the nearest-neighbor distance, are: 1D chain 2 ln 2 = 1.38629; 2D honeycomb lattice 1.54222; 2D square lattice 1.61554; ZnS (zinc blende) 1.63806; NaCl 1.74756; CsCl 1.76267. For these structures the constant grows with the number of neighbors of opposite sign, but much more slowly than that number, because the next neighbors, of the same sign, cancel a large part of the attraction.</p><p>For the 1D chain the sum is the alternating series 2(1 − 1/2 + 1/3 − 1/4 + …) = 2 ln 2, an analytic value. The values for the other lattices were computed for this app with the Ewald method (with its variant for planar lattices in 2D), with both series truncated at terms smaller than 10⁻¹²; the result does not depend on the splitting parameter of the method and agrees with the values in the literature to all the decimals shown.</p></details>
+<details><summary>A sum that depends on the order</summary><p>The number of ions in a shell of given thickness at distance r from the reference ion grows as r<sup>d−1</sup>: it is constant in 1D and grows as r in 2D and as r² in 3D. Each ion contributes a term of size 1/r, so the sum of the absolute values of the terms diverges: logarithmically in 1D, linearly in 2D and quadratically in 3D. The sum is only conditionally convergent: the result depends on the order in which the terms are added and, by Riemann's rearrangement theorem, such a series can be reordered to tend to any given value. For NaCl it has been proved that the sum over ever larger spheres does not converge (Borwein, Borwein and Taylor, 1985): each new spherical shell brings a large net charge of one sign or the other. For CsCl and ZnS the graph shows numerically the same behavior over the computed range. In the planar lattices the jumps of the sums over discs do decrease, but very slowly (numerically, roughly as R<sup>−1/2</sup> for the square lattice).</p><p>In the app, the “spheres” are discs for the planar lattices (the intersection of the sphere of radius R with the plane of the lattice) and symmetric intervals for the chain. Evjen's method (1932) sums over ever larger cubes centered on the reference ion, in which ions on faces enter with 1/2 of their charge, those on edges with 1/4 and those at corners with 1/8. Each cube is thus neutral and dipole-free, and the sum converges quickly. For 2D lattices one uses squares with 1/2 on the sides and 1/4 at the corners; for the honeycomb lattice, hexagons made of neutral cells (one ion and its three neighbors, each with 1/3 of its charge), so the ions at the edge enter with 1/3 or 2/3 of their charge.</p><p>The size R of a neutral region is half the side of the cube or square (half the length of the interval in 1D) and, for the honeycomb lattice, the radius of the hexagon on which the centers of the outermost cells lie. Neutral regions exist only at certain sizes: multiples of r<sub>0</sub> for the chain, the square lattice and NaCl; 1.73 r<sub>0</sub>, 2.89 r<sub>0</sub>, 4.04 r<sub>0</sub>, … for CsCl; multiples of 2.31 r<sub>0</sub> for ZnS and of 1.73 r<sub>0</sub> for the honeycomb lattice. Below the first of these sizes no neutral region fits: the drawing shows only the reference ion and the table shows “—”.</p><p>This method has a trap too: if the neutral cell has a nonzero second moment Σqr², the large region behaves like a double layer of charge at its surface and adds inside a constant potential that does not vanish however large the region is. The correction is ΔM = −(2πr<sub>0</sub>/3V)·Σqr²/q<sub>ref</sub>, with V the cell volume, and its value depends on how the neutral cell is chosen. For NaCl, with cubes centered on the reference ion, it is zero. For CsCl, with cubes centered on the reference ion and the ions of opposite sign at the corners, it is +π√3/4 ≈ +1.360. For ZnS, with cubes made of conventional cubic cells, which have ions of the same sign as the reference ion at the corners and face centers, it is −π√3/8 ≈ −0.680. Without the correction the sums tend to 0.402 (CsCl) and 2.318 (ZnS); with it they approach the Ewald value, with a remainder that decreases as 1/R². In 2D the same effect decays in proportion to 1/R: for the square lattice the neutral cell has Σqr² = 0, but for the honeycomb lattice it does not, and the sums over hexagons converge slowly. The leading term of the correction is there −3r<sub>0</sub>Σqr²/(2Ah·q<sub>ref</sub>), with A the cell area and h the apothem of the regular hexagon that has the same area as the region. It is approximate: the remaining error decreases from 2·10⁻³ at the first region to below 10⁻⁵ at the largest ones.</p><p>The Ewald method (1921), used for the exact values, splits the potential of each ion in two: a short-range part, obtained by surrounding each ion with a Gaussian cloud of opposite charge and summed directly, and a slow, smooth part, summed in reciprocal space as a Fourier series. Both series converge quickly and absolutely.</p></details>
+<details><summary>The finite crystal</summary><p>The graph on the left computes directly the energy of all pairs of ions in a crystal with L ions (or L cells) per side and divides it by the number of ions. Ions at the surface have fewer neighbors, so they contribute less to the binding energy; their fraction decreases as 1/L, which is why the points lie roughly on a straight line versus 1/L. Extending to 1/L = 0 the line through the last two points gives an estimate of the energy per ion of the infinite crystal, −M/2 (in units of z²e²/(4πε<sub>0</sub>r<sub>0</sub>)). The extrapolation is illustrative, because at these sizes the next terms (edges, corners) also matter; the table shows the extrapolated value and its deviation.</p><p>The cubes of CsCl and ZnS built here have polar (100) faces: the planes parallel to the face contain alternately only positive or only negative ions. Such a crystal has a dipole moment proportional to its volume. Three quantities must be told apart: the total additional energy of the depolarization field, which grows in proportion to the volume; the excess per ion, which therefore stays finite, πr<sub>0</sub>/(4a) for a cube with a cell of side a (+0.680 for CsCl, +0.340 for ZnS, in the units of the graph); and, for a slab with polar faces, the energy per unit area, which grows with the thickness of the slab. The energy per ion of the polar cube thus tends to −M/2 + πr<sub>0</sub>/(4a), the dashed line named in the legend of the graph, not to the bulk value, −M/2. The difference depends on the shape of the crystal, on the plane along which it is cut and on the boundary conditions. Real polar surfaces are usually stabilized by reconstruction, by adsorbed species or by charge redistribution.</p></details>
+<details><summary>Stability: the Born–Mayer model</summary><p>A system of point charges acted on only by electrostatic forces cannot be in stable equilibrium (Earnshaw's theorem, 1842); moreover, the Madelung energy, −A/r, decreases without limit as the distance shrinks. The ions do not collapse onto one another because their electron clouds, once they overlap, repel strongly: a quantum effect related to the Pauli principle. Born and Mayer (1932) described it with an exponential term, U(r) = −A/r + C e<sup>−r/ρ</sup>, with ρ of a few tenths of an ångström. Here U is the energy per mole of AB formula units, A = N<sub>A</sub>Mz²e²/(4πε<sub>0</sub>), and C is an effective amplitude that includes the number of nearest neighbors.</p><p>The constant C follows from the condition that the derivative of the energy vanishes at the measured distance r<sub>0</sub>; then U(r<sub>0</sub>) = −(N<sub>A</sub>Mz²e²/(4πε<sub>0</sub>r<sub>0</sub>))(1 − ρ/r<sub>0</sub>). The point r<sub>0</sub> is a local minimum if r<sub>0</sub> &gt; 2ρ, a condition satisfied for all the compounds and all the values of ρ in the app. The minimum is not global: at much smaller distances the −A/r term would dominate again, but there the model is no longer valid. With ρ ≈ 0.33 Å, the model reproduces the thermochemical reference values to within a few percent. For alkali halides the energy comes out slightly too small in magnitude; among the causes are the van der Waals attraction between electron clouds, which the model lacks, and the fact that ρ differs from one compound to another. For oxides it comes out slightly too large in magnitude; what matters there includes the fact that the O²⁻ ion is not stable as a free ion, the polarization of the ions and the partly covalent character of the bond. The value of ρ for which the calculation equals the reference value is an empirical calibration at a single point, not a measurement of the repulsion: for NaI and the cesium compounds it drops to 0.12–0.20 Å.</p></details>
+<details><summary>Energy per mole, per ion pair and per kilogram</summary><p>The lattice energy is usually given per mole of AB formula units (ion pairs): for NaCl the thermochemical value is about −786 kJ/mol, that is, 8.15 eV per ion pair in magnitude. The density follows from the lattice constant, ρ<sub>m</sub> = Zμ/(N<sub>A</sub>a³), with Z the number of ion pairs in the cubic cell (4 for NaCl, 1 for CsCl). Dividing the energy per mole by the molar mass μ gives the energy per kilogram. For NaCl it is about 13 MJ/kg, of the same order of magnitude as the heating value of wood. The comparison is one of numerical scale only: the lattice energy cannot be used as an energy source, because it is released when the crystal forms from free ions, not when it is taken apart.</p></details>
+<details><summary>The data</summary><p>The lattice constants are room-temperature values from common crystallographic tables; from one source to another they differ by up to about 0.01 Å. Lattice energies cannot be measured directly: they are thermochemical reference values obtained through the Born–Haber cycle, which combines measured quantities (heat of formation, sublimation energy, ionization energy, electron affinity). The values used are those commonly found in reference tables (for example, the CRC Handbook of Chemistry and Physics); other compilations give slightly different values. Some tables give the lattice energy with a positive sign (the energy needed to separate the ions), others with a negative sign (the energy released when the crystal forms); here it is negative.</p></details>
+<p>Simplifications: the ions are point charges in a rigid lattice, without thermal vibrations and without the zero-point energy of the lattice vibrations; the bond is taken as purely ionic; the Born–Mayer repulsion has its simplest form, with a single parameter ρ, set with the slider; the finite crystal does not relax at its surface. The 1D and 2D structures are models: the charges lie on a line or in a plane, but they interact in three-dimensional space, with the ordinary Coulomb law.</p>
+<p>Sources: E. Madelung, Phys. Z. 19, 524 (1918); P. P. Ewald, Ann. Phys. 369, 253 (1921); H. M. Evjen, Phys. Rev. 39, 675 (1932); M. Born and J. E. Mayer, Z. Phys. 75, 1 (1932); D. Borwein, J. M. Borwein and K. F. Taylor, J. Math. Phys. 26, 2999 (1985); C. Kittel, <i>Introduction to Solid State Physics</i>, ch. 3. Related app on this site: <a href="../electric/index.html" style="color:var(--sky)">the electric field of point charges</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: ionic crystals</h2>
+<p>Optional reading: where the calculation methods come from, how the lattice energy is obtained, and where Madelung sums and polar surfaces matter today.</p>
+<details><summary>Madelung, Ewald and Evjen</summary>
+<p><b>The first calculation.</b> In 1918 Erwin Madelung calculated the electrostatic energy of ionic lattices, starting from the structures just discovered by W. H. and W. L. Bragg through X-ray diffraction. The constant that bears his name is still the first step in any discussion of the cohesion of ionic crystals.</p>
+<p><b>A method that has survived a century.</b> In 1921 Paul Peter Ewald published the method that splits the sum into two quickly converging series, one in direct space and one in reciprocal space. Ewald was also one of the founders of modern crystallography, and his method is used today in almost all molecular dynamics simulations with electric charges: the Particle Mesh Ewald variant (1993) computes the electrostatic interactions in proteins, membranes and solutions with hundreds of thousands of atoms. Evjen's method (1932) remained popular in textbooks because it can be done with pencil and paper: a few neutral cubes already give the constant for NaCl with an error below one part in a thousand.</p>
+</details>
+<details><summary>How the lattice energy is obtained</summary>
+<p><b>A thermochemical detour.</b> Nobody can take a crystal apart into free ions and measure the energy needed. In 1919 Max Born and Fritz Haber (and, independently, Kasimir Fajans) proposed a cycle: the metal and the nonmetal are turned into gases of atoms, the atoms into ions, and the ions into the crystal. All steps can be measured except the last, and Hess's law gives the lattice energy as a difference. For NaCl it is about −786 kJ/mol, within a few percent of the value given by the Born–Mayer model.</p>
+<p><b>What the model lacks.</b> The differences of a few percent between the calculation and the thermochemical values have been attributed over time to the van der Waals attraction between electron clouds, the zero-point energy of the lattice vibrations, the polarization of the ions and the partly covalent character of the bond. For compounds such as AgCl or ZnS the differences are larger: their bonds have an important covalent character.</p>
+</details>
+<details><summary>Polar surfaces and the polar catastrophe</summary>
+<p><b>Tasker's classification.</b> In 1979 P. W. Tasker divided the surfaces of ionic crystals into three types: those with neutral layers, those with charged but symmetric, dipole-free layers, and polar ones, in which each repeating unit has a dipole perpendicular to the surface (J. Phys. C 12, 4977). The last have an electrostatic energy per unit area that grows with the thickness of the crystal, an effect related to the one in the finite-crystal graph for CsCl and ZnS, and are not stable without some compensation.</p>
+<p><b>An electron gas at an interface.</b> In 2004 Akira Ohtomo and Harold Hwang grew thin layers of LaAlO₃, an oxide with alternately charged atomic planes, on SrTiO₃, an oxide with neutral planes (Nature 427, 423). Although both materials are insulators, a conducting layer appeared at the interface. One possible explanation is a redistribution of electrons toward the interface, which compensates the potential that would otherwise grow with the thickness of the polar layer (the “polar catastrophe”). Defects, oxygen vacancies and growth conditions may also contribute to the conduction, however, and the role of each mechanism is still debated (for example, L. Yu and A. Zunger, Nat. Commun. 5, 5118 (2014)). The phenomenon opened a whole field of oxide electronics.</p>
+</details>
+<details><summary>Two-dimensional ionic crystals</summary>
+<p><b>Salt on metal.</b> NaCl films one or a few atomic layers thick, grown on copper or silver surfaces, are used in scanning tunneling microscopy as an ultrathin insulator: molecules placed on them are electronically decoupled from the metal, and their orbitals can be seen directly (J. Repp et al., Phys. Rev. Lett. 94, 026803 (2005)). The square lattice in the app has the geometry of such a layer.</p>
+<p><b>Honeycomb lattices.</b> Hexagonal boron nitride, with alternating boron and nitrogen atoms in a honeycomb lattice, is a two-dimensional insulator used as a substrate for graphene. Its resemblance to the lattice in the app is geometric only: its bond has an important covalent character. First-principles calculations (S. Ono, arXiv:2203.02122, 2022) found that, out of 20 alkali halides, 8 would be dynamically stable as a hexagonal two-dimensional layer and 16 as a tetragonal one.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "▶ Grow the region", "stop": "■ Stop", "com": "Comments", "subj": "Feedback: energy of an ionic crystal", "ops": ["Operating instructions", "Hide the instructions"],
+ "S": {"c1": "1D chain", "sq": "square lattice", "hc": "honeycomb lattice", "nacl": "NaCl", "cscl": "CsCl", "zns": "ZnS"}, "rs": "rock salt", "csst": "CsCl",
+ "ps": "Partial sums of the Madelung constant", "lsp": ["", "symmetric intervals", "discs", "spheres"], "lev": "neutral cubes", "lev1": "neutral intervals", "lev2": "neutral squares", "lhx": "neutral hexagons", "lco": "cubes + correction", "lhc": "hexagons + correction", "lex": "exact value (Ewald)", "lex1": "exact value (2 ln 2)", "loff": "▲▼ sums off the scale", "xr": "R / r₀", "yM": "M",
+ "pf": "Finite crystal: energy per ion", "xf": "N^(−1/d) ∝ 1/L", "yf": "U/N (z²e²/4πε₀r₀)", "lfin": "finite crystal", "lbulk": "infinite crystal, −M/2", "lfit": "extrapolation (last 2 points)", "lpol": "polar-cube limit, −M/2 + πr₀/(4a)", "calc": "computing…",
+ "pb": "Born–Mayer", "xb": "r (Å)", "yb": "U (kJ/mol)", "lc": "electrostatic only", "lrep": "repulsion", "ltot": "total", "lexp": "Born–Haber value",
+ "view": "The drawing shows only the ions in the cubic window of half-side 4.5 r₀; the sum uses the whole chosen region.", "ref": "reference ion",
+ "wt": {"c1": "weights: ends 1/2", "sq": "weights: sides 1/2 · corners 1/4", "hc": "weights at the edge: 1/3 or 2/3", "d3": "weights: faces 1/2 · edges 1/4 · corners 1/8"},
+ "none": "first neutral region:", "noreg": "No neutral region fits at this size yet; the first one has", "shp": {"c1": "interval of half-length", "sq": "square of half-side", "hc": "hexagon of radius", "d3": "cube of half-side"},
+ "h_c1": "Alternating +e and −e ions at distance r₀; each ion has 2 neighbors of opposite sign.", "h_sq": "A flat square lattice, with the geometry of a (100) plane of the NaCl crystal; 4 neighbors of opposite sign.", "h_hc": "A flat honeycomb lattice, with the geometry of hexagonal boron nitride; 3 neighbors of opposite sign.",
+ "h_nacl": "The rock salt structure: two interpenetrating face-centered cubic lattices; 6 neighbors of opposite sign.", "h_cscl": "The CsCl structure: one ion at the center of a cube with 8 ions of opposite sign at the corners.", "h_zns": "Zinc blende: each ion has 4 neighbors of opposite sign, at the vertices of a tetrahedron.",
+ "rM": "Madelung constant M (Ewald)", "rM1": "Madelung constant M (2 ln 2)", "rR": "Region size, R", "rS": ["", "Sum over the interval |x| ≤ R", "Sum over the disc of radius R", "Sum over the sphere of radius R"], "rE": "Sum over neutral cells (Evjen)", "rC": "Sum over neutral cells + correction", "rF": "Largest finite crystal: N ions; U/N", "rB": "U/N for the infinite crystal (−M/2)",
+ "rPl": "Polar-cube limit, −M/2 + πr₀/(4a)", "rXt": "Linear extrapolation (last 2 points)", "vsb": "relative to −M/2:", "vsp": "relative to the polar limit:",
+ "rcp": "Compound; its structure; M used", "ra": "Lattice constant a; r₀", "rd": "Calculated density", "rUM": "Madelung energy", "rBM": "Born–Mayer energy (chosen ρ)", "rX": "Lattice energy, thermochemical (Born–Haber) value", "rdev": "Born–Mayer deviation", "rfit": "ρ for which the calculation equals the Born–Haber value", "rkg": "Madelung energy / Born–Haber value, per kilogram"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+function tick(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;[['f0','1/1','16/11'],['f1','4/3','16/8'],['f2','4/5','16/8']].forEach(([i,a,b])=>{const f=$(i);f.style.aspectRatio=f.clientWidth<560?a:b;});document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// Electrostatic energy of ionic lattices. Lengths in units of the nearest-neighbour distance r0; the reference ion (+1) sits at the origin.
+// Madelung constants M (relative to r0) computed for this app with the Ewald method (2D Ewald for the planar lattices).
+const S3=Math.sqrt(3),F12='12px "Hanken Grotesk",sans-serif',CP='#ff6b8a',CN='#5ff5f0',CG='#ffd166';
+const ST={c1:{d:1,M:2*Math.LN2,Rm:40,cn:2},sq:{d:2,M:1.6155426267,Rm:24,cn:4},hc:{d:2,M:1.5422197217,Rm:24,cn:3},nacl:{d:3,M:1.7475645946,Rm:10,cn:6},
+  cscl:{d:3,M:1.7626747731,Rm:10,cn:8,a:2/S3,corr:Math.PI*S3/4},zns:{d:3,M:1.6380550534,Rm:10,cn:4,a:4/S3,corr:-Math.PI*S3/8}};
+// ions inside the box |x_k| <= B: arrays of positions, charges, and (honeycomb) the indices of the neutral cells that share the ion
+function ions(s,B){const P=[],Q=[],H=[];const add=(x,y,z,q,h)=>{if(Math.abs(x)<=B+1e-9&&Math.abs(y)<=B+1e-9&&Math.abs(z)<=B+1e-9&&(x*x+y*y+z*z>1e-12)){P.push(x,y,z);Q.push(q);if(h)H.push(h);}};
+  const n=Math.ceil(B)+1;
+  if(s==='c1')for(let i=-n;i<=n;i++)add(i,0,0,i%2?-1:1);
+  else if(s==='sq')for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)add(i,j,0,(i+j)%2?-1:1);
+  else if(s==='nacl')for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(let k=-n;k<=n;k++)add(i,j,k,(i+j+k)%2?-1:1);
+  else if(s==='cscl'){const a=ST.cscl.a,m=Math.ceil(B/a)+1;for(let i=-m;i<=m;i++)for(let j=-m;j<=m;j++)for(let k=-m;k<=m;k++){add(a*i,a*j,a*k,1);add(a*(i+.5),a*(j+.5),a*(k+.5),-1);}}
+  else if(s==='zns'){const h=ST.zns.a/2,m=Math.ceil(B/h)+2;for(let i=-m;i<=m;i++)for(let j=-m;j<=m;j++)for(let k=-m;k<=m;k++)if(!((i+j+k)&1)){add(h*i,h*j,h*k,1);add(h*(i+.5),h*(j+.5),h*(k+.5),-1);}}
+  else{const m=Math.ceil(B/1.5)+2;   // honeycomb: A at i*a1 + j*a2 (a = sqrt3), B = A + (sqrt3/2, 1/2); B belongs to the cells of A(i,j), A(i+1,j), A(i,j+1)
+    for(let i=-2*m;i<=2*m;i++)for(let j=-2*m;j<=2*m;j++){const x=S3*i+S3/2*j,y=1.5*j;add(x,y,0,1,[[i,j]]);add(x+S3/2,y+.5,0,-1,[[i,j],[i+1,j],[i,j+1]]);}}
+  return{P:Float64Array.from(P),Q:Float64Array.from(Q),H,n:Q.length};}
+const HCA=1.5*S3,hexd=(i,j)=>(Math.abs(i)+Math.abs(j)+Math.abs(i+j))/2;
+// partial sums over growing spheres: step function (radius, M)
+function sphereSums(L){const n=L.n,idx=new Int32Array(n),d=new Float64Array(n);for(let k=0;k<n;k++){idx[k]=k;d[k]=Math.hypot(L.P[3*k],L.P[3*k+1],L.P[3*k+2]);}
+  idx.sort((a,b)=>d[a]-d[b]);const R=[],M=[];let m=0;for(let k=0;k<n;k++){const i=idx[k];m-=L.Q[i]/d[i];if(k===n-1||d[idx[k+1]]-d[i]>1e-7){R.push(d[i]);M.push(m);}}return{R,M,d};}
+// neutral-cell (Evjen) weights for a region of size n
+function evW(s,L,n){const w=new Float64Array(L.n);
+  if(s==='hc'){for(let k=0;k<L.n;k++){const h=L.H[k];let c=0;for(const[i,j]of h)if(hexd(i,j)<=n)c++;w[k]=c/h.length;}return{w,size:n*S3};}
+  const h=s==='cscl'?(n+.5)*ST.cscl.a:s==='zns'?n*ST.zns.a:n,d=ST[s].d;
+  for(let k=0;k<L.n;k++){let f=1;for(let c=0;c<d;c++){const x=Math.abs(L.P[3*k+c]);if(x>h+1e-9){f=0;break;}if(Math.abs(x-h)<1e-9)f*=.5;}w[k]=f;}return{w,size:h};}
+function evSum(L,w){let m=0;for(let k=0;k<L.n;k++)if(w[k]){const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];m-=w[k]*L.Q[k]/Math.sqrt(x*x+y*y+z*z);}return m;}
+const CACHE={};
+function prep(s){if(CACHE[s])return CACHE[s];const S=ST[s],L=ions(s,S.Rm),sp=sphereSums(L),ev=[];
+  for(let n=1;;n++){const e=evW(s,L,n);if(e.size>S.Rm+1e-9)break;const m=evSum(L,e.w);
+    // honeycomb cells have a second moment sum(q r^2) = -1: the cells beyond the region add, to leading order, 3/(2 A_cell h),
+    // with h the apothem of the regular hexagon that has the area of the region, i.e. 2/(3 sqrt(1+3n(n+1)))
+    ev.push([e.size,m,n,s==='hc'?m+2/(3*Math.sqrt(1+3*n*(n+1))):NaN]);}
+  return CACHE[s]={L,sp,ev,V:ions(s,4.6)};}
+// ---------- finite crystals: exact pair sums, energy per ion in units z^2 e^2/(4 pi eps0 r0) ----------
+function crystal(s,L){const P=[],Q=[];const a=ST[s].a;
+  if(s==='c1')for(let i=0;i<L;i++){P.push(i,0,0);Q.push(i%2?-1:1);}
+  else if(s==='sq')for(let i=0;i<L;i++)for(let j=0;j<L;j++){P.push(i,j,0);Q.push((i+j)%2?-1:1);}
+  else if(s==='hc')for(let i=0;i<L;i++)for(let j=0;j<L;j++){const x=S3*i+S3/2*j,y=1.5*j;P.push(x,y,0,x+S3/2,y+.5,0);Q.push(1,-1);}
+  else if(s==='nacl')for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++){P.push(i,j,k);Q.push((i+j+k)%2?-1:1);}
+  else if(s==='cscl')for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++){P.push(a*i,a*j,a*k,a*(i+.5),a*(j+.5),a*(k+.5));Q.push(1,-1);}
+  else{const f=[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]];for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++)for(const[u,v,w]of f){P.push(a*(i+u),a*(j+v),a*(k+w),a*(i+u+.25),a*(j+v+.25),a*(k+w+.25));Q.push(1,-1);}}
+  const n=Q.length,X=Float64Array.from(P);let e=0;
+  for(let i=0;i<n;i++){const xi=X[3*i],yi=X[3*i+1],zi=X[3*i+2],qi=Q[i];let s2=0;for(let j=i+1;j<n;j++){const dx=X[3*j]-xi,dy=X[3*j+1]-yi,dz=X[3*j+2]-zi;s2+=Q[j]/Math.sqrt(dx*dx+dy*dy+dz*dz);}e+=qi*s2;}
+  return[n,e/n];}
+const SIZES={c1:[4,8,16,32,64,128,256,512,1024,2048],sq:[4,8,12,16,24,32,40,48],hc:[3,4,6,8,12,16,24,32],nacl:[2,4,6,8,10,12,14],cscl:[2,3,4,6,8,10],zns:[1,2,3,4,5,6]},POLAR={cscl:1,zns:1};
+const FIN={};let finBusy=false;
+function finStep(){for(const s of[cfg().st]){const f=FIN[s]||(FIN[s]=[]);if(f.length<SIZES[s].length){const L=SIZES[s][f.length],[n,e]=crystal(s,L);f.push([L,n,e]);draw();table();setTimeout(finStep,0);return;}}finBusy=false;}
+function finStart(){if(!finBusy){finBusy=true;setTimeout(finStep,30);}}
+// ---------- compounds: lattice constant (Å, room temperature), charge number, molar mass (g/mol), experimental lattice energy (kJ/mol, Born–Haber) ----------
+const CMP={LiF:['nacl',4.0263,1,25.94,-1030],NaCl:['nacl',5.6402,1,58.44,-786],NaBr:['nacl',5.9772,1,102.89,-747],NaI:['nacl',6.4728,1,149.89,-704],CsCl:['cscl',4.123,1,168.36,-657],CsBr:['cscl',4.291,1,212.81,-632],CsI:['cscl',4.567,1,259.81,-600],MgO:['nacl',4.212,2,40.30,-3795],CaO:['nacl',4.811,2,56.08,-3414],SrO:['nacl',5.160,2,103.62,-3217]};
+$('cp').innerHTML=Object.keys(CMP).map(k=>`<option value="${k}"${k==='NaCl'?' selected':''}>${k.replace(/([A-Za-z])(\d)/g,'$1$2')}</option>`).join('');
+const KC=1389.3546,NA=6.02214076e23,EVM=96.485332;   // e^2 N_A/(4 pi eps0) in kJ/mol·Å; kJ/mol per eV
+function comp(c,rho){const[s,a,z,mu,ex]=CMP[c],r0=s==='nacl'?a/2:a*S3/2,M=ST[s].M,A=KC*M*z*z,Um=-A/r0,Ub=Um*(1-rho/r0),Z=s==='nacl'?4:1,dens=Z*mu/(NA*Math.pow(a*1e-8,3));
+  return{s,a,z,mu,ex,r0,M,A,Um,Ub,dens,rho,rfit:r0*(1-ex/Um),C:A/(r0*r0)*rho*Math.exp(r0/rho)};}
+let RR=+$('rr').value;   // region size: continuous, so that the animation does not depend on the slider step
+const cfg=()=>({st:$('st').value,R:RR,me:$('me').value,zs:$('zs').value,cp:$('cp').value,rho:+$('rh').value});
+function tri(cx,x,y,up){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-4,y+(up?7:-7));cx.lineTo(x+4,y+(up?7:-7));cx.closePath();cx.fill();}
+// straight line through the two largest finite crystals, extended to N -> infinity
+function extr(s){const f=FIN[s]||[],d=ST[s].d;if(f.length<2)return null;const a=f[f.length-1],b=f[f.length-2],x1=Math.pow(a[1],-1/d),x2=Math.pow(b[1],-1/d);return{x2,y2:b[2],y0:a[2]-(a[2]-b[2])/(x1-x2)*x1};}
+const polar=s=>POLAR[s]?-ST[s].M/2+Math.PI/(4*ST[s].a):NaN;   // uniformly polarized cube: depolarization energy pi/(4a) per ion
+// ---------- drawing ----------
+function lab(cx,tx,x,y,al,c,f){cx.fillStyle=c||'#bfe3da';cx.font=f||F12;cx.textAlign=al||'center';cx.fillText(tx,x,y);}
+function pax(v,ox,w,x0,x1,y0,y1,xl,yl,ti,oy=0,hh=v.H,mt=26){const cx=v.x,H=oy+hh,m={l:52,r:12,t:oy+mt,b:30};if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const X=s=>ox+m.l+(s-x0)/(x1-x0)*(w-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);cx.font=F12;cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=tick(x1-x0),sy=tick(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(ox+m.l,Y(s));cx.lineTo(ox+w-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),ox+m.l-6,Y(s)+4);}
+  cx.lineWidth=4;cx.strokeStyle='#073f3a';cx.strokeText(xl,ox+w-m.r-4,H-m.b-6);cx.fillText(xl,ox+w-m.r-4,H-m.b-6);cx.textAlign='left';cx.strokeText(yl,ox+m.l+6,m.t+14);cx.fillText(yl,ox+m.l+6,m.t+14);cx.lineWidth=1;
+  lab(cx,ti,ox+m.l,oy+16,'left','#5ff5f0','600 13px "Hanken Grotesk",sans-serif');
+  cx.save();cx.beginPath();cx.rect(ox+m.l,m.t,w-m.l-m.r,H-m.t-m.b);cx.clip();return{X,Y,L:ox+m.l,R:ox+w-m.r,T:m.t,B:H-m.b,H};}
+function line(cx,pts,col,lw,dash){cx.strokeStyle=col;cx.lineWidth=lw||1.8;cx.setLineDash(dash||[]);cx.beginPath();let f=1;for(const[a,b]of pts){if(!isFinite(a)||!isFinite(b)){f=1;continue;}f?cx.moveTo(a,b):cx.lineTo(a,b);f=0;}cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function legendV(cx,items,x,y){cx.font=F12;cx.lineWidth=4;cx.strokeStyle='#073f3a';for(const[tx,col]of items){cx.textAlign='right';cx.strokeText(tx,x,y);lab(cx,tx,x,y,'right',col);y-=16;}cx.lineWidth=1;}
+function legend(cx,items,x,y,xmin=0,dry){cx.font=F12;cx.textAlign='right';cx.lineWidth=4;cx.strokeStyle='#073f3a';const x0=x;for(const[tx,col]of items){const w=cx.measureText(tx).width;if(x-w<xmin&&x<x0){x=x0;y+=16;}if(!dry){cx.strokeText(tx,x,y);lab(cx,tx,x,y,'right',col);}x-=w+12;}cx.lineWidth=1;return y;}
+let yaw=0.6,pitch=0.42;
+function scene(){const v=CV.c0;if(!v)return;const cx=v.x,c=cfg(),S=ST[c.st],D=prep(c.st),R=c.R;cx.clearRect(0,0,v.W,v.H);
+  // weights of the drawn region
+  const show=S.d===3?Math.min(R,4.5):Math.min(R,S.d===1?40:24),L=S.d===3?D.V:D.L;let W=null,sz=R;
+  if(c.me==='e'){let best=null;for(const e of D.ev)if(e[0]<=R+1e-9)best=e;const n=best?best[2]:0;sz=best?best[0]:0;if(n){const e=evW(c.st,L,n);W=e.w;}else W=new Float64Array(L.n);}
+  const wOf=k=>{if(W)return W[k];const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];return x*x+y*y+z*z<=R*R+1e-9?1:0;};
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const prj=(x,y,z)=>S.d<3?[x,y,0]:[cy*x-sy*y,(sy*x+cy*y)*sp+z*cp,(sy*x+cy*y)*cp-z*sp];   // rotate about z, then tilt
+  const ext=S.d===1?Math.max(show,3)+1:S.d===2?Math.max(show,2)+1:Math.max(show,1.5)*1.6+0.6,sc=S.d===1?(v.W-40)/(2*ext):Math.min(v.W,v.H-30)/(2*ext),ox=v.W/2,oy=S.d===1?v.H/2:(v.H+14)/2;
+  const items=[];const lim=S.d===3?Math.max(show,1.5)+0.01:ext;
+  for(let k=0;k<L.n;k++){const x=L.P[3*k],y=L.P[3*k+1],z=L.P[3*k+2];if(Math.abs(x)>lim||Math.abs(y)>lim||Math.abs(z)>lim)continue;const w=wOf(k);if(S.d===3&&!w)continue;const p=prj(x,y,z);items.push([p[2],p[0],p[1],L.Q[k],w]);}
+  items.push([prj(0,0,0)[2],0,0,1,2]);items.sort((a,b)=>b[0]-a[0]);
+  const rad=Math.max(1.5,Math.min(9,sc*(S.d===3?0.22:0.3)));
+  // region outline
+  cx.strokeStyle=CG;cx.setLineDash([5,4]);cx.lineWidth=1.5;
+  if(c.me==='s'){cx.beginPath();if(S.d===1){cx.moveTo(ox-R*sc,oy-20);cx.lineTo(ox-R*sc,oy+20);cx.moveTo(ox+R*sc,oy-20);cx.lineTo(ox+R*sc,oy+20);}else cx.arc(ox,oy,Math.min(R,ext)*sc,0,TAU);cx.stroke();}
+  else if(sz>0){if(S.d===3){const h=sz,E=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a,b,d])=>prj(a*h,b*h,d*h));if(h<=4.6){for(const[a,b]of[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]){cx.beginPath();cx.moveTo(ox+E[a][0]*sc,oy-E[a][1]*sc);cx.lineTo(ox+E[b][0]*sc,oy-E[b][1]*sc);cx.stroke();}}}
+    else if(c.st==='hc'){const n=Math.round(sz/S3),r=n*S3+0.8;cx.beginPath();for(let k=0;k<=6;k++){const a=k*Math.PI/3;const px=ox+r*Math.cos(a)*sc,py=oy-r*Math.sin(a)*sc;k?cx.lineTo(px,py):cx.moveTo(px,py);}cx.stroke();}
+    else if(S.d===2)cx.strokeRect(ox-sz*sc,oy-sz*sc,2*sz*sc,2*sz*sc);else{cx.beginPath();cx.moveTo(ox-sz*sc,oy-20);cx.lineTo(ox-sz*sc,oy+20);cx.moveTo(ox+sz*sc,oy-20);cx.lineTo(ox+sz*sc,oy+20);cx.stroke();}}
+  cx.setLineDash([]);cx.lineWidth=1;
+  // ions: full colour = weight 1, a filled sector = fractional weight (neutral cells), faint = outside the region
+  for(const[dz,x,y,q,w]of items){const px=ox+x*sc,py=oy-y*sc,col=q>0?CP:CN;const shade=S.d===3?0.55+0.45*Math.max(0,Math.min(1,0.5-dz/(2*ext))):1;
+    if(w===2){cx.fillStyle=CG;cx.beginPath();cx.arc(px,py,rad*1.25,0,TAU);cx.fill();continue;}
+    cx.globalAlpha=shade;
+    if(w>=1){cx.fillStyle=col;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();}
+    else if(w>0){cx.fillStyle=col;cx.globalAlpha=0.25*shade;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();cx.globalAlpha=shade;cx.beginPath();cx.moveTo(px,py);cx.arc(px,py,rad,-Math.PI/2,-Math.PI/2+TAU*w);cx.closePath();cx.fill();}
+    else{cx.globalAlpha=0.22;cx.fillStyle=col;cx.beginPath();cx.arc(px,py,rad,0,TAU);cx.fill();}
+    cx.globalAlpha=1;}
+  lab(cx,`${T.S[c.st]} · +ze`,10,18,'left',CP,'600 12px "Hanken Grotesk",sans-serif');lab(cx,'−ze',10+cx.measureText(`${T.S[c.st]} · +ze`).width+8,18,'left',CN,'600 12px "Hanken Grotesk",sans-serif');lab(cx,T.ref,10,34,'left',CG);
+  if(c.me==='e'){lab(cx,T.wt[S.d===3?'d3':c.st],10,50,'left');if(!sz)lab(cx,`${T.none} ${dec(D.ev[0][0],2)} r₀`,10,66,'left',CP);}
+  if(S.d===3&&R>4.5)lab(cx,T.view,10,v.H-10,'left');}
+function plots(){const c=cfg(),S=ST[c.st],D=prep(c.st);
+  let v=CV.c1;if(v){const cx=v.x;cx.clearRect(0,0,v.W,v.H);
+    const sp=[];for(let k=0;k<D.sp.R.length&&D.sp.R[k]<=S.Rm;k++)sp.push([D.sp.R[k],D.sp.M[k]]);   // one point for each new shell of ions
+    const hasC=S.corr||c.st==='hc',cv=e=>S.corr?e[1]+S.corr:e[3];
+    let y0,y1;if(c.zs==='a'){y0=y1=S.M;for(const p of sp.concat(D.ev)){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}const p=(y1-y0)*0.06;y0-=p;y1+=p;}
+    else{const span=S.d===3?2.6:S.d===2?1.2:0.7;y0=S.M-span;y1=S.M+span;}
+    const off=sp.some(p=>p[1]>y1||p[1]<y0),leg=[[S.d===1?T.lex1:T.lex,'#fff'],[T.lsp[S.d],CN]].concat(off?[[T.loff,CN]]:[],[[c.st==='hc'?T.lhx:S.d===2?T.lev2:S.d===1?T.lev1:T.lev,CG]],S.corr?[[T.lco,CP]]:c.st==='hc'?[[T.lhc,CP]]:[]);
+    cx.font=F12;const nar=v.W<700||leg.length>3,A=pax(v,0,v.W,0,S.Rm,y0,y1,T.xr,T.yM,T.ps,0,v.H,nar?legend(cx,leg,v.W-14,36,8,1)+22:26);
+    line(cx,[[A.L,A.Y(S.M)],[A.R,A.Y(S.M)]],'#ffffff',1.4,[6,4]);
+    cx.fillStyle=CN;for(const[r,m]of sp){if(m>y1||m<y0){tri(cx,A.X(r),m>y1?A.T+1:A.B-1,m>y1);}else{cx.beginPath();cx.arc(A.X(r),A.Y(m),S.d===1?2.5:1.8,0,TAU);cx.fill();}}
+    line(cx,D.ev.map(e=>[A.X(e[0]),A.Y(e[1])]),CG,2);D.ev.forEach(e=>{cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(e[0]),A.Y(e[1]),3,0,TAU);cx.fill();});
+    if(hasC){line(cx,D.ev.map(e=>[A.X(e[0]),A.Y(cv(e))]),CP,2);D.ev.forEach(e=>{cx.fillStyle=CP;cx.beginPath();cx.arc(A.X(e[0]),A.Y(cv(e)),3,0,TAU);cx.fill();});}
+    line(cx,[[A.X(c.R),A.T],[A.X(c.R),A.B]],'#bfe3da',1,[2,3]);
+    cx.restore();legend(cx,leg,v.W-14,nar?36:16,nar?8:330);}
+  v=CV.c2;if(v){const cx=v.x,vert=v.W<560,w=vert?v.W:v.W/2,hh=vert?v.H/2:v.H,o2=vert?[0,hh]:[w,0];cx.clearRect(0,0,v.W,v.H);
+    // finite crystal
+    const f=FIN[c.st]||[],xs=f.map(r=>Math.pow(r[1],-1/S.d)),pl=polar(c.st),ex=extr(c.st);let lo=-S.M/2,hi=-S.M/2;f.forEach(r=>{lo=Math.min(lo,r[2]);hi=Math.max(hi,r[2]);});const pad=(hi-lo)*0.15+0.02;
+    let A=pax(v,0,w,0,Math.max(0.55,...xs.map(x=>x*1.05)),lo-pad,hi+pad,T.xf,T.yf,T.pf,0,hh);
+    line(cx,[[A.L,A.Y(-S.M/2)],[A.R,A.Y(-S.M/2)]],'#ffffff',1.4,[6,4]);
+    if(isFinite(pl))line(cx,[[A.L,A.Y(pl)],[A.R,A.Y(pl)]],CN,1.4,[6,4]);
+    if(ex)line(cx,[[A.X(0),A.Y(ex.y0)],[A.X(ex.x2),A.Y(ex.y2)]],CP,1.2,[3,3]);
+    line(cx,f.map((r,i)=>[A.X(xs[i]),A.Y(r[2])]),CG,1.6);f.forEach((r,i)=>{cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(xs[i]),A.Y(r[2]),3.5,0,TAU);cx.fill();});
+    if(f.length<SIZES[c.st].length)lab(cx,T.calc,(A.L+A.R)/2,A.T+40,'center');
+    cx.restore();legendV(cx,[[T.lbulk,'#fff']].concat(isFinite(pl)?[[T.lpol,CN]]:[],[[T.lfin,CG],[T.lfit,CP]]),w-16,A.Y(-S.M/2)-10);
+    // Born–Mayer: the window shows the whole electrostatic curve; curves that leave it at the top are marked with a triangle
+    const k=comp(c.cp,c.rho),r0=k.r0,ra=0.62*r0,rb=2.3*r0,rep=r=>k.C*Math.exp(-r/k.rho),Uc=r=>-k.A/r,U=r=>Uc(r)+rep(r);
+    const ymin=Math.min(k.Um/0.62*1.04,k.ex*1.1),ymax=-ymin*0.4,dr=(rb-ra)/200;
+    A=pax(v,o2[0],w,ra,rb,ymin,ymax,T.xb,T.yb,`${T.pb}: ${c.cp}`,o2[1],hh);
+    const pts=f2=>{const p=[];for(let j=0;j<=200;j++){const r=ra+dr*j;p.push([A.X(r),A.Y(f2(r))]);}return p;};
+    const mark=(f2,col)=>{cx.fillStyle=col;for(let j=0;j<200;j++){const r=ra+dr*j;if((f2(r)>ymax)!==(f2(r+dr)>ymax))tri(cx,A.X(r+dr/2),A.T+1,true);}};
+    line(cx,[[A.L,A.Y(0)],[A.R,A.Y(0)]],'#bfe3da',1);line(cx,pts(Uc),CN,1.4,[6,4]);line(cx,pts(rep),'#bfe3da',1.2,[2,3]);line(cx,pts(U),CG,2.2);mark(rep,'#bfe3da');mark(U,CG);
+    line(cx,[[A.X(r0-0.25),A.Y(k.ex)],[A.X(r0+0.25),A.Y(k.ex)]],CP,3);cx.fillStyle=CG;cx.beginPath();cx.arc(A.X(r0),A.Y(k.Ub),4,0,TAU);cx.fill();
+    cx.restore();legendV(cx,[[T.lexp,CP],[T.ltot,CG],[T.lrep,'#bfe3da'],[T.lc,CN]],v.W-16,v.H-38);}}
+function draw(){scene();plots();}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+const pct=(x,r)=>{const p=100*(x-r)/Math.abs(r);return(p>0?'+':'')+dec(p,2)+' %';};
+function table(){const c=cfg(),S=ST[c.st],D=prep(c.st);let sp=NaN;for(let k=0;k<D.sp.R.length&&D.sp.R[k]<=c.R+1e-9;k++)sp=D.sp.M[k];let ev=null;for(const e of D.ev)if(e[0]<=c.R+1e-9)ev=e;
+  const f=FIN[c.st]||[],fl=f[f.length-1],k=comp(c.cp,c.rho),u=x=>`${dec(x,0)} kJ/mol; ${dec(x/EVM,2)} eV`,pl=polar(c.st),ex=extr(c.st),no=`— (${T.none} ${dec(D.ev[0][0],2)} r₀)`;
+  const r=[[S.d===1?T.rM1:T.rM,dec(S.M,5)],[T.rR,dec(c.R,2)+' r₀'],[T.rS[S.d],dec(sp,4)],[T.rE,ev?`${dec(ev[1],5)} (${T.shp[S.d===3?'d3':c.st]} ${dec(ev[0],2)} r₀)`:no]];
+  if(S.corr)r.push([T.rC,ev?dec(ev[1]+S.corr,5):'—']);if(c.st==='hc')r.push([T.rC,ev?dec(ev[3],5):'—']);
+  r.push([T.rF,fl?`${fl[1]}; ${dec(fl[2],4)}`:T.calc],[T.rB,dec(-S.M/2,4)]);if(isFinite(pl))r.push([T.rPl,dec(pl,4)]);
+  r.push([T.rXt,ex&&f.length===SIZES[c.st].length?`${dec(ex.y0,4)}; ${isFinite(pl)?T.vsp:T.vsb} ${pct(ex.y0,isFinite(pl)?pl:-S.M/2)}`:T.calc],
+    [T.rcp,`${c.cp}; ${k.s==='nacl'?T.rs:T.csst}; M = ${dec(k.M,5)}`],[T.ra,`${dec(k.a,3)} Å; ${dec(k.r0,3)} Å`],[T.rd,`${dec(k.dens,3)} g/cm³`],[T.rUM,u(k.Um)],[T.rBM,u(k.Ub)],[T.rX,u(k.ex)],[T.rdev,dec(100*(k.Ub-k.ex)/k.ex,1)+' %'],[T.rfit,dec(k.rfit,3)+' Å'],
+    [T.rkg,`${dec(k.Um/k.mu,1)} / ${dec(k.ex/k.mu,1)} MJ/kg`]);
+  $('tb').innerHTML=rows(r);}
+function upd(){const st=$('st').value,S=ST[st],rr=$('rr');rr.max=S.Rm;RR=Math.min(RR,S.Rm);rr.value=RR;const c=cfg(),e0=prep(st).ev[0][0];
+  $('rrv').textContent=`R = ${dec(RR,2)} r₀`;$('rhv').textContent=dec(c.rho,3)+' Å';$('me').options[0].textContent=T.lsp[S.d];$('c0').style.touchAction=S.d===3?'none':'';
+  $('hi').textContent=T['h_'+st];$('stt').textContent=c.me==='e'&&RR<e0-1e-9?`${T.noreg} ${dec(e0,2)} r₀.`:'';finStart();draw();table();
+  mail(`structure ${st}, R = ${dec(RR,2)} r0, drawing ${c.me}, scale ${c.zs}, compound ${c.cp}, rho = ${c.rho} A`);}
+// growing the region: one animation loop at most; moving the slider or changing the structure stops it
+let raf=0,last=0;$('go').textContent=T.go;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;$('go').textContent=T.go;}
+function loop(now){const Rm=ST[$('st').value].Rm;RR=Math.min(Rm,RR+Math.min(0.1,Math.max(0,now-last)/1000)*Rm/12);last=now;raf=0;upd();if(RR<Rm)raf=requestAnimationFrame(loop);else stop();}
+$('go').onclick=()=>{if(raf)return stop();if(RR>=ST[$('st').value].Rm-1e-9){RR=1;upd();}$('go').textContent=T.stop;last=performance.now();raf=requestAnimationFrame(loop);};
+$('rr').oninput=()=>{stop();RR=+$('rr').value;upd();};$('st').onchange=()=>{stop();upd();};
+['me','zs','cp','rh'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+// rotate the 3D lattice by dragging, or with the arrow keys when the drawing has the focus
+{const c=$('c0');let drag=null;const turn=(a,b)=>{yaw+=a;pitch=Math.max(-1.4,Math.min(1.4,pitch+b));scene();};c.tabIndex=0;
+ c.onpointerdown=e=>{if(ST[$('st').value].d<3)return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};
+ c.onpointermove=e=>{if(!drag)return;turn((e.clientX-drag[0])*0.01,(e.clientY-drag[1])*0.01);drag=[e.clientX,e.clientY];};c.onpointerup=c.onpointercancel=()=>{drag=null;};
+ c.onkeydown=e=>{const k={ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,-0.1],ArrowDown:[0,0.1]}[e.key];if(!k||ST[$('st').value].d<3)return;e.preventDefault();turn(k[0],k[1]);};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window.redraw=draw;window._t={prep,comp,crystal,FIN,ST,cfg,extr,polar};
+upd();
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-19T23:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

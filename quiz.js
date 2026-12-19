@@ -20,19 +20,20 @@ function quiz(btn){
   const w=document.createElement('div');w.id='qz';w.innerHTML=`<div class="hd"><span>${L[0]}</span><button title="${L[11]}">–</button><button title="${L[10]}">×</button></div><div class="bd"></div>`;
   document.body.append(w);const bd=w.querySelector('.bd'),[bm,bx]=w.querySelectorAll('.hd button');
   let Q,i,score;
-  // what the student typed -> possible values ([] = not a number). Accepts 3.25, 3,25, -2, 1.2e-3, 1,2·10^-3, 1.2×10⁻³;
-  // "1,234" or "1.234" is tried both as a decimal and with a thousands separator, so neither habit is punished.
+  // what the student typed -> its value ([] = not a number). Accepts 3.25, 3,25, -2, 1.2e-3, 1,2·10^-3, 1.2×10⁻³.
+  // A single separator (point or comma) is always the decimal mark, so "1,234" means 1.234 and never 1234;
+  // thousands separators are recognised only when unambiguous: 1.234.567, 1,234,567, 1.234,5 or 1,234.5.
   const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
   function read(t){
     t=t.trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>SUP[c]).replace(/[×x·*]10\^?/i,'e');
-    const out=[];
-    if(/^[+-]?(\d+[.,]?\d*|[.,]\d+)(e[+-]?\d+)?$/i.test(t))out.push(parseFloat(t.replace(',','.')));
-    if(/^[+-]?\d{1,3}([.,]\d{3})+$/.test(t))out.push(parseFloat(t.replace(/[.,]/g,'')));
-    return out.filter(Number.isFinite);
+    const m=/^([+-]?)(\d*[.,]?\d*|\d{1,3}(?:([.,])\d{3})+(?:(?!\3)[.,]\d*)?)(e[+-]?\d+)?$/i.exec(t);
+    if(!m||!/\d/.test(m[2]))return [];
+    let n=m[2];if(m[3]){const d=n.lastIndexOf(m[3]===','?'.':',');n=(d<0?n:n.slice(0,d)).split(m[3]).join('')+(d<0?'':'.'+n.slice(d+1));}else n=n.replace(',','.');
+    const v=parseFloat(m[1]+n+(m[4]||''));return Number.isFinite(v)?[v]:[];
   }
   const fmt=x=>{const t=+x.toPrecision(4)+'';return document.documentElement.lang==='en'?t:t.replace('.',',');};
   function start(){Q=QUIZ.map(o=>{o=o.make?{...o,...o.make()}:{...o};
-    if(o.o){const k=o.o.map((_,j)=>j).sort(()=>Math.random()-0.5);o.o=k.map(j=>o.o[j]);o.a=k.indexOf(o.a);}   // options in random order
+    if(o.o){const k=o.o.map((_,j)=>j);for(let j=k.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[k[j],k[r]]=[k[r],k[j]];}o.o=k.map(j=>o.o[j]);o.a=k.indexOf(o.a);}   // options in uniformly random order (Fisher–Yates)
     return o;});i=0;score=0;show();}
   function show(){
     if(i===Q.length){bd.innerHTML=`<p><b>${L[8]} ${score} / ${Q.length}</b></p><button>${L[9]}</button>`;bd.querySelector('button').onclick=start;return;}

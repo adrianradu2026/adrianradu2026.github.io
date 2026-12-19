@@ -1,0 +1,28 @@
+// Quiz questions for the ionic-crystal energy app (English).
+const KQ=1389.3546,MNa=1.747565,NAQ=6.02214076e23;
+const QUIZ=[
+ {q:"What does the Madelung constant of an ionic lattice depend on?",o:["only on the geometry of the lattice","on the charge of the ions","on the distance r<sub>0</sub> between neighbors"],a:0,
+  e:"M is defined after the charges are normalized to the charge of the reference ion and the distances to r<sub>0</sub>: only relative charges (±1) and relative distances remain, that is, the arrangement of the ions. The charge and r<sub>0</sub> appear separately, in the factor z²e²/(4πε<sub>0</sub>r<sub>0</sub>)."},
+ {q:"Predict, then check: for NaCl you add the contributions of the ions over ever larger spheres centered on the reference ion. The partial sums…",o:["keep jumping by large amounts and do not converge","converge quickly to 1.7476","grow without limit"],a:0,
+  e:"Each new spherical shell brings a large net charge of one sign or the other. The series is only conditionally convergent, and for NaCl it has been proved that the sum over spheres does not converge."},
+ {q:"Why, in Evjen's method, do ions on the faces of the cube enter with 1/2 of their charge, those on edges with 1/4 and those at corners with 1/8?",o:["so that each region is neutral and dipole-free","to account for the vibrations of the ions","because surface ions have a smaller charge"],a:0,
+  e:"Each boundary ion is shared between neighboring cubes. The neutral, symmetric region has neither charge nor dipole. Its second moment, however, can remain nonzero (CsCl, ZnS), and then a correction is needed."},
+ {q:"Predict, then check: for CsCl, the sums over neutral cubes (Evjen), without correction, converge…",o:["to a wrong value, because of the second moment of the cell","exactly to 1.7627","not at all"],a:0,
+  e:"The neutral CsCl cell has Σqr² ≠ 0. A large region made of such cells has a double layer of charge at its surface, which adds a constant potential inside; the sums tend to about 0.402. After subtracting this term they approach 1.7627, which is the limit, not the value for each finite cube."},
+ {q:"What is the correct order of the Madelung constants?",o:["1D chain < square lattice < NaCl < CsCl","CsCl < NaCl < square lattice < 1D chain","all are equal to 1.7476"],a:0,
+  e:"1.386 < 1.616 < 1.748 < 1.763: in this set the constant grows with the number of nearest neighbors of opposite sign (2, 4, 6, 8), but much more slowly than that number. It is a trend, not a general rule: ZnS, with 4 neighbors, has 1.638, more than the square lattice."},
+ {q:"Calculate: the Madelung constant of the infinite chain of alternating +e and −e ions at equal distances.",a:2*Math.LN2,u:"",tol:0.005,
+  e:"M = 2(1 − 1/2 + 1/3 − 1/4 + …) = 2 ln 2 = 1.386."},
+ {make(){const r=qr(200,330)/100,U=-KQ*MNa/r;return{q:`Calculate: the Madelung energy per mole of AB formula units (ion pairs) of a crystal with the NaCl structure (M = 1.7476), with ions ±e and nearest-neighbor distance r<sub>0</sub> = ${qf(r)} Å, in kJ/mol (with sign: the energy is negative).`,a:U,u:"kJ/mol",tol:0.02,
+  e:`U = −N<sub>A</sub>Me²/(4πε<sub>0</sub>r<sub>0</sub>) = −1389.4 kJ·Å/mol · 1.7476 / ${qf(r)} Å = ${qf(U)} kJ/mol.`};}},
+ {make(){const r1=qr(270,290)/100,r2=qr(200,215)/100,k=4*r1/r2;return{q:`Calculate: how many times larger in magnitude is the Madelung energy of a hypothetical crystal with ions ±2e and r<sub>0</sub> = ${qf(r2)} Å than that of one with ions ±e and r<sub>0</sub> = ${qf(r1)} Å? Both have the NaCl structure (the values of r<sub>0</sub> are close to those of MgO and NaCl).`,a:k,u:"",tol:0.02,
+  e:`The magnitude of the energy is proportional to z²/r<sub>0</sub>: the ratio is 2² · ${qf(r1)}/${qf(r2)} = ${qf(k)}.`};}},
+ {make(){const r=qr(200,330)/100,rho=qr(28,36)/100,U=-KQ*MNa/r*(1-rho/r);return{q:`Calculate: the lattice energy per mole of AB ion pairs in the Born–Mayer model, at the local minimum r<sub>0</sub>, for a crystal with the NaCl structure, ions ±e, r<sub>0</sub> = ${qf(r)} Å and ρ = ${qf(rho)} Å, in kJ/mol.`,a:U,u:"kJ/mol",tol:0.02,
+  e:`U(r<sub>0</sub>) = −(1389.4 · 1.7476/${qf(r)}) · (1 − ${qf(rho)}/${qf(r)}) = ${qf(U)} kJ/mol. The formula holds at the local minimum (r<sub>0</sub> &gt; 2ρ); the model does not describe very small distances.`};}},
+ {q:"Why does an ionic crystal not collapse under the electrostatic attraction between ions of opposite sign?",o:["overlapping electron clouds repel strongly (a quantum effect related to the Pauli principle)","electrostatic attractions and repulsions cancel exactly","gravity keeps the ions apart"],a:0,
+  e:"With electrostatic forces alone there is no stable equilibrium (Earnshaw's theorem): the Madelung energy decreases without limit as the ions approach. The short-range repulsion creates a local minimum at r<sub>0</sub>; at much smaller distances the Born–Mayer model is no longer valid."},
+ {q:"Predict, then check: a finite cube of NaCl with a few thousand ions. Its energy per ion, compared with that of the infinite crystal, is…",o:["less negative: surface ions have fewer neighbors","more negative: the surface adds bonds","exactly the same"],a:0,
+  e:"Surface ions are bound more weakly; their fraction decreases as 1/L, so the energy per ion approaches −M/2 approximately linearly in 1/L."},
+ {make(){const a=qr(400,650)/100,mu=qr(25,150),d=4*mu/(NAQ*Math.pow(a*1e-8,3));return{q:`Calculate: the density of a hypothetical crystal with the NaCl structure (4 ion pairs in the cubic cell), with lattice constant a = ${qf(a)} Å and molar mass ${mu} g/mol, in g/cm³.`,a:d,u:"g/cm³",tol:0.02,
+  e:`ρ = 4μ/(N<sub>A</sub>a³) = 4 · ${mu} / (6.022·10²³ · (${qf(a)}·10⁻⁸ cm)³) = ${qf(d)} g/cm³.`};}}
+];

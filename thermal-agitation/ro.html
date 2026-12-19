@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agitația termică: molecule într-un cilindru cu piston</title>
+<meta name="description" content="Simulare interactivă de dinamică moleculară în două dimensiuni: un gaz sau un amestec de două gaze într-un cilindru cu piston, cu încălzitor, răcitor, înveliș adiabatic, robinete, pompă de vid și gravitație. Distribuția Maxwell, echilibrul termic, procese termodinamice, gaz ideal și gaz real (Lennard-Jones, comparat cu van der Waals) până la condensare.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/thermal-agitation/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/thermal-agitation/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/thermal-agitation/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/thermal-agitation/">
+<link rel="canonical" href="https://adrianradu.com/thermal-agitation/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agitația termică: molecule într-un cilindru cu piston">
+<meta property="og:description" content="Simulare interactivă de dinamică moleculară în două dimensiuni: un gaz sau un amestec de două gaze într-un cilindru cu piston, cu încălzitor, răcitor, înveliș adiabatic, robinete, pompă de vid și gravitație. Distribuția Maxwell, echilibrul termic, procese termodinamice, gaz ideal și gaz real (Lennard-Jones, comparat cu van der Waals) până la condensare.">
+<meta property="og:url" content="https://adrianradu.com/thermal-agitation/ro.html">
+<meta property="og:image" content="https://adrianradu.com/thermal-agitation/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c4d45;--panel:#073f3a;--ink:#ffffff;--dim:#bfe3da;--line:#2a8f80;--sky:#5ff5f0;--fx:#ff5c8a;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#d9f2ec;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(95,245,240,.25)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#22a06b}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(95,245,240,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:5/4}#f1,#f2{aspect-ratio:16/7}@media(max-width:600px){#f1,#f2{aspect-ratio:4/5}}#tb td:first-child{white-space:normal;color:var(--dim)}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1c2b4a;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../apps/ro.html#didactica">← Aplicații interactive</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Agitația termică</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Câteva sute de molecule se mișcă după legile lui Newton într-un cilindru cu piston. Din ciocnirile lor apar mărimile pe care termodinamica le tratează ca date: <span class="hl hw">temperatura</span> măsoară energia cinetică medie a mișcării termice (în 2D, ⟨E<sub>c</sub>⟩ = kT), <span class="hl hc">presiunea</span> este impulsul transmis pereților pe unitatea de lungime și de timp, iar <span class="hl hb">echilibrul termic</span> este starea spre care duce, singură, agitația moleculelor.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Agitația termică — figura 1 din 3: grafic interactiv; cilindrul cu piston, moleculele, recipientele cu gaz și pompa de vid; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Agitația termică — figura 2 din 3: grafic interactiv; distribuția vitezelor comparată cu distribuția Maxwell și temperaturile în timp; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Agitația termică — figura 3 din 3: grafic interactiv; drumul în diagrama presiune–arie și densitatea pe înălțime; parametrii se aleg din comenzile alăturate, iar valorile numerice apar în tabel"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile din paranteze, apoi apasă <b>Resetează</b>. Dacă scenariul nu spune altfel, gravitația este 0, robinetele și pompa sunt închise, iar învelișul adiabatic este bifat. Simularea are puține molecule, așa că valorile fluctuează: citește mediile, nu o singură valoare.</p>
+<h3>Scenariul 1. Drumul spre distribuția Maxwell</h3><ol><li>Piston manual, lăsat nemișcat la 16 nm; fără încălzitor și fără răcitor. Model Lennard-Jones, vitezele inițiale „toate egale”. Resetează și urmărește histograma vitezelor.</li><li>Alege modelul „gaz ideal: molecule fără interacțiuni” și resetează din nou.</li><li>Debifează învelișul adiabatic.</li><li>Bifează la loc învelișul, alege pistonul liber și resetează.</li></ol>
+<p><b>Ce observi:</b> la început toate moleculele au aceeași viteză, iar histograma este o bară îngustă. Ciocnirile redistribuie energia și, în câteva zeci de picosecunde, histograma ajunge la curba Maxwell. Energia totală se conservă, iar temperatura cinetică se schimbă doar puțin, cât se schimbă energia de interacțiune. Moleculele fără interacțiuni, închise între pereți ficși cu reflexie speculară, își păstrează fiecare modulul vitezei: bara rămâne neschimbată la nesfârșit. Acesta este un model artificial: gazul ideal al termodinamicii are ciocniri, care îl duc la echilibru, dar care contribuie neglijabil la ecuația de stare. Pereții diatermi aduc echilibrul și fără ciocniri între molecule, la temperatura mediului. Și pistonul liber schimbă energie cu fiecare moleculă care îl lovește: cu el, bara se lățește, dar foarte încet.</p>
+<h3>Scenariul 2. Aceeași temperatură, viteze diferite</h3><ol><li>Gazul A argon, gazul B heliu, viteze inițiale Maxwell. Deschide robinetul B câteva secunde, apoi închide-l și lasă gazele să se amestece câteva zeci de picosecunde.</li><li>Compară în tabel temperaturile celor două gaze, urmărindu-le câteva secunde, și în histogramă vitezele lor.</li></ol>
+<p><b>Ce observi:</b> cât timp robinetul este deschis, heliul care intră este mai energic decât gazul din cilindru. După închidere, ciocnirile egalează temperaturile (echipartiția energiei), dar moleculele de heliu rămân de aproximativ √(40/4) ≈ 3,2 ori mai rapide: la aceeași temperatură, viteza pătratică medie este invers proporțională cu √m.</p>
+<h3>Scenariul 3. Încălzire la presiune constantă</h3><ol><li>Piston liber, cu frecare, înveliș adiabatic. Pornește încălzitorul la 450 K.</li><li>Când poziția medie a pistonului s-a stabilizat, oprește încălzitorul și pornește răcitorul la 150 K.</li></ol>
+<p><b>Ce observi:</b> cât timp pistonul se află între opritoare, presiunea pe piston rămâne egală cu cea cerută de sarcina lui, p<sub>ext</sub> + Mg/L, iar aria crește aproximativ proporțional cu temperatura (legea lui Charles); în diagrama p–A drumul este orizontal. Căldura primită de la încălzitor este mai mare decât creșterea energiei gazului: diferența este lucrul mecanic efectuat de gaz asupra pistonului. Dacă pistonul ajunge la un opritor, acesta preia o parte din forță, iar procesul nu mai este izobar.</p>
+<h3>Scenariul 4. Comprimare adiabatică lentă și rapidă</h3><ol><li>Piston manual, viteza foarte lentă (0,002 nm/ps), înveliș adiabatic, modelul „doar respingere”, 100 de molecule, viteze inițiale Maxwell, viteza simulării maximă. Resetează, apoi coboară pistonul de la 16 nm la 8 nm.</li><li>Ridică-l înapoi la 16 nm, apoi repetă cu viteza rapidă (0,2 nm/ps).</li><li>Repetă comprimarea foarte lentă cu 200 de molecule, apoi cu modelul „gaz ideal: molecule fără interacțiuni”.</li></ol>
+<p><b>Ce observi:</b> pentru un gaz ideal monoatomic 2D, γ = 2 și, într-un proces adiabatic cvasistatic, T·A rămâne constant. Gazul rarefiat de 100 de molecule se apropie de această lege: temperatura aproape se dublează (T·A crește cu circa 5 %), iar la destinderea lentă revine la valoarea inițială, deci procesul este aproape reversibil. Cu 200 de molecule, T·A crește cu circa 11 %: aria proprie a moleculelor nu mai poate fi neglijată, iar mărimea care se păstrează mai bine este T·(A − Nb). Cu pistonul rapid, gazul se încălzește mai mult la comprimare decât se răcește la destindere și, după un ciclu, rămâne mai cald. Moleculele fără interacțiuni dau un rezultat cu totul diferit: fără ciocniri, comprimarea încălzește numai mișcarea verticală (T<sub>y</sub> crește de patru ori, T<sub>x</sub> rămâne neschimbat), iar gazul nu mai este la echilibru. Legea T·A = const presupune ciocniri care împart mereu energia între direcții.</p>
+<h3>Scenariul 5. Destinderea în vid</h3><ol><li>Piston manual, înveliș adiabatic, modelul „doar respingere”, argon. Coboară încet pistonul la 8 nm și așteaptă echilibrul.</li><li>Alege viteza „foarte rapidă” (3 nm/ps) și ridică pistonul la 28 nm. Citește în tabel lucrul mecanic efectuat de gaz.</li><li>Repetă cu modelul Lennard-Jones, gazul CO₂, la 200 K și 400 de molecule.</li><li>Repetă cu heliu la 1000 K, cu modelul „doar respingere”.</li></ol>
+<p><b>Ce observi:</b> pistonul fuge mai repede decât aproape toate moleculele de argon, așa că nu primește practic niciun impuls: lucrul mecanic este aproape zero, iar temperatura gazului aproape ideal rămâne practic aceeași (experimentul Joule). Ea crește foarte puțin, pe seama energiei de respingere eliberate când gazul se rărește. Gazul Lennard-Jones se răcește: moleculele care se îndepărtează unele de altele câștigă energie potențială pe seama celei cinetice. La heliul fierbinte, o parte din molecule sunt mai rapide de 3 nm/ps, ajung din urmă pistonul și efectuează lucru mecanic: gazul se răcește puțin și fără nicio atracție. Condiția destinderii libere este lucrul mecanic nul, nu numele vitezei pistonului.</p>
+<h3>Scenariul 6. Robinetele și pompa: efuziunea</h3><ol><li>Piston manual. Resetează cu 0 molecule și deschide ambele robinete (argon și heliu, ambele la 2 mN/m și 300 K), cu pompa oprită. Urmărește în tabel câte molecule din fiecare gaz se află în cilindru.</li><li>Închide robinetul A și lasă-l deschis doar pe B câteva sute de picosecunde.</li><li>Deschide din nou robinetul A, apoi închide ambele robinete și pornește pompa.</li></ol>
+<p><b>Ce observi:</b> la început intră de aproximativ 3 ori mai mult heliu decât argon: fluxul de efuziune este proporțional cu viteza medie, deci cu 1/√m (legea lui Graham). Cu un singur robinet deschis, densitatea heliului din cilindru se apropie de cea din recipient, n = p/kT; cu amândouă deschise, fiecare gaz iese și prin deschiderea celuilalt, iar densitatea lui rămâne la aproximativ jumătate. Pompa golește cilindrul aproximativ exponențial, iar heliul pleacă mai repede: amestecul rămas se îmbogățește în argon.</p>
+<h3>Scenariul 7. Gravitația și formula barometrică</h3><ol><li>Gazul A xenon, gazul B heliu, 80 de molecule de xenon, piston manual. Resetează, apoi deschide robinetul B până ai circa 60 de molecule de heliu și închide-l la loc.</li><li>Debifează învelișul adiabatic (pereții țin gazul la 300 K) și mărește gravitația la 0,2. Urmărește graficul densității pe înălțime și presiunile din tabel.</li></ol>
+<p><b>Ce observi:</b> xenonul se adună jos, aproximativ după formula barometrică, iar heliul rămâne aproape uniform: înălțimea de scară kT/(mg) este de aproximativ 33 de ori mai mare pentru heliu. Jos, unde xenonul devine dens, abaterile de la formulă arată interacțiunile dintre molecule. Presiunea crește de la piston spre fund, iar diferența dintre ele este greutatea gazului pe unitatea de lățime. Media pe înălțime a presiunii de pe pereții laterali rămâne aproape egală cu NkT/A: de aceea factorul Z se calculează cu ea, nu cu presiunea de pe piston.</p>
+<h3>Scenariul 8. Condensarea</h3><ol><li>Model Lennard-Jones, gazul A CO₂, 300 de molecule, piston manual, temperatura mediului 200 K, viteze inițiale Maxwell, viteza simulării maximă. Resetează.</li><li>Debifează învelișul adiabatic și coboară temperatura mediului la 70 K: toți pereții devin reci. Urmărește temperatura gazului, moleculele și factorul Z.</li><li>După ce s-au format ciorchini mari, alege modelul „doar respingere”, apoi revino la Lennard-Jones.</li><li>Pune gravitația la 0,1, apoi ridică temperatura mediului la 300 K.</li></ol>
+<p><b>Ce observi:</b> temperatura gazului coboară treptat spre cea a pereților, nu instantaneu. Sub aproximativ 110 K (0,46 ε/k pentru CO₂ din acest model) apar ciorchini de molecule care nu se mai desfac, cresc și se unesc: gazul condensează. Factorul Z scade mult sub 1 (spre 0,2–0,4), iar temperatura rămâne multă vreme peste cea a pereților, pentru că la condensare se eliberează căldură latentă. Fără atracție, la aceeași temperatură, ciorchinii se risipesc imediat și Z urcă peste 1: condensarea este efectul atracției dintre molecule, nu al răcirii în sine. Gravitația adună condensatul pe fund. Singură, ea îngrămădește jos și un gaz ideal, de aceea o densitate mare la baza cilindrului nu dovedește condensarea. La temperaturi joase (orientativ sub 0,4 ε/k, în funcție de densitate), condensatul 2D este un solid cu ordine hexagonală, nu un lichid. Încălzit, el se evaporă la loc.</p>
+<h3>Scenariul 9. Pistonul liber fără frecare</h3><ol><li>Piston liber, fără frecare, înveliș adiabatic, presiunea exterioară 10 mN/m.</li></ol>
+<p><b>Ce observi:</b> pistonul oscilează în jurul poziției de echilibru, iar oscilațiile se sting încet chiar fără frecare: energia lor trece, prin ciocniri, în agitația termică a gazului, care la sfârșit este mai cald decât la început.</p></div>
+</div>
+<aside>
+<h2>Gazele din recipiente</h2>
+<div class="row"><div><label for="ga">Gazul A</label><select id="ga"></select></div><div><label for="gb">Gazul B</label><select id="gb"></select></div></div>
+<label class="ck"><input type="checkbox" id="va"><span>robinetul A deschis</span></label>
+<div class="row"><div><label for="pa">p<sub>A</sub>: <b id="pav"></b></label><input id="pa" type="range" min="0.5" max="20" step="0.5" value="4"></div><div><label for="qa">T<sub>A</sub>: <b id="qav"></b></label><input id="qa" type="range" min="20" max="1000" step="10" value="300"></div></div>
+<label class="ck"><input type="checkbox" id="vb"><span>robinetul B deschis</span></label>
+<div class="row"><div><label for="pb">p<sub>B</sub>: <b id="pbv"></b></label><input id="pb" type="range" min="0.5" max="20" step="0.5" value="4"></div><div><label for="qb">T<sub>B</sub>: <b id="qbv"></b></label><input id="qb" type="range" min="20" max="1000" step="10" value="300"></div></div>
+<label class="ck"><input type="checkbox" id="pu"><span>pompa de vid pornită</span></label>
+<h2>Cilindrul</h2>
+<div><label for="mo">Modelul moleculelor</label><select id="mo"><option value="0">gaz ideal: molecule fără interacțiuni</option><option value="1">doar respingere (gaz aproape ideal)</option><option value="2" selected>Lennard-Jones: respingere și atracție</option></select></div>
+<div><label for="pm">Pistonul</label><select id="pm"><option value="f" selected>liber, apăsat de presiunea exterioară</option><option value="m">manual: îl muți tu</option></select></div>
+<div id="wf"><div class="row"><div><label for="pe">p<sub>exterioară</sub>: <b id="pev"></b></label><input id="pe" type="range" min="0" max="20" step="0.5" value="2.5"></div><div><label for="ms">Masa pistonului: <b id="msv"></b></label><input id="ms" type="range" min="1000" max="20000" step="500" value="4000"></div></div><label class="ck"><input type="checkbox" id="fr" checked><span>piston cu frecare</span></label></div>
+<div id="wm"><div><label for="yt">Înălțimea pistonului: <b id="ytv"></b></label><input id="yt" type="range" min="6.5" max="28" step="0.1" value="16"></div><div><label for="vs">Viteza pistonului</label><select id="vs"><option value="0.002">foarte lentă: 0,002 nm/ps</option><option value="0.02" selected>lentă: 0,02 nm/ps</option><option value="0.2">rapidă: 0,2 nm/ps</option><option value="3">foarte rapidă: 3 nm/ps</option></select></div></div>
+<div><label for="gr">Gravitația: <b id="grv"></b></label><input id="gr" type="range" min="0" max="1" step="0.05" value="0"></div>
+<h2>Căldura</h2>
+<label class="ck"><input type="checkbox" id="ad" checked><span>înveliș adiabatic</span></label>
+<div><label for="te">Temperatura mediului (și cea inițială): <b id="tev"></b></label><input id="te" type="range" min="20" max="1000" step="10" value="300"></div>
+<div class="row"><label class="ck"><input type="checkbox" id="hh"><span>încălzitor (fundul)</span></label><label class="ck"><input type="checkbox" id="cc"><span>răcitor (peretele drept)</span></label></div>
+<div class="row"><div><label for="th">T<sub>încălzitor</sub>: <b id="thv"></b></label><input id="th" type="range" min="20" max="1000" step="10" value="450"></div><div><label for="tc">T<sub>răcitor</sub>: <b id="tcv"></b></label><input id="tc" type="range" min="20" max="1000" step="10" value="150"></div></div>
+<h2>Simularea</h2>
+<div class="row"><div><label for="n0">Molecule A la început: <b id="n0v"></b></label><input id="n0" type="range" min="0" max="400" step="10" value="200"></div><div><label for="iv">Vitezele inițiale</label><select id="iv"><option value="e" selected>toate egale</option><option value="m">Maxwell</option></select></div></div>
+<div class="row"><div><label for="co">Culoarea moleculelor</label><select id="co"><option value="g" selected>după gaz</option><option value="v">după viteză</option></select></div><div><label for="sv">Viteza: <b id="svv"></b></label><input id="sv" type="range" min="0" max="2.6" step="0.1" value="1.6"></div></div>
+<label class="ck"><input type="checkbox" id="tr"><span>urmărește traiectoria unei molecule</span></label>
+<div class="row"><button id="go"></button><button id="rs" class="al">Resetează</button></div>
+<p class="cap" id="hi"></p><p class="st" id="st" style="color:#ff5c8a;font-size:14px;margin:0"></p><button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Modelul: cel mult 500 de molecule se mișcă într-un plan, într-un cilindru (desenat în secțiune) lat de 20 nm, închis sus de un piston. Ecuațiile lui Newton sunt integrate pas cu pas cu algoritmul Verlet cu viteze, cu un pas de timp de câteva femtosecunde, ales automat după viteza celei mai rapide molecule. Forțele dintre molecule provin din potențialul Lennard-Jones u(r) = 4ε[(σ/r)<sup>12</sup> − (σ/r)<sup>6</sup>], tăiat la 2,5σ și deplasat ca să fie zero acolo; pentru două gaze diferite, σ este media aritmetică, iar ε media geometrică a valorilor celor două gaze (regulile Lorentz–Berthelot). Nimic din comportarea termodinamică nu este impus: temperatura, presiunea și echilibrul rezultă numai din mișcarea moleculelor. Ca în teoria cinetică, numim aici „molecule” toate particulele gazului: atomi, la gazele nobile (He, Ne, Ar, Kr, Xe), și molecule propriu-zise, la N₂, O₂, CH₄ și CO₂.</p>
+<details><summary>Temperatura ca agitație termică</summary><p>La echilibru, fiecare moleculă din plan are două grade de libertate de translație, fiecare cu energia medie kT/2, deci ⟨mv²/2⟩ = kT. Aplicația afișează temperatura cinetică a fiecărui gaz, calculată din energia cinetică medie a moleculelor lui. Ea coincide cu temperatura termodinamică numai la echilibru și când gazul nu are o mișcare de ansamblu: în timpul unei comprimări rapide, al intrării gazului prin robinet sau al căderii în câmpul gravitațional, o parte din energia cinetică este mișcare ordonată, nu agitație termică. De aceea tabelul arată și temperaturile cinetice T<sub>x</sub> și T<sub>y</sub> ale mișcării pe cele două direcții, calculate după scăderea vitezei centrului de masă. La echilibru ele sunt egale în limita fluctuațiilor, iar o diferență mare este semnalată. În amestec, la echilibru, moleculele ușoare și cele grele au aceeași energie cinetică medie, deci viteze diferite: viteza pătratică medie, v<sub>rms</sub> = √(2kT/m), este invers proporțională cu √m.</p><p>În 2D, distribuția Maxwell a modulului vitezei este f(v) = (mv/kT) exp(−mv²/2kT). Maximul ei este la v<sub>p</sub> = √(kT/m), viteza medie este √(πkT/2m), iar viteza pătratică medie √(2kT/m). Histograma din aplicație adună vitezele mai multor cadre succesive, pentru fiecare gaz pe propriul lui domeniu de viteze, iar curbele sunt trasate la temperatura cinetică măsurată, fără niciun parametru ajustat. Distribuția Maxwell a vitezelor este aceeași și în gaz, și în lichid, și în solid: în fizica clasică ea depinde doar de temperatură, nu de interacțiuni.</p></details>
+<details><summary>Cum se ajunge la echilibru</summary><p>Ciocnirile redistribuie energia între molecule: în medie, moleculele rapide cedează energie celor lente, deși rezultatul fiecărei ciocniri depinde de geometria ei. Distribuția vitezelor se apropie astfel statistic de cea Maxwell, macrostarea cu cele mai multe microstări compatibile cu energia totală. Drumul liber mediu în 2D este λ ≈ 1/(2√2 nσ): la n = 0,6 nm⁻² și σ = 0,34 nm, circa 1,7 nm. Cu viteza medie a argonului la 300 K, de aproximativ 0,31 nm/ps, o moleculă se ciocnește în medie o dată la 5–6 ps, iar distribuția vitezelor se apropie de cea Maxwell după câteva ciocniri pe moleculă.</p><p>Echilibrul cu exteriorul se face mult mai lent, prin pereți. Între două corpuri la temperaturi diferite (încălzitorul și răcitorul) se stabilește o stare staționară, nu de echilibru: căldura trece mereu prin gaz, de la cald la rece.</p></details>
+<details><summary>Presiunea în două dimensiuni</summary><p>În plan, presiunea este o forță pe unitatea de lungime și se măsoară în N/m; valorile din aplicație sunt de ordinul mN/m, ca presiunile superficiale ale straturilor monomoleculare de pe suprafața apei. Pentru gazul ideal 2D, p = nkT, cu n numărul de molecule pe unitatea de arie, iar „volumul” este aria A: pA = NkT.</p><p>Aplicația măsoară presiunea direct, ca un manometru: adună impulsul primit de pereți și de piston de la moleculele care îi lovesc și îl împarte la durata măsurării și la lungimea peretelui. Lungimile sunt cele ale cutiei în care se pot mișca centrele moleculelor: un disc de diametru σ nu se poate apropia de un perete mai mult de σ/2, așa că această cutie are lățimea L − σ și înălțimea h − σ, iar aria ei, A = (L − σ)(h − σ), este aria accesibilă din tabel (într-un amestec, fiecare gaz are cutia lui). Cu această convenție, gazul fără interacțiuni are exact pA = NkT. Cu doar câteva sute de molecule, presiunea fluctuează vizibil, așa că tabelul arată media ultimelor 60 ps.</p><p>Factorul de compresibilitate Z = pA/(NkT) este 1 pentru gazul ideal; respingerea îl ridică peste 1, atracția îl coboară sub 1. Această interpretare are sens pentru o stare staționară și omogenă. Presiunea și NkT/A sunt mediate pe aceeași fereastră de timp, iar când starea se schimbă repede (comprimare bruscă, robinete deschise, pompare) valoarea este marcată ca aproximativă. Cu gravitație, presiunea depinde de înălțime: tabelul arată separat presiunea pe piston, presiunea pe fund și media pe înălțime a presiunii de pe pereții laterali. Pentru un gaz ideal, această medie este egală cu NkT/A oricât de mare ar fi gravitația, de aceea Z și diagrama p–A o folosesc pe ea. O presiune mică pe piston arată doar că gazul s-a adunat jos, nu că moleculele se atrag.</p></details>
+<details><summary>Pereții, încălzitorul și răcitorul</summary><p>Un perete adiabatic reflectă moleculele specular, ca o oglindă: viteza tangențială se păstrează, cea normală își schimbă semnul, iar energia nu se modifică. Un perete diaterm la temperatura T<sub>p</sub> „uită” viteza moleculei care îl lovește și o retrimite cu o viteză nouă, aleasă aleator ca și cum ar ieși dintr-un gaz la temperatura peretelui. Componenta normală are distribuția (mv/kT<sub>p</sub>) exp(−mv²/2kT<sub>p</sub>), ponderată cu fluxul, iar cea tangențială este gaussiană. Acest model de perete, „difuz”, a fost propus de Maxwell în 1879.</p><p>Încălzitorul este fundul cilindrului, răcitorul este peretele din dreapta, iar ceilalți pereți și pistonul sunt adiabatici sau la temperatura mediului, după cum este bifat învelișul. Încălzitorul și răcitorul sunt, de fapt, pereți cu temperatură impusă: căldura trece de la perete la gaz sau invers, după cum gazul este mai rece sau mai cald decât peretele, oricum s-ar numi acesta. Aplicația adună energia primită de gaz de la fiecare perete: aceasta este căldura schimbată, pozitivă când gazul primește energie și negativă când cedează.</p></details>
+<details><summary>Pistonul și procesele termodinamice</summary><p>Pistonul liber are masa M și este apăsat de presiunea exterioară și de propria greutate. Fiecare moleculă care îl lovește îi transferă impuls ca într-o ciocnire elastică între două corpuri. Frecarea stinge oscilațiile pistonului; energia disipată părăsește sistemul, așa că, pe durate lungi, pistonul cu frecare răcește foarte lent gazul (cu câteva procente pe nanosecundă), iar lucrul mecanic din tabel crește încet chiar și la echilibru. Fără frecare, energia oscilațiilor trece încet în gaz. La echilibru mecanic, cât timp pistonul se află între opritoare, forța gazului echilibrează sarcina pistonului: presiunea de sub el este p<sub>ext</sub> + Mg/L, cu L lățimea pistonului (tabelul o raportează, ca pe toate presiunile, la lățimea accesibilă L − σ). Procesele cu piston liber sunt atunci izobare. Când pistonul ajunge la un opritor, reacțiunea opritorului intră în bilanțul forțelor, iar presiunea gazului nu mai este fixată de sarcină.</p><p>Pistonul manual se mișcă cu viteza aleasă, oricât de mari ar fi forțele. Lucrul mecanic efectuat de gaz este suma produselor dintre impulsul transmis pistonului la fiecare ciocnire și viteza pistonului. Dacă pistonul se mișcă mult mai încet decât moleculele, gazul trece printr-o succesiune de stări de echilibru (proces cvasistatic). Pentru un gaz ideal monoatomic în 2D, C<sub>V</sub> = k și C<sub>p</sub> = 2k pe moleculă, deci γ = 2: adiabata reversibilă este pA² = const, iar T·A = const. Pentru gazul cu interacțiuni, aceste relații sunt doar aproximative și se abat cu atât mai mult cu cât gazul este mai dens. Când pistonul se mișcă repede, gazul efectuează la destindere un lucru mecanic mai mic decât în procesul cvasistatic și primește la comprimare unul mai mare, iar entropia lui crește. Viteza „foarte rapidă”, de 3 nm/ps, depășește viteza aproape tuturor moleculelor grele sau reci, dar nu și pe a multor molecule de heliu fierbinte.</p></details>
+<details><summary>Robinetele, pompa și efuziunea</summary><p>Fiecare recipient este un rezervor mare, cu gaz ideal la presiunea și temperatura alese. Când robinetul este deschis, moleculele intră prin deschiderea de 2,2 nm cu fluxul de efuziune; în 2D, numărul de molecule care trec în unitatea de timp printr-o deschidere de lungime w este nw√(kT/2πm). Pentru centrul unei molecule de diametru σ, lungimea efectivă a deschiderii este w − σ, puțin diferită de la un gaz la altul. Vitezele moleculelor care intră nu au distribuția Maxwell a gazului: moleculele rapide ajung mai des la deschidere, așa că fluxul care intră are energia cinetică medie 3kT/2 pe moleculă, nu kT, și este îndreptat spre interior. El nu este un gaz la echilibru; devine unul abia după ciocniri. Moleculele din cilindru care ating o deschidere cu robinetul deschis ies în recipient. Cu un singur robinet deschis și pompa oprită, schimbul se oprește, în medie, când fluxurile din cele două sensuri devin egale: la temperaturi egale, gazul are atunci în cilindru aceeași densitate ca în recipient, iar la temperaturi diferite egalitatea fluxurilor cere n√T egal de ambele părți (efectul Knudsen). Cu ambele robinete deschise sau cu pompa pornită, cilindrul este un sistem deschis: fiecare recipient primește și molecule din celălalt gaz, iar starea la care se ajunge este staționară, nu de echilibru. Efuziunea pură presupune o deschidere mai mică decât drumul liber mediu; aici cele două sunt comparabile, așa că rezervorul este o idealizare, iar la densități mari curgerea reală printr-un orificiu ar cere un model mai complex.</p><p>Pompa de vid ideală înghite fiecare moleculă care lovește deschiderea ei. Debitul ei este proporțional cu viteza medie a moleculelor, așa că numărul de molecule scade aproximativ exponențial, cu o constantă de timp proporțională cu √m: gazele ușoare sunt pompate mai repede.</p></details>
+<details><summary>Gravitația</summary><p>La gravitația reală, înălțimea de scară kT/(mg) are kilometri, iar pe câțiva nanometri densitatea gazului nu se schimbă deloc. Ca efectul să se vadă, aplicația folosește o accelerație de până la 10¹² ori mai mare decât g de la suprafața Pământului. Într-un cilindru izolat adiabatic, gazul care „cade” la pornirea gravitației se și încălzește: energia potențială gravitațională devine agitație termică. Pentru un gaz ideal la echilibru, densitatea scade exponențial cu înălțimea, n(y) = n<sub>0</sub> exp(−mgy/kT): formula barometrică, trasată cu linie întreruptă pentru fiecare gaz. Curba de referință ține seama de faptul că centrele moleculelor se pot afla numai între σ/2 și h − σ/2 și este mediată pe fiecare interval al histogramei (0,25 nm), ca să poată fi comparată direct cu ea și atunci când înălțimea de scară este mai mică decât intervalul. Fiecare gaz al unui amestec are propria înălțime de scară, iar gazul greu se adună jos. Presiunea pe piston este mai mică decât cea de pe fund: diferența ține greutatea gazului.</p></details>
+<details><summary>Gazul real: Lennard-Jones și van der Waals</summary><p>Potențialul Lennard-Jones descrie bine gazele nobile: respingerea puternică la distanțe mai mici decât σ ține cont de volumul propriu al moleculelor, iar atracția slabă, cu adâncimea ε, de forțele van der Waals. Ecuația van der Waals este o aproximație de câmp mediu a acestui model. În 2D ea se scrie p = NkT/(A − Nb) − aN²/A², cu b = πσ²/2 (jumătate din aria exclusă de o moleculă pentru alta) și a = −π∫u(r) r dr pe distanțele mai mari decât σ, calculat pentru potențialul tăiat folosit aici (a ≈ 1,67 εσ²). Tabelul compară presiunea măsurată cu cele două ecuații de stare, iar diagrama p–A desenează izotermele lor la temperatura actuală.</p><p>Sub temperatura critică, gazul poate condensa. Pentru potențialul Lennard-Jones tăiat și deplasat la 2,5σ, temperatura critică în 2D este circa 0,46 ε/k (Smit și Frenkel, 1991), față de aproximativ 1,08 ε/k în 3D pentru același potențial tăiat; pentru potențialul complet, valorile sunt circa 0,52 ε/k în 2D și 1,31 ε/k în 3D. În plan, fiecare moleculă are mai puțini vecini care o atrag. Ecuația van der Waals dă pentru potențialul folosit aici doar 0,32 ε/k. Valorile din tabel sunt repere orientative; pentru un amestec, ele sunt calculate cu un ε mediu, deși temperatura critică a unui amestec nu rezultă, în general, dintr-o simplă mediere. Domeniul lichid din 2D este îngust: la temperaturi joase (orientativ sub 0,4 ε/k, în funcție de densitate și de forma exactă a potențialului), faza condensată este un solid cu ordine hexagonală, așa că la răcire puternică apar cristale bidimensionale, nu picături. Diagrama de faze 2D, cu faza ei hexatică, este încă discutată (Li și Pica Ciamarra, 2020). O fază condensată se recunoaște după ciorchinii denși care persistă, după profilul densității și, în lipsa gravitației, după Z ≪ 1; o densitate mare la baza cilindrului, în câmp gravitațional, nu este de ajuns.</p></details>
+<details><summary>Bilanțul energetic</summary><p>Tabelul urmărește energia totală a gazului, E: suma energiilor cinetice ale moleculelor, a energiilor de interacțiune dintre ele și a energiilor lor potențiale în câmpul gravitațional. Fără gravitație și fără mișcare de ansamblu, ea este chiar energia internă U din termodinamică; energia potențială în câmpul extern nu face parte din energia internă. Aplicația ține evidența fiecărui schimb: căldura primită de la pereți, lucrul mecanic efectuat asupra pistonului și energia adusă sau scoasă de moleculele care intră sau ies. Principiul întâi cere ΔE = Q − W + E<sub>molecule</sub>; diferența mică dintre cele două rânduri din tabel vine din erorile de integrare numerică. Când schimbi modelul moleculelor sau gravitația, energia sistemului este modificată din exterior, așa că bilanțul pornește din nou din acel moment; tabelul arată timpul de la care se numără.</p></details>
+<details><summary>Gazele și parametrii lor</summary><p>Pentru heliu, neon și argon, σ și ε/k provin din tabelele clasice obținute din proprietăți ale gazelor (heliu 0,256 nm și 10,2 K; neon 0,279 nm și 35,7 K; argon 0,342 nm și 124 K); pentru kripton și xenon, din ajustări la densitatea cristalelor (0,364 nm și 160 K; 0,396 nm și 221 K). Pentru N₂, O₂, CH₄ și CO₂, parametrii sunt estimați din constantele critice, cu regulile stărilor corespondente ε/k ≈ 0,77 T<sub>c</sub> și σ ≈ 0,0841 V<sub>c</sub><sup>1/3</sup> (σ în nm, V<sub>c</sub> în cm³/mol): N₂ 0,376 nm și 97 K, O₂ 0,352 nm și 119 K, CH₄ 0,389 nm și 147 K, CO₂ 0,382 nm și 234 K. Valorile publicate diferă între surse cu 10–20 %, după proprietatea folosită la ajustare.</p></details>
+<p>Simplificări: mișcarea este în plan, deci cifrele (presiuni, temperaturi critice) nu sunt cele ale gazelor reale în 3D; moleculele sunt discuri clasice, fără rotație și vibrație, așa că N₂, O₂, CH₄ și CO₂ se comportă ca gaze monoatomice; potențialul este tăiat la 2,5σ; pereții nu atrag moleculele; gravitația este de până la 10¹² ori mai mare decât cea reală; recipientele sunt infinite și nu se amestecă; efectele cuantice, importante pentru heliu la temperaturi foarte joase, sunt ignorate. Cu câteva sute de molecule, fluctuațiile sunt de ordinul a câteva procente; un gaz real, cu 10²³ molecule, are fluctuații imperceptibile.</p>
+<p>Surse: L. Verlet, Phys. Rev. 159, 98 (1967), pentru algoritm; B. Smit și D. Frenkel, J. Chem. Phys. 94, 5663 (1991), pentru diagrama de faze 2D; J. C. Maxwell, Phil. Trans. R. Soc. 170, 231 (1879), pentru pereții difuzi; R. B. Bird, W. E. Stewart, E. N. Lightfoot, <i>Transport Phenomena</i>, pentru regulile stărilor corespondente; Y.-W. Li și M. Pica Ciamarra, Phys. Rev. E 102, 062101 (2020), pentru fazele sistemului Lennard-Jones 2D. Aplicații înrudite pe acest site: <a href="../maxwell/ro.html" style="color:var(--sky)">distribuția Maxwell</a> și <a href="../thermo-cycles/ro.html" style="color:var(--sky)">ciclurile termodinamice</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: moleculele în mișcare</h2>
+<p>Lectură facultativă: cum a devenit agitația termică o dovadă a existenței atomilor, cum au apărut simulările moleculare și unde se întâlnesc în practică efuziunea și gazele bidimensionale.</p>
+<details><summary>Mișcarea browniană și numărarea atomilor</summary>
+<p><b>Un fenomen observat înaintea teoriei.</b> În 1827, botanistul Robert Brown a văzut la microscop că particulele mici din grăuncioarele de polen, suspendate în apă, se mișcă necontenit și dezordonat. Mișcarea nu depindea de faptul că particulele erau vii: o aveau și particulele minerale. Explicația a venit abia în 1905, de la Einstein: particula vizibilă este lovită din toate părțile de moleculele invizibile ale apei, iar dezechilibrele întâmplătoare ale acestor lovituri o împing când într-o parte, când în alta. Deplasarea pătratică medie crește proporțional cu timpul, cu un coeficient care conține numărul lui Avogadro.</p>
+<p><b>Atomii devin reali.</b> Jean Perrin a verificat experimental această teorie în anii 1908–1909, cu particule de gumă-gută de dimensiuni egale. A măsurat și repartiția lor pe înălțime într-o suspensie: aceeași formulă barometrică pe care o arată aplicația, doar că pentru particule de milioane de ori mai grele decât moleculele, la care înălțimea de scară este de ordinul micrometrilor. Valorile numărului lui Avogadro obținute pe căi diferite se potriveau, iar cei mai mulți sceptici ai atomismului au acceptat existența moleculelor. Perrin a primit Premiul Nobel pentru fizică în 1926. Traiectoria unei molecule urmărite în aplicație este tot o mișcare de tip brownian, la scară moleculară.</p>
+</details>
+<details><summary>Primele simulări de dinamică moleculară</summary>
+<p><b>Discuri și sfere tari.</b> În 1957, Berni Alder și Thomas Wainwright au simulat pe calculatoarele de la Livermore până la câteva sute de sfere tari care se ciocnesc elastic și au arătat că un sistem fără nicio forță de atracție poate trece totuși dintr-o fază dezordonată într-una cristalină, numai prin efectul „împachetării”. Încă din primele lor calcule, prezentate la un simpozion de la Bruxelles în 1956, ei urmăriseră cum un gaz de sfere tari pornit departe de echilibru ajunge singur la distribuția Maxwell, verificând numeric teorema H a lui Boltzmann.</p>
+<p><b>Argonul pe calculator.</b> În 1964, Aneesur Rahman a simulat 864 de atomi de argon cu potențialul Lennard-Jones și a obținut proprietăți ale argonului lichid apropiate de cele măsurate. În 1967, Loup Verlet a publicat algoritmul de integrare folosit și în această aplicație și a calculat ecuația de stare a fluidului Lennard-Jones. De atunci, dinamica moleculară a devenit un instrument de bază în fizică, chimie, știința materialelor și biologie, unde se simulează azi proteine cu milioane de atomi.</p>
+</details>
+<details><summary>Efuziunea în laborator și în industrie</summary>
+<p><b>Legea lui Graham.</b> Chimistul scoțian Thomas Graham a observat în anii 1840 că gazele trec printr-un orificiu foarte mic cu viteze invers proporționale cu rădăcina pătrată a densității lor. Teoria cinetică a explicat legea: fluxul de molecule printr-un orificiu este proporțional cu viteza lor medie. Martin Knudsen a studiat la începutul secolului XX gazele atât de rarefiate încât moleculele se ciocnesc mai des de pereți decât între ele, regimul care domnește și în tehnica vidului.</p>
+<p><b>Celulele Knudsen.</b> În epitaxia cu fascicule moleculare, prin care se cresc straturile semiconductoare ale laserelor și ale tranzistorilor de înaltă frecvență, sursele de material sunt mici cuptoare cu un orificiu, numite celule de efuziune sau celule Knudsen. Atomii de galiu, aluminiu sau indiu ies prin orificiu ca un fascicul, iar temperatura cuptorului fixează fluxul cu precizia necesară pentru straturi de grosimea câtorva atomi. Același fenomen face ca heliul să fie gazul folosit la detectarea scurgerilor: moleculele lui mici și rapide găsesc cele mai fine fisuri.</p>
+</details>
+<details><summary>Gaze și cristale bidimensionale reale</summary>
+<p><b>Atomi pe o suprafață.</b> Gazele adsorbite pe suprafețe foarte netede, de exemplu kriptonul sau xenonul pe grafit, formează straturi de un singur atom în care atomii se mișcă aproape liber în plan. În funcție de temperatură și de acoperire, aceste straturi se comportă ca un gaz, un lichid sau un solid bidimensional, iar tranzițiile dintre ele au fost studiate prin difracție de raze X și de neutroni. La fel, moleculele de surfactant de pe suprafața apei formează straturi Langmuir, a căror presiune bidimensională se măsoară chiar în mN/m.</p>
+<p><b>Topirea în două dimensiuni.</b> Fizica tranzițiilor de fază în plan este diferită de cea din spațiu: fluctuațiile termice sunt mai puternice și distrug ordinea cristalină pe distanțe mari. Teoria topirii 2D, dezvoltată de Kosterlitz, Thouless, Halperin, Nelson și Young, prezice o fază intermediară, „hexatică”, între solid și lichid. Kosterlitz și Thouless au primit Premiul Nobel pentru fizică în 2016, împreună cu Haldane, pentru tranzițiile de fază topologice.</p>
+</details>
+<details><summary>Echilibrul și săgeata timpului</summary>
+<p><b>Ecuații reversibile, comportare ireversibilă.</b> Legile lui Newton nu deosebesc trecutul de viitor: dacă s-ar inversa exact vitezele tuturor moleculelor, gazul și-ar reface drumul înapoi. Cu toate acestea, un gaz lăsat singur ajunge practic întotdeauna la echilibru și, cât timp îl putem urmări, nu se mai întoarce la o stare ordonată, cum ar fi toate moleculele cu aceeași viteză. Ludwig Boltzmann a explicat în anii 1870 că stările de echilibru sunt covârșitor mai numeroase decât cele ordonate, iar teorema H a lui arată că o anumită mărime, legată de entropie, scade prin ciocniri, dacă vitezele moleculelor care se ciocnesc nu sunt corelate (ipoteza haosului molecular).</p>
+<p><b>Obiecțiile și răspunsul.</b> Loschmidt a obiectat că inversarea vitezelor ar face entropia să scadă, iar Zermelo că, după teorema lui Poincaré, un sistem finit revine cândva oricât de aproape de starea inițială. Răspunsul statistic este că astfel de evoluții sunt posibile, dar extrem de improbabile, iar timpul de revenire crește exponențial cu numărul de molecule: pentru câteva sute de molecule depășește deja vârsta Universului. Simulările numerice adaugă o ironie: chiar dacă se inversează vitezele, erorile de rotunjire cresc exponențial în dinamica haotică, așa că drumul înapoi se pierde după câteva sute de ciocniri.</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "com": "Comentarii", "subj": "Părere: agitația termică", "ops": ["Instrucțiuni de operare", "Ascunde instrucțiunile"],
+ "G": {"he": "heliu", "ne": "neon", "ar": "argon", "kr": "kripton", "xe": "xenon", "n2": "azot (N₂)", "o2": "oxigen (O₂)", "ch4": "metan (CH₄)", "co2": "dioxid de carbon (CO₂)"},
+ "pd": "Distribuția vitezelor", "pt": "Temperaturile cinetice", "ppa": "Diagrama p–A", "pny": "Densitatea pe înălțime", "mix": "amestec", "env": "mediu", "heat": "încălzitor", "cool": "răcitor",
+ "iso": "gaz ideal", "vdw": "van der Waals", "baro": "barometrică", "res": "Recipientul", "pump": "pompă de vid", "valve": "robinet", "ins": "înveliș adiabatic", "pist": "piston",
+ "full": "Simularea are deja numărul maxim de molecule (500): robinetele nu mai introduc gaz.", "stopT": "Pistonul a ajuns la opritorul de sus.", "stopB": "Pistonul a ajuns la opritorul de jos.", "chg": "Ai schimbat gazul: simularea a pornit din nou.",
+ "bal": "Modelul sau gravitația s-au schimbat: bilanțul energetic și medierea presiunii au pornit din nou din acest moment.",
+ "rlx": "La activarea interacțiunilor, moleculele care se suprapuneau au fost îndepărtate una de alta; bilanțul energetic a pornit din nou din acest moment.",
+ "rst": "La această densitate, moleculele suprapuse nu au putut fi separate: simularea a pornit din nou.",
+ "bad": "Stare numerică nevalidă: simularea a fost oprită. Apasă Resetează.",
+ "h_f": "Pistonul liber coboară sau urcă până când presiunea gazului echilibrează presiunea exterioară și greutatea lui.", "h_m": "Pistonul urmărește înălțimea aleasă, cu viteza aleasă, oricât de mare ar fi presiunea gazului.",
+ "h_0": " Moleculele trec una prin alta: interacționează doar cu pereții și cu pistonul.", "h_1": " Moleculele se resping la distanțe mai mici decât 2^(1/6)σ ≈ 1,12σ, ca niște discuri moi, și nu se atrag.", "h_2": " Moleculele se resping de aproape și se atrag slab de la distanță: sub temperatura critică, gazul poate condensa.",
+ "rt": "Timpul simulat", "rN": "Molecule A + B", "rTA": "Temperatura cinetică a gazului A", "rTB": "Temperatura cinetică a gazului B", "rTm": "Temperatura cinetică a amestecului",
+ "rTxy": "T<sub>x</sub>; T<sub>y</sub> (fără mișcarea de ansamblu)", "neq": "anizotropie: gazul nu este la echilibru",
+ "rp": "Presiunea medie pe pereți (ultimele 60 ps)", "rps": "Presiunea pe pereții laterali, medie pe înălțime (ultimele 60 ps)", "rpp": "Presiunea pe piston", "rpb": "Presiunea pe fund",
+ "rpe": "Presiunea cerută de piston, (p<sub>ext</sub>L + Mg)/(L − σ)", "onst": "pistonul este pe opritor", "rA": "Aria accesibilă A; densitatea N/A",
+ "rZ": "Z = pA/(NkT), cu p și NkT/A mediate pe aceeași fereastră", "nst": "stare nestaționară", "rpi": "p gaz ideal = NkT/A (medie)", "rpw": "p van der Waals 2D (medie)",
+ "rtc": "T critică 2D, orientativ: van der Waals / 0,46 ε/k", "mixe": "cu ε mediu al amestecului",
+ "rQH": "Căldura primită de gaz de la încălzitor", "rQC": "Căldura primită de gaz de la răcitor", "rQW": "Căldura primită prin ceilalți pereți și piston", "rW": "Lucrul mecanic efectuat de gaz",
+ "rE": "Energia adusă − energia scoasă de molecule", "rU": "ΔE: energia totală a gazului (cinetică, de interacțiune, gravitațională)", "rB": "Q − W + E<sub>molecule</sub> (principiul I)", "rt0": "Bilanțul energetic începe la",
+ "rio": "Intrate / ieșite prin robinete / pompate", "eff": "efectiv", "sp": "ps/s"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+// 2D molecular dynamics of a gas (or a mixture of two gases) in a cylinder closed by a piston.
+// Units: nm, ps, u (atomic mass unit), K; energy u·nm²/ps² = 1 kJ/mol; 2D pressure kJ/(mol·nm²) = 1.66054 mN/m.
+const KB=0.0083144626,MNM=1.660539,EV=0.010364269,GE=9.80665e-15,W=20,YMAX=28,YMIN=6.5,NMAX=500,PT=1.4,FRIC=0.03,F12='12px "Hanken Grotesk",sans-serif';
+const INL=[[3.4,5.6],[0.8,3.0]],PUO=[0.8,3.0];   // openings (y ranges, nm): valve A and valve B on the left wall, pump on the right wall
+// Lennard-Jones parameters: sigma (nm), epsilon/k (K), mass (u). He, Ne, Ar: classic gas-property tables; Kr, Xe: fits to crystal densities;
+// N2, O2, CH4, CO2: corresponding states, eps/k = 0.77 Tc and sigma = 0.0841 Vc^(1/3) (Vc in cm3/mol)
+const GAS={he:{f:'He',s:0.2556,e:10.22,m:4.0026},ne:{f:'Ne',s:0.2789,e:35.7,m:20.18},ar:{f:'Ar',s:0.3418,e:124.0,m:39.948},kr:{f:'Kr',s:0.3639,e:159.9,m:83.80},xe:{f:'Xe',s:0.3962,e:220.9,m:131.29},
+  n2:{f:'N₂',s:0.3758,e:97.2,m:28.014},o2:{f:'O₂',s:0.3521,e:119.0,m:31.998},ch4:{f:'CH₄',s:0.3885,e:146.7,m:16.043},co2:{f:'CO₂',s:0.3824,e:234.2,m:44.009}};
+const COL=['#5ff5f0','#ffd166'],CH='#ff7a45',CC='#7ab8ff';
+for(const id of['ga','gb'])$(id).innerHTML=Object.keys(GAS).map(k=>`<option value="${k}"${(id==='ga'?k==='ar':k==='he')?' selected':''}>${T.G[k]}</option>`).join('');
+const X=new Float64Array(NMAX),Y=new Float64Array(NMAX),VX=new Float64Array(NMAX),VY=new Float64Array(NMAX),AX=new Float64Array(NMAX),AY=new Float64Array(NMAX),
+  SP=new Uint8Array(NMAX),ID=new Int32Array(NMAX),NXT=new Int32Array(NMAX),HEAD=new Int32Array(40000);
+const PM=[1,1],PS=[1,1],PE=[1,1],RAD=[1,1],IM=[1,1],S2=[0,0,0],E4=[0,0,0],E24=[0,0,0],RC2=[0,0,0],SH=[0,0,0],SM=[0,0,0],AV=[0,0,0],BV=[0,0,0],EM=[0,0,0],RI=[0,0,0],RI2=[0,0,0],FI=[0,0,0],UI=[0,0,0];
+let C,N=0,NS=[0,0],KS=[0,0],nid=0,Yp=16,Vp=0,t=0,EP=0,G=0,MODEL=2,RCM=1,QQ=[0,0,0],WG=0,EIN=0,EOUT=0,E0=0,TB0=0,NIN=[0,0],NBK=[0,0],NPU=[0,0],PB=[],PATH=[],PSTR=1,PCNT=0,HIST=[],REC=2,RT=0,TRAIL=[],TRID=-1,run=true,bad=false,rate=0,msg='',msgEnd=0;
+// pressure bookkeeping of the current 5 ps block: impulse given by each gas to the piston (JT), the side walls (JS) and the bottom (JB), and the time integrals
+// of the piston height, of the number of open openings, of the ideal-gas and van der Waals pressures and of the accessible area
+let JT=[0,0],JS=[0,0],JB=[0,0],TAC=0,YI=0,OI=0,IDI=0,VWI=0,AI=0;
+const HB=40,HV=[new Float64Array(HB),new Float64Array(HB)],DY=0.25,NYB=Math.round(YMAX/DY),HY=[new Float64Array(NYB),new Float64Array(NYB)];let VH=[0,0],YW=0;
+const cfg=()=>({ga:$('ga').value,gb:$('gb').value,va:$('va').checked,vb:$('vb').checked,pa:+$('pa').value,pb:+$('pb').value,ta:+$('qa').value,tb:+$('qb').value,pu:$('pu').checked,
+  mo:+$('mo').value,pm:$('pm').value,pe:+$('pe').value,ms:+$('ms').value,fr:$('fr').checked,yt:+$('yt').value,vs:+$('vs').value,gr:+$('gr').value,
+  ad:$('ad').checked,te:+$('te').value,hh:$('hh').checked,cc:$('cc').checked,th:+$('th').value,tc:+$('tc').value,n0:+$('n0').value,iv:$('iv').value,co:$('co').value,sv:+$('sv').value,tr:$('tr').checked});
+const ray=(Tw,m)=>Math.sqrt(-2*KB*Tw/m*Math.log(1-Math.random())),gs=(Tw,m)=>Math.sqrt(KB*Tw/m)*gauss();   // flux-weighted normal speed; Gaussian tangential component
+const say=m=>{msg=m;msgEnd=performance.now()+12000;};
+function setGas(){[C.ga,C.gb].forEach((k,s)=>{const g=GAS[k];PM[s]=g.m;PS[s]=g.s;PE[s]=g.e;RAD[s]=g.s/2;IM[s]=1/g.m;});}
+function setPairs(){MODEL=C.mo;RCM=0.3;   // pair k = SP[i]+SP[j]: 0 = A–A, 1 = A–B, 2 = B–B (Lorentz–Berthelot mixing)
+  for(let k=0;k<3;k++){const a=k>1?1:0,b=k>0?1:0,s=(PS[a]+PS[b])/2,e=Math.sqrt(PE[a]*PE[b])*KB,rc=(MODEL===2?2.5:Math.pow(2,1/6))*s,q=Math.pow(s/rc,6);
+    SM[k]=s;S2[k]=s*s;E4[k]=4*e;E24[k]=24*e;RC2[k]=rc*rc;SH[k]=4*e*(q*q-q);EM[k]=e;RCM=Math.max(RCM,rc);
+    const ri=0.6*s,qi=Math.pow(s/ri,6);RI[k]=ri;RI2[k]=ri*ri;FI[k]=24*e*qi*(2*qi-1)/ri;UI[k]=4*e*qi*(qi-1)-SH[k];   // inner continuation, see uf()
+    // 2D van der Waals constants of the same (cut and shifted) potential: b = pi sigma^2/2, a = -pi * integral of u r dr beyond sigma
+    const I=4*e*s*s*((1-Math.pow(s/rc,10))/10-(1-Math.pow(s/rc,4))/4)-SH[k]*(rc*rc-s*s)/2;BV[k]=MODEL?Math.PI*s*s/2:0;AV[k]=MODEL===2?-Math.PI*I:0;}}
+// pair energy (returned) and force factor FF (force = FF · separation vector). Below 0.6 sigma, never reached in normal motion, the potential
+// continues as a straight line (constant force), so that the force is the gradient of the energy everywhere
+let FF=0;
+function uf(k,r2){if(r2<RI2[k]){const r=Math.sqrt(r2)||1e-12;FF=FI[k]/r;return UI[k]+FI[k]*(RI[k]-r);}const q=S2[k]/r2,s6=q*q*q;FF=E24[k]*s6*(2*s6-1)/r2;return E4[k]*s6*(s6-1)-SH[k];}
+function pair(i,j){const dx=X[i]-X[j],dy=Y[i]-Y[j],k=SP[i]+SP[j],r2=dx*dx+dy*dy;if(r2>=RC2[k])return;EP+=uf(k,r2);
+  const f=FF,mi=IM[SP[i]],mj=IM[SP[j]];AX[i]+=f*dx*mi;AY[i]+=f*dy*mi;AX[j]-=f*dx*mj;AY[j]-=f*dy*mj;}
+function forces(){EP=0;for(let i=0;i<N;i++){AX[i]=0;AY[i]=-G;}if(!MODEL||N<2)return;
+  const hh=Yp+0.5,nx=Math.max(1,Math.floor(W/RCM)),ny=Math.max(1,Math.floor(hh/RCM)),cw=W/nx,ch=hh/ny;HEAD.fill(-1,0,nx*ny);   // cell list: cells at least as large as the cutoff
+  for(let i=0;i<N;i++){const c=Math.min(ny-1,Math.max(0,Y[i]/ch|0))*nx+Math.min(nx-1,Math.max(0,X[i]/cw|0));NXT[i]=HEAD[c];HEAD[c]=i;}
+  for(let cy=0;cy<ny;cy++)for(let cx=0;cx<nx;cx++){const c=cy*nx+cx,up=cy+1<ny,rt=cx+1<nx,lf=cx>0;
+    for(let i=HEAD[c];i>=0;i=NXT[i]){for(let j=NXT[i];j>=0;j=NXT[j])pair(i,j);
+      if(rt)for(let j=HEAD[c+1];j>=0;j=NXT[j])pair(i,j);
+      if(up){const d=c+nx;if(lf)for(let j=HEAD[d-1];j>=0;j=NXT[j])pair(i,j);for(let j=HEAD[d];j>=0;j=NXT[j])pair(i,j);if(rt)for(let j=HEAD[d+1];j>=0;j=NXT[j])pair(i,j);}}}}
+function pairE(i){if(!MODEL)return 0;let e=0;for(let j=0;j<N;j++){if(j===i)continue;const dx=X[i]-X[j],dy=Y[i]-Y[j],k=SP[i]+SP[j],r2=dx*dx+dy*dy;if(r2<RC2[k])e+=uf(k,r2);}return e;}
+// Molecules of the non-interacting model may overlap. Before the interactions are switched on, pairs closer than f·sigma are pushed apart
+// along the line of centres (first f = 1.05, then smaller targets for very dense states). Returns false if the overlaps cannot be removed.
+function relax(){for(const f of[1.05,0.95,0.85])for(let it=0;it<250;it++){let ok=true;
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){let dx=X[i]-X[j],dy=Y[i]-Y[j];const d0=f*SM[SP[i]+SP[j]],r2=dx*dx+dy*dy;if(r2>=d0*d0)continue;ok=false;
+      let r=Math.sqrt(r2);if(r<1e-9){const a=TAU*Math.random();dx=Math.cos(a);dy=Math.sin(a);r=1;r2=0;}
+      const sh=0.5*(1.01*d0-(r2?r:0))/r,ri=RAD[SP[i]],rj=RAD[SP[j]];
+      X[i]=Math.min(W-ri,Math.max(ri,X[i]+dx*sh));Y[i]=Math.min(Yp-ri,Math.max(ri,Y[i]+dy*sh));X[j]=Math.min(W-rj,Math.max(rj,X[j]-dx*sh));Y[j]=Math.min(Yp-rj,Math.max(rj,Y[j]-dy*sh));}
+    if(ok)return true;}
+  return false;}
+const ek=i=>0.5*PM[SP[i]]*(VX[i]*VX[i]+VY[i]*VY[i])+PM[SP[i]]*G*Y[i];
+function remove(i,k){EOUT+=ek(i)+pairE(i);(k?NPU:NBK)[SP[i]]++;NS[SP[i]]--;const l=--N;   // the last molecule takes the free place
+  X[i]=X[l];Y[i]=Y[l];VX[i]=VX[l];VY[i]=VY[l];AX[i]=AX[l];AY[i]=AY[l];SP[i]=SP[l];ID[i]=ID[l];}
+function insert(s,Tr){if(N>=NMAX)return;const r=RAD[s],y=INL[s][0]+r+Math.random()*(INL[s][1]-INL[s][0]-2*r),x=r*1.001;
+  if(MODEL)for(let j=0;j<N;j++){const dx=X[j]-x,dy=Y[j]-y,d=0.9*SM[s+SP[j]];if(dx*dx+dy*dy<d*d)return;}   // the opening is blocked by a molecule
+  const i=N++,m=PM[s];NS[s]++;X[i]=x;Y[i]=y;VX[i]=ray(Tr,m);VY[i]=gs(Tr,m);SP[i]=s;ID[i]=nid++;AX[i]=0;AY[i]=-G;EIN+=ek(i)+pairE(i);NIN[s]++;}
+function wx(i,sg,Tw,q){const s=SP[i],m=PM[s],u=Math.abs(VX[i]);if(Tw>0){const e0=VX[i]*VX[i]+VY[i]*VY[i];VX[i]=sg*ray(Tw,m);VY[i]=gs(Tw,m);QQ[q]+=0.5*m*(VX[i]*VX[i]+VY[i]*VY[i]-e0);}else VX[i]=-VX[i];JS[s]+=m*(u+Math.abs(VX[i]));}
+function wy(i,Tw,q){const s=SP[i],m=PM[s],u=Math.abs(VY[i]);if(Tw>0){const e0=VX[i]*VX[i]+VY[i]*VY[i];VY[i]=ray(Tw,m);VX[i]=gs(Tw,m);QQ[q]+=0.5*m*(VX[i]*VX[i]+VY[i]*VY[i]-e0);}else VY[i]=-VY[i];JB[s]+=m*(u+Math.abs(VY[i]));}
+function md(dt){const c=C,h=0.5*dt,fr=c.pm==='f',M=fr?c.ms:Infinity,TL=c.ad?0:c.te,TR=c.cc?c.tc:TL,TB=c.hh?c.th:TL,QR=c.cc?2:0,QB=c.hh?1:0;
+  for(let i=0;i<N;i++){VX[i]+=AX[i]*h;VY[i]+=AY[i]*h;X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt;}
+  if(fr){Vp+=-(c.pe/MNM*W+M*G)/M*dt;if(c.fr)Vp*=Math.exp(-FRIC*dt);Yp+=Vp*dt;}
+  else{const d=c.yt-Yp;Vp=Math.abs(d)<=c.vs*dt?d/dt:Math.sign(d)*c.vs;Yp+=Vp*dt;}
+  if(Yp<YMIN){Yp=YMIN;if(Vp<0)Vp=0;}else if(Yp>YMAX){Yp=YMAX;if(Vp>0)Vp=0;}
+  for(let i=N-1;i>=0;i--){const s=SP[i],r=RAD[s],m=PM[s];
+    if(X[i]<r){if((c.va&&Y[i]>INL[0][0]+r&&Y[i]<INL[0][1]-r)||(c.vb&&Y[i]>INL[1][0]+r&&Y[i]<INL[1][1]-r)){remove(i,0);continue;}X[i]=Math.min(2*r-X[i],W-r);wx(i,1,TL,0);}
+    else if(X[i]>W-r){if(c.pu&&Y[i]>PUO[0]+r&&Y[i]<PUO[1]-r){remove(i,1);continue;}X[i]=Math.max(2*(W-r)-X[i],r);wx(i,-1,TR,QR);}
+    if(Y[i]<r){Y[i]=2*r-Y[i];wy(i,TB,QB);}
+    const yl=Yp-r;
+    if(Y[i]>yl){Y[i]=Math.max(r,2*yl-Y[i]);
+      if(VY[i]>Vp){const v=VY[i],u=VX[i];let vn,vt=u;   // molecule–piston collision: elastic two-body (adiabatic) or re-emission in the piston frame (diathermal)
+        if(TL>0){vn=Vp-ray(TL,m);vt=gs(TL,m);}else vn=M===Infinity?2*Vp-v:((m-M)*v+2*M*Vp)/(m+M);
+        const J=m*(v-vn),V1=M===Infinity?Vp:Vp+J/M,w=J*(Vp+V1)/2;WG+=w;JT[s]+=J;if(TL>0)QQ[0]+=0.5*m*(vn*vn+vt*vt-v*v-u*u)+w;VY[i]=vn;VX[i]=vt;Vp=V1;}}
+    if(Y[i]<r)Y[i]=r;}
+  for(let s=0;s<2;s++)if(s?c.vb:c.va){const Tr=s?c.tb:c.ta,n=(s?c.pb:c.pa)/MNM/(KB*Tr),L=INL[s][1]-INL[s][0]-2*RAD[s];   // effusion: n w sqrt(kT/2 pi m) molecules per ps
+    for(let k=n*L*Math.sqrt(KB*Tr/(TAU*PM[s]))*dt;k>0&&N<NMAX;k--)if(Math.random()<k)insert(s,Tr);}
+  forces();let k0=0,k1=0;for(let i=0;i<N;i++){VX[i]+=AX[i]*h;VY[i]+=AY[i]*h;const e=PM[SP[i]]*(VX[i]*VX[i]+VY[i]*VY[i]);if(SP[i])k1+=e;else k0+=e;}KS[0]=0.5*k0;KS[1]=0.5*k1;
+  // time integrals over the same states that produce the measured impulses: ideal-gas pressure (sum of K_s/A_s; in 2D, N k T = K), van der Waals pressure, area
+  const a0=(W-PS[0])*(Yp-PS[0]),a1=(W-PS[1])*(Yp-PS[1]);IDI+=(KS[0]/a0+KS[1]/a1)*dt;
+  if(N){const x0=NS[0]/N,x1=1-x0,av=x0*x0*AV[0]+2*x0*x1*AV[1]+x1*x1*AV[2],bv=x0*x0*BV[0]+2*x0*x1*BV[1]+x1*x1*BV[2],Ae=N/(NS[0]/a0+NS[1]/a1);
+    AI+=Ae*dt;VWI+=(Ae>N*bv?(KS[0]+KS[1])/(Ae-N*bv)-av*N*N/(Ae*Ae):NaN)*dt;}else AI+=a0*dt;
+  YI+=Yp*dt;OI+=((c.va?1:0)+(c.vb?1:0)+(c.pu?1:0))*dt;
+  t+=dt;TAC+=dt;if(TAC>=5)block();
+  RT+=dt;if(RT>=REC){RT=0;const q=meas();HIST.push([t,q.T[0],q.T[1],q.Tm]);if(HIST.length>900){HIST=HIST.filter((_,k)=>k%2===0);REC*=2;}}}
+// A 5 ps block ends: pressures = impulse / (time × wall length accessible to the centres of that gas). The walls are those of the box in which
+// the centres move, (W − sigma) × (Yp − sigma); open valves and the pump shorten the side walls.
+function block(){const b={top:0,bot:0,side:0,all:0,id:IDI/TAC,vw:VWI/TAC,A:AI/TAC};
+  for(let s=0;s<2;s++){const d=PS[s],lt=(W-d)*TAC,ls=2*(YI-d*TAC)-OI*(2.2-d);b.top+=JT[s]/lt;b.bot+=JB[s]/lt;b.side+=JS[s]/ls;b.all+=(JT[s]+JB[s]+JS[s])/(2*lt+ls);}
+  PB.push(b);if(PB.length>12)PB.shift();
+  if(++PCNT>=PSTR){PCNT=0;const m=PB.slice(-4),k=PK();PATH.push([m.reduce((a,x)=>a+x.A,0)/m.length,m.reduce((a,x)=>a+x[k],0)/m.length]);   // p–A path: both averaged over the same 20 ps
+    if(PATH.length>600){PATH=PATH.filter((_,j)=>j%2===0);PSTR*=2;}}
+  JT=[0,0];JS=[0,0];JB=[0,0];TAC=YI=OI=IDI=VWI=AI=0;}
+// Without gravity the pressure is averaged over all walls. With gravity it depends on height: the side walls give its average over the height,
+// which for an ideal gas equals N k T / A whatever the gravity, so it is the pressure to compare with the equations of state.
+const PK=()=>G>0?'side':'all',pavg=k=>PB.length?PB.reduce((a,b)=>a+b[k],0)/PB.length:NaN,pmain=()=>pavg(PK());
+function meas(){const k=[0,0],n=[0,0];let pg=0,px=0,py=0,mt=0;for(let i=0;i<N;i++){const s=SP[i],m=PM[s];k[s]+=0.5*m*(VX[i]*VX[i]+VY[i]*VY[i]);n[s]++;pg+=m*G*Y[i];px+=m*VX[i];py+=m*VY[i];mt+=m;}
+  let Tx=NaN,Ty=NaN;if(N>1){const ux=px/mt,uy=py/mt;let sx=0,sy=0;for(let i=0;i<N;i++){const m=PM[SP[i]],a=VX[i]-ux,b=VY[i]-uy;sx+=m*a*a;sy+=m*b*b;}Tx=sx/((N-1)*KB);Ty=sy/((N-1)*KB);}   // kinetic temperatures along x and y, without the motion of the centre of mass
+  return{n,K:k[0]+k[1],T:[n[0]?k[0]/(n[0]*KB):NaN,n[1]?k[1]/(n[1]*KB):NaN],Tm:N?(k[0]+k[1])/(N*KB):NaN,Tx,Ty,E:k[0]+k[1]+EP+pg};}
+function area(){const a0=(W-PS[0])*(Yp-PS[0]),a1=(W-PS[1])*(Yp-PS[1]);return N?N/(NS[0]/a0+NS[1]/a1):a0;}   // area accessible to the molecule centres (for a mixture, the mean that keeps N k T / A exact)
+function zero(){QQ=[0,0,0];WG=EIN=EOUT=0;NIN=[0,0];NBK=[0,0];NPU=[0,0];E0=meas().E;TB0=t;PB=[];JT=[0,0];JS=[0,0];JB=[0,0];TAC=YI=OI=IDI=VWI=AI=0;if(PATH.length)PATH.push([NaN,NaN]);}
+function clearH(){HV.forEach(h=>h.fill(0));HY.forEach(h=>h.fill(0));YW=0;VH=[0,0];}
+function reset(){C=cfg();setGas();setPairs();G=C.gr*1e12*GE;Yp=16;Vp=0;t=0;nid=0;N=0;const n0=C.n0,m=PM[0],T0=C.te;
+  if(C.pm==='m'){$('yt').value=16;C.yt=16;}
+  const nc=Math.max(1,Math.ceil(Math.sqrt(n0*W/(Yp-0.6)))),nr=Math.ceil(n0/nc),dx=W/nc,dy=(Yp-0.6)/nr;   // a jittered grid
+  for(let k=0;k<n0;k++){const i=N++,a=k%nc,b=k/nc|0;X[i]=(a+0.5)*dx+(Math.random()-0.5)*0.2*dx;Y[i]=(b+0.5)*dy+(Math.random()-0.5)*0.2*dy;SP[i]=0;ID[i]=nid++;
+    if(C.iv==='e'){const v=Math.sqrt(2*KB*T0/m),f=TAU*Math.random();VX[i]=v*Math.cos(f);VY[i]=v*Math.sin(f);}else{VX[i]=gs(T0,m);VY[i]=gs(T0,m);}}
+  if(C.iv==='m'&&N){let k=0;for(let i=0;i<N;i++)k+=0.5*m*(VX[i]*VX[i]+VY[i]*VY[i]);const f=Math.sqrt(N*KB*T0/k);for(let i=0;i<N;i++){VX[i]*=f;VY[i]*=f;}}   // exactly T0
+  NS=[N,0];KS=[N*KB*T0,0];forces();PATH=[];PSTR=1;PCNT=0;zero();HIST=[];REC=2;RT=0;TRAIL=[];TRID=-1;clearH();sample();msg='';bad=false;}
+// ---------- histograms ----------
+function sample(){const q=meas(),dk=0.94,dh=0.985;   // speeds: each gas has its own range, 4.2 times its most probable speed
+  for(let s=0;s<2;s++){const vh=q.n[s]?4.2*Math.sqrt(KB*q.T[s]/PM[s]):0;if(vh&&(!VH[s]||vh>1.3*VH[s]||vh<0.7*VH[s])){VH[s]=vh;HV[s].fill(0);}
+    for(let b=0;b<HB;b++)HV[s][b]*=dk;for(let b=0;b<NYB;b++)HY[s][b]*=dh;}
+  YW=YW*dh+1;for(let i=0;i<N;i++){const s=SP[i];if(VH[s]){const b=Math.hypot(VX[i],VY[i])/VH[s]*HB|0;if(b<HB)HV[s][b]++;}const c=Y[i]/DY|0;if(c<NYB)HY[s][c]++;}}
+// ---------- drawing ----------
+let LF=F12;
+function lab(cx,tx,x,y,al,c,f){cx.fillStyle=c||'#bfe3da';cx.font=f||LF;cx.textAlign=al||'center';cx.fillText(tx,x,y);}
+function pax(v,ox,w,x0,x1,y0,y1,xl,yl,ti,oy=0,hh=v.H){const cx=v.x,H=oy+hh,m={l:46,r:12,t:oy+26,b:30};if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const X=s=>ox+m.l+(s-x0)/(x1-x0)*(w-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);cx.font=F12;cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(ox+m.l,Y(s));cx.lineTo(ox+w-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),ox+m.l-6,Y(s)+4);}
+  cx.fillText(xl,ox+w-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,ox+m.l+6,m.t+14);lab(cx,ti,ox+m.l,oy+16,'left','#5ff5f0','600 13px "Hanken Grotesk",sans-serif');
+  cx.save();cx.beginPath();cx.rect(ox+m.l,m.t,w-m.l-m.r,H-m.t-m.b);cx.clip();return{X,Y,L:ox+m.l,R:ox+w-m.r};}
+function line(cx,pts,col,lw,dash){cx.strokeStyle=col;cx.lineWidth=lw||1.8;cx.setLineDash(dash||[]);cx.beginPath();let f=1;for(const[a,b]of pts){if(!isFinite(a)||!isFinite(b)){f=1;continue;}f?cx.moveTo(a,b):cx.lineTo(a,b);f=0;}cx.stroke();cx.setLineDash([]);cx.lineWidth=1;}
+function legend(cx,items,x,y){cx.font=F12;cx.textAlign='right';cx.lineWidth=4;cx.strokeStyle='#073f3a';for(const[tx,col]of items){cx.strokeText(tx,x,y);lab(cx,tx,x,y,'right',col);x-=cx.measureText(tx).width+12;}cx.lineWidth=1;}
+function vcol(v,vp){const r=Math.min(1,v/(2.2*vp));const a=[[70,120,255],[235,245,255],[255,70,60]],k=r<0.5?0:1,f=r<0.5?r*2:r*2-1;return`rgb(${a[k].map((c,j)=>Math.round(c+(a[k+1][j]-c)*f)).join(',')})`;}
+function scene(){const v=CV.c0;if(!v)return;const cx=v.x,c=C,x0=-12.4,x1=31.4,y0=-2.6,y1=YMAX+5.2,s=Math.min(v.W/(x1-x0),v.H/(y1-y0)),ox=(v.W-(x1-x0)*s)/2,oy=(v.H-(y1-y0)*s)/2,
+    P=x=>ox+(x-x0)*s,Q=y=>oy+(y1-y)*s,R=(a,b,c2,d,col)=>{cx.fillStyle=col;cx.fillRect(P(a),Q(d),(c2-a)*s,(d-b)*s);},FS=Math.round(Math.max(9,Math.min(12,0.8*s))),FB=`600 ${FS}px "Hanken Grotesk",sans-serif`;
+  cx.clearRect(0,0,v.W,v.H);LF=`${FS}px "Hanken Grotesk",sans-serif`;cx.font=FB;
+  // reservoirs and pipes (union outline: border colour first, then the inside)
+  const pipes=[[-5,14.9,-0.5,17.1],[-2.7,3.4,-0.5,17.1],[-2.7,3.4,0,5.6],[-5,0.8,0,3.0],[20,0.8,24,3.0]],boxes=[[-11.9,11,-5,22],[-11.9,-1.8,-5,8.6]];
+  for(const b of pipes.concat(boxes))R(b[0]-0.25,b[1]-0.25,b[2]+0.25,b[3]+0.25,'#3c8f84');for(const b of pipes)R(...b,'#0a5a50');
+  boxes.forEach((b,k)=>{const tr=k?c.tb:c.ta,pr=k?c.pb:c.pa,n=pr/MNM/(KB*tr),cnt=Math.min(90,Math.round(n*(b[2]-b[0])*(b[3]-b[1])*0.45));R(...b,'#0b5148');
+    cx.fillStyle=COL[k];for(let j=0;j<cnt;j++){const fx=(0.5+j*0.7548776662)%1,fy=(0.5+j*0.5698402910)%1,ph=j*2.3,w=0.6;cx.beginPath();cx.arc(P(b[0]+0.4+fx*(b[2]-b[0]-0.8)+w*Math.sin(t*0.05+ph)),Q(b[1]+0.4+fy*(b[3]-b[1]-0.8)+w*Math.cos(t*0.043+ph*1.7)),Math.max(1.2,RAD[k]*s),0,TAU);cx.fill();}
+    cx.font=FB;let t1=`${T.res} ${'AB'[k]}: ${GAS[k?c.gb:c.ga].f}`;if(cx.measureText(t1).width>(b[2]-b[0]+1.5)*s)t1=`${'AB'[k]}: ${GAS[k?c.gb:c.ga].f}`;lab(cx,t1,P((b[0]+b[2])/2),Q(b[3])-FS-6,'center',COL[k],FB);lab(cx,`${dec(pr,1)} mN/m · ${tr} K`,P((b[0]+b[2])/2),Q(b[3])-5);});
+  // pump
+  R(23.75,-1.85,31.05,6.25,'#3c8f84');R(24,-1.6,30.8,6,'#0b5148');const pc=[27.4,2.2],pr=2.4;cx.strokeStyle=c.pu?'#8be36b':'#6f8f8a';cx.lineWidth=2;cx.beginPath();cx.arc(P(pc[0]),Q(pc[1]),pr*s,0,TAU);cx.stroke();
+  const ang=c.pu?t*0.15:0;for(let k=0;k<4;k++){const a=ang+k*TAU/4;cx.beginPath();cx.moveTo(P(pc[0]),Q(pc[1]));cx.lineTo(P(pc[0]+pr*0.9*Math.cos(a)),Q(pc[1]+pr*0.9*Math.sin(a)));cx.stroke();}cx.lineWidth=1;
+  lab(cx,T.pump,P(27.4),Q(6.25)-6,'center',c.pu?'#8be36b':'#bfe3da');
+  // walls: insulation (hatched), heater (bottom), cooler (right), plain diathermal walls
+  const top=YMAX+PT+0.4,wt=0.7,metal='#8fb8b0',hot=CH,cold=CC;
+  if(c.ad){cx.save();const ins=[[-1.6,-1.6,-wt,top],[W+wt,c.cc?-1.6:-1.6,W+1.6,top],[-1.6,-1.6,W+1.6,-wt]];for(const b of ins){if(b[1]===-1.6&&b[3]===-wt&&c.hh)continue;if(b[0]===W+wt&&c.cc)continue;R(...b,'#c9b78f');
+      cx.save();cx.beginPath();cx.rect(P(b[0]),Q(b[3]),(b[2]-b[0])*s,(b[3]-b[1])*s);cx.clip();cx.strokeStyle='rgba(80,60,30,.55)';for(let z=-60;z<60;z+=0.7){cx.beginPath();cx.moveTo(P(z),Q(-2));cx.lineTo(P(z+YMAX+8),Q(YMAX+6));cx.stroke();}cx.restore();}cx.restore();}
+  const lw=(a,b)=>{R(-wt,a,0,b,c.ad?'#d8e6e2':metal);};lw(-wt,INL[1][0]);lw(INL[1][1],INL[0][0]);lw(INL[0][1],top);
+  const rwc=c.cc?cold:(c.ad?'#d8e6e2':metal);R(W,-wt,W+wt,PUO[0],rwc);R(W,PUO[1],W+wt,top,rwc);R(-wt,-wt,W+wt,0,c.hh?hot:(c.ad?'#d8e6e2':metal));
+  if(c.hh){cx.strokeStyle=hot;cx.lineWidth=2;cx.beginPath();for(let k=0;k<=40;k++){const xx=-0.3+k*(W+0.6)/40,yy=-1.3+(k%2?0.45:-0.45);k?cx.lineTo(P(xx),Q(yy)):cx.moveTo(P(xx),Q(yy));}cx.stroke();cx.lineWidth=1;lab(cx,`${T.heat} ${c.th} K`,P(W/2),Q(-1.8)+13,'center',hot);}
+  if(c.cc){cx.strokeStyle=cold;cx.lineWidth=2;for(let yy=PUO[1]+1;yy<top;yy+=1.2){cx.beginPath();cx.moveTo(P(W+wt),Q(yy));cx.lineTo(P(W+wt+1.6),Q(yy));cx.stroke();}cx.lineWidth=1;
+    cx.save();cx.translate(P(W+wt+2.4),Q(15));cx.rotate(-Math.PI/2);lab(cx,`${T.cool} ${c.tc} K`,0,4,'center',cold);cx.restore();}
+  // valves: a gate across the opening when closed
+  [[0,c.va],[1,c.vb]].forEach(([k,o])=>{const a=INL[k];if(!o){cx.strokeStyle='#ff5c8a';cx.lineWidth=3;cx.beginPath();cx.moveTo(P(-0.35),Q(a[0]));cx.lineTo(P(-0.35),Q(a[1]));cx.stroke();cx.lineWidth=1;}
+    const vx=k?-3.6:-1.6,vy=k?1.9:10;cx.fillStyle=o?'#8be36b':'#ff5c8a';cx.beginPath();cx.arc(P(vx),Q(vy),0.75*s,0,TAU);cx.fill();cx.strokeStyle='#073f3a';cx.lineWidth=2;cx.beginPath();
+    const hz=k?o:!o;if(hz){cx.moveTo(P(vx-0.6),Q(vy));cx.lineTo(P(vx+0.6),Q(vy));}else{cx.moveTo(P(vx),Q(vy-0.6));cx.lineTo(P(vx),Q(vy+0.6));}cx.stroke();cx.lineWidth=1;});
+  if(!c.pu){cx.strokeStyle='#6f8f8a';cx.lineWidth=3;cx.beginPath();cx.moveTo(P(W+0.35),Q(PUO[0]));cx.lineTo(P(W+0.35),Q(PUO[1]));cx.stroke();cx.lineWidth=1;}
+  // piston, rod, weight and external pressure
+  const g=cx.createLinearGradient(0,Q(Yp+PT),0,Q(Yp));g.addColorStop(0,'#d7e3e8');g.addColorStop(1,'#7d949c');R(0,Yp,W,Yp+PT,g);R(W/2-0.45,Yp+PT,W/2+0.45,y1,'#9fb4bc');
+  if(c.pm==='f'){if(G>0){const bw=Math.min(9,2+Math.sqrt(c.ms)/20),bh=bw*0.45;R(W/2-bw/2,Yp+PT,W/2+bw/2,Yp+PT+bh,'#56656b');lab(cx,`${c.ms} u`,P(W/2),Q(Yp+PT+bh/2)+4,'center','#fff');}
+    if(c.pe>0){const L=Math.min(3.2,0.4+c.pe*0.15);cx.strokeStyle='#bfe3da';cx.fillStyle='#bfe3da';for(const xx of[2.5,6.5,13.5,17.5]){const yb=Yp+PT+0.2,ya=yb+L;cx.beginPath();cx.moveTo(P(xx),Q(ya));cx.lineTo(P(xx),Q(yb+0.5));cx.stroke();cx.beginPath();cx.moveTo(P(xx),Q(yb));cx.lineTo(P(xx-0.35),Q(yb+0.6));cx.lineTo(P(xx+0.35),Q(yb+0.6));cx.fill();}
+      lab(cx,`p_ext = ${dec(c.pe,1)} mN/m`,P(W)-2,Q(Yp+PT+0.4+L)-4,'right');}}
+  else if(Math.abs(c.yt-Yp)>0.05){cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(P(0),Q(c.yt));cx.lineTo(P(W),Q(c.yt));cx.stroke();cx.setLineDash([]);}
+  if(G>0){const gx=-9.2,gy=YMAX+2.5,L=Math.min(4,1+3*C.gr);cx.strokeStyle=cx.fillStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(P(gx),Q(gy));cx.lineTo(P(gx),Q(gy-L));cx.stroke();cx.beginPath();cx.moveTo(P(gx),Q(gy-L-0.6));cx.lineTo(P(gx-0.4),Q(gy-L+0.1));cx.lineTo(P(gx+0.4),Q(gy-L+0.1));cx.fill();cx.lineWidth=1;lab(cx,'g',P(gx+0.8),Q(gy-L/2),'left','#fff');}
+  // molecules
+  const q=meas(),vp=[0,1].map(k=>Math.sqrt(KB*(q.T[k]||C.te)/PM[k]));
+  for(let i=0;i<N;i++){const k=SP[i];cx.fillStyle=c.co==='v'?vcol(Math.hypot(VX[i],VY[i]),vp[k]):COL[k];cx.beginPath();cx.arc(P(X[i]),Q(Y[i]),Math.max(1.3,RAD[k]*s),0,TAU);cx.fill();}
+  if(c.tr&&TRAIL.length>1){cx.strokeStyle='#ff5c8a';cx.lineWidth=1.5;cx.beginPath();TRAIL.forEach(([a,b],j)=>{j?cx.lineTo(P(a),Q(b)):cx.moveTo(P(a),Q(b));});cx.stroke();cx.lineWidth=1;const l=TRAIL[TRAIL.length-1];cx.fillStyle='#ff5c8a';cx.beginPath();cx.arc(P(l[0]),Q(l[1]),Math.max(2.5,RAD[0]*s*1.4),0,TAU);cx.fill();}
+  lab(cx,`t = ${dec(t,0)} ps · N = ${N}`,P(x0)+6,16,'left','#fff');LF=F12;}
+function plots(){const q=meas(),c=C;
+  let v=CV.c1;if(v){const cx=v.x,vert=v.W<560,w=vert?v.W:v.W/2,hh=vert?v.H/2:v.H,o2=vert?[0,hh]:[w,0];cx.clearRect(0,0,v.W,v.H);   // on narrow screens the two graphs are stacked
+    // speed distribution: each gas is binned over its own range, so a cold heavy gas and a hot light one are both resolved
+    let fm=0,vx=0;const vp=[0,1].map(k=>q.n[k]?Math.sqrt(KB*q.T[k]/PM[k]):0),bw=VH.map(x=>x/HB),hs=HV.map(h=>h.reduce((a,b)=>a+b,0));
+    for(let k=0;k<2;k++)if(vp[k]&&VH[k]){vx=Math.max(vx,VH[k]);fm=Math.max(fm,Math.exp(-0.5)/vp[k]);if(hs[k])for(let b=0;b<HB;b++)fm=Math.max(fm,HV[k][b]/(hs[k]*bw[k]));}
+    let A=pax(v,0,w,0,vx||1,0,(fm||1)*1.15,'v (nm/ps)','f(v) (ps/nm)',T.pd,0,hh);
+    for(let k=0;k<2;k++)if(hs[k]&&vp[k]){cx.fillStyle=k?'rgba(255,209,102,.35)':'rgba(95,245,240,.35)';for(let b=0;b<HB;b++){const f=HV[k][b]/(hs[k]*bw[k]),xa=A.X(b*bw[k]),xb=A.X((b+1)*bw[k]);cx.fillRect(xa+0.5,A.Y(f),Math.max(1,xb-xa-1),A.Y(0)-A.Y(f));}}
+    for(let k=0;k<2;k++)if(vp[k]){const p=[];for(let j=0;j<=160;j++){const u=(vx||1)*j/160;p.push([A.X(u),A.Y(u/(vp[k]*vp[k])*Math.exp(-u*u/(2*vp[k]*vp[k])))]);}line(cx,p,COL[k],2);}
+    cx.restore();legend(cx,[0,1].filter(k=>q.n[k]).map(k=>[GAS[k?c.gb:c.ga].f,COL[k]]),w-14,40);
+    // temperatures versus time
+    const h=HIST,tA=h.length?h[0][0]:0,tB=Math.max(t,tA+1);let Tm=c.te;h.forEach(r=>{for(const j of[1,2,3])if(isFinite(r[j]))Tm=Math.max(Tm,r[j]);});if(c.hh)Tm=Math.max(Tm,c.th);if(c.cc)Tm=Math.max(Tm,c.tc);
+    A=pax(v,o2[0],w,tA,tB,0,Tm*1.12,'t (ps)','T (K)',T.pt,o2[1],hh);
+    const hl=(T0,col)=>line(cx,[[A.L,A.Y(T0)],[A.R,A.Y(T0)]],col,1.2,[5,4]);if(c.hh)hl(c.th,CH);if(c.cc)hl(c.tc,CC);if(!c.ad)hl(c.te,'#bfe3da');
+    if(q.n[0]&&q.n[1])line(cx,h.map(r=>[A.X(r[0]),A.Y(r[3])]),'#ffffff',1.4);for(let k=0;k<2;k++)line(cx,h.map(r=>[A.X(r[0]),A.Y(r[1+k])]),COL[k],1.8);
+    cx.restore();legend(cx,[[GAS[c.ga].f,COL[0]],[GAS[c.gb].f,COL[1]],[T.mix,'#fff']].concat(c.hh?[[T.heat,CH]]:[]).concat(c.cc?[[T.cool,CC]]:[]),o2[0]+w-14,o2[1]+40);}
+  v=CV.c2;if(v){const cx=v.x,vert=v.W<560,w=vert?v.W:v.W/2,hh=vert?v.H/2:v.H,o2=vert?[0,hh]:[w,0];cx.clearRect(0,0,v.W,v.H);
+    // p–A path with the ideal-gas and van der Waals isotherms at the current temperature; the scale follows the recent path, older off-scale points are marked
+    const P=PATH,n=P.length,Tm=q.Tm,eos=eosNow(q),Ae=area();let pm=1;for(let j=Math.max(0,n-150);j<n;j++)if(isFinite(P[j][1]))pm=Math.max(pm,P[j][1]*MNM);if(N&&isFinite(Tm))pm=Math.max(pm,N*KB*Tm/Ae*MNM*1.3);pm*=1.1;
+    let A=pax(v,0,w,0,W*YMAX,0,pm,'A (nm²)','p (mN/m)',T.ppa,0,hh);
+    if(N&&isFinite(Tm)){const pi=[],pw=[];for(let j=0;j<=200;j++){const a=20+j*(W*YMAX-20)/200;pi.push([A.X(a),A.Y(N*KB*Tm/a*MNM)]);if(eos.a||eos.b){const p=a>N*eos.b*1.02?(N*KB*Tm/(a-N*eos.b)-eos.a*N*N/(a*a))*MNM:NaN;pw.push([A.X(a),A.Y(p)]);}}
+      line(cx,pi,'#bfe3da',1.2,[5,4]);if(pw.length)line(cx,pw,'#ff5c8a',1.4,[2,3]);}
+    const off=new Set();for(let j=0;j<n;j++){if(isFinite(P[j][1])&&P[j][1]*MNM>pm)off.add(Math.round(A.X(P[j][0])/8)*8);
+      if(!j||!isFinite(P[j][1])||!isFinite(P[j-1][1]))continue;cx.strokeStyle=`rgba(255,209,102,${0.15+0.85*j/n})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(A.X(P[j-1][0]),A.Y(P[j-1][1]*MNM));cx.lineTo(A.X(P[j][0]),A.Y(P[j][1]*MNM));cx.stroke();}
+    const l=n?P[n-1]:null;if(l&&isFinite(l[1])){cx.fillStyle='#ffd166';cx.beginPath();cx.arc(A.X(l[0]),A.Y(l[1]*MNM),5,0,TAU);cx.fill();}
+    cx.restore();off.forEach(x=>lab(cx,'▲',x,36,'center','#ffd166'));legend(cx,[[T.iso,'#bfe3da']].concat(eos.a||eos.b?[[T.vdw,'#ff5c8a']]:[]),w-14,40);
+    // density versus height (per area accessible to the centres), with the barometric formula integrated over each bin of the histogram
+    let nm=0;const dens=[0,1].map(k=>Array.from(HY[k],x=>YW?x/(YW*(W-PS[k])*DY):0)),bar=[0,1].map(k=>{if(!q.n[k])return null;const r=RAD[k],b=PM[k]*G/(KB*(q.T[k]||c.te)),H=Yp-2*r,o=[];
+      for(let j=0;j<NYB;j++){const ya=Math.min(Math.max(j*DY,r),Yp-r)-r,yb=Math.min(Math.max((j+1)*DY,r),Yp-r)-r;o.push(q.n[k]*(b*H>1e-6?(Math.exp(-b*ya)-Math.exp(-b*yb))/(1-Math.exp(-b*H)):(yb-ya)/H)/((W-PS[k])*DY));}return o;});
+    for(let k=0;k<2;k++)if(q.n[k])for(let j=0;j<NYB;j++)nm=Math.max(nm,dens[k][j],bar[k][j]);
+    A=pax(v,o2[0],w,0,Math.max(nm*1.15,0.1),0,YMAX,'n (nm⁻²)','y (nm)',T.pny,o2[1],hh);
+    const stp=d=>{const p=[];for(let j=0;j<NYB&&j*DY<Yp;j++)p.push([A.X(d[j]),A.Y(j*DY)],[A.X(d[j]),A.Y(Math.min((j+1)*DY,Yp))]);return p;};
+    for(let k=0;k<2;k++)if(q.n[k]){line(cx,stp(dens[k]),COL[k],1.8);line(cx,stp(bar[k]),k?'#fff3c4':'#ffffff',1.1,[4,3]);}
+    line(cx,[[A.L,A.Y(Yp)],[A.R,A.Y(Yp)]],'#9fb4bc',2);cx.restore();legend(cx,[[T.baro+' (- -)','#ffffff'],[T.pist,'#9fb4bc']],o2[0]+w-14,o2[1]+40);}}
+function eosNow(q){const n=q.n,s=n[0]+n[1];if(!s)return{a:0,b:0,e:0};const x=[n[0]/s,n[1]/s],w=[x[0]*x[0],2*x[0]*x[1],x[1]*x[1]];
+  return{a:w[0]*AV[0]+w[1]*AV[1]+w[2]*AV[2],b:w[0]*BV[0]+w[1]*BV[1]+w[2]*BV[2],e:w[0]*EM[0]+w[1]*EM[1]+w[2]*EM[2]};}
+const rows=a=>a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+function table(){const q=meas(),c=C,A=area(),eos=eosNow(q),Tm=q.Tm,K=' K',E=x=>sig(x*EV,3)+' eV',Qt=QQ[0]+QQ[1]+QQ[2],dE=q.E-E0,bal=Qt-WG+EIN-EOUT,mn=x=>isFinite(x)?sig(x*MNM,3)+' mN/m':'—';
+  const r=[[T.rt,dec(t,0)+' ps'],[T.rN,`${q.n[0]} + ${q.n[1]} = ${N}`],[T.rTA,q.n[0]?dec(q.T[0],0)+K:'—'],[T.rTB,q.n[1]?dec(q.T[1],0)+K:'—']];
+  if(q.n[0]&&q.n[1])r.push([T.rTm,dec(Tm,0)+K]);
+  if(N>1){const an=N>=20&&Math.abs(q.Tx-q.Ty)>5*Tm/Math.sqrt(N);r.push([T.rTxy,`${dec(q.Tx,0)} K; ${dec(q.Ty,0)} K`+(an?`<br><b style="color:#ff9ab5">${T.neq}</b>`:'')]);}   // x and y differ by more than chance: not an equilibrium state
+  r.push([G>0?T.rps:T.rp,mn(pmain())],[T.rpp,mn(pavg('top'))]);if(G>0)r.push([T.rpb,mn(pavg('bot'))]);
+  if(c.pm==='f'){const dm=N?(NS[0]*PS[0]+NS[1]*PS[1])/N:PS[0],stop=Yp>=YMAX-1e-6||Yp<=YMIN+1e-6;r.push([T.rpe,sig((c.pe*W+c.ms*G*MNM)/(W-dm),3)+' mN/m'+(stop?`<br>(${T.onst})`:'')]);}
+  r.push([T.rA,`${dec(A,0)} nm²; ${sig(N/A,3)} nm⁻²`]);
+  if(N){const pid=pavg('id');let lo=1e99,hi=0;PB.forEach(b=>{lo=Math.min(lo,b.id);hi=Math.max(hi,b.id);});const now=N*KB*Tm/A,ns=hi>1.25*lo||(PB.length&&pid>0&&Math.abs(now/pid-1)>0.25);   // the state changed during the averaging window, or since it
+    r.push([T.rZ,PB.length&&pid>0?(ns?'≈ ':'')+dec(pmain()/pid,3)+(ns?`<br>(${T.nst})`:''):'—'],[T.rpi,mn(PB.length?pid:N*KB*Tm/A)]);if(MODEL)r.push([T.rpw,mn(PB.length?pavg('vw'):NaN)]);
+    if(MODEL===2)r.push([T.rtc,`${dec(8*eos.a/(27*KB*eos.b),0)} K / ≈ ${dec(0.46*eos.e/KB,0)} K`+(q.n[0]&&q.n[1]?`<br>(${T.mixe})`:'')]);}
+  r.push([T.rQH,E(QQ[1])],[T.rQC,E(QQ[2])],[T.rQW,E(QQ[0])],[T.rW,E(WG)],[T.rE,E(EIN-EOUT)],[T.rU,E(dE)],[T.rB,E(bal)],[T.rt0,`t = ${dec(TB0,0)} ps`],[T.rio,`${NIN[0]+NIN[1]} / ${NBK[0]+NBK[1]} / ${NPU[0]+NPU[1]}`]);
+  $('tb').innerHTML=rows(r);
+  const nom=Math.pow(10,c.sv);$('svv').textContent=sig(nom,2)+' '+T.sp+(run&&rate>0&&rate<0.8*nom?` (${T.eff} ≈ ${sig(rate,2)})`:'');   // the computer may be slower than the requested speed
+  $('st').textContent=[bad?T.bad:'',performance.now()<msgEnd?msg:'',N>=NMAX&&(c.va||c.vb)?T.full:'',Yp>=YMAX-1e-6&&c.pm==='f'?T.stopT:'',Yp<=YMIN+1e-6&&c.pm==='f'?T.stopB:''].filter(Boolean).join(' ');
+  mail(`gas A ${c.ga} (valve ${c.va}, ${c.pa} mN/m, ${c.ta} K), gas B ${c.gb} (valve ${c.vb}, ${c.pb} mN/m, ${c.tb} K), pump ${c.pu}, model ${c.mo}, piston ${c.pm} (p_ext ${c.pe} mN/m, M ${c.ms} u, friction ${c.fr}; target ${c.yt} nm, speed ${c.vs} nm/ps), gravity ${c.gr}e12 g, adiabatic ${c.ad}, T_env ${c.te} K, heater ${c.hh} ${c.th} K, cooler ${c.cc} ${c.tc} K, N0 ${c.n0}, start ${c.iv}; now: t = ${t.toFixed(0)} ps, N = ${q.n[0]} + ${q.n[1]}, T = ${isFinite(Tm)?Tm.toFixed(0):'-'} K, piston at ${Yp.toFixed(2)} nm`);}
+function labels(c){$('pav').textContent=dec(c.pa,1)+' mN/m';$('pbv').textContent=dec(c.pb,1)+' mN/m';$('qav').textContent=c.ta+' K';$('qbv').textContent=c.tb+' K';$('pev').textContent=dec(c.pe,1)+' mN/m';$('msv').textContent=c.ms+' u';
+  $('ytv').textContent=dec(c.yt,1)+' nm';$('grv').textContent=c.gr?`${dec(c.gr,2)}·10¹² g`:'0';$('tev').textContent=c.te+' K';$('thv').textContent=c.th+' K';$('tcv').textContent=c.tc+' K';$('n0v').textContent=c.n0;
+  $('wf').style.display=c.pm==='f'?'':'none';$('wm').style.display=c.pm==='m'?'':'none';$('hi').textContent=T['h_'+c.pm]+T['h_'+c.mo];}
+function upd(){const c=cfg(),old=C;
+  if(!old||old.ga!==c.ga||old.gb!==c.gb){reset();if(old)say(T.chg);}
+  else{C=c;if(old.pm!==c.pm&&c.pm==='m'){$('yt').value=Yp.toFixed(1);C.yt=+$('yt').value;}
+    if(old.mo!==c.mo||old.gr!==c.gr){setPairs();G=c.gr*1e12*GE;say(T.bal);
+      if(!old.mo&&c.mo&&N>1){if(relax())say(T.rlx);else{reset();say(T.rst);}}   // interactions switched on: remove the overlaps first
+      forces();zero();VH=[0,0];}}
+  labels(cfg());table();}
+['ga','gb','va','vb','pa','pb','qa','qb','pu','mo','pm','pe','ms','fr','yt','vs','gr','ad','te','hh','cc','th','tc','n0','iv','co','sv','tr'].forEach(i=>{$(i).oninput=$(i).onchange=upd;});
+$('go').textContent=T.stop;$('go').onclick=()=>{if(bad)return;run=!run;$('go').textContent=run?T.stop:T.go;};$('rs').onclick=()=>{reset();labels(cfg());table();draw();};
+$('opb').textContent=T.ops[0];$('opb').onclick=()=>{const o=$('ops');o.hidden=!o.hidden;$('opb').textContent=T.ops[o.hidden?0:1];if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};
+// time step: from the fastest molecule and, with interactions, from the largest acceleration; recomputed every 16 steps
+function dtm(){let v2=0.09,a2=0;for(let i=0;i<N;i++){const a=VX[i]*VX[i]+VY[i]*VY[i],b=AX[i]*AX[i]+AY[i]*AY[i];if(a>v2)v2=a;if(b>a2)a2=b;}
+  const vm=Math.max(Math.sqrt(v2),Math.abs(Vp)),sm=Math.min(PS[0],PS[1]);if(!MODEL)return Math.min(0.02,0.1/vm);
+  return Math.min(0.006,0.02*sm/vm,a2>0?Math.sqrt(0.01*sm/Math.sqrt(a2)):1);}
+let budget=1e9;
+function advance(target){const cap=Math.max(60,Math.min(2000,Math.round(150000/Math.max(N,60)))),t0=performance.now();let left=target,dt=0;
+  for(let k=0;k<cap&&left>1e-12;k++){if(!(k&15)){if(k&&performance.now()-t0>budget)break;dt=dtm();}const h=Math.min(dt,left);md(h);left-=h;}}   // a slow computer slows the simulation, not the page
+function track(){if(!C.tr){TRAIL=[];return;}let i=-1;for(let j=0;j<N;j++)if(ID[j]===TRID){i=j;break;}if(i<0){if(!N)return;i=0;for(let j=1;j<N;j++)if(ID[j]<ID[i])i=j;TRID=ID[i];TRAIL=[];}
+  TRAIL.push([X[i],Y[i]]);if(TRAIL.length>600)TRAIL.shift();}
+function draw(){scene();plots();}
+let last=performance.now(),tt=0;
+function loop(now){const fdt=Math.min(0.05,(now-last)/1000);last=now;
+  if(run&&fdt>0){const t0=t;budget=24;advance(Math.pow(10,C.sv)*fdt);budget=1e9;rate+=0.1*((t-t0)/fdt-rate);
+    if(!isFinite(KS[0]+KS[1]+EP+Yp)||N>NMAX){run=false;bad=true;$('go').textContent=T.go;}else{sample();track();}}   // an invalid numerical state stops the simulation
+  draw();tt+=fdt;if(tt>0.3){tt=0;table();}requestAnimationFrame(loop);}
+window.redraw=draw;window._t={advance,relax,table,arr:()=>({X,Y,VX,VY,SP,N}),meas,cfg,pavg,pmain,area,eosNow,sample,st:()=>({N,NS,Yp,Vp,t,EP,G,QQ,WG,EIN,EOUT,E0,NIN,NBK,NPU,HIST,PATH,PB,MODEL,bad}),stop:()=>{run=false;$('go').textContent=T.go;}};
+upd();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-19T22:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
