@@ -1,0 +1,11 @@
+// Quiz questions for Lees' disc method (English).
+const QUIZ=[
+ {q:"Why is the cooling rate of the brass disc measured at the steady temperature θ₂?",o:["because the heat loss of the disc depends only on its temperature, and in the steady state it equals the flow through the sample","because the cooling is fastest at θ₂","because θ₂ is room temperature"],a:0,e:"Φ = m·c·|dθ/dt| at θ₂."},
+ {q:"What effect does the contact resistance have on the apparent conductivity?",o:["it lowers it, especially for thin samples","it raises it","it has no effect"],a:0,e:"A(θ₁ − θ₂)/Φ = d/k + 2R_c."},
+ {q:"Predict, then check: for the same sample, coating the faces with thermal paste makes the steady θ₂…",o:["rise","fall","stay the same"],a:0,e:"The total resistance drops, so the brass disc receives more heat."},
+ {q:"Predict, then check: for expanded polystyrene, the steady θ₂ is…",o:["close to room temperature","close to θ₁","halfway between the room and θ₁"],a:0,e:"The flow through polystyrene is very small."},
+ {q:"Measure in the app: approximately what is the ratio of the loss areas of the brass disc when cooling with the top face free and in the steady state?",a:1.74,u:"",tol:0.03,e:"(2r + 2h)/(r + 2h) = (110 + 20)/(55 + 20) ≈ 1.73."},
+ {q:"Measure in the app: how much larger is θ₁ − θ₂ for the 4 mm rubber than for the 2 mm rubber, with paste? (the ratio, approximately)",a:1.65,u:"",abs:0.2,e:"The resistance grows with thickness, but the flow also falls, so the ratio is below 2."},
+ {make(){const m=qr(700,900),r=qr(-30,-8)/100,d=qr(3,8),dT=qr(20,60),A=Math.PI*0.055**2,k=m/1000*380*Math.abs(r)/60*d/1000/(A*dT);return{q:`Calculate: the brass disc (m = ${m} g, c = 380 J/(kg·K)) cools at ${qf(Math.abs(r),3)} K/min at θ₂. The sample has d = ${d} mm, A = π·(55 mm)² and θ₁ − θ₂ = ${dT} K. What is k (without corrections)?`,a:k,u:"W·m⁻¹·K⁻¹",tol:0.03,e:`k = m·c·|dθ/dt|·d/(A·Δθ) = ${qf(k,3)} W·m⁻¹·K⁻¹.`};}},
+ {make(){const d1=qr(3,5),d2=2*d1,k=qr(10,30)/100,R=qr(1,4)*1e-4,k1=d1/1000/(d1/1000/k+2*R),k2=d2/1000/(d2/1000/k+2*R);return{q:`Calculate: for the thicknesses ${d1} mm and ${d2} mm the results were k_ap1 = ${qf(k1,4)} and k_ap2 = ${qf(k2,4)} W·m⁻¹·K⁻¹. What is the contact-corrected k?`,a:k,u:"W·m⁻¹·K⁻¹",tol:0.03,e:`k = (d₂ − d₁)/(d₂/k_ap2 − d₁/k_ap1) = ${qf(k,3)} W·m⁻¹·K⁻¹.`};}}
+];

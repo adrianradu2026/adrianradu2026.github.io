@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para la dispersión de Rutherford (español).
+const QUIZ=[
+ {q:"¿Qué mostró la observación de partículas alfa dispersadas a grandes ángulos?",o:["la carga positiva del átomo está concentrada en un núcleo muy pequeño","el átomo es una esfera uniforme de carga positiva","las partículas alfa son absorbidas por los electrones"],a:0,e:"Solo un campo eléctrico muy intenso, cerca de una carga concentrada, puede hacer retroceder a una partícula alfa."},
+ {q:"¿Por qué, por debajo de unos 10°, los puntos se apartan de la ley 1/sen⁴(θ/2)?",o:["dominan la dispersión múltiple a ángulos pequeños y la anchura del haz","el núcleo es demasiado grande","el detector está saturado"],a:0,e:"Muchas desviaciones pequeñas en átomos distintos se componen estadísticamente y ensanchan el haz."},
+ {q:"Predice y luego comprueba: de 15° a 30°, la tasa de recuento disminuye aproximadamente…",o:["15 veces","2 veces","4 veces"],a:0,e:"[sen(15°)/sen(7,5°)]⁴ ≈ 15,5."},
+ {q:"Predice y luego comprueba: con el mismo ángulo, la lámina de oro de 1 µm da, frente a la de 2 µm, una tasa de recuento…",o:["aproximadamente la mitad","cuatro veces menor","igual"],a:0,e:"El número de núcleos encontrados es proporcional al espesor."},
+ {q:"Mide en la aplicación: con oro de 2 µm y el colimador ancho, ¿cuántas cuentas por segundo se registran a 15° del centro del haz? (aproximadamente)",a:0.17,u:"s⁻¹",tol:0.45,e:"Unas 0,17 s⁻¹: unos cientos de cuentas en media hora."},
+ {q:"Mide en la aplicación: sin lámina, ¿cuánto vale la anchura total a media altura del haz ancho (grados)? (aproximadamente)",a:6.3,u:"°",tol:0.25,e:"El perfil medido (haz y diafragma del detector) tiene unos 6°."},
+ {make(){const E=qr(40,80)/10,Z=[79,47,29,13][qr(0,3)],D=2*Z*1.44/E;return{q:`Calcula: la distancia de máximo acercamiento para una partícula alfa de ${qf(E,2)} MeV y un núcleo con Z = ${Z} (en fm).`,a:D,u:"fm",tol:0.01,e:`D = 2·Z·1,44/E = ${qf(D,4)} fm.`};}},
+ {make(){const a=qr(10,30),b=qr(40,90),r=Math.pow(Math.sin(b*Math.PI/360)/Math.sin(a*Math.PI/360),4);return{q:`Calcula: ¿cuántas veces mayor es la tasa de recuento a ${a}° que a ${b}°, según la ley de Rutherford?`,a:r,u:"",tol:0.02,e:`[sen(${b}°/2)/sen(${a}°/2)]⁴ = ${qf(r,4)}.`};}}
+];

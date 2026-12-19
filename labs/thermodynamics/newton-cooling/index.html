@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cooling of Bodies: Newton’s Law and Radiation (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: metal bodies of different shapes (cylinder, sphere, plate, cube), polished, painted matt black or oxidised, are heated in an oven and cool in still air, in the stream of a fan or under an evacuated bell jar. From the cooling curve read on a thermocouple you obtain the heat transfer coefficient, the exponent of natural convection and the emissivity of the surface.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/newton-cooling/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/newton-cooling/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/newton-cooling/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/newton-cooling/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/newton-cooling/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cooling of Bodies: Newton’s Law and Radiation (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: metal bodies of different shapes (cylinder, sphere, plate, cube), polished, painted matt black or oxidised, are heated in an oven and cool in still air, in the stream of a fan or under an evacuated bell jar. From the cooling curve read on a thermocouple you obtain the heat transfer coefficient, the exponent of natural convection and the emissivity of the surface.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/newton-cooling/">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/newton-cooling/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#thermodynamics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Cooling of Bodies</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A hot body left in air cools more and more slowly: the cooling rate is roughly <span class="hl hw">proportional</span> to the temperature difference. Heat leaves by <span class="hl hc">convection</span>, much faster in a stream of air, and by <span class="hl hb">radiation</span>, which depends on how black the surface is and dominates heat transfer in vacuum.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="newton-cooling-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="sh">Shape</label><select id="sh"><option value="cy" selected>cylinder</option><option value="sp">sphere</option><option value="pl">plate</option><option value="cb">cube</option></select></div><div><label for="mt">Material</label><select id="mt"><option value="al" selected>aluminium</option><option value="cu">copper</option><option value="br">brass</option><option value="st">steel</option></select></div></div><div class="row"><div><label for="fn">Surface</label><select id="fn"><option value="p">polished</option><option value="b" selected>matt black paint</option><option value="o">oxidised (unknown ε)</option></select></div><div><label for="en">Surroundings</label><select id="en"><option value="a" selected>still air</option><option value="f1">fan 1 m/s</option><option value="f2">fan 2 m/s</option><option value="f4">fan 4 m/s</option><option value="v">evacuated bell jar</option></select></div></div><div><label for="t0">Oven temperature: <b id="t0v"></b> °C</label><input id="t0" type="range" min="60" max="150" step="5" value="120"></div><div class="row"><div><label for="sp">Time speed</label><select id="sp"><option value="1">×1</option><option value="10">×10</option><option value="30" selected>×30</option><option value="60">×60</option></select></div></div><div class="row"><button id="go"></button><button id="pz"></button></div><p class="er" id="hi"></p><div class="row"><div><label for="vt">t (s)</label><input id="vt" type="number" step="1"></div><div><label for="vT">θ (°C)</label><input id="vT" type="number" step="0.1"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>series</th><th>configuration</th><th>t (s)</th><th>θ (°C)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="row"><div><label for="ta">θ_a read (°C)</label><input id="ta" type="number" step="0.1"></div></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><div><label for="g2">Second graph</label><select id="g2"><option value="l" selected>lg(−dθ/dt) versus lg(θ − θ_a)</option><option value="r">−dθ/dt versus T⁴ − T_a⁴ (vacuum)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c4"></canvas></div><p class="er">Calculate the area of the body, the overall heat transfer coefficient h from the time constant of the current series, the exponent n of the cooling law and the emissivity of the surface (from the vacuum series or by comparing the surfaces).</p><div class="row"><div><label for="cA">A (cm²)</label><input id="cA" type="number" step="0.1"></div><div><label for="ch">h (W·m⁻²·K⁻¹)</label><input id="ch" type="number" step="0.1"></div></div><div class="row"><div><label for="cn">n</label><input id="cn" type="number" step="0.01"></div><div><label for="ce">ε</label><input id="ce" type="number" step="0.01"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The test bodies are made of aluminium, copper, brass or steel and come in four shapes: cylinder (diameter 30 mm, height 60 mm), sphere (40 mm), square plate (80 × 80 × 4 mm) and cube (35 mm). The exact dimensions are measured with a calliper and shown below the figure, and the mass is weighed. The surface can be polished, painted matt black or oxidised; the emissivity of the oxidised surface is not known.</p><p>The body is heated in an oven with adjustable temperature, then hung from a thin thread, away from other objects. Its temperature is read on a thermocouple inserted in a hole, with a 0.1 °C display; the room temperature on a glass thermometer read under a magnifier. Cooling can take place in still air, in the stream of a fan (1, 2 or 4 m/s) or under a glass bell jar evacuated to about 1 Pa, where convection disappears.</p><p>What the app simulates: the cooling of the body, taken to have a uniform temperature (for metals, internal conduction is much faster than the exchange with the surroundings), by natural and forced convection, computed with heat transfer correlations for each shape and with the air properties at the mean temperature of the boundary layer, by radiation following the Stefan–Boltzmann law, and by a small loss through the thread. Time can be accelerated. The dimensions, density, emissivity of the oxidised surfaces and room temperature differ from one student to another. The readings and calculations are up to you.</p></details>
+<details><summary>Theory</summary><p>A body of mass m and specific heat c loses heat through its surface A at the rate P = h·A·(T − T_a), where h is the heat transfer coefficient. The balance m·c·dT/dt = −h·A·(T − T_a) gives, for constant h, Newton’s law of cooling: T − T_a = (T₀ − T_a)·e^(−t/τ), with the time constant τ = m·c/(h·A). The graph of ln(T − T_a) versus time is a straight line of slope −1/τ. The assumption of uniform temperature is good if the Biot number, Bi = h·L/λ (λ the conductivity of the body, L = V/A), is much smaller than 0.1; for metal bodies a few centimetres in size, Bi is of the order of 10⁻⁴.</p><p>The coefficient h has two parts. In natural convection, the heated air rises along the body; for laminar flow, h ∝ (ΔT/L)^(1/4), so the cooling rate grows as ΔT^(5/4), and the graph of lg(−dT/dt) versus lg ΔT has a slope close to 1.25. In forced convection, h depends on the air speed (roughly as √v) and very little on ΔT, and Newton’s law holds very well.</p><p>Radiation carries the power P_r = ε·σ·A·(T⁴ − T_a⁴), with σ = 5.670·10⁻⁸ W·m⁻²·K⁻⁴ and ε the emissivity of the surface (close to 1 for matt black, a few hundredths for polished metals). For small temperature differences, P_r ≈ 4εσT_m³·A·ΔT, so radiation adds to h a term h_r ≈ 4εσT_m³, about 6 W·m⁻²·K⁻¹ for a black surface at 50 °C, comparable with natural convection. In vacuum radiation dominates if the small loss through the suspension is neglected: −dT/dt = εσA(T⁴ − T_a⁴)/(m·c), proportional to T⁴ − T_a⁴.</p><p>Useful values: specific heat (J·kg⁻¹·K⁻¹) aluminium 897, copper 385, brass 380, steel 470. Emissivities: matt black 0.94; polished aluminium, copper, brass 0.03–0.05; polished steel about 0.08.</p></details>
+<details><summary>Procedure</summary><p>Choose the shape, material, surface and surroundings, set the oven temperature and wait until the thermocouple shows it. Take the body out: the stopwatch starts. Pause at regular intervals and record the time and temperature; at the start, when cooling is fast, every 30 s, then less often. Follow the cooling until the difference from the room drops to a few degrees. Read the room temperature once and enter it in the field below the table.</p><p>Make several series, changing one parameter at a time: the same shape and material with a polished and a black surface (the role of radiation); still air and the fan at its three speeds (forced convection); the black and the oxidised body in vacuum (predominantly radiation); different shapes of the same material (the role of the A/V ratio). Every time the body is taken out of the oven a new series begins; the graphs show the current series.</p></details>
+<details><summary>Data processing</summary><p>Calculate the area A from the dimensions and m·c from the mass shown. From the slope of the line ln(θ − θ_a) versus t you get τ, then h = m·c/(A·τ). If the points deviate systematically from the line (curvature), h is not constant: then calculate h over portions or use the second graph.</p><p>The second graph uses the cooling rates between consecutive points. In the representation lg(−dθ/dt) versus lg(θ − θ_a), the slope n shows the cooling law: n ≈ 1 means Newton’s law exactly, n ≈ 1.2–1.3 natural convection. For the vacuum series, plot −dθ/dt versus T⁴ − T_a⁴ (absolute temperatures): the slope is εσA/(m·c), which gives ε.</p><p>For the oxidised surface in air: the difference h(black) − h(oxidised), for the same shape, material and surroundings, is (0.94 − ε)·4σT_m³, with T_m the mean absolute temperature over the interval. Compare with the ε obtained in vacuum.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>In still air, the black surface cools visibly faster than the polished one: radiation contributes almost half of h. With the fan, h grows several times and the difference between surfaces becomes negligible. In vacuum, the polished body hardly cools at all, which shows that in air it was losing heat almost only by convection; the little cooling that remains is due largely to the thread and the thermocouple wires.</p><p>For the same shape, the time constant depends on the material through ρ·c (aluminium has a smaller ρ·c than copper, brass and steel); for the same material, the thin plate cools much faster than the sphere, because its A/V ratio is larger. The same ideas explain the fins of radiators, their black paint and the fans on processors.</p><p>Newton’s law of cooling is therefore an approximation: a good approximation for forced convection, good for small temperature differences, and violated at large differences, where natural convection and radiation grow faster than ΔT.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: cooling of bodies", "oven": "oven", "tc": "thermocouple", "jar": "evacuated bell jar", "fan": "fan", "clock": "stopwatch", "paused": "paused", "dims": "dimensions", "s_cy": "cylinder", "s_sp": "sphere", "s_pl": "plate", "s_cb": "cube", "m_al": "aluminium", "m_cu": "copper", "m_br": "brass", "m_st": "steel", "f_p": "polished", "f_b": "matt black", "f_o": "oxidised", "e_a": "still air", "e_f1": "1 m/s", "e_f2": "2 m/s", "e_f4": "4 m/s", "e_v": "vacuum", "take": "Take the body out and hang it", "back": "Put the body back in the oven", "pause": "Pause", "resume": "Resume", "h_in": "The body heats up in the oven to the set temperature (watch the thermocouple). Then take it out: the stopwatch starts when the body is hung.", "h_out": "Pause and read the stopwatch and the thermocouple at regular intervals (for example every 30 s, then every 1–2 min). Read the room thermometer once, under the magnifier.", "notout": "The body is still in the oven: take it out first.", "notheat": "Note: the body had not reached the oven temperature; the series is valid, but starts from a different temperature.", "need": "Enter the time and the temperature.", "badr": "Wrong readings: ", "needta": "Enter the room temperature read on the thermometer to see the graphs.", "needpts": "Record at least two correct measurements in the current series.", "slope": "slope", "expo": "exponent", "slope2": "slope", "okcalc": "correct calculation ✓", "okread": "correct reading ✓", "badta": "read the room thermometer under the magnifier, to one decimal.", "badA": "the total surface area, from the dimensions shown (the cylinder also has its bases, the plate its edges).", "needrun": "At least three correct points are needed in the current series, with the configuration unchanged.", "badh": "h = m·c/(A·τ), with τ = −1/slope of the graph ln(θ − θ_a) versus t.", "badn": "n is the slope of the line lg(−dθ/dt) versus lg(θ − θ_a).", "bade": "in vacuum, −dθ/dt = εσA(T⁴ − T_a⁴)/(m·c): ε from the slope of the second graph; in air, from the difference between h for the black and the polished surface.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// cooling of a small metal body: lumped capacitance, natural or forced convection (correlations with air properties at the film temperature) and radiation; vacuum bell jar for predominantly radiation
+const MAT={al:{r:2700,c:897,ep:0.05,eo:0.25},cu:{r:8960,c:385,ep:0.03,eo:0.62},br:{r:8500,c:380,ep:0.04,eo:0.55},st:{r:7850,c:470,ep:0.08,eo:0.78}},SIG=5.670e-8;
+const TA=20.3+3*Math.random(),EO={},RHO={};for(const k in MAT){EO[k]=MAT[k].eo*(1+0.08*gauss());RHO[k]=MAT[k].r*(1+0.004*gauss());}
+const FAN=1+0.03*gauss(),G=0.0008*(1+0.1*gauss()),DIM={cy:[30+0.05*gauss(),60+0.05*gauss()],sp:[40+0.05*gauss()],pl:[80+0.05*gauss(),80+0.05*gauss(),4+0.02*gauss()],cb:[35+0.05*gauss()]};
+const cfg=()=>({sh:$('sh').value,mt:$('mt').value,fn:$('fn').value,en:$('en').value,t0:+$('t0').value,sp:+$('sp').value});
+// geometry: area (m²), volume (m³), characteristic lengths
+function geo(sh){const d=DIM[sh].map(x=>x/1000);if(sh==='cy'){const[D,H]=d;return{A:Math.PI*D*H+Math.PI*D*D/2,V:Math.PI*D*D/4*H,Ln:H,Lf:D,k:'cyl'};}
+  if(sh==='sp'){const[D]=d;return{A:Math.PI*D*D,V:Math.PI*D**3/6,Ln:D,Lf:D,k:'sph'};}if(sh==='pl'){const[a,b,t]=d;return{A:2*a*b+2*t*(a+b),V:a*b*t,Ln:b,Lf:a,k:'pla'};}
+  const[a]=d;return{A:6*a*a,V:a**3,Ln:a*1.24,Lf:a*1.24,k:'sph'};}
+const eps=c=>c.fn==='b'?0.94:c.fn==='p'?MAT[c.mt].ep:EO[c.mt],mc=c=>{const g=geo(c.sh);return RHO[c.mt]*g.V*MAT[c.mt].c;};
+function air(Tf){const K=Tf+273.15,nu=1.516e-5*(K/293.15)**1.75,k=0.0257*(K/293.15)**0.82;return{nu,k,Pr:0.71,a:nu/0.71,b:1/K};}
+function hconv(c,T){if(c.en==='v')return 0;const g=geo(c.sh),dT=Math.max(1e-3,T-TA),p=air((T+TA)/2),Ra=9.81*p.b*dT*g.Ln**3/(p.nu*p.a);let Nn;
+  if(g.k==='sph')Nn=2+0.589*Ra**0.25/(1+(0.469/p.Pr)**(9/16))**(4/9);else Nn=0.68+0.670*Ra**0.25/(1+(0.492/p.Pr)**(9/16))**(4/9);let h=Nn*p.k/g.Ln;
+  const v=c.en==='a'?0:+c.en.slice(1)*FAN;if(v>0){const Re=v*g.Lf/p.nu;let Nf;if(g.k==='cyl')Nf=0.3+0.62*Re**0.5*p.Pr**(1/3)/(1+(0.4/p.Pr)**(2/3))**0.25*(1+(Re/282000)**0.625)**0.8;
+    else if(g.k==='sph')Nf=2+(0.4*Re**0.5+0.06*Re**(2/3))*p.Pr**0.4;else Nf=1.2*0.664*Re**0.5*p.Pr**(1/3);const hf=Nf*p.k/g.Lf;h=(h**3+hf**3)**(1/3);}return h;}
+const qloss=(c,T)=>{const g=geo(c.sh),K=T+273.15,Ka=TA+273.15;return g.A*(hconv(c,T)*(T-TA)+eps(c)*SIG*(K**4-Ka**4))+G*(T-TA);};
+let st={T:TA,t:0,run:0,out:false},rows=[],hist=[],paused=false,last=performance.now(),disp=TA,dispT=0;
+function stepSim(dt){const c=cfg();if(!st.out){st.T+=(c.t0-st.T)*(1-Math.exp(-dt/30));return;}const n=Math.max(1,Math.ceil(dt/0.5)),h=dt/n,C=mc(c);
+  for(let i=0;i<n;i++){const f=T=>-qloss(c,T)/C,k1=f(st.T),k2=f(st.T+h*k1/2),k3=f(st.T+h*k2/2),k4=f(st.T+h*k3);st.T+=h*(k1+2*k2+2*k3+k4)/6;st.t+=h;
+    if(st.t-(hist.length?hist[hist.length-1][0]:-9)>=1)hist.push([st.t,st.T]);}}
+const histT=t=>{let i=hist.findIndex(q=>q[0]>=t);if(i<=0)return hist.length?hist[Math.max(0,i)][1]:NaN;const[a,x]=hist[i-1],[b,y]=hist[i];return x+(y-x)*(t-a)/(b-a);};
+// scene
+function body(cx,x,y,s,c){const col={al:'#c9ced4',cu:'#d08a5a',br:'#d8b45a',st:'#9aa3ad'}[c.mt],base=c.fn==='b'?'#1b1a1d':c.fn==='o'?{al:'#7d8088',cu:'#5a3424',br:'#6b5426',st:'#3e3a38'}[c.mt]:col;
+  const gr=cx.createLinearGradient(x-s,y,x+s,y);gr.addColorStop(0,base);gr.addColorStop(0.35,c.fn==='p'?'#ffffff':base);gr.addColorStop(1,base);cx.fillStyle=gr;cx.strokeStyle='rgba(255,255,255,0.25)';
+  if(c.sh==='cy'){cx.fillRect(x-s*0.5,y-s,s,s*2);cx.beginPath();cx.ellipse(x,y-s,s*0.5,s*0.12,0,0,TAU);cx.fill();cx.stroke();cx.beginPath();cx.ellipse(x,y+s,s*0.5,s*0.12,0,0,Math.PI);cx.fill();return y-s*1.12;}
+  if(c.sh==='sp'){const g2=cx.createRadialGradient(x-s*0.25,y-s*0.25,s*0.05,x,y,s*0.65);g2.addColorStop(0,c.fn==='p'?'#fff':base);g2.addColorStop(1,base);cx.fillStyle=g2;cx.beginPath();cx.arc(x,y,s*0.65,0,TAU);cx.fill();cx.stroke();return y-s*0.65;}
+  if(c.sh==='pl'){cx.beginPath();cx.moveTo(x-s*0.9,y-s*0.8);cx.lineTo(x+s*0.6,y-s*1.05);cx.lineTo(x+s*0.6,y+s*0.75);cx.lineTo(x-s*0.9,y+s*1.0);cx.closePath();cx.fill();cx.stroke();cx.fillStyle=base;cx.fillRect(x+s*0.6,y-s*1.05,4,s*1.8);return y-s*0.95;}
+  cx.fillRect(x-s*0.55,y-s*0.45,s*1.0,s*1.0);cx.beginPath();cx.moveTo(x-s*0.55,y-s*0.45);cx.lineTo(x-s*0.3,y-s*0.7);cx.lineTo(x+s*0.7,y-s*0.7);cx.lineTo(x+s*0.45,y-s*0.45);cx.closePath();cx.fill();cx.stroke();
+  cx.beginPath();cx.moveTo(x+s*0.45,y-s*0.45);cx.lineTo(x+s*0.7,y-s*0.7);cx.lineTo(x+s*0.7,y+s*0.3);cx.lineTo(x+s*0.45,y+s*0.55);cx.closePath();cx.fillStyle=base;cx.fill();cx.stroke();return y-s*0.7;}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);
+  // oven
+  const ox=W*0.03,oy=H*0.32,ow=W*0.2,oh=H*0.46;cx.fillStyle='#4a4652';cx.fillRect(ox,oy,ow,oh);cx.fillStyle=`rgba(255,${Math.round(150-c.t0*0.5)},60,0.35)`;cx.fillRect(ox+8,oy+8,ow-16,oh*0.62);cx.strokeStyle='#9aa3ad';cx.strokeRect(ox,oy,ow,oh);
+  cx.font='15px monospace';cx.fillStyle='#ff6b6b';cx.textAlign='center';cx.fillText(`SET ${c.t0} °C`,ox+ow/2,oy+oh*0.86);lab(cx,T.oven,ox+ow/2,oy-8);
+  // stand
+  const sx=W*0.46,sy=H*0.2;cx.fillStyle='#5a4652';cx.fillRect(W*0.33,H*0.9,W*0.2,H*0.03);cx.fillRect(W*0.34,H*0.13,W*0.012,H*0.78);cx.fillRect(W*0.34,H*0.13,W*0.13,H*0.015);
+  const s=H*0.15;let bx=sx,by=H*0.55;if(!st.out){bx=ox+ow/2;by=oy+oh*0.36;}
+  const top=body(cx,bx,by,st.out?s:s*0.55,c);if(st.out){cx.strokeStyle='#e8dfe6';cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(bx,top);cx.stroke();}
+  // thermocouple wire and meter
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(bx+s*0.1,by);cx.bezierCurveTo(bx+s*1.6,by+s*1.8,W*0.7,H*0.95,W*0.77,H*0.4);cx.stroke();cx.lineWidth=1;
+  const now=performance.now();if(!paused&&now-dispT>300){dispT=now;disp=st.T;}cx.fillStyle='#1c0a16';cx.fillRect(W*0.69,H*0.2,W*0.2,H*0.2);cx.strokeStyle='#7a2e62';cx.strokeRect(W*0.69,H*0.2,W*0.2,H*0.2);
+  cx.font=`${Math.round(H*0.075)}px monospace`;cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(dec(Math.round(disp*10)/10,1),W*0.85,H*0.33);cx.font=F12;cx.fillText('°C',W*0.88,H*0.33);lab(cx,T.tc,W*0.795,H*0.18);
+  // environment
+  if(c.en==='v'){cx.strokeStyle='rgba(200,230,255,0.7)';cx.lineWidth=2;cx.beginPath();cx.moveTo(W*0.36,H*0.88);cx.lineTo(W*0.36,H*0.28);cx.quadraticCurveTo(W*0.36,H*0.1,W*0.47,H*0.1);cx.quadraticCurveTo(W*0.58,H*0.1,W*0.58,H*0.28);cx.lineTo(W*0.58,H*0.88);cx.stroke();cx.lineWidth=1;
+    lab(cx,T.jar+' · p ≈ 1 Pa',W*0.47,H*0.07,'center','#9ec5e8');}
+  else if(c.en!=='a'){const fx=W*0.64,fy=H*0.52,R=H*0.11,ph=(paused?0:now/40)*(+c.en.slice(1));cx.fillStyle='#4a4652';cx.fillRect(fx-4,fy,8,H*0.38);cx.strokeStyle='#9aa3ad';cx.beginPath();cx.arc(fx,fy,R,0,TAU);cx.stroke();cx.fillStyle='rgba(200,210,230,0.6)';
+    for(let i=0;i<4;i++){cx.beginPath();cx.ellipse(fx+Math.cos(ph+i*TAU/4)*R*0.45,fy+Math.sin(ph+i*TAU/4)*R*0.45,R*0.42,R*0.15,ph+i*TAU/4,0,TAU);cx.fill();}
+    cx.strokeStyle='rgba(158,197,232,0.6)';for(let k=-1;k<=1;k++){cx.beginPath();cx.moveTo(fx-R*1.2,fy+k*R*0.5);cx.lineTo(fx-R*2.2,fy+k*R*0.5);cx.lineTo(fx-R*2.0,fy+k*R*0.5-5);cx.moveTo(fx-R*2.2,fy+k*R*0.5);cx.lineTo(fx-R*2.0,fy+k*R*0.5+5);cx.stroke();}
+    lab(cx,`${T.fan} · ${c.en.slice(1)} m/s`,fx,fy+R+16);}
+  // room thermometer
+  const tx=W*0.925,ty=H*0.12,tw=W*0.062,th=H*0.75,u=th/4,Yv=q=>ty+th/2-(q-Math.round(TA))*u;cx.fillStyle='#120610';cx.fillRect(tx,ty,tw,th);cx.save();cx.beginPath();cx.rect(tx,ty,tw,th);cx.clip();cx.fillStyle='#ff6b6b';cx.fillRect(tx+tw*0.12,Yv(TA),tw*0.3,ty+th-Yv(TA));
+  cx.fillStyle='#e8dfe6';cx.fillRect(tx+tw*0.5,ty,tw*0.5,th);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';for(let k=Math.round(TA*10)-25;k<=Math.round(TA*10)+25;k++){const yy=Yv(k/10);cx.beginPath();cx.moveTo(tx+tw*0.5,yy);cx.lineTo(tx+tw*(k%10?k%5?0.56:0.62:0.68),yy);cx.stroke();if(k%10===0)cx.fillText(String(k/10),tx+tw*0.7,yy+4);}
+  cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(tx,ty,tw,th);lab(cx,'θ_a',tx+tw/2,ty-6,'center','#ffd166');
+  // texts
+  const g=geo(c.sh),d=DIM[c.sh].map(q=>dec(Math.round(q*20)/20,2)).join(' × ');cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';
+  cx.fillText(`${T.clock}: ${st.out?Math.floor(st.t/60)+' min '+String(Math.floor(st.t%60)).padStart(2,'0')+' s':'—'} (×${c.sp})${paused?' · '+T.paused:''}`,W*0.01,H*0.05);
+  cx.fillText(`${T['s_'+c.sh]} · ${d} mm · m = ${dec(RHO[c.mt]*g.V*1000,1)} g`,W*0.01,H*0.97);cx.fillText(`${T['m_'+c.mt]} · ${T['f_'+c.fn]}`,W*0.01,H*0.92);}
+// table and graphs
+const key=c=>[c.sh,c.mt,c.fn,c.en].join('/');
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.run}</td><td style="text-align:left;white-space:normal;font-size:11px">${T['s_'+r.c.sh]}, ${T['m_'+r.c.mt]}, ${T['f_'+r.c.fn]}, ${T['e_'+r.c.en]}</td><td>${dec(r.t,0)}</td><td>${dec(r.T,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`theta_a = ${$('ta').value}, ${T.dims}: `+Object.entries(DIM).map(([k,v])=>k+' '+v.map(q=>q.toFixed(2)).join('x')).join(', ')+'\n'+rows.map((r,i)=>`${i+1}: run ${r.run}, ${key(r.c)}, t=${r.t} s, T=${r.T} ${r.ok?'ok':'x'}`).join('\n'));}
+const cur=()=>{const R=rows.filter(r=>r.ok&&r.run===st.run);return R;};
+function gplot(){const ta=num('ta'),R=cur(),v=CV.c3,w=CV.c4;if(!v||!w)return;$('fitr').innerHTML='';const cx=v.x,cw=w.x;
+  if(!Number.isFinite(ta)||ta<0||ta>50||!R.length){axes(v,0,10,0,1,'t (s)','ln(θ − θ_a)');axes(w,0,1,0,1,'','');$('fitr').innerHTML=Number.isFinite(ta)?(ta<0||ta>50?T.badta:T.needpts):T.needta;return;}
+  const P=R.filter(r=>r.T-ta>0.3).sort((a,b)=>a.t-b.t),xs=P.map(r=>r.t),ys=P.map(r=>Math.log(r.T-ta));if(new Set(xs).size<2){axes(v,0,10,0,1,'t (s)','ln(θ − θ_a)');axes(w,0,1,0,1,'','');$('fitr').innerHTML=T.needpts;return;}
+  const x1=Math.max(...xs)*1.05,y0=Math.min(...ys),y1=Math.max(...ys),pd=(y1-y0)*0.1+0.05,{X,Y}=axes(v,0,x1,y0-pd,y1+pd,'t (s)','ln(θ − θ_a)');dots(cx,X,Y,xs,ys);const f=linfit(xs,ys);fitline(cx,X,Y,f,0,x1);
+  const o=[`${T.slope}: ${sig(f.b,4)} s⁻¹ · τ = ${sig(-1/f.b,4)} s · r = ${dec(f.r,5)}`];
+  // local cooling rates from consecutive points
+  const q=[];for(let i=1;i<P.length;i++){const dt=P[i].t-P[i-1].t;if(dt<=0)continue;const rate=-(P[i].T-P[i-1].T)/dt,Tm=(P[i].T+P[i-1].T)/2;if(rate>0)q.push([Tm,rate]);}
+  const g2=$('g2').value;if(new Set(q.map(z=>z[0])).size>=2){if(g2==='l'){const a=q.map(z=>Math.log10(z[0]-ta)),b=q.map(z=>Math.log10(z[1])),p0=Math.min(...a),p1=Math.max(...a),r0=Math.min(...b),r1=Math.max(...b),e=0.05,{X:X2,Y:Y2}=axes(w,p0-e,p1+e,r0-e,r1+e,'lg(θ − θ_a)','lg(−dθ/dt)');dots(cw,X2,Y2,a,b,'#9ec5e8');const f2=linfit(a,b);fitline(cw,X2,Y2,f2,p0-e,p1+e);o.push(`${T.expo}: n = ${dec(f2.b,3)}`);}
+    else{const K=z=>((z+273.15)**4-(ta+273.15)**4)/1e8,a=q.map(z=>K(z[0])),b=q.map(z=>z[1]*1000),{X:X2,Y:Y2}=axes(w,0,Math.max(...a)*1.05,0,Math.max(...b)*1.1,'(T⁴ − T_a⁴)/10⁸ K⁴','−dθ/dt (mK/s)');dots(cw,X2,Y2,a,b,'#9ec5e8');const f2=origfit(a,b);fitline(cw,X2,Y2,f2,0,Math.max(...a)*1.05);o.push(`${T.slope2}: ${sig(f2.b,4)} mK/s per 10⁸ K⁴`);}}
+  else axes(w,0,1,0,1,'','');$('fitr').innerHTML=o.join('<br>');}
+$('rec').onclick=()=>{if(!st.out){$('msg').textContent=T.notout;return;}const t=num('vt'),Tq=num('vT'),bad=[];if(![t,Tq].every(isFinite)){$('msg').textContent=T.need;return;}
+  if(!near(t,st.t,1.2))bad.push('t');if(!near(Tq,disp,0.06))bad.push('θ');rows.push({run:st.run,c:cfg(),t,T:Tq,ok:!bad.length});$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+// what the student should obtain from his own time points
+function expect(){const ta=num('ta'),R=cur().filter(r=>r.T-ta>0.3).sort((a,b)=>a.t-b.t),c=cfg(),g=geo(c.sh),C=mc(c);if(!Number.isFinite(ta)||ta<0||ta>50||new Set(R.map(r=>r.t)).size<3)return null;const ts=R.map(r=>r.t),Ts=R.map(r=>r.T);
+  const f=linfit(ts,Ts.map(x=>Math.log(x-ta)));if(!(f.b<0))return null;const q=[];for(let i=1;i<ts.length;i++){const dt=ts[i]-ts[i-1];if(dt<=0)continue;const r=-(Ts[i]-Ts[i-1])/dt;if(r>0)q.push([Math.log10((Ts[i]+Ts[i-1])/2-ta),Math.log10(r)]);}
+  const n=new Set(q.map(z=>z[0])).size>=2?linfit(q.map(z=>z[0]),q.map(z=>z[1])).b:NaN;return{h:-f.b*C/g.A,n};}
+$('chk').onclick=()=>{const c=cfg(),g=geo(c.sh),out=[],A=num('cA'),h=num('ch'),n=num('cn'),e=num('ce'),ta=num('ta');
+  if(isFinite(ta)){const ok=near(ta,TA,0.06);out.push(`<span ${okc(ok)}>θ_a: ${ok?T.okread:T.badta}</span>`);}
+  if(isFinite(A)){const ok=near(A,g.A*1e4,0.015*g.A*1e4);out.push(`<span ${okc(ok)}>A: ${ok?T.okcalc:T.badA}</span>`);}
+  if(isFinite(h)||isFinite(n)){const E=expect();if(!E)out.push(T.needrun);else{if(isFinite(h)){const ok=near(h,E.h,0.06*E.h);out.push(`<span ${okc(ok)}>h: ${ok?T.okcalc:T.badh}</span>`);}
+    if(isFinite(n)){if(!isFinite(E.n))out.push(T.needrun);else{const ok=near(n,E.n,0.06);out.push(`<span ${okc(ok)}>n: ${ok?T.okcalc:T.badn}</span>`);}}}}
+  if(isFinite(e)){const ok=near(e,eps(c),0.07);out.push(`<span ${okc(ok)}>ε: ${ok?T.okcalc:T.bade}</span>`);}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('t0v').textContent=c.t0;$('hi').textContent=st.out?T.h_out:T.h_in;$('go').textContent=st.out?T.back:T.take;$('pz').textContent=paused?T.resume:T.pause;scene();gplot();}
+$('go').onclick=()=>{if(st.out){st.out=false;}else{const c=cfg();st={T:st.T,t:0,run:st.run+1,out:true};hist=[[0,st.T]];if(Math.abs(st.T-c.t0)>1)$('msg').textContent=T.notheat;else $('msg').textContent='';}info();};
+$('pz').onclick=()=>{paused=!paused;info();};
+['sh','mt','fn','en'].forEach(i=>{$(i).onchange=()=>{if(st.out){st.out=false;}info();};});$('t0').oninput=$('t0').onchange=info;$('sp').onchange=info;$('ta').addEventListener('input',gplot);$('g2').onchange=gplot;
+function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(!paused)stepSim(dt*cfg().sp);scene();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();};
+window._demo=()=>{$('ta').value=dec(Math.round(TA*10)/10,1).replace(',','.');st={T:+$('t0').value,t:0,run:1,out:true};hist=[[0,st.T]];for(let k=1;k<=14;k++){stepSim(120);rows.push({run:1,c:cfg(),t:Math.round(st.t),T:Math.round(st.T*10)/10,ok:true});}stepSim(40);disp=st.T;tbl();info();};
+window._t={st:()=>st,stepSim,geo,mc,eps,hconv,qloss,expect,TA,EO,DIM,RHO,cfg,rows:()=>rows,hist:()=>hist,pause:(p)=>{paused=p;},disp:()=>disp,sync:()=>{disp=st.T;},set:(o)=>Object.assign(st,o)};
+st.T=+$('t0').value;info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

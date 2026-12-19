@@ -10,7 +10,7 @@ const QUIZ=[
  {q:"Prezice, apoi verifică: treci amplificarea de la × 1 la × 2. Picurile…",o:["se mută la canale cam de două ori mai mari", "rămân în aceleași canale ca înainte", "se mută la canale cam de două ori mai mici"],a:0,
   e:"Canalul este proporțional cu amplitudinea impulsului; etalonarea în energie trebuie refăcută."},
  {q:`Măsoară în aplicație: ¹³⁷Cs. Cât este rezoluția R = FWHM/E a picului de 661,7 keV, în procente?`,a:1.8*Math.sqrt(661.7)/661.7*100,u:"%",tol:0.13,e:`R ≈ 7% la 662 keV, tipic pentru NaI(Tl) (se acceptă 13%, adică aproximativ între 6,1% și 7,9%).`},
- {make(){const a=QCE(661.7);return{q:`Măsoară în aplicație: ¹³⁷Cs, după etalonarea în energie. La ce energie este marginea Compton?`,a,u:"keV",tol:0.05,e:`E<sub>C</sub> = E·2α/(1 + 2α), cu α = E/mc² = 1,295: circa ${qf(a,3)} keV (se acceptă 5%).`};}},
- {make(){const E=qr(30,150)*10,a=QCE(E);return{q:`Calculează: la ce energie este marginea Compton pentru fotoni de ${E} keV? (mc² = 511,0 keV)`,a,u:"keV",tol:0.01,e:`E<sub>C</sub> = E·(2E/mc²)/(1 + 2E/mc²) = ${qf(a,4)} keV.`};}},
- {make(){const E=qr(30,150)*10,a=E/(1+2*E/511.0);return{q:`Calculează: ce energie are un foton de ${E} keV după ce a fost împrăștiat la 180° (picul de retroîmprăștiere)?`,a,u:"keV",tol:0.01,e:`E′ = E/(1 + 2E/mc²) = ${qf(a,4)} keV.`};}}
+ {make(){const a=QCE(661.7);return{q:`Măsoară în aplicație: ¹³⁷Cs, după etalonarea în energie. La ce energie este marginea Compton?`,a,u:"keV",tol:0.05,e:`E<sub>C</sub> = E·2α/(1 + 2α), cu α = E/(mc²) = 1,295: circa ${qf(a,3)} keV (se acceptă 5%).`};}},
+ {make(){const E=qr(30,150)*10,a=QCE(E);return{q:`Calculează: la ce energie este marginea Compton pentru fotoni de ${E} keV? (mc² = 511,0 keV)`,a,u:"keV",tol:0.01,e:`E<sub>C</sub> = E·(2E/(mc²))/(1 + 2E/(mc²)) = ${qf(a,4)} keV.`};}},
+ {make(){const E=qr(30,150)*10,a=E/(1+2*E/511.0);return{q:`Calculează: ce energie are un foton de ${E} keV după ce a fost împrăștiat la 180° (picul de retroîmprăștiere)?`,a,u:"keV",tol:0.01,e:`E′ = E/(1 + 2E/(mc²)) = ${qf(a,4)} keV.`};}}
 ];

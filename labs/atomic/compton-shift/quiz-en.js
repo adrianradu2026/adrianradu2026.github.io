@@ -7,7 +7,7 @@ const QUIZ=[
   e:"Δλ = (h/m₀c)(1 − cos θ): it contains only universal constants and the angle."},
  {q:"Predict, then check: you increase the scattering angle from 40° to 120°. The peak of the scattered photons moves…",o:["to lower channels (lower energy)", "to higher channels (higher energy)", "nowhere: only its height changes"],a:0,
   e:"E′ = E₀/[1 + (E₀/m₀c²)(1 − cos θ)] decreases as θ grows."},
- {q:"Predict, then check: aluminum cylinder instead of iron, same angle. The peak of the scattered photons…",o:["stays at the same energy; only its intensity changes", "moves to a higher energy, because aluminum is lighter", "moves to a lower energy, because aluminum has fewer electrons"],a:0,
+ {q:"Predict, then check: aluminium cylinder instead of iron, same angle. The peak of the scattered photons…",o:["stays at the same energy; only its intensity changes", "moves to a higher energy, because aluminium is lighter", "moves to a lower energy, because aluminium has fewer electrons"],a:0,
   e:"The photons scatter on almost free electrons, the same in any material; the number of electrons in the beam sets only the intensity."},
  {make(){const a=ESC(90);return{q:`Measure in the app: scattering at θ = 90° (after the energy calibration). What is the energy of the scattered photons?`,a,u:"keV",tol:0.04,e:`E′ = E₀/[1 + (E₀/m₀c²)(1 − cos θ)] = 661.7/(1 + 1.295) ≈ ${qf(a,4)} keV (accepted within 4%).`};}},
  {q:`Measure in the app: from the line 1/E′ against (1 − cos θ), what rest energy of the electron do you obtain?`,a:511,u:"keV",tol:0.07,e:`1/E′ = 1/E₀ + (1 − cos θ)/(m₀c²): the slope gives m₀c² ≈ 511 keV (accepted within 7%).`},

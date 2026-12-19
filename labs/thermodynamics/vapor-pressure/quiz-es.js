@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de presión de vapor saturado (español).
+const QUIZ=[
+ {q:"¿Por qué el agua hierve a menor temperatura en la montaña?",o:["la presión atmosférica es menor, y la presión de vapor saturado la alcanza a menor temperatura","el aire está más frío","el agua contiene menos aire disuelto"],a:0,e:"La ebullición empieza cuando p_s(T) = presión exterior."},
+ {q:"¿Qué magnitud se obtiene de la pendiente de la recta ln p frente a 1/T?",o:["el calor latente molar de vaporización, L = −R·pendiente","la capacidad calorífica del líquido","la temperatura crítica"],a:0,e:"d(ln p)/d(1/T) = −L/R."},
+ {q:"Predice y luego comprueba: bajas la presión de 100 kPa a 50 kPa. El punto de ebullición del agua baja aproximadamente…",o:["19 °C","50 °C","2 °C"],a:0,e:"A 50 kPa el agua hierve a unos 81 °C."},
+ {q:"Predice y luego comprueba: quitas las piedras de ebullición. El termómetro en el líquido muestra…",o:["una temperatura que sube por encima del punto de ebullición y baja bruscamente, de forma periódica","exactamente la misma temperatura","una temperatura menor que el punto de ebullición"],a:0,e:"El líquido se sobrecalienta y hierve a saltos."},
+ {q:"Mide en la aplicación: ¿a qué temperatura hierve el agua a unos 50 kPa?",a:81.3,u:"°C",abs:0.8,e:"La ecuación de Antoine para el agua da 81,3 °C a 50 kPa."},
+ {q:"Mide en la aplicación: a la misma presión (en cualquier punto entre 30 y 90 kPa), ¿cuántos grados más alto hierve el agua que el etanol?",a:20,u:"°C",abs:1.8,e:"La diferencia crece de unos 19 °C a 30 kPa a 21 °C a 90 kPa."},
+ {make(){const t1=qr(50,70),t2=t1+qr(15,25),L=qr(35,44)*1000,p1=qr(15,40),T1=t1+273.15,T2=t2+273.15,p2=p1*Math.exp(-L/8.314*(1/T2-1/T1));return{q:`Calcula: un líquido hierve a ${t1} °C a ${p1} kPa y a ${t2} °C a ${qf(p2,4)} kPa. ¿Cuál es el calor latente molar de vaporización (kJ/mol)?`,a:L/1000,u:"kJ/mol",tol:0.02,e:`L = R·ln(p₂/p₁)/(1/T₁ − 1/T₂) = ${qf(L/1000,3)} kJ/mol.`};}},
+ {make(){const pa=qr(985,1020)/10,dh=qr(100,650),r=13540,p=pa-r*9.806*dh/1e6;return{q:`Calcula: el barómetro marca ${qf(pa)} kPa y la diferencia de nivel del mercurio (ρ = ${r} kg/m³) es de ${dh} mm, más alto en la rama conectada al aparato. ¿Cuál es la presión en el aparato (kPa)?`,a:p,u:"kPa",tol:0.01,e:`p = p_atm − ρgΔh = ${qf(p,4)} kPa.`};}}
+];

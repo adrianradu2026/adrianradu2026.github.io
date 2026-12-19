@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brownian Motion: Boltzmann Constant and Avogadro Number (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: latex beads in water or glycerol solutions, viewed through a microscope with a camera. You calibrate the image with a stage micrometer, record a video, track the particles frame by frame with the cursor and obtain the mean squared displacement, the diffusion coefficient, the Boltzmann constant and the Avogadro number.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/brownian-motion/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/brownian-motion/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/brownian-motion/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/brownian-motion/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/brownian-motion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brownian Motion: Boltzmann Constant and Avogadro Number (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: latex beads in water or glycerol solutions, viewed through a microscope with a camera. You calibrate the image with a stage micrometer, record a video, track the particles frame by frame with the cursor and obtain the mean squared displacement, the diffusion coefficient, the Boltzmann constant and the Avogadro number.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/brownian-motion/">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/brownian-motion/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:4/3;cursor:crosshair;touch-action:none}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#thermodynamics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Brownian Motion</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A one-micrometre latex bead suspended in water never stays still: collisions with the water molecules push it at random. Its mean squared displacement grows <span class="hl hw">in proportion to time</span>, and the slope is set by the <span class="hl hc">diffusion coefficient</span>. Through Einstein’s relation, this motion lets you <span class="hl hb">count molecules</span>: k_B and N_A.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="brownian-motion-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+</div>
+<aside>
+<div><label for="vw">Image</label><select id="vw"><option value="s" selected>bead suspension</option><option value="c">stage micrometer (calibration)</option></select></div><div class="row"><div><label for="ob">Objective</label><select id="ob"><option value="40" selected>40×</option><option value="100">100× (immersion)</option></select></div><div><label for="zm">Digital zoom</label><select id="zm"><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select></div></div><div id="wv"><div class="row"><div><label for="bd">Beads</label><select id="bd"><option value="s">0.5 µm</option><option value="m" selected>1 µm</option><option value="l">2 µm</option><option value="u">unknown diameter</option></select></div><div><label for="lq">Liquid</label><select id="lq"><option value="w" selected>water</option><option value="g2">glycerol 20 %</option><option value="g4">glycerol 40 %</option></select></div></div><div><label for="tc">Stage temperature: <b id="tcv"></b> °C</label><input id="tc" type="range" min="15" max="35" step="5" value="20"></div><div class="row"><div><label for="dt">Frame interval</label><select id="dt"><option value="0.2">0.2 s</option><option value="0.5">0.5 s</option><option value="1" selected>1 s</option><option value="2">2 s</option></select></div><div><label for="nf">Frames</label><select id="nf"><option value="20">20</option><option value="40" selected>40</option><option value="60">60</option></select></div></div><div class="row"><button id="recv">Record video</button><button id="live">Live image</button></div><div><label for="fr">Frame</label><input id="fr" type="range" min="0" max="0" step="1" value="0"></div><div class="row"><button id="fp">◀</button><button id="fn">▶</button><button id="newt">New particle</button></div></div><p class="er" id="hi"></p><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>Video</th><th>part.</th><th>frame</th><th>t (s)</th><th>x (px)</th><th>y (px)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="row"><div><label for="sc">Scale (µm/px, from calibration)</label><input id="sc" type="number" step="0.0001"></div></div><div><label><input type="checkbox" id="dc" style="width:auto;min-height:0;margin-right:6px">subtract the mean drift of the sample</label></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c4"></canvas></div><p class="er">From the slope calculate the diffusion coefficient D, then the Boltzmann constant (with η from the table and the nominal diameter), the Avogadro number and, for the unknown beads, their diameter (with k_B known).</p><div class="row"><div><label for="cd">D (µm²/s)</label><input id="cd" type="number" step="0.001"></div><div><label for="ck">k_B (10⁻²³ J/K)</label><input id="ck" type="number" step="0.001"></div></div><div class="row"><div><label for="cn">N_A (10²³ mol⁻¹)</label><input id="cn" type="number" step="0.01"></div><div><label for="cdd">d (µm)</label><input id="cdd" type="number" step="0.001"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the positions in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A drop of a dilute suspension of polystyrene (latex) beads is sealed between slide and cover slip in a thin cell, placed on the heated stage of a microscope. The beads have a nominal diameter of 0.5, 1 or 2 µm (the batch spread is about 1.5 %) or an unknown diameter. The liquid is water or an aqueous glycerol solution (20 % or 40 % by mass), and the stage temperature is set between 15 and 35 °C. The microscope has 40× and 100× (immersion) objectives and a 640 × 480 pixel camera.</p><p>For calibration a stage micrometer is placed under the objective: 1 mm divided into 100 divisions of 10 µm, with longer marks every 50 and 100 µm. Pixel positions are read with the cursor, which shows the coordinates of the point beneath it; a 2× or 3× digital zoom helps with precise positioning.</p><p>What the app simulates: the Brownian motion of the beads in the focal plane, with the diffusion coefficient given by the Stokes–Einstein relation for the bead diameter, the viscosity of the liquid and the temperature, plus a slow drift of the whole sample (currents in the cell). The video has the chosen frame interval. The exact camera magnification, the true bead diameter, the drift and the unknown diameter differ from one student to another. Tracking, calibration and calculations are up to you.</p></details>
+<details><summary>Theory</summary><p>A small particle suspended in a fluid receives at every instant an enormous number of blows from the molecules of the liquid; their resultant fluctuates at random, and the particle performs a random walk. Einstein (1905) showed that the mean squared displacement along one axis grows linearly with time: ⟨Δx²⟩ = 2Dτ. In the plane, along two independent axes, MSD(τ) = ⟨Δx² + Δy²⟩ = 4Dτ. The displacements over a fixed interval have a Gaussian distribution with zero mean and variance 2Dτ along each axis.</p><p>The diffusion coefficient links the fluctuations to friction (the Stokes–Einstein relation): D = k_B·T/(6πηr), where r is the radius of the particle, η the viscosity of the liquid and T the absolute temperature. Measuring D for particles of known radius gives the Boltzmann constant k_B, and from it the Avogadro number, N_A = R/k_B. Perrin used these ideas in 1908 to demonstrate the reality of molecules.</p><p>Positioning errors (of the order of a pixel) add a constant 4σ² to the MSD, which is why the line MSD(τ) does not pass exactly through the origin: the slope is used, not the MSD at a single τ. A drift with velocity v adds v²τ², hence an upward curvature; it is removed by subtracting the mean displacement. The statistical uncertainty of D falls with the number of independent steps N roughly as √(2/N).</p><p>Viscosity of the liquids (mPa·s) at 15, 20, 25, 30 and 35 °C — water: 1.136, 1.002, 0.890, 0.797, 0.718; glycerol 20 %: 2.033, 1.771, 1.554, 1.373, 1.221; glycerol 40 %: 4.317, 3.696, 3.188, 2.766, 2.414. Gas constant: R = 8.314 J·mol⁻¹·K⁻¹.</p></details>
+<details><summary>Procedure</summary><p>Calibration: choose the stage micrometer and the objective. Move the cursor over two distant marks (as much of the field as possible) and note their x coordinates; the scale is the distance in µm divided by the distance in pixels. Repeat for the other objective if you use it. Enter the scale in the field below the table.</p><p>Filming: choose the suspension, beads, liquid, temperature and frame interval (short intervals for small beads in a fluid liquid; long ones for large beads in glycerol). Record the video.</p><p>Tracking: choose a particle that stays in the field for the whole video and does not approach others. Click on its centre in every frame (the video advances by itself). Track 3–5 particles, with “New particle” between them. Then make a new video under other conditions (another liquid, temperature or diameter) and compare.</p></details>
+<details><summary>Data processing</summary><p>With the scale entered, the app computes the mean squared displacement for intervals of 1–5 frames (at longer intervals the average uses too few independent displacements), averaged over all particles and all starting times in the current video, and fits a straight line. The slope is 4D; the intercept reflects the positioning errors. Tick the drift subtraction if the points curve upwards.</p><p>The histogram of the displacements between consecutive frames (along x and y) should be Gaussian, with σ² = 2D·Δt. Calculate k_B = 6πηrD/T and N_A = R/k_B. For the beads of unknown diameter, use the known k_B (1.381·10⁻²³ J/K) to find d = k_B·T/(3πηD).</p><p>Estimate the uncertainty: with 3 particles × 40 frames you have about 120 steps, so D has a statistical uncertainty of 10–15 %; the nominal diameter and the viscosity add a few per cent. Results within 5–10 % of the accepted values are very good.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The MSD grows linearly with time, not with its square: the motion has no definite velocity, and the root-mean-square displacement grows as √t. That is why a 1 µm bead in water has a characteristic displacement of about 1 µm in one second and about 10 µm in 100 seconds.</p><p>D grows with temperature (through T and, above all, through the drop in viscosity) and falls in inverse proportion to the diameter and the viscosity: in 40 % glycerol the beads move almost four times more slowly than in water. The value of k_B obtained from a few particles seen under a microscope, of the order of 10⁻²³ J/K, links the macroscopic world (temperature, viscosity) with that of molecules; the Avogadro number, of the order of 6·10²³ mol⁻¹, shows how small they are.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Brownian motion", "frame": "frame", "live": "live image", "calv": "stage micrometer: 10 µm per division", "zoom": "zoom", "part": "particle", "novid": "There is nothing to film on the stage micrometer: choose the suspension.", "pick": "Click on the particle you want to track.", "miss": "No particle there: click right on a bead.", "badclick": "Click too far from the centre of the bead: the position is not used.", "h_c": "Move the cursor over the image: the pixel coordinates appear at the top. Read the positions of two distant features (for example two long marks 100 µm apart) and calculate the scale in µm/px for the chosen objective.", "h_l": "Live image: choose the beads, liquid and temperature, then record a video. Beads that leave the field cannot be tracked to the end.", "h_v": "Click on the centre of the chosen particle: the position is recorded and the video moves to the next frame. Use the digital zoom for precision. For another particle, press “New particle” and go back to the first frame.", "needtr": "Track at least one particle over at least three frames.", "slope": "slope", "icpt": "intercept", "ntr": "trajectories", "mailc": "tracked positions", "scale": "scale", "okcal": "correct calibration ✓", "badsc": "scale = distance in µm between two marks/their distance in pixels; the micrometer has 10 µm per division.", "okcalc": "correct calculation ✓", "badd": "in the plane, MSD = 4Dτ: D = slope/4 (with MSD in µm²).", "dev": "deviation from the theoretical value", "stat": "expected statistical uncertainty", "needd": "Calculate D first.", "unkb": "For the unknown beads k_B cannot be found; use its known value to find the diameter.", "badk": "k_B = 6πηrD/T, with r the bead radius, η from the table (in Pa·s) and T in kelvin.", "needk": "Calculate k_B first.", "badn": "N_A = R/k_B, with R = 8.314 J/(mol·K).", "baddd": "d = k_B·T/(3πηD).", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Brownian motion of latex beads seen through a microscope with a camera (640 × 480 px); calibration on a stage micrometer, video recording, manual tracking
+const KB=1.380649e-23,CW=640,CH=480,SMAG=1+0.02*gauss(),UMPX={40:0.180*SMAG,100:0.0720*SMAG},UD=0.70+0.8*Math.random(),DR=0.02+0.04*Math.random(),DA=TAU*Math.random();
+const BEAD={s:0.50*(1+0.015*gauss()),m:1.00*(1+0.015*gauss()),l:2.00*(1+0.015*gauss()),u:UD};
+const etaW=T=>2.414e-5*10**(247.8/(T+273.15-140)),RATIO={w:[1,1],g2:[1.79,1.70],g4:[3.80,3.36]},eta=(l,T)=>etaW(T)*(RATIO[l][0]+(RATIO[l][1]-RATIO[l][0])*(T-15)/20);
+const cfg=()=>({vw:$('vw').value,bd:$('bd').value,lq:$('lq').value,T:+$('tc').value,ob:+$('ob').value,dt:+$('dt').value,zm:+$('zm').value});
+const Dum=c=>KB*(c.T+273.15)/(6*Math.PI*eta(c.lq,c.T)*BEAD[c.bd]/2*1e-6)*1e12;// µm²/s
+let P=[],vid=null,fr=0,mode='live',rows=[],track=null,ntr=0,videoID=0,scales={},mxy=null,last=performance.now(),cen=[CW/2,CH/2],NOISE=null;
+function seed(){P=[];for(let i=0;i<16;i++)P.push([-40+Math.random()*(CW+80),-40+Math.random()*(CH+80)]);}
+function move(c,dt){const s=Math.sqrt(2*Dum(c)*dt)/UMPX[c.ob],vx=DR*Math.cos(DA)*dt/UMPX[c.ob],vy=DR*Math.sin(DA)*dt/UMPX[c.ob];for(const p of P){p[0]+=s*gauss()+vx;p[1]+=s*gauss()+vy;if(p[0]<-60)p[0]+=CW+120;if(p[0]>CW+60)p[0]-=CW+120;if(p[1]<-60)p[1]+=CH+120;if(p[1]>CH+60)p[1]-=CH+120;}}
+function noise(){if(NOISE)return NOISE;const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d'),im=x.createImageData(CW,CH);
+  for(let j=0;j<CH;j++)for(let i=0;i<CW;i++){const r=Math.hypot(i-CW/2,j-CH/2)/400,v=212-36*r*r+6*gauss(),k=4*(j*CW+i);im.data[k]=v;im.data[k+1]=v+2;im.data[k+2]=v+6;im.data[k+3]=255;}
+  x.putImageData(im,0,0);for(let k=0;k<9;k++){x.fillStyle='rgba(120,120,130,0.12)';x.beginPath();x.arc(Math.random()*CW,Math.random()*CH,6+Math.random()*20,0,TAU);x.fill();}NOISE=c;return c;}
+function view(v){const c=cfg(),z=c.zm,s=v.W/CW*z;let[x0,y0]=z>1?cen:[CW/2,CH/2];x0=Math.max(CW/2/z,Math.min(CW-CW/2/z,x0));y0=Math.max(CH/2/z,Math.min(CH-CH/2/z,y0));return{s,X:x=>(x-x0)*s+v.W/2,Y:y=>(y-y0)*s+v.H/2,ix:X=>(X-v.W/2)/s+x0,iy:Y=>(Y-v.H/2)/s+y0};}
+const pos=()=>mode==='vid'?vid.F[fr]:P;
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),V=view(v);cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.clip();cx.imageSmoothingEnabled=true;
+  cx.drawImage(noise(),V.X(0),V.Y(0),CW*V.s,CH*V.s);
+  if(c.vw==='c'){// stage micrometer: 1 mm in 100 divisions of 10 µm, longer marks every 5 and 10
+    const u=UMPX[c.ob],y=CH*0.55;cx.fillStyle='rgba(40,40,55,0.85)';for(let k=0;k<=100;k++){const x=CW*0.08+k*10/u;if(x>CW+5)break;const L=k%10===0?70:k%5===0?50:32,w=Math.max(1.2,0.9/u);cx.fillRect(V.X(x-w/2),V.Y(y-L),w*V.s,L*V.s);}
+    cx.fillRect(V.X(CW*0.08),V.Y(y),(100*10/u)*V.s,1.6*V.s);}
+  else{const r=Math.max(3,(BEAD[c.bd]/2+0.45)/UMPX[c.ob]);for(const p of pos()){const X=V.X(p[0]),Y=V.Y(p[1]),R=r*V.s*1.35;if(X<-R||X>W+R||Y<-R||Y>H+R)continue;const g=cx.createRadialGradient(X,Y,0,X,Y,R);
+      g.addColorStop(0,'rgba(250,250,255,0.75)');g.addColorStop(0.35,'rgba(150,150,165,0.6)');g.addColorStop(0.62,'rgba(25,25,35,0.85)');g.addColorStop(0.85,'rgba(60,60,70,0.35)');g.addColorStop(1,'rgba(200,200,210,0)');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,TAU);cx.fill();}
+    if(mode==='vid'&&track!==null){const Q=rows.filter(q=>q.ok&&q.p===track.n).sort((a,b)=>a.f-b.f);cx.strokeStyle='#ff4fb0';cx.lineWidth=1.5;cx.beginPath();Q.forEach((q,i)=>i?cx.lineTo(V.X(q.x),V.Y(q.y)):cx.moveTo(V.X(q.x),V.Y(q.y)));cx.stroke();cx.lineWidth=1;
+      Q.forEach(q=>{cx.fillStyle='#ff4fb0';cx.beginPath();cx.arc(V.X(q.x),V.Y(q.y),2,0,TAU);cx.fill();});}}
+  if(mxy){const[X,Y]=mxy;cx.strokeStyle='rgba(255,79,176,0.9)';cx.beginPath();cx.moveTo(X-12,Y);cx.lineTo(X-3,Y);cx.moveTo(X+3,Y);cx.lineTo(X+12,Y);cx.moveTo(X,Y-12);cx.lineTo(X,Y-3);cx.moveTo(X,Y+3);cx.lineTo(X,Y+12);cx.stroke();}
+  cx.restore();cx.fillStyle='rgba(42,9,32,0.85)';cx.fillRect(0,0,W,22);cx.font=F12;cx.fillStyle='#fff';cx.textAlign='left';
+  const info=mode==='vid'?`${T.frame} ${fr+1}/${vid.F.length} · t = ${dec(fr*vid.dt,2)} s`:(c.vw==='c'?T.calv:T.live);cx.fillText(`${info} · ${c.ob}× · ${T.zoom} ${c.zm}×`,8,16);
+  if(mxy){const X=V.ix(mxy[0]),Y=V.iy(mxy[1]);cx.textAlign='right';cx.fillStyle='#ffd166';cx.fillText(`x = ${dec(X,1)} px · y = ${dec(Y,1)} px`,W-8,16);}
+  if(mode==='vid'&&track!==null){cx.fillStyle='rgba(42,9,32,0.85)';cx.fillRect(0,H-22,120,22);cx.textAlign='left';cx.fillStyle='#ff8ccf';cx.fillText(`${T.part} ${track.n}`,8,H-7);}}
+// recording, playback, tracking
+$('recv').onclick=()=>{const c=cfg();if(c.vw==='c'){$('msg').textContent=T.novid;return;}const F=[],n=+$('nf').value;for(let k=0;k<n;k++){if(k)move(c,c.dt);F.push(P.map(p=>[p[0],p[1]]));}
+  vid={id:++videoID,F,dt:c.dt,c,trackIds:new Map()};fr=0;mode='vid';track=null;$('fr').max=n-1;$('fr').value=0;info();};
+$('live').onclick=()=>{mode='live';info();};
+$('newt').onclick=()=>{track=null;$('msg').textContent=T.pick;info();};
+function cpos(e){const r=$('c0').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+$('c0').addEventListener('pointermove',e=>{mxy=cpos(e);scene();});$('c0').addEventListener('pointerleave',()=>{mxy=null;scene();});
+$('c0').addEventListener('pointerdown',e=>{mxy=cpos(e);if(mode!=='vid'||cfg().vw==='c'){scene();return;}const v=CV.c0,V=view(v),x=V.ix(mxy[0]),y=V.iy(mxy[1]),F=vid.F[fr];
+  let best=-1,bd=1e9;F.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
+  if(track===null){if(bd>12){$('msg').textContent=T.miss;return;}const n=vid.trackIds.get(best)??++ntr;vid.trackIds.set(best,n);track={n,i:best};}
+  const p=F[track.i],tol=Math.max(2.5,0.5*BEAD[vid.c.bd]/2/UMPX[vid.c.ob]),ok=Math.hypot(p[0]-x,p[1]-y)<=tol;
+  rows=rows.filter(q=>!(q.p===track.n&&q.f===fr));rows.push({video:vid.id,particleIndex:track.i,p:track.n,f:fr,t:fr*vid.dt,x:Math.round(x*10)/10,y:Math.round(y*10)/10,ok,dt:vid.dt,c:vid.c});cen=[p[0],p[1]];
+  $('msg').textContent=ok?'':T.badclick;if(ok&&fr<vid.F.length-1){fr++;$('fr').value=fr;}tbl();info();});
+$('fr').oninput=()=>{fr=+$('fr').value;scene();};$('fp').onclick=()=>{if(mode==='vid'&&fr>0){fr--;$('fr').value=fr;scene();}};$('fn').onclick=()=>{if(mode==='vid'&&fr<vid.F.length-1){fr++;$('fr').value=fr;scene();}};
+// table and analysis
+function tbl(){$('tb').innerHTML=rows.slice().sort((a,b)=>a.p-b.p||a.f-b.f).map((r,i)=>`<tr><td>${i+1}</td><td>${r.video}</td><td>${r.p}</td><td>${r.f+1}</td><td>${dec(r.t,2)}</td><td>${dec(r.x,1)}</td><td>${dec(r.y,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`${T.mailc}\n`+rows.map((r,i)=>`${i+1}: v${r.video} p${r.p} ${r.c.bd}/${r.c.lq}/${r.c.T}C/${r.c.ob}x f${r.f+1} t=${dec(r.t,2)} x=${r.x} y=${r.y} ${r.ok?'ok':'x'}`).join('\n'));}
+function tracks(){const G={};rows.filter(r=>r.ok&&vid&&r.video===vid.id).forEach(r=>{(G[r.p]=G[r.p]||[]).push(r);});return Object.values(G).map(a=>a.sort((u,v)=>u.f-v.f)).filter(a=>a.length>=3);}
+function visibleBetween(a,b){for(let f=a.f;f<=b.f;f++){const p=vid.F[f]?.[a.particleIndex];if(!p||p[0]<0||p[0]>CW||p[1]<0||p[1]>CH)return false;}return true;}
+function msd(sc){const L=tracks(),dc=$('dc').checked,out=[],dx1=[];if(!L.length)return null;const key=L[0][0].c,dtv=L[0][0].dt,same=L.filter(a=>a[0].c.bd===key.bd&&a[0].c.lq===key.lq&&a[0].c.T===key.T&&a[0].c.ob===key.ob&&a[0].dt===dtv);
+  let vx=0,vy=0,nv=0;if(dc){same.forEach(a=>{for(let i=1;i<a.length;i++){const df=a[i].f-a[i-1].f;if(df<=0||!visibleBetween(a[i-1],a[i]))continue;vx+=(a[i].x-a[i-1].x);vy+=(a[i].y-a[i-1].y);nv+=df;}});vx/=nv||1;vy/=nv||1;}
+  for(let lag=1;lag<=5;lag++){let s=0,n=0;same.forEach(a=>{const m={};a.forEach(q=>m[q.f]=q);a.forEach(q=>{const b=m[q.f+lag];if(b&&visibleBetween(q,b)){const dx=(b.x-q.x-vx*lag)*sc,dy=(b.y-q.y-vy*lag)*sc;s+=dx*dx+dy*dy;n++;if(lag===1)dx1.push(dx,dy);}});});if(n>=3)out.push([lag*dtv,s/n,n]);}
+  return{pts:out,dx1,dt:dtv,c:key,n:same.length};}
+const validScale=s=>Number.isFinite(s)&&s>=0.001&&s<=10;
+function videoScale(){const ob=vid?.c.ob??cfg().ob;return ob===cfg().ob?num('sc'):Number(scales[ob]);}
+function gplot(){const v=CV.c3,w=CV.c4;if(!v||!w)return;const sc=videoScale(),u=validScale(sc),M=msd(u?sc:1);$('fitr').innerHTML='';
+  if(!M||M.pts.length<2){axes(v,0,1,0,1,'τ (s)','MSD');axes(w,0,1,0,1,'','');$('fitr').innerHTML=T.needtr;return;}
+  const xs=M.pts.map(p=>p[0]),ys=M.pts.map(p=>p[1]),un=u?'µm²':'px²',{X,Y}=axes(v,0,Math.max(...xs)*1.05,0,Math.max(...ys)*1.15,'τ (s)',`MSD (${un})`);dots(cx3(),X,Y,xs,ys);const f=linfit(xs,ys);fitline(cx3(),X,Y,f,0,Math.max(...xs)*1.05);
+  const o=[`${T.slope}: ${sig(f.b,4)} ${un}/s · ${T.icpt}: ${sig(f.a,3)} ${un} · Video ${vid.id} · ${M.n} ${T.ntr}`];
+  // histogram of one-step displacements
+  const d=M.dx1;if(d.length>=10&&d.some(x=>x!==0)){const sd=Math.sqrt(d.reduce((a,q)=>a+q*q,0)/d.length),lim=4*sd,nb=16,bw=2*lim/nb,hist=new Array(nb).fill(0);d.forEach(q=>{const k=Math.floor((q+lim)/bw);if(k>=0&&k<nb)hist[k]++;});
+    const hm=Math.max(...hist,1),{X:X2,Y:Y2}=axes(w,-lim,lim,0,hm*1.2,`Δx, Δy (${u?'µm':'px'})`,'N'),cw=w.x;cw.fillStyle='rgba(158,197,232,0.6)';hist.forEach((h,k)=>{cw.fillRect(X2(-lim+k*bw)+1,Y2(h),X2(bw)-X2(0)-2,Y2(0)-Y2(h));});
+    cw.strokeStyle='#ffd166';cw.beginPath();for(let i=0;i<=100;i++){const q=-lim+2*lim*i/100,g=d.length*bw/(sd*Math.sqrt(TAU))*Math.exp(-q*q/(2*sd*sd));i?cw.lineTo(X2(q),Y2(g)):cw.moveTo(X2(q),Y2(g));}cw.stroke();o.push(`σ(Δ) = ${sig(sd,3)} ${u?'µm':'px'} (N = ${d.length})`);}
+  else axes(w,0,1,0,1,'','');$('fitr').innerHTML=o.join('<br>');}
+const cx3=()=>CV.c3.x;
+$('chk').onclick=()=>{const c=cfg(),o=[],sc=num('sc'),D=num('cd'),kb=num('ck'),na=num('cn'),dd=num('cdd');
+  if(isFinite(sc)){const e=UMPX[c.ob],ok=near(sc,e,0.01*e);o.push(`<span ${okc(ok)}>${T.scale} (${c.ob}×): ${ok?T.okcal:T.badsc}</span>`);}
+  const vs=videoScale(),M=validScale(vs)?msd(vs):null;
+  if(isFinite(D)){if(!validScale(vs))o.push(T.badsc);else if(!M||M.pts.length<2)o.push(T.needtr);else{const f=linfit(M.pts.map(p=>p[0]),M.pts.map(p=>p[1])),e=f.b/4,ok=near(D,e,0.03*e),Dt=Dum(M.c);
+    o.push(`<span ${okc(ok)}>D: ${ok?T.okcalc:T.badd}</span>`);if(ok)o.push(`${T.dev}: ${dec(100*(D/Dt-1),1)} % · ${T.stat} ±${dec(100*Math.sqrt(2/Math.max(1,M.pts[0][2]))+2,0)} %`);}}
+  if(isFinite(kb)){if(!(D>0)||!M)o.push(T.needd);else if(M.c.bd==='u')o.push(T.unkb);else{const e=6*Math.PI*eta(M.c.lq,M.c.T)*{s:0.5,m:1,l:2}[M.c.bd]/2*1e-6*D*1e-12/(M.c.T+273.15)*1e23,ok=near(kb,e,0.03*e);o.push(`<span ${okc(ok)}>k_B: ${ok?T.okcalc:T.badk}</span>`);}}
+  if(isFinite(na)){if(!(kb>0))o.push(T.needk);else{const e=8.314/(kb*1e-23)/1e23,ok=near(na,e,0.03*e);o.push(`<span ${okc(ok)}>N_A: ${ok?T.okcalc:T.badn}</span>`);}}
+  if(isFinite(dd)){if(!(D>0)||!M)o.push(T.needd);else{const e=KB*(M.c.T+273.15)/(3*Math.PI*eta(M.c.lq,M.c.T)*D*1e-12)*1e6,ok=near(dd,e,0.03*e);o.push(`<span ${okc(ok)}>d: ${ok?T.okcalc:T.baddd}</span>`);if(ok&&M.c.bd==='u')o.push(`${T.dev}: ${dec(100*(dd/UD-1),1)} %`);}}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('tcv').textContent=c.T;$('wv').style.display=c.vw==='c'?'none':'';$('hi').textContent=c.vw==='c'?T.h_c:mode==='vid'?T.h_v:T.h_l;scene();gplot();}
+['vw','bd','lq','tc','ob','dt','nf'].forEach(i=>{$(i).onchange=()=>{if(i!=='nf'&&i!=='vw'){mode='live';}if(i==='ob')$('sc').value=scales[cfg().ob]||'';info();};});$('tc').oninput=info;$('zm').onchange=scene;$('sc').addEventListener('input',()=>{scales[cfg().ob]=$('sc').value;gplot();});$('dc').onchange=gplot;
+function loop(){const now=performance.now(),dt=Math.min(0.1,(now-last)/1000);last=now;if(mode==='live'&&cfg().vw!=='c'){move(cfg(),dt);scene();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();};
+window._demo=()=>{$('recv').click();const F=vid.F;for(let tr=0;tr<3;tr++){let bi=-1,bd=1e9;F[0].forEach((p,i)=>{const d=Math.hypot(p[0]-CW/2-(tr-1)*150,p[1]-CH/2);if(d<bd&&F.every(q=>q[i][0]>10&&q[i][0]<CW-10&&q[i][1]>10&&q[i][1]<CH-10)){bd=d;bi=i;}});if(bi<0||vid.trackIds.has(bi))continue;ntr++;vid.trackIds.set(bi,ntr);
+  F.forEach((q,f)=>rows.push({video:vid.id,particleIndex:bi,p:ntr,f,t:f*vid.dt,x:Math.round(q[bi][0]*10)/10,y:Math.round(q[bi][1]*10)/10,ok:true,dt:vid.dt,c:vid.c}));track={n:ntr,i:bi};}
+  $('sc').value=UMPX[cfg().ob].toFixed(4);scales[cfg().ob]=$('sc').value;fr=F.length-1;$('fr').value=fr;tbl();info();};
+window._t={P:()=>P,vid:()=>vid,Dum,eta,etaW,UMPX,BEAD,UD,DR,cfg,rows:()=>rows,msd,view:()=>view(CV.c0),setfr:f=>{fr=f;}};
+seed();info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

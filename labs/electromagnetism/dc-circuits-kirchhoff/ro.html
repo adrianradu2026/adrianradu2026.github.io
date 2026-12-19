@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legile lui Kirchhoff, superpoziția și generatorul echivalent (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: într-un circuit de curent continuu cu două surse și trei ramuri măsori cu multimetrul rezistențele, curenții și tensiunile, verifici legile lui Kirchhoff și principiul superpoziției, apoi înlocuiești o ramură cu o rezistență de sarcină variabilă și determini generatorul echivalent Thévenin din caracteristica U(I).">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Legile lui Kirchhoff, superpoziția și generatorul echivalent (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: într-un circuit de curent continuu cu două surse și trei ramuri măsori cu multimetrul rezistențele, curenții și tensiunile, verifici legile lui Kirchhoff și principiul superpoziției, apoi înlocuiești o ramură cu o rezistență de sarcină variabilă și determini generatorul echivalent Thévenin din caracteristica U(I).">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/dc-circuits-kirchhoff/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/8}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#electromagnetism">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Legile lui Kirchhoff și generatorul echivalent</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un circuit cu două surse și trei ramuri este cel mai simplu exemplu în care curenții nu se pot afla doar cu legea lui Ohm: îi calculezi din <span class="hl hw">legile lui Kirchhoff</span> și îi compari cu cei măsurați, verifici <span class="hl hc">superpoziția</span> și reduci tot circuitul văzut de o sarcină la un <span class="hl hb">generator echivalent</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="dc-circuits-kirchhoff-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="cf">Configurația</label><select id="cf"><option value="B" selected>ambele surse</option><option value="1">doar E₁ (E₂ scurtcircuitată)</option><option value="2">doar E₂ (E₁ scurtcircuitată)</option><option value="L">R₃ înlocuită cu sarcina R_L</option></select></div><div><label for="pol">Polaritatea lui E₂</label><select id="pol"><option value="a" selected>în același sens cu E₁</option><option value="o">în sens opus</option></select></div></div><div><label for="e1" id="le1"></label><input id="e1" type="range" min="0" max="12" step="0.05" value="9"></div><div><label for="e2" id="le2"></label><input id="e2" type="range" min="0" max="12" step="0.05" value="5"></div><div id="lw"><label for="rl" id="lrl"></label><input id="rl" type="range" min="0" max="8" step="1" value="3"></div><div class="row"><div><label for="mm">Multimetrul</label><select id="mm"><option value="A" selected>ampermetru</option><option value="V">voltmetru</option><option value="O">ohmmetru</option></select></div><div><label for="q">Ce măsori</label><select id="q"></select></div></div><p class="er" id="hi"></p><div class="row"><div><label for="val">Valoarea citită</label><input id="val" type="number" step="0.01"></div><button id="rec">Înregistrează</button></div><div class="row"><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>configurația</th><th>mărimea</th><th>valoarea</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Cu rezistențele măsurate și tensiunile surselor, calculează teoretic curenții pentru ultima configurație cu ambele surse. Calculează I₃ prin superpoziție și generatorul echivalent din dreapta U(I).</p><div class="row"><div><label for="tI1">I₁ (mA)</label><input id="tI1" type="number" step="0.01"></div><div><label for="tI2">I₂ (mA)</label><input id="tI2" type="number" step="0.01"></div><div><label for="tI3">I₃ (mA)</label><input id="tI3" type="number" step="0.01"></div></div><div><label for="sup">I₃′ + I₃″ (mA)</label><input id="sup" type="number" step="0.1"></div><div class="row"><div><label for="eth">E<sub>Th</sub> (V)</label><input id="eth" type="number" step="0.001"></div><div><label for="rth">R<sub>Th</sub> (Ω)</label><input id="rth" type="number" step="0.1"></div></div><button id="chk">Verifică</button><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(!Number.isInteger(v)||v<1||v>5)v=0;
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Pe o placă de montaj sunt legate trei ramuri între nodurile A și B: ramura 1 cu sursa E₁ și rezistorul R₁ (100 Ω nominal), ramura 2 cu sursa E₂ și rezistorul R₂ (220 Ω) și ramura 3 cu rezistorul R₃ (150 Ω). Sursele sunt surse de laborator stabilizate, reglabile între 0 și 12 V; polaritatea lui E₂ se poate inversa, iar oricare sursă poate fi înlocuită printr-un scurtcircuit. Ramura 3 poate fi înlocuită cu o cutie de rezistențe (sarcina R<sub>L</sub>, de la 0 la 1 kΩ, și circuit deschis).</p><p>Un multimetru digital funcționează ca ampermetru (intercalat în ramură, cu rezistența internă de 1 Ω), ca voltmetru (10 MΩ) sau ca ohmmetru (pe componenta scoasă din circuit).</p><p>Ce simulează aplicația: circuitul liniar rezolvat exact, cu rezistențe reale care diferă cu până la 2% de cele nominale, tensiuni ale surselor ușor diferite de cele reglate, rezistența ampermetrului și fluctuația ultimei cifre a multimetrului. Citirile și calculele le face studentul.</p></details>
+<details><summary>Teoria</summary><p>Prima lege a lui Kirchhoff (a nodurilor) exprimă conservarea sarcinii: suma algebrică a curenților care intră într-un nod este zero. Pentru nodul A, cu sensurile alese: I₁ + I₂ = I₃.</p><p>A doua lege (a ochiurilor) exprimă faptul că tensiunea electrică este o diferență de potențial: pe orice contur închis, suma tensiunilor electromotoare este egală cu suma căderilor de tensiune, ΣE = ΣRI, cu semnele date de sensul de parcurgere. Pentru ochiul format de ramurile 1 și 3: E₁ = R₁I₁ + R₃I₃; pentru ramurile 2 și 3: E₂ = R₂I₂ + R₃I₃. Din cele trei ecuații rezultă cei trei curenți; un curent negativ înseamnă doar că sensul real este opus celui ales.</p><p>Principiul superpoziției: într-un circuit liniar, curentul printr-o ramură este suma curenților pe care i-ar produce fiecare sursă singură, celelalte fiind înlocuite prin rezistențele lor interne (aici, scurtcircuite).</p><p>Teorema generatorului echivalent (Thévenin): orice rețea liniară, văzută de la două borne, se comportă ca o sursă E<sub>Th</sub> în serie cu o rezistență R<sub>Th</sub>. Tensiunea la borne este U = E<sub>Th</sub> − R<sub>Th</sub>·I, o dreaptă. E<sub>Th</sub> este tensiunea în gol, iar R<sub>Th</sub> este rezistența văzută de la borne cu sursele pasivizate: aici R<sub>Th</sub> = R₁R₂/(R₁ + R₂).</p></details>
+<details><summary>Modul de lucru</summary><p>Măsori cu ohmmetrul cele trei rezistențe. Reglezi E₁ și E₂ și, cu ambele surse, măsori cei trei curenți și tensiunile pe toate elementele. Notează semnele.</p><p>Pentru superpoziție: lași doar E₁ (E₂ scurtcircuitată) și măsori I₃; apoi doar E₂ și măsori din nou I₃. Încearcă și cu E₂ în sens opus.</p><p>Pentru generatorul echivalent: înlocuiești R₃ cu sarcina R<sub>L</sub>. Pentru cel puțin patru valori ale ei măsori curentul I₃ și tensiunea pe sarcină și le înregistrezi (aceeași valoare a lui R<sub>L</sub> pentru curent și tensiune).</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Verifici prima lege: I₁ + I₂ − I₃ trebuie să fie aproape zero. Verifici a doua lege pe ambele ochiuri, cu tensiunile măsurate.</p><p>Rezolvi sistemul de ecuații Kirchhoff cu rezistențele măsurate și tensiunile surselor și compari curenții calculați cu cei măsurați.</p><p>Aduni curenții I₃ obținuți cu fiecare sursă singură și compari suma cu I₃ măsurat cu ambele surse.</p><p>Aplicația reprezintă tensiunea pe sarcină în funcție de curent: E<sub>Th</sub> este ordonata la origine, iar R<sub>Th</sub> este minus panta (transformă mA în A). Compară cu R₁R₂/(R₁ + R₂) și cu E<sub>Th</sub> = (E₁/R₁ + E₂/R₂)·R<sub>Th</sub>.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Curenții calculați și cei măsurați trebuie să coincidă în limita câtorva zecimi de procent. Abaterea sistematică rămasă vine din rezistența ampermetrului: intercalat în ramură, el o mărește cu 1 Ω și micșorează curentul pe care îl măsoară. Efectul este mai mare în ramura cu rezistența cea mai mică.</p><p>Superpoziția funcționează pentru că toate elementele sunt liniare; ea nu s-ar aplica puterilor (RI²) și nici unui circuit cu diode.</p><p>Generatorul echivalent explică de ce tensiunea unei surse reale scade când crește curentul debitat și dă imediat curentul de scurtcircuit, E<sub>Th</sub>/R<sub>Th</sub>, și puterea maximă transmisă unei sarcini, obținută pentru R<sub>L</sub> = R<sub>Th</sub>.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "q_AI1": "curentul I₁", "q_AI2": "curentul I₂", "q_AI3": "curentul I₃ (prin R₃ sau R_L)", "q_VR1": "tensiunea pe R₁", "q_VR2": "tensiunea pe R₂", "q_VR3": "tensiunea pe R₃ (sau R_L)", "q_VE1": "tensiunea la bornele E₁", "q_VE2": "tensiunea la bornele E₂", "q_OR1": "rezistența R₁", "q_OR2": "rezistența R₂", "q_OR3": "rezistența R₃", "c_B": "ambele surse", "c_1": "doar E₁", "c_2": "doar E₂", "c_L": "sarcină R_L", "subj": "Părere: legile lui Kirchhoff", "short": "scurtcircuit", "out": "componenta scoasă din circuit", "mmeter": "multimetru digital", "h_A": "Ampermetrul se intercalează în ramura aleasă (are o rezistență internă de 1 Ω). Sensurile pozitive ale curenților sunt cele ale săgeților; un curent în sens opus apare cu minus.", "h_V": "Voltmetrul (10 MΩ) se leagă la capetele elementului ales.", "h_O": "Ohmmetrul măsoară componenta scoasă din circuit; rezistențele reale diferă cu câteva procente de cele nominale (100, 220 și 150 Ω).", "need": "Scrie valoarea citită pe multimetru.", "na": "Mărimea nu se poate măsura în configurația aceasta.", "bad": "Valoarea nu este cea afișată de multimetru (atenție la semn).", "more3": "Pentru dreapta U(I) sunt necesare cel puțin trei sarcini, cu I₃ și U măsurate la fiecare.", "okcalc": "calcul corect ✓", "needR": "Măsoară întâi cele trei rezistențe și înregistrează cel puțin o mărime cu ambele surse.", "badI": "nu rezultă din legile lui Kirchhoff cu rezistențele măsurate (atenție la sensuri).", "needS": "Ai nevoie de I₃ măsurat cu fiecare sursă singură și cu ambele.", "vs": "măsurat cu ambele surse:", "badS": "nu este suma curenților I₃ măsurați cu fiecare sursă singură (atenție la semn).", "badE": "nu rezultă din dreaptă: E_Th este tensiunea la I = 0.", "badRt": "nu rezultă din dreaptă: R_Th = −pantă (mA → A).", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){window.addEventListener('blur',()=>{hold=0;});for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){if(![f.a,f.b,x0,x1].every(Number.isFinite))return;cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const RN={R1:100,R2:220,R3:150},RA={};for(const k in RN)RA[k]=RN[k]*(1+0.04*(Math.random()-0.5));const RAM=1.0,EA=[1+0.006*gauss(),1+0.006*gauss()];
+const LD=[0,10,22,47,100,220,470,1000,Infinity];let rows=[],last=performance.now(),nz=0;
+const E1=()=>+$('e1').value*EA[0],E2=()=>+$('e2').value*EA[1]*($('pol').value==='a'?1:-1),cfg=()=>$('cf').value,mm=()=>$('mm').value;
+function solve(amm){const c=cfg(),load=c==='L',RL=LD[+$('rl').value];let R1=RA.R1+(amm==='I1'?RAM:0),R2=RA.R2+(amm==='I2'?RAM:0),R3=load?RL:RA.R3;if(amm==='I3')R3+=RAM;
+  const e1=c==='2'?0:E1(),e2=c==='1'?0:E2();const g3=isFinite(R3)?1/R3:0,VA=(e1/R1+e2/R2)/(1/R1+1/R2+g3);return{VA,I1:(e1-VA)/R1,I2:(e2-VA)/R2,I3:VA*g3,e1,e2,R3};}
+function reading(){const m=mm(),q=$('q').value;if(m==='O'){return[RA[q]===undefined?NaN:RA[q],'Ω',1];}
+  if(m==='A'){const s=solve(q);return[s[q]*1000,'mA',1];}
+  const s=solve('');const v={R1:s.e1-s.VA,R2:s.e2-s.VA,R3:s.VA,E1:s.e1,E2:s.e2}[q];return[v,'V',2];}
+function shown(){const[v,u,d]=reading();if(!isFinite(v))return['—',u];const w=v+(mm()==='O'?0:Math.abs(v)*0.0004*nz+0.3*nz*10**-d);return[dec(w,d),u];}
+function qopts(){const m=mm(),L={A:['I1','I2','I3'],V:['R1','R2','R3','E1','E2'],O:['R1','R2','R3']}[m],q=$('q'),old=q.value;q.innerHTML=L.map(k=>`<option value="${k}">${T['q_'+m+k]||k}</option>`).join('');if(L.includes(old))q.value=old;}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const xL=W*0.12,xM=W*0.38,xR=W*0.64,yT=H*0.14,yB=H*0.86,c=cfg(),m=mm(),q=$('q').value;
+  cx.strokeStyle='#f0cfe1';cx.lineWidth=2;cx.beginPath();cx.moveTo(xL,yT);cx.lineTo(xR,yT);cx.moveTo(xL,yB);cx.lineTo(xR,yB);for(const x of [xL,xM,xR]){cx.moveTo(x,yT);cx.lineTo(x,yB);}cx.stroke();
+  const res=(x,y,lb,act)=>{cx.fillStyle='#2a0920';cx.fillRect(x-12,y-28,24,56);cx.strokeStyle=act?'#ffd166':'#f0cfe1';cx.strokeRect(x-12,y-28,24,56);lab(cx,lb,x+18,y+4,'left');};
+  const src=(x,y,lb,on,neg)=>{cx.fillStyle='#2a0920';cx.fillRect(x-16,y-14,32,28);if(!on){cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(x,y-14);cx.lineTo(x,y+14);cx.stroke();lab(cx,T.short,x+20,y+4,'left','#ffd166');return;}
+    cx.strokeStyle='#f0cfe1';cx.lineWidth=3;const s=neg?1:-1;cx.beginPath();cx.moveTo(x-16,y+s*6);cx.lineTo(x+16,y+s*6);cx.stroke();cx.lineWidth=2;cx.beginPath();cx.moveTo(x-8,y-s*6);cx.lineTo(x+8,y-s*6);cx.stroke();lab(cx,lb,x+20,y+4,'left');};
+  src(xL,H*0.66,'E₁',c!=='2',false);res(xL,H*0.34,'R₁',q==='R1');src(xR,H*0.66,'E₂',c!=='1',$('pol').value!=='a');res(xR,H*0.34,'R₂',q==='R2');
+  if(c==='L'){const RL=LD[+$('rl').value];cx.fillStyle='#4a1c3c';cx.fillRect(xM-22,H*0.4,44,H*0.2);lab(cx,'R_L',xM+28,H*0.44,'left');lab(cx,isFinite(RL)?RL+' Ω':'∞',xM,H*0.52);}else res(xM,H*0.5,'R₃',q==='R3');
+  cx.strokeStyle='#9ec5e8';cx.fillStyle='#9ec5e8';const arr=(x,y,up)=>{cx.beginPath();cx.moveTo(x-6,y+(up?6:-6));cx.lineTo(x,y);cx.lineTo(x+6,y+(up?6:-6));cx.stroke();};arr(xL-14,H*0.2,true);lab(cx,'I₁',xL-30,H*0.22,'right','#9ec5e8');arr(xR+14,H*0.2,true);lab(cx,'I₂',xR+(W<520?11:30),H*0.22,W<520?'right':'left','#9ec5e8');arr(xM-14,H*0.25,false);lab(cx,'I₃',xM-30,H*0.25,'right','#9ec5e8');
+  lab(cx,'A',xM,yT-8);lab(cx,'B',xM,yB+16);
+  if(m==='A'){const x={I1:xL,I2:xR,I3:xM}[q],y=H*0.2;cx.fillStyle='#14060f';cx.beginPath();cx.arc(x,y,14,0,TAU);cx.fill();cx.strokeStyle='#ffd166';cx.stroke();lab(cx,'A',x,y+4,'center','#ffd166');}
+  if(m==='V'||m==='O'){const pos={R1:[xL,H*0.34],R2:[xR,H*0.34],R3:[xM,H*0.5],E1:[xL,H*0.66],E2:[xR,H*0.66]}[q];if(pos){cx.strokeStyle='#ffd166';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(pos[0]+30,pos[1]-28);cx.lineTo(W*0.8,H*0.3);cx.moveTo(pos[0]+30,pos[1]+28);cx.lineTo(W*0.8,H*0.36);cx.stroke();cx.setLineDash([]);}}
+  if(m==='O')lab(cx,T.out,W*0.86,H*0.62,'center','#ffd166');
+  const[s,u]=shown();cx.fillStyle='#1d1d22';cx.fillRect(W*0.73,H*0.14,W*0.25,H*0.42);cx.fillStyle='#b8c8a8';cx.fillRect(W*0.75,H*0.18,W*0.21,H*0.14);cx.fillStyle='#1d2a12';cx.font=`600 ${Math.round(H*0.09)}px "Hanken Grotesk",sans-serif`;cx.textAlign='right';cx.fillText(s,W*0.94,H*0.29);
+  lab(cx,u,W*0.855,H*0.4,'center','#f0cfe1');lab(cx,T.mmeter,W*0.855,H*0.5,'center','#f0cfe1');
+  if(W<520){lab(cx,`E₁: ${dec(+$('e1').value,2)} V`,W-8,H*0.68,'right');lab(cx,`E₂: ${dec(+$('e2').value,2)} V`,W-8,H*0.76,'right');}else lab(cx,`E₁: ${dec(+$('e1').value,2)} V   E₂: ${dec(+$('e2').value,2)} V`,W*0.855,H*0.7,'center');}
+function plot(){const v=CV.c1;if(!v)return;const P=rows.filter(r=>r.ok&&r.c==='L'&&r.q==='I3'),U=rows.filter(r=>r.ok&&r.c==='L'&&r.q==='R3V');
+  const pts=[];for(const r of P){const u=U.find(x=>x.rl===r.rl);if(u)pts.push([r.v,u.v]);}
+  const{X,Y}=axes(v,0,Math.max(10,...pts.map(p=>p[0]*1.15)),0,Math.max(2,...pts.map(p=>p[1]*1.15)),'I (mA)','U (V)');dots(v.x,X,Y,pts.map(p=>p[0]),pts.map(p=>p[1]));
+  if(pts.length>=3){const f=linfit(pts.map(p=>p[0]),pts.map(p=>p[1]));fitline(v.x,X,Y,f,0,-f.a/f.b);$('fitr').innerHTML=`U = ${dec(f.a,3)} V − ${dec(-f.b*1000,1)} Ω · I`;}else $('fitr').textContent=pts.length?T.more3:'';}
+function table(){const SH={I1:'I₁',I2:'I₂',I3:'I₃',R1V:'U(R₁)',R2V:'U(R₂)',R3V:'U(R₃)',E1V:'U(E₁)',E2V:'U(E₂)',R1O:'R₁',R2O:'R₂',R3O:'R₃'},CS={B:'E₁ + E₂','1':'E₁','2':'E₂'};
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.c==='L'?'R<sub>L</sub> = '+(isFinite(LD[r.rl])?LD[r.rl]+' Ω':'∞'):CS[r.c]}</td><td>${SH[r.q]}</td><td>${dec(r.v,r.m==='A'?1:r.m==='O'?1:2)} ${r.u}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.c}${r.c==='L'?' RL='+LD[r.rl]:''}, ${r.qq} = ${r.v} ${r.u}, E1 = ${r.e1} V, E2 = ${r.e2} V ${r.ok?'✓':'✗'}`).join('\n'));}
+$('rec').onclick=()=>{const x=num('val');if(!isFinite(x)){$('msg').textContent=T.need;return;}const[v,u,d]=reading();if(!isFinite(v)){$('msg').textContent=T.na;return;}
+  const ok=near(x,v,Math.abs(v)*0.003+1.6*10**-d);$('msg').textContent=ok?'':T.bad;const m=mm(),q=$('q').value;
+  rows.push({c:cfg(),m,qq:q,q:m==='A'?q:q+(m==='V'?'V':'O'),v:x,u,rl:+$('rl').value,e1:+$('e1').value,e2:+$('e2').value*($('pol').value==='a'?1:-1),ok});table();};
+$('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
+function exact(){const R={};for(const k of ['R1','R2','R3']){const r=rows.filter(x=>x.ok&&x.q===k+'O').pop();if(!r)return null;R[k]=r.v;}const B=rows.filter(x=>x.ok&&x.c==='B').pop();if(!B)return null;
+  const e1=B.e1*EA[0],e2=B.e2*EA[1],VA=(e1/R.R1+e2/R.R2)/(1/R.R1+1/R.R2+1/R.R3);return{I1:(e1-VA)/R.R1*1000,I2:(e2-VA)/R.R2*1000,I3:VA/R.R3*1000,R};}
+$('chk').onclick=()=>{const out=[],ex=exact();
+  for(const k of ['I1','I2','I3']){const x=num('t'+k);if(!isFinite(x))continue;if(!ex){out.push(T.needR);break;}const ok=near(x,ex[k],0.01*Math.abs(ex[k])+0.05);out.push(`<span ${okc(ok)}>${k.replace('I','I<sub>')+'</sub>'}: ${ok?T.okcalc:T.badI}</span>`);}
+  const sp=num('sup');if(isFinite(sp)){const a=rows.filter(r=>r.ok&&r.c==='1'&&r.q==='I3').pop(),b=rows.filter(r=>r.ok&&r.c==='2'&&r.q==='I3').pop(),c=rows.filter(r=>r.ok&&r.c==='B'&&r.q==='I3').pop();
+    if(!a||!b||!c)out.push(T.needS);else{const ok=near(sp,a.v+b.v,0.01*Math.abs(a.v+b.v)+0.15);out.push(`<span ${okc(ok)}>I₃′ + I₃″: ${ok?T.okcalc+` (${T.vs} I₃ = ${dec(c.v,1)} mA)`:T.badS}</span>`);}}
+  const eth=num('eth'),rth=num('rth');if(isFinite(eth)||isFinite(rth)){const P=rows.filter(r=>r.ok&&r.c==='L'&&r.q==='I3'),U=rows.filter(r=>r.ok&&r.c==='L'&&r.q==='R3V'),pts=[];for(const r of P){const u=U.find(x=>x.rl===r.rl);if(u)pts.push([r.v,u.v]);}
+    if(pts.length<3)out.push(T.more3);else{const f=linfit(pts.map(p=>p[0]),pts.map(p=>p[1])),Es=f.a,Rs=-f.b*1000;
+      if(isFinite(eth)){const ok=near(eth,Es,0.01*Es+0.01);out.push(`<span ${okc(ok)}>E<sub>Th</sub>: ${ok?T.okcalc:T.badE}</span>`);}
+      if(isFinite(rth)){const ok=near(rth,Rs,0.02*Rs+0.5);const R1=RA.R1,R2=RA.R2;out.push(`<span ${okc(ok)}>R<sub>Th</sub>: ${ok?T.okcalc+` (R₁R₂/(R₁ + R₂) = ${dec(R1*R2/(R1+R2),1)} Ω)`:T.badRt}</span>`);}}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){qopts();const c=cfg();$('lw').style.display=c==='L'?'':'none';$('le1').innerHTML=`E₁ <b>${dec(+$('e1').value,2)} V</b>`;$('le2').innerHTML=`E₂ <b>${dec(+$('e2').value,2)} V</b>`;$('lrl').innerHTML=`R<sub>L</sub> <b>${isFinite(LD[+$('rl').value])?LD[+$('rl').value]+' Ω':'∞'}</b>`;$('hi').textContent=T['h_'+mm()];scene();}
+['cf','mm','pol','rl','e1','e2'].forEach(i=>{$(i).oninput=info;$(i).onchange=info;});$('q').onchange=scene;
+function loop(now){if(now-last>350){last=now;nz=Math.round(gauss()*0.7);scene();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();plot();};
+window._demo=()=>{$('cf').value='L';info();for(const i of [0,2,4,5,6,7]){$('rl').value=i;const s=solve('I3'),t=solve('');rows.push({c:'L',m:'A',qq:'I3',q:'I3',v:s.I3*1000,u:'mA',rl:i,ok:true,e1:0,e2:0});rows.push({c:'L',m:'V',qq:'R3',q:'R3V',v:t.VA,u:'V',rl:i,ok:true,e1:0,e2:0});}$('rl').value=3;table();info();};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

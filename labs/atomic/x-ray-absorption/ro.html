@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectrul și absorbția razelor X (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: un tub de raze X cu anod de molibden, un goniometru cu cristal de NaCl, absorbanți din diferite elemente și un contor. Înregistrezi spectrul de frânare la mai multe tensiuni și transmisia în jurul muchiilor de absorbție și determini constanta lui Planck din limita Duane–Hunt, muchiile K și dependența absorbției de lungimea de undă și de numărul atomic.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/x-ray-absorption/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/x-ray-absorption/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/x-ray-absorption/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/x-ray-absorption/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/x-ray-absorption/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spectrul și absorbția razelor X (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: un tub de raze X cu anod de molibden, un goniometru cu cristal de NaCl, absorbanți din diferite elemente și un contor. Înregistrezi spectrul de frânare la mai multe tensiuni și transmisia în jurul muchiilor de absorbție și determini constanta lui Planck din limita Duane–Hunt, muchiile K și dependența absorbției de lungimea de undă și de numărul atomic.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/x-ray-absorption/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/x-ray-absorption/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/7}#f1{aspect-ratio:16/8}#f1 canvas{cursor:crosshair}@media(max-width:600px){#f0{aspect-ratio:4/3}#f1{aspect-ratio:4/3.2}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#atomic">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Spectrul și absorbția razelor X</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Spectrul unui tub de raze X se oprește brusc la o <span class="hl hw">lungime de undă minimă</span>: niciun foton nu poate avea mai multă energie decât electronul care l-a produs. Din acel punct se citește constanta lui Planck. Iar o folie subțire de metal, pusă în fascicul, lasă în spectru o <span class="hl hc">treaptă</span> exact acolo unde fotonii încep să poată smulge electronii din <span class="hl hb">stratul K</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="x-ray-absorption-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="uu" id="luu"></label><input id="uu" type="range" min="15" max="35" step="0.5" value="35"></div><div><label for="ii" id="lii"></label><input id="ii" type="range" min="0.1" max="1" step="0.1" value="1"></div><div><label for="fl">Absorbantul</label><select id="fl"><option value="n" selected>fără absorbant</option><option value="a1">aluminiu 0,1 mm</option><option value="a5">aluminiu 0,5 mm</option><option value="zr">folie de zirconiu</option><option value="mo">folie de molibden</option><option value="ag">folie de argint</option><option value="cu">folie de cupru</option><option value="ni">folie de nichel</option><option value="x">folia X</option></select></div><div><label for="th" id="lth"></label><input id="th" type="range" min="2.5" max="30" step="0.1" value="7"></div><div class="row"><button id="t1">◀ 0,1°</button><button id="t2">0,1° ▶</button></div><div class="row"><div><label for="gt">Timpul de numărare</label><select id="gt"><option value="1" selected>1 s</option><option value="10">10 s</option><option value="100">100 s</option></select></div><div><label for="sc">Scara</label><select id="sc"><option value="n" selected>liniară</option><option value="l">logaritmică</option></select></div></div><div class="row"><button id="rec">Numără</button><button id="scan">Baleiaj 2,5°–30°</button></div><div class="row"><button id="cls">Șterge spectrele</button><button id="clr">Golește tabelul</button></div><div class="row"><button id="k1">◀ cursor</button><button id="k2">cursor ▶</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>U (kV)</th><th>Absorbantul</th><th>θ (°)</th><th>N / t (s)</th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Calculează: constanta lui Planck din limita Duane–Hunt, lungimea de undă a muchiei K a foliei X și numărul atomic al elementului din care este făcută.</p><div class="row"><div><label for="r1">h (10⁻³⁴ J·s)</label><input id="r1" type="number" step="0.01"></div><div><label for="r2">λ<sub>K</sub>(X) (pm)</label><input id="r2" type="number" step="0.1"></div><div><label for="r3">Z<sub>X</sub></label><input id="r3" type="number" step="1"></div></div><div class="row"><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Tubul de raze X are anod de molibden; tensiunea se reglează între 15 și 35 kV, iar curentul între 0,1 și 1 mA. Fasciculul colimat cade pe un cristal de NaCl (distanța dintre plane d = 282,0 pm) montat pe un goniometru: când cristalul se rotește cu θ, brațul cu contorul se rotește cu 2θ. Scala goniometrului are o abatere de zero necunoscută, de câteva zecimi de grad.</p><p>În fața contorului se pot pune absorbanți: aluminiu de 0,1 și 0,5 mm, folii subțiri de zirconiu, molibden, argint, cupru și nichel și o folie dintr-un element necunoscut X. Contorul Geiger–Müller numără impulsurile în 1, 10 sau 100 s; un baleiaj automat înregistrează spectrul între 2,5° și 30° din 0,1° în 0,1°.</p><p>Ce simulează aplicația: spectrul continuu de frânare (legea Kramers), liniile Kα și Kβ ale molibdenului (peste 20 kV), reflexia Bragg de ordinul 1 și 2, absorbția cu muchii K, fondul, timpul mort al contorului și fluctuațiile statistice ale numărării. Abaterea de zero, sensibilitatea și elementul X diferă de la un student la altul.</p></details>
+<details><summary>Teoria</summary><p>Electronii accelerați de tensiunea U sunt frânați în anod și emit radiație cu spectru continuu. Energia unui foton nu poate depăși e·U, deci spectrul are o limită scurtă (legea Duane–Hunt): λ<sub>min</sub> = h·c/(e·U), adică λ<sub>min</sub> (pm) = 1239,8/U (kV). Peste spectrul continuu apar liniile caracteristice ale anodului, la lungimi de undă fixe: pentru molibden, Kα = 71,07 pm și Kβ = 63,09 pm.</p><p>Cristalul reflectă lungimea de undă λ numai sub unghiul dat de legea Bragg, n·λ = 2·d·sin θ; rotind cristalul, se parcurge spectrul. În ordinul 2, aceeași linie apare la un unghi mai mare.</p><p>Un absorbant de grosime x transmite fracțiunea T = exp(−μ·x). Departe de muchii, coeficientul de absorbție crește aproximativ ca Z⁴·λ³: radiația moale este absorbită mult mai puternic. La lungimea de undă λ<sub>K</sub>, fotonii au exact energia de legătură a electronilor K: pentru λ puțin mai mic decât λ<sub>K</sub> absorbția crește brusc de câteva ori. Energia muchiei urmează legea Moseley: √(1/λ<sub>K</sub>) crește liniar cu numărul atomic Z.</p></details>
+<details><summary>Modul de lucru</summary><p>La 35 kV și 1 mA, fără absorbant, înregistrează spectrul. Găsește cu cursorul unghiurile liniilor Kα și Kβ în ordinul 1 (și pe cel al liniei Kα în ordinul 2) și compară-le cu valorile calculate din legea Bragg: diferența este abaterea de zero a goniometrului.</p><p>Înregistrează spectre la 15, 20, 25, 30 și 35 kV. Pentru fiecare, măsoară cu timpul de 10 sau 100 s câteva puncte pe porțiunea abruptă de la capătul scurt al spectrului și găsește unghiul la care intensitatea coboară la fond.</p><p>La 35 kV, compară spectrele foliilor de Ni, Cu, Zr, Mo, Ag și X cu spectrul fără absorbant. Folosește scara logaritmică pentru a localiza fiecare muchie K.</p><p>Pentru aluminiu, menține tubul la 35 kV și 1,0 mA. Măsoară fondul fără folie la unghiul indicat de 2,5°, sub pragul spectrului. Reglează apoi unghiul Bragg corectat cât mai aproape de 5,0°, 5,5°, 6,0° și 6,8°, pe rând. Folosește corecția de zero dedusă din liniile molibdenului și notează unghiul corectat efectiv. Cele patru poziții izolează spectrul continuu de ordinul I și evită maximele molibdenului. La fiecare unghi, măsoară fără folie, cu Al de 0,1 mm și cu Al de 0,5 mm, păstrând unghiul fix. Înregistrează cinci numărări de câte 100 s pentru fiecare configurație, inclusiv pentru fond.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Corectează toate unghiurile cu abaterea de zero. Pentru fiecare tensiune, calculează λ<sub>min</sub> = 2·d·sin θ<sub>min</sub> și reprezintă λ<sub>min</sub> în funcție de 1/U; din panta h·c/e calculează constanta lui Planck.</p><p>Calculează lungimile de undă ale muchiilor K ale foliilor cunoscute și reprezintă √(1/λ<sub>K</sub>) în funcție de Z (Ni 28, Cu 29, Zr 40, Mo 42, Ag 47). Pune pe dreaptă muchia foliei X și citește numărul ei atomic.</p><p>Pentru fiecare serie de numărări calculează rata observată <i>r</i> = Σ<i>N</i>/Σ<i>t</i> în s⁻¹. Corectează fiecare rată pentru timpul mort al contorului τ = 100 µs cu relația <i>F</i>(<i>r</i>) = <i>r</i>/(1 − τ<i>r</i>), în care τ se exprimă în secunde. Scade fondul corectat pentru a obține rata netă <i>S</i> = <i>F</i>(<i>r</i>) − <i>F</i>(<i>r</i><sub>fond</sub>). La fiecare unghi, transmisia este raportul dintre rata netă cu folie și rata netă fără folie. Dacă oricare dintre ratele nete este nulă sau negativă ori transmisia este mai mare sau egală cu 1, adaugă alte numărări și repetă calculul cu toate datele înainte de a lua logaritmi.</p><p>Calculează μ = −ln(<i>T</i>)/<i>x</i> în mm⁻¹ pentru grosimea <i>x</i> în mm și λ = 2<i>d</i> sin θ folosind unghiul corectat. Pentru folia de 0,5 mm, reprezintă μ în funcție de λ pe axe logaritmice. O pantă apropiată de 3 susține relația μ ∝ λ³. Compară coeficienții obținuți pentru folia de 0,1 mm, la care atenuarea mai slabă produce incertitudini statistice relative mai mari.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>La unghiuri mici, o abatere de zero de câteva zecimi de grad poate modifica o lungime de undă individuală cu câteva procente. Compară pantele obținute înainte și după corecția de zero, folosind aceeași metodă de ajustare. Folia de zirconiu taie linia Kβ a molibdenului și lasă să treacă linia Kα: muchia ei (68,9 pm) cade între cele două linii. Așa se obține radiație aproape monocromatică pentru difracție: filtrul potrivit are numărul atomic cu 1–2 mai mic decât anodul.</p><p>Muchiile de absorbție sunt amprente ale elementelor: pe ele se bazează analiza prin absorbție de raze X și substanțele de contrast din radiologie (iodul și bariul au muchiile K în domeniul energiilor folosite la radiografii). Dependența Z⁴·λ³ explică de ce oasele se văd pe radiografie și de ce plumbul ecranează bine.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "f": {"n": "fără absorbant", "a1": "aluminiu 0,1 mm", "a5": "aluminiu 0,5 mm", "zr": "folie de zirconiu", "mo": "folie de molibden", "ag": "folie de argint", "cu": "folie de cupru", "ni": "folie de nichel", "x": "folia X"}, "fs": {"n": "–", "a1": "Al 0,1", "a5": "Al 0,5", "zr": "Zr", "mo": "Mo", "ag": "Ag", "cu": "Cu", "ni": "Ni", "x": "X"}, "subj": "Părere: spectrul și absorbția razelor X", "uu": "Tensiunea tubului", "ii": "Curentul tubului", "th": "Unghiul cristalului, θ", "tube": "tub (Mo)", "cnt": "contor", "curh": "atinge spectrul pentru cursor", "nosc": "apasă „Baleiaj” pentru a înregistra un spectru", "ok": "rezultat corect ✓", "bad1": "λ<sub>min</sub> = 2·d·sin θ<sub>min</sub> și h = e·U·λ<sub>min</sub>/c. Corectează zeroul goniometrului cu ajutorul liniei Kα a molibdenului (71,07 pm) și găsește θ<sub>min</sub> prin prelungirea porțiunii drepte a spectrului până la fond.", "bad2": "Muchia K este treapta din raportul spectrelor cu și fără folie: λ<sub>K</sub> = 2·d·sin θ, cu unghiul corectat de zeroul goniometrului.", "bad3": "Compară λ<sub>K</sub> cu muchiile cunoscute (legea Moseley): √(1/λ<sub>K</sub>) crește liniar cu Z.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// X-ray tube (Mo anode), NaCl crystal on a goniometer with zero offset, counter tube with dead time; bremsstrahlung (Kramers) + K lines, absorber foils with K edges
+const R=(a,b)=>a+(b-a)*Math.random(),DN=282.01,OFS=(Math.random()<0.5?-1:1)*Math.round(R(15,30))/100,XE=[['Sr',38,76.97],['Nb',41,65.30],['Rh',45,53.39],['Zn',30,128.34]][Math.floor(Math.random()*4)],SC=R(0.8,1.2);
+const FL={n:null,a1:{al:0.139},a5:{al:0.695},zr:{k:68.88},mo:{k:61.98},ag:{k:48.59},cu:{k:138.06},ni:{k:148.81},x:{k:XE[2]}};
+let scans=[],rows=[],cur=null,lastN=null;
+const cfg=()=>({U:+$('uu').value,I:+$('ii').value,f:$('fl').value,th:+$('th').value,g:+$('gt').value,lg:$('sc').value==='l'});
+function trans(l,f){const q=FL[f];if(!q)return 1;if(q.al)return Math.exp(-q.al*(l/71.07)**3);return Math.exp(-(l<q.k?2.6:2.6/6.5)*(l/q.k)**3);}
+function spec(l,U){const lm=1239.84/U;let s=0;if(l>lm)s+=2.4e7*(l-lm)/(lm*l*l*l)*Math.exp(-((l/125)**3))*lm/35;return s;}
+function rate(thd,c){const th=rad(thd+OFS);let r=0;if(th>0)for(const[n,w]of[[1,1],[2,0.18]]){const l=2*DN*Math.sin(th)/n;r+=w*spec(l,c.U)*trans(l,c.f);if(c.U>20)for(const[lk,a]of[[71.07,3400],[63.09,640]]){const tk=Math.asin(n*lk/(2*DN))*180/Math.PI-OFS;r+=w*a*Math.pow(c.U/20-1,1.5)*Math.exp(-(((thd-tk)/0.11)**2))*trans(lk,c.f);}}
+  r=r*c.I*SC+0.3;return r/(1+r*1e-4);}
+const pois=m=>m<50?(()=>{let L=Math.exp(-m),k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;})():Math.max(0,Math.round(m+Math.sqrt(m)*gauss()));
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),mob=W<500,x0=mob?W*0.5:W*0.42,y0=mob?H*0.34:H*0.52,L=Math.min(W*0.3,H*0.42);cx.clearRect(0,0,W,H);
+  cx.fillStyle='#39424f';cx.fillRect(x0-L*1.45,y0-L*0.22,L*0.5,L*0.44);lab(cx,T.tube,x0-L*1.2,y0-L*0.3,'center');cx.fillRect(x0-L*0.75,y0-4,L*0.2,8);
+  cx.strokeStyle='rgba(158,197,232,.9)';cx.lineWidth=2;cx.beginPath();cx.moveTo(x0-L*0.95,y0);cx.lineTo(x0,y0);cx.stroke();
+  const t=rad(c.th),a2=2*t,dx=Math.cos(a2),dy=-Math.sin(a2);cx.strokeStyle=`rgba(158,197,232,${Math.min(0.9,0.15+rate(c.th,c)/800)})`;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x0+L*dx,y0+L*dy);cx.stroke();cx.lineWidth=1;
+  cx.save();cx.translate(x0,y0);cx.rotate(-t);cx.fillStyle='rgba(200,220,255,.8)';cx.fillRect(-L*0.2,0,L*0.4,7);cx.restore();
+  cx.save();cx.translate(x0+L*dx,y0+L*dy);cx.rotate(-a2);if(c.f!=='n'){cx.fillStyle='#ffd166';cx.fillRect(-L*0.12,-L*0.1,3,L*0.2);}cx.fillStyle='#8d99a8';cx.fillRect(0,-L*0.08,L*0.3,L*0.16);cx.restore();
+  cx.strokeStyle='rgba(255,255,255,.2)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x0+L*1.2,y0);cx.stroke();cx.setLineDash([]);cx.beginPath();cx.arc(x0,y0,L*0.5,-a2,0);cx.stroke();lab(cx,'2θ',x0+L*0.56,y0-L*0.12,'left');
+  lab(cx,`U = ${dec(c.U,1)} kV · I = ${dec(c.I,1)} mA · θ = ${dec(c.th,1)}°`,8,16,'left');lab(cx,'NaCl, d = 282,0 pm'.replace(',',T.dec==='.'?'.':','),x0,y0+L*0.3,'center','#9ec5e8');lab(cx,T.f[c.f],W-8,16,'right','#ffd166');
+  const bw=mob?W*0.6:W*0.24,bh=mob?H*0.14:H*0.3,bx=mob?W*0.2:W*0.72,by=mob?H*0.8:H*0.38;cx.fillStyle='#0b0f14';cx.fillRect(bx,by,bw,bh);cx.strokeStyle='#39424f';cx.strokeRect(bx,by,bw,bh);cx.fillStyle='#7dffa0';cx.font='600 '+Math.min(20,bh*0.3,bw*0.11)+'px monospace';cx.textAlign='center';cx.fillText(lastN===null?'–':`N = ${lastN.N} / ${lastN.g} s`,bx+bw/2,by+bh*0.62);cx.font=F11;cx.fillStyle='#c9ccd2';cx.fillText(T.cnt,bx+bw/2,by-5);}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,c=cfg(),mm={l:46,r:10,t:24,b:28},all=scans.flatMap(s=>s.y),mx=Math.max(100,...all),lg=c.lg,f=y=>lg?Math.log10(Math.max(0.3,y)):y,{X,Y}=axes(v,2,30,lg?-0.5:0,lg?Math.log10(mx)+0.1:mx*1.05,'θ (°)',lg?'lg R':'R (1/s)',mm);
+  scans.forEach((s,k)=>{cx.strokeStyle=`hsl(${(k*83+320)%360},85%,68%)`;cx.lineWidth=1.2;cx.beginPath();s.y.forEach((y,i)=>i?cx.lineTo(X(2.5+i*0.1),Y(f(y))):cx.moveTo(X(2.5),Y(f(y))));cx.stroke();cx.font=F11;cx.fillStyle=cx.strokeStyle;cx.textAlign='right';cx.fillText(s.lb,v.W-14,mm.t+14+k*14);});cx.lineWidth=1;
+  if(cur!==null){cx.strokeStyle='#fff';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(cur),mm.t);cx.lineTo(X(cur),v.H-mm.b);cx.stroke();cx.setLineDash([]);const i=Math.round((cur-2.5)/0.1);lab(cx,`θ = ${dec(cur,1)}° · R = ${scans.map(s=>dec(s.y[i]||0,1)).join(' | ')}`,mm.l+4,14,'left','#fff');}else lab(cx,scans.length?T.curh:T.nosc,mm.l+4,14,'left');}
+$('c1').onclick=e=>{const v=CV.c1,r=$('c1').getBoundingClientRect(),x=2+((e.clientX-r.left)-46)/(v.W-56)*28;cur=Math.max(2.5,Math.min(30,Math.round(x*10)/10));chart();};
+$('k1').onclick=()=>{if(cur!==null){cur=Math.max(2.5,Math.round((cur-0.1)*10)/10);chart();}};$('k2').onclick=()=>{if(cur!==null){cur=Math.min(30,Math.round((cur+0.1)*10)/10);chart();}};
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.U,1)}</td><td>${T.fs[r.f]}</td><td>${dec(r.th,1)}</td><td>${r.N} / ${r.g}</td></tr>`).join('');mail(rows.map((r,i)=>`${i+1}: U=${r.U} I=${r.I} f=${r.f} th=${r.th} N=${r.N} t=${r.g}`).join('\n'));}
+$('rec').onclick=()=>{const c=cfg(),N=pois(rate(c.th,c)*c.g);lastN={N,g:c.g};rows.push({U:c.U,I:c.I,f:c.f,th:c.th,N,g:c.g});tbl();setup();};
+$('clr').onclick=()=>{rows=[];lastN=null;tbl();setup();$('res').innerHTML='';};
+$('scan').onclick=()=>{const c=cfg(),y=[];for(let i=0;i<=275;i++)y.push(pois(rate(2.5+i*0.1,c)*c.g)/c.g);if(scans.length>=5)scans.shift();scans.push({y,lb:`${dec(c.U,1)} kV · ${T.fs[c.f]}`});chart();};
+$('cls').onclick=()=>{scans=[];cur=null;chart();};
+$('chk').onclick=()=>{const o=[],h=num('r1'),l=num('r2'),z=num('r3');
+  if(isFinite(h)){const ok=near(h,6.626,0.2);o.push(`<span ${okc(ok)}>h: ${ok?T.ok:T.bad1}</span>`);}
+  if(isFinite(l)){const ok=near(l,XE[2],1);o.push(`<span ${okc(ok)}>λ<sub>K</sub>: ${ok?T.ok:T.bad2}</span>`);}
+  if(isFinite(z)){const ok=Number.isInteger(z)&&z===XE[1];o.push(`<span ${okc(ok)}>Z<sub>X</sub>: ${ok?T.ok+' ('+XE[0]+')':T.bad3}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('luu').innerHTML=`${T.uu}: <b>${dec(c.U,1)} kV</b>`;$('lii').innerHTML=`${T.ii}: <b>${dec(c.I,1)} mA</b>`;$('lth').innerHTML=`${T.th}: <b>${dec(c.th,1)}°</b>`;setup();}
+['uu','ii','th','fl','gt'].forEach(i=>$(i).addEventListener('input',info));$('sc').addEventListener('input',chart);
+const nud=(b,d)=>{$(b).onclick=()=>{$('th').value=Math.round(Math.max(2.5,Math.min(30,+$('th').value+d))*10)/10;info();};};nud('t1',-0.1);nud('t2',0.1);
+window.redraw=()=>{setup();chart();};
+window._demo=()=>{$('ii').value='1';$('gt').value='10';for(const[U,f]of[[35,'n'],[25,'n'],[35,'zr']]){$('uu').value=U;$('fl').value=f;$('scan').onclick();}$('th').value='7.2';cur=7.2;info();chart();};
+window._t={OFS,XE,rate,cfg,spec,trans,DN};
+info();chart();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if(location.protocol==='file:'){
+  const link=document.querySelector('a.fd');
+  link.target='_blank';
+  link.rel='noopener';
+  const hint="Dacă se deschide PDF-ul, folosește butonul de descărcare al vizualizatorului.";
+  link.title+=' — '+hint;
+  link.setAttribute('aria-label',link.getAttribute('aria-label')+' — '+hint);
+}
+</script>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modulul de elasticitate (Young) (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: determini modulul lui Young prin două metode, alungirea unui fir citită cu o pârghie optică (lunetă și riglă) și săgeata unei bare încovoiate, citită cu un comparator; măsori diametrul și grosimea cu micrometrul, corectezi eroarea lui de zero și observi ce se întâmplă când depășești limita de elasticitate.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/young-modulus/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/young-modulus/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/young-modulus/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/young-modulus/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/young-modulus/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modulul de elasticitate (Young) (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: determini modulul lui Young prin două metode, alungirea unui fir citită cu o pârghie optică (lunetă și riglă) și săgeata unei bare încovoiate, citită cu un comparator; măsori diametrul și grosimea cu micrometrul, corectezi eroarea lui de zero și observi ce se întâmplă când depășești limita de elasticitate.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/young-modulus/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/young-modulus/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}#f2{aspect-ratio:16/6}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Modulul de elasticitate (Young)</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un fir întins sau o bară încovoiată se deformează <span class="hl hw">proporțional cu forța</span>, iar constanta de proporționalitate ascunde o proprietate a materialului, <span class="hl hc">modulul lui Young</span>. Deformațiile sunt de ordinul zecimilor de milimetru: le vezi cu o pârghie optică sau cu un comparator, până la <span class="hl hb">limita de elasticitate</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="young-modulus-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Metoda</label><select id="mo"><option value="w" selected>întinderea unui fir (pârghie optică)</option><option value="b">încovoierea unei bare (comparator)</option></select></div><div><label for="ma">Materialul</label><select id="ma"><option value="st" selected>oțel</option><option value="br">alamă</option><option value="cu">cupru</option><option value="al">aluminiu</option><option value="x">material necunoscut</option></select></div><div id="ww"><div><label for="dd">Diametrul nominal al firului</label><select id="dd"><option value="0.3">0,3 mm</option><option value="0.4">0,4 mm</option><option value="0.5" selected>0,5 mm</option><option value="0.6">0,6 mm</option></select></div></div><div id="wb"><div><label for="hh">Grosimea nominală a barei</label><select id="hh"><option value="5">5 mm</option><option value="6" selected>6 mm</option><option value="8">8 mm</option></select></div></div><div class="row"><button id="nsp">Montează o probă nouă</button></div><p class="er">Micrometrul (0,01 mm): citește întâi zero-ul cu fălcile închise, apoi măsoară de câteva ori în locuri diferite.</p><div class="row"><div><label for="ob">Ce măsori</label><select id="ob"><option value="z" selected>zero-ul (fălci închise)</option><option value="d">diametrul firului</option><option value="h">grosimea barei h</option><option value="b">lățimea barei b</option></select></div><button id="mre">Măsoară (alt loc)</button></div><div id="gww"><div class="row"><div><label for="gd">d (mm), corectat</label><input id="gd" type="number" step="0.001"></div></div></div><div id="gwb"><div class="row"><div><label for="gh">h (mm)</label><input id="gh" type="number" step="0.001"></div><div><label for="gb">b (mm)</label><input id="gb" type="number" step="0.001"></div></div></div><div><label for="ld">Masa pe platan: <b id="ldv"></b></label><input id="ld" type="range" min="0" max="10" step="1" value="0"></div><p class="er" id="hi"></p><div class="row"><div><label for="rd">Citirea (mm)</label><input id="rd" type="number" step="0.01"></div><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>m (kg)</th><th>F (N)</th><th>citire (mm)</th><th></th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Scrie dimensiunile medii, corectate cu eroarea de zero, și modulul lui Young calculat din panta dreptei.</p><div class="row"><div><label for="ee">E (GPa)</label><input id="ee" type="number" step="0.1"></div><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Metoda firului: un fir subțire, lung de aproximativ 1,1 m (lungimea exactă măsurată cu ruleta este afișată), este prins sus de un suport rigid și întins jos de un platan pe care se pun mase de 0,5 kg; platanul gol întinde deja firul și nu intră în socoteală. Pe clema de jos se sprijină piciorul unei pârghii optice: o oglindă mică pe un trepied cu brațul b = 50 mm. Când firul se alungește, piciorul coboară și oglinda se rotește; o lunetă aflată la distanța D = 1,5 m vede în oglindă imaginea unei rigle verticale gradate în milimetri.</p><p>Metoda barei: o bară cu secțiune dreptunghiulară stă pe două muchii aflate la distanța l = 800 mm; la mijloc atârnă platanul cu mase, iar un comparator cu cadran (0,01 mm pe diviziune, cursă 10 mm) atinge bara deasupra punctului de încărcare și măsoară direct săgeata.</p><p>Dimensiunile transversale se măsoară cu un micrometru de 0,01 mm, care are o mică eroare de zero; secțiunea nu este perfect uniformă, așa că măsurătorile în locuri diferite diferă puțin.</p><p>Ce simulează aplicația: alungirea și încovoierea elastice, după legea lui Hooke, cu modulul real al materialului (puțin diferit de valorile din tabele și de la un student la altul), deformarea plastică permanentă peste limita de elasticitate, eroarea de zero și neuniformitatea secțiunii. Citirea lunetei, a comparatorului și a micrometrului și toate calculele sunt ale tale.</p></details>
+<details><summary>Teoria</summary><p>Legea lui Hooke pentru o tijă sau un fir întins: efortul unitar σ = F/A este proporțional cu alungirea relativă ε = ΔL/L, σ = E·ε. Constanta E, modulul lui Young, depinde doar de material: aproximativ 200 GPa pentru oțel, 100 GPa pentru alamă, 120 GPa pentru cupru și 70 GPa pentru aluminiu. Rezultă ΔL = FL/(EA), cu A = πd²/4 pentru un fir de diametru d.</p><p>Pârghia optică amplifică alungirea: piciorul trepiedului coboară cu ΔL, oglinda se rotește cu unghiul α ≈ ΔL/b, iar raza reflectată se rotește cu 2α; pe rigla aflată la distanța D, citirea se mută cu Δn = 2D·α = 2D·ΔL/b. Cu D = 1,5 m și b = 50 mm, amplificarea este 60. Combinând, Δn = (2DL/(bAE))·F: citirea crește liniar cu forța, iar din panta p a dreptei n(F) se obține E = 2DL/(bAp).</p><p>O bară sprijinită la capete, pe deschiderea l, și încărcată la mijloc cu forța F are săgeata f = Fl³/(48EI), unde I = bh³/12 este momentul de inerție al secțiunii dreptunghiulare față de axa neutră (b lățimea, h grosimea). Fibrele de sus se comprimă, cele de jos se întind; efortul maxim, la mijloc, pe fețe, este σ = 3Fl/(2bh²). Din panta p a dreptei f(F): E = l³/(48Ip).</p><p>Legea lui Hooke este valabilă doar până la limita de elasticitate. Dincolo de ea materialul curge: deformarea crește mai repede decât forța, iar la descărcare nu mai revine la zero, rămâne o deformare permanentă. Oțelul de arc are o limită foarte înaltă; cuprul și aluminiul recopt, mult mai joasă.</p></details>
+<details><summary>Modul de lucru</summary><p>Măsoară cu micrometrul: citește întâi zero-ul cu fălcile închise (o valoare mică, pozitivă sau negativă), apoi diametrul firului, sau grosimea și lățimea barei, de câteva ori, în locuri diferite. Citirea este suma dintre valoarea de pe manșon (milimetri și, dacă se vede gradația de jos, încă 0,5 mm) și numărul diviziunii tamburului aflate în dreptul liniei, înmulțit cu 0,01 mm. Scade eroarea de zero din media citirilor.</p><p>Încarcă proba treptat, câte 0,5 kg, citește de fiecare dată rigla prin lunetă (în dreptul firului reticular orizontal, la jumătate de milimetru) sau comparatorul (milimetri pe cadranul mic, sutimi pe cel mare) și înregistrează; apoi descarcă treptat și citește din nou. Citirile la încărcare și la descărcare trebuie să coincidă.</p><p>Pentru bare subțiri sau moi, comparatorul ajunge repede la capătul cursei: alege sarcini mai mici. Încearcă și un fir subțire de cupru sau aluminiu încărcat mult: vei vedea ce se întâmplă dincolo de limita de elasticitate.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Calculează valorile medii ale dimensiunilor, corectate cu eroarea de zero, și aria A sau momentul de inerție I. Observă că E depinde de pătratul diametrului și de cubul grosimii: acestea trebuie măsurate cu cea mai mare grijă.</p><p>Aplicația trasează citirile în funcție de forța F = mg (roz la încărcare, albastru la descărcare) și dreapta de regresie; din panta ei, transformată în m/N, calculezi E cu formula metodei alese.</p><p>Estimează eroarea relativă: pentru fir, ΔE/E ≈ Δp/p + 2Δd/d + ΔL/L + ΔD/D + Δb/b; pentru bară, ΔE/E ≈ Δp/p + 3Δh/h + Δb/b + 3Δl/l. Compară valoarea obținută cu cea din tabele pentru materialul ales sau identifică materialul necunoscut.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Dacă punctele la încărcare și la descărcare se suprapun pe aceeași dreaptă, deformarea a fost elastică și legea lui Hooke este verificată. O curbură a punctelor spre sarcini mari și o descărcare care nu revine arată curgerea plastică: proba a fost deformată permanent, iar măsurătorile pe ea nu mai sunt valabile.</p><p>Cele două metode trebuie să dea același modul pentru același material, deși una întinde materialul uniform, iar cealaltă îl întinde pe o față și îl comprimă pe cealaltă: modulul lui Young este același la tracțiune și la compresiune pentru deformații mici.</p><p>Contribuția cea mai mare la eroare vine de obicei din diametrul firului (la pătrat) sau din grosimea barei (la cub), nu din citirea lunetei sau a comparatorului; de aici rolul corecției de zero a micrometrului și al medierii măsurătorilor în mai multe locuri.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: modulul lui Young", "tape": "ruleta", "tel": "luneta și rigla", "dial": "comparator 0,01 mm", "mat": "proba", "m_st": "oțel", "m_br": "alamă", "m_cu": "cupru", "m_al": "aluminiu", "m_x": "necunoscut", "telv": "câmpul lunetei: rigla în mm, cifrele în cm", "dialv": "comparatorul: cadranul mare 0,01 mm, cel mic milimetri", "offs": "rigla a ieșit din câmpul lunetei: firul s-a alungit plastic", "sat": "comparatorul a ajuns la capătul cursei: micșorează sarcina", "micv": "micrometrul: scala manșonului (mm și jumătăți de mm) și tamburul (0,01 mm)", "o_z": "fălcile închise", "o_d": "firul, între fălci", "o_h": "bara, pe grosime", "o_b": "bara, pe lățime", "dly": "citirea comparatorului (mm)", "slope": "panta", "h_w": "Pune masele una câte una pe platan (cu un mic interval de așteptare), citește rigla prin lunetă la firul reticular orizontal, înregistrează, apoi descarcă treptat și citește din nou.", "h_b": "Pune masele pe platanul din mijlocul barei, citește comparatorul (milimetrii pe cadranul mic, sutimile pe cel mare), înregistrează; descarcă apoi treptat.", "need": "Scrie citirea.", "badr": "Citire greșită: privește din nou scala.", "plast": "Punctele nu mai stau pe o dreaptă: limita de elasticitate a fost depășită (deformare permanentă). Montează o probă nouă și folosește sarcini mai mici.", "okm": "dimensiune corectă ✓", "badd": "valoare greșită: ai scăzut eroarea de zero? fă media mai multor măsurători", "nof": "Ai nevoie de cel puțin trei citiri corecte pe proba aceasta.", "okcalc": "calcul corect ✓", "bew": "E = 2DL/(b·A·pantă), cu A = πd²/4 și panta în m/N.", "beb": "E = l³/(48·I·pantă), cu I = bh³/12 și panta în m/N.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Young's modulus: wire + optical lever, or beam in three-point bending + dial gauge; micrometer with zero error; elastic-plastic specimens
+const G=9.81,R=s=>1+s*gauss(),MAT={st:[205*R(0.02),900,350],br:[100*R(0.02),300,250],cu:[125*R(0.02),250,200],al:[70*R(0.02),130,150],x:[60+140*Math.random(),400,260]},
+  LW=Math.round((1100+40*gauss())),BL=50.0,DM=1500,SPAN=800,N0=150+60*Math.random(),G0=0.5+Math.random(),ZE=Math.round(0.018*gauss()/0.001)*0.001;
+const DIA={},BH={},BB=20*R(0.004);for(const d of[0.3,0.4,0.5,0.6])DIA[d]=d*R(0.008);for(const h of[5,6,8])BH[h]=h*R(0.005);
+let spec=null,rows=[],mic=0,micv=0;const cfg=()=>({mo:$('mo').value,ma:$('ma').value,d:+$('dd').value,h:+$('hh').value,k:+$('ld').value,ob:$('ob').value});
+const key=c=>c.mo==='w'?`w|${c.ma}|${c.d}`:`b|${c.ma}|${c.h}`;
+function geo(c){if(c.mo==='w'){const d=DIA[c.d]/1000;return{A:Math.PI*d*d/4};}const h=BH[c.h]/1000,b=BB/1000;return{I:b*h*h*h/12,h,b};}
+function stress(c,F){const g=geo(c);return c.mo==='w'?F/g.A/1e6:3*F*SPAN/1000/(2*g.b*g.h*g.h)/1e6;}
+function reading(c){const F=c.k*0.5*G,[E,sw,sb]=MAT[c.ma],sy=c.mo==='w'?sw:sb,s=stress(c,F),Ep=E*1e9;if(s>spec.smax)spec.smax=s;
+  const el=s*1e6/Ep,ep=Math.max(0,spec.smax-sy)*1e6/(0.3*Ep);   // elastic strain + permanent strain set by the largest stress reached (max fibre for the beam)
+  if(c.mo==='w')return N0+2*DM*(el+ep)*LW/BL;
+  const g=geo(c),l=SPAN/1000,f=F*l*l*l/(48*Ep*g.I),fp=(2*ep/g.h)*l*l/24;return G0+(f+fp)*1000;}
+function newspec(){spec={key:key(cfg()),smax:0,n:0};}
+const dialMax=10;
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);const k=c.k;
+  if(c.mo==='w'){const x=W*0.25,y0=H*0.06,y1=H*0.7,r=reading(c),dl=(r-N0)*BL/(2*DM);cx.fillStyle='#5b5560';cx.fillRect(x-40,y0-8,80,10);cx.strokeStyle='#d9875a';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y1+dl*3);cx.stroke();cx.lineWidth=1;
+    cx.fillStyle='#8f8a94';cx.fillRect(x-10,y1+dl*3,20,10);cx.fillStyle='#d8c8d2';cx.fillRect(x-2,y1+10+dl*3,4,H*0.08);for(let i=0;i<k;i++){cx.fillStyle=i%2?'#c9a227':'#ffd166';cx.fillRect(x-18,y1+H*0.18+dl*3-i*5,36,4);}
+    cx.fillStyle='#5b5560';cx.fillRect(x+12,y1-6,W*0.06,4);const mx=x+12+W*0.06;cx.strokeStyle='#9ec5e8';cx.lineWidth=3;cx.beginPath();cx.moveTo(mx,y1-28);cx.lineTo(mx+2,y1+6);cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='rgba(255,140,207,.6)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(mx,y1-12);cx.lineTo(W*0.84,y1-30);cx.moveTo(mx,y1-12);cx.lineTo(W*0.84,y1+5);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#e8dfe6';cx.fillRect(W*0.86,H*0.15,10,H*0.8);cx.fillStyle='#8f8a94';cx.fillRect(W*0.8,y1-20,W*0.05,14);
+    lab(cx,`L = ${dec(LW/1000,3)} m (${T.tape})`,x-50,H*0.4,'right');lab(cx,`b = ${dec(BL,1)} mm`,mx,y1+26);lab(cx,`D = ${dec(DM/1000,3)} m`,(mx+W*0.84)/2,y1-40);lab(cx,T.tel,W*0.84,y1+22,'right');lab(cx,`${dec(k*0.5,1)} kg`,x+30,y1+H*0.2,'left','#ffd166');}
+  else{const y=H*0.5,x0=W*0.15,x1=W*0.85,r=reading(c),f=Math.min(dialMax,r)-G0;cx.fillStyle='#5b5560';for(const xx of[x0,x1]){cx.beginPath();cx.moveTo(xx,y+6);cx.lineTo(xx-12,y+40);cx.lineTo(xx+12,y+40);cx.fill();}
+    cx.strokeStyle='#8f8a94';cx.lineWidth=8;cx.beginPath();cx.moveTo(x0-W*0.08,y);cx.quadraticCurveTo(W/2,y+f*6,x1+W*0.08,y);cx.stroke();cx.lineWidth=1;
+    cx.fillStyle='#d8c8d2';cx.fillRect(W/2-2,y+f*3+4,4,H*0.12);for(let i=0;i<k;i++){cx.fillStyle=i%2?'#c9a227':'#ffd166';cx.fillRect(W/2-18,y+f*3+H*0.16+H*0.12-i*5-20,36,4);}
+    cx.fillStyle='#e8dfe6';cx.beginPath();cx.arc(W/2,y-H*0.25,22,0,TAU);cx.fill();cx.fillStyle='#d8c8d2';cx.fillRect(W/2-2,y-H*0.25+22,4,H*0.25-26+f*3);
+    lab(cx,`l = ${SPAN} mm`,W/2,y+H*0.42);lab(cx,T.dial,W/2+30,y-H*0.25,'left');lab(cx,`${dec(k*0.5,1)} kg`,W/2+30,y+H*0.25,'left','#ffd166');}
+  lab(cx,`${T.mat}: ${T['m_'+c.ma]}`,8,16,'left','#ffd166');}
+function tele(cx,W,H,n){if(n>500){cx.fillStyle='#120610';cx.beginPath();cx.arc(W/2,H/2,H*0.46,0,TAU);cx.fill();lab(cx,T.offs,W/2,H/2,'center','#ff8a8a');return;}const cxx=W/2,cy=H/2,R2=H*0.46;cx.save();cx.beginPath();cx.arc(cxx,cy,R2,0,TAU);cx.clip();cx.fillStyle='#e8dfe6';cx.fillRect(0,0,W,H);const s=R2/12;   // px per mm
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F12;cx.textAlign='left';for(let mm=Math.floor(n-14);mm<=n+14;mm++){if(mm<0)continue;const y=cy+(n-mm)*s,L=mm%10===0?0.5:mm%5===0?0.32:0.2;cx.beginPath();cx.moveTo(cxx-R2*0.2,y);cx.lineTo(cxx-R2*0.2+R2*L,y);cx.stroke();if(mm%10===0)cx.fillText(String(mm/10),cxx-R2*0.2+R2*0.55,y+4);}
+  cx.strokeStyle='#c2177e';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(cxx-R2,cy);cx.lineTo(cxx+R2,cy);cx.moveTo(cxx,cy-R2);cx.lineTo(cxx,cy+R2);cx.stroke();cx.lineWidth=1;cx.restore();cx.strokeStyle='#7a2e62';cx.lineWidth=6;cx.beginPath();cx.arc(cxx,cy,R2,0,TAU);cx.stroke();cx.lineWidth=1;
+  lab(cx,T.telv,8,16,'left');}
+function dial(cx,W,H,r){const cxx=W/2,cy=H/2,R2=H*0.45,sat=r>=dialMax;r=Math.min(r,dialMax);cx.fillStyle='#e8dfe6';cx.beginPath();cx.arc(cxx,cy,R2,0,TAU);cx.fill();cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='center';
+  for(let i=0;i<100;i++){const a=i/100*TAU-Math.PI/2,L=i%10===0?0.14:i%5===0?0.1:0.06;cx.beginPath();cx.moveTo(cxx+R2*0.95*Math.cos(a),cy+R2*0.95*Math.sin(a));cx.lineTo(cxx+R2*(0.95-L)*Math.cos(a),cy+R2*(0.95-L)*Math.sin(a));cx.stroke();if(i%10===0)cx.fillText(String(i),cxx+R2*0.7*Math.cos(a),cy+R2*0.7*Math.sin(a)+4);}
+  const sx=cxx,sy=cy+R2*0.38,sr=R2*0.2;cx.beginPath();cx.arc(sx,sy,sr,0,TAU);cx.stroke();for(let i=0;i<10;i++){const a=i/10*TAU-Math.PI/2;cx.beginPath();cx.moveTo(sx+sr*Math.cos(a),sy+sr*Math.sin(a));cx.lineTo(sx+sr*0.75*Math.cos(a),sy+sr*0.75*Math.sin(a));cx.stroke();}
+  cx.font='9px sans-serif';for(let i=0;i<10;i+=2){const a=i/10*TAU-Math.PI/2;cx.fillText(String(i),sx+sr*0.5*Math.cos(a),sy+sr*0.5*Math.sin(a)+3);}
+  const a1=(r%1)*TAU-Math.PI/2,a2=(r/10)*TAU-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(cxx,cy);cx.lineTo(cxx+R2*0.85*Math.cos(a1),cy+R2*0.85*Math.sin(a1));cx.stroke();cx.lineWidth=1.5;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+sr*0.85*Math.cos(a2),sy+sr*0.85*Math.sin(a2));cx.stroke();cx.lineWidth=1;
+  cx.fillStyle='#2a0920';cx.beginPath();cx.arc(cxx,cy,4,0,TAU);cx.fill();lab(cx,T.dialv,8,16,'left');if(sat)lab(cx,T.sat,W/2,H-6,'center','#ff8a8a');}
+function panel(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);const r=reading(c);c.mo==='w'?tele(cx,W,H,r):dial(cx,W,H,r);}
+function micro(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,r=micv;cx.clearRect(0,0,W,H);const xe=W*0.62,st=Math.max(0,Math.floor((r-5.5)/5)*5),s=(xe-W*0.06)/(r-st+0.6),X=mm=>xe-(r-mm)*s,yc=H*0.5;
+  cx.fillStyle='#b9b4bd';cx.fillRect(0,yc-H*0.24,xe,H*0.34);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.beginPath();cx.moveTo(0,yc);cx.lineTo(xe,yc);cx.stroke();cx.font=F12;cx.textAlign='center';
+  for(let h=Math.ceil(st*2);h/2<=r+1e-9;h++){const mm=h/2,x=X(mm);if(x<2)continue;cx.beginPath();if(h%2===0){cx.moveTo(x,yc);cx.lineTo(x,yc-H*(mm%5===0?0.11:0.07));if(mm%5===0)cx.fillText(String(mm),x,yc-H*0.15);}else{cx.moveTo(x,yc);cx.lineTo(x,yc+H*0.07);}cx.stroke();}
+  if(r<0){cx.beginPath();cx.moveTo(X(0),yc);cx.lineTo(X(0),yc-H*0.11);cx.stroke();}
+  const tw=W*0.22;cx.fillStyle='#d6d2d9';cx.fillRect(xe,yc-H*0.4,tw,H*0.8);cx.strokeStyle='#5b5560';cx.strokeRect(xe,yc-H*0.4,tw,H*0.8);
+  const t=((r/0.01)%50+50)%50,gap=H*0.065;cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.textAlign='left';for(let k=Math.floor(t)-6;k<=t+6;k++){const y=yc-(k-t)*gap;if(y<yc-H*0.38||y>yc+H*0.38)continue;const kk=((k%50)+50)%50,L=kk%5===0?0.35:0.2;cx.beginPath();cx.moveTo(xe,y);cx.lineTo(xe+tw*L,y);cx.stroke();if(kk%5===0)cx.fillText(String(kk),xe+tw*0.42,y+4);}
+  cx.fillStyle='#5b5560';cx.fillRect(xe+tw,yc-H*0.3,W*0.1,H*0.6);lab(cx,T['o_'+$('ob').value],8,H*0.96,'left','#f0cfe1');lab(cx,T.micv,8,16,'left');}
+function tbl(){const k=spec.key;$('tb').innerHTML=rows.filter(r=>r.key===k).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.m,1)}</td><td>${dec(r.F,2)}</td><td>${dec(r.r,r.mo==='w'?1:2)}</td><td>${r.dir}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`L = ${LW} mm, b = ${BL} mm, D = ${DM} mm, span = ${SPAN} mm\n`+rows.map((r,i)=>`${i+1}: ${r.key}, m = ${r.m} kg, F = ${r.F.toFixed(3)} N, reading = ${r.r} mm ${r.ok?'ok':'x'}`).join('\n'));}
+function fitcur(){const Q=rows.filter(r=>r.ok&&r.key===spec.key);return Q.length>=3?linfit(Q.map(r=>r.F),Q.map(r=>r.r)):null;}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok&&r.key===spec.key),xs=Q.map(r=>r.F),ys=Q.map(r=>r.r);$('fitr').innerHTML='';
+  const y0=ys.length?Math.min(...ys):0,y1=ys.length?Math.max(...ys):1,pad=Math.max(0.5,(y1-y0)*0.1);const{X,Y}=axes(v,0,Math.max(10,...xs)*1.1,y0-pad,y1+pad,'F (N)',cfg().mo==='w'?'n (mm)':T.dly);
+  const up=Q.map((r,i)=>r.dir==='↑'?i:-1).filter(i=>i>=0),dn=Q.map((r,i)=>r.dir==='↓'?i:-1).filter(i=>i>=0);dots(cx,X,Y,up.map(i=>xs[i]),up.map(i=>ys[i]),'#ff4fb0');dots(cx,X,Y,dn.map(i=>xs[i]),dn.map(i=>ys[i]),'#9ec5e8');
+  const f=fitcur();if(f){fitline(cx,X,Y,f,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`${T.slope} = ${sig(f.b,4)} mm/N, r = ${dec(f.r,5)}`;const res=Q.map(r=>r.r-(f.a+f.b*r.F)),sd=Math.sqrt(res.reduce((s,q)=>s+q*q,0)/res.length);if(sd>(cfg().mo==='w'?1.2:0.03))$('fitr').innerHTML+='<br>'+T.plast;}}
+$('mre').onclick=()=>{const c=cfg();const tv=c.ob==='z'?0:c.ob==='d'?DIA[c.d]:c.ob==='h'?BH[c.h]:BB;micv=tv+ZE+(c.ob==='z'?0.001*gauss():0.003*gauss());micro();};
+$('rec').onclick=()=>{const c=cfg(),r=num('rd');if(!isFinite(r)){$('msg').textContent=T.need;return;}const tr=reading(c),sat=c.mo==='b'&&tr>=dialMax;if(sat){$('msg').textContent=T.sat;return;}if(c.mo==='w'&&tr>500){$('msg').textContent=T.offs;return;}
+  const Q=rows.filter(q=>q.key===spec.key),prev=Q.length?Q[Q.length-1].m:0,m=c.k*0.5,ok=near(r,tr,c.mo==='w'?0.35:0.006);$('msg').textContent=ok?'':T.badr;
+  rows.push({key:spec.key,mo:c.mo,m,F:m*G,r,dir:m>=prev?'↑':'↓',ok});tbl();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.key!==spec.key);tbl();$('res').innerHTML='';};
+$('nsp').onclick=()=>{rows=rows.filter(r=>r.key!==spec.key);newspec();info();};
+$('chk').onclick=()=>{const c=cfg(),out=[],E=num('ee');const gw=num('gd'),gh=num('gh'),gb=num('gb');
+  if(c.mo==='w'){if(isFinite(gw))out.push(`<span ${okc(near(gw,DIA[c.d],0.004))}>d: ${near(gw,DIA[c.d],0.004)?T.okm:T.badd}</span>`);}
+  else{if(isFinite(gh))out.push(`<span ${okc(near(gh,BH[c.h],0.004))}>h: ${near(gh,BH[c.h],0.004)?T.okm:T.badd}</span>`);if(isFinite(gb))out.push(`<span ${okc(near(gb,BB,0.004))}>b: ${near(gb,BB,0.004)?T.okm:T.badd}</span>`);}
+  if(isFinite(E)){const f=fitcur();if(!f)out.push(T.nof);else{const g=geo(c),s=f.b/1000;const Ec=c.mo==='w'?2*DM*LW/1000/(BL*g.A*s)/1e9:Math.pow(SPAN/1000,3)/(48*g.I*s)/1e9,ok=near(E,Ec,0.02*Ec);out.push(`<span ${okc(ok)}>E: ${ok?T.okcalc:(c.mo==='w'?T.bew:T.beb)}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();if(!spec||spec.key!==key(c))newspec();$('ww').style.display=c.mo==='w'?'':'none';$('wb').style.display=c.mo==='b'?'':'none';$('gww').style.display=c.mo==='w'?'':'none';$('gwb').style.display=c.mo==='b'?'':'none';
+  const ob=$('ob');[...ob.options].forEach(o=>{o.hidden=c.mo==='w'?o.value==='h'||o.value==='b':o.value==='d';});if(ob.selectedOptions[0].hidden)ob.value='z';$('hi').textContent=T['h_'+c.mo];
+  $('ldv').textContent=dec(c.k*0.5,1)+' kg';scene();panel();micro();tbl();}
+['mo','ma','dd','hh','ld','ob'].forEach(i=>{$(i).oninput=$(i).onchange=()=>{info();if(i!=='ld')$('mre').onclick();};});
+window.redraw=()=>{scene();panel();micro();gplot();};
+window._demo=()=>{$('mo').value='w';$('ma').value='st';$('dd').value='0.5';info();for(const k of[0,2,4,6,8,10,8,6,4,2,0]){$('ld').value=k;const c=cfg(),r=reading(c);rows.push({key:spec.key,mo:'w',m:k*0.5,F:k*0.5*G,r:Math.round(r*2)/2,dir:k>=(rows.length?rows[rows.length-1].m*2:0)?'↑':'↓',ok:true});}$('ld').value=6;info();};
+window._t={reading,cfg,MAT,DIA,BH,BB,ZE,LW,N0,G0,spec:()=>spec,rows:()=>rows,geo,micv:()=>micv};
+info();$('mre').onclick();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

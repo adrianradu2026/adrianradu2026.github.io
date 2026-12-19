@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inductancia mutua de dos bobinas (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: dos bobinas coaxiales en un banco con regla, un generador de señales y un osciloscopio con cursores. Mides la tensión inducida en el secundario en función de la frecuencia, la distancia y el ángulo, compruebas la reciprocidad, determinas las autoinductancias, el coeficiente de acoplamiento y el efecto de barras de ferrita, hierro, aluminio o latón introducidas en las bobinas.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/mutual-inductance/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/mutual-inductance/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/mutual-inductance/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/mutual-inductance/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/mutual-inductance/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inductancia mutua de dos bobinas (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: dos bobinas coaxiales en un banco con regla, un generador de señales y un osciloscopio con cursores. Mides la tensión inducida en el secundario en función de la frecuencia, la distancia y el ángulo, compruebas la reciprocidad, determinas las autoinductancias, el coeficiente de acoplamiento y el efecto de barras de ferrita, hierro, aluminio o latón introducidas en las bobinas.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/mutual-inductance/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/mutual-inductance/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8.5}#f1{aspect-ratio:16/9}#f1 canvas{touch-action:none;cursor:ns-resize}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+@media(max-width:520px){#f0{aspect-ratio:7/6}}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#electromagnetism">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Inductancia mutua de dos bobinas</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una corriente alterna en una bobina induce una tensión en la bobina vecina, proporcional a la <span class="hl hw">inductancia mutua M</span>. Con un <span class="hl hc">osciloscopio</span> mides cómo depende M de la distancia, del ángulo y de un <span class="hl hb">núcleo</span> introducido en las bobinas.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="mutual-inductance-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="sc">Bobina secundaria S</label><select id="sc"><option value="S1">S1: 300 espiras</option><option value="S2">S2: 600 espiras</option><option value="S3" selected>S3: 1200 espiras</option><option value="X">X: número desconocido</option></select></div><div><label for="cn">Conexiones</label><select id="cn"><option value="PS" selected>generador → P, CH2 en S</option><option value="PP">generador → P, CH2 en P</option><option value="SP">generador → S, CH2 en P</option><option value="SS">generador → S, CH2 en S</option></select></div></div><p class="er" id="hi"></p><div><label for="fr">Frecuencia del generador</label><input id="fr" type="range" min="1.7" max="4.3" step="0.005" value="3"></div><div><label for="ug" id="lug"></label><input id="ug" type="range" min="0.5" max="10" step="0.1" value="5"></div><div><label for="dd">Carro de la bobina S</label><input id="dd" type="range" min="5" max="40" step="0.05" value="10"></div><div class="row"><button id="dm">◀ 1 mm</button><button id="dp">1 mm ▶</button></div><div><label for="co">Barra en las bobinas</label><select id="co"><option value="no" selected>sin barra</option><option value="fe">ferrita</option><option value="lam">haz de alambres de hierro</option><option value="sol">hierro macizo</option><option value="al">aluminio</option><option value="br">latón</option></select></div><div id="thw"><label for="th" id="lth"></label><input id="th" type="range" min="0" max="90" step="5" value="0"></div><div id="xrw"><label for="xr" id="lxr"></label><input id="xr" type="range" min="-8" max="45" step="0.5" value="-8"></div><div class="row"><div><label for="v1">CH1</label><select id="v1"><option value="0">1 mV/div</option><option value="1">2 mV/div</option><option value="2">5 mV/div</option><option value="3">10 mV/div</option><option value="4">20 mV/div</option><option value="5">50 mV/div</option><option value="6">0,1 V/div</option><option value="7">0,2 V/div</option><option value="8" selected>0,5 V/div</option><option value="9">1 V/div</option><option value="10">2 V/div</option><option value="11">5 V/div</option></select></div><div><label for="v2">CH2</label><select id="v2"><option value="0">1 mV/div</option><option value="1">2 mV/div</option><option value="2">5 mV/div</option><option value="3">10 mV/div</option><option value="4">20 mV/div</option><option value="5">50 mV/div</option><option value="6" selected>0,1 V/div</option><option value="7">0,2 V/div</option><option value="8">0,5 V/div</option><option value="9">1 V/div</option><option value="10">2 V/div</option><option value="11">5 V/div</option></select></div></div><div class="row"><div><label for="tb2">Base de tiempos</label><select id="tb2"><option value="0">10 µs/div</option><option value="1">20 µs/div</option><option value="2">50 µs/div</option><option value="3">0,1 ms/div</option><option value="4">0,2 ms/div</option><option value="5">0,5 ms/div</option><option value="6" selected>1 ms/div</option><option value="7">2 ms/div</option><option value="8">5 ms/div</option><option value="9">10 ms/div</option></select></div><div><label for="cc">Cursores en</label><select id="cc"><option value="1" selected>CH1</option><option value="2">CH2</option></select></div></div><div class="meter" id="ry"></div><div class="row"><div><label for="vd">Índice del carro (cm)</label><input id="vd" type="number" step="0.01"></div><div><label for="vf">f (Hz)</label><input id="vf" type="number" step="1"></div></div><div class="row"><div><label for="v1i">U_R pico a pico (V)</label><input id="v1i" type="number" step="0.001"></div><div><label for="v2i">U₂ pico a pico (V)</label><input id="v2i" type="number" step="0.001"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>configuración</th><th>f (Hz)</th><th>U_R (V)</th><th>U₂ (V)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gr">Gráfica</label><select id="gr"><option value="f" selected>U₂/U_R frente a f</option><option value="d">ln M frente a ln d</option><option value="th">M frente a cos θ</option><option value="x">M frente a la posición de la barra</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Con tus medidas calcula, para la configuración actual: M (conexiones P → S o S → P), la autoinductancia de la bobina alimentada (conexiones P → P o S → S), el coeficiente de acoplamiento k (con inductancias medidas en la misma geometría) y el número de espiras de la bobina X.</p><div class="row"><div><label for="cm">M (mH)</label><input id="cm" type="number" step="0.0001"></div><div><label for="cl">L (mH)</label><input id="cl" type="number" step="0.001"></div></div><div class="row"><div><label for="ck">k</label><input id="ck" type="number" step="0.001"></div><div><label for="cnx">N_X</label><input id="cnx" type="number" step="1"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(!Number.isInteger(v)||v<1||v>5)v=0;
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Sobre un banco con regla graduada en centímetros está la bobina primaria P: 400 espiras, un devanado de varias capas entre los radios de 1,1 y 2,4 cm, de 3 cm de largo, con un hueco central libre. En un carro que se desliza a lo largo de la regla está la bobina secundaria S, elegida de un juego de bobinas del mismo tamaño (radios 1,1–2,0 cm, longitud 3 cm): 300, 600 o 1200 espiras, o una bobina X con un número desconocido de espiras. El carro tiene un transportador, y S puede girar alrededor de un eje vertical que pasa por su centro. El centro de P está en la marca de 20 cm; el índice del carro indica la posición del centro de S y se lee con una lupa, a la décima de milímetro.</p><p>Por el hueco de las bobinas se puede empujar una barra de 15 cm de largo y 1,6 cm de diámetro: ferrita, un haz de alambres finos de hierro aislados entre sí, hierro macizo, aluminio o latón. La posición de la barra también se lee en la regla, en su extremo derecho.</p><p>Un generador de señal senoidal (50 Hz – 20 kHz, resistencia interna 50 Ω) alimenta una de las bobinas en serie con una resistencia de 10 Ω. El canal 1 del osciloscopio está conectado a la resistencia y muestra, por tanto, la corriente; el canal 2 se conecta a los bornes de la otra bobina (la tensión inducida) o a los bornes de la bobina alimentada. Las resistencias de las bobinas, medidas en continua, están marcadas en ellas. Los cursores horizontales del osciloscopio se arrastran con el ratón (o con el dedo) en la pantalla.</p><p>Qué simula la aplicación: la inductancia mutua de las dos bobinas reales, de tamaño finito, calculada con la fórmula de Neumann (con integrales elípticas para las bobinas coaxiales, por integración numérica para la bobina girada), las autoinductancias, la corriente en el circuito y las tensiones en el osciloscopio, con un poco de ruido. Una barra ferromagnética se trata como un cilindro con una magnetización axial de reparto parabólico y su factor de desmagnetización, una no ferromagnética por su respuesta local, y las corrientes de Foucault en ella se calculan con la ecuación de difusión del campo en un cilindro conductor. Las resistencias de las bobinas, la permeabilidad de las barras, el número de espiras de la bobina X y la calibración del generador varían un poco de un estudiante a otro. Las lecturas, los cálculos y las conclusiones son tuyos.</p></details>
+<details><summary>Teoría</summary><p>La corriente I₁ de la bobina P produce un campo magnético cuyo flujo a través de todas las espiras de la bobina S, Φ₂₁, es proporcional a I₁: Φ₂₁ = M·I₁. El coeficiente M es la inductancia mutua; depende solo de la geometría (forma, dimensiones, números de espiras, posición relativa) y de los materiales magnéticos cercanos. Para dos espiras, M = (μ₀/4π)∮∮ dl₁·dl₂/r (fórmula de Neumann), una expresión simétrica en los dos circuitos: M₁₂ = M₂₁, por distintas que sean las bobinas (reciprocidad).</p><p>Si I₁ = I₀ sen ωt, la tensión inducida en S en circuito abierto (el osciloscopio prácticamente no consume corriente) es u₂ = −M dI₁/dt, de amplitud U₂ = ωM·I₀. La corriente se mide por la tensión en la resistencia R: I₀ = U<sub>R</sub>/R, así que M = U₂R/(ωU<sub>R</sub>); el cociente de las tensiones pico a pico es el mismo que el de las amplitudes. Para una bobina alimentada, la tensión en sus bornes tiene amplitud I₀·|R<sub>b</sub> + iωL|, de donde L = √(|Z|² − R<sub>b</sub>²)/ω, con |Z| = U/I₀. El coeficiente de acoplamiento k = M/√(L<sub>P</sub>·L<sub>S</sub>) caracteriza el grado de acoplamiento magnético; para la amplitud medida se usa k = |M|/√(L<sub>P</sub>L<sub>S</sub>), de modo que 0 ≤ k ≤ 1.</p><p>A distancias grandes comparadas con su tamaño, las bobinas se comportan como dos dipolos magnéticos: el campo en el eje decae como 1/d³, así que M ≈ μ₀πN₁N₂a₁²a₂²/(2d³), con a₁, a₂ los radios efectivos de las espiras; cerca de P, M crece más despacio que 1/d³. Si S se gira un ángulo θ, a gran distancia el flujo a través de ella es la proyección del campo sobre la normal a las espiras, así que M ∝ cos θ; de cerca hay desviaciones, porque las bobinas dejan de ser dipolos puntuales. En la misma geometría, M es proporcional al número de espiras de cada bobina.</p><p>Una barra ferromagnética introducida en las bobinas se magnetiza y añade su propio flujo. Sin embargo, los extremos de la barra crean un campo desmagnetizante: aunque la μ<sub>r</sub> del material sea de miles, la magnetización de una barra corta está limitada a unas 1/N veces el campo aplicado, donde N es el factor de desmagnetización (aquí unos 0,02). La barra aumenta la autoinductancia de una bobina unas pocas veces, mucho menos que un circuito magnético cerrado; la inductancia mutua, en cambio, crece mucho más, a veces más de cien veces, porque la barra conduce el flujo de una bobina a la otra, y el coeficiente de acoplamiento se acerca a 1. En alterna aparecen corrientes de Foucault en los materiales conductores, que se oponen a la variación del flujo (ley de Lenz): el campo solo penetra hasta la profundidad δ = √(2/(ωμσ)). La ferrita (aislante) y el haz de alambres finos aislados (el principio de las chapas) lo evitan; la barra de hierro macizo pierde su efecto a frecuencias altas, y un buen conductor no ferromagnético (aluminio, latón) incluso reduce el acoplamiento. Las pérdidas en la barra se ven también como un desfase adicional de la tensión inducida.</p></details>
+<details><summary>Modo de trabajo</summary><p>Conexión P → S, bobina S3, sin barra, distancia d ≈ 10 cm. Elige la base de tiempos para ver dos o tres periodos y las sensibilidades de los canales para que las señales ocupen la mayor parte posible de la pantalla. Elige el canal de los cursores, lleva un cursor a la cresta y el otro al valle de la señal y lee ΔY, la tensión pico a pico. Escribe el índice del carro leído con la lupa, la frecuencia de la pantalla del generador y las dos tensiones, y registra. Repite para 6–8 frecuencias entre 100 Hz y 10 kHz, a la misma distancia.</p><p>A una frecuencia fija (por ejemplo 2 kHz), varía la distancia de 5 a 40 cm, con pasos pequeños cerca de P y mayores lejos (10–12 posiciones); a grandes distancias aumenta la sensibilidad del canal 2. A d ≈ 10 cm, gira S de 0° a 90° de 15 en 15 grados. Comprueba la reciprocidad con la conexión S → P en la misma geometría y mide después las autoinductancias con las conexiones P → P y S → S. Sustituye S3 por la bobina X y mide de nuevo M en la misma geometría.</p><p>Los núcleos: a d ≈ 8 cm, mueve la barra paso a paso, desde la izquierda de P hasta más allá de S, y registra en cada posición. Deja después la barra en la posición de acoplamiento máximo y varía la frecuencia, para cada material. Compara la ferrita, los alambres de hierro, el hierro macizo y los dos metales no ferromagnéticos.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La gráfica de U₂/U<sub>R</sub> frente a f debe ser una recta que pasa por el origen, porque U₂/U<sub>R</sub> = 2πf·M/R. De la pendiente p (en kHz⁻¹), M = pR/(2000π). Para cada distancia, M = U₂R/(2πf·U<sub>R</sub>); la gráfica de ln M frente a ln d tiene pendiente −3 a grandes distancias (dipolo magnético) y una pendiente menor en valor absoluto cerca de P. La gráfica de M frente a cos θ muestra hasta qué punto se cumple la proporcionalidad.</p><p>Con las conexiones P → P y S → S calcula |Z| = U₂R/U<sub>R</sub> y después L = √(|Z|² − R<sub>b</sub>²)/(2πf), usando la resistencia marcada en la bobina; con L<sub>P</sub>, L<sub>S</sub> y M de la misma geometría calcula k. El número de espiras desconocido se obtiene del cociente de las inductancias mutuas: N<sub>X</sub> = 1200·M<sub>X</sub>/M₃. Para las barras, representa M frente a la posición del extremo de la barra, y el cociente M<sub>con barra</sub>/M<sub>sin barra</sub> frente a la frecuencia para cada material.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>En el aire, M no depende ni de la frecuencia ni de la amplitud de la corriente: la recta U₂/U<sub>R</sub>(f) pasa por el origen. M₁₂ = M₂₁ aunque las bobinas tengan números de espiras y tamaños distintos; la pendiente −3 a gran distancia confirma el campo de dipolo, y la dependencia con cos θ muestra que el flujo es la proyección del campo sobre la normal a las espiras. El coeficiente de acoplamiento de bobinas en el aire es pequeño, desde unos pocos por ciento hasta algunas decenas por ciento cerca del contacto.</p><p>La ferrita y el haz de alambres aumentan mucho el acoplamiento y casi no dependen de la frecuencia en el rango del aparato; el hierro macizo solo es eficaz a frecuencias bajas, y el aluminio y el latón reducen M, sobre todo a frecuencias altas, tanto más cuanto mejor conducen. Así se explican los núcleos de chapas o de ferrita de los transformadores y de las bobinas de alta frecuencia, y el funcionamiento de los detectores de metales. La inductancia mutua es la base de los transformadores, la carga inalámbrica (las bobinas planas de los teléfonos, con k de unos 0,3–0,7), las etiquetas RFID y los sensores inductivos de posición.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: inductancia mutua", "gen": "generador", "car": "índice del carro (cm)", "rod": "extremo derecho de la barra (cm)", "norod": "Sin barra en las bobinas.", "slope": "pendiente", "need_f": "Registra al menos dos frecuencias en la misma geometría (conexión P → S o S → P).", "need_d": "Registra varias distancias con la misma bobina, con el mismo ángulo, sin barra.", "need_far": "Añade al menos dos puntos con d ≥ 15 cm para la pendiente a gran distancia.", "need_th": "Registra varios ángulos a la misma distancia, sin barra.", "need_x": "Registra varias posiciones de la barra, a la misma distancia y frecuencia.", "xrod": "barra (cm)", "need": "Escribe el índice del carro, la frecuencia y las dos tensiones pico a pico.", "badr": "Valores erróneos: ", "rd": "índice", "mneed": "M se obtiene con la conexión P → S o S → P.", "ok": "resultado correcto ✓", "badm": "M = U₂R/(ωU_R), con ω = 2πf y R = 10 Ω (las tensiones pico a pico dan el mismo cociente).", "lneed": "La autoinductancia se obtiene con la conexión P → P o S → S.", "badl": "|Z| = U₂R/U_R, después L = √(|Z|² − R_bobina²)/ω.", "badk": "k = M/√(L_P·L_S), las tres medidas en la misma geometría y con el mismo núcleo.", "badn": "En la misma geometría, M es proporcional al número de espiras del secundario: N_X = N₃·M_X/M₃.", "needr": "Escribe al menos un resultado.", "h_PS": "CH1 muestra la tensión en la resistencia de 10 Ω (es decir, la corriente por P), CH2 la tensión inducida en S. Arrastra los cursores en la pantalla del osciloscopio hasta la cresta y el valle.", "h_PP": "CH2 muestra la tensión en los bornes de P: con ella y la corriente obtienes la impedancia de la bobina y su autoinductancia.", "h_SP": "Reciprocidad: alimentas S y mides la tensión inducida en P. Compara M con el valor en la misma geometría con la conexión P → S.", "h_SS": "CH2 muestra la tensión en los bornes de S: obtienes la autoinductancia de la bobina secundaria elegida.", "th": "Ángulo de la bobina S", "xr": "Extremo derecho de la barra", "ug": "Amplitud del generador", "m_fe": "ferrita", "m_lam": "alambres Fe", "m_sol": "Fe macizo", "m_al": "Al", "m_br": "latón"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){window.addEventListener('blur',()=>{hold=0;});for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){if(![f.a,f.b,x0,x1].every(Number.isFinite))return;cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// two coaxial multilayer coils on a bench; Neumann (elliptic integrals / numeric for a tilted coil), rod core with demagnetization and eddy currents
+const MU0=4e-7*Math.PI,RS=10,RG=50,AR=0.008,LR=0.15,ND=0.021,Z0=20,GA=1+0.02*gauss(),NX=700+Math.floor(Math.random()*301);
+const rr=r=>r*(1+0.02*gauss());
+const CO={P:{N:400,a:0.011,b:0.024,l:0.03,R:rr(3.1)},S1:{N:300,a:0.011,b:0.020,l:0.03,R:rr(1.6)},S2:{N:600,a:0.011,b:0.020,l:0.03,R:rr(6.4)},S3:{N:1200,a:0.011,b:0.020,l:0.03,R:rr(25.3)},X:{N:NX,a:0.011,b:0.020,l:0.03,R:10+10*Math.random()}};
+const MAT={no:null,fe:{mu:2000*(1+0.05*gauss()),s:0,p:1},lam:{mu:600*(1+0.05*gauss()),s:1.0e7,p:0.78,r:0.25e-3},sol:{mu:600*(1+0.05*gauss()),s:1.0e7,p:1,r:AR},al:{mu:1,s:3.5e7,p:1,r:AR},br:{mu:1,s:1.5e7,p:1,r:AR}};
+// complex numbers as [re,im]
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const q=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/q,(a[1]*b[0]-a[0]*b[1])/q];},ca=(a,b)=>[a[0]+b[0],a[1]+b[1]],cs=(a,k)=>[a[0]*k,a[1]*k],cab=a=>Math.hypot(a[0],a[1]);
+// flux-averaging factor of a conducting cylinder in an axial AC field: <H>/H_surface = 2 I1(z)/(z I0(z)), z = r·sqrt(iωμσ)
+function fcyl(r,mu,s,w){if(!s)return[1,0];const x=r*Math.sqrt(w*MU0*mu*s/2),z=[x,x];
+  if(x<20){const z4=cs(cm(z,z),0.25);let t0=[1,0],t1=[1,0],I0=[1,0],I1=[1,0];for(let k=1;k<400;k++){t0=cs(cm(t0,z4),1/(k*k));t1=cs(cm(t1,z4),1/(k*(k+1)));I0=ca(I0,t0);I1=ca(I1,t1);if(cab(t0)<1e-17*cab(I0))break;}return cd(I1,I0);}
+  const q=ca([1,0],ca(cs(cd([1,0],z),-0.5),cs(cd([1,0],cm(z,z)),-0.125)));return cd(cs(q,2),z);}
+function chiEff(m,w){const M=MAT[m];if(!M)return[0,0];const f=fcyl(M.r||AR,M.mu,M.s,w);return cs(ca(cs(f,M.mu),[-1,0]),M.p);}
+function KE(m){let a=1,b=Math.sqrt(1-m),sum=m/2,p=0.5;for(let i=0;i<40&&Math.abs(a-b)>1e-15;i++){const an=(a+b)/2,bn=Math.sqrt(a*b),cn=(a-b)/2;p*=2;sum+=p*cn*cn;a=an;b=bn;}const K=Math.PI/(2*a);return[K,K*(1-sum)];}
+function mloop(a,b,z){const m=4*a*b/((a+b)**2+z*z),k=Math.sqrt(m),[K,E]=KE(m);return MU0*Math.sqrt(a*b)*((2/k-k)*K-2/k*E);}
+function fil(c,n){const F=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)F.push([c.a+(i+0.5)*(c.b-c.a)/n,((j+0.5)/n-0.5)*c.l,c.N/(n*n)]);return F;}
+const lw=c=>{const r=(c.a+c.b)/2;return 31.6e-6*c.N*c.N*r*r/(6*r+9*c.l+10*(c.b-c.a));};
+function mco(A,B,d){let M=0;for(const[ra,za,na]of fil(A,4))for(const[rb,zb,nb]of fil(B,4))M+=na*nb*mloop(ra,rb,d+zb-za);return M;}
+function mtilt(A,B,d,th){const n=48,c=Math.cos(th),s=Math.sin(th),cp=[],sp=[];for(let i=0;i<n;i++){cp.push(Math.cos(TAU*i/n));sp.push(Math.sin(TAU*i/n));}let M=0;
+  for(const[ra,za,na]of fil(A,3))for(const[rb,zb,nb]of fil(B,3)){let sum=0;for(let i=0;i<n;i++){const x1=ra*cp[i],y1=ra*sp[i];for(let j=0;j<n;j++){const xl=rb*cp[j],x2=xl*c+zb*s,y2=rb*sp[j],z2=-xl*s+zb*c+d;sum+=(sp[i]*sp[j]*c+cp[i]*cp[j])/Math.hypot(x1-x2,y1-y2,za-z2);}}M+=na*nb*sum*ra*rb*(TAU/n)**2;}
+  return MU0/(4*Math.PI)*M;}
+// on-axis field of a coil per ampere; the rod responds through ∫ p(z)·h(z) dz (parabolic magnetization profile for ferromagnets, local response otherwise)
+function hax(c,zc,z){let h=0;for(const[r,zf,n]of fil(c,4)){const u=z-zc-zf;h+=n*r*r/(2*Math.pow(r*r+u*u,1.5));}return h;}
+function rodc(S,d,zL,zR,mag){const n=240,dz=(zR-zL)/n;let gP=0,gS=0,pp=0,ps=0,ss=0,ip=0;for(let i=0;i<=n;i++){const z=zL+i*dz,w=(i===0||i===n?1:i%2?4:2)*dz/3,u=(z-(zL+zR)/2)/(LR/2),pr=1-u*u,hP=hax(CO.P,0,z),hS=hax(S,d,z);
+  gP+=w*pr*hP;gS+=w*pr*hS;ip+=w*pr;pp+=w*hP*hP;ps+=w*hP*hS;ss+=w*hS*hS;}return mag?{PP:gP*gP/ip,PS:gP*gS/ip,SS:gS*gS/ip}:{PP:pp,PS:ps,SS:ss};}
+const cache={};
+function mair(sk,d,th){const k=sk+'|'+d.toFixed(4)+'|'+th;if(!(k in cache))cache[k]=th?mtilt(CO.P,CO[sk],d,th*Math.PI/180)*mco(CO.P,CO[sk],d)/mtilt(CO.P,CO[sk],d,0):mco(CO.P,CO[sk],d);return cache[k];}
+const st=()=>({sk:$('sc').value,cn:$('cn').value,f:fq(),U:+$('ug').value*GA,d:+$('dd').value/100,th:$('co').value==='no'?+$('th').value:0,co:$('co').value,xr:+$('xr').value/100});
+const fq=()=>{const f=Math.pow(10,+$('fr').value),e=Math.pow(10,Math.floor(Math.log10(f))-2);return Math.round(f/e)*e;};
+// full electrical solution: complex M, L_P, L_S, I and the two scope signals
+function sol(c){const w=TAU*c.f,S=CO[c.sk],chi=chiEff(c.co,w),mag=MAT[c.co]&&MAT[c.co].mu>1,K=cs(mag?cd(chi,ca([1,0],cs(chi,ND))):chi,MU0*Math.PI*AR*AR),g=MAT[c.co]?rodc(S,c.d,c.xr-LR,c.xr,mag):{PP:0,PS:0,SS:0};
+  const LP=ca([lw(CO.P),0],cs(K,g.PP)),LS=ca([lw(S),0],cs(K,g.SS)),M=ca([mair(c.sk,c.d,c.th),0],c.th?[0,0]:cs(K,g.PS));
+  const drP=c.cn[0]==='P',RD=drP?CO.P.R:S.R,LD=drP?LP:LS,Zc=ca([RG+RS+RD,0],cm([0,w],LD)),I=cd([c.U,0],Zc),u1=cs(I,RS);
+  let u2;if(c.cn==='PS'||c.cn==='SP')u2=cm(cm([0,-w],M),I);else u2=cm(ca([RD,0],cm([0,w],LD)),I);
+  return{w,M,LP,LS,I,u1,u2,K,g};}
+let R=null,rows=[],cur=[2.5,-2.5],drag=-1,t0=performance.now();
+const VD=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5],TB=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2];
+const fU=u=>Math.abs(u)<1?dec(u*1000,1)+' mV':dec(u,3)+' V',fT=t=>t<1e-3?dec(t*1e6,0)+' µs':dec(t*1000,0)+' ms',fF=f=>f<1000?sig(f,3)+' Hz':sig(f/1000,3)+' kHz';
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=st(),Hb=H*0.66,s=W*0.94/60,X=z=>W*0.03+(z+14)*s,ay=Hb*0.56,Y=r=>ay-r*s;cx.clearRect(0,0,W,H);
+  // bench and ruler (ruler reading = 20 cm + z)
+  cx.fillStyle='#4a2540';cx.fillRect(X(-14),ay+4.2*s,60*s,1.6*s);cx.strokeStyle='#2a0920';cx.fillStyle='#e8dfe6';cx.fillRect(X(-14),ay+5.8*s,60*s,1.3*s);cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='center';
+  for(let z=-14;z<=46;z++){const big=(z+Z0)%10===0,mid=(z+Z0)%5===0;cx.beginPath();cx.moveTo(X(z),ay+5.8*s);cx.lineTo(X(z),ay+5.8*s+(big?0.9:mid?0.6:0.35)*s);cx.stroke();if(big&&z>-14)cx.fillText(String(z+Z0),X(z),ay+7*s-1);}
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(-14),ay);cx.lineTo(X(46),ay);cx.stroke();cx.setLineDash([]);
+  // rod
+  if(c.co!=='no'){const col={fe:'#3d3a40',lam:'#8c8f99',sol:'#a7abb3',al:'#d9dde2',br:'#d6b25c'}[c.co];cx.fillStyle=col;cx.fillRect(X(c.xr*100-15),Y(0.8),15*s,1.6*s);if(c.co==='lam'){cx.strokeStyle='rgba(40,40,50,.5)';for(let k=-3;k<=3;k++){cx.beginPath();cx.moveTo(X(c.xr*100-15),ay+k*0.2*s);cx.lineTo(X(c.xr*100),ay+k*0.2*s);cx.stroke();}}}
+  // coils (top view: winding blocks above and below the axis)
+  const blk=(co,zc,th,lb)=>{const q=th*Math.PI/180,cc=Math.cos(q),ss=Math.sin(q),P=(zl,xl)=>[X(zc+(zl*cc+xl*ss)*100),ay-(-zl*ss+xl*cc)*100*s];cx.fillStyle='#c8794a';cx.strokeStyle='#6a3a20';
+    for(const sg of[1,-1]){const pts=[P(-co.l/2,sg*co.a),P(co.l/2,sg*co.a),P(co.l/2,sg*co.b),P(-co.l/2,sg*co.b)];cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fill();cx.stroke();}
+    lab(cx,lb,X(zc),Y(3.4),'center','#f0cfe1');};
+  blk(CO.P,0,0,`P · ${CO.P.N}`);blk(CO[c.sk],c.d*100,c.th,c.sk==='X'?'S · ?':`S · ${CO[c.sk].N}`);
+  // carriage with index
+  cx.fillStyle='#7a2e62';cx.fillRect(X(c.d*100)-2.2*s,ay+3*s,4.4*s,1.2*s);cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(X(c.d*100),ay+5.8*s);cx.lineTo(X(c.d*100)-4,ay+4.3*s);cx.lineTo(X(c.d*100)+4,ay+4.3*s);cx.fill();
+  if(c.th){lab(cx,`θ = ${c.th}°`,X(c.d*100)+4*s,Y(-3.2),'left','#ffd166');}
+  // generator and leads
+  const drP=c.cn[0]==='P',gx=drP?0:c.d*100,mx=c.cn[1]==='P'?0:c.d*100;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(gx),Y(2.4));cx.lineTo(X(gx),52);cx.stroke();cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(X(mx)+3,Y(-2.4));cx.lineTo(X(mx)+3,ay+3*s);cx.stroke();
+  cx.fillStyle='#1c0a16';cx.fillRect(8,4,Math.min(W-16,260),24);cx.strokeStyle='#7a2e62';cx.strokeRect(8,4,Math.min(W-16,260),24);cx.font='14px monospace';cx.fillStyle='#7dffa0';cx.textAlign='left';cx.fillText(`GEN ~ ${fF(c.f)}   ${dec(+$('ug').value,1)} V`,16,21);
+  lab(cx,`${T.gen} → ${drP?'P':'S'} · R = ${dec(RS,0)} Ω → CH1 · CH2 ← ${c.cn[1]==='P'?'P':'S'}`,10,44,'left');
+  lab(cx,`R_P = ${dec(CO.P.R,2)} Ω   R_S = ${dec(CO[c.sk].R,2)} Ω`,W-8,W<520?59:44,'right','#f0cfe1');
+  // magnified scales: carriage index and rod end
+  strip(cx,W,Hb+18,H-Hb-58>30?32:28,Z0+c.d*100,46,0.1,1,T.car);
+  if(c.co!=='no')strip(cx,W,H-36,32,Z0+c.xr*100,46,0.1,1,T.rod);else lab(cx,T.norod,W/2,H-16,'center','#f0cfe1');}
+function scope(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=st(),r=R,v1=VD[+$('v1').value],v2=VD[+$('v2').value],tb=TB[+$('tb2').value],X=t=>t/(10*tb)*W,Yd=dv=>H/2-dv*H/8;
+  cx.fillStyle='#06140c';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(120,200,150,.22)';cx.lineWidth=1;for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*W/10,0);cx.lineTo(i*W/10,H);cx.stroke();}for(let j=0;j<=8;j++){cx.beginPath();cx.moveTo(0,j*H/8);cx.lineTo(W,j*H/8);cx.stroke();}
+  cx.strokeStyle='rgba(120,200,150,.5)';for(let i=0;i<=50;i++){cx.beginPath();cx.moveTo(i*W/50,H/2-3);cx.lineTo(i*W/50,H/2+3);cx.stroke();}for(let j=0;j<=40;j++){cx.beginPath();cx.moveTo(W/2-3,j*H/40);cx.lineTo(W/2+3,j*H/40);cx.stroke();}
+  const ph=-Math.atan2(r.u1[1],r.u1[0]);
+  for(const[u,vd,col]of[[r.u1,v1,'#ffd166'],[r.u2,v2,'#5ff5f0']]){cx.strokeStyle=col;cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<=600;i++){const t=i/600*10*tb,val=cab(u)*Math.cos(r.w*t+Math.atan2(u[1],u[0])+ph)+0.0003*gauss(),dv=Math.max(-4.3,Math.min(4.3,val/vd));i?cx.lineTo(X(t),Yd(dv)):cx.moveTo(X(t),Yd(dv));}cx.stroke();}cx.lineWidth=1;
+  const cc=$('cc').value==='1'?v1:v2;for(const[k,col]of[[0,'#ff8ccf'],[1,'#ff4fb0']]){cx.strokeStyle=col;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(0,Yd(cur[k]));cx.lineTo(W,Yd(cur[k]));cx.stroke();cx.setLineDash([]);}
+  lab(cx,`CH1 ${fU(v1)}/div`,8,H-8,'left','#ffd166');lab(cx,`CH2 ${fU(v2)}/div`,W*0.3,H-8,'left','#5ff5f0');lab(cx,`${fT(tb)}/div`,W-8,H-8,'right','#7dffb0');
+  $('ry').textContent=`CH${$('cc').value}: Y₁ = ${fU(cur[0]*cc)}, Y₂ = ${fU(cur[1]*cc)}, ΔY = ${fU(Math.abs(cur[0]-cur[1])*cc)}`;}
+const ypos=e=>{const b=$('c1').getBoundingClientRect();return Math.max(-4,Math.min(4,(b.height/2-(e.clientY-b.top))/(b.height/8)));};
+$('c1').onpointerdown=e=>{const y=ypos(e);drag=Math.abs(y-cur[0])<Math.abs(y-cur[1])?0:1;$('c1').setPointerCapture(e.pointerId);cur[drag]=y;scope();};
+$('c1').onpointermove=e=>{if(drag<0)return;cur[drag]=Math.round(ypos(e)*50)/50;scope();};$('c1').onpointerup=()=>{drag=-1;};
+const cfgs=r=>`${r.cn} · ${r.sk==='X'?'X':CO[r.sk].N} · ${dec(r.d*100,1)} cm${r.th?` · ${r.th}°`:''}${r.co!=='no'?` · ${T['m_'+r.co]} ${dec(r.xr*100+Z0,1)}`:''}`;
+const mrow=r=>r.u2/(TAU*r.f*r.u1/RS);
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="white-space:normal;text-align:left">${cfgs(r)}</td><td>${sig(r.f,4)}</td><td>${sig(r.u1,3)}</td><td>${sig(r.u2,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`R_P = ${dec(CO.P.R,3)} ohm, R_S(${$('sc').value}) = ${dec(CO[$('sc').value].R,3)} ohm\n`+rows.map((r,i)=>`${i+1}: ${r.cn} ${r.sk} d=${dec(r.d*100,2)} cm th=${r.th} core=${r.co} xr=${dec(r.xr*100,1)} f=${r.f} Hz U_R=${r.u1} V U2=${r.u2} V ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=st(),g=$('gr').value,cx=v.x;$('fitr').innerHTML='';
+  const same=(r,keys)=>keys.every(k=>Math.abs(r[k]-c[k])<1e-9||r[k]===c[k]);let Q=rows.filter(r=>r.ok&&(r.cn==='PS'||r.cn==='SP'));
+  if(g==='f'){Q=Q.filter(r=>same(r,['sk','d','th','co','xr']));const xs=Q.map(r=>r.f/1000),ys=Q.map(r=>r.u2/r.u1),{X,Y}=axes(v,0,Math.max(1,...xs)*1.1,0,Math.max(0.01,...ys)*1.15,'f (kHz)','U₂/U_R');dots(cx,X,Y,xs,ys);
+    if(Q.length>=2){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`${T.slope}: ${sig(f.b,4)} kHz⁻¹`;}else $('fitr').innerHTML=T.need_f;}
+  else if(g==='d'){Q=Q.filter(r=>same(r,['sk','th','co'])&&(r.co==='no'||Math.abs(r.xr-c.xr)<1e-9));const xs=Q.map(r=>Math.log(r.d*100)),ys=Q.map(r=>Math.log(mrow(r)*1e6));
+    if(Q.length<2){axes(v,1.5,4,-2,8,'ln(d/cm)','ln(M/µH)');$('fitr').innerHTML=T.need_d;return;}const{X,Y}=axes(v,Math.min(...xs)-0.1,Math.max(...xs)+0.1,Math.min(...ys)-0.3,Math.max(...ys)+0.3,'ln(d/cm)','ln(M/µH)');dots(cx,X,Y,xs,ys);
+    const far=Q.filter(r=>r.d>=0.15);if(new Set(far.map(r=>r.d)).size>=2){const f=linfit(far.map(r=>Math.log(r.d*100)),far.map(r=>Math.log(mrow(r)*1e6)));fitline(cx,X,Y,f,Math.log(15),Math.max(...xs));$('fitr').innerHTML=`d ≥ 15 cm: ${T.slope} = ${dec(f.b,2)}`;}else $('fitr').innerHTML=T.need_far;}
+  else if(g==='th'){Q=Q.filter(r=>same(r,['sk','d'])&&r.co==='no');const xs=Q.map(r=>Math.cos(r.th*Math.PI/180)),ys=Q.map(r=>mrow(r)*1e6*(r.th>90?-1:1)),{X,Y}=axes(v,0,1.05,0,Math.max(1,...ys)*1.15,'cos θ','M (µH)');dots(cx,X,Y,xs,ys);
+    if(new Set(xs).size>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,1);$('fitr').innerHTML=`M = ${sig(f.a,3)} µH + ${sig(f.b,4)} µH·cos θ`;}else $('fitr').innerHTML=T.need_th;}
+  else{Q=Q.filter(r=>same(r,['sk','d','co','f']));const xs=Q.map(r=>r.xr*100+Z0),ys=Q.map(r=>mrow(r)*1e3),{X,Y}=axes(v,Z0-8,Z0+45,0,Math.max(0.5,...ys)*1.15,T.xrod,'M (mH)');dots(cx,X,Y,xs,ys);
+    cx.fillStyle='rgba(200,121,74,.35)';cx.fillRect(X(Z0-1.5),v.H-30-6,X(Z0+1.5)-X(Z0-1.5),6);cx.fillRect(X(Z0+c.d*100-1.5),v.H-36,X(Z0+c.d*100+1.5)-X(Z0+c.d*100-1.5),6);if(Q.length<2)$('fitr').innerHTML=T.need_x;}}
+$('rec').onclick=()=>{const c=st(),f=num('vf'),u1=num('v1i'),u2=num('v2i'),dd=num('vd');if(![f,u1,u2,dd].every(isFinite)){$('msg').textContent=T.need;return;}
+  const p1=2*cab(R.u1),p2=2*cab(R.u2),bad=[];if(!near(f,c.f,0.005*c.f))bad.push('f');if(!near(u1,p1,0.03*p1+0.002))bad.push('U_R');if(!near(u2,p2,0.03*p2+0.002))bad.push('U₂');if(!near(dd,Z0+c.d*100,0.06))bad.push(T.rd);
+  rows.push(Object.assign({},c,{f,u1,u2,ok:!bad.length}));$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=st(),o=[],m=num('cm'),l=num('cl'),k=num('ck'),nx=num('cnx'),Mt=cab(R.M)*1e3,LP=R.LP[0]*1e3,LS=R.LS[0]*1e3;
+  if(isFinite(m)){if(c.cn==='PP'||c.cn==='SS')o.push(T.mneed);else{const ok=near(m,Mt,0.04*Mt);o.push(`<span ${okc(ok)}>M: ${ok?T.ok:T.badm}</span>`);}}
+  if(isFinite(l)){if(c.cn==='PS'||c.cn==='SP')o.push(T.lneed);else{const Lt=c.cn==='PP'?LP:LS,Rd=c.cn==='PP'?CO.P.R:CO[c.sk].R,Z=cab(cd(R.u2,R.I)),La=Math.sqrt(Math.max(0,Z*Z-Rd*Rd))/R.w*1e3,ok=near(l,Lt,0.05*Lt)||near(l,La,0.05*La);o.push(`<span ${okc(ok)}>L${c.cn==='PP'?'_P':'_S'}: ${ok?T.ok:T.badl}</span>`);}}
+  if(isFinite(k)){const kt=cab(R.M)/Math.sqrt(R.LP[0]*R.LS[0]),ok=near(k,kt,0.06*kt);o.push(`<span ${okc(ok)}>k: ${ok?T.ok:T.badk}</span>`);}
+  if(isFinite(nx)){const ok=near(nx,NX,0.03*NX);o.push(`<span ${okc(ok)}>N_X: ${ok?T.ok:T.badn}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function upd(){R=sol(st());scene();scope();}
+function info(){const co=$('co').value;$('thw').style.display=co==='no'?'':'none';$('xrw').style.display=co==='no'?'none':'';$('lth').innerHTML=`${T.th}: <b>${$('th').value}°</b>`;$('lxr').innerHTML=`${T.xr}: <b>${dec(+$('xr').value+Z0,1)} cm</b>`;$('lug').innerHTML=`${T.ug}: <b>${dec(+$('ug').value,1)} V</b>`;
+  $('hi').textContent=T['h_'+$('cn').value];upd();gplot();}
+['sc','cn','co','fr','ug','dd','th','xr','v1','v2','tb2','cc'].forEach(i=>{$(i).addEventListener('input',info);});$('gr').onchange=gplot;
+$('dm').onclick=()=>{$('dd').value=Math.max(5,+$('dd').value-0.1).toFixed(2);info();};$('dp').onclick=()=>{$('dd').value=Math.min(40,+$('dd').value+0.1).toFixed(2);info();};
+window.redraw=()=>{scene();scope();gplot();};
+window._demo=()=>{$('sc').value='S3';$('dd').value='8';$('fr').value=String(Math.log10(1000));$('v1').value='9';$('v2').value='4';$('tb2').value='4';cur=[2.9,-2.9];
+  for(const d of[5,6,7,8,10,12,15,20,25,30]){$('dd').value=d;const c=st(),r=sol(c);rows.push(Object.assign({},c,{u1:2*cab(r.u1),u2:2*cab(r.u2),ok:true}));}$('dd').value='8';$('gr').value='d';tbl();info();};
+window._t={sol,st,CO,NX,mco,mtilt,fcyl,chiEff,rodc,lw,mloop,rows:()=>rows,R:()=>R};
+info();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

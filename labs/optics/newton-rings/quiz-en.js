@@ -1,8 +1,8 @@
 // Quiz questions for the Newton's rings lab (English).
 const QUIZ=[
- {q:"In reflected light, the center of the pattern (where lens and plate touch) is…",o:["dark", "bright", "colored"],a:0,
+ {q:"In reflected light, the centre of the pattern (where lens and plate touch) is…",o:["dark", "bright", "coloured"],a:0,
   e:"The layer thickness is zero, but the reflection at the plate (denser medium) adds half a wavelength: the two waves are in antiphase."},
- {q:"Why is the slope of D<sub>k</sub>² versus k used instead of a single ring?",o:["a small gap at the center (dust) shifts the numbering, but not the slope", "the rings are slightly elliptical, and the slope averages their two diameters", "the microscope has a zero error that affects only the first ring"],a:0,
+ {q:"Why is the slope of D<sub>k</sub>² versus k used instead of a single ring?",o:["a small gap at the centre (dust) shifts the numbering, but not the slope", "the rings are slightly elliptical, and the slope averages their two diameters", "the microscope has a zero error that affects only the first ring"],a:0,
   e:"With a gap e₀, D<sub>k</sub>² = 4λR(k + k₀)/n; the constant k₀ only shifts the line, while its slope 4λR/n is unaffected."},
  {q:"Predict, then check: you put water between lens and plate. The rings…",o:["shrink: their diameters decrease by √1.333", "grow: their diameters increase by √1.333", "do not change: only their contrast decreases"],a:0,
   e:"D<sub>k</sub>² = 4kλR/n: the optical thickness of the layer is n times larger, so each ring appears at a smaller radius."},

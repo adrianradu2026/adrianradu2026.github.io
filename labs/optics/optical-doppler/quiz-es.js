@@ -9,7 +9,7 @@ const QUIZ=[
   e:"N = Δf·Δt = 2vΔt/λ crece con la velocidad v."},
  {q:"Predice y luego comprueba: para el mismo desplazamiento del espejo, el láser verde (532 nm) en lugar del He-Ne da…",o:["más máximos", "menos máximos", "el mismo número de máximos"],a:0,
   e:"N = 2Δs/λ: la longitud de onda más corta da más franjas para el mismo desplazamiento."},
- {make(){const a=2*KV*0.6/632.8e-9;return{q:`Mide en la aplicación: láser He-Ne, motor a 2,0 V. ¿Qué frecuencia de batido Δf = N/Δt obtienes?`,a,u:"Hz",tol:0.07,e:`El espejo se mueve a unos 0,95 µm/s, así que Δf = 2v/λ ≈ ${qf(a,3)} Hz (se acepta un 7%, porque la velocidad varía un poco de un registro a otro).`};}},
+ {make(){const a=2*KV*0.6/632.8e-9;return{q:"Para el láser He–Ne de 632,8 nm y un espejo que se desplaza a 0,95 µm/s, calcule la frecuencia de batido. Compárela con un registro a 2,0 V.",a,u:"Hz",tol:0.07,e:`El espejo se mueve a unos 0,95 µm/s, así que Δf = 2v/λ ≈ ${qf(a,3)} Hz.`};}},
  {q:`Mide en la aplicación: láser verde. ¿Qué longitud de onda λ = 2Δs/N obtienes de los pulsos y máximos contados?`,a:532,u:"nm",tol:0.02,e:`λ ≈ 532 nm (se acepta un 2%). Cuenta en el intervalo más largo posible.`},
  {make(){const Z=qr(20,80),N=qr(40,200),a=2*Z*0.537/N*1000;return{q:`Calcula: se contaron Z = ${Z} pulsos de la barrera (0,537 µm cada uno) y N = ${N} máximos del fotodiodo. ¿Cuál es la longitud de onda?`,a,u:"nm",tol:0.01,e:`Δs = Z × 0,537 µm, λ = 2Δs/N = ${qf(a,4)} nm.`};}},
  {make(){const v=qr(3,20)/10,l=[532,632.8][qr(0,1)],a=2*v*1e-6/(l*1e-9);return{q:`Calcula: el espejo se aleja a v = ${qf(v)} µm/s, longitud de onda del láser ${qf(l)} nm. ¿Cuál es el desplazamiento Doppler de la luz reflejada?`,a,u:"Hz",tol:0.01,e:`Δf = 2v/λ = ${qf(a,3)} Hz.`};}}

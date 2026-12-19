@@ -1,0 +1,11 @@
+// Întrebările quizului pentru lățimea benzii interzise (română).
+const QUIZ=[
+ {q:"De ce apare factorul 2 în exp(−E<sub>g</sub>/(2k<sub>B</sub>T)) pentru conducția intrinsecă?",o:["în proba intrinsecă n = p, deci concentrația purtătorilor este rădăcina pătrată a produsului np","electronul are doi spini","curentul trece de două ori prin probă"],a:0,e:"Produsul n·p ∝ exp[−E<sub>g</sub>/(k<sub>B</sub>T)], iar n = p, deci n ∝ exp[−E<sub>g</sub>/(2k<sub>B</sub>T)]."},
+ {q:"De ce se măsoară plăcuța cu ambele sensuri ale curentului?",o:["pentru a elimina tensiunea termoelectrică parazită","pentru a dubla rezistența","pentru a răci proba"],a:0,e:"Tensiunea parazită nu își schimbă semnul odată cu curentul, așa că dispare din semidiferență."},
+ {q:"Prezice, apoi verifică: la încălzirea de la 25 la 100 °C, rezistența plăcuței de germaniu intrinsec…",o:["scade de circa 20 de ori","scade cu circa 20 %","crește de circa 2 ori"],a:0,e:"exp[(E<sub>g</sub>/2k<sub>B</sub>)(1/298 − 1/373)] ≈ exp(3,05) ≈ 21."},
+ {q:"Prezice, apoi verifică: la același curent și aceeași temperatură, care diodă are tensiunea directă mai mare?",o:["cea de siliciu","cea de germaniu","sunt egale"],a:0,e:"Banda interzisă mai largă înseamnă curent de saturație mult mai mic și tensiune mai mare."},
+ {q:"Măsoară în aplicație: cât este coeficientul de temperatură al diodei de siliciu la 1 mA (valoare absolută, mV/K)? (aproximativ)",a:2.3,u:"mV/K",tol:0.12,e:"Panta dreptei U(T) este de circa −2,3 mV/K la 1 mA."},
+ {q:"Măsoară în aplicație: care este panta dreptei ln R în funcție de 1000/T pentru germaniul intrinsec (în K)? (aproximativ)",a:4.53,u:"",tol:0.08,e:"b = E<sub>g0</sub>/(2k<sub>B</sub>·1000) ≈ 0,78/(2·8,617·10⁻⁵·1000) ≈ 4,5."},
+ {make(){const b=qr(20,70)/10,E=2*8.617e-5*b*1000;return{q:`Calculează: panta dreptei ln R(1000/T) este ${qf(b,2)} (kelvini). Cât este E<sub>g</sub> (în eV)?`,a:E,u:"eV",tol:0.01,e:`E<sub>g</sub> = 2·k<sub>B</sub>·b·1000 = ${qf(E,3)} eV.`};}},
+ {make(){const U=qr(55,70)/100,k=-qr(18,24)/10,dT=qr(20,60),U2=U+k*dT/1000;return{q:`Calculează: o diodă are ${qf(U,2)} V la 25 °C și coeficientul ${qf(k,2)} mV/K. Ce tensiune are la ${25+dT} °C (în V)?`,a:U2,u:"V",tol:0.01,e:`U = ${qf(U,2)} + (${qf(k,2)}·10⁻³)·${dT} = ${qf(U2,3)} V.`};}}
+];

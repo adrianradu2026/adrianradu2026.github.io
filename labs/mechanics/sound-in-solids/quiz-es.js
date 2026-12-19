@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de la velocidad del sonido en sólidos (español).
+const QUIZ=[
+ {q:"¿Dónde se acumula el polvo en el tubo de Kundt?",o:["en los nodos de desplazamiento de la onda estacionaria en el aire","en los vientres de desplazamiento","uniformemente a lo largo del tubo"],a:0,e:"En los vientres el aire vibra con fuerza y expulsa el polvo, que se deposita donde el aire está quieto."},
+ {q:"¿Por qué el acero y el aluminio tienen velocidades del sonido casi iguales?",o:["la razón E/ρ es casi la misma","tienen la misma densidad","tienen el mismo módulo de elasticidad"],a:0,e:"v = √(E/ρ); el acero tiene E y ρ casi tres veces mayores."},
+ {q:"Predice y luego comprueba: sujetas la barra en L/4 y 3L/4 en lugar del centro. La distancia entre montoncitos…",o:["se reduce a la mitad","se duplica","no cambia"],a:0,e:"La frecuencia se duplica (segundo armónico), así que λ en el aire se reduce a la mitad."},
+ {q:"Predice y luego comprueba: usas la barra de 1500 mm en lugar de la de 1000 mm, sujeta en el centro. La distancia entre montoncitos…",o:["aumenta 1,5 veces","disminuye 1,5 veces","no cambia"],a:0,e:"f = v/(2L) disminuye, así que λ_aire = v_aire/f crece en proporción a L."},
+ {q:"Mide en la aplicación: ¿cuánto vale la razón entre la velocidad del sonido en el acero y en el cobre?",a:1.37,u:"",tol:0.05,e:"Aproximadamente 5150/3750 ≈ 1,37."},
+ {q:"Mide en la aplicación: ¿cuánto vale la razón entre las velocidades obtenidas para la misma barra con los dos métodos (Kundt entre tiempo de vuelo)?",a:1,u:"",tol:0.02,e:"Los métodos miden la misma velocidad: la razón es 1."},
+ {make(){const t=qr(18,26),L=qr(10,15)/10,d=qr(60,100),v=331.3*Math.sqrt(1+t/273.15)*L/(d/1000);return{q:`Calcula: a ${t} °C, la barra de ${qf(L)} m sujeta en el centro produce en el tubo de Kundt montoncitos separados ${d} mm. ¿Cuál es la velocidad del sonido en la barra?`,a:v,u:"m/s",tol:0.01,e:`v = v_aire·L/d, con v_aire = 331,3√(1 + t/273,15); v = ${qf(v,4)} m/s.`};}},
+ {make(){const rho=qr(26,90)*100,v=qr(34,55)*100,E=rho*v*v/1e9;return{q:`Calcula: un material de densidad ${rho} kg/m³ transmite el sonido a ${v} m/s. ¿Cuál es su módulo de Young?`,a:E,u:"GPa",tol:0.01,e:`E = ρv² = ${qf(E,3)} GPa.`};}}
+];

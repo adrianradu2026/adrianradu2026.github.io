@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezonanța electronică de spin (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: o probă de DPPH în bobina unui oscilator de radiofrecvență, între două bobine Helmholtz cu curent continuu și modulație de 50 Hz, urmărită pe osciloscop. Cauți rezonanța la mai multe frecvențe, măsori curentul de rezonanță și lățimea liniei și determini factorul g al electronului, componenta câmpului ambiant și o frecvență necunoscută.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/atomic/electron-spin-resonance/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/atomic/electron-spin-resonance/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/atomic/electron-spin-resonance/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/atomic/electron-spin-resonance/">
+<link rel="canonical" href="https://adrianradu.com/labs/atomic/electron-spin-resonance/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rezonanța electronică de spin (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: o probă de DPPH în bobina unui oscilator de radiofrecvență, între două bobine Helmholtz cu curent continuu și modulație de 50 Hz, urmărită pe osciloscop. Cauți rezonanța la mai multe frecvențe, măsori curentul de rezonanță și lățimea liniei și determini factorul g al electronului, componenta câmpului ambiant și o frecvență necunoscută.">
+<meta property="og:url" content="https://adrianradu.com/labs/atomic/electron-spin-resonance/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/atomic/electron-spin-resonance/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/10}#f1 canvas{touch-action:none;cursor:ew-resize}@media(max-width:600px){#f0{aspect-ratio:4/3.4}#f1{aspect-ratio:5/4}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#atomic">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Rezonanța electronică de spin</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un electron neîmperecheat este un mic magnet cu doar două orientări posibile într-un câmp magnetic. Diferența de energie dintre ele crește <span class="hl hw">proporțional cu câmpul</span>, iar un câmp de radiofrecvență cu <span class="hl hc">frecvența potrivită</span> răstoarnă spinii și cedează energie probei. Din perechea frecvență–câmp rezultă <span class="hl hb">factorul g</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="electron-spin-resonance-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="co">Bobina oscilatorului</label><select id="co"><option value="a">A: 30–50 MHz</option><option value="b" selected>B: 50–85 MHz</option><option value="c">C: 85–130 MHz</option><option value="x">modulul X (frecvență fixă)</option></select></div><div><label for="sa">Proba</label><select id="sa"><option value="d" selected>DPPH, pulbere</option><option value="r">DPPH recristalizat</option><option value="n">tub gol</option></select></div></div><div><label for="fr" id="lfr"></label><input id="fr" type="range" min="0" max="100" step="0.1" value="30"></div><div class="row"><div><label for="po">Sensul curentului</label><select id="po"><option value="1" selected>direct (+)</option><option value="-1">inversat (−)</option></select></div><div><label for="md">Osciloscopul</label><select id="md"><option value="xy" selected>X–Y (X: curentul de modulație)</option><option value="t">bază de timp</option></select></div></div><div><label for="ic" id="lic"></label><input id="ic" type="range" min="0" max="1.5" step="0.001" value="0.4"></div><div class="row"><button id="i2m">◀◀</button><button id="i1m">◀ 1 mA</button><button id="i1p">1 mA ▶</button><button id="i2p">▶▶</button></div><div><label for="im" id="lim"></label><input id="im" type="range" min="0" max="0.3" step="0.005" value="0.15"></div><div><label for="ph" id="lph"></label><input id="ph" type="range" min="-60" max="60" step="1" value="0"></div><div class="row"><div><label for="xs">Sensibilitatea X</label><select id="xs"><option value="0.01">0,01 V/div</option><option value="0.02">0,02 V/div</option><option value="0.05" selected>0,05 V/div</option><option value="0.1">0,1 V/div</option></select></div><div><label for="yg">Amplificarea Y</label><select id="yg"><option value="1" selected>×1</option><option value="2">×2</option><option value="3">×3</option></select></div></div><p class="er">Reglează curentul continuu până când groapa de absorbție ajunge în centrul ecranului; cu defazajul suprapui cele două treceri. Trage cele două cursoare galbene pe ecran pentru a măsura lățimi. Scrie frecvența și curentul citite pe aparate.</p><div class="row"><div><label for="vf">f (MHz)</label><input id="vf" type="number" step="0.01"></div><div><label for="vi">I (A)</label><input id="vi" type="number" step="0.001"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>bobina · proba</th><th>±</th><th>f (MHz)</th><th>I (A)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculează factorul g, lățimea liniei la jumătatea adâncimii (pentru proba aleasă), componenta câmpului ambiant de-a lungul axei bobinelor și frecvența modulului X.</p><div class="row"><div><label for="rg">g</label><input id="rg" type="number" step="0.001"></div><div><label for="rw">ΔB (mT)</label><input id="rw" type="number" step="0.01"></div></div><div class="row"><div><label for="rb">B∥ (µT)</label><input id="rb" type="number" step="1"></div><div><label for="rx">f<sub>X</sub> (MHz)</label><input id="rx" type="number" step="0.1"></div></div><div class="row"><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Proba, câteva zeci de miligrame de DPPH (difenil-picril-hidrazil, un radical organic stabil, cu un electron neîmperecheat pe moleculă), se află într-un tub subțire, introdus în bobina unui oscilator de radiofrecvență. Oscilatorul lucrează aproape de limita de întreținere a oscilațiilor, așa că orice absorbție de energie în probă îi micșorează vizibil amplitudinea; un detector transformă această scădere în semnalul trimis pe canalul Y al osciloscopului. Trei bobine interschimbabile acoperă 30–130 MHz, iar frecvența se citește pe un frecvențmetru numeric. Un al patrulea modul, X, are frecvența fixă și nu este legat la frecvențmetru.</p><p>Câmpul magnetic static este produs de două bobine Helmholtz (numărul de spire și raza medie sunt scrise pe desen; distanța dintre bobine este egală cu raza). Ele sunt parcurse de un curent continuu reglabil, citit pe un ampermetru numeric, peste care se suprapune un curent alternativ de 50 Hz cu amplitudine reglabilă. Un rezistor de 1 Ω înseriat cu bobinele dă tensiunea pentru canalul X al osciloscopului, printr-un circuit de defazare reglabil. Un comutator inversează sensul curentului prin bobine.</p><p>Ce simulează aplicația: linia de absorbție a probei (formă lorentziană), baleiajul câmpului cu 50 Hz, zgomotul detectorului, deriva lentă a oscilatorului, defazajul dintre curentul din bobine și tensiunea adusă pe canalul X, precum și componenta câmpului magnetic ambiant de-a lungul axei bobinelor, care se adună sau se scade după sensul curentului. Raza bobinelor, lățimile liniilor, câmpul ambiant, defazajul inițial și frecvența modulului X diferă de la un student la altul. Aplicația nu îți arată când ești la rezonanță: decizi privind ecranul.</p></details>
+<details><summary>Teoria</summary><p>Momentul magnetic asociat spinului electronului are, pe direcția unui câmp magnetic B, doar două valori, ±g·μ<sub>B</sub>/2, unde μ<sub>B</sub> = eħ/(2mₑ) = 9,274·10⁻²⁴ J/T este magnetonul Bohr, iar g este factorul giromagnetic (g = 2,0023 pentru electronul liber). Cele două stări au energiile ∓g·μ<sub>B</sub>·B/2, deci sunt despărțite de ΔE = g·μ<sub>B</sub>·B. La echilibru termic starea de jos este puțin mai populată; un câmp magnetic oscilant, perpendicular pe B, cu frecvența f pentru care h·f = g·μ<sub>B</sub>·B, produce tranziții între stări, iar proba absoarbe energie. Pentru g = 2 condiția înseamnă circa 28 MHz pentru fiecare militesla.</p><p>Clasic, momentul magnetic execută o mișcare de precesie în jurul câmpului cu frecvența Larmor, iar rezonanța apare când câmpul de radiofrecvență se rotește odată cu el. În DPPH electronul neîmperecheat este delocalizat pe molecula organică, momentul orbital este aproape complet „înghețat”, iar g = 2,0036, foarte aproape de valoarea electronului liber. În ionii metalelor de tranziție, cuplajul spin–orbită deplasează g mult mai tare; de aceea g este o amprentă a vecinătății electronului.</p><p>Linia nu este infinit de îngustă: fiecare spin simte, pe lângă câmpul aplicat, câmpurile vecinilor, iar schimbul rapid al electronilor între molecule mediază în parte aceste câmpuri (îngustare prin schimb). Lățimea la jumătatea înălțimii, ΔB, este legată de timpul de relaxare al spinilor: T₂ ≈ 2ħ/(g·μ<sub>B</sub>·ΔB) pentru o linie lorentziană. Câmpul pe axa unei perechi Helmholtz, în centru, este B = (4/5)<sup>3/2</sup>·μ₀·N·I/R ≈ 0,7155·μ₀·N·I/R.</p></details>
+<details><summary>Modul de lucru</summary><p>Alege bobina B și proba de DPPH. Cu modulația la circa 0,15 A și osciloscopul în X–Y, mărește curentul continuu până apare groapa de absorbție. De regulă vezi două gropi, una pentru creșterea și una pentru scăderea câmpului: reglează defazajul până se suprapun. Adu apoi groapa exact în centrul ecranului, micșorând modulația și mărind sensibilitatea X pentru un reglaj fin. Citește frecvența și curentul și înregistrează-le. Pentru a verifica centrarea, fixează amplitudinea modulației la 0,10 A și selectează modul cu bază de timp. La rezonanță, intervalul dintre două minime de absorbție succesive este de 10 ms. La modulație nulă, câmpul rămâne constant și minimele periodice dispar.</p><p>Repetă pentru cel puțin trei frecvențe pe fiecare bobină, apoi inversează sensul curentului și reia măsurătorile la aceleași frecvențe. Pentru lățimea liniei, alege o sensibilitate X la care groapa ocupă câteva diviziuni, potrivește amplificarea Y astfel încât adâncimea să fie un număr întreg de diviziuni și pune cursoarele la jumătatea adâncimii. Compară cele două probe de DPPH. La sfârșit, montează modulul X și găsește curentul lui de rezonanță pentru ambele sensuri.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Calculează constanta bobinelor k = 0,7155·μ₀·N/R (în T/A). Graficul f(I) este o dreaptă pentru fiecare sens al curentului; panta ei, b, dă g = h·b/(μ<sub>B</sub>·k). Cele două drepte sunt paralele, dar decalate: câmpul ambiant are o componentă B∥ pe axa bobinelor, care se adună la câmpul bobinelor pentru un sens și se scade pentru celălalt. La aceeași frecvență, B∥ = k·|I₊ − I₋|/2, iar media curenților elimină efectul.</p><p>Lățimea liniei: ΔI = Δx·S<sub>X</sub>/(1 Ω), cu Δx distanța dintre cursoare în diviziuni și S<sub>X</sub> sensibilitatea în V/div; apoi ΔB = k·ΔI. Frecvența modulului X rezultă din media curenților lui de rezonanță și din dreapta de etalonare. Estimează incertitudinea lui g din incertitudinea pantei și din cea a razei bobinelor.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Valoarea acceptată pentru DPPH este g = 2,0036, iar lățimea liniei pulberii policristaline este de 0,15–0,8 mT, în funcție de solventul din care a fost cristalizată substanța. Cu acest montaj g se obține cu o precizie de circa 1 %, limitată de cunoașterea geometriei bobinelor: nu poți deosebi DPPH de electronul liber, dar poți vedea limpede că momentul magnetic al electronului este de două ori mai mare decât ar da un moment cinetic orbital ħ/2. Componenta câmpului ambiant găsită trebuie să fie de ordinul zecilor de microtesla, cât câmpul magnetic terestru.</p><p>Rezonanța electronică de spin se folosește la identificarea radicalilor liberi în chimie și biologie, la datarea smalțului dentar și a sedimentelor, la dozimetria radiațiilor (alanina iradiată) și la studiul defectelor din semiconductori. Același principiu, aplicat nucleelor, cu frecvențe de o mie de ori mai mici în același câmp, stă la baza rezonanței magnetice nucleare și a imagisticii medicale. În sens invers, o probă cu g cunoscut este un magnetometru: exact așa ai măsurat câmpul ambiant.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: rezonanța electronică de spin", "osc": "oscilator RF", "cnt": "Frecvențmetru", "amm": "Curentul prin bobine", "s_d": "DPPH", "s_r": "DPPH recr.", "s_n": "gol", "ic": "Curentul continuu I₀", "im": "Amplitudinea modulației", "ph": "Defazajul canalului X", "fr": "Acordul frecvenței", "frx": "Acordul frecvenței (modulul X: fix, fără frecvențmetru)", "need": "Scrie frecvența și curentul afișate.", "badr": "Valorile scrise nu corespund aparatelor.", "needp": "Înregistrează cel puțin două rezonanțe cu același sens al curentului.", "ok": "rezultat corect ✓", "badg": "g = h·f/(μ_B·B), cu B = 0,7155·μ₀·N·I/R; folosește panta dreptei f(I) și media celor două sensuri ale curentului.", "badw": "Măsoară cu cursoarele lățimea gropii la jumătatea adâncimii, în diviziuni; ΔI = Δx · (V/div) / 1 Ω, ΔB = 0,7155·μ₀·N·ΔI/R.", "badb": "La aceeași frecvență, curenții de rezonanță pentru cele două sensuri diferă cu 2·B∥/k, unde k este câmpul bobinelor pe amper.", "badx": "Găsește curentul de rezonanță al modulului X (media celor două sensuri) și folosește dreapta f(I) obținută cu bobinele A–C.", "nos": "Fără probă nu există linie de rezonanță.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// ESR of DPPH in a marginal oscillator: B = kc·(I0 + Im·sin ωt) along the coil axis plus the axial component of the ambient field
+const NC=320,RC=Math.round((66+4*Math.random())*2)/2,kc=Math.pow(0.8,1.5)*4e-7*Math.PI*NC/(RC/1000)*1e3;   // mT/A
+const GD=2.0036,GAM=GD*13.99625;                       // MHz per mT
+const Bax=(Math.random()<0.5?-1:1)*(0.02+0.02*Math.random());   // mT
+const SM={d:{w:0.27*(1+0.06*gauss()),a:1},r:{w:0.47*(1+0.06*gauss()),a:0.6},n:{w:1,a:0}};
+const RG={a:[30,50],b:[50,85],c:[85,130]},fX=45+60*Math.random(),PH0=(Math.random()<0.5?-1:1)*(15+25*Math.random());
+let rows=[],drift=0,dispI=0,last=performance.now(),acc=0,cur=[-1.5,1.5],dragc=-1,ph=0;
+const cfg=()=>({co:$('co').value,sa:$('sa').value,po:+$('po').value,I0:+$('ic').value,Im:+$('im').value,phs:+$('ph').value,xs:+$('xs').value,yg:+$('yg').value,md:$('md').value});
+const freq=c=>c.co==='x'?fX:RG[c.co][0]+(RG[c.co][1]-RG[c.co][0])*(+$('fr').value)/100+drift;
+const ires=(c,f)=>((f||freq(c))/GAM-c.po*Bax)/kc;                 // resonance current for the chosen polarity
+function ysig(c,f,i){const s=SM[c.sa],B=Math.abs(c.po*kc*i+Bax),Br=f/GAM,u=(B-Br)/(s.w/2);return -2*s.a*c.yg*Math.sqrt(f/60)/(1+u*u)+0.05*c.yg*gauss();}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),nar=W<520,f=freq(c);cx.clearRect(0,0,W,H);
+  const sw=nar?W:W*0.56,sh=nar?H*0.58:H,mx=sw/2,my=sh/2,R=Math.min(sh*0.36,sw*0.2),d=R*0.5;
+  // Helmholtz pair seen from the side, sample tube with RF coil between them
+  for(const s of[-1,1]){cx.fillStyle='#b8733a';cx.fillRect(mx+s*d-7,my-R,14,2*R);cx.strokeStyle='#5a3515';cx.strokeRect(mx+s*d-7,my-R,14,2*R);}
+  cx.strokeStyle='rgba(255,209,102,.55)';cx.lineWidth=1;for(let k=-2;k<=2;k++){cx.beginPath();cx.moveTo(mx-d*2.6,my+k*R*0.25);cx.lineTo(mx+d*2.6,my+k*R*0.25);cx.stroke();const ax=mx+c.po*d*2.2,ay=my+k*R*0.25;cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax-c.po*7,ay-4);cx.lineTo(ax-c.po*7,ay+4);cx.closePath();cx.fillStyle='rgba(255,209,102,.7)';cx.fill();}
+  cx.fillStyle='#d8dde6';cx.fillRect(mx-3,my-R*1.25,6,R*1.3);cx.fillStyle=c.sa==='n'?'#d8dde6':'#3c1e5a';cx.fillRect(mx-3,my-8,6,14);
+  cx.strokeStyle='#ff8ccf';cx.lineWidth=1.5;for(let k=-2;k<=2;k++){cx.beginPath();cx.ellipse(mx,my+k*3.5,8,2.5,0,0,TAU);cx.stroke();}
+  cx.lineWidth=1;cx.strokeStyle='#ff8ccf';cx.beginPath();cx.moveTo(mx,my+10);cx.lineTo(mx,my+R*1.18);cx.stroke();
+  cx.fillStyle='#1c0a16';cx.strokeStyle='#7a2e62';cx.fillRect(mx-46,my+R*1.18,92,20);cx.strokeRect(mx-46,my+R*1.18,92,20);lab(cx,T.osc,mx,my+R*1.18+14,'center','#f0cfe1');
+  lab(cx,`N = ${NC}`,mx-d-12,my-R-8,'right','#f0cfe1');lab(cx,`R = ${dec(RC,1)} mm`,mx+d+12,my-R-8,'left','#f0cfe1');lab(cx,'B',mx+c.po*d*2.2,my-R*0.62,'center','#ffd166');
+  // instrument displays
+  const dx=nar?10:sw+6,dw=nar?W-20:W-sw-16,dy=nar?sh+4:H*0.12,dh=nar?(H-sh-12)/2:H*0.3;
+  const box=(y,l,t)=>{cx.fillStyle='#1c0a16';cx.fillRect(dx,y,dw,dh);cx.strokeStyle='#7a2e62';cx.strokeRect(dx,y,dw,dh);lab(cx,l,dx+8,y+15,'left','#f0cfe1');cx.font='600 '+Math.min(24,dh*0.42)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(t,dx+dw-10,y+dh-9);};
+  box(dy,T.cnt,c.co==='x'?'– – –  MHz':dec(f,2)+' MHz');box(dy+dh+(nar?4:H*0.1),T.amm+(c.po>0?'  (+)':'  (−)'),dec(dispI,3)+' A');}
+function scope(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg(),f=freq(c),m=8,gw=W-2*m,gh=H-2*m-18,X=q=>m+(q+5)/10*gw,Y=q=>m+18+(4-q)/8*gh;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#06140c';cx.fillRect(m,m+18,gw,gh);cx.strokeStyle='rgba(125,255,160,.22)';cx.lineWidth=1;for(let k=-5;k<=5;k++){cx.beginPath();cx.moveTo(X(k),Y(4));cx.lineTo(X(k),Y(-4));cx.stroke();}for(let k=-4;k<=4;k++){cx.beginPath();cx.moveTo(X(-5),Y(k));cx.lineTo(X(5),Y(k));cx.stroke();}
+  cx.strokeStyle='rgba(125,255,160,.5)';cx.beginPath();cx.moveTo(X(0),Y(4));cx.lineTo(X(0),Y(-4));cx.moveTo(X(-5),Y(0));cx.lineTo(X(5),Y(0));cx.stroke();
+  cx.save();cx.beginPath();cx.rect(m,m+18,gw,gh);cx.clip();const n=700,pe=rad(PH0+c.phs);
+  if(c.md==='t'){cx.strokeStyle='rgba(158,197,232,.6)';cx.beginPath();for(let k=0;k<=n;k++){const t=k/n*2*TAU,x=X(-5+10*k/n),y=Y(-3+0.8*Math.sin(t+ph));k?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();}
+  cx.strokeStyle='#7dffa0';cx.lineWidth=1.4;cx.beginPath();
+  for(let k=0;k<=n;k++){const t=k/n*2*TAU+ph,i=c.I0+c.Im*Math.sin(t),yy=2.5+ysig(c,f,i);let x;if(c.md==='t')x=X(-5+10*k/n);else x=X(c.Im*Math.sin(t+pe)/c.xs);const y=Y(Math.max(-4.2,yy));k?cx.lineTo(x,y):cx.moveTo(x,y);}
+  cx.stroke();cx.lineWidth=1;cx.setLineDash([5,4]);cx.strokeStyle='#ffd166';for(const q of cur){cx.beginPath();cx.moveTo(X(q),Y(4));cx.lineTo(X(q),Y(-4));cx.stroke();}cx.setLineDash([]);cx.restore();
+  cx.font=F12;cx.fillStyle='#7dffa0';cx.textAlign='left';cx.fillText(c.md==='t'?'4 ms/div':`X: ${dec(c.xs,2)} V/div (1 Ω)`,m+2,m+12);cx.textAlign='right';cx.fillStyle='#ffd166';const dq=Math.abs(cur[1]-cur[0]);cx.fillText(c.md==='t'?`Δt = ${dec(dq*4,2)} ms`:`ΔX = ${dec(dq,2)} div`,W-m-2,m+12);v._g={m,gw};}
+const cpos=e=>{const v=CV.c1,b=$('c1').getBoundingClientRect(),g=v._g||{m:8,gw:v.W-16};return Math.max(-5,Math.min(5,(e.clientX-b.left-g.m)/g.gw*10-5));};
+$('c1').onpointerdown=e=>{const q=cpos(e);dragc=Math.abs(q-cur[0])<Math.abs(q-cur[1])?0:1;cur[dragc]=q;try{$('c1').setPointerCapture(e.pointerId);}catch(_){}};
+$('c1').onpointermove=e=>{if(dragc>=0)cur[dragc]=cpos(e);};$('c1').onpointerup=$('c1').onpointercancel=()=>{dragc=-1;};
+const cname=r=>r.co==='x'?'X':r.co.toUpperCase();
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${cname(r)} · ${T['s_'+r.sa]}</td><td>${r.po>0?'+':'−'}</td><td>${r.co==='x'?'—':dec(r.f,2)}</td><td>${dec(r.I,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: coil ${cname(r)} sample ${r.sa} pol ${r.po>0?'+':'-'} f=${r.co==='x'?'?':r.f} MHz I=${r.I} A ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok&&r.co!=='x'),{X,Y}=axes(v,0,1.3,0,140,'I (A)','f (MHz)'),o=[];
+  for(const[p,col,sg]of[[1,'#ff4fb0','+'],[-1,'#9ec5e8','−']]){const S=Q.filter(r=>r.po===p),xs=S.map(r=>r.I),ys=S.map(r=>r.f);dots(cx,X,Y,xs,ys,col);if(S.length>=2&&Math.max(...xs)-Math.min(...xs)>0.05){const g=linfit(xs,ys);fitline(cx,X,Y,g,0,1.3,col);o.push(`(${sg}) f = ${dec(g.a,2)} + ${dec(g.b,2)}·I`);}}
+  $('fitr').innerHTML=o.length?o.join('<br>')+' (MHz, A)':T.needp;}
+$('rec').onclick=()=>{const c=cfg(),f=num('vf'),i=num('vi');if(!isFinite(i)||(c.co!=='x'&&!isFinite(f))){$('msg').textContent=T.need;return;}if(c.sa==='n'){$('msg').textContent=T.nos;return;}const centred=near(c.I0,ires(c),Math.max(0.003,SM[c.sa].w/(8*kc)));const ok=centred&&near(i,dispI,0.0025)&&(c.co==='x'||near(f,freq(c),0.035));rows.push({co:c.co,sa:c.sa,po:c.po,f:c.co==='x'?NaN:f,I:i,ok});$('msg').textContent=ok?'':centred?T.badr:"Centrează minimul de absorbție înainte de înregistrare.";tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),o=[],g=num('rg'),w=num('rw'),b=num('rb'),fx=num('rx');
+  if(isFinite(g)){const ok=near(g,GD,0.015*GD);o.push(`<span ${okc(ok)}>g: ${ok?T.ok:T.badg}</span>`);}
+  if(isFinite(w)){if(c.sa==='n')o.push(T.nos);else{const ok=near(w,SM[c.sa].w,0.15*SM[c.sa].w);o.push(`<span ${okc(ok)}>ΔB: ${ok?T.ok:T.badw}</span>`);}}
+  if(isFinite(b)){const ok=near(Math.abs(b),Math.abs(Bax)*1000,6);o.push(`<span ${okc(ok)}>B∥: ${ok?T.ok:T.badb}</span>`);}
+  if(isFinite(fx)){const ok=near(fx,fX,0.015*fX);o.push(`<span ${okc(ok)}>f_X: ${ok?T.ok:T.badx}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('lic').innerHTML=`${T.ic}: <b>${dec(c.I0,3)} A</b>`;$('lim').innerHTML=`${T.im}: <b>${dec(c.Im,3)} A</b>`;$('lph').innerHTML=`${T.ph}: <b>${c.phs}°</b>`;$('lfr').innerHTML=c.co==='x'?T.frx:T.fr;$('fr').disabled=c.co==='x';$('vf').disabled=c.co==='x';}
+['co','sa','po','ic','im','ph','xs','yg','md','fr'].forEach(i=>$(i).addEventListener('input',info));
+const bump=d=>{const e=$('ic');e.value=Math.max(0,Math.min(1.5,+e.value+d)).toFixed(3);info();};
+$('i1m').onclick=()=>bump(-0.001);$('i1p').onclick=()=>bump(0.001);$('i2m').onclick=()=>bump(-0.01);$('i2p').onclick=()=>bump(0.01);
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;acc+=dt;ph+=dt*2.1;if(acc>0.35){acc=0;drift=Math.max(-0.03,Math.min(0.03,drift+0.004*gauss()));dispI=Math.max(0,+$('ic').value+0.0006*gauss());setup();}scope();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();scope();gplot();};
+window._demo=()=>{$('co').value='b';$('fr').value='30';$('im').value='0.12';$('ph').value=String(Math.round(-PH0));info();const c=cfg();$('ic').value=ires(c).toFixed(3);cur=[-SM.d.w/kc/c.xs/2,SM.d.w/kc/c.xs/2];for(const co of['a','b','c'])for(const fr of[15,50,85])for(const po of[1,-1]){const f=RG[co][0]+(RG[co][1]-RG[co][0])*fr/100;rows.push({co,sa:'d',po,f,I:(f/GAM-po*Bax)/kc,ok:true});}info();tbl();dispI=+$('ic').value;setup();};
+window._t={kc,GAM,Bax,SM,fX,PH0,RC,ires,cfg,freq,rows:()=>rows};
+info();dispI=+$('ic').value;requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if(location.protocol==='file:'){
+  const link=document.querySelector('a.fd');
+  link.target='_blank';
+  link.rel='noopener';
+  const hint="Dacă se deschide PDF-ul, folosește butonul de descărcare al vizualizatorului.";
+  link.title+=' — '+hint;
+  link.setAttribute('aria-label',link.getAttribute('aria-label')+' — '+hint);
+}
+</script>
+</body></html>

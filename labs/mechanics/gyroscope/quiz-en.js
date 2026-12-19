@@ -1,0 +1,11 @@
+// Quiz questions for the gyroscope lab (English).
+const QUIZ=[
+ {q:"Why does the added mass not tip the gyroscope over?",o:["its torque changes the direction of the angular momentum in the horizontal plane, not its tilt","the counterweight cancels the weight of the added mass","a spinning rotor has no weight"],a:0,e:"dL/dt = M: the change of L is horizontal and perpendicular to the arm, so the arm turns in azimuth."},
+ {q:"How does the precession period depend on the spin rate of the rotor?",o:["it is proportional to it","it is inversely proportional to it","it does not depend on it"],a:0,e:"T_p = 4π²If/(mgd)."},
+ {q:"Predict, then check: you double the added mass at the same spin rate. The precession period…",o:["halves","doubles","stays the same"],a:0,e:"The torque doubles, so Ω doubles."},
+ {q:"Predict, then check: you release the arm from rest at the highest spin rate. Compared with the low spin rate, the nutation is…",o:["faster and smaller","slower and larger","the same"],a:0,e:"ω_n = Iω/I⊥ grows, the amplitude ∝ 1/ω² drops."},
+ {q:"Measure in the app: at the same spin rate and distance, what is the ratio T_p(50 g)/T_p(200 g)?",a:4,u:"",tol:0.05,e:"T_p is inversely proportional to the mass: the ratio is 4."},
+ {q:"Measure in the app: what is the ratio of T_p·m·d/f for two measurements with different masses and distances (second over first)?",a:1,u:"",tol:0.03,e:"T_p·m·d/f = 4π²I/g does not depend on mass and distance."},
+ {make(){const m=qr(50,200)/1000,d=qr(15,25)/100,f=qr(10,20),I=qr(110,140)/10000,T=4*Math.PI**2*I*f/(m*9.81*d);return{q:`Calculate: a rotor with I = ${qf(I)} kg·m² spins at ${f} Hz; the ${qf(m*1000)} g mass is ${qf(d*100)} cm from the pivot. What is the precession period (g = 9.81 m/s²)?`,a:T,u:"s",tol:0.01,e:`T_p = 4π²If/(mgd) = ${qf(T,3)} s.`};}},
+ {make(){const m=qr(50,200)/1000,d=qr(15,25)/100,f=qr(10,20),T=+(4*Math.PI**2*qr(110,140)/10000*f/(m*9.81*d)).toPrecision(3),I=T*m*9.81*d/(4*Math.PI**2*f);return{q:`Calculate: with ${qf(m*1000)} g at ${qf(d*100)} cm and a spin rate of ${f} Hz, the precession period is ${qf(T)} s. What is the moment of inertia of the rotor (g = 9.81 m/s²)?`,a:I,u:"kg·m²",tol:0.01,e:`I = T_p m g d/(4π²f) = ${qf(I,3)} kg·m².`};}}
+];

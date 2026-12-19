@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centripetal Force and Inertial Forces (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a cart on a rotating arm held by a force sensor, with the rotation frequency measured by a stroboscope, and a ball launched from the centre of a slowly rotating disc, whose track is seen in the frame of the disc. You check F = mω²r, determine an unknown mass and measure the Coriolis deflection.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/centripetal-force/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/centripetal-force/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/centripetal-force/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/centripetal-force/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/centripetal-force/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centripetal Force and Inertial Forces (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a cart on a rotating arm held by a force sensor, with the rotation frequency measured by a stroboscope, and a ball launched from the centre of a slowly rotating disc, whose track is seen in the frame of the disc. You check F = mω²r, determine an unknown mass and measure the Coriolis deflection.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/centripetal-force/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/centripetal-force/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/4}@media(max-width:600px){#f0{aspect-ratio:1}#f1{aspect-ratio:4/2.6}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Centripetal Force and Inertial Forces</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>To move in a circle, a body must be pulled towards the centre all the time by a force <span class="hl hw">m·ω²·r</span>. Here you measure it directly with a sensor and “freeze” the frequency with the <span class="hl hc">stroboscope</span>. Then you step onto the disc: from there, a ball moving straight seems to <span class="hl hb">swerve</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="centripetal-force-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experiment</label><select id="md"><option value="a" selected>A. centripetal force</option><option value="b">B. Coriolis deflection</option></select></div><div id="wa" style="display:flex;flex-direction:column;gap:12px"><div class="row"><div><label for="ld">Cart mass</label><select id="ld"><option value="0">50 g</option><option value="50">100 g</option><option value="100" selected>150 g</option><option value="150">200 g</option><option value="200">250 g</option><option value="x">50 g + X</option></select></div><div><label for="lt">Light</label><select id="lt"><option value="r" selected>room light</option><option value="s">stroboscope</option></select></div></div><div><label for="rr" id="lrr"></label><input id="rr" type="range" min="8" max="24" step="0.5" value="16"></div><div><label for="mo" id="lmo"></label><input id="mo" type="range" min="0" max="100" step="1" value="40"></div><div><label for="fs" id="lfs"></label><input id="fs" type="range" min="0.2" max="12" step="0.01" value="5"></div><div class="row"><button id="s2m">◀◀</button><button id="s1m">◀</button><button id="s1p">▶</button><button id="s2p">▶▶</button></div><div class="row"><button id="sh">f ÷ 2</button><button id="sd">f × 2</button></div></div><div id="wb" style="display:flex;flex-direction:column;gap:12px"><div><label for="wd" id="lwd"></label><input id="wd" type="range" min="0.4" max="3" step="0.01" value="1.5"></div><div class="row"><div><label for="lv">Launcher setting</label><select id="lv"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="x">X</option></select></div><button id="lau">Launch the ball</button></div></div><p class="er">A: with the stroboscope on, tune its frequency until the arm looks stopped and shows a single image, then enter the frequency and the force displayed. B: launch the ball and read on the rim of the disc the angle where the track ends; enter the disc period and the angle.</p><div class="row"><div><label for="va" id="la">f (Hz)</label><input id="va" type="number" step="0.01"></div><div><label for="vb" id="lb">F (N)</label><input id="vb" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>configuration</th><th>f / T</th><th>F / φ</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate: the constant k in F = k·m·r·f² (the slope of the line), the mass of the unknown load X and the speed of launcher setting X.</p><div class="row"><div><label for="rk">k</label><input id="rk" type="number" step="0.1"></div><div><label for="rm">m_X (g)</label><input id="rm" type="number" step="1"></div><div><label for="rv">v_X (m/s)</label><input id="rv" type="number" step="0.01"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A. A horizontal arm rotates about a vertical axis, driven by a motor of adjustable speed. A 50 g cart, which can carry extra loads, slides on the arm. A thin string connects the cart, over a pulley in the axis, to a fixed force sensor, so the radius of the path stays as chosen (8–24 cm, read on the rule of the arm). The rotation frequency is not displayed: it is measured with a stroboscope whose frequency can be finely tuned.</p><p>B. A disc of radius 20 cm rotates slowly; its period is measured by a light gate. From the centre, a launcher fixed to the disc shoots a ball along the radius marked 0°. The blackened ball leaves a track on the disc, and the angle where it leaves is read on the rim. The launcher has three settings, whose speeds were measured with a light gate, and a setting X.</p><p>What the app simulates: the string force with the noise and zero error of the sensor (visible when the arm is at rest), the slow drift of the motor, the stroboscopic image of the arm (including multiple images and the apparent standstill at submultiples), the straight-line motion of the ball seen from the frame of the disc. The motor constant, the sensor zero, the load X and the launcher speeds differ from one student to another.</p></details>
+<details><summary>Theory</summary><p>A body moving uniformly on a circle of radius r keeps changing the direction of its velocity, so it accelerates: a = ω²·r = v²/r, directed towards the centre. Newton’s second law requires a net force F = m·ω²·r = 4π²·m·r·f², called centripetal. It is not a new kind of force but the role played by a real one: here, the tension in the string.</p><p>An observer rotating with the disc sees the cart at rest although the string pulls it. To keep using Newton’s laws, this observer introduces an inertial force, the centrifugal force m·ω²·r, directed outwards. If a body moves relative to the disc with velocity v′, another inertial force appears, the Coriolis force F = 2m·v′×ω, perpendicular to the velocity. The ball launched from the centre actually moves in a straight line; during the time t = R/v₀ it takes to reach the rim, the disc turns by ωt, so the track ends at the angle φ = ωR/v₀ behind the launch radius.</p><p>The stroboscope gives short flashes at frequency f_s. If f_s equals the rotation frequency f, the arm is always seen in the same position. It also looks stopped for f_s = f/2, f/3, …; for f_s = 2f two diametrically opposite images appear. The safe rule: the frequency sought is the highest stroboscope frequency at which a single motionless image is seen.</p></details>
+<details><summary>Procedure</summary><p>A. With the motor off, read the sensor: this is its zero error. Choose the mass and the radius, start the motor and switch on the stroboscope. Find the frequency at which the arm stands still, then double it to check that two images appear. Record the frequency and the force. Take three series: varying mass at fixed radius and speed, varying radius, varying speed. Finally measure the cart with the load X.</p><p>B. Choose an angular velocity of the disc and a launcher setting, launch the ball and read the angle of the track on the rim. Repeat for several angular velocities and for settings 1–3, then for setting X.</p></details>
+<details><summary>Data processing</summary><p>The graph of F against m·r·f² (in kg·m/s²) brings all measurements onto a single line: its slope is k and its intercept is the sensor zero. Compare k with 4π² = 39.48. For the load X: m = (F − F₀)/(k·r·f²).</p><p>For the ball, compare the measured angle with ωR/v₀ (converted to degrees); the points should lie on the diagonal. From the angle for setting X, v_X = ωR/φ, with φ in radians. Also calculate the Coriolis acceleration 2ω·v₀ for one launch and compare it with g.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>A slope equal to 4π² within 2–3 % confirms at once the proportionality of the force to the mass, to the radius and to the square of the frequency. The most common mistake is a frequency half the true one, read at a submultiple: that point would lie well above the line, with a force four times larger than the line predicts for it.</p><p>Inertial forces have no body exerting them; they describe motion as seen from an accelerated frame. On Earth, the centrifugal force lowers the apparent weight at the equator by 0.3 %, and the Coriolis force turns the plane of Foucault’s pendulum, deflects winds and ocean currents and sets the sense of rotation of cyclones. Laboratory centrifuges reach accelerations hundreds of thousands of times larger than g.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: centripetal force", "strobe": "stroboscopic light", "room": "room light", "frame": "seen from the disc", "fsn": "Force sensor", "stf": "Stroboscope", "msn": "Cart mass", "tdn": "Disc period", "gate": "Ball speed", "lvn": "Setting", "rr": "Radius (centre of the cart)", "mo": "Motor speed", "fs": "Stroboscope frequency", "wd": "Angular velocity of the disc (rad/s)", "need": "Enter both values.", "nostr": "Switch on the stroboscope and start the motor.", "nolau": "Launch the ball first.", "badF": "The force entered does not match the sensor.", "sub": "The arm looks stopped, but the stroboscope frequency is a submultiple of the rotation frequency: double it until two images appear, then go back.", "mul": "Several images of the arm are visible: the stroboscope frequency is a multiple of the rotation frequency.", "nosync": "The arm is not “frozen”: tune the stroboscope frequency more finely.", "badB": "The period or the angle does not match the instruments.", "need3": "Record at least three measurements with known masses.", "gb": "Dotted line: φ = ωR/v₀.", "ok": "correct result ✓", "badk": "k is the slope of F against m·r·f²; theory gives 4π². Use the radius in metres and the mass in kilograms.", "badm": "Subtract the intercept (the sensor zero) from the force, then m = F/(k·r·f²); the load X is m − 50 g.", "badv": "φ = ωR/v₀ (in radians), with ω = 2π/T and R = 0.20 m, so v_X = ωR/φ.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// A: cart on a rotating arm held by a force sensor, frequency found with a stroboscope. B: ball launched from the centre of a slowly rotating disc (track seen in the rotating frame).
+const KM=(0.118+0.01*Math.random()),F0=(Math.random()<0.5?-1:1)*(0.04+0.08*Math.random()),MC=0.05,MX=Math.round((0.07+0.1*Math.random())*1000)/1000,RD=0.20;   // Hz per % of motor setting, N, kg, kg, m
+const VL={1:0.42*(1+0.04*gauss()),2:0.68*(1+0.04*gauss()),3:0.95*(1+0.04*gauss()),x:0.5+0.35*Math.random()};
+let rows=[],t=0,last=performance.now(),acc=0,dF=0,drift=0,track=null,phi=NaN,dTd=0;
+const cfg=()=>({md:$('md').value,ld:$('ld').value,r:+$('rr').value,mo:+$('mo').value,fs:+$('fs').value,lt:$('lt').value,wd:+$('wd').value,lv:$('lv').value});
+const mass=c=>c.ld==='x'?MC+MX:MC+(+c.ld)/1000,ftrue=c=>c.mo<4?0:KM*c.mo/4*(1+drift),Ftrue=c=>mass(c)*Math.pow(TAU*ftrue(c),2)*c.r/100+F0;
+const wdisc=c=>c.wd,Tdisc=c=>TAU/c.wd;
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),mx=W/2,my=H/2,R=Math.min(W,H)*0.44;cx.clearRect(0,0,W,H);
+  if(c.md==='a'){const f=ftrue(c),dark=c.lt==='s';cx.fillStyle=dark?'#0d0610':'#2a1626';cx.fillRect(0,0,W,H);
+    const one=(ang,al)=>{cx.save();cx.translate(mx,my);cx.rotate(-ang);cx.globalAlpha=al;cx.fillStyle='#8a8f99';cx.fillRect(-R,-7,2*R,14);cx.fillStyle='#39424f';cx.fillRect(-10,-10,20,20);const rc=c.r/25*R*0.92;cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(8,0);cx.lineTo(rc-12,0);cx.stroke();cx.fillStyle='#ff4fb0';cx.fillRect(rc-12,-11,24,22);cx.fillStyle='#fff';cx.fillRect(rc-1,-11,2,22);
+      cx.fillStyle='#f0cfe1';for(let k=5;k<=25;k+=5)cx.fillRect(k/25*R*0.92-0.5,7,1,5);cx.fillStyle='#ffd166';cx.beginPath();cx.arc(-R*0.9,0,5,0,TAU);cx.fill();cx.restore();cx.globalAlpha=1;};
+    if(f===0)one(0.4,1);else if(!dark){cx.strokeStyle='rgba(138,143,153,.5)';cx.lineWidth=14;cx.beginPath();cx.arc(mx,my,R*0.5,0,TAU);cx.stroke();cx.strokeStyle='rgba(255,79,176,.45)';cx.lineWidth=22;cx.beginPath();cx.arc(mx,my,c.r/25*R*0.92,0,TAU);cx.stroke();cx.lineWidth=1;}
+    else{const n=Math.floor(t*c.fs);for(let k=3;k>=0;k--)one(TAU*f*(n-k)/c.fs+0.4,k===0?1:0.55-0.12*k);}
+    lab(cx,`r = ${dec(c.r,1)} cm`,10,18,'left');lab(cx,dark?T.strobe:T.room,W-10,18,'right');}
+  else{cx.fillStyle='#2a1626';cx.fillRect(0,0,W,H);cx.fillStyle='#e8dfe6';cx.beginPath();cx.arc(mx,my,R,0,TAU);cx.fill();cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='center';
+    for(let a=-90;a<=90;a+=1){const q=rad(a),r0=R*(a%5===0?0.93:0.96);cx.beginPath();cx.moveTo(mx+r0*Math.cos(q),my+r0*Math.sin(q));cx.lineTo(mx+R*Math.cos(q),my+R*Math.sin(q));cx.stroke();if(a%15===0)cx.fillText(String(Math.abs(a)),mx+R*0.86*Math.cos(q),my+R*0.86*Math.sin(q)+4);}
+    cx.fillStyle='#39424f';cx.fillRect(mx-9,my-6,18,12);cx.strokeStyle='rgba(42,9,32,.35)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(mx,my);cx.lineTo(mx+R,my);cx.stroke();cx.setLineDash([]);
+    if(track){cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();const n=Math.min(track.n,Math.floor(track.p));for(let k=0;k<=n;k++){const tt=k/track.n*track.T,r=track.v*tt/RD*R,a=track.w*tt+track.e*k/track.n;k?cx.lineTo(mx+r*Math.cos(a),my+r*Math.sin(a)):cx.moveTo(mx,my);}cx.stroke();cx.lineWidth=1;}
+    lab(cx,T.frame,10,18,'left');lab(cx,'R = 20 cm',W-10,18,'right');}}
+function meters(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);const B=c.md==='a'?[[T.fsn,dec(dF,2)+' N'],[T.stf,c.lt==='s'?dec(c.fs,2)+' Hz':'—'],[T.msn,c.ld==='x'?'50 g + X':(50+ +c.ld)+' g']]:[[T.tdn,dec(dTd,3)+' s'],[T.gate,c.lv==='x'?'– – –':dec(VL[c.lv],3)+' m/s'],[T.lvn,c.lv==='x'?'X':c.lv]];
+  const n=B.length,g=8,bw=(W-g*(n+1))/n;B.forEach(([l,tx],k)=>{const x=g+k*(bw+g);cx.fillStyle='#1c0a16';cx.fillRect(x,8,bw,H-16);cx.strokeStyle='#7a2e62';cx.strokeRect(x,8,bw,H-16);lab(cx,l,x+8,24,'left','#f0cfe1');cx.font='600 '+Math.min(24,H*0.3,bw*0.17)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(tx,x+bw-10,H-20);});}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${r.k==='a'?(r.ld==='x'?'50 g + X':(50+ +r.ld)+' g')+' · '+dec(r.r,1)+' cm':T.lvn+' '+(r.lv==='x'?'X':r.lv)}</td><td>${r.k==='a'?dec(r.a,2)+' Hz':dec(r.a,3)+' s'}</td><td>${r.k==='a'?dec(r.b,2)+' N':dec(r.b,1)+'°'}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.k==='a'?'load '+r.ld+' r='+r.r+' cm f='+r.a+' Hz F='+r.b+' N':'level '+r.lv+' T='+r.a+' s phi='+r.b+' deg'} ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x;$('fitr').innerHTML='';
+  if(c.md==='a'){const Q=rows.filter(r=>r.ok&&r.k==='a'&&r.ld!=='x'),xs=Q.map(r=>(0.05+r.ld/1000)*r.r/100*r.a*r.a),ys=Q.map(r=>r.b),{X,Y}=axes(v,0,Math.max(0.1,...xs)*1.1,Math.min(0,...ys),Math.max(2,...ys)*1.1,'m·r·f² (kg·m/s²)','F (N)');dots(cx,X,Y,xs,ys);
+    if(Q.length>=3&&Math.max(...xs)-Math.min(...xs)>0.01){const g=linfit(xs,ys);fitline(cx,X,Y,g,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`F = ${dec(g.a,3)} + ${dec(g.b,2)}·m·r·f²`;}else $('fitr').innerHTML=T.need3;}
+  else{const Q=rows.filter(r=>r.ok&&r.k==='b'&&r.lv!=='x'),xs=Q.map(r=>TAU/r.a*RD/VL[r.lv]*180/Math.PI),ys=Q.map(r=>r.b),m=Math.max(30,...xs,...ys)*1.1,{X,Y}=axes(v,0,m,0,m,'ωR/v₀ (°)','φ (°)');cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(m),Y(m));cx.stroke();cx.setLineDash([]);dots(cx,X,Y,xs,ys);$('fitr').innerHTML=T.gb;}}
+$('lau').onclick=()=>{const c=cfg(),v=VL[c.lv],T0=RD/v,w=wdisc(c);phi=w*T0*180/Math.PI+0.6*gauss();track={v,w:w,T:T0,n:60,p:0,e:rad(phi)-w*T0};};
+$('rec').onclick=()=>{const c=cfg(),a=num('va'),b=num('vb');if(!isFinite(a)||!isFinite(b)){$('msg').textContent=T.need;return;}let ok,msg='';
+  if(c.md==='a'){const f=ftrue(c);if(c.lt!=='s'||f===0){$('msg').textContent=T.nostr;return;}const okF=near(b,dF,0.06+0.01*Math.abs(dF)),okf=near(a,c.fs,0.006)&&near(c.fs,f,0.012*f+0.01);ok=okF&&okf;if(!okF)msg=T.badF;else if(!okf){const q=f/c.fs,n=Math.round(q),m=Math.round(1/q);msg=(n>=2&&Math.abs(q-n)<0.03)?T.sub:(m>=2&&Math.abs(1/q-m)<0.03)?T.mul:T.nosync;}rows.push({k:'a',ld:c.ld,r:c.r,a,b,ok});}
+  else{if(!track||track.p<track.n){$('msg').textContent=T.nolau;return;}ok=near(a,dTd,0.006+0.003*dTd)&&near(b,phi,1.6);if(!ok)msg=T.badB;rows.push({k:'b',lv:c.lv,a,b,ok});}
+  $('msg').textContent=msg;tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const o=[],k=num('rk'),m=num('rm'),vx=num('rv');
+  if(isFinite(k)){const ok=near(k,4*Math.PI*Math.PI,1.2);o.push(`<span ${okc(ok)}>k: ${ok?T.ok:T.badk}</span>`);}
+  if(isFinite(m)){const ok=near(m,MX*1000,0.05*MX*1000+2);o.push(`<span ${okc(ok)}>m_X: ${ok?T.ok:T.badm}</span>`);}
+  if(isFinite(vx)){const ok=near(vx,VL.x,0.06*VL.x);o.push(`<span ${okc(ok)}>v_X: ${ok?T.ok:T.badv}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg(),a=c.md==='a';$('lrr').innerHTML=`${T.rr}: <b>${dec(c.r,1)} cm</b>`;$('lmo').innerHTML=`${T.mo}: <b>${c.mo} %</b>`;$('lfs').innerHTML=`${T.fs}: <b>${dec(c.fs,2)} Hz</b>`;$('lwd').innerHTML=`${T.wd}: <b>${dec(c.wd,2)}</b>`;
+  $('wa').style.display=a?'':'none';$('wb').style.display=a?'none':'';$('la').textContent=a?'f (Hz)':'T (s)';$('lb').textContent=a?'F (N)':'φ (°)';gplot();}
+['md','ld','rr','mo','fs','lt','wd','lv'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='wd'||i==='lv'||i==='md')track=null;info();}));
+const bump=d=>{const e=$('fs');e.value=Math.max(0.2,Math.min(12,+e.value+d)).toFixed(2);info();};
+$('s1m').onclick=()=>bump(-0.01);$('s1p').onclick=()=>bump(0.01);$('s2m').onclick=()=>bump(-0.1);$('s2p').onclick=()=>bump(0.1);$('sh').onclick=()=>{$('fs').value=(+$('fs').value/2).toFixed(2);info();};$('sd').onclick=()=>{$('fs').value=Math.min(12,+$('fs').value*2).toFixed(2);info();};
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;t+=dt;acc+=dt;if(track&&track.p<track.n)track.p=Math.min(track.n,track.p+dt*track.n/Math.max(0.6,track.T*2));
+  if(acc>0.3){acc=0;const c=cfg();drift=Math.max(-0.004,Math.min(0.004,drift+0.0008*gauss()));dF=Ftrue(c)+0.015*gauss();dTd=Tdisc(c)*(1+0.001*gauss());meters();}setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();meters();gplot();};
+window._demo=()=>{$('md').value='a';$('ld').value='100';$('rr').value='20';$('mo').value='60';$('lt').value='s';info();const c=cfg();$('fs').value=ftrue(c).toFixed(2);for(const ld of[0,50,100,200])for(const mo of[30,50,70]){const f=KM*mo/4,r=20;rows.push({k:'a',ld:String(ld),r,a:f,b:(0.05+ld/1000)*Math.pow(TAU*f,2)*0.2+F0,ok:true});}info();tbl();dF=Ftrue(cfg());meters();};
+window._t={KM,F0,MX,VL,ftrue,Ftrue,cfg,get:()=>({dF,phi,dTd,track}),rows:()=>rows};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

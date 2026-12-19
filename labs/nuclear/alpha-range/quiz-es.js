@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el alcance de las partículas alfa (español).
+const QUIZ=[
+ {q:"¿Por qué las partículas alfa de la misma energía tienen casi el mismo alcance?",o:["pierden la energía en muchísimos choques pequeños, casi sin desviarse","las absorbe el primer átomo que encuentran","no interaccionan con el aire"],a:0,e:"El gran número de choques hace que las fluctuaciones relativas del recorrido sean de alrededor del 1 %."},
+ {q:"¿Por qué se varía la presión, y no la distancia, para cambiar el espesor de aire?",o:["el ángulo sólido del detector no cambia","el aire enrarecido es más frío","la fuente emite más en vacío"],a:0,e:"A distancia fija, la tasa de recuento solo depende de la absorción, no de la geometría."},
+ {q:"Predice y luego comprueba: al aumentar la presión, el pico del espectro…",o:["se desplaza hacia canales menores y se ensancha","se desplaza hacia canales mayores","no se mueve, pero baja"],a:0,e:"Las partículas llegan al detector con energía menor y más dispersa."},
+ {q:"Predice y luego comprueba: la tasa de recuento en función de la presión…",o:["se mantiene constante y luego cae bruscamente","disminuye exponencialmente desde el principio","crece linealmente"],a:0,e:"Hasta el alcance llegan todas las partículas; más allá, ninguna."},
+ {q:"Mide en la aplicación: con d = 50 mm, ¿a qué presión cae a la mitad la tasa de recuento de la fuente de Am-241 sellada (mbar)? (aproximadamente)",a:795,u:"mbar",tol:0.07,e:"Un alcance de unos 3,7 cm corresponde, a 50 mm, a unos 790 mbar."},
+ {q:"Mide en la aplicación: ¿cuántos picos tiene el espectro de la fuente triple en vacío?",a:3,u:"",abs:0,e:"Pu-239, Am-241 y Cm-244 dan un pico cada uno."},
+ {make(){const E=qr(40,70)/10,R=0.318*Math.pow(E,1.5);return{q:`Calcula: el alcance en el aire (condiciones de referencia) de una partícula alfa de ${qf(E,2)} MeV (en cm).`,a:R,u:"cm",tol:0.01,e:`R = 0,318·E<sup>3/2</sup> = ${qf(R,3)} cm.`};}},
+ {make(){const d=qr(30,60),p=qr(300,900,50),t=qr(18,28),x=d/10*p/1013.25*288.15/(273.15+t);return{q:`Calcula: el espesor equivalente de aire para d = ${d} mm, p = ${p} mbar y ${t} °C (en cm, a 1013 mbar y 15 °C).`,a:x,u:"cm",tol:0.01,e:`x (cm) = (d/10)·(p/1013,25)·(288,15/T) = ${qf(x,3)} cm.`};}}
+];

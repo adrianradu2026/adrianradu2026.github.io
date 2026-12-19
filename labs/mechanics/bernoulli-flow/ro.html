@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curgerea fluidelor: Bernoulli, Pitot, Poiseuille (laborator virtual)</title>
+<meta name="description" content="Laborator virtual pe un banc hidraulic: tubul Venturi cu șase piezometre și rezervorul cântărit dau coeficientul de debit; tubul Pitot deplasat pe diametrul unei conducte dă profilul de viteze și debitul; un capilar alimentat la nivel constant dă vâscozitatea apei (Hagen–Poiseuille) și numărul Reynolds critic al tranziției laminar–turbulent.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/bernoulli-flow/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/bernoulli-flow/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/bernoulli-flow/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/bernoulli-flow/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/bernoulli-flow/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curgerea fluidelor: Bernoulli, Pitot, Poiseuille (laborator virtual)">
+<meta property="og:description" content="Laborator virtual pe un banc hidraulic: tubul Venturi cu șase piezometre și rezervorul cântărit dau coeficientul de debit; tubul Pitot deplasat pe diametrul unei conducte dă profilul de viteze și debitul; un capilar alimentat la nivel constant dă vâscozitatea apei (Hagen–Poiseuille) și numărul Reynolds critic al tranziției laminar–turbulent.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/bernoulli-flow/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/bernoulli-flow/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Curgerea fluidelor: Bernoulli, Pitot, Poiseuille</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Unde conducta se îngustează, apa curge <span class="hl hw">mai repede</span> și presiunea ei scade; tubul Pitot transformă viteza în <span class="hl hc">înălțime de coloană</span>. Într-un tub subțire, curgerea lentă este ordonată (laminară) și debitul este proporțional cu presiunea, până la un <span class="hl hb">număr Reynolds critic</span>, peste care curgerea devine turbulentă.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="bernoulli-flow-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Experimentul</label><select id="mo"><option value="v" selected>tubul Venturi</option><option value="p">tubul Pitot (profilul de viteze)</option><option value="c">capilarul (Poiseuille și Reynolds)</option></select></div><div id="wv"><div class="row"><div><label for="d2">Gâtuirea D₂</label><select id="d2"><option value="10">10 mm</option><option value="12.5" selected>12,5 mm</option><option value="16">16 mm</option></select></div><div><label for="pz">Piezometrul la lupă</label><select id="pz"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div></div></div><div id="wq"><div><label for="vq">Robinetul de reglare: <b id="vqv"></b> %</label><input id="vq" type="range" min="10" max="100" step="5" value="60"></div></div><div id="wp"><div><label for="rp">Poziția tubului Pitot (șurubul de deplasare)<b id="rpv"></b></label><input id="rp" type="range" min="-20" max="20" step="0.5" value="0"></div></div><div id="wc"><div class="row"><div><label for="dc">Capilarul (d nominal)</label><select id="dc"><option value="1">1 mm</option><option value="1.5" selected>1,5 mm</option><option value="2">2 mm</option></select></div><div><label for="tc">Temperatura apei</label><select id="tc"><option value="0">10 °C</option><option value="1" selected>20 °C</option><option value="2">30 °C</option><option value="3">40 °C</option></select></div></div><div><label for="hc">Nivelul în vasul cu nivel constant (reglaj)<b id="hcv"></b></label><input id="hc" type="range" min="40" max="1000" step="1" value="300"></div></div><div id="wcol"><div class="row"><button id="col">Începe colectarea</button></div></div><p class="er" id="hi"></p><div class="row"><div id="n1"><label for="i1" id="l1"></label><input id="i1" type="number"></div><div id="n2"><label for="i2" id="l2"></label><input id="i2" type="number"></div><div id="n3"><label for="i3" id="l3"></label><input id="i3" type="number"></div><div id="n4"><label for="i4" id="l4"></label><input id="i4" type="number"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><p class="er" id="u1"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>x</th><th>y</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er" id="gp"></p><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculează: coeficientul de debit mediu al tubului Venturi; debitul obținut prin integrarea profilului Pitot (la deschiderea curentă a robinetului); vâscozitatea apei din ordonata la origine a dreptei h/Q în funcție de Q (punctele laminare, la temperatura curentă); numărul Reynolds critic.</p><div class="row"><div><label for="k1">C_d</label><input id="k1" type="number" step="0.001"></div><div><label for="k2">Q Pitot (L/s)</label><input id="k2" type="number" step="0.001"></div></div><div class="row"><div><label for="k3">η (mPa·s)</label><input id="k3" type="number" step="0.001"></div><div><label for="k4">Re_cr</label><input id="k4" type="number" step="1"></div><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Un banc hidraulic cu pompă și rezervor de retur alimentează, pe rând, trei montaje. Tubul Venturi din plexiglas are diametrul de intrare D₁ = 26,0 mm și o gâtuire interschimbabilă (10, 12,5 sau 16 mm; diametrul exact este gravat pe piesă); șase prize de presiune, la intrare, pe confuzor, la gâtuire, pe difuzor și la ieșire, sunt legate la șase piezometre fixate pe un panou gradat în milimetri. Un robinet de la ieșire reglează debitul.</p><p>Debitul se măsoară gravimetric: un deflector trimite jetul în rezervorul așezat pe un cântar electronic, pornind în același timp cronometrul, apoi îl întoarce, oprindu-l; se citesc masa colectată și timpul.</p><p>Tubul Pitot, îndoit în unghi drept, cu vârful spre curent, se deplasează pe diametrul unei conducte de 40 mm cu un șurub micrometric cu scală; el și o priză statică din perete sunt legate la două tuburi manometrice. Pentru curgerea prin capilar, un vas cu preaplin menține un nivel constant, reglabil, deasupra unui capilar de sticlă lung de 500 mm (trei diametre); la intrare, un ac subțire injectează un fir de colorant, iar apa de la ieșire se colectează într-un cilindru gradat. Temperatura apei se citește la un termometru.</p><p>Ce simulează aplicația: nivelurile piezometrice de-a lungul tubului Venturi, cu un coeficient de debit care depinde de numărul Reynolds și cu pierderea din difuzor; profilul turbulent de viteze din conductă (exponentul său depinde de Re); curgerea prin capilar, cu termenul vâscos Hagen–Poiseuille, energia cinetică de la ieșire și intrare, tranziția la turbulență la un Re critic și legea Blasius după aceea; vâscozitatea și densitatea apei în funcție de temperatură; colectarea în timp real și mici oscilații ale meniscurilor. Diametrele exacte, debitul maxim, pierderile și Re critic diferă de la un student la altul. Citirile și calculele le faci tu.</p></details>
+<details><summary>Teoria</summary><p>Pentru un fluid ideal, incompresibil, în curgere staționară, de-a lungul unei linii de curent se conservă p + ρv²/2 + ρgz (ecuația lui Bernoulli). Un piezometru legat la o priză din perete arată înălțimea h = p/(ρg); într-o conductă orizontală, scăderea lui h acolo unde secțiunea se micșorează este legată de creșterea vitezei: h₁ − h₂ = (v₂² − v₁²)/(2g).</p><p>Cu ecuația de continuitate, Q = A₁v₁ = A₂v₂, debitul ideal al tubului Venturi este Q_id = A₂·√(2gΔh/(1 − (A₂/A₁)²)), cu Δh = h₁ − h₃. Frecarea face ca debitul real să fie puțin mai mic: Q = C_d·Q_id, cu coeficientul de debit C_d între 0,95 și 0,99, cu atât mai aproape de 1 cu cât numărul Reynolds este mai mare. În difuzor presiunea se recuperează doar parțial: diferența h₁ − h₆ este pierderea de sarcină a aparatului.</p><p>Vârful tubului Pitot este un punct de stagnare: acolo viteza se anulează și presiunea crește cu ρu²/2. Diferența dintre nivelul tubului total și cel al prizei statice este Δh = u²/(2g), de unde viteza locală u = √(2gΔh). Într-o conductă, curgerea turbulentă are un profil aplatizat, bine descris de u = u_max(1 − r/R)^(1/n), cu n între 6 și 8; debitul se obține integrând, Q = ∫₀ᴿ u·2πr dr.</p><p>Într-un tub subțire, curgerea lentă este laminară: straturile alunecă unele peste altele, profilul este parabolic și debitul urmează legea Hagen–Poiseuille, Q = πd⁴Δp/(128ηL). Alimentat de la un nivel h, capilarul consumă o parte din sarcină pentru energia cinetică a jetului și pentru intrare: h = 128νLQ/(πgd⁴) + K·Q²/(2gA²), cu ν = η/ρ și K ≈ 2,2. Împărțind la Q, h/Q este o funcție liniară de Q, cu ordonata la origine 128νL/(πgd⁴).</p><p>Natura curgerii este dată de numărul Reynolds, Re = vd/ν = 4Q/(πνd). Sub o valoare critică, de ordinul 2000–2500 pentru o intrare liniștită, perturbările se sting și curgerea rămâne laminară; peste ea, apar vârtejuri și coeficientul de frecare urmează legea Blasius, λ = 0,316·Re^(−1/4), astfel încât sarcina crește aproape cu pătratul debitului. Vâscozitatea apei scade de la 1,31 mPa·s la 10 °C la 0,65 mPa·s la 40 °C.</p></details>
+<details><summary>Modul de lucru</summary><p>Venturi: alege gâtuirea și o deschidere a robinetului; așteaptă stabilizarea, citește la lupă nivelurile piezometrelor 1 și 3 (privește și celelalte, ca să vezi linia piezometrică), apoi colectează apa cel puțin 10 s și notează masa și timpul. Înregistrează și repetă pentru 6–8 deschideri ale robinetului.</p><p>Pitot: la o deschidere fixă a robinetului, deplasează tubul de la −20 la +20 mm, din 2 în 2 mm (mai des lângă pereți), și citește pentru fiecare poziție nivelul static și pe cel total. Repetă pentru o altă deschidere, dacă vrei să compari profilele.</p><p>Capilar: la temperatura și capilarul alese, pornește de la un nivel mic și crește-l treptat; pentru fiecare nivel colectează un volum de 10–50 mL și notează volumul și timpul, urmărind firul de colorant. Continuă după ce curgerea devine turbulentă, ca să vezi schimbarea legii.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Venturi: Q = m/(ρt). Reprezintă Q în funcție de √Δh: panta dreptei prin origine, împărțită la A₂√(2g/(1 − (A₂/A₁)²)), dă C_d mediu; calculat punct cu punct, C_d crește puțin cu debitul.</p><p>Pitot: calculează u = √(2g(h_t − h_s)) pentru fiecare poziție și desenează profilul. Debitul este Q = ∫ u·2πr dr: integrează numeric (metoda trapezelor) pe fiecare jumătate a diametrului și fă media celor două rezultate; viteza medie V = Q/A, comparată cu viteza din axă, dă un raport de aproximativ 0,8.</p><p>Capilar: Q = V/t; reprezintă h/Q în funcție de Q. Punctele laminare se așază pe o dreaptă; din ordonata la origine A, η = ρπgd⁴A/(128L) (cu toate mărimile în SI). Pentru fiecare punct calculează Re = 4Q/(πνd); Re critic este puțin peste valoarea ultimului punct laminar (crește nivelul în pași mici acolo); la trecerea în regim turbulent punctele sar deasupra dreptei, iar debitul scade brusc, deși nivelul a crescut.</p><p>Incertitudini: la Venturi, citirea nivelurilor (±1 mm la Δh mic contează mult); la Pitot, vitezele mici de lângă perete; la capilar, diametrul, care intră la puterea a patra (1 % în d înseamnă 4 % în η), și temperatura.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Linia piezometrică a tubului Venturi coboară la gâtuire și urcă din nou în difuzor, dar nu până la nivelul de intrare: recuperarea incompletă arată pierderea de energie mecanică prin frecare. Un coeficient de debit apropiat de 1 confirmă că, în confuzor, curgerea este aproape ideală.</p><p>Debitul din profilul Pitot trebuie să coincidă cu cel măsurat gravimetric în limita câtorva procente; profilul aplatizat, cu gradient mare lângă perete, este semnătura curgerii turbulente. Vâscozitatea apei obținută la capilar se compară cu valorile din tabele la temperatura citită.</p><p>Aceleași principii stau la baza debitmetrelor industriale (Venturi, diafragmă, ajutaj), a tubului Pitot de pe avioane, a carburatorului și a pulverizatoarelor; tranziția laminar–turbulent, descoperită de Osborne Reynolds chiar cu acest experiment cu colorant, decide pierderile de energie în conducte și în vasele de sânge.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: curgerea fluidelor", "vent": "tubul Venturi", "therm": "termometrul", "tube": "piezometrul", "stat": "static", "tot": "total", "flowd": "curgerea", "trav": "șurubul Pitot: r", "pipe": "conducta", "tank": "vas cu nivel constant", "dye": "colorant", "cap": "capilarul", "mcyl": "cilindrul gradat", "lvl": "nivelul h", "bal": "rezervorul pe cântar (colectare) și cronometrul", "cstart": "Începe colectarea", "cstop": "Oprește colectarea", "mo_v": "Venturi", "mo_p": "Pitot", "mo_c": "capilar", "inm": "în m", "need2": "Înregistrează cel puțin două măsurători corecte.", "trapz": "Integrează profilul: Q = ∫ 2πr·u dr, pe jumătăți de diametru.", "lamp": "punctele laminare", "chg": "Ai schimbat reglajul în timpul colectării: colectarea s-a oprit; reia-o.", "nocol": "Fă întâi o colectare completă cu reglajul curent.", "need": "Scrie toate mărimile cerute.", "badr": "Valori greșite: ", "okcalc": "calcul corect ✓", "noq": "Ai nevoie de măsurători corecte cu tubul Venturi.", "badcd": "C_d = Q_măsurat/Q_ideal, cu Q_ideal = A₂√(2gΔh/(1 − (A₂/A₁)²)).", "badqp": "Q = ∫ u·2πr dr, din profilul măsurat pe o rază (sau media celor două).", "bade": "η = ρ·π·g·d⁴·A/(128·L), cu A ordonata la origine a lui h/Q (atenție la unități).", "badrc": "Re = 4ρQ/(πηd); Re critic este puțin peste Re al ultimului punct laminar.", "needr": "Scrie cel puțin un rezultat.", "h_v": "Alege gâtuirea și deschiderea robinetului; citește la lupă nivelurile din piezometrul 1 (intrarea) și 3 (gâtuirea). Colectează apa în rezervorul de pe cântar: notează masa și timpul afișate la oprire.", "h_p": "Deplasează tubul Pitot pe diametru, citește poziția pe scala șurubului și nivelurile din tubul static și din cel total. Δh = h_t − h_s dă viteza locală, u = √(2gΔh). Măsoară pe tot diametrul, la aceeași deschidere a robinetului.", "h_c": "Reglează nivelul apei în vas, colectează apa în cilindrul gradat și citește volumul și timpul la oprire. Urmărește firul de colorant: drept în curgerea laminară, rupt și amestecat în cea turbulentă.", "g_v": "Graficul: Q în funcție de √Δh, cu dreapta prin origine.", "g_p": "Graficul: profilul vitezelor u(r) la deschiderea curentă a robinetului.", "g_c": "Graficul: h/Q în funcție de Q (roz: laminar, albastru: turbulent), pentru capilarul și temperatura curente."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// water flow bench: Venturi meter with six piezometers, Pitot traverse in a pipe, capillary (Hagen–Poiseuille and the laminar–turbulent transition)
+const G=9.81,nuW=T=>2.414e-5*Math.pow(10,247.8/(T+133.15))/rhoW(T),rhoW=T=>1000*(1-(T+288.94)*(T-3.98)**2/(508929*(T+68.13)));
+const D1=26.0,DT={10:10+0.05*gauss(),12.5:12.5+0.05*gauss(),16:16+0.05*gauss()},XS=[0,0.17,0.3,0.5,0.72,1],KD=0.15,TW=15+3*Math.random();
+const DP=40+0.1*gauss(),QPM=1.55e-3*(1+0.03*gauss()),HS0=330+10*Math.random();
+const DC={1:1+0.02*gauss(),1.5:1.5+0.02*gauss(),2:2+0.02*gauss()},LC=500,KC=2.2,RC=1950+500*Math.random(),TCs=[10,20,30,40],TCa=TCs.map(t=>t+0.2*gauss());
+let rows=[],coll={on:false,t:0,m:0,last:0,done:false,k:''},ts=performance.now();
+const cfg=()=>({mo:$('mo').value,d2:$('d2').value,q:+$('vq').value,r:+$('rp').value,h:+$('hc').value,dc:$('dc').value,tc:+$('tc').value,pz:+$('pz').value});
+const key=c=>c.mo==='v'?['v',c.d2,c.q].join():c.mo==='p'?['p',c.q].join():['c',c.dc,c.tc,c.h].join();
+const A=d=>Math.PI*d*d/4e6;
+function venturi(c){const d2=DT[c.d2],a1=A(D1),a2=A(d2),nu=nuW(TW),Qm0=Math.sqrt(2*G*0.36/(1/a2**2-1/a1**2)),Q=c.q/100*Qm0*0.96,Re=4*Q/(Math.PI*d2/1000*nu),Cd=0.99-3/Math.sqrt(Math.max(Re,100));
+  const ds=XS.map(x=>x<=0.3?D1+(d2-D1)*x/0.3:d2+(D1-d2)*(x-0.3)/0.7),v=ds.map(d=>Q/A(d)),h1=560-140*(c.q/100)**2,hv=u=>u*u/(2*G)*1000;
+  const h=ds.map((d,i)=>XS[i]<=0.3?h1-(hv(v[i])-hv(v[0]))/Cd**2:h1-(hv(v[2])-hv(v[0]))/Cd**2+(hv(v[2])-hv(v[i]))*(1-KD));return{Q,Re,Cd,h,ds,d2};}
+function nexp(Re){return Math.max(5.5,-1.7+1.8*Math.log10(Re));}
+function pitot(c){const Q=c.q/100*QPM,V=Q/A(DP),Re=V*DP/1000/nuW(TW),n=nexp(Re),um=V*(n+1)*(2*n+1)/(2*n*n),R=DP/2,u=r=>Math.abs(r)>=R?0:um*Math.pow(1-Math.abs(r)/R,1/n),hs=HS0-60*(c.q/100)**2;return{Q,V,Re,n,um,u,hs,R};}
+function capil(c){const d=DC[c.dc]/1000,T=TCa[c.tc],nu=nuW(T),h=c.h/1000,L=LC/1000,a=KC/(2*G),b=32*nu*L/(G*d*d);let v=(-b+Math.sqrt(b*b+4*a*h))/(2*a),Re=v*d/nu,lam=true;
+  if(Re>RC){lam=false;v=Math.sqrt(2*G*h/1.5);for(let i=0;i<80;i++){const R=v*d/nu,f=0.3164*Math.pow(R,-0.25);v=0.5*v+0.5*Math.sqrt(2*G*h/(f*L/d+1.5));}Re=v*d/nu;}
+  return{v,Re,lam,Q:v*Math.PI*d*d/4,T,nu,d};}
+const flow=c=>c.mo==='v'?venturi(c).Q:c.mo==='p'?pitot(c).Q:capil(c).Q;
+// vertical liquid column seen through a magnifier: c0 centre value, span, level val; ticks per unit, labels every lb
+function col(cx,x,y,w,h,c0,span,val,lb,cap,lc){const u=h/span,Yv=s=>y+h/2-(s-c0)*u;cx.fillStyle='#120610';cx.fillRect(x,y,w,h);cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();
+  cx.fillStyle='rgba(158,197,232,0.55)';const yl=Yv(val);cx.fillRect(x+w*0.1,yl,w*0.38,y+h-yl);cx.strokeStyle='#d8e8f6';cx.lineWidth=2;cx.beginPath();cx.moveTo(x+w*0.1,yl-2);cx.quadraticCurveTo(x+w*0.29,yl+4,x+w*0.48,yl-2);cx.stroke();cx.lineWidth=1;
+  cx.strokeStyle='#c9ced4';cx.strokeRect(x+w*0.1,y-2,w*0.38,h+4);cx.fillStyle='#e8dfe6';cx.fillRect(x+w*0.55,y,w*0.45,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';
+  for(let s=Math.floor(c0-span/2)-1;s<=c0+span/2+1;s++){const yy=Yv(s);cx.beginPath();cx.moveTo(x+w*0.55,yy);cx.lineTo(x+w*0.55+(s%lb===0?w*0.13:s%(lb/2)===0?w*0.09:w*0.05),yy);cx.stroke();if(s%lb===0)cx.fillText(String(s),x+w*0.7,yy+4);}
+  cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(x,y,w,h);lab(cx,cap,x+3,y-5,'left',lc||'#ffd166');}
+function panel(cx,x,y,w,h,lines){cx.fillStyle='#120610';cx.fillRect(x,y,w,h);cx.strokeStyle='#7a2e62';cx.strokeRect(x,y,w,h);cx.font='17px monospace';cx.fillStyle='#ff6b6b';cx.textAlign='left';lines.forEach((s,i)=>cx.fillText(s,x+10,y+h*(i+1)/(lines.length+1)+6));}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),tt=performance.now()/1000;cx.clearRect(0,0,W,H);const jit=k=>0.35*Math.sin(tt*2.3+k*1.7)+0.2*Math.sin(tt*5.1+k);
+  if(c.mo==='v'){const s=venturi(c),bx=W*0.05,bw=W*0.56,yb=H*0.66,yt=H*0.06,Yb=z=>yb-z/600*(yb-yt);
+    cx.fillStyle='#e8dfe6';cx.fillRect(bx,yt-4,bw,yb-yt+8);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';for(let z=0;z<=600;z+=10){cx.beginPath();cx.moveTo(bx,Yb(z));cx.lineTo(bx+(z%100?6:12),Yb(z));cx.stroke();if(z%100===0)cx.fillText(String(z),bx+14,Yb(z)+4);}
+    const X=i=>bx+bw*0.12+XS[i]*bw*0.84;s.h.forEach((hh,i)=>{const lvl=hh+jit(i);cx.fillStyle='rgba(158,197,232,0.75)';cx.fillRect(X(i)-3,Yb(lvl),6,yb-Yb(lvl)+H*0.06);cx.strokeStyle='#7a6a75';cx.strokeRect(X(i)-3,yt,6,yb-yt+H*0.06);lab(cx,String(i+1),X(i),yt-8+2,'center','#2a0920');
+      if(i===c.pz-1){cx.strokeStyle='#ff4fb0';cx.strokeRect(X(i)-7,Yb(lvl)-8,14,16);}});
+    const yc=H*0.8,sc=H*0.0042;cx.fillStyle='rgba(158,197,232,0.6)';cx.beginPath();cx.moveTo(bx,yc-D1*sc);for(let i=0;i<6;i++)cx.lineTo(X(i),yc-s.ds[i]*sc);cx.lineTo(bx+bw,yc-D1*sc);cx.lineTo(bx+bw,yc+D1*sc);for(let i=5;i>=0;i--)cx.lineTo(X(i),yc+s.ds[i]*sc);cx.lineTo(bx,yc+D1*sc);cx.closePath();cx.fill();
+    cx.strokeStyle='#d8c8d2';cx.lineWidth=2;cx.stroke();cx.lineWidth=1;for(let i=0;i<6;i++){cx.fillStyle='#7a6a75';cx.fillRect(X(i)-2,yb+H*0.06,4,yc-s.ds[i]*sc-yb-H*0.06);}
+    lab(cx,`${T.vent}: D₁ = ${dec(D1,1)} mm, D₂ = ${dec(s.d2,2)} mm · ${T.therm}: ${dec(TW,1)} °C`,bx,H*0.96,'left');
+    col(cx,W*0.66,H*0.08,W*0.13,H*0.5,Math.round(s.h[c.pz-1]),30,s.h[c.pz-1]+jit(c.pz-1),10,`${T.tube} ${c.pz} (mm)`);}
+  else if(c.mo==='p'){const s=pitot(c),bx=W*0.05,bw=W*0.2,yb=H*0.52,yt=H*0.06,Yb=z=>yb-z/600*(yb-yt),hs=s.hs,ht=hs+s.u(c.r)**2/(2*G)*1000*(1+0.01*Math.sin(tt*3.7));
+    cx.fillStyle='#e8dfe6';cx.fillRect(bx,yt-4,bw,yb-yt+8);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';for(let z=0;z<=600;z+=10){cx.beginPath();cx.moveTo(bx,Yb(z));cx.lineTo(bx+(z%100?6:12),Yb(z));cx.stroke();if(z%100===0)cx.fillText(String(z),bx+14,Yb(z)+4);}
+    [[hs+jit(1),bx+bw*0.55,T.stat],[ht+jit(2),bx+bw*0.8,T.tot]].forEach(([l,x,n])=>{cx.fillStyle='rgba(158,197,232,0.75)';cx.fillRect(x-3,Yb(l),6,yb-Yb(l));cx.strokeStyle='#7a6a75';cx.strokeRect(x-3,yt,6,yb-yt);});
+    lab(cx,'S',bx+bw*0.55+6,yb-4,'left','#2a0920');lab(cx,'T',bx+bw*0.8+6,yb-4,'left','#2a0920');
+    const yc=H*0.72,R=H*0.1,px0=W*0.05,px1=W*0.62,py=yc-c.r/s.R*R;cx.fillStyle='rgba(158,197,232,0.45)';cx.fillRect(px0,yc-R,px1-px0,2*R);cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.moveTo(px0,yc-R);cx.lineTo(px1,yc-R);cx.moveTo(px0,yc+R);cx.lineTo(px1,yc+R);cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='rgba(255,255,255,0.35)';for(let k=-8;k<=8;k++){const r=k/8*s.R*0.97,L=s.u(r)/s.um*W*0.12;cx.beginPath();cx.moveTo(W*0.08,yc-r/s.R*R);cx.lineTo(W*0.08+L,yc-r/s.R*R);cx.stroke();}
+    cx.strokeStyle='#2a0920';cx.lineWidth=3;cx.beginPath();cx.moveTo(W*0.38,yc-R-H*0.08);cx.lineTo(W*0.38,py);cx.lineTo(W*0.3,py);cx.stroke();cx.lineWidth=1;cx.fillStyle='#ffd166';cx.beginPath();cx.arc(W*0.3,py,3,0,TAU);cx.fill();
+    cx.fillStyle='#2a0920';cx.fillRect(W*0.5,yc-R-H*0.06,3,H*0.06);lab(cx,T.flowd+' →',W*0.14,yc+R+14,'left');
+    col(cx,W*0.29,H*0.08,W*0.12,H*0.38,Math.round(hs),30,hs+jit(1),10,T.stat+' (mm)');col(cx,W*0.44,H*0.08,W*0.12,H*0.38,Math.round(ht),30,ht+jit(2),10,T.tot+' (mm)');
+    strip(cx,W*0.6,H*0.95-24,24,c.r,7,0.5,5,T.trav+' (mm)');
+    lab(cx,`${T.pipe}: D = ${dec(DP,1)} mm · ${T.therm}: ${dec(TW,1)} °C`,W*0.64,H*0.5,'left');}
+  else{const s=capil(c),tx=W*0.05,tw=W*0.12,ya=H*0.78,hs=H*0.00055,lv=ya-c.h*hs;
+    cx.fillStyle='rgba(158,197,232,0.5)';cx.fillRect(tx,lv,tw,ya-lv+H*0.06);cx.strokeStyle='#d8c8d2';cx.lineWidth=2;cx.strokeRect(tx,H*0.12,tw,ya-H*0.12+H*0.06);cx.lineWidth=1;
+    cx.fillStyle='#7a6a75';cx.fillRect(tx+tw,H*0.12,tw*0.15,ya-H*0.12);lab(cx,T.tank,tx+tw/2,H*0.09,'center');
+    const x0=tx+tw,x1=W*0.55;cx.fillStyle='rgba(158,197,232,0.6)';cx.fillRect(x0,ya-3,x1-x0,6);cx.strokeStyle='#d8c8d2';cx.strokeRect(x0,ya-4,x1-x0,8);
+    cx.strokeStyle='#ff4fb0';cx.lineWidth=1.5;cx.beginPath();if(s.lam){cx.moveTo(x0+4,ya);cx.lineTo(x1,ya);}else{cx.moveTo(x0+4,ya);for(let x=x0+4;x<x1;x+=3){const f=Math.min(1,(x-x0)/((x1-x0)*0.25));cx.lineTo(x,ya+f*2.6*Math.sin(x*0.35+tt*20+Math.sin(x*0.07)*3));}}cx.stroke();cx.lineWidth=1;
+    if(!s.lam){cx.fillStyle='rgba(255,79,176,0.25)';cx.fillRect(x0+(x1-x0)*0.3,ya-3,(x1-x0)*0.7,6);}
+    lab(cx,T.dye,x0+6,ya-12,'left');lab(cx,`${T.cap}: d = ${dec(DC[c.dc],3)} mm, L = ${LC} mm · ${T.therm}: ${dec(s.T,1)} °C`,x0+6,ya+26,'left');
+    const mx=W*0.6,mw=W*0.045,my0=H*0.83,my1=H*0.98,vol=c.mo==='c'&&coll.k===key(c)?coll.m:0,Ym=ml=>my1-ml/100*(my1-my0);cx.fillStyle='rgba(158,197,232,0.55)';cx.fillRect(mx,Ym(Math.min(100,vol)),mw,my1-Ym(Math.min(100,vol)));cx.strokeStyle='#d8c8d2';cx.strokeRect(mx,my0-10,mw,my1-my0+10);
+    for(let ml=0;ml<=100;ml+=20){cx.beginPath();cx.moveTo(mx,Ym(ml));cx.lineTo(mx+6,Ym(ml));cx.stroke();}
+    if(coll.on&&c.mo==='c'){cx.strokeStyle='rgba(158,197,232,0.8)';cx.beginPath();cx.moveTo(x1,ya);cx.quadraticCurveTo(mx+mw/2,ya,mx+mw/2,my0-8);cx.stroke();}
+    col(cx,W*0.27,H*0.08,W*0.12,H*0.4,Math.round(c.h),30,c.h+jit(1)*0.3,10,T.lvl+' (mm)');col(cx,W*0.47,H*0.08,W*0.1,H*0.4,Math.round(vol),12,vol,5,'V (mL)');}
+  // stopwatch and balance
+  const cv=coll.k===key(c);panel(cx,W*0.66,H*0.66,W*0.32,H*0.2,c.mo==='c'?[`t = ${dec(cv?coll.t:0,2)} s`]:[`t = ${dec(cv?coll.t:0,2)} s`,`m = ${dec(cv?coll.m:0,3)} kg`]);
+  if(c.mo!=='c')lab(cx,T.bal,W*0.66,H*0.64,'left');}
+function tick(){const now=performance.now(),dt=(now-ts)/1000;ts=now;if(coll.on){const c=cfg();if(key(c)!==coll.k){coll.on=false;coll.done=false;$('msg').textContent=T.chg;}else{coll.t+=dt;coll.m+=flow(c)*dt*(c.mo==='c'?1e6:rhoW(TW));}}}
+const U={v:['Δh (mm)','Q (L/s)'],p:['r (mm)','u (m/s)'],c:['h (mm)','Q (mL/s)']};
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T['mo_'+r.mo]}${r.tag}</td><td>${dec(r.a,r.mo==='p'?1:0)}</td><td>${sig(r.b,4)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');$('u1').textContent=U[cfg().mo][0]+' · '+U[cfg().mo][1];gplot();
+  mail(`T = ${dec(TW,1)} C\n`+rows.map((r,i)=>`${i+1}: ${r.mo}${r.tag} ${JSON.stringify(r.raw)} ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg();$('fitr').innerHTML='';
+  if(c.mo==='v'){const Q=rows.filter(r=>r.ok&&r.mo==='v'&&r.d2===c.d2),xs=Q.map(r=>Math.sqrt(r.a/1000)),ys=Q.map(r=>r.b),xm=Math.max(0.3,...xs)*1.1,ym=Math.max(0.1,...ys)*1.15,{X,Y}=axes(v,0,xm,0,ym,'√Δh (√m)','Q (L/s)');dots(cx,X,Y,xs,ys);
+    if(Q.length>=2){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,xm);$('fitr').innerHTML=`Q = ${sig(f.b,4)}·√Δh (L/s, Δh ${T.inm})`;}else $('fitr').innerHTML=T.need2;}
+  else if(c.mo==='p'){const Q=rows.filter(r=>r.ok&&r.mo==='p'&&r.q===c.q),xs=Q.map(r=>r.a),ys=Q.map(r=>r.b),ym=Math.max(0.5,...ys)*1.15,{X,Y}=axes(v,-21,21,0,ym,'r (mm)','u (m/s)');dots(cx,X,Y,xs,ys);
+    if(Q.length<2)$('fitr').innerHTML=T.need2;else $('fitr').innerHTML=T.trapz;}
+  else{const Q=rows.filter(r=>r.ok&&r.mo==='c'&&r.dc===c.dc&&r.tc===c.tc),xs=Q.map(r=>r.b),ys=Q.map(r=>r.a/r.b),xm=Math.max(1,...xs)*1.1,ym=Math.max(10,...ys)*1.15,{X,Y}=axes(v,0,xm,0,ym,'Q (mL/s)','h/Q (mm·s/mL)');
+    dots(cx,X,Y,xs.filter((_,i)=>Q[i].lam),ys.filter((_,i)=>Q[i].lam),'#ff4fb0');dots(cx,X,Y,xs.filter((_,i)=>!Q[i].lam),ys.filter((_,i)=>!Q[i].lam),'#9ec5e8');
+    const L=Q.filter(r=>r.lam);if(L.length>=2){const f=linfit(L.map(r=>r.b),L.map(r=>r.a/r.b));fitline(cx,X,Y,f,0,xm);$('fitr').innerHTML=`h/Q = ${sig(f.a,4)} + ${sig(f.b,3)}·Q (${T.lamp})`;}else $('fitr').innerHTML=T.need2;}}
+$('col').onclick=()=>{const c=cfg();if(coll.on){coll.on=false;coll.done=true;$('col').textContent=T.cstart;}else{coll={on:true,t:0,m:0,done:false,k:key(c)};$('col').textContent=T.cstop;$('msg').textContent='';}scene();};
+$('rec').onclick=()=>{const c=cfg(),bad=[];let r;
+  if(c.mo==='p'){const s=pitot(c),raw={r:num('i1'),hs:num('i2'),ht:num('i3')};if(![raw.r,raw.hs,raw.ht].every(isFinite)){$('msg').textContent=T.need;return;}
+    if(!near(raw.r,c.r,0.15))bad.push('r');if(!near(raw.hs,s.hs,1.5))bad.push(T.stat);const ht=s.hs+s.u(c.r)**2/(2*G)*1000;if(!near(raw.ht,ht,1.5))bad.push(T.tot);
+    r={mo:'p',q:c.q,a:raw.r,b:Math.sqrt(2*G*Math.max(0,raw.ht-raw.hs)/1000),raw,tag:` · ${c.q} %`};}
+  else{if(!coll.done||coll.k!==key(c)){$('msg').textContent=T.nocol;return;}
+    if(c.mo==='v'){const s=venturi(c),raw={h1:num('i1'),h3:num('i2'),m:num('i3'),t:num('i4')};if(![raw.h1,raw.h3,raw.m,raw.t].every(isFinite)||raw.t<=0){$('msg').textContent=T.need;return;}
+      if(!near(raw.h1,s.h[0],1.5))bad.push('h₁');if(!near(raw.h3,s.h[2],1.5))bad.push('h₃');if(!near(raw.m,coll.m,0.0015))bad.push('m');if(!near(raw.t,coll.t,0.011))bad.push('t');
+      r={mo:'v',d2:c.d2,a:raw.h1-raw.h3,b:raw.m/rhoW(TW)*1000/raw.t,raw,tag:` · D₂ ${c.d2.replace('.',T.dec)}`,Cd:s.Cd};}
+    else{const s=capil(c),raw={h:num('i1'),V:num('i2'),t:num('i3')};if(![raw.h,raw.V,raw.t].every(isFinite)||raw.t<=0){$('msg').textContent=T.need;return;}
+      if(!near(raw.h,c.h,1.5))bad.push('h');if(!near(raw.V,coll.m,0.6))bad.push('V');if(!near(raw.t,coll.t,0.011))bad.push('t');
+      r={mo:'c',dc:c.dc,tc:c.tc,a:raw.h,b:raw.V/raw.t,raw,lam:s.lam,Re:s.Re,tag:` · d ${c.dc.replace('.',T.dec)} · ${TCs[c.tc]} °C`};}}
+  r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),out=[],cd=num('k1'),qp=num('k2'),et=num('k3'),rc=num('k4');
+  if(isFinite(cd)){const Q=rows.filter(r=>r.ok&&r.mo==='v');if(!Q.length)out.push(T.noq);else{const m=Q.reduce((a,r)=>a+r.Cd,0)/Q.length,ok=near(cd,m,0.025*m);out.push(`<span ${okc(ok)}>C_d: ${ok?T.okcalc:T.badcd}</span>`);}}
+  if(isFinite(qp)){const s=pitot(c),ok=near(qp,s.Q*1000,0.04*s.Q*1000);out.push(`<span ${okc(ok)}>Q (Pitot, ${c.q} %): ${ok?T.okcalc:T.badqp}</span>`);}
+  if(isFinite(et)){const T0=TCa[c.tc],e=nuW(T0)*rhoW(T0)*1000,ok=near(et,e,0.04*e);out.push(`<span ${okc(ok)}>η (${dec(T0,1)} °C): ${ok?T.okcalc:T.bade}</span>`);}
+  if(isFinite(rc)){const ok=near(rc,RC,0.12*RC);out.push(`<span ${okc(ok)}>Re_cr: ${ok?T.okcalc:T.badrc}</span>`);}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+const IN={v:[['h₁ (mm)','1'],['h₃ (mm)','1'],['m (kg)','0.001'],['t (s)','0.01']],p:[['r (mm)','0.1'],['h_s (mm)','1'],['h_t (mm)','1']],c:[['h (mm)','1'],['V (mL)','0.5'],['t (s)','0.01']]};
+function info(){const c=cfg();for(const m of['v','p','c'])$('w'+m).style.display=c.mo===m?'':'none';$('wq').style.display=c.mo!=='c'?'':'none';$('wcol').style.display=c.mo!=='p'?'':'none';
+  IN[c.mo].forEach(([l,s],i)=>{$('l'+(i+1)).textContent=l;$('i'+(i+1)).step=s;});$('n4').style.display=c.mo==='v'?'':'none';$('vqv').textContent=c.q;$('rpv').textContent='';$('hcv').textContent='';
+  $('hi').textContent=T['h_'+c.mo];$('gp').textContent=T['g_'+c.mo];$('u1').textContent=U[c.mo][0]+' · '+U[c.mo][1];scene();gplot();}
+['mo','d2','dc','tc','pz'].forEach(i=>{$(i).onchange=()=>{info();};});['vq','rp','hc'].forEach(i=>{$(i).oninput=$(i).onchange=()=>info();});
+function loop(){tick();scene();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();};
+window._demo=()=>{$('mo').value='v';$('d2').value='12.5';for(const q of[20,35,50,65,80,100]){const c={mo:'v',d2:'12.5',q},s=venturi(c);rows.push({mo:'v',d2:'12.5',a:s.h[0]-s.h[2],b:s.Q*1000,raw:{},tag:' · D₂ 12,5',ok:true,Cd:s.Cd});}$('vq').value=80;$('pz').value=3;tbl();info();};
+window._t={venturi,pitot,capil,nuW,rhoW,DT,DP,DC,RC,TW,TCa,QPM,cfg,key,rows:()=>rows,coll:()=>coll,setColl:(t)=>{const c=cfg();coll={on:false,done:true,k:key(c),t,m:flow(c)*t*(c.mo==='c'?1e6:rhoW(TW))};}};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

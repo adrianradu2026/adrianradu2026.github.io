@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanical Equivalent of Heat (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a copper drum turned by a crank under a friction band tensioned by a weight (Callendar's method), with a revolution counter, a spring balance and a thermometer. You count the turns, measure the friction force and the temperature rise, compensate the heat losses, and determine the mechanical equivalent of heat and the specific heat of an unknown metal.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mechanical Equivalent of Heat (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a copper drum turned by a crank under a friction band tensioned by a weight (Callendar's method), with a revolution counter, a spring balance and a thermometer. You count the turns, measure the friction force and the temperature rise, compensate the heat losses, and determine the mechanical equivalent of heat and the specific heat of an unknown metal.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/mechanical-heat-equivalent/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/6}@media(max-width:600px){#f0{aspect-ratio:4/4}#f1{aspect-ratio:4/2.6}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#thermodynamics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Mechanical Equivalent of Heat</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>You turn a crank and a copper cylinder warms up: <span class="hl hw">work</span> becomes <span class="hl hc">heat</span>, always in the same ratio, 4.19 J per calorie. The weight on the band gives the force, the counter the distance, the thermometer the heat. One trap remains: the drum also exchanges heat with the <span class="hl hb">room</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="mechanical-heat-equivalent-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="dr">Drum</label><select id="dr"><option value="cu" selected>copper</option><option value="al">aluminium</option><option value="x">metal X</option></select></div><div><label for="mm">Weight</label><select id="mm"><option value="1">1 kg</option><option value="2">2 kg</option><option value="3">3 kg</option><option value="4">4 kg</option><option value="5" selected>5 kg</option></select></div></div><div><label for="ff" id="lff"></label><input id="ff" type="range" min="0" max="2" step="0.1" value="0"></div><div class="row"><div><label for="sp">Time</label><select id="sp"><option value="1" selected>real</option><option value="5">×5</option><option value="20">×20</option></select></div></div><div class="row"><button id="cool">Cool the drum</button><button id="zero">Zero counter and stopwatch</button></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>M (kg)</th><th>n</th><th>θ (°C)</th><th>F′ (N)</th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate: the mechanical equivalent of heat (from the copper-drum measurements, with c = 0.0920 cal/(g·K)) and the specific heat of metal X.</p><div class="row"><div><label for="rj">J (J/cal)</label><input id="rj" type="number" step="0.01"></div><div><label for="rc">c<sub>X</sub> (J/(kg·K))</label><input id="rc" type="number" step="1"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A cylindrical metal drum, whose diameter and mass are displayed, is turned by a crank. A friction band is wound two and a half times around the drum: a weight M (1–5 kg) hangs from one end, and the other end is attached to a spring balance fixed to the frame. While the drum is turned, friction keeps the weight suspended and the spring balance shows a small force F′.</p><p>The probe of a digital thermometer (0.01 °C) sits on the drum axis. A counter counts the turns and a stopwatch measures the time. The drums (copper, aluminium and the unknown metal X) can be cooled a few degrees below room temperature before the measurement. The heat capacity of the probe and of the heated part of the band is 1 cal/K = 4.19 J/K.</p><p>What the app simulates: the heating of the drum by friction and the heat exchange with the room air, proportional to the temperature difference. The diameter and masses of the drums, the room temperature, the friction coefficient of the band, the heat losses and the specific heat of metal X differ from one student to another.</p></details>
+<details><summary>Theory</summary><p>As long as the weight stays suspended, the friction force between band and drum is F = M·g − F′. In one turn the points of the drum surface travel π·d, so in n turns the work of friction is W = (M·g − F′)·π·d·n. It is entirely converted into heat in the drum.</p><p>The heat received raises the temperature by Δθ: Q = (m·c + C₀)·Δθ. If Q is expressed in calories (c = 0.0920 cal/(g·K) for copper, C₀ = 1 cal/K) and W in joules, the ratio J = W/Q is the mechanical equivalent of heat, 4.186 J/cal. Today the calorie is defined through the joule, and the experiment actually measures the specific heat of the metal: c = (W/Δθ − C₀)/m.</p><p>The drum exchanges heat with the room at the rate k·(θ − θ_room). Rumford proposed a compensation: start with the drum δ degrees below room temperature and stop δ degrees above it; the heat gained below room temperature approximately offsets that lost above room temperature.</p></details>
+<details><summary>Procedure</summary><p>Choose the copper drum and the 5 kg weight. Cool the drum, zero the counter and note the initial temperature. Turn the crank at 1–2 rev/s and record the number of turns and the temperature every 20–30 turns, until the drum is as far above room temperature as it was below it at the start. Note the spring-balance reading.</p><p>Repeat with the 2 kg weight, then with the aluminium drum and with drum X. Also make an uncompensated run: start from room temperature and see how the graph bends. Stop the crank with the drum warm and watch it cool.</p></details>
+<details><summary>Data processing</summary><p>For each series plot the temperature against the number of turns and take Δθ and n between points symmetric about room temperature (or the slope of the line around room temperature). Calculate W, then Q in calories for copper and the ratio J = W/Q.</p><p>For aluminium and metal X calculate the specific heat in J/(kg·K). Compare the aluminium value with the tabulated one (897 J/(kg·K)). Evaluate the error made by neglecting F′ and by neglecting the heat capacity of the probe.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>With the losses compensated, J usually comes out between 4.1 and 4.3 J/cal. Without compensation, starting from room temperature, the result is 5–10 % too high, and the error grows if the weight is small or the crank slow, because the experiment takes longer. Neglecting the force F′ adds 3–6 %.</p><p>The fact that the ratio W/Q is the same for any weight, any speed of rotation and any metal is the content of the first law of thermodynamics: heat and work are two forms of transfer of the same quantity, energy. Joule arrived at 4.15 J/cal in 1845, with paddles turned in water by falling weights; Callendar brought the method into the teaching laboratory.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "stopped", "reset": "Reset", "com": "Comments", "subj": "Feedback: mechanical equivalent of heat", "room": "room:", "th": "thermometer", "cnt": "turns", "sw": "stopwatch", "ff": "Crank", "tps": "rev/s", "d": {"cu": "Cu", "al": "Al", "x": "X"}, "need3": "Record at least three points in the same series (same drum, same weight).", "ok": "correct result ✓", "badj": "J = W/Q, with W = (M·g − F′)·π·d·n and Q = (m·c + 1 cal/K)·Δθ in calories. Start with the drum colder than the room and stop equally far above it.", "badc": "c_X = [(M·g − F′)·π·d·n/Δθ − 4.19 J/K]/m; compensate the losses by starting below room temperature.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Callendar-type apparatus: metal drum turned by a crank under a friction band loaded with a weight; work F*pi*d*n heats the drum, which also exchanges heat with the room
+const R=(a,b)=>a+(b-a)*Math.random(),G=9.81,DD=Math.round(R(45,50)*10)/10,TR=Math.round(R(20,24)*10)/10,KL=R(0.26,0.34),MU=R(0.18,0.22),C0=4.19;
+const DR={cu:{c:385,m:Math.round(R(600,700))},al:{c:897,m:Math.round(R(200,250))},x:{c:R(420,520),m:Math.round(R(550,650))}};
+let Td=TR,ph=0,n0=0,ts=0,tr=[],rows=[],last=performance.now(),nxt=0,fz=0;
+const cfg=()=>({dr:$('dr').value,M:+$('mm').value,f:+$('ff').value,sp:+$('sp').value});
+const Fs=c=>c.M*G*Math.exp(-MU*5*Math.PI),Cd=c=>DR[c.dr].m/1000*DR[c.dr].c+C0,nn=()=>Math.floor(ph/TAU)-n0;
+function adv(dt,c){let r=dt;const P=(c.M*G-Fs(c))*Math.PI*DD/1000*c.f;while(r>1e-9){const h=Math.min(0.05,r);Td+=(P-KL*(Td-TR))/Cd(c)*h;ph+=TAU*c.f*h;ts+=h;r-=h;if(ts>=nxt){tr.push([ts,Td+0.004*gauss()]);nxt+=1;if(tr.length>6000)tr.splice(0,1000);}}}
+function box(cx,x,y,w,h,txt,lb){cx.fillStyle='#0b0f14';cx.fillRect(x,y,w,h);cx.strokeStyle='#39424f';cx.strokeRect(x,y,w,h);cx.fillStyle='#7dffa0';cx.font='600 '+Math.min(22,h*0.42,w*0.15)+'px monospace';cx.textAlign='center';cx.fillText(txt,x+w/2,y+h*0.66);cx.font=F11;cx.fillStyle='#c9ccd2';cx.fillText(lb,x+w/2,y-5);}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);const mob=W<500,ox=mob?W*0.5:W*0.3,oy=mob?H*0.38:H*0.45,r=Math.min(W,H)*0.13;
+  cx.fillStyle='#39424f';cx.fillRect(ox-r*2.2,oy-r*2.3,r*4.4,8);
+  cx.strokeStyle='#c9ccd2';cx.lineWidth=2;cx.beginPath();cx.moveTo(ox-r,oy);cx.lineTo(ox-r,oy-r*1.2);cx.stroke();cx.beginPath();cx.moveTo(ox+r,oy);cx.lineTo(ox+r,oy+r*1.5);cx.stroke();
+  cx.fillStyle='#8d99a8';cx.fillRect(ox-r-7,oy-r*2.3+8,14,r*1.1-8);lab(cx,`${dec(Fs(c)+fz,1)} N`,ox-r-12,oy-r*1.6,'right','#7dffa0');
+  const wm=r*(0.5+0.1*c.M);cx.fillStyle='#ffd166';cx.fillRect(ox+r-wm/2,oy+r*1.5,wm,wm);cx.fillStyle='#1a0a16';cx.font=F12;cx.textAlign='center';cx.fillText(c.M+' kg',ox+r,oy+r*1.5+wm/2+4);
+  cx.fillStyle={cu:'#c8703a',al:'#c9ccd2',x:'#ff4fb0'}[c.dr];cx.beginPath();cx.arc(ox,oy,r,0,TAU);cx.fill();cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.arc(ox,oy,r+1.5,Math.PI,TAU);cx.stroke();cx.lineWidth=1;
+  for(let k=0;k<4;k++){const q=ph+k*Math.PI/2;cx.strokeStyle='rgba(0,0,0,.35)';cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+r*Math.cos(q),oy+r*Math.sin(q));cx.stroke();}
+  const hx=ox+r*1.7*Math.cos(ph),hy=oy+r*1.7*Math.sin(ph);cx.strokeStyle='#9ec5e8';cx.lineWidth=4;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(hx,hy);cx.stroke();cx.lineWidth=1;cx.fillStyle='#9ec5e8';cx.beginPath();cx.arc(hx,hy,6,0,TAU);cx.fill();
+  lab(cx,`d = ${dec(DD,1)} mm · m = ${DR[c.dr].m} g`,10,18,'left');lab(cx,`${T.room} ${dec(TR,1)} °C`,W-10,18,'right','#ffd166');
+  const bw=mob?W*0.29:W*0.26,bh=mob?H*0.11:H*0.16,bx=mob?W*0.03:W*0.62;const B=(i,t,l)=>mob?box(cx,bx+i*(bw+W*0.035),H*0.84,bw,bh,t,l):box(cx,bx,H*0.16+i*(bh+H*0.1),bw,bh,t,l);
+  B(0,dec(Td+0.004*Math.sin(ts*3),2)+' °C',T.th);B(1,''+nn(),T.cnt);B(2,dec(ts,0)+' s',T.sw);}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(120,ts),ys=tr.map(p=>p[1]),lo=Math.min(TR-4,...ys),hi=Math.max(TR+4,...ys),{X,Y}=axes(v,0,t1,lo,hi,'t (s)','θ (°C)');
+  cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(TR));cx.lineTo(X(t1),Y(TR));cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#ff4fb0';cx.lineWidth=1.5;cx.beginPath();tr.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.stroke();cx.lineWidth=1;}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1} ${T.d[r.dr]}</td><td>${r.M}</td><td>${r.n}</td><td>${dec(r.T,2)}</td><td>${dec(r.F,1)}</td></tr>`).join('');gplot();mail(rows.map((r,i)=>`${i+1}: ${r.dr} M=${r.M} n=${r.n} T=${dec(r.T,2)} Fs=${dec(r.F,1)}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg(),S=rows.filter(r=>r.dr===c.dr&&r.M===c.M&&r.s===ser),xs=S.map(r=>r.n),ys=S.map(r=>r.T);const{X,Y}=axes(v,0,Math.max(100,...xs)*1.05,Math.min(TR-4,...ys),Math.max(TR+4,...ys),'n','θ (°C)');dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,Math.max(...xs));$('fitr').innerHTML=`θ = ${dec(f.a,2)} + ${sig(f.b,3)}·n`;}else $('fitr').innerHTML=T.need3;}
+let ser=0;
+function zero(){n0=Math.floor(ph/TAU);ts=0;nxt=0;tr=[];ser++;}
+$('cool').onclick=()=>{Td=TR-R(2.6,3.4);zero();};$('zero').onclick=zero;
+$('rec').onclick=()=>{const c=cfg();rows.push({dr:c.dr,M:c.M,n:nn(),T:Math.round((Td+0.004*gauss())*100)/100,F:Math.round((Fs(c)+fz)*10)/10,s:ser});tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const o=[],j=num('rj'),cx=num('rc');
+  if(isFinite(j)){const ok=near(j,4.186,0.1);o.push(`<span ${okc(ok)}>J: ${ok?T.ok:T.badj}</span>`);}
+  if(isFinite(cx)){const ok=near(cx,DR.x.c,0.03*DR.x.c);o.push(`<span ${okc(ok)}>c<sub>X</sub>: ${ok?T.ok:T.badc}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('lff').innerHTML=`${T.ff}: <b>${c.f?dec(c.f,1)+' '+T.tps:T.stop}</b>`;}
+$('ff').addEventListener('input',info);$('dr').addEventListener('input',()=>{Td=TR;zero();gplot();});$('mm').addEventListener('input',()=>{zero();gplot();});
+let acc=0;function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const c=cfg();adv(dt*c.sp,c);acc+=dt;if(acc>0.25){acc=0;fz=0.06*gauss();chart();}setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();chart();gplot();};
+window._demo=()=>{$('mm').value='5';$('ff').value='1.5';info();Td=TR-3;zero();const c=cfg();for(let k=0;k<=8;k++){rows.push({dr:'cu',M:5,n:nn(),T:Td,F:Fs(c),s:ser});adv(20,c);}$('ff').value='1.5';tbl();chart();};
+window._t={DD,TR,DR,KL,C0,Fs,Cd,cfg,nn,adv:d=>adv(d,cfg()),T:()=>Td,set:v=>{Td=v;},zero};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,7 +1,7 @@
 // Quiz questions for the Flammersfeld method lab (English).
 const QAR=Math.PI*0.005**2,QTP=(g,m,V)=>2*Math.PI*Math.sqrt(m/1000*V/1000/(g*(101325+9.81*m/1000/QAR)*QAR*QAR));   // tube section (m²); period (s) for m in g, V in L
 const QUIZ=[
- {q:"The piston oscillates on the gas cushion because, when it is displaced,…",o:["the pressure of the enclosed gas changes and pushes it back toward equilibrium", "the air flow through the tube pulls it back toward the center", "the walls of the tube act on it like an elastic spring"],a:0,
+ {q:"The piston oscillates on the gas cushion because, when it is displaced,…",o:["the pressure of the enclosed gas changes and pushes it back towards equilibrium", "the air flow through the tube pulls it back towards the centre", "the walls of the tube act on it like an elastic spring"],a:0,
   e:"For pV<sup>γ</sup> constant, a displacement x changes the pressure by −γpAx/V: the stiffness is γpA²/V."},
  {q:"Why does the adiabatic exponent appear in the period?",o:["the oscillations are too fast for the gas to exchange heat with the walls", "the gas is heated by the friction of the piston on the tube", "the reservoir is thermally insulated from the room"],a:0,
   e:"A very slow cycle would be isothermal, and the effective exponent would tend to 1."},

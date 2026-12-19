@@ -51,8 +51,14 @@ summary{cursor:pointer;color:var(--sky);font-weight:600}
 details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 #f0{aspect-ratio:16/8}#f1,#f2{aspect-ratio:1/1}#f3{aspect-ratio:16/8}#osc{cursor:crosshair}
-.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}</style></head><body>
-<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Efectul Doppler optic</h1>
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Efectul Doppler optic</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
 <p>Oglinda mobilă a unui <span class="hl hw">interferometru Michelson</span> se îndepărtează uniform, iar lumina reflectată pe ea are frecvența ușor micșorată prin efect Doppler. Suprapusă peste fasciculul de referință, dă <span class="hl hc">bătăi</span> de câțiva herți, adică franje care defilează prin fața unei fotodiode. Numărând pe osciloscop franjele și impulsurile barierei optice care măsoară deplasarea oglinzii, determini <span class="hl hb">lungimea de undă</span> și <span class="hl hb">deplasarea de frecvență</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="optical-doppler-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
@@ -110,7 +116,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 {
 const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: efectul Doppler optic", "slit": "fantă + fotodiodă", "barrier": "barieră optică", "pd": "fotodiodă", "marked": "Marcate", "slope": "panta", "unk": "λ necunoscută: determin-o!", "need": "Fă o înregistrare completă și introdu Z și N."};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
-const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=n>15?(+v).toExponential(3):(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
 function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
@@ -123,8 +129,8 @@ function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;i
   const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
   cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
   const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
-  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
-  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  for(let k=Math.ceil(x0/sx-1e-9), i=0;i<32 && k<=x1/sx+1e-9;k++,i++){const s=k*sx;cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let k=Math.ceil(y0/sy-1e-9), i=0;i<32 && k<=y1/sy+1e-9;k++,i++){const s=k*sy;cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
   cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
 function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
   const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
@@ -161,7 +167,7 @@ function osc(){const v=CV.osc;if(!v)return;const{x:cx,W,H}=v,m={l:10,r:10,t:10,b
   $('mk').textContent=`${T.marked}: N = ${marks[1].size}, Z = ${marks[2].size}`;}
 $('osc').onclick=e=>{if(!rec||run)return;const v=CV.osc,r=$('osc').getBoundingClientRect(),x=(e.clientX-r.left)*v.W/r.width,y=(e.clientY-r.top)*v.H/r.height,m={l:10,r:10},tpd=+$('tb').value,t0=+$('of').value*Math.max(0,rec.Dt-10*tpd),tt=t0+(x-m.l)/(v.W-m.l-m.r)*10*tpd;
   const ch=y<v.H*0.5?1:2,arr=ch===1?rec.pd:rec.pb;let best=-1,bd=0.25*tpd;arr.forEach((p,k)=>{if(Math.abs(p-tt)<bd){bd=Math.abs(p-tt);best=k;}});if(best<0)return;marks[ch].has(best)?marks[ch].delete(best):marks[ch].add(best);osc();};
-function plot(){const v=CV.c3;if(!v)return;const R=rows.filter(r=>r.src===$('ls').value);if(!R.length){axes(v,0,2,0,6,'v (µm/s)','Δf (Hz)');$('fitr').textContent='';return;}
+function plot(){const v=CV.c3;if(!v)return;const R=rows.filter(r=>r.ok&&r.src===$('ls').value);if(!R.length){axes(v,0,2,0,6,'v (µm/s)','Δf (Hz)');$('fitr').textContent='';return;}
   const xs=R.map(r=>r.v*1e6),ys=R.map(r=>r.df);const{X,Y}=axes(v,0,Math.max(...xs)*1.15,0,Math.max(...ys)*1.2,'v (µm/s)','Δf = N/Δt (Hz)'),cx=v.x;cx.fillStyle='#ff4fb0';xs.forEach((x,i)=>{cx.beginPath();cx.arc(X(x),Y(ys[i]),4,0,TAU);cx.fill();});
   if(R.length>=2){let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=x*ys[i];sxx+=x*x;});const b=sxy/sxx,x1=Math.max(...xs)*1.15;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(x1),Y(b*x1));cx.stroke();
     $('fitr').innerHTML=`${T.slope} Δf/v = ${dec(b,3)} µm⁻¹ → λ = 2v/Δf = <b>${dec(2/b*1000,1)}</b> nm`;}else $('fitr').textContent='';}
@@ -170,7 +176,7 @@ function stats(){const out=[];for(const U of [...new Set(rows.map(r=>r.U))]){con
 function table(){$('tbd').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td>${dec(r.U,1)}</td><td>${r.Z}</td><td>${r.N}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+r.tZ+'/'+r.tN}</td><td>${dec(r.lam*1e9,1)}</td><td>${dec(r.df,3)}</td><td>${dec(r.v*1e6,3)}</td><td>${r.src==='hn'?dec(2*r.v/632.8e-9,3):'—'}</td></tr>`).join('');plot();stats();
   mail(rows.map((r,k)=>`${k+1}: ${r.src}, U = ${r.U} V, dt = ${r.Dt} s, Z = ${r.Z}, N = ${r.N}`).join('\n'));}
 $('go').onclick=()=>{rec=newRec();t=0;run=true;marks={1:new Set(),2:new Set()};$('of').value=0;$('msg').textContent='';};
-$('rec').onclick=()=>{const Z=parseInt($('zi').value),N=parseInt($('ni').value);if(!rec||run||!(Z>0)||!(N>0)){$('msg').textContent=T.need;return;}
+$('rec').onclick=()=>{const Z=$('zi').valueAsNumber,N=$('ni').valueAsNumber;if(!rec||run||(!Number.isSafeInteger(Z)||!(Z>0))||(!Number.isSafeInteger(N)||!(N>0))){$('msg').textContent=T.need;return;}
   const tZ=rec.pb.length,tN=rec.pd.length,ds=Z*STEP;rows.push({U:rec.U,Dt:rec.Dt,src:rec.src,Z,N,tZ,tN,ok:Math.abs(Z-tZ)<=1&&Math.abs(N-tN)<=1,lam:2*ds/N,df:N/rec.Dt,v:ds/rec.Dt});$('msg').textContent='';table();};
 $('clr').onclick=()=>{rows=[];table();};
 ['tb','of'].forEach(id=>$(id).oninput=osc);$('ls').onchange=()=>{$('lv').innerHTML=$('ls').value==='unk'?T.unk:`λ = ${dec(lam()*1e9,1)} nm`;rec=null;img=null;draw();};
@@ -184,8 +190,15 @@ document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='num
 fit();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <time id="upd" datetime="2026-12-19">19 decembrie 2026</time></div>
 <script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
-<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://adrianradu2026.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+</script>
 </body></html>

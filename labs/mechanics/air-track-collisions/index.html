@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collisions on an Air Track (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: two gliders with flags slide on an air track through two photogates with a timer; you level the track, measure the flag with a vernier calliper and the masses with a balance, then verify momentum conservation in elastic, partially elastic and perfectly inelastic collisions and in a spring separation, and determine the coefficient of restitution.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/air-track-collisions/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/air-track-collisions/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/air-track-collisions/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/air-track-collisions/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/air-track-collisions/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Collisions on an Air Track (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: two gliders with flags slide on an air track through two photogates with a timer; you level the track, measure the flag with a vernier calliper and the masses with a balance, then verify momentum conservation in elastic, partially elastic and perfectly inelastic collisions and in a spring separation, and determine the coefficient of restitution.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/air-track-collisions/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/air-track-collisions/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/4.2}#f2{aspect-ratio:16/4.6}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Collisions on an Air Track</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>On an air cushion friction nearly vanishes and the two gliders form a practically isolated system along the track: <span class="hl hw">total momentum is conserved</span> in every collision, while <span class="hl hc">kinetic energy</span> is conserved only if the bumpers are elastic. How much of it is lost is shown by the <span class="hl hb">coefficient of restitution</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="air-track-collisions-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Experiment</label><select id="mo"><option value="lv" selected>levelling the track (one glider)</option><option value="t">collision with glider 2 at rest</option><option value="h">head-on collision (both moving)</option><option value="x">spring separation (from rest)</option></select></div><div id="wdir"><div><label for="dir">Launch</label><select id="dir"><option value="r" selected>left to right</option><option value="l">right to left</option></select></div></div><div id="wbu"><div><label for="bu">Bumpers</label><select id="bu"><option value="e" selected>elastic (spring-steel ring)</option><option value="r">rubber</option><option value="v">hook-and-loop (gliders stick)</option></select></div></div><div class="row"><div><label for="a1">Added mass, glider 1</label><select id="a1"><option value="0" selected>0 g</option><option value="50">50 g</option><option value="100">100 g</option><option value="150">150 g</option><option value="200">200 g</option></select></div><div><label for="a2">Added mass, glider 2</label><select id="a2"><option value="0" selected>0 g</option><option value="50">50 g</option><option value="100">100 g</option><option value="150">150 g</option><option value="200">200 g</option></select></div></div><div class="row"><div><label for="sp" id="lsp"></label><select id="sp"><option value="0.25">weak</option><option value="0.4" selected>medium</option><option value="0.55">strong</option></select></div><div id="wsp2"><div><label for="sp2">Glider 2 launcher</label><select id="sp2"><option value="0.25">weak</option><option value="0.4" selected>medium</option><option value="0.55">strong</option></select></div></div></div><div><label for="air">Air flow</label><select id="air"><option value="n" selected>normal</option><option value="l">reduced (more friction)</option></select></div><div><label for="sc">Levelling screw (divisions): <b id="scv"></b></label><input id="sc" type="range" min="-40" max="40" step="1" value="0"></div><div class="row"><button id="go">Launch</button></div><p class="er" id="hi"></p><div><label for="pan">Move the calliper viewer</label><input id="pan" type="range" min="0" max="45" step="0.5" value="10"></div><div class="row"><div><label for="vd">d (mm)</label><input id="vd" type="number" step="0.05"></div><div><label for="vm1">m₁ (g)</label><input id="vm1" type="number" step="0.1"></div><div><label for="vm2">m₂ (g)</label><input id="vm2" type="number" step="0.1"></div></div><div class="row"><div><label for="vv1">v₁ (m/s)</label><input id="vv1" type="number" step="0.001"></div><div><label for="vv2">v₂ (m/s)</label><input id="vv2" type="number" step="0.001"></div></div><div class="row"><div><label for="vv1p">v₁′ (m/s)</label><input id="vv1p" type="number" step="0.001"></div><div><label for="vv2p">v₂′ (m/s)</label><input id="vv2p" type="number" step="0.001"></div></div><p class="er">Signed velocities: positive to the right, negative to the left. A glider that stays between the gates after the collision has velocity ≈ 0.</p><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>v₁</th><th>v₂</th><th>v₁′</th><th>v₂′</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Graph</label><select id="gp"><option value="p" selected>momentum after the collision versus before</option><option value="k">kinetic energy ratio K′/K (glider 2 at rest)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate the mean coefficient of restitution for the bumpers now selected and the mean ratio p′/p for the recorded collisions.</p><div class="row"><div><label for="ee">e</label><input id="ee" type="number" step="0.001"></div><div><label for="pp">p′/p</label><input id="pp" type="number" step="0.001"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The track is 2 m long, an aluminium profile with rows of small holes through which a blower pushes air; the V-shaped gliders float on an air layer a few tenths of a millimetre thick, so sliding friction disappears and only a very small viscous drag remains. One foot of the track has a levelling screw; one division tilts the track by 0.1 mrad.</p><p>Each glider carries, at its middle, a vertical flag of width d that blocks the beam of the photogates. The two gates, at 0.6 m and 1.4 m, are connected to a memory timer that shows, in order, the blocking times Δt for each gate. The flag width is measured with a 0.05 mm vernier calliper, and the glider masses (with the added discs) with an electronic balance.</p><p>Interchangeable bumpers are fitted between the gliders: a spring-steel ring (nearly elastic collision), a rubber bumper (partially elastic) or hook-and-loop strips that lock the gliders together (perfectly inelastic collision). At the ends, spring launchers give three values of the initial velocity; for the separation, a spring compressed between the touching gliders is released.</p><p>What the app simulates: the motion on the track with its real (unknown) tilt and the air drag, the collisions with the bumpers' coefficients of restitution (with small variations from one collision to another), the flags passing through the gates with exact times. The flag width, the base masses, the tilt of the track and the bumpers differ from one student to another. Levelling, the readings, assigning the times to each glider and all calculations are up to you.</p></details>
+<details><summary>Theory</summary><p>Along the track no external forces act on the system of two gliders (friction being negligible), and the forces during the collision are internal, equal and opposite. Total momentum is therefore conserved: m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′. On a tilted track the weight has a component along it, momentum is no longer conserved between the gates and the results are distorted: hence the need for levelling.</p><p>Kinetic energy is conserved only if the deformations of the bumpers are perfectly elastic. In general, the collision is described by the coefficient of restitution e = (v₂′ − v₁′)/(v₁ − v₂), the ratio of the relative speed of separation to that of approach: e = 1 for a perfectly elastic collision, e = 0 for a perfectly inelastic one (the gliders stay together), intermediate values for real bumpers.</p><p>Momentum conservation and the definition of e give the velocities after the collision: v₁′ = [m₁v₁ + m₂v₂ − m₂e(v₁ − v₂)]/(m₁ + m₂) and v₂′ = [m₁v₁ + m₂v₂ + m₁e(v₁ − v₂)]/(m₁ + m₂). For glider 2 initially at rest and r = m₂/m₁, the kinetic energy ratio is K′/K = (1 + e²r)/(1 + r); for a perfectly inelastic collision K′/K = m₁/(m₁ + m₂).</p><p>In the spring separation the initial momentum is zero, so m₁v₁′ = −m₂v₂′: the gliders leave with velocities inversely proportional to their masses, and the spring energy is shared in inverse proportion to the masses.</p><p>The velocity of a glider follows from the blocking time: v = d/Δt. It is the mean velocity over the distance d, practically equal to the instantaneous one, because over a few centimetres the velocity hardly changes.</p><p>Levelling: on a level track, air drag makes a glider slow down slightly between the gates, equally in both directions. A tilt adds an acceleration that slows it in one direction and speeds it up in the other. The track is level when the ratio Δt₂/Δt₁ (time at the second gate met over the first) is the same for launches to the right and to the left.</p></details>
+<details><summary>Procedure</summary><p>Measure the flag width with the calliper: move the viewer until you see the vernier zero, read the whole millimetres on the main scale to its left, then find the vernier division that lines up best with a main-scale division; its number times 0.05 mm is added.</p><p>Level the track: choose levelling, launch the glider in both directions and compare the ratios Δt₂/Δt₁; turn the screw and repeat until the ratios agree within 0.5 %.</p><p>Collisions: choose the type of collision, the bumpers and the added masses, read the masses on the balance and launch. When the gliders have stopped, read the times on the timer, work out from the motion you saw which glider each belongs to and in which direction, calculate the signed velocities and record. Do at least three collisions for each type of bumper, with different mass ratios, then head-on collisions and separations.</p></details>
+<details><summary>Data processing</summary><p>For each collision calculate the momenta p and p′ and the kinetic energies K and K′. On the graph of p′ against p the points should lie on the diagonal; for a separation both momenta are close to zero.</p><p>Calculate the coefficient of restitution for each collision and its mean for each type of bumper. The ratio K′/K for glider 2 at rest is compared with the curves (1 + e²r)/(1 + r): perfectly inelastic collisions fall on the e = 0 curve, elastic ones close to 1.</p><p>Estimate the uncertainty: the relative error of a velocity is the sum of the relative errors of d (0.05 mm in 25 mm, 0.2 %) and Δt (0.01 ms in a few tens of ms); for a momentum add the relative error of the mass.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>A ratio p′/p close to 1, within the uncertainty, verifies momentum conservation for all types of collision, even the perfectly inelastic one, in which a large part of the kinetic energy is lost. The lost energy turns into internal energy of the bumpers (heat, vibrations).</p><p>A ratio p′/p slightly below 1 is explained by air drag between the gate and the collision; a larger systematic deviation that differs between the two directions of motion shows that the track was not well levelled. You can check this by deliberately spoiling the levelling.</p><p>The coefficient of restitution characterises the bumper material, not the masses: its values for the same bumper at different mass ratios should agree. With equal masses and elastic bumpers, glider 1 almost stops and passes nearly all its velocity to the other.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: collisions on an air track", "screw": "levelling screw", "gate": "gate", "bal": "balance", "vern": "vernier calliper, 0.05 mm: read the flag width (main scale in mm, top; vernier, bottom)", "m_lv": "levelling: compare Δt at the two gates, launching in both directions", "m_t": "glider 2 waits between the gates", "m_h": "the gliders move towards each other", "m_x": "the gliders, touching, are pushed apart by a compressed spring", "lsp": "Glider 1 launcher", "lspx": "Spring between the gliders", "s_t": "at rest", "s_h": "head-on", "s_x": "separation", "b_e": "elastic", "b_r": "rubber", "b_v": "hook-and-loop", "h_lv": "Launch the glider from the left and compare Δt at gate 1 and gate 2, then launch it from the right. The track is level when the ratio Δt₂/Δt₁ (second Δt over first) is the same in both directions; turn the screw and repeat.", "h_t": "Launch. The timer shows the blocking times in order: watching the motion, work out which Δt belongs to which glider, before and after the collision, and calculate the signed velocities v = d/Δt.", "h_h": "Choose both launchers and launch. Each glider passes its gate before the collision; afterwards, follow which gate each glider passes and in which direction.", "h_x": "The gliders start at rest, touching, in the middle of the track; the spring pushes them in opposite directions through the two gates. The total momentum before is zero.", "nolv": "Levelling is not recorded in the table: switch to a collision once the track is level.", "norun": "Launch the gliders and wait until they stop.", "need": "Enter all the required quantities.", "badr": "Wrong values: ", "okcalc": "correct calculation ✓", "noe": "You have no correctly recorded collisions with these bumpers.", "nop": "You have no correctly recorded collisions.", "bade": "e = (v₂′ − v₁′)/(v₁ − v₂), averaged over the collisions with these bumpers.", "badp": "p = m₁v₁ + m₂v₂ and p′ = m₁v₁′ + m₂v₂′, then the mean of the ratios p′/p (leaving out head-on collisions with almost zero total momentum).", "needr": "Enter at least one result.", "kleg": "theoretical curves: e = 0 (green) and e = 1 (grey); points: elastic (blue), rubber (gold), hook-and-loop (green)"};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// air track: two gliders with flags, two photogates with a memory timer, launchers, levelling screw, vernier calliper
+const G=9.81,XG=[0.6,1.4],LG=0.2,DF=Math.round((25+0.5*gauss())/0.05)*0.05,MB=[200+0.8*gauss(),200+0.8*gauss()].map(m=>Math.round(m*10)/10),
+  WT=[...Array(8)].map(()=>50+0.15*gauss()),TILT=(Math.random()*2-1)*3e-3,EB=0.95+0.01*gauss(),ER=0.55+0.03*gauss(),SPK=1+0.03*gauss();
+let run=null,t0=0,rows=[],pan=+0;const cfg=()=>({mo:$('mo').value,bu:$('bu').value,a1:+$('a1').value,a2:+$('a2').value,sp:+$('sp').value,sp2:+$('sp2').value,dir:$('dir').value,air:$('air').value,sc:+$('sc').value});
+const mass=(i,a)=>MB[i]+WT.slice(i*4,i*4+a/50).reduce((s,w)=>s+w,0);
+function simulate(c){const th=TILT+c.sc*1e-4,[b,cf]=c.air==='n'?[0.004,0]:[0.03,0.015],m1=mass(0,c.a1)/1000,m2=mass(1,c.a2)/1000,d=DF/1000,two=c.mo!=='lv';
+  let x=[0.25,1.0],v=[c.sp*SPK,0],stuck=false,tc=null,e=c.bu==='e'?EB+0.005*gauss():c.bu==='r'?ER+0.02*gauss():0;
+  if(c.mo==='lv'){if(c.dir==='l'){x[0]=1.75;v[0]=-c.sp*SPK;}}
+  if(c.mo==='h'){x[1]=1.75;v[1]=-c.sp2*SPK;}
+  if(c.mo==='x'){x=[1-LG/2,1+LG/2];const E=c.sp*c.sp*0.1*SPK,J=Math.sqrt(2*E*m1*m2/(m1+m2));v=[-J/m1,J/m2];tc=0;}
+  const ins=[[false,false],[false,false]],ent=[[0,0],[0,0]],ev=[],fr=[],dt=2e-4,stop=[false,false];let t=0,nf=0;
+  while(t<25){const xp=x.slice();for(let i=0;i<(two?2:1);i++){if(stop[i])continue;let a=-G*Math.sin(th)-b*v[i];if(cf){if(Math.abs(v[i])>1e-4)a-=cf*Math.sign(v[i]);else if(Math.abs(G*Math.sin(th))<cf){v[i]=0;continue;}}v[i]+=a*dt;x[i]+=v[i]*dt;}
+    if(stuck){const vm=(m1*v[0]+m2*v[1])/(m1+m2);v=[vm,vm];x[1]=x[0]+LG;}
+    if(two&&!stuck&&x[1]-x[0]<=LG&&v[0]>v[1]){const P=m1*v[0]+m2*v[1],u=v[0]-v[1];if(tc===null)tc=t;if(e===0){stuck=true;v=[P/(m1+m2),P/(m1+m2)];}else{v=[(P-m2*e*u)/(m1+m2),(P+m1*e*u)/(m1+m2)];}x[1]=x[0]+LG;}
+    for(let i=0;i<(two?2:1);i++){if(x[i]-LG/2<0.05){x[i]=0.05+LG/2;v[i]=0;stop[i]=true;}if(x[i]+LG/2>1.95){x[i]=1.95-LG/2;v[i]=0;stop[i]=true;}
+      for(let g=0;g<2;g++){const lo=XG[g]-d/2,hi=XG[g]+d/2,inn=x[i]>lo&&x[i]<hi;if(inn!==ins[i][g]){const ed=(xp[i]<=lo&&x[i]>lo)||(xp[i]>=lo&&x[i]<lo)?lo:hi,f=Math.abs(x[i]-xp[i])>1e-12?(ed-xp[i])/(x[i]-xp[i]):1,tt=t+f*dt;
+          if(inn)ent[i][g]=tt;else ev.push({g,i,t:ent[i][g],dt:tt-ent[i][g],dir:Math.sign(x[i]-xp[i])});ins[i][g]=inn;}}}
+    t+=dt;if(t>=nf/60){fr.push([t,x[0],two?x[1]:null]);nf++;}if((stop[0]||Math.abs(v[0])<1e-5)&&(!two||stop[1]||Math.abs(v[1])<1e-5)&&t>0.5)break;}
+  ev.sort((p,q)=>p.t-q.t);return{c,ev,fr,tc,m1,m2,e,T:t};}
+const vel=(e)=>e?e.dir*DF/1000/e.dt:0;
+function truth(r){const B=i=>r.tc===null?null:[...r.ev].filter(q=>q.i===i&&q.t<r.tc).pop(),A=i=>r.ev.find(q=>q.i===i&&r.tc!==null&&q.t>r.tc);return{v1:vel(B(0)),v2:vel(B(1)),v1p:vel(A(0)),v2p:vel(A(1)),hp:[!!A(0),!!A(1)]};}
+const tnow=()=>run?Math.min(run.T,(performance.now()-t0)/1000):0;
+function frame(){if(!run)return null;const t=tnow(),F=run.fr;let k=Math.min(F.length-1,Math.floor(t*60));return F[k];}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),X=q=>W*0.03+q/2*W*0.94,yt=H*0.66;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#8f8a94';cx.fillRect(X(0),yt,X(2)-X(0),H*0.07);cx.fillStyle='#5b5560';for(let q=0.02;q<2;q+=0.04)cx.fillRect(X(q)-1,yt+2,2,2);cx.fillStyle='#d8c8d2';cx.fillRect(X(0.05)-4,yt-H*0.12,4,H*0.12);cx.fillRect(X(1.95),yt-H*0.12,4,H*0.12);
+  cx.fillStyle='#5b5560';cx.fillRect(X(0.1),yt+H*0.07,8,H*0.16);cx.fillRect(X(1.9)-8,yt+H*0.07,8,H*0.16);lab(cx,`${T.screw}: ${c.sc>0?'+':''}${c.sc}`,X(0.1),H*0.98,'left');
+  const f=frame(),xs=f?[f[1],f[2]]:(c.mo==='x'?[1-LG/2,1+LG/2]:c.mo==='lv'?[c.dir==='l'?1.75:0.25,null]:[0.25,c.mo==='h'?1.75:1.0]),blk=[false,false];
+  for(let g=0;g<2;g++)for(const q of xs)if(q!==null&&Math.abs(q-XG[g])<DF/2000)blk[g]=true;
+  xs.forEach((q,i)=>{if(q===null)return;const x0=X(q-LG/2),x1=X(q+LG/2),h=H*0.13;cx.fillStyle=i?'#9ec5e8':'#ff8ccf';cx.beginPath();cx.moveTo(x0,yt);cx.lineTo((x0+x1)/2,yt-h);cx.lineTo(x1,yt);cx.closePath();cx.fill();
+    cx.fillStyle='#2a0920';cx.fillRect(X(q)-1.5,yt-h-H*0.17,3,H*0.17);cx.fillRect(X(q)-Math.max(2,X(DF/1000)-X(0))/2,yt-h-H*0.17,Math.max(4,X(DF/1000)-X(0)),H*0.06);
+    const a=i?c.a2:c.a1;cx.fillStyle='#ffd166';for(let k=0;k<a/50;k++){cx.fillRect(x0+4,yt-h*0.45+k*0,6,h*0.4);cx.fillRect(x1-10,yt-h*0.45,6,h*0.4);}
+    if(c.mo!=='lv'&&c.mo!=='x'){cx.fillStyle=c.bu==='e'?'#d8c8d2':c.bu==='r'?'#222':'#7dffb0';if(i===0)cx.fillRect(x1-2,yt-h*0.55,5,h*0.4);else cx.fillRect(x0-3,yt-h*0.55,5,h*0.4);}
+    lab(cx,i?'2':'1',(x0+x1)/2,yt-h*0.25,'center','#2a0920');});
+  XG.forEach((g,k)=>{const x=X(g),y0=yt-H*0.56;cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.moveTo(x-12,yt);cx.lineTo(x-12,y0);cx.lineTo(x+12,y0);cx.lineTo(x+12,yt);cx.stroke();cx.lineWidth=1;
+    cx.fillStyle=blk[k]?'#ff4fb0':'#5b2a46';cx.beginPath();cx.arc(x+12,yt-H*0.36,4,0,TAU);cx.fill();lab(cx,`${T.gate} ${k+1}`,x,y0-6);});
+  lab(cx,T['m_'+c.mo],W/2,H*0.1,'center','#ffd166');}
+function panel(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,t=tnow(),E=run?run.ev.filter(q=>q.t+q.dt<=t):[];cx.clearRect(0,0,W,H);
+  [0,1].forEach(g=>{const x=W*(0.02+g*0.33),w=W*0.31;cx.fillStyle='#120610';cx.fillRect(x,H*0.08,w,H*0.84);cx.strokeStyle='#7a2e62';cx.strokeRect(x,H*0.08,w,H*0.84);lab(cx,`${T.gate} ${g+1} — Δt`,x+8,H*0.2,'left');
+    const L=E.filter(q=>q.g===g);cx.font='18px monospace';cx.textAlign='left';cx.fillStyle='#ff6b6b';for(let k=0;k<4;k++){const q=L[k];cx.fillText(`${k+1}: `+(q?(q.dt*1000).toFixed(2).replace('.',T.dec).padStart(7,' ')+' ms':'  ----.-- ms'.replace('.',T.dec)),x+12,H*(0.4+k*0.15));}});
+  const x=W*0.68,w=W*0.3;cx.fillStyle='#120610';cx.fillRect(x,H*0.08,w,H*0.84);cx.strokeStyle='#7a2e62';cx.strokeRect(x,H*0.08,w,H*0.84);lab(cx,T.bal,x+8,H*0.2,'left');const c=cfg();
+  cx.font='18px monospace';cx.fillStyle='#7dffb0';cx.textAlign='left';cx.fillText(`1: ${mass(0,c.a1).toFixed(1).replace('.',T.dec)} g`,x+12,H*0.45);cx.fillText(`2: ${mass(1,c.a2).toFixed(1).replace('.',T.dec)} g`,x+12,H*0.65);}
+function caliper(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,s=W/30,o=+$('pan').value,X=mm=>(mm-o)*s,y0=H*0.5;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#d6d2d9';cx.fillRect(0,H*0.12,W,y0-H*0.12);cx.fillStyle='#c4bfc8';cx.fillRect(X(DF-3),y0,X(DF+42)-X(DF-3),H*0.34);
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F12;cx.textAlign='center';
+  for(let mm=Math.floor(o)-1;mm<=o+31;mm++){if(mm<0)continue;const x=X(mm),L=mm%10===0?0.2:mm%5===0?0.14:0.09;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y0-H*L);cx.stroke();if(mm%10===0)cx.fillText(String(mm/10),x,y0-H*0.25);}
+  for(let k=0;k<=20;k++){const x=X(DF+k*1.95),L=k%2===0?0.14:0.08;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y0+H*L);cx.stroke();if(k%2===0)cx.fillText(String(k/2),x,y0+H*0.27);}
+  lab(cx,'cm',W-8,H*0.1,'right','#f0cfe1');lab(cx,T.vern,8,H*0.97,'left','#f0cfe1');}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T['s_'+r.mo]}${r.mo==='x'?'':' · '+T['b_'+r.bu]}<br>${dec(r.m1,1)} / ${dec(r.m2,1)} g</td><td>${dec(r.v1,3)}</td><td>${dec(r.v2,3)}</td><td>${dec(r.v1p,3)}</td><td>${dec(r.v2p,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`d = ${rows.length?rows[0].d:''} mm\n`+rows.map((r,i)=>`${i+1}: ${r.mo}/${r.bu}, m1 = ${r.m1} g, m2 = ${r.m2} g, v1 = ${r.v1}, v2 = ${r.v2}, v1' = ${r.v1p}, v2' = ${r.v2p} m/s ${r.ok?'ok':'x'}`).join('\n'));}
+const P=r=>[(r.m1*r.v1+r.m2*r.v2)/1000,(r.m1*r.v1p+r.m2*r.v2p)/1000],K=r=>[(r.m1*r.v1*r.v1+r.m2*r.v2*r.v2)/2000,(r.m1*r.v1p*r.v1p+r.m2*r.v2p*r.v2p)/2000];
+const BC={e:'#9ec5e8',r:'#ffd166',v:'#7dffb0'};
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,g=$('gp').value,G2=rows.filter(r=>r.ok);$('fitr').innerHTML='';
+  if(g==='p'){const xs=G2.map(r=>P(r)[0]),ys=G2.map(r=>P(r)[1]),mx=Math.max(0.05,...xs.map(Math.abs),...ys.map(Math.abs))*1.15;const{X,Y}=axes(v,-mx,mx,-mx,mx,'p (kg·m/s)',"p′ (kg·m/s)");
+    cx.strokeStyle='#ffd166';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(-mx),Y(-mx));cx.lineTo(X(mx),Y(mx));cx.stroke();cx.setLineDash([]);G2.forEach((r,i)=>dots(cx,X,Y,[xs[i]],[ys[i]],r.mo==='x'?'#ff4fb0':BC[r.bu]));}
+  else{const Q=G2.filter(r=>r.mo==='t'),xs=Q.map(r=>r.m2/r.m1),ys=Q.map(r=>{const k=K(r);return k[1]/k[0];});const{X,Y}=axes(v,0,2.5,0,1.1,'m₂/m₁',"K′/K");
+    for(const[e,col]of[[0,BC.v],[1,'#d8c8d2']]){cx.strokeStyle=col;cx.setLineDash([4,4]);cx.beginPath();for(let k=0;k<=50;k++){const r=k/20,y=(1+e*e*r)/(1+r);k?cx.lineTo(X(r),Y(y)):cx.moveTo(X(r),Y(y));}cx.stroke();cx.setLineDash([]);}
+    Q.forEach((r,i)=>dots(cx,X,Y,[xs[i]],[ys[i]],BC[r.bu]));$('fitr').innerHTML=T.kleg;}}
+$('rec').onclick=()=>{const c=cfg();if(c.mo==='lv'){$('msg').textContent=T.nolv;return;}if(!run||run.c.mo!==c.mo||tnow()<Math.min(run.T-0.05,(run.ev.length?Math.max(...run.ev.map(q=>q.t+q.dt)):0)+0.5)){$('msg').textContent=T.norun;return;}
+  const r={mo:c.mo,bu:c.bu,d:num('vd'),m1:num('vm1'),m2:num('vm2'),v1:c.mo==='x'?0:num('vv1'),v2:c.mo==='x'||c.mo==='t'?0:num('vv2'),v1p:num('vv1p'),v2p:num('vv2p')};
+  if(Object.values(r).some(q=>typeof q==='number'&&!isFinite(q))){$('msg').textContent=T.need;return;}
+  const tr=truth(run),bad=[],cv=(a,b,h)=>(!h&&Math.abs(b)<0.04&&Math.abs(a)<0.04)||near(a,b,0.015*Math.abs(b)+0.003);
+  if(!near(r.d,DF,0.026))bad.push('d');if(!near(r.m1,run.m1*1000,0.15))bad.push('m₁');if(!near(r.m2,run.m2*1000,0.15))bad.push('m₂');
+  if(c.mo!=='x'&&!cv(r.v1,tr.v1,true))bad.push('v₁');if(c.mo==='h'&&!cv(r.v2,tr.v2,true))bad.push('v₂');if(!cv(r.v1p,tr.v1p,tr.hp[0]))bad.push("v₁′");if(!cv(r.v2p,tr.v2p,tr.hp[1]))bad.push("v₂′");
+  r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const out=[],e=num('ee'),pp=num('pp'),bu=cfg().bu;
+  if(isFinite(e)){const Q=rows.filter(r=>r.ok&&r.bu===bu&&r.mo!=='x'&&Math.abs(r.v1-r.v2)>1e-3);if(!Q.length)out.push(T.noe);else{const m=Q.reduce((s,r)=>s+(r.v2p-r.v1p)/(r.v1-r.v2),0)/Q.length,ok=near(e,m,0.015);out.push(`<span ${okc(ok)}>e (${T['b_'+bu]}): ${ok?T.okcalc:T.bade}</span>`);}}
+  if(isFinite(pp)){const Q=rows.filter(r=>r.ok&&r.mo!=='x'&&Math.abs(P(r)[0])>0.2*(Math.abs(r.m1*r.v1)+Math.abs(r.m2*r.v2))/1000);if(!Q.length)out.push(T.nop);else{const m=Q.reduce((s,r)=>s+P(r)[1]/P(r)[0],0)/Q.length,ok=near(pp,m,0.01);out.push(`<span ${okc(ok)}>p′/p: ${ok?T.okcalc:T.badp}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('wbu').style.display=c.mo==='lv'||c.mo==='x'?'none':'';$('wdir').style.display=c.mo==='lv'?'':'none';$('wsp2').style.display=c.mo==='h'?'':'none';
+  $('vv1').disabled=c.mo==='x';$('vv2').disabled=c.mo!=='h';$('lsp').textContent=c.mo==='x'?T.lspx:T.lsp;$('scv').textContent=(c.sc>0?'+':'')+c.sc;$('hi').textContent=T['h_'+c.mo];scene();panel();caliper();gplot();}
+['mo','bu','a1','a2','sp','sp2','dir','air','sc','pan','gp'].forEach(i=>{$(i).oninput=$(i).onchange=()=>{if(!['pan','gp','sc'].includes(i))run=null;info();};});
+$('go').onclick=()=>{run=simulate(cfg());t0=performance.now();};
+function loop(){if(run&&tnow()<run.T+0.1){scene();panel();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();panel();caliper();gplot();};
+window._demo=()=>{$('mo').value='t';$('bu').value='e';$('a1').value='100';info();run=simulate(cfg());t0=performance.now()-run.T*1000;
+  for(const[a1,a2,bu]of[[0,0,'e'],[100,0,'e'],[0,100,'e'],[0,0,'v'],[100,0,'v'],[0,100,'r']]){$('a1').value=a1;$('a2').value=a2;$('bu').value=bu;const q=simulate(cfg()),tr=truth(q);rows.push({mo:'t',bu,d:DF,m1:q.m1*1000,m2:q.m2*1000,v1:tr.v1,v2:0,v1p:tr.v1p,v2p:tr.v2p,ok:true});}
+  $('a1').value='100';$('a2').value='0';$('bu').value='e';$('gp').value='k';tbl();info();};
+window._t={skip:()=>{t0=performance.now()-run.T*1000;},simulate,truth,DF,TILT,MB,mass,cfg,run:()=>run,rows:()=>rows};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

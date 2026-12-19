@@ -51,8 +51,14 @@ summary{cursor:pointer;color:var(--sky);font-weight:600}
 details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .meter{font-size:19px}#f0{aspect-ratio:16/5}#f1{aspect-ratio:16/8}#f2{aspect-ratio:16/6}
-.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}</style></head><body>
-<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>El experimento de Franck–Hertz</h1>
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#atomic">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El experimento de Franck–Hertz</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
 <p>Los electrones que atraviesan un gas enrarecido conservan su energía hasta que alcanza un valor bien determinado; entonces la ceden bruscamente a un átomo. En la curva de la <span class="hl hw">corriente anódica</span> en función de la <span class="hl hc">tensión de aceleración</span> aparecen mínimos equidistantes, y su separación es la <span class="hl hb">energía de excitación</span> del átomo: la prueba directa de que la energía de los átomos está cuantizada.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="franck-hertz-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
@@ -61,7 +67,7 @@ details p{margin:6px 0 2px}
 <div class="fig" id="f2"><canvas id="c2"></canvas></div>
 </div>
 <aside>
-<div class="row"><div><label for="gg">Tubo</label><select id="gg"><option value="ne">de neón</option><option value="hg">de vapor de mercurio</option></select></div><div id="tw"><div><label for="tt">Temperatura del horno (°C)</label><input id="tt" type="range" min="150" max="210" step="1" value="175"></div></div></div><div><label for="u2">Tensión de frenado U₂ (V)</label><input id="u2" type="range" min="4" max="10" step="0.1" value="7"></div><div><label for="em">Emisión del cátodo (%)</label><input id="em" type="range" min="20" max="120" step="1" value="80"></div><div><label for="u1">Tensión de aceleración U₁</label><input id="u1" type="range" min="0" max="80" step="0.05" value="0"></div><div class="row"><button id="rp"></button></div><p class="er">Inicia el barrido y observa cómo se traza la curva I_A(U₁). Si los mínimos están poco marcados o la curva se sale de la escala, cambia U₂, la emisión o la temperatura y repite. Después pon el cursor sobre cada mínimo, escribe su número de orden y registra.</p><div><label for="cu">Cursor sobre el registro</label><input id="cu" type="range" min="0" max="80" step="0.01" value="40"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><div class="meter" id="uv"></div><div class="row"><div><label for="nn">Número del mínimo, n</label><input id="nn" type="number" step="1"></div><button id="rec">Registrar</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>n</th><th>U_min (V)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos tres mínimos, calcula a partir de la pendiente la energía de excitación y la longitud de onda de la radiación que correspondería a esa energía, y comprueba.</p><div class="row"><div><label for="ee">E (eV)</label><input id="ee" type="number" step="0.01"></div><div><label for="lm">λ (nm)</label><input id="lm" type="number" step="0.1"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<div class="row"><div><label for="gg">Tubo</label><select id="gg"><option value="ne">de neón</option><option value="hg">de vapor de mercurio</option></select></div><div id="tw"><div><label for="tt">Temperatura del horno (°C)</label><input id="tt" type="range" min="150" max="210" step="1" value="175"></div></div></div><div><label for="u2">Tensión de frenado U₂ (V)</label><input id="u2" type="range" min="4" max="10" step="0.1" value="7"></div><div><label for="em">Emisión del cátodo (%)</label><input id="em" type="range" min="20" max="120" step="1" value="80"></div><div><label for="u1">Tensión de aceleración U₁</label><input id="u1" type="range" min="0" max="80" step="0.05" value="0"></div><div class="row"><button id="rp"></button></div><p class="er">Inicia el barrido y observa cómo se traza la curva I<sub>A</sub>(U₁). Si los mínimos están poco marcados o la curva se sale de la escala, cambia U₂, la emisión o la temperatura y repite. Después pon el cursor sobre cada mínimo, escribe su número de orden y registra.</p><div><label for="cu">Cursor sobre el registro</label><input id="cu" type="range" min="0" max="80" step="0.01" value="40"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div><div class="meter" id="uv"></div><div class="row"><div><label for="nn">Número del mínimo, n</label><input id="nn" type="number" step="1"></div><button id="rec">Registrar</button><button id="clr">Vaciar</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>n</th><th>U<sub>min</sub> (V)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Con al menos tres mínimos, calcula a partir de la pendiente la energía de excitación y la longitud de onda de la radiación que correspondería a esa energía, y comprueba.</p><div class="row"><div><label for="ee">E (eV)</label><input id="ee" type="number" step="0.01"></div><div><label for="lm">λ (nm)</label><input id="lm" type="number" step="0.1"></div><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje contiene las mediciones de la tabla.</p>
 <script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
 document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
@@ -122,7 +128,15 @@ function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURI
 
 document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
 const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
-let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+let hold=0, holdRemainder=0;
+function advanceSlider(slider,delta){
+  const from=slider.valueAsNumber;
+  const target=Math.max(+slider.min,Math.min(+slider.max,from+delta+holdRemainder));
+  slider.value=target;
+  holdRemainder=target-slider.valueAsNumber;
+}
+function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onclick=e=>{if(e.detail===0){const s=$('cu');holdRemainder=0;advanceSlider(s,Math.sign(d)*Number(s.step));}};
+    b.onpointerdown=e=>{holdRemainder=0;hold=d;const s=$('cu');advanceSlider(s,Math.sign(d)*Number(s.step));try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>{hold=0;holdRemainder=0;};}}
 // linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
 function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
   for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
@@ -140,6 +154,7 @@ const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs
 function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
 
 const PR={ne:{E:18.7,Um:100,sg:1.6,tol:0.5,u2:[4,10,7],uc:2+1.5*Math.random(),acc:'18,4–19,0'},hg:{E:4.89,Um:30,sg:0.42,tol:0.12,u2:[0.5,3,1.5],uc:1.5+Math.random(),acc:'4,89'}};
+const runKey=()=>[$('gg').value,$('u2').value,$('em').value,$('gg').value==='hg'?$('tt').value:''].join('|');
 let U1=0,ramp=false,tr=[],old=[],rows=[],last=performance.now(),lfit=null;
 const gg=()=>$('gg').value,pr=()=>PR[gg()],erf=x=>{const s=x<0?-1:1,t=1/(1+0.3275911*Math.abs(x));return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));},Ph=x=>0.5*(1+erf(x/Math.SQRT2));
 const bb=()=>gg()==='ne'?0.22:Math.min(0.6,Math.exp(-(+$('tt').value-120)/25)),amp=()=>(+$('em').value/100)*(gg()==='ne'?1:Math.exp(-(+$('tt').value-175)/35));
@@ -148,7 +163,7 @@ function cur(v){const p=pr(),u=v-p.uc,u2=+$('u2').value;if(u<=0)return 0;let F=0
 function mins(){const p=pr(),M=[];let a=cur(0),b=cur(0.02);for(let v=0.04;v<=p.Um;v+=0.02){const c=cur(v);if(b<a&&b<=c&&v>p.uc+p.E*0.5&&v<p.Um-p.sg)M.push(v-0.02);a=b;b=c;}return M;}
 function newtr(){if(tr.length>20)old=tr;tr=[];}
 function setTube(){const p=pr(),s=$('u2');s.min=p.u2[0];s.max=p.u2[1];s.value=p.u2[2];$('u1').max=p.Um;$('cu').max=p.Um;U1=0;$('u1').value=0;$('cu').value=p.Um/2;$('tw').style.display=gg()==='hg'?'':'none';tr=[];old=[];ramp=false;$('rp').textContent=T.ramp;table();$('res').innerHTML='';}
-window.demo=()=>{const p=pr();tr=[];for(let v=0;v<=p.Um;v+=p.Um/500)tr.push([v,cur(v)*(1+0.005*gauss())+0.01*gauss()]);U1=p.Um;$('u1').value=U1;rows=mins().map((m,i)=>({g:gg(),n:i+1,u:+(m+0.3*p.tol*gauss()).toFixed(2),ok:true,tag:''}));$('cu').value=mins()[1]||p.Um/2;table();draw();};
+window.demo=()=>{const p=pr();tr=[];for(let v=0;v<=p.Um;v+=p.Um/500)tr.push([v,cur(v)*(1+0.005*gauss())+0.01*gauss()]);U1=p.Um;$('u1').value=U1;rows=mins().map((m,i)=>({g:gg(),series:runKey(),n:i+1,u:+(m+0.3*p.tol*gauss()).toFixed(2),ok:true,tag:''}));$('cu').value=mins()[1]||p.Um/2;table();draw();};
 function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const p=pr(),x0=W*0.14,x1=W*0.86,yc=H*0.48,hh=H*0.26,xk=x0+W*0.05,xg1=xk+W*0.035,xa=x1-W*0.05,xg2=xa-W*0.035,hg=gg()==='hg';
   if(hg){cx.strokeStyle='#ff8a8a';cx.setLineDash([6,4]);cx.strokeRect(x0-W*0.03,yc-hh-H*0.1,x1-x0+W*0.06,2*hh+H*0.2);cx.setLineDash([]);lab(cx,T.oven+' '+$('tt').value+' °C',x0-W*0.02,yc-hh-H*0.13,'left','#ff8a8a');}
   cx.fillStyle='#2a0920';cx.strokeStyle='#9ec5e8';cx.lineWidth=1.5;cx.beginPath();cx.roundRect(x0,yc-hh,x1-x0,2*hh,hh*0.7);cx.fill();cx.stroke();
@@ -156,29 +171,39 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W
   cx.lineWidth=3;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(xk,yc-hh*0.7);cx.lineTo(xk,yc+hh*0.7);cx.stroke();cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xa,yc-hh*0.7);cx.lineTo(xa,yc+hh*0.7);cx.stroke();
   cx.lineWidth=1.5;cx.setLineDash([3,4]);for(const q of[xg1,xg2]){cx.beginPath();cx.moveTo(q,yc-hh*0.75);cx.lineTo(q,yc+hh*0.75);cx.stroke();}cx.setLineDash([]);cx.lineWidth=1;
   lab(cx,'K',xk,yc+hh+16,'center','#ffd166');lab(cx,'G₁',xg1,yc-hh-6);lab(cx,'G₂',xg2,yc-hh-6);lab(cx,'A',xa,yc+hh+16);lab(cx,(hg?'Hg':'Ne'),(x0+x1)/2,yc+hh-8,'center','#9ec5e8');
-  lab(cx,`U₁ = ${dec(U1,1)} V`,(xg1+xg2)/2,H*0.95,'center','#ffd166');lab(cx,`U₂ = ${dec(+$('u2').value,1)} V`,(xg2+xa)/2+W*0.05,H*0.95,'left');lab(cx,n>0&&!hg?T.glow.replace('#',n):hg&&n>0?T.uv:'',(x0+x1)/2,H*0.09);}
+  lab(cx,`U₁ = ${dec(U1,1)} V`,(xg1+xg2)/2,H*0.95,'center','#ffd166');lab(cx,`U₂ = ${dec(+$('u2').value,1)} V`,W<420?W-4:(xg2+xa)/2+W*0.05,H*0.95,W<420?'right':'left');lab(cx,n>0&&!hg?T.glow.replace('#',n):hg&&n>0?T.uv:'',(x0+x1)/2,H*0.09);}
 function rec(){const v=CV.c1;if(!v)return;const cx=v.x,p=pr(),{X,Y}=axes(v,0,p.Um,0,10,'U₁ (V)','I_A');const pl=(A,c)=>{if(A.length<2)return;cx.strokeStyle=c;cx.lineWidth=1.3;cx.beginPath();[...A].sort((a,b)=>a[0]-b[0]).forEach((q,i)=>{const yy=Y(Math.min(10.3,q[1]));i?cx.lineTo(X(q[0]),yy):cx.moveTo(X(q[0]),yy);});cx.stroke();};
   pl(old,'#7a5d70');pl(tr,'#ff4fb0');const c=+$('cu').value;cx.strokeStyle='#ffd166';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(c),Y(0));cx.lineTo(X(c),Y(10));cx.stroke();cx.fillStyle='#8de0a6';cx.beginPath();cx.arc(X(U1),Y(Math.min(10.3,cur(U1))),4,0,TAU);cx.fill();
   $('uv').textContent=`${T.cur}: U₁ = ${dec(c,2)} V`;}
-function plot(){const v=CV.c2;if(!v)return;const cx=v.x,P=rows.filter(r=>r.g===gg()&&r.ok),p=pr();lfit=null;const xl='n',yl='U_min (V)';if(!P.length){axes(v,0,7,0,p.Um,xl,yl);$('fitr').innerHTML='';return;}
+function plot(){const v=CV.c2;if(!v)return;const cx=v.x,P=rows.filter(r=>r.series===runKey()&&r.ok),p=pr();lfit=null;const xl='n',yl='U_min (V)';if(!P.length){axes(v,0,7,0,p.Um,xl,yl);$('fitr').innerHTML='';return;}
   const xs=P.map(r=>r.n),ys=P.map(r=>r.u),{X,Y}=axes(v,0,Math.max(5,...xs)+1,0,p.Um,xl,yl);dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const f=linfit(xs,ys);lfit=f;fitline(cx,X,Y,f,0,Math.max(...xs)+0.5);$('fitr').innerHTML=`${T.slope} = <b>${dec(f.b,2)}${isFinite(f.sb)?' ± '+dec(f.sb,2):''}</b> V; ${T.icpt} = <b>${dec(f.a,2)}${isFinite(f.sa)?' ± '+dec(f.sa,2):''}</b> V`;}else $('fitr').innerHTML=T.more;}
-function table(){$('tb').innerHTML=rows.filter(r=>r.g===gg()).slice(-30).map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td>${dec(r.u,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.g}, n = ${r.n}, U = ${r.u} V${r.ok?'':' (x)'}`).join('\n'));}
+function table(){$('res').textContent='';$('tb').innerHTML=rows.filter(r=>r.series===runKey()).slice(-30).map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td>${dec(r.u,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗ '+r.tag}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: [gas|U₂(V)|em(%)|T(°C)] ${r.series}, n = ${r.n}, U = ${r.u} V${r.ok?'':' (x)'}`).join('\n'));}
 $('rec').onclick=()=>{const n=num('nn'),c=+$('cu').value,p=pr();if(!(n>=1)||n!==Math.round(n)){$('msg').textContent=T.need;return;}if(!tr.some(q=>Math.abs(q[0]-c)<p.Um/120)){$('msg').textContent=T.notr;return;}
-  const M=mins(),okn=n<=M.length,oku=okn&&near(c,M[n-1],p.tol),oth=M.some(m=>near(c,m,p.tol));$('msg').textContent=oku?'':oth||!okn?T.badn:T.notmin;rows.push({g:gg(),n,u:+c.toFixed(2),ok:oku,tag:oth||!okn?'n':'U'});table();};
-$('clr').onclick=()=>{rows=rows.filter(r=>r.g!==gg());table();$('res').innerHTML='';};
+  const M=mins(),okn=n<=M.length,oku=okn&&near(c,M[n-1],p.tol),oth=M.some(m=>near(c,m,p.tol));$('msg').textContent=oku?'':oth||!okn?T.badn:T.notmin;rows=rows.filter(r=>!(r.series===runKey()&&r.n===n));rows.push({g:gg(),series:runKey(),n,u:+c.toFixed(2),ok:oku,tag:oth||!okn?'n':'U'});table();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.series!==runKey());table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const e=num('ee'),l=num('lm');if(!lfit){$('res').textContent=T.more;return;}if(!isFinite(e)||!isFinite(l)){$('res').textContent=T.needr;return;}const oke=near(e,lfit.b,0.015*lfit.b),okl=near(l,1239.84/lfit.b,0.02*1239.84/lfit.b);
   $('res').innerHTML=`<span ${okc(oke)}>E: ${oke?T.okcalc:T.bade}</span><br><span ${okc(okl)}>λ: ${okl?T.okcalc:T.badl}</span>`+(oke?`<br>${T.acc}: <b>${pr().acc.replace(/,/g,T.dec)} eV</b>`:'');};
 $('u1').oninput=()=>{U1=+$('u1').value;tr.push([U1,cur(U1)*(1+0.005*gauss())+0.01*gauss()]);};$('rp').onclick=()=>{ramp=!ramp;if(ramp){newtr();U1=0;}$('rp').textContent=ramp?T.stop:T.ramp;};
-for(const id of['u2','em','tt'])$(id).oninput=()=>{newtr();};$('gg').onchange=setTube;holdBtns([['bm',-0.12],['fm',-0.008],['fp',0.008],['bp',0.12]]);
+for(const id of['u2','em','tt'])$(id).oninput=()=>{newtr();table();$('res').textContent='';};$('gg').onchange=setTube;holdBtns([['bm',-0.12],['fm',-0.008],['fp',0.008],['bp',0.12]]);
 function draw(){scene();rec();}
 window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05),p=pr();last=now;if(ramp){U1=Math.min(p.Um,U1+D*p.Um/18);$('u1').value=U1;tr.push([U1,cur(U1)*(1+0.005*gauss())+0.01*gauss()]);if(U1>=p.Um){ramp=false;$('rp').textContent=T.ramp;}}
-  if(hold){const s=$('cu');s.value=Math.max(0,Math.min(p.Um,+s.value+hold*D*p.Um));}draw();requestAnimationFrame(loop);})(last);setTube();
+  if(hold){const s=$('cu');advanceSlider(s,hold*D*p.Um);}draw();requestAnimationFrame(loop);})(last);setTube();
 
 fit();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
 <script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
 <script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if(location.protocol==='file:'){
+  const link=document.querySelector('a.fd');
+  link.target='_blank';
+  link.rel='noopener';
+  const hint="Si se abre el PDF, utiliza el botón de descarga del visor.";
+  link.title+=' — '+hint;
+  link.setAttribute('aria-label',link.getAttribute('aria-label')+' — '+hint);
+}
+</script>
 </body></html>

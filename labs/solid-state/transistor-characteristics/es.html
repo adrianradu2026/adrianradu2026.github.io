@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Características del transistor (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un transistor npn en conexión de emisor común, con fuentes ajustables, resistencias de base y de colector y cuatro instrumentos de medida. Trazas las características de entrada, de transferencia y de salida, determinas la ganancia de corriente y la tensión de Early, reconoces las regiones de funcionamiento y construyes una etapa amplificadora sencilla.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/solid-state/transistor-characteristics/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/solid-state/transistor-characteristics/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/solid-state/transistor-characteristics/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/solid-state/transistor-characteristics/">
+<link rel="canonical" href="https://adrianradu.com/labs/solid-state/transistor-characteristics/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Características del transistor (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un transistor npn en conexión de emisor común, con fuentes ajustables, resistencias de base y de colector y cuatro instrumentos de medida. Trazas las características de entrada, de transferencia y de salida, determinas la ganancia de corriente y la tensión de Early, reconoces las regiones de funcionamiento y construyes una etapa amplificadora sencilla.">
+<meta property="og:url" content="https://adrianradu.com/labs/solid-state/transistor-characteristics/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/solid-state/transistor-characteristics/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/7}@media(max-width:600px){#f0{aspect-ratio:4/3.6}#f1{aspect-ratio:4/2.8}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#solid-state">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Características del transistor</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una corriente de unos pocos <span class="hl hw">microamperios</span> en la base gobierna una corriente de unos pocos <span class="hl hc">miliamperios</span> en el colector: en esa desproporción se apoya toda la electrónica. Midiendo cuatro magnitudes, I_B, U_BE, I_C y U_CE, puedes dibujar las características del transistor, hallar su <span class="hl hb">ganancia</span> y hacer que amplifique una señal.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="transistor-characteristics-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="tt">Transistor</label><select id="tt"><option value="a" selected>transistor A</option><option value="x">transistor X</option></select></div><div><label for="rb">R<sub>B</sub></label><select id="rb"><option value="10000">10 kΩ</option><option value="47000">47 kΩ</option><option value="100000" selected>100 kΩ</option></select></div><div><label for="rc">R<sub>C</sub></label><select id="rc"><option value="0" selected>0</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option><option value="2200">2,2 kΩ</option></select></div></div><div><label for="vb" id="lvb"></label><input id="vb" type="range" min="0" max="5" step="0.005" value="1.5"></div><div class="row"><button id="b1">◀ 5 mV</button><button id="b2">5 mV ▶</button></div><div><label for="vc" id="lvc"></label><input id="vc" type="range" min="0" max="15" step="0.05" value="5"></div><div class="row"><button id="k1">◀ 50 mV</button><button id="k2">50 mV ▶</button></div><div><label for="vi" id="lvi"></label><input id="vi" type="range" min="0" max="30" step="1" value="0"></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>I<sub>B</sub> (µA)</th><th>U<sub>BE</sub> (mV)</th><th>I<sub>C</sub> (mA)</th><th>U<sub>CE</sub> (V)</th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gv">Gráfica</label><select id="gv"><option value="out" selected>salida: I_C(U_CE)</option><option value="tr">transferencia: I_C(I_B)</option><option value="in">entrada: I_B(U_BE)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula: la ganancia de corriente β = I<sub>C</sub>/I<sub>B</sub> para U<sub>CE</sub> = 5 V del transistor A, la tensión de Early del transistor A y β para U<sub>CE</sub> = 5 V del transistor X.</p><div class="row"><div><label for="r1">β<sub>A</sub></label><input id="r1" type="number" step="1"></div><div><label for="r2">U<sub>A</sub> (V)</label><input id="r2" type="number" step="1"></div><div><label for="r3">β<sub>X</sub></label><input id="r3" type="number" step="1"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>El transistor npn tiene el emisor a masa. La base está conectada a la fuente U<sub>BB</sub> (0–5 V, pasos de 5 mV) a través de la resistencia R<sub>B</sub> (10, 47 o 100 kΩ), y el colector a la fuente U<sub>CC</sub> (0–15 V, limitada a 50 mA) directamente o a través de la resistencia R<sub>C</sub> (470 Ω, 1 kΩ, 2,2 kΩ). Cuatro instrumentos digitales indican la corriente de base (0,1 µA), la tensión base–emisor (1 mV), la corriente de colector (0,01 mA) y la tensión colector–emisor (0,01 V).</p><p>Para la etapa amplificadora, un generador de 1 kHz aplica a la base, a través de un condensador, una señal sinusoidal de hasta 30 mV de amplitud. El osciloscopio muestra la señal de entrada y la tensión de colector, con sus valores pico a pico.</p><p>Qué simula la aplicación: el modelo de transporte del transistor bipolar (corrientes exponenciales en las tensiones de las uniones, saturación, efecto Early), resuelto junto con el circuito exterior, y la forma de la señal de salida calculada punto a punto, con su distorsión. Los parámetros de los dos transistores varían de un estudiante a otro.</p></details>
+<details><summary>Teoría</summary><p>En la región activa (unión base–emisor en directa, base–colector en inversa), la corriente de colector es I<sub>C</sub> = I<sub>S</sub>·exp(U<sub>BE</sub>/U<sub>T</sub>)·(1 + U<sub>CE</sub>/U<sub>A</sub>), con U<sub>T</sub> = kT/e ≈ 25,9 mV, y la corriente de base es β veces menor. El factor β = I<sub>C</sub>/I<sub>B</sub> es del orden de centenares. La tensión de Early U<sub>A</sub> describe el lento aumento de la corriente con U<sub>CE</sub>: las prolongaciones de las características de salida se cortan sobre el eje de tensión en −U<sub>A</sub>.</p><p>Cuando U<sub>CE</sub> baja de unas décimas de voltio, también conduce la unión base–colector: el transistor entra en saturación, I<sub>C</sub> deja de seguir a β·I<sub>B</sub> y queda fijada por el circuito exterior. Si U<sub>BE</sub> es menor que unos 0,5 V, ambas corrientes son prácticamente nulas: corte. Un interruptor trabaja entre corte y saturación; un amplificador, en la región activa.</p><p>Con una resistencia R<sub>C</sub> en el colector, el punto de funcionamiento está sobre la recta de carga U<sub>CE</sub> = U<sub>CC</sub> − R<sub>C</sub>·I<sub>C</sub>. Una señal pequeña u<sub>in</sub> superpuesta a U<sub>BE</sub> cambia la corriente en g<sub>m</sub>·u<sub>in</sub>, donde g<sub>m</sub> = I<sub>C</sub>/U<sub>T</sub> es la transconductancia, así que la ganancia de tensión es A = −g<sub>m</sub>·R<sub>C</sub> = −R<sub>C</sub>·I<sub>C</sub>/U<sub>T</sub>: la señal de salida está en oposición de fase y es tanto mayor cuanto mayor es la caída de tensión en R<sub>C</sub>.</p></details>
+<details><summary>Modo de trabajo</summary><p>Características de entrada y de transferencia: R<sub>C</sub> = 0, U<sub>CC</sub> = 5 V, R<sub>B</sub> = 100 kΩ. Aumenta U<sub>BB</sub> de 0 a 5 V y registra I<sub>B</sub>, U<sub>BE</sub> e I<sub>C</sub> para 10–12 valores. Repite con el transistor X.</p><p>Características de salida: elige U<sub>BB</sub> de modo que I<sub>B</sub> sea de unos 10 µA y varía U<sub>CC</sub> de 0 a 15 V, con pasos pequeños por debajo de 1 V. Repite para I<sub>B</sub> de 20, 30 y 40 µA.</p><p>Amplificador: R<sub>C</sub> = 1 kΩ, U<sub>CC</sub> = 12 V. Ajusta U<sub>BB</sub> hasta que U<sub>CE</sub> sea próxima a 6 V. Aplica una señal de 5 mV y anota los valores pico a pico. Aumenta la señal hasta 30 mV y observa la distorsión; lleva después el punto de funcionamiento hacia la saturación y hacia el corte y observa cómo se recorta la señal.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Representa I<sub>C</sub> frente a I<sub>B</sub> y calcula β con la pendiente, para ambos transistores. Representa ln I<sub>C</sub> frente a U<sub>BE</sub> y comprueba la pendiente 1/U<sub>T</sub>. Con dos puntos de una característica de salida, en la región activa, calcula la tensión de Early.</p><p>Calcula la ganancia de tensión medida, el cociente de los valores pico a pico, y compárala con R<sub>C</sub>·I<sub>C</sub>/U<sub>T</sub>. Traza la recta de carga sobre las características de salida y marca el punto de funcionamiento.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Para un transistor de pequeña señal, β está entre 100 y 400 y la tensión de Early entre 50 y 150 V; el transistor X tiene menor ganancia y características de salida más inclinadas. La ganancia medida sale unos tantos por ciento por debajo de R<sub>C</sub>·I<sub>C</sub>/U<sub>T</sub>, debido al efecto Early y a la no linealidad: con 5 mV, la señal de salida ya es visiblemente asimétrica, porque la exponencial solo es lineal para señales mucho menores que U<sub>T</sub>.</p><p>La gran dispersión de β de un ejemplar a otro es la razón de que los circuitos reales no dependan de su valor: el punto de funcionamiento se estabiliza con un divisor en la base y una resistencia en el emisor, y la ganancia se fija con realimentación negativa.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: características del transistor", "vi": "Señal alterna en la base (amplitud)", "pp": "pico a pico", "tn": {"a": "transistor A (npn)", "x": "transistor X (npn)"}, "ok": "resultado correcto ✓", "bad1": "β = I_C/I_B, con R_C = 0 y U_CC = 5 V, en la región activa (I_C entre 1 y 10 mA); usa la pendiente de la recta I_C(I_B).", "bad2": "En la región activa, I_C crece linealmente con U_CE; la prolongación de la recta corta el eje de tensión en −U_A: U_A = I_C1·(U_2 − U_1)/(I_C2 − I_C1) − U_1.", "needr": "Escribe al menos un resultado."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(n-1-e>15)return v.toExponential(n-1).replace('.',T.dec).replace(/-/g,'−');return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// npn transistor, common emitter: transport model with Early effect; DC operating point solved on the load line; quasi-static amplifier waveform
+const R=(a,b)=>a+(b-a)*Math.random(),VT=0.02585,BR=5,TRS={a:{IS:R(1,3)*1e-14,BF:R(180,320),VA:R(60,100)},x:{IS:R(3,8)*1e-14,BF:R(60,120),VA:R(35,55)}};
+let rows=[],nz=[0,0,0,0],fr=0;
+const cfg=()=>({t:$('tt').value,RB:+$('rb').value,RC:+$('rc').value,VBB:+$('vb').value,VCC:+$('vc').value,vin:+$('vi').value/1000,gv:$('gv').value});
+function icb(vbe,vce,q){const ef=Math.exp(vbe/VT),er=Math.exp((vbe-vce)/VT);return{ic:q.IS*(ef-er)*(1+Math.max(0,vce)/q.VA)-q.IS/BR*(er-1),ib:q.IS/q.BF*(ef-1)+q.IS/BR*(er-1)};}
+function vceOf(vbe,c,q){if(c.VCC<=0)return 0;const top=icb(vbe,c.VCC,q).ic;if(c.RC===0&&top<=0.05)return c.VCC;let lo=0,hi=c.VCC;for(let i=0;i<50;i++){const m=(lo+hi)/2,ic=icb(vbe,m,q).ic,g=c.RC===0?0.05-ic:c.VCC-ic*c.RC-m;if(g>0)lo=m;else hi=m;}return(lo+hi)/2;}
+function dc(c){const q=TRS[c.t];let lo=0,hi=Math.min(c.VBB,0.95);for(let i=0;i<50;i++){const m=(lo+hi)/2,vce=vceOf(m,c,q);if(c.VBB-icb(m,vce,q).ib*c.RB-m>0)lo=m;else hi=m;}const vbe=(lo+hi)/2,vce=vceOf(vbe,c,q),r=icb(vbe,vce,q);return{vbe,vce,ic:r.ic,ib:r.ib};}
+const rdg=c=>{const d=dc(c);return{ib:Math.round((d.ib*1e6+0.03*nz[0])*10)/10,vbe:Math.round(d.vbe*1000+0.3*nz[1]),ic:Math.round((d.ic*1e3+0.004*nz[2])*100)/100,vce:Math.round((d.vce+0.003*nz[3])*100)/100};};
+function meter(cx,x,y,w,h,txt,lb){cx.fillStyle='#0b0f14';cx.fillRect(x-w/2,y-h/2,w,h);cx.strokeStyle='#7dffa0';cx.strokeRect(x-w/2,y-h/2,w,h);cx.fillStyle='#7dffa0';cx.font='600 '+Math.min(17,h*0.42,w*0.17)+'px monospace';cx.textAlign='center';cx.fillText(txt,x,y+h*0.16);cx.font=F11;cx.fillStyle='#c9ccd2';cx.fillText(lb,x,y-h/2-4);}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),r=rdg(c);cx.clearRect(0,0,W,H);const X=f=>W*f,Y=f=>H*f,ln=(...p)=>{cx.beginPath();cx.moveTo(X(p[0]),Y(p[1]));for(let k=2;k<p.length;k+=2)cx.lineTo(X(p[k]),Y(p[k+1]));cx.stroke();};
+  cx.strokeStyle='#c9ccd2';cx.lineWidth=1.5;ln(0.1,0.88,0.9,0.88);ln(0.1,0.88,0.1,0.55,0.48,0.55);ln(0.62,0.4,0.62,0.12,0.9,0.12,0.9,0.88);ln(0.62,0.7,0.62,0.88);
+  cx.beginPath();cx.arc(X(0.56),Y(0.55),Math.min(W,H)*0.09,0,TAU);cx.stroke();ln(0.48,0.55,0.53,0.55);cx.lineWidth=3;ln(0.53,0.47,0.53,0.63);cx.lineWidth=1.5;ln(0.53,0.51,0.62,0.44,0.62,0.4);ln(0.53,0.59,0.62,0.66,0.62,0.7);cx.fillStyle='#c9ccd2';cx.beginPath();cx.moveTo(X(0.62),Y(0.66));cx.lineTo(X(0.595),Y(0.655));cx.lineTo(X(0.61),Y(0.625));cx.fill();
+  const res=(x,y,vert,t)=>{cx.fillStyle='#2a0a22';cx.strokeStyle='#ffd166';const w=vert?X(0.03):X(0.09),h=vert?Y(0.14):Y(0.07);cx.fillRect(X(x)-w/2,Y(y)-h/2,w,h);cx.strokeRect(X(x)-w/2,Y(y)-h/2,w,h);lab(cx,t,X(x)+(vert?w/2+5:0),Y(y)+(vert?4:h/2+13),vert?'left':'center','#ffd166');cx.strokeStyle='#c9ccd2';};
+  res(0.22,0.55,false,'R_B = '+(c.RB/1000)+' kΩ');if(c.RC)res(0.62,0.26,true,'R_C = '+(c.RC>=1000?c.RC/1000+' kΩ':c.RC+' Ω'));
+  const src=(x,y,t)=>{cx.fillStyle='#2a0a22';cx.beginPath();cx.arc(X(x),Y(y),Math.min(W,H)*0.045,0,TAU);cx.fill();cx.strokeStyle='#9ec5e8';cx.stroke();lab(cx,t,X(x)+(x<0.5?Math.min(W,H)*0.06:-Math.min(W,H)*0.06),Y(y)+Math.min(W,H)*0.1,x<0.5?'left':'right','#9ec5e8');cx.strokeStyle='#c9ccd2';};
+  src(0.1,0.72,dec(c.VBB,2)+' V');src(0.9,0.5,dec(c.VCC,2)+' V');if(c.vin>0){cx.strokeStyle='#ffd166';ln(0.42,0.55,0.42,0.72);cx.beginPath();cx.arc(X(0.42),Y(0.78),Math.min(W,H)*0.04,0,TAU);cx.stroke();ln(0.42,0.84,0.42,0.88);lab(cx,'~ '+dec(c.vin*1000,0)+' mV',X(0.42)+Math.min(W,H)*0.05,Y(0.79),'left','#ffd166');cx.strokeStyle='#c9ccd2';}
+  cx.lineWidth=1;const mw=Math.min(X(0.17),110),mh=Math.min(Y(0.1),40);meter(cx,X(0.35),Y(0.55),mw,mh,dec(r.ib,1)+' µA','I_B');meter(cx,X(0.76),Y(0.12),mw,mh,dec(r.ic,2)+' mA','I_C');meter(cx,X(0.45),Y(0.3),mw,mh,r.vbe+' mV','U_BE');meter(cx,X(0.77),Y(0.62),mw,mh,dec(r.vce,2)+' V','U_CE');
+  lab(cx,T.tn[c.t],8,16,'left');}
+function scope(){const v=CV.c1;if(!v)return;const cx=v.x,c=cfg(),W=v.W,H=v.H,q=TRS[c.t],d=dc(c);cx.fillStyle='#07120d';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(125,255,160,.15)';for(let k=1;k<10;k++){cx.beginPath();cx.moveTo(W*k/10,0);cx.lineTo(W*k/10,H);cx.stroke();}for(let k=1;k<8;k++){cx.beginPath();cx.moveTo(0,H*k/8);cx.lineTo(W,H*k/8);cx.stroke();}
+  const N=240,y1=H*0.14;let mn=1e9,mx=-1e9;cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();for(let k=0;k<=N;k++){const y=y1-c.vin/0.04*H*0.1*Math.sin(k/N*2*TAU);k?cx.lineTo(W*k/N,y):cx.moveTo(W*k/N,y);}cx.stroke();
+  cx.strokeStyle='#ff4fb0';cx.beginPath();for(let k=0;k<=N;k++){const vbe=d.vbe+c.vin*Math.sin(k/N*2*TAU),vce=vceOf(vbe,c,q);mn=Math.min(mn,vce);mx=Math.max(mx,vce);const y=H*0.96-vce/16*H*0.68;k?cx.lineTo(W*k/N,y):cx.moveTo(W*k/N,y);}cx.stroke();cx.lineWidth=1;
+  cx.strokeStyle='rgba(255,79,176,.4)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(0,H*0.96);cx.lineTo(W,H*0.96);cx.stroke();cx.setLineDash([]);
+  lab(cx,`CH1: u_in · ${T.pp} ${dec(2000*c.vin,0)} mV`,8,16,'left','#ffd166');lab(cx,`CH2: u_CE · ${T.pp} ${dec(mx-mn,2)} V`,W-8,16,'right','#ff4fb0');lab(cx,'0 V',W-8,H*0.96-4,'right','#ff4fb0');}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1} ${r.t.toUpperCase()}</td><td>${dec(r.ib,1)}</td><td>${r.vbe}</td><td>${dec(r.ic,2)}</td><td>${dec(r.vce,2)}</td></tr>`).join('');gplot();mail(rows.map((r,i)=>`${i+1}: ${r.t} IB=${r.ib} UBE=${r.vbe} IC=${r.ic} UCE=${r.vce}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg(),S=rows.filter(r=>r.t===c.t);$('fitr').innerHTML='';
+  if(c.gv==='out'){const{X,Y}=axes(v,0,15,0,Math.max(5,...S.map(r=>r.ic))*1.1,'U_CE (V)','I_C (mA)'),g={};S.forEach(r=>{(g[Math.round(r.ib/2)*2]=g[Math.round(r.ib/2)*2]||[]).push(r);});let k=0;for(const key in g){const a=g[key].sort((p,q)=>p.vce-q.vce);cx.strokeStyle=cx.fillStyle=`hsl(${(k++*67)%360},85%,68%)`;cx.beginPath();a.forEach((r,i)=>i?cx.lineTo(X(r.vce),Y(r.ic)):cx.moveTo(X(r.vce),Y(r.ic)));cx.stroke();a.forEach(r=>{cx.beginPath();cx.arc(X(r.vce),Y(r.ic),3,0,TAU);cx.fill();});}}
+  else if(c.gv==='tr'){const Q=S.filter(r=>r.vce>1),xs=Q.map(r=>r.ib),ys=Q.map(r=>r.ic),{X,Y}=axes(v,0,Math.max(20,...xs)*1.1,0,Math.max(5,...ys)*1.1,'I_B (µA)','I_C (mA)');dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,Math.max(...xs));$('fitr').innerHTML=`I_C = ${dec(f.b,4)} mA/µA · I_B`;}}
+  else{const xs=S.map(r=>r.vbe),ys=S.map(r=>r.ib),{X,Y}=axes(v,400,800,0,Math.max(20,...ys)*1.1,'U_BE (mV)','I_B (µA)');dots(cx,X,Y,xs,ys);}}
+$('rec').onclick=()=>{const c=cfg();rows.push({t:c.t,...rdg(c)});tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+const b5=q=>{const r=icb(0.65,5,q);return r.ic/r.ib;};
+$('chk').onclick=()=>{const o=[],a=num('r1'),e=num('r2'),x=num('r3');
+  if(isFinite(a)){const t=b5(TRS.a),ok=near(a,t,0.03*t);o.push(`<span ${okc(ok)}>β<sub>A</sub>: ${ok?T.ok:T.bad1}</span>`);}
+  if(isFinite(e)){const ok=near(e,TRS.a.VA,0.08*TRS.a.VA);o.push(`<span ${okc(ok)}>U<sub>A</sub>: ${ok?T.ok:T.bad2}</span>`);}
+  if(isFinite(x)){const t=b5(TRS.x),ok=near(x,t,0.03*t);o.push(`<span ${okc(ok)}>β<sub>X</sub>: ${ok?T.ok:T.bad1}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('lvb').innerHTML=`U_BB: <b>${dec(c.VBB,3)} V</b>`;$('lvc').innerHTML=`U_CC: <b>${dec(c.VCC,2)} V</b>`;$('lvi').innerHTML=`${T.vi}: <b>${dec(c.vin*1000,0)} mV</b>`;scope();}
+['vb','vc','vi','rb','rc','tt'].forEach(i=>$(i).addEventListener('input',()=>{info();if(i==='tt')gplot();}));$('gv').addEventListener('input',gplot);
+const nud=(b,i,d,a,z)=>{$(b).onclick=()=>{$(i).value=Math.round(Math.max(a,Math.min(z,+$(i).value+d))*1000)/1000;info();};};nud('b1','vb',-0.005,0,5);nud('b2','vb',0.005,0,5);nud('k1','vc',-0.05,0,15);nud('k2','vc',0.05,0,15);
+function loop(){fr++;if(fr%20===0)nz=[gauss(),gauss(),gauss(),gauss()];setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();scope();gplot();};
+window._demo=()=>{$('rb').value='100000';$('rc').value='0';rows=[];for(const vb of[1.2,1.7,2.2,2.7]){$('vb').value=vb;for(const vc of[0.1,0.2,0.4,1,3,6,10,14]){$('vc').value=vc;const c=cfg();nz=[0,0,0,0];rows.push({t:'a',...rdg(c)});}}$('rc').value='1000';$('vc').value='12';const q=TRS.a;$('vb').value=Math.round((0.66+6/1000/q.BF/1.1*100000)*200)/200;$('vi').value='8';$('gv').value='out';info();tbl();};
+window._t={TRS,cfg,dc,rdg,b5,icb,VT};
+info();gplot();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <time id="upd" datetime="2026-12-19">19 de diciembre de 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

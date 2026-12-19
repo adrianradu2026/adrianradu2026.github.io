@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling Down an Incline (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a solid cylinder, a thin-walled tube, a solid sphere, a hollow sphere and an unknown tube start from rest on an incline of adjustable height and pass a movable light gate. You measure the times and find the accelerations, the ratio I/(mr²) of each body and the angle at which rolling turns into sliding.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/rolling-incline/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/rolling-incline/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/rolling-incline/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/rolling-incline/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/rolling-incline/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rolling Down an Incline (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a solid cylinder, a thin-walled tube, a solid sphere, a hollow sphere and an unknown tube start from rest on an incline of adjustable height and pass a movable light gate. You measure the times and find the accelerations, the ratio I/(mr²) of each body and the angle at which rolling turns into sliding.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/rolling-incline/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/rolling-incline/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/3.6}@media(max-width:600px){#f0{aspect-ratio:4/3}#f1{aspect-ratio:4/2.4}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Rolling Down an Incline</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Release a sphere and a tube together: <span class="hl hw">the sphere arrives first</span>, whatever their masses and radii. All that matters is how the mass is placed about the axis, that is, the <span class="hl hc">ratio I/(mr²)</span>. And if the incline is too steep, friction is no longer enough and the body starts to <span class="hl hb">slide</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="rolling-incline-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="bd">Body</label><select id="bd"><option value="sc" selected>solid cylinder</option><option value="tb">thin-walled tube</option><option value="ss">solid sphere</option><option value="hs">hollow sphere</option><option value="x">tube X (thick wall)</option></select></div><div><label for="hh" id="lhh"></label><input id="hh" type="range" min="20" max="600" step="5" value="100"></div><div><label for="ss" id="lss"></label><input id="ss" type="range" min="20" max="100" step="0.5" value="80"></div><div class="row"><button id="go">Release the body</button></div><p class="er">The body starts from rest at the zero mark; the timer stops when it passes the light gate. Enter the gate position and the time displayed.</p><div class="row"><div><label for="vs">s (cm)</label><input id="vs" type="number" step="0.1"></div><div><label for="vt">t (s)</label><input id="vt" type="number" step="0.001"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>body</th><th>h (mm)</th><th>s (cm)</th><th>t (s)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gr">Graph</label><select id="gr"><option value="st" selected>s versus t² (chosen body and h)</option><option value="as">a versus sin θ (chosen body)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate: the acceleration for the chosen body and height, the ratio β = I/(mr²) of tube X and the coefficient of sliding friction between the bodies and the incline.</p><div class="row"><div><label for="ra">a (m/s²)</label><input id="ra" type="number" step="0.001"></div><div><label for="rbx">β_X</label><input id="rbx" type="number" step="0.01"></div><div><label for="rmu">μ</label><input id="rmu" type="number" step="0.01"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The incline is a rigid rail 1000 mm long with a rule graduated in centimetres. One end rests on the bench and the other is raised on a support of height h adjustable between 20 and 600 mm, read in millimetres; the sine of the angle of inclination is h/L. An electromagnet holds the body at the zero mark and releases it without a push, starting the timer at the same instant. A light gate, moved along the rail, stops the timer when the body passes.</p><p>The bodies have the same outer radius: a solid aluminium cylinder, a thin-walled brass tube, a solid steel ball, a hollow sphere and a thick-walled tube X whose inner radius is not known. Each has a line drawn along a radius so that its rotation can be seen.</p><p>What the app simulates: rolling without slipping, with a small rolling resistance, the transition to sliding when static friction can no longer provide the rotation, then sliding with friction; a timing uncertainty of a few milliseconds. The friction coefficient and the inner radius of tube X differ from one student to another.</p></details>
+<details><summary>Theory</summary><p>A body of mass m, radius r and moment of inertia I = β·m·r² goes down an incline of angle θ. It is acted on by its weight, the normal reaction and the friction force F_f, the only one with a torque about the axis. The equations of motion are m·a = m·g·sin θ − F_f and I·α = F_f·r. Without slipping, a = α·r, hence a = g·sin θ/(1 + β) and F_f = m·g·sin θ·β/(1 + β). The acceleration depends neither on the mass nor on the radius, only on the shape: β = 2/5 for the solid sphere, 1/2 for the solid cylinder, 2/3 for the hollow sphere, 1 for the thin tube and (1 + q²)/2 for a tube with radius ratio q = r_in/r.</p><p>In terms of energy, the potential energy is shared between translation and rotation in the ratio 1 : β; static friction does no work, it only transfers energy from translation to rotation. A body with large β “wastes” more on rotation and descends more slowly.</p><p>Static friction cannot exceed μ·N = μ·m·g·cos θ. Rolling without slipping is therefore possible only if tan θ ≤ μ·(1 + β)/β. Above this angle the body slides: a = g·(sin θ − μ·cos θ), the same for all bodies, and the rotation lags behind the advance. The thin tube, which needs the largest friction force, slides first.</p></details>
+<details><summary>Procedure</summary><p>Choose the solid cylinder and h = 100 mm. Measure the time for at least five gate positions between 20 and 100 cm; repeat each measurement to see the scatter. Check on the graph that s is proportional to t².</p><p>With the gate at 80 cm, measure the time for several heights between 40 and 150 mm, for each body. Then raise the height up to 600 mm and watch the line on the body: beyond a certain inclination the body no longer rotates in step with its advance. Note the height at which this happens for the tube and for the solid cylinder.</p></details>
+<details><summary>Data processing</summary><p>From each measurement, a = 2s/t². The graph of a against sin θ, for small angles, is a straight line of slope g/(1 + β); the small negative intercept is the rolling resistance. Calculate β for each body and compare with the theoretical values. For tube X, get the radius ratio from β: q = √(2β − 1).</p><p>At steep inclinations the points leave the line. From the acceleration of the sliding thin tube, μ = (g·sin θ − a)/(g·cos θ). Then check the sliding condition: tan θ_c = μ·(1 + β)/β should correspond to the height at which you saw sliding begin.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The order of arrival (solid sphere, solid cylinder, hollow sphere, tube) is the same at any small inclination and does not depend on the masses: it is a “race” decided by geometry alone. The values of β are usually obtained to 2–4 %, limited by timing and rolling resistance.</p><p>The same physics decides how fast a vehicle accelerates (heavy wheels need energy for rotation too), why a raw and a boiled egg roll differently, and what minimum grip a driving wheel needs. The condition for rolling without slipping is also the condition for a wheel not to spin on starting.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: rolling down an incline", "tmr": "Timer", "gpos": "Light-gate position", "hgt": "Height of the raised end", "hh": "Height of the raised end, h", "ss": "Light-gate position, s", "slip": "the body is sliding", "b_sc": "solid cylinder", "b_tb": "thin tube", "b_ss": "solid sphere", "b_hs": "hollow sphere", "b_x": "tube X", "stay": "The incline is too shallow: the body does not start.", "need": "Enter the gate position and the time.", "norun": "Release the body first.", "badr": "The values entered do not match the instruments.", "need3": "Record at least three gate positions for the chosen body and height.", "need3b": "Record at least three heights of at most 150 mm for the chosen body.", "ok": "correct result ✓", "bada": "a = 2s/t², or twice the slope of the line s(t²).", "badb": "At small angles a = g·sin θ/(1 + β): the slope of the line a(sin θ) is g/(1 + β), with g = 9.81 m/s².", "badm": "At large angles the body slides and a = g·(sin θ − μ·cos θ); use the thin tube at h of at least 500 mm.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// bodies rolling from rest down an incline of length 1 m raised by h; gate at distance s; rolling without slipping up to tan θ = μ(1+β)/β, then sliding with friction
+const G=9.81,MU=0.18+0.06*Math.random(),QX=0.5+0.3*Math.random(),CRR=0.012,RB=0.025;
+const BD={sc:{b:0.5,c:'#c9ccd2',h:0},tb:{b:0.96,c:'#e0a050',h:0.96},ss:{b:0.4,c:'#9ec5e8',h:0},hs:{b:0.66,c:'#f5f0e0',h:0.97},x:{b:(1+QX*QX)/2,c:'#ff8ccf',h:QX}};
+let rows=[],run=null,tm=NaN,last=performance.now(),slipv=false;
+const cfg=()=>({bd:$('bd').value,h:+$('hh').value,s:+$('ss').value});
+const th=c=>Math.asin(c.h/1000);
+function dyn(c){const B=BD[c.bd],q=th(c),lim=MU*(1+B.b)/B.b;if(Math.tan(q)<=lim){const a=Math.max(0,G*Math.sin(q)/(1+B.b)-CRR);return{a,slip:false,al:a/RB};}return{a:G*(Math.sin(q)-MU*Math.cos(q)),slip:true,al:MU*G*Math.cos(q)/(B.b*RB)};}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),q=th(c),B=BD[c.bd];cx.clearRect(0,0,W,H);const L=Math.min(W*0.86,(H-60)/Math.max(0.2,Math.sin(q)+0.25)),x0=W*0.06,y0=H-28-L*Math.sin(q)-0,ux=Math.cos(q),uy=Math.sin(q);
+  cx.fillStyle='#4a3a2a';cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x0+L*ux,y0+L*uy);cx.lineTo(x0+L*ux,y0+L*uy+8);cx.lineTo(x0,y0+8);cx.closePath();cx.fill();cx.fillStyle='#39424f';cx.fillRect(x0-3,y0,6,H-28-y0);cx.fillRect(0,H-28,W,4);
+  cx.strokeStyle='#f0cfe1';cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='center';for(let k=0;k<=10;k++){const px=x0+L*ux*k/10,py=y0+L*uy*k/10;cx.beginPath();cx.moveTo(px,py+8);cx.lineTo(px-uy*0,py+15);cx.stroke();if(k%2===0)cx.fillText(String(k*10),px,py+27);}
+  const gs=c.s/100;cx.strokeStyle='#ff4fb0';cx.lineWidth=2;cx.beginPath();cx.moveTo(x0+L*ux*gs+uy*4,y0+L*uy*gs-ux*4);cx.lineTo(x0+L*ux*gs+uy*46,y0+L*uy*gs-ux*46);cx.stroke();cx.lineWidth=1;
+  let s=0,ph=0;if(run){const t=run.t,d=run.d;s=Math.min(1.02,0.5*d.a*t*t);ph=0.5*d.al*t*t;}const r=L*RB*1.6,bx=x0+L*ux*s+uy*r,by=y0+L*uy*s-ux*r;
+  cx.fillStyle=B.c;cx.beginPath();cx.arc(bx,by,r,0,TAU);cx.fill();if(B.h){cx.fillStyle=c.bd==='hs'?'#e8dfc8':'#231426';cx.beginPath();cx.arc(bx,by,r*B.h*(c.bd==='hs'?0.9:1),0,TAU);cx.fill();}
+  cx.strokeStyle='#2a0920';cx.lineWidth=2;cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+r*Math.cos(ph),by+r*Math.sin(ph));cx.stroke();cx.lineWidth=1;cx.strokeStyle='#2a0920';cx.beginPath();cx.arc(bx,by,r,0,TAU);cx.stroke();
+  lab(cx,`h = ${c.h} mm · L = 1000 mm`,W-10,18,'right');lab(cx,T['b_'+c.bd],10,18,'left');if(slipv)lab(cx,T.slip,W/2,18,'center','#ffd166');}
+function meters(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);const B=[[T.tmr,isFinite(tm)?dec(tm,3)+' s':'—'],[T.gpos,dec(c.s,1)+' cm'],[T.hgt,c.h+' mm']],n=3,g=8,bw=(W-g*(n+1))/n;
+  B.forEach(([l,tx],k)=>{const x=g+k*(bw+g);cx.fillStyle='#1c0a16';cx.fillRect(x,8,bw,H-16);cx.strokeStyle='#7a2e62';cx.strokeRect(x,8,bw,H-16);lab(cx,l,x+8,24,'left','#f0cfe1');cx.font='600 '+Math.min(24,H*0.3,bw*0.17)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(tx,x+bw-10,H-20);});}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['b_'+r.bd]}</td><td>${r.h}</td><td>${dec(r.s,1)}</td><td>${dec(r.t,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.bd} h=${r.h} mm s=${r.s} cm t=${r.t} s ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x,g=$('gr').value;$('fitr').innerHTML='';
+  if(g==='st'){const Q=rows.filter(r=>r.ok&&r.bd===c.bd&&r.h===c.h),xs=Q.map(r=>r.t*r.t),ys=Q.map(r=>r.s/100),{X,Y}=axes(v,0,Math.max(1,...xs)*1.1,0,1.1,'t² (s²)','s (m)');dots(cx,X,Y,xs,ys);if(Q.length>=3){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`s = ${dec(f.b,4)}·t²`;}else $('fitr').innerHTML=T.need3;}
+  else{const Q=rows.filter(r=>r.ok&&r.bd===c.bd),xs=Q.map(r=>r.h/1000),ys=Q.map(r=>2*r.s/100/(r.t*r.t)),{X,Y}=axes(v,0,0.65,0,Math.max(2,...ys)*1.1,'sin θ = h/L','a = 2s/t² (m/s²)');dots(cx,X,Y,xs,ys);const S=Q.filter(r=>r.h<=150);if(S.length>=3){const f=linfit(S.map(r=>r.h/1000),S.map(r=>2*r.s/100/(r.t*r.t)));fitline(cx,X,Y,f,0,0.65);$('fitr').innerHTML=`h ≤ 150 mm: a = ${dec(f.a,3)} + ${dec(f.b,3)}·sin θ`;}else $('fitr').innerHTML=T.need3b;}}
+$('go').onclick=()=>{const c=cfg(),d=dyn(c);if(d.a<=0.002){$('msg').textContent=T.stay;return;}tm=NaN;slipv=false;run={t:0,d,ts:Math.sqrt(2*c.s/100/d.a)+0.002*gauss()+0.001*gauss(),done:false};$('msg').textContent='';meters();};
+$('rec').onclick=()=>{const c=cfg(),s=num('vs'),t=num('vt');if(!isFinite(s)||!isFinite(t)){$('msg').textContent=T.need;return;}if(!isFinite(tm)){$('msg').textContent=T.norun;return;}const ok=near(s,c.s,0.06)&&near(t,tm,0.0015);rows.push({bd:c.bd,h:c.h,s,t,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),o=[],a=num('ra'),b=num('rbx'),m=num('rmu');
+  if(isFinite(a)){const t=dyn(c).a,ok=near(a,t,0.03*t+0.003);o.push(`<span ${okc(ok)}>a: ${ok?T.ok:T.bada}</span>`);}
+  if(isFinite(b)){const t=BD.x.b,ok=near(b,t,0.06*t);o.push(`<span ${okc(ok)}>β_X: ${ok?T.ok+` — r_int/r ≈ ${dec(QX,2)}`:T.badb}</span>`);}
+  if(isFinite(m)){const ok=near(m,MU,0.08*MU);o.push(`<span ${okc(ok)}>μ: ${ok?T.ok:T.badm}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('lhh').innerHTML=`${T.hh}: <b>${c.h} mm</b>`;$('lss').innerHTML=`${T.ss}: <b>${dec(c.s,1)} cm</b>`;gplot();meters();}
+['bd','hh','ss'].forEach(i=>$(i).addEventListener('input',()=>{run=null;tm=NaN;slipv=false;info();}));$('gr').onchange=gplot;
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(run){run.t+=dt;if(!run.done&&run.t>=run.ts){run.done=true;tm=Math.round(run.ts*1000)/1000;slipv=run.d.slip;meters();}if(0.5*run.d.a*run.t*run.t>1.02){run.t=Math.sqrt(2.04/run.d.a);}}setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();meters();gplot();};
+window._demo=()=>{$('bd').value='sc';$('hh').value='100';$('ss').value='80';info();const c=cfg(),d=dyn(c);run={t:0.9,d,ts:1,done:true};tm=Math.sqrt(1.6/d.a);for(const h of[40,70,100,150,250,400,500,600]){const q={bd:'sc',h,s:80},a=dyn(q).a;rows.push({bd:'sc',h,s:80,t:Math.sqrt(1.6/a),ok:true});}$('gr').value='as';tbl();meters();};
+window._t={MU,QX,BD,dyn,cfg,rows:()=>rows,get:()=>({tm,run})};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

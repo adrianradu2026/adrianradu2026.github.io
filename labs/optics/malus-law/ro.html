@@ -51,8 +51,14 @@ summary{cursor:pointer;color:var(--sky);font-weight:600}
 details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/4}#f2,#f3{aspect-ratio:16/9}
-.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}</style></head><body>
-<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Legea lui Malus</h1>
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#optics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Legea lui Malus</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
 <p>Un <span class="hl hw">polarizor</span> lasă să treacă doar componenta câmpului electric paralelă cu axa lui. Rotind un al doilea polarizor, <span class="hl hc">analizorul</span>, intensitatea luminii transmise variază între un maxim și aproape zero, după <span class="hl hb">legea lui Malus</span>: I = I<sub>m</sub>cos²θ. Măsori unghiul și fotocurentul și verifici dependența.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="malus-law-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
@@ -65,6 +71,7 @@ details p{margin:6px 0 2px}
 <p class="er" id="dk"></p>
 <div><label for="an" id="anl">Rotirea analizorului</label><input id="an" type="range" min="0" max="359.9" step="0.1" value="0"></div>
 <div class="row"><button id="bm">◀◀</button><button id="fm">◀ fin</button><button id="fp">fin ▶</button><button id="bp">▶▶</button></div>
+<label><input id="dark" type="checkbox"> Acoperă detectorul (curent de întuneric)</label>
 <div class="meter" id="iv"></div>
 <p class="er">Rotește, citește unghiul pe cadran (la 0,5°) și înregistrează: fotocurentul se notează odată cu unghiul. Acoperă tot cercul, din 10 în 10°, mai des lângă maxime și minime. Apoi introdu unghiul θ₀ al maximului (pentru trei polarizori: al minimului, când axa intermediară e paralelă cu P).</p>
 <div class="row"><div><label for="ai">Unghiul citit θ (°)</label><input id="ai" type="number" step="0.5"></div><button id="rec" style="align-self:end">Înregistrează</button></div>
@@ -101,8 +108,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <details><summary>Dispozitivul experimental</summary><p>Pe un banc optic se află o sursă de lumină (o lampă cu incandescență, a cărei lumină este nepolarizată, sau un laser He-Ne), un polarizor fix P, un analizor A montat într-un cadran gradat în grade și un fotodetector legat la un microampermetru. În varianta cu trei polarizori, P și A sunt fixe, cu axele perpendiculare, iar între ele se rotește un al treilea polarizor.</p><p>Ce simulează aplicația: intensitatea transmisă pentru orice unghi al elementului rotit, cu o mică transmisie reziduală a polarizorilor (care nu sunt ideali), un curent de fond al detectorului și zgomot. Orientarea axei polarizorului pe cadran este aleatoare. Citirea unghiului, alegerea punctelor și prelucrarea le face studentul.</p></details>
 <details><summary>Teoria</summary><p>Lumina naturală conține unde cu toate direcțiile de oscilație ale câmpului electric, transversale pe direcția de propagare. Un polarizor transmite doar componenta paralelă cu axa lui, deci lumina iese liniar polarizată, cu jumătate din intensitate.</p><p>Dacă axa analizorului face unghiul θ cu direcția de polarizare, amplitudinea transmisă este E₀cos θ, iar intensitatea, proporțională cu pătratul amplitudinii, este I = I<sub>m</sub>cos²θ (legea lui Malus). Pentru θ = 90° (polarizori încrucișați) lumina se stinge.</p><p>Un polarizor intermediar, cu axa la unghiul φ față de P, „readuce” lumina între doi polarizori încrucișați: I = I<sub>m</sub>cos²φ·cos²(90° − φ) = (I<sub>m</sub>/4)sin²2φ, maximă la φ = 45°. Pentru o lumină parțial polarizată, intensitatea variază între I<sub>max</sub> și I<sub>min</sub> ≠ 0, iar gradul de polarizare este P = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub>).</p></details>
-<details><summary>Modul de lucru</summary><p>Notezi mai întâi curentul de fond, cu analizorul la stingere. Rotești apoi analizorul pe tot cercul, din 10 în 10° (mai des lângă maxime și minime), citești unghiul pe cadran și înregistrezi. Din grafic găsești unghiul θ₀ al maximului (care corespunde axei polarizorului) și îl introduci; aplicația reprezintă I în funcție de cos²(θ − θ₀). Repeți pentru fasciculul laser și pentru experimentul cu trei polarizori.</p></details>
-<details><summary>Prelucrarea datelor</summary><p>Graficul I(θ) trebuie să aibă două maxime și două minime pe cerc, la 180° unul de altul. Graficul I în funcție de cos²(θ − θ₀) trebuie să fie o dreaptă: panta este I<sub>m</sub>, ordonata la origine este fondul plus transmisia reziduală, iar coeficientul de corelație arată cât de bine e respectată legea. Pentru laser se calculează gradul de polarizare, iar pentru trei polarizori se verifică dependența sin²2φ.</p></details>
+<details><summary>Modul de lucru</summary><p>Acoperă detectorul, notează curentul de întuneric, apoi descoperă detectorul. Rotești apoi analizorul pe tot cercul, din 10 în 10° (mai des lângă maxime și minime), citești unghiul pe cadran și înregistrezi. Din grafic găsești unghiul θ₀ al maximului (care corespunde axei polarizorului) și îl introduci; aplicația reprezintă I în funcție de cos²(θ − θ₀). Repeți pentru fasciculul laser și pentru experimentul cu trei polarizori.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>La rotirea analizorului, maximele succesive sunt separate de 180°. Ajustați relația I = A + B cos²(θ − θ₀). A include curentul de întuneric și contribuția luminii transmise la minim. Acoperiți detectorul pentru a măsura independent curentul de întuneric I<sub>b</sub>. Pentru laserul parțial polarizat, P = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>). Cu trei polarizori, rotiți polarizorul din mijloc. Intensitatea variază cu sin²(2φ), iar maximele succesive sunt separate de 90°.</p></details>
 <details><summary>Interpretare, validare, concluzii</summary><p>Liniaritatea în cos²θ confirmă că lumina este o undă transversală și că detectorul măsoară o mărime proporțională cu pătratul amplitudinii. Abaterile mici apar din polarizorii neideali și din fond. Lumina care trece prin polarizori încrucișați după introducerea unui al treilea polarizor arată că polarizorul nu „filtrează” doar, ci proiectează câmpul pe axa lui.</p><p>Legea lui Malus stă la baza ochelarilor de soare polarizați, a filtrelor foto, a ecranelor cu cristale lichide și a măsurătorilor de tensiuni mecanice prin fotoelasticitate.</p></details>
 </div>
 </main>
@@ -110,7 +117,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 {
 const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: legea lui Malus", "laser": "laser", "lamp": "lampă", "det": "fotodetector", "mid": "intermediar", "rot": "Rotirea analizorului", "rot3": "Rotirea polarizorului intermediar", "dial": "cadranul analizorului", "dial3": "cadranul polarizorului intermediar", "pdeg": "Gradul de polarizare al fasciculului", "need": "Introdu unghiul citit pe cadran.", "needt0": "Introdu unghiul θ₀ ca să verifici liniaritatea.", "dk_m": "Lumina naturală a lămpii trece printr-un polarizor P fix; analizorul A se rotește.", "dk_l": "Fasciculul laserului este parțial polarizat; analizorul A se rotește direct în fascicul.", "dk_3": "P și A sunt fixe și încrucișate (fără lumină); între ele se rotește un al treilea polarizor.", "spread": "Toate citirile au practic aceeași abscisă: măsoară și la alte unghiuri (de exemplu la 90° față de θ₀) ca să se poată trasa dreapta."};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
-const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=n>15?(+v).toExponential(3):(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
 function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
@@ -123,8 +130,8 @@ function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;i
   const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
   cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
   const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
-  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
-  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  for(let k=Math.ceil(x0/sx-1e-9), i=0;i<32 && k<=x1/sx+1e-9;k++,i++){const s=k*sx;cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let k=Math.ceil(y0/sy-1e-9), i=0;i<32 && k<=y1/sy+1e-9;k++,i++){const s=k*sy;cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
   cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
 function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
   const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
@@ -133,7 +140,7 @@ function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURI
 const P0=Math.round(360*Math.random()),I0=180*(1+0.1*Math.random()),IB=1.5+2*Math.random(),EXT=0.004;    // polarizer axis on the analyzer dial (deg), peak photocurrent (µA), background (µA), polarizer leakage
 let th=0,hold=0,rows=[],last=performance.now(),tq=0,cur=0;
 const md=()=>$('md').value,rad=a=>a*Math.PI/180;
-function inten(){const t=rad(th),p=rad(P0);if(md()==='m')return IB+I0*((1-EXT)*Math.cos(t-p)**2+EXT/2);
+function inten(){if($('dark').checked)return IB;const t=rad(th),p=rad(P0);if(md()==='m')return IB+I0*((1-EXT)*Math.cos(t-p)**2+EXT/2);
   if(md()==='l'){const P=0.92;return IB+I0*(P*Math.cos(t-p)**2+(1-P)/2);}                 // laser beam, partially polarized
   return IB+I0*((1-EXT)*Math.cos(t-p)**2*Math.sin(t-p)**2+EXT/4)*1;}                      // middle polarizer between crossed polarizers
 function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,yc=H*0.5;cx.clearRect(0,0,W,H);const pol=(x,a,lab,col)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.ellipse(x,yc,W*0.025,H*0.34,0,0,TAU);cx.stroke();
@@ -153,13 +160,14 @@ function plots(){const v=CV.c2,w=CV.c3;if(!v||!w)return;const R=rows.filter(r=>r
   const f3=md()==='3',xs=R.map(r=>f3?Math.sin(2*rad(r.a-t0))**2:Math.cos(rad(r.a-t0))**2),ys=R.map(r=>r.I);const{X,Y}=axes(w,0,1,0,ym,f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)','I (µA)'),cx=w.x;cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),3.5,0,TAU);cx.fill();});
   if(R.length>=3&&Math.max(...xs)-Math.min(...xs)<0.05){$('fitr').textContent=T.spread;return;}
   if(R.length>=3){const f=linfit(xs,ys);cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(1),Y(f.a+f.b));cx.stroke();
-    $('fitr').innerHTML=`I = I<sub>b</sub> + I<sub>m</sub>·${f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)'}: I<sub>m</sub> = <b>${dec(f.b,1)}</b> µA, I<sub>b</sub> = <b>${dec(f.a,1)}</b> µA, r = ${dec(f.r,4)}`+(md()==='l'?`<br>${T.pdeg}: P ≈ (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>)`:'');}else $('fitr').textContent='';}
+    $('fitr').innerHTML=`I = A + B·${f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)'}: B = <b>${dec(f.b,1)}</b> µA, A = <b>${dec(f.a,1)}</b> µA, r = ${dec(f.r,4)}`+(md()==='l'?`<br>${T.pdeg}: P ≈ (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>)`:'');}else $('fitr').textContent='';}
 function table(){$('tb').innerHTML=rows.filter(r=>r.m===md()).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.a,1)}</td><td>${dec(r.I,1)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+dec(r.ta,1)}</td></tr>`).join('');plots();
   mail(rows.map((r,i)=>`${i+1}: ${r.m}, theta = ${r.a}, I = ${r.I.toFixed(1)} uA`).join('\n'));}
 $('rec').onclick=()=>{const a=parseFloat(($('ai').value||'').replace(',','.'));if(!isFinite(a)){$('msg').textContent=T.need;return;}$('msg').textContent='';const ta=((th%360)+360)%360,da=Math.abs(((a-ta)%360+540)%360-180);
   rows.push({m:md(),a,I:cur,ta,ok:da<=0.6});table();};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.m!==md());table();};
-$('an').oninput=()=>{th=+$('an').value;cur=inten()*(1+0.003*gauss())+0.05*gauss();draw();};$('t0').oninput=plots;$('md').onchange=()=>{$('dk').textContent=T['dk_'+md()];$('anl').textContent=md()==='3'?T.rot3:T.rot;table();draw();};
+$('dark').onchange=()=>{cur=inten();$('rec').disabled=$('dark').checked;draw();};
+$('an').oninput=()=>{th=+$('an').value;cur=inten()*(1+0.003*gauss())+0.05*gauss();draw();};$('t0').oninput=plots;$('md').onchange=()=>{$('dk').textContent=T['dk_'+md()];$('anl').textContent=md()==='3'?T.rot3:T.rot;cur=inten();table();draw();};
 for(const[id,d]of[['bm',-1],['bp',1],['fm',-0.1],['fp',0.1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}
 function draw(){scene();dial();$('iv').textContent=`I = ${dec(cur,1)} µA`;}
 window.redraw=()=>{draw();plots();};
@@ -171,8 +179,15 @@ document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='num
 fit();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <time id="upd" datetime="2026-12-19">19 decembrie 2026</time></div>
 <script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
-<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://adrianradu2026.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+</script>
 </body></html>

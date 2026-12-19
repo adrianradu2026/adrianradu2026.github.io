@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presiunea vaporilor saturați: Clausius–Clapeyron (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: un lichid fierbe într-un balon sub presiune redusă, reglată cu un robinet spre pompa de vid; din temperatura de fierbere citită la termometru și presiunea citită la un manometru cu mercur se trasează curba de vaporizare și se obțin căldura latentă molară (Clausius–Clapeyron) și temperatura normală de fierbere; un lichid necunoscut se identifică.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/vapor-pressure/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/vapor-pressure/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/vapor-pressure/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/vapor-pressure/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/vapor-pressure/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Presiunea vaporilor saturați: Clausius–Clapeyron (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: un lichid fierbe într-un balon sub presiune redusă, reglată cu un robinet spre pompa de vid; din temperatura de fierbere citită la termometru și presiunea citită la un manometru cu mercur se trasează curba de vaporizare și se obțin căldura latentă molară (Clausius–Clapeyron) și temperatura normală de fierbere; un lichid necunoscut se identifică.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/vapor-pressure/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/vapor-pressure/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#thermodynamics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Presiunea vaporilor saturați: Clausius–Clapeyron</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Un lichid fierbe la temperatura la care <span class="hl hw">presiunea vaporilor săi saturați</span> egalează presiunea de deasupra lui. Coborând presiunea cu o pompă de vid, fierberea începe la <span class="hl hc">temperaturi mai mici</span>; dependența logaritmică dintre presiune și 1/T dă <span class="hl hb">căldura latentă de vaporizare</span>.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="vapor-pressure-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+</div>
+<aside>
+<div><label for="lq">Lichidul</label><select id="lq"><option value="w" selected>apă</option><option value="e">etanol</option><option value="u">lichid necunoscut</option></select></div><div><label><input id="bs" type="checkbox" checked> pietre de fierbere în balon</label></div><div><label for="pw">Puterea mantalei de încălzire: <b id="pwv"></b> %</label><input id="pw" type="range" min="0" max="100" step="5" value="60"></div><div><label for="ov">Robinetul de aer (0 = pompa trage complet): <b id="ovv"></b> %</label><input id="ov" type="range" min="0" max="100" step="1" value="100"></div><p class="er">Reglează presiunea din robinetul de aer, încălzește până la fierbere și așteaptă echilibrul (termometrul și meniscurile nu mai urcă). Citește la lupă nivelurile mercurului (ramura legată la aparat, h_a, și cea deschisă, h_o) și temperatura.</p><div class="row"><div><label for="vha">h_a (mm)</label><input id="vha" type="number" step="1"></div><div><label for="vho">h_o (mm)</label><input id="vho" type="number" step="1"></div><div><label for="vt">t (°C)</label><input id="vt" type="number" step="0.1"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>p (kPa)</th><th>t (°C)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Graficul</label><select id="gp"><option value="a">p în funcție de t</option><option value="b" selected>ln p în funcție de 1000/T (Clausius–Clapeyron)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculează căldura latentă molară de vaporizare din panta dreptei ln p în funcție de 1/T și temperatura normală de fierbere (la 101,325 kPa); pentru lichidul necunoscut, identifică-l.</p><div class="row"><div><label for="ch">ΔH_vap (kJ/mol)</label><input id="ch" type="number" step="0.1"></div><div><label for="ct">t_f (°C)</label><input id="ct" type="number" step="0.1"></div></div><div id="wid"><div><label for="id">Lichidul necunoscut este</label><select id="id"><option value="-" selected>—</option><option value="me">metanol</option><option value="ip">2-propanol</option><option value="cy">ciclohexan</option><option value="ac">acetonă</option></select></div></div><div class="row"><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Un balon de sticlă cu fund rotund, pe jumătate plin cu lichid, stă într-o manta de încălzire cu putere reglabilă; în balon se pot pune câteva pietre de fierbere. Un termometru de sticlă cu diviziuni de 0,1 °C are rezervorul în lichid. Deasupra, un refrigerent cu apă condensează vaporii și îi întoarce în balon, astfel încât cantitatea de lichid rămâne aceeași.</p><p>Refrigerentul comunică printr-un vas tampon de câțiva litri cu o pompă de vid; un robinet de aer reglabil lasă să intre aer din cameră, astfel încât presiunea se stabilizează între câțiva kilopascali (robinet închis) și presiunea atmosferică (robinet complet deschis, pompa izolată). Vasul tampon netezește variațiile de presiune.</p><p>Presiunea se măsoară cu un manometru în U cu mercur, cu o ramură legată la aparat și cealaltă deschisă spre cameră, pe o scală de 1000 mm; presiunea atmosferică se citește la un barometru, iar temperatura camerei, necesară pentru densitatea mercurului, la un termometru de perete.</p><p>Ce simulează aplicația: încălzirea lichidului cu pierderi spre cameră, fierberea la temperatura la care presiunea vaporilor saturați (din ecuația lui Antoine a fiecărui lichid) egalează presiunea, inerția termometrului, stabilizarea presiunii în vasul tampon, supraîncălzirea și fierberea în salturi în lipsa pietrelor de fierbere. Timpul este accelerat de zece ori. Presiunea atmosferică, temperatura camerei, presiunea minimă a pompei și lichidul necunoscut diferă de la un student la altul. Citirile și calculele le faci tu.</p></details>
+<details><summary>Teoria</summary><p>La o temperatură dată, deasupra unui lichid aflat într-un vas închis se stabilește un echilibru între evaporare și condensare; presiunea vaporilor în acest echilibru este presiunea vaporilor saturați, p_s(T), care crește repede cu temperatura. Lichidul fierbe, adică formează bule de vapori în tot volumul său, când p_s(T) egalează presiunea exterioară: temperatura de fierbere este deci temperatura la care curba p_s(T) atinge presiunea impusă.</p><p>Relația Clapeyron leagă panta curbei de echilibru de căldura latentă: dp/dT = L/(T·Δv), cu L căldura latentă molară și Δv diferența volumelor molare ale vaporilor și lichidului. Neglijând volumul lichidului și tratând vaporii ca gaz ideal (Δv ≈ RT/p), se obține ecuația Clausius–Clapeyron, d(ln p)/d(1/T) = −L/R. Dacă L variază puțin în intervalul studiat, ln p este o funcție liniară de 1/T, cu panta −L/R.</p><p>Presiunea din balon este p = p_atm − ρ_Hg·g·(h_a − h_o), unde h_a este nivelul mercurului în ramura legată la aparat și h_o în ramura deschisă; densitatea mercurului scade puțin cu temperatura, ρ_Hg ≈ 13 595/(1 + 1,82·10⁻⁴·t) kg/m³.</p><p>Un lichid curat, într-un vas neted, se poate supraîncălzi peste temperatura de fierbere, pentru că formarea unei bule mici cere o presiune suplimentară din cauza tensiunii superficiale; apoi fierbe brusc, în salturi. Pietrele de fierbere, poroase, oferă germeni de vapori și fac fierberea liniștită.</p><p>Pentru identificarea lichidului necunoscut: metanol, t_f = 64,6 °C, L ≈ 38 kJ/mol; acetonă, 56,2 °C, 32 kJ/mol; 2-propanol, 82,5 °C, 44 kJ/mol; ciclohexan, 80,7 °C, 32,5 kJ/mol (valorile lui L sunt medii pe intervalul de temperaturi accesibil aici); pentru comparație, apă 100,0 °C, 42 kJ/mol, și etanol 78,3 °C, 42 kJ/mol.</p></details>
+<details><summary>Modul de lucru</summary><p>Pune pietre de fierbere, închide robinetul de aer și încălzește până când lichidul fierbe liniștit. Așteaptă ca termometrul și meniscurile mercurului să nu se mai miște, apoi citește h_a, h_o și temperatura și înregistrează.</p><p>Deschide treptat robinetul de aer (de exemplu din 10 în 10 %), urmărind ca fierberea să continue (mărește puterea dacă trebuie), și repetă citirile la fiecare echilibru, până la presiunea atmosferică. Pentru lichidul necunoscut fă același lucru.</p><p>Repetă o măsurătoare fără pietre de fierbere și observă cum oscilează temperatura lichidului.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Calculează presiunea pentru fiecare punct și reprezintă p în funcție de t: curba crește exponențial. Reprezintă apoi ln p în funcție de 1/T, cu T în kelvini: punctele se așază pe o dreaptă.</p><p>Din panta b a dreptei (în K, dacă abscisa este 1/T) se obține L = −R·b; atenție, dacă abscisa este 1000/T, panta trebuie înmulțită cu 1000. Temperatura normală de fierbere se obține din dreaptă pentru p = 101,325 kPa (o mică extrapolare, dacă presiunea atmosferică din laborator este mai mică).</p><p>Incertitudinile principale sunt citirea nivelurilor de mercur (1 mm de mercur înseamnă 0,13 kPa, deci peste 1 % la presiuni mici) și a temperaturii; o eroare de 0,1 K la 350 K schimbă puțin panta, dar punctele de la presiuni mici sunt cele mai sensibile.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Pentru apă trebuie să obții L ≈ 41–42 kJ/mol în intervalul 40–100 °C (puțin mai mult decât valoarea de 40,7 kJ/mol de la 100 °C, pentru că L scade cu temperatura) și temperatura normală de fierbere 100,0 °C. O curbură sistematică a punctelor în graficul ln p în funcție de 1/T arată tocmai variația lui L.</p><p>Același fenomen explică de ce apa fierbe la aproximativ 70 °C pe vârful Everestului, de ce oala sub presiune gătește mai repede, de ce distilarea sub vid protejează substanțele sensibile la căldură și de ce fierberea în salturi este periculoasă în laborator.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: presiunea vaporilor saturați", "cond": "refrigerent", "ballast": "vas tampon", "valve": "robinetul de aer", "open": "deschis", "app": "spre aparat", "therm": "termometrul", "liq": "lichidul", "baro": "barometru", "room": "camera", "clock": "timpul", "fast": "timp accelerat", "boil": "fierbe", "noboil": "nu fierbe", "l_w": "apă", "l_e": "etanol", "l_u": "lichid necunoscut", "need": "Scrie h_a, h_o și t.", "badr": "Valori greșite: ", "noeq": "Citiri corecte, dar sistemul nu era în echilibru (fierbere stabilă, presiune și temperatură constante): măsurătoarea nu intră în prelucrare.", "need2": "Înregistrează cel puțin două măsurători corecte pentru acest lichid.", "okcalc": "calcul corect ✓", "noq": "Ai nevoie de cel puțin trei măsurători corecte pentru lichidul curent.", "badh": "ΔH = −R·panta dreptei ln p în funcție de 1/T (atenție la factorul 1000).", "badt": "t_f este temperatura la care dreapta atinge ln 101,325.", "ident": "identificarea", "okid": "corect ✓", "badid": "compară ΔH și t_f cu tabelul din Teorie.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// boiling point versus pressure: flask under reduced pressure, mercury U-manometer, glass thermometer; Clausius–Clapeyron
+const AN={w:[8.07131,1730.63,233.426],e:[8.20417,1642.89,230.3],me:[8.08097,1582.271,239.726],ip:[8.87829,2010.33,252.636],cy:[6.8413,1201.53,222.65],ac:[7.02447,1161,224]};
+const UK=['me','ip','cy','ac'][Math.floor(Math.random()*4)],LQ={w:'w',e:'e',u:UK};
+const PA=98.6+3.4*Math.random(),TR=21+3*Math.random(),PMIN=6+3*Math.random(),SP=10,RHG=13595.1/(1+1.82e-4*TR),GG=9.806;
+const psat=(k,t)=>133.322*Math.pow(10,AN[k][0]-AN[k][1]/(AN[k][2]+t))/1000,tb=(k,p)=>AN[k][1]/(AN[k][0]-Math.log10(p*1000/133.322))-AN[k][2];
+let st={T:TR,Th:TR,p:PA,t:0,lq:'w'},rows=[],last=performance.now();
+const cfg=()=>({lq:$('lq').value,pw:+$('pw').value,o:+$('ov').value,bs:$('bs').checked});
+const ptarget=c=>PMIN+(PA-PMIN)*Math.pow(c.o/100,1.6);
+function bump(t){return 2.5*((t%25)/25)**1.5;}
+function stepSim(dt){const c=cfg(),k=LQ[c.lq];if(st.lq!==c.lq){st={T:TR,Th:TR,p:st.p,t:st.t,lq:c.lq};}
+  const n=Math.max(1,Math.ceil(dt/0.2)),h=dt/n;for(let i=0;i<n;i++){st.p+=(ptarget(c)-st.p)*(1-Math.exp(-h/6));const Tb=tb(k,st.p);
+    if(st.T<Tb){st.T+=h*(0.55*c.pw/100-0.0022*(st.T-TR));if(st.T>Tb)st.T=Tb;}else{st.T=Tb+(st.T-Tb)*Math.exp(-h/4);if(c.pw<3)st.T-=h*0.0022*(st.T-TR);}
+    st.boil=st.T>=Tb-0.02&&c.pw>=3;const Tl=st.T+(st.boil&&!c.bs?bump(st.t):0);st.Th+=(Tl-st.Th)*(1-Math.exp(-h/4));st.t+=h;st.Tb=Tb;}}
+const dH=()=>(st.p<PA?(PA-st.p)*1000/(RHG*GG)*1000:0);
+function col(cx,x,y,w,h,c0,span,val,stp,lb,cap,fill,mer,dd){const u=h/span,Yv=s=>y+h/2-(s-c0)*u;cx.fillStyle='#120610';cx.fillRect(x,y,w,h);cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();
+  const yl=Yv(val);cx.fillStyle=fill;cx.fillRect(x+w*0.12,yl,w*0.34,y+h-yl);if(mer){cx.fillStyle=fill;cx.beginPath();cx.ellipse(x+w*0.29,yl,w*0.17,4,0,Math.PI,0);cx.fill();}
+  cx.strokeStyle='#c9ced4';cx.strokeRect(x+w*0.12,y-2,w*0.34,h+4);cx.fillStyle='#e8dfe6';cx.fillRect(x+w*0.55,y,w*0.45,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';
+  const k0=Math.floor((c0-span/2)/stp)-1,k1=Math.ceil((c0+span/2)/stp)+1;for(let k=k0;k<=k1;k++){const s=k*stp,yy=Yv(s),big=Math.abs(s/lb-Math.round(s/lb))<1e-6,mid=Math.abs(2*s/lb-Math.round(2*s/lb))<1e-6;cx.beginPath();cx.moveTo(x+w*0.55,yy);cx.lineTo(x+w*0.55+(big?w*0.13:mid?w*0.09:w*0.05),yy);cx.stroke();if(big)cx.fillText(dec(s,dd||0),x+w*0.7,yy+4);}
+  cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(x,y,w,h);lab(cx,cap,x+3,y-5,'left','#ffd166');}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),tt=performance.now()/1000;cx.clearRect(0,0,W,H);
+  // flask on heating mantle
+  const fx=W*0.14,fy=H*0.62,fr=H*0.15;cx.fillStyle=`rgba(255,${120-c.pw},60,${0.15+0.6*c.pw/100})`;cx.beginPath();cx.ellipse(fx,fy+fr*0.55,fr*1.35,fr*0.75,0,0,Math.PI);cx.fill();
+  cx.strokeStyle='#d8c8d2';cx.lineWidth=2;cx.beginPath();cx.arc(fx,fy,fr,rad(-70)+Math.PI*0,rad(250));cx.stroke();cx.beginPath();cx.moveTo(fx-fr*0.34,fy-fr*0.94);cx.lineTo(fx-fr*0.34,H*0.2);cx.moveTo(fx+fr*0.34,fy-fr*0.94);cx.lineTo(fx+fr*0.34,H*0.2);cx.stroke();cx.lineWidth=1;
+  cx.save();cx.beginPath();cx.arc(fx,fy,fr-2,0,TAU);cx.clip();cx.fillStyle=c.lq==='w'?'rgba(158,197,232,0.5)':'rgba(230,220,160,0.4)';cx.fillRect(fx-fr,fy-fr*0.15,2*fr,fr*1.2);
+  if(st.boil){cx.fillStyle='rgba(255,255,255,0.7)';const nb=c.bs?14:(st.t%25>23.5?30:2);for(let i=0;i<nb;i++){const a=(tt*1.7+i*0.37)%1,x=fx+fr*0.8*Math.sin(i*2.1+(c.bs?0:3)),y=fy+fr*0.8-a*fr*0.95;cx.beginPath();cx.arc(x,y,1.5+2*a,0,TAU);cx.fill();}}
+  if(c.bs){cx.fillStyle='#8f8a94';for(let i=0;i<5;i++){cx.beginPath();cx.arc(fx-fr*0.4+i*fr*0.2,fy+fr*0.86,3,0,TAU);cx.fill();}}cx.restore();
+  cx.strokeStyle='#ff6b6b';cx.lineWidth=2;cx.beginPath();cx.moveTo(fx-fr*0.1,H*0.08);cx.lineTo(fx-fr*0.1,fy+fr*0.5);cx.stroke();cx.lineWidth=1;cx.fillStyle='#ff6b6b';cx.beginPath();cx.arc(fx-fr*0.1,fy+fr*0.5,3,0,TAU);cx.fill();
+  // condenser and line to the manometer, ballast and pump
+  cx.strokeStyle='#9ec5e8';cx.lineWidth=6;cx.beginPath();cx.moveTo(fx+fr*0.2,H*0.2);cx.lineTo(fx+fr*0.2,H*0.06);cx.stroke();cx.lineWidth=2;cx.strokeStyle='#d8c8d2';cx.beginPath();cx.moveTo(fx+fr*0.2,H*0.06);cx.lineTo(W*0.36,H*0.06);cx.lineTo(W*0.36,H*0.92);cx.stroke();cx.lineWidth=1;
+  lab(cx,T.cond,fx+fr*0.2+8,H*0.14,'left');
+  cx.strokeStyle='#d8c8d2';cx.strokeRect(W*0.2,H*0.84,W*0.1,H*0.1);lab(cx,T.ballast,W*0.25,H*0.9,'center');cx.beginPath();cx.moveTo(W*0.3,H*0.89);cx.lineTo(W*0.36,H*0.89);cx.stroke();
+  lab(cx,`${T.valve}: ${c.o} %`,W*0.2,H*0.81,'left','#ffd166');
+  // U manometer (mercury), scale 0..1000 mm
+  const ux=W*0.4,uw=W*0.06,yt=H*0.05,yb=H*0.93,Ym=z=>yb-z/1000*(yb-yt),d=dH(),ha=500+d/2,ho=500-d/2;cx.fillStyle='#e8dfe6';cx.fillRect(ux-W*0.025,yt,uw+W*0.05,yb-yt);
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='center';for(let z=0;z<=1000;z+=20){cx.beginPath();cx.moveTo(ux+uw/2-6,Ym(z));cx.lineTo(ux+uw/2+6,Ym(z));cx.stroke();if(z%100===0)cx.fillText(String(z),ux+uw/2,Ym(z)-2);}
+  cx.fillStyle='#b8bcc4';cx.fillRect(ux-3,Ym(ha),6,yb-Ym(ha));cx.fillRect(ux+uw-3,Ym(ho),6,yb-Ym(ho));cx.fillRect(ux-3,yb-4,uw+6,6);cx.strokeStyle='#7a6a75';cx.strokeRect(ux-3,yt,6,yb-yt);cx.strokeRect(ux+uw-3,yt,6,yb-yt);
+  cx.strokeStyle='#d8c8d2';cx.lineWidth=2;cx.beginPath();cx.moveTo(W*0.36,H*0.06);cx.lineTo(ux,H*0.06);cx.lineTo(ux,yt);cx.stroke();cx.lineWidth=1;lab(cx,T.open,ux+uw,yt-4,'center');lab(cx,T.app,ux-6,yt-4,'right');
+  const jit=k=>0.25*Math.sin(tt*2.1+k)*(st.boil&&!c.bs?1:0.3);
+  col(cx,W*0.53,H*0.06,W*0.1,H*0.4,Math.round(ha),30,ha+jit(1),1,10,'h_a (mm)','#b8bcc4',true,0);col(cx,W*0.53,H*0.54,W*0.1,H*0.4,Math.round(ho),30,ho+jit(2),1,10,'h_o (mm)','#b8bcc4',true,0);
+  col(cx,W*0.66,H*0.06,W*0.1,H*0.88,Math.round(st.Th),6,st.Th,0.1,1,T.therm+' (°C)','#ff6b6b',false,0);
+  cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';[`${T.liq}: ${T['l_'+c.lq]}`,`${T.baro}: ${dec(PA,2)} kPa`,`${T.room}: ${dec(TR,1)} °C`,`${T.clock}: ${Math.floor(st.t/60)} min ${String(Math.floor(st.t%60)).padStart(2,'0')} s`,`(${T.fast} ×${SP})`].forEach((s,i)=>cx.fillText(s,W*0.79,H*0.1+i*H*0.06));
+  lab(cx,st.boil?T.boil:T.noboil,W*0.79,H*0.45,'left',st.boil?'#8de0a6':'#ff8a8a');}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T['l_'+r.lq]}</td><td>${dec(r.p,2)}</td><td>${dec(r.t,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`p_atm = ${dec(PA,2)} kPa, t_room = ${dec(TR,1)} C\n`+rows.map((r,i)=>`${i+1}: ${r.lq} ha=${r.ha} ho=${r.ho} p=${r.p.toFixed(2)} t=${r.t} ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg(),g=$('gp').value,Q=rows.filter(r=>r.ok&&r.lq===c.lq);$('fitr').innerHTML='';
+  if(g==='a'){const xs=Q.map(r=>r.t),ys=Q.map(r=>r.p),{X,Y}=axes(v,Math.min(20,...xs),Math.max(40,...xs)+5,0,110,'t (°C)','p (kPa)');dots(cx,X,Y,xs,ys);if(Q.length<2)$('fitr').innerHTML=T.need2;}
+  else{const xs=Q.map(r=>1000/(r.t+273.15)),ys=Q.map(r=>Math.log(r.p)),x0=Math.min(2.6,...xs)-0.02,x1=Math.max(3.1,...xs)+0.02,{X,Y}=axes(v,x0,x1,Math.min(1.5,...ys)-0.1,Math.max(4.8,...ys)+0.1,'1000/T (K⁻¹)','ln(p/kPa)');dots(cx,X,Y,xs,ys);
+    if(new Set(xs).size>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,x0,x1);$('fitr').innerHTML=`ln p = ${dec(f.a,3)} − ${dec(-f.b,4)}·(1000/T) · r = ${dec(f.r,5)}`;}else $('fitr').innerHTML=T.need2;}}
+$('rec').onclick=()=>{const c=cfg(),raw={ha:num('vha'),ho:num('vho'),t:num('vt')};if(![raw.ha,raw.ho,raw.t].every(isFinite)){$('msg').textContent=T.need;return;}
+  const d=dH(),bad=[];if(!near(raw.ha,500+d/2,1.2))bad.push('h_a');if(!near(raw.ho,500-d/2,1.2))bad.push('h_o');if(!near(raw.t,st.Th,0.12))bad.push('t');
+  const eq=st.boil&&Math.abs(st.Th-st.Tb)<0.15&&Math.abs(st.p-ptarget(c))<0.15;const r={lq:c.lq,ha:raw.ha,ho:raw.ho,t:raw.t,p:PA-RHG*GG*(raw.ha-raw.ho)/1e6,ok:!bad.length&&eq,pt:st.p,tt:st.Tb};
+  $('msg').textContent=bad.length?T.badr+bad.join(', '):eq?'':T.noeq;rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),out=[],h=num('ch'),t0=num('ct'),Q=rows.filter(r=>r.ok&&r.lq===c.lq);
+  if(isFinite(h)||isFinite(t0)){if(new Set(Q.map(r=>r.t)).size<3)out.push(T.noq);else{const f=linfit(Q.map(r=>1/(r.t+273.15)),Q.map(r=>Math.log(r.p))),H=-f.b*8.314/1000,Tn=1/((Math.log(101.325)-f.a)/f.b)-273.15;
+    if(isFinite(h)){const ok=near(h,H,0.03*H);out.push(`<span ${okc(ok)}>ΔH_vap: ${ok?T.okcalc:T.badh}</span>`);}if(isFinite(t0)){const ok=near(t0,Tn,0.6);out.push(`<span ${okc(ok)}>t_f (101,325 kPa): ${ok?T.okcalc:T.badt}</span>`.replace('101,325',dec(101.325,3)));}}}
+  if(c.lq==='u'&&$('id').value!=='-'){const ok=$('id').value===UK;out.push(`<span ${okc(ok)}>${T.ident}: ${ok?T.okid:T.badid}</span>`);}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){$('pwv').textContent=$('pw').value;$('ovv').textContent=$('ov').value;$('wid').style.display=$('lq').value==='u'?'':'none';gplot();}
+['lq','bs','gp'].forEach(i=>{$(i).onchange=info;});['pw','ov'].forEach(i=>{$(i).oninput=$(i).onchange=info;});
+function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;stepSim(dt*SP);scene();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();};
+window._demo=()=>{$('lq').value='w';$('bs').checked=true;$('pw').value=70;$('ov').value=55;st.lq='w';for(const o of[15,30,45,60,75,90,100]){const p=ptarget({o});const t=tb('w',p),d=(PA-p)*1000/(RHG*GG)*1000;rows.push({lq:'w',ha:Math.round(500+d/2),ho:Math.round(500-d/2),t:Math.round(t*10)/10,p,ok:true,pt:p,tt:t});}
+  $('gp').value='b';stepSim(2000);tbl();info();};
+window._t={st:()=>st,stepSim,psat,tb,ptarget,PA,TR,RHG,UK,dH,cfg,rows:()=>rows};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

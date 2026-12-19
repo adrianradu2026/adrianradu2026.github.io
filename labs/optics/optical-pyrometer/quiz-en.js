@@ -4,7 +4,7 @@ const QUIZ=[
  {q:"For a body that is not a blackbody (ε < 1), the brightness temperature T<sub>b</sub> measured by the pyrometer is…",o:["lower than the true temperature", "higher than the true temperature", "equal to the true temperature"],a:0,
   e:"The body radiates ε times less than a blackbody at the same T, so a colder blackbody would look equally bright: 1/T = 1/T<sub>b</sub> + (λ/c₂) ln ε, with ln ε < 0."},
  {q:"Why does the pyrometer use a narrow red filter?",o:["the comparison is made at a single wavelength, where Wien’s law applies", "red light is the brightest at all the temperatures of the furnace", "the filter protects the filament from the heat of the furnace"],a:0,
-  e:"At a single wavelength the radiance depends only on T and ε(λ); comparing colors would mix wavelengths with different emissivities."},
+  e:"At a single wavelength the radiance depends only on T and ε(λ); comparing colours would mix wavelengths with different emissivities."},
  {q:"Predict, then check: at the same true temperature, which body gives the lowest brightness temperature?",o:["the tungsten ribbon (ε ≈ 0.43)", "the graphite rod (ε ≈ 0.88)", "the furnace opening (blackbody)"],a:0,
   e:"The smaller the emissivity, the larger the difference T − T<sub>b</sub>; for the blackbody T<sub>b</sub> = T."},
  {q:"Predict, then check: you raise the furnace temperature. The filament current needed for the filament to disappear…",o:["increases", "decreases", "stays the same"],a:0,

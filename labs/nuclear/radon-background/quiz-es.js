@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el radón y el fondo natural (español).
+const QUIZ=[
+ {q:"¿Por qué el filtro retiene los descendientes del radón, pero no el radón?",o:["los descendientes son átomos metálicos adheridos al polvo; el radón es un gas noble","el radón pesa demasiado","el filtro está cargado eléctricamente"],a:0,e:"El polonio, el plomo y el bismuto se adhieren a los aerosoles; el radón atraviesa el filtro."},
+ {q:"¿Por qué la concentración de radón es mayor en el sótano que en el exterior?",o:["el radón sale del suelo y la ventilación no lo diluye","el sótano está más frío","el hormigón produce radón a partir del aire"],a:0,e:"La fuente es el suelo, y en los espacios cerrados el gas se acumula."},
+ {q:"Predice y luego comprueba: si duplicas el caudal de la bomba (mismo tiempo de aspiración), los recuentos…",o:["se duplican aproximadamente","no cambian","se reducen a la mitad"],a:0,e:"Por el filtro pasa el doble de volumen de aire."},
+ {q:"Predice y luego comprueba: tres horas después de la aspiración, la tasa de recuento del filtro…",o:["está casi en el fondo","sigue en la mitad de la inicial","vuelve a subir"],a:0,e:"Tres horas son más de cuatro períodos efectivos."},
+ {make(){const r1=qr(400,900),t=qr(35,45),dt=80,r2=r1*Math.pow(0.5,dt/t);return{q:`Calcula: el período efectivo, si la tasa de recuento sin fondo baja de ${r1} a ${qf(r2,3)} impulsos por minuto en 80 minutos (en min).`,a:t,u:"min",tol:0.03,e:`T = ln 2·Δt/ln(R₁/R₂) = ${qf(t,3)} min.`};}},
+ {make(){const C=qr(100,900,50),D=C*0.4*7000*9e-6;return{q:`Calcula: la dosis anual debida al radón para C = ${C} Bq/m³, F = 0,4 y 7000 h al año (en mSv).`,a:D,u:"mSv",tol:0.02,e:`D = C·F·t·9·10⁻⁶ = ${qf(D,3)} mSv.`};}},
+ {q:"Mide en la aplicación: en los primeros 10 minutos de recuento, la curva del filtro baja…",o:["más deprisa que después","más despacio que después","nada"],a:0,e:"Al principio se desintegra el ²¹⁸Po, con su período de 3 minutos."},
+ {q:"Mide en la aplicación: el fondo gamma ambiental del sótano, respecto al del laboratorio, es…",o:["unas 1,5 veces mayor","10 veces mayor","10 veces menor"],a:0,e:"Las paredes y el suelo están más cerca; la diferencia es mucho menor que para el radón."}
+];

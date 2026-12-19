@@ -2,7 +2,7 @@
 const QUIZ=[
  {q:"According to the Stefan–Boltzmann law, the power radiated by a hot body is proportional to…",o:["the fourth power of its absolute temperature", "its absolute temperature", "the square of its absolute temperature"],a:0,
   e:"P = εσST⁴."},
- {q:"How is the temperature of the filament found in this experiment?",o:["from its resistance, which grows with temperature in a known way", "with a thermometer touching the glass of the bulb", "from the color of the light, compared with a color chart"],a:0,
+ {q:"How is the temperature of the filament found in this experiment?",o:["from its resistance, which grows with temperature in a known way", "with a thermometer touching the glass of the bulb", "from the colour of the light, compared with a colour chart"],a:0,
   e:"R(t) = R₀(1 + αt + βt²) for tungsten; this is why the resistance of the cold filament must be measured carefully first."},
  {q:"Predict, then check: you move the thermopile from 10 cm to 20 cm. Its signal…",o:["drops to a quarter", "drops to a half", "stays the same"],a:0,
   e:"The flux received from a small source decreases as 1/d²."},

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viscosímetro de caída de bola: ley de Stokes (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: bolas de acero, vidrio, aluminio o nailon caen en glicerina, aceite de ricino o un aceite de silicona desconocido, en un cilindro termostatizado; el diámetro leído con el micrómetro y el tiempo de caída entre dos marcas dan la viscosidad, la corrección de pared y el número de Reynolds.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/stokes-viscosity/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/stokes-viscosity/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/stokes-viscosity/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/stokes-viscosity/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/stokes-viscosity/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viscosímetro de caída de bola: ley de Stokes (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: bolas de acero, vidrio, aluminio o nailon caen en glicerina, aceite de ricino o un aceite de silicona desconocido, en un cilindro termostatizado; el diámetro leído con el micrómetro y el tiempo de caída entre dos marcas dan la viscosidad, la corrección de pared y el número de Reynolds.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/stokes-viscosity/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/stokes-viscosity/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Viscosímetro de caída de bola: ley de Stokes</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una bola soltada en un líquido viscoso alcanza enseguida una <span class="hl hw">velocidad límite</span>, en la que su peso queda equilibrado por el empuje y por la <span class="hl hc">fuerza de rozamiento viscoso</span>. La velocidad límite crece con el cuadrado del diámetro y es inversamente proporcional a la <span class="hl hb">viscosidad</span>, siempre que la bola sea pequeña y las paredes del recipiente estén lejos.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="stokes-viscosity-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="lq">Líquido</label><select id="lq"><option value="g" selected>glicerina</option><option value="c">aceite de ricino</option><option value="s">aceite de silicona (desconocido)</option></select></div><div><label for="ts">Termostato</label><select id="ts"><option value="0">15 °C</option><option value="1" selected>20 °C</option><option value="2">25 °C</option><option value="3">30 °C</option><option value="4">35 °C</option></select></div></div><div class="row"><div><label for="cy">Cilindro</label><select id="cy"><option value="80" selected>Ø 80 mm</option><option value="40">Ø 40 mm</option></select></div><div><label for="mk">Distancia entre marcas</label><select id="mk"><option value="0">≈ 10 cm</option><option value="1">≈ 20 cm</option><option value="2" selected>≈ 30 cm</option></select></div></div><div class="row"><div><label for="mt">Bola</label><select id="mt"><option value="st" selected>acero</option><option value="gl">vidrio</option><option value="al">aluminio</option><option value="ny">nailon</option></select></div><div><label for="bd">d nominal (mm)</label><select id="bd"><option value="0">1</option><option value="1">1,5</option><option value="2">2</option><option value="3">2,5</option><option value="4" selected>3</option><option value="5">4</option><option value="6">5</option><option value="7">6</option><option value="8">8</option></select></div></div><div><label><input id="mz" type="checkbox"> micrómetro cerrado, sin bola (comprobación del cero)</label></div><div><label for="tm">Cronometraje</label><select id="tm"><option value="m" selected>manual, con el cronómetro</option><option value="c">con la cámara de vídeo (50 fotogramas/s)</option></select></div><div class="row"><button id="drop">Soltar la bola</button></div><div id="wm"><div class="row"><button id="sw">Cronómetro: iniciar / parar</button><button id="swr">Poner el cronómetro a cero</button></div></div><div id="wc"><div><label for="fr">Grabación (desplazamiento)</label><input id="fr" type="range" min="0" max="1000" step="1" value="0"></div><div class="row"><button id="bm">◀◀ 25</button><button id="fm">◀ 1</button><button id="fp">1 ▶</button><button id="bp">25 ▶▶</button></div></div><p class="er" id="hi"></p><div class="row"><div><label for="vd">d (mm)</label><input id="vd" type="number" step="0.01"></div><div><label for="vl">L (mm)</label><input id="vl" type="number" step="1"></div><div><label for="vt">t (s)</label><input id="vt" type="number" step="0.01"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>d (mm)</th><th>t (s)</th><th>v (mm/s)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Gráfica</label><select id="gp"><option value="a" selected>v frente a d² (cilindro actual)</option><option value="b">v/d² frente a d/D (ambos cilindros)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula la viscosidad del líquido a la temperatura actual (a partir de la ordenada en el origen de la gráfica v/d² frente a d/D) y el número de Reynolds de la bola más grande registrada en la configuración actual.</p><div class="row"><div><label for="ce">η (Pa·s)</label><input id="ce" type="number" step="0.001"></div><div><label for="cre">Re</label><input id="cre" type="number" step="0.001"></div><button id="chk">Verificar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Un cilindro de vidrio de 45 cm de altura, de diámetro interior 80 mm o 40 mm (el valor exacto está escrito en él), está en un baño termostatizado y lleno casi hasta el borde con el líquido estudiado: glicerina, aceite de ricino o un aceite de silicona de viscosidad desconocida. Junto al cilindro hay una regla graduada en milímetros, con el cero arriba. Dos anillos de goma ajustados por fuera marcan los niveles entre los que se mide el tiempo de caída; el superior está unos 5 cm por debajo de la superficie y el inferior 10, 20 o 30 cm más abajo.</p><p>Las bolas son de acero, vidrio, aluminio o nailon, con diámetros nominales de 1 a 8 mm; el diámetro real se mide con un micrómetro cuyo tambor tiene 50 divisiones (0,01 mm) y cuyo error de cero se comprueba cerrándolo sin bola. La densidad del líquido se lee en un densímetro, la temperatura en un termómetro, y las densidades de las bolas las da el fabricante.</p><p>El tiempo se mide a mano, con un cronómetro que el experimentador pone en marcha y detiene, o con una cámara de vídeo de 50 fotogramas por segundo cuya grabación se analiza fotograma a fotograma; en ambos métodos, dos vistas ampliadas muestran la bola a la altura de cada marca, con la regla al lado.</p><p>Qué simula la aplicación: la caída de la bola desde el reposo, con la aproximación a la velocidad límite, calculada con la fuerza de Stokes corregida por la proximidad de las paredes (fórmula de Faxén para una bola en el eje) y por la inercia del líquido cuando el número de Reynolds deja de ser pequeño; la viscosidad y la densidad de los líquidos en función de la temperatura. Las viscosidades, los diámetros reales de las bolas, las posiciones de las marcas, las temperaturas efectivas y el error de cero del micrómetro varían de un estudiante a otro. Las lecturas, el cronometraje y los cálculos te corresponden.</p></details>
+<details><summary>Teoría</summary><p>Sobre una bola de diámetro d y densidad ρ_b que desciende con velocidad v en un líquido de densidad ρ_l y viscosidad η actúan el peso, el empuje y la resistencia del líquido. Para movimientos lentos, la resistencia viene dada por la fórmula de Stokes, F = 3πηdv: es proporcional a la velocidad, al diámetro y a la viscosidad.</p><p>La velocidad aumenta hasta que la resistencia equilibra la diferencia entre el peso y el empuje, (π/6)d³(ρ_b − ρ_l)g. De ahí la velocidad límite v = (ρ_b − ρ_l)g·d²/(18η). La aproximación a la velocidad límite es exponencial, con constante de tiempo τ = (ρ_b + ρ_l/2)d²/(18η), donde ρ_l/2 procede del líquido que arrastra la bola; en estos líquidos τ es del orden de milisegundos, pero la marca superior se coloca igualmente unos centímetros por debajo de la superficie, para que no influyan ni el arranque ni la perturbación de la superficie.</p><p>Las paredes del recipiente frenan la bola: el líquido empujado hacia abajo tiene que subir por el hueco entre la bola y las paredes. Para una bola en el eje de un cilindro de diámetro D, la velocidad es v = v∞·f(d/D), con f(k) ≈ 1 − 2,104k + 2,09k³ − 0,95k⁵ (Faxén), donde v∞ es la velocidad en el líquido ilimitado. En primer orden, v/d² disminuye linealmente con d/D, de modo que las medidas en dos cilindros distintos pueden extrapolarse a d/D → 0.</p><p>La fórmula de Stokes supone que las fuerzas de inercia del líquido son despreciables frente a las viscosas. Su cociente es el número de Reynolds, Re = ρ_l·v·d/η. Para Re ≲ 0,1 la corrección es menor del 2 %; con Re ≈ 1 la resistencia es casi un 20 % mayor que la de Stokes (la corrección de Oseen es 1 + 3Re/16), y con Re de varias decenas el modelo deja de valer.</p><p>La viscosidad de los líquidos disminuye mucho con la temperatura: en la glicerina, casi a la cuarta parte entre 15 °C y 30 °C. La dependencia se describe bien con η = A·exp(B/T) (Andrade), con T la temperatura absoluta; los aceites de silicona tienen un B mucho menor, por eso se usan donde la viscosidad debe variar poco.</p></details>
+<details><summary>Procedimiento</summary><p>Elige el líquido, la temperatura, el cilindro y la distancia entre marcas. Lee en las vistas ampliadas las posiciones de las dos marcas y calcula la distancia L entre ellas; lee la temperatura y la densidad del líquido.</p><p>Comprueba el cero del micrómetro (marca la casilla del micrómetro cerrado). Después, para cada bola, lee el diámetro y corrígelo con el error de cero.</p><p>Suelta la bola y mide el tiempo t que tarda en ir de una marca a la otra: con el cronómetro, iniciado y detenido cuando el centro de la bola está a la altura de las marcas, o en la grabación de vídeo, fotograma a fotograma. Las bolas grandes caen deprisa: para el cronometraje manual elige las que necesitan al menos unos segundos y usa la cámara para las demás. Las bolas muy pequeñas pueden tardar minutos.</p><p>Registra d, L y t. Repite para todos los diámetros de un material, en ambos cilindros, y después a otras temperaturas o con otro líquido. Observa qué le ocurre a la bola de nailon en la glicerina.</p></details>
+<details><summary>Tratamiento de datos</summary><p>La velocidad es v = L/t. La gráfica de v frente a d² es una recta por el origen solo si las bolas son pequeñas frente al cilindro y el número de Reynolds es pequeño: en las bolas grandes los puntos quedan por debajo de la recta, por las paredes y por la inercia del líquido.</p><p>La gráfica de v/d² frente a d/D, con los puntos de ambos cilindros, separa el efecto de las paredes. Usa solo las bolas con Re pequeño; la ordenada en el origen A es la velocidad dividida por d² en el líquido ilimitado, A = (ρ_b − ρ_l)g/(18η), de donde η = (ρ_b − ρ_l)g/(18A). Cuidado con las unidades: si A está en mm⁻¹s⁻¹, hay que multiplicarla por 1000 para pasar al SI.</p><p>Calcula Re = ρ_l·v·d/η para cada bola y comprueba en cuáles se aplica la fórmula de Stokes. La pendiente de la gráfica v/d² frente a d/D, dividida por la ordenada en el origen, debe valer alrededor de −2 (Faxén da −2,1 en primer orden).</p><p>La incertidumbre de η procede sobre todo del diámetro (entra al cuadrado: 0,01 mm en 2 mm supone un 1 % en η), del tiempo (en el cronometraje manual, un tiempo de reacción de algunas décimas de segundo) y de la temperatura (en la glicerina, 1 °C cambia la viscosidad casi un 9 %).</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Para la glicerina a 20 °C, las tablas dan 1,2–1,5 Pa·s, según el agua que contenga (la glicerina absorbe la humedad del aire); para el aceite de ricino, alrededor de 1 Pa·s. La viscosidad obtenida a varias temperaturas, representada como ln η frente a 1/T, debe dar una recta.</p><p>La corrección de pared no es un detalle: una bola de 8 mm en un cilindro de 40 mm cae casi un 40 % más despacio que en un líquido ilimitado. Extrapolar a d/D → 0 es una técnica general: una magnitud medida en condiciones imperfectas se obtiene como límite de una serie de medidas en las que la perturbación se reduce de forma controlada.</p><p>El viscosímetro de caída de bola se usa en la industria para aceites, jarabes y polímeros fundidos (el viscosímetro Höppler, de tubo inclinado). La ley de Stokes describe también la sedimentación de partículas en el agua, la caída de las gotitas de niebla y, al revés, la medida del radio de las gotas de aceite en el experimento de Millikan.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: viscosímetro de caída de bola", "mk0": "marca superior", "mk1": "marca inferior", "frame": "fotograma", "micro": "Micrómetro", "closed": "cerrado", "liq": "líquido", "therm": "termómetro", "hydro": "densímetro", "ball": "bola", "cyl": "cilindro (interior)", "rec": "grabación", "frames": "fotogramas", "fps": "fotogramas/s", "nodrop": "suelta la bola", "l_g": "glicerina", "l_c": "aceite de ricino", "l_s": "aceite de silicona", "m_st": "acero", "m_gl": "vidrio", "m_al": "aluminio", "m_ny": "nailon", "float": "La bola no se hunde: su densidad es menor que la del líquido.", "wait": "Espera a que la bola pase la marca inferior.", "need": "Escribe d, L y t.", "badr": "Valores erróneos: ", "zero": " (¿has tenido en cuenta el error de cero del micrómetro?)", "need2": "Registra al menos dos medidas correctas en esta configuración.", "icpt": "ordenada en el origen", "okcalc": "cálculo correcto ✓", "bade": "η = (ρ_b − ρ_l)g/(18·A), con A la ordenada en el origen de la recta v/d² frente a d/D (cuidado con las unidades).", "badre": "Re = ρ_l·v·d/η, en unidades SI.", "noq": "Registra primero medidas correctas en la configuración actual.", "needr": "Escribe al menos un resultado.", "h_m": "Suelta la bola e inicia el cronómetro cuando su centro pase por la marca superior; páralo en la marca inferior (observa las vistas ampliadas). Lee la distancia entre las marcas en las escalas y el diámetro de la bola en el micrómetro.", "h_c": "Suelta la bola; la cámara graba la caída. Recorre la grabación y busca, fotograma a fotograma, los instantes en que el centro de la bola pasa por cada marca; el tiempo es la diferencia de las dos lecturas. Lee la distancia entre las marcas en las escalas y el diámetro de la bola en el micrómetro."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// falling-ball viscometer: terminal speed of a sphere in a viscous liquid (Stokes drag, Faxén wall factor, finite-Re correction)
+const LQ={g:{e20:1.15*(1+0.04*gauss()),B:7600,r20:1257,dr:-0.62},c:{e20:0.99*(1+0.03*gauss()),B:6900,r20:961,dr:-0.66},s:{e20:0.35+1.1*Math.random(),B:1900,r20:968,dr:-0.88}};
+const MT={st:7820,gl:2520,al:2700,ny:1140},DN=[1,1.5,2,2.5,3,4,5,6,8],DA={};for(const m in MT)DA[m]=DN.map(d=>d*(1+0.003*gauss()));
+const TS=[15,20,25,30,35],TA=TS.map(t=>t+0.25*gauss()),DC={40:Math.round((40+0.3*gauss())*10)/10,80:Math.round((80+0.3*gauss())*10)/10},ZE=[0,0.01,-0.01,0.02,-0.02,0.03][Math.floor(Math.random()*6)];
+const MK=[100,200,300].map(L=>{const u=70+4*gauss();return[u,u+L+4*gauss()];}),ZS=20,ZB=440,FPS=50;
+let rows=[],sim=null,sw={run:false,t0:0,acc:0},fi=0;
+const cfg=()=>({l:$('lq').value,ti:+$('ts').value,D:+$('cy').value,m:$('mt').value,di:+$('bd').value,mk:+$('mk').value,tm:$('tm').value});
+const key=c=>[c.l,c.ti,c.D,c.m,c.di,c.mk,c.tm].join();
+const eta=(l,T)=>LQ[l].e20*Math.exp(LQ[l].B*(1/(T+273.15)-1/293.15)),rhoL=(l,T)=>LQ[l].r20+LQ[l].dr*(T-20);
+const fw=k=>1-2.104*k+2.09*k**3-0.95*k**5,cre=Re=>Re<1?1+3*Re/16:Re>1.5?1+0.15*Math.pow(Re,0.687):(1+3/16)*(1.5-Re)/0.5+(1+0.15*Math.pow(1.5,0.687))*(Re-1)/0.5;
+function vterm(d,rb,rl,et,D){const W=(rb-rl)*9.81*d*d/(18*et);if(W<=0)return 0;let v=W*fw(d/D);for(let i=0;i<80;i++){const Re=rl*v*d/et;v=0.5*v+0.5*W*fw(d/D)/cre(Re);}return v;}
+function make(c){const T=TA[c.ti],et=eta(c.l,T),rl=rhoL(c.l,T),rb=MT[c.m],d=DA[c.m][c.di]/1000,v=vterm(d,rb,rl,et,c.D/1000),tau=(rb+rl/2)*d*d/(18*et),[z1,z2]=MK[c.mk];
+  const z=t=>t<=0?ZS:Math.min(ZB-d*500,ZS+1000*v*(t-tau*(1-Math.exp(-t/tau))));
+  const cross=zz=>{let a=0,b=1;while(z(b)<zz&&b<1e5)b*=2;for(let i=0;i<60;i++){const m=(a+b)/2;z(m)<zz?a=m:b=m;}return(a+b)/2;};
+  const s={c,T,et,rl,rb,d,v,z,float:rb<=rl,Re:rl*v*d/et};if(!s.float){s.t1=cross(z1);s.t2=cross(z2);s.tb=cross(ZB-d*500-0.01);s.toff=0.2+0.7*Math.random();s.N=Math.ceil((s.tb+s.toff+1)*FPS);}return s;}
+const tnow=()=>!sim?0:sim.c.tm==='c'?fi/FPS-sim.toff:(performance.now()-sim.t0)/1000;
+function swv(){return sw.acc+(sw.run?(performance.now()-sw.t0)/1000:0);}
+// outside micrometer: sleeve with mm (top) and half-mm (bottom) lines, thimble with 50 divisions
+function micro(cx,x0,y0,w,h,val){const u=w*0.075,ys=y0+h*0.55,xs=x0+w*0.17,xt=xs+val*u,gap=Math.max(0,val)*u*0.35;
+  cx.strokeStyle='#8f8a94';cx.lineWidth=h*0.09;cx.beginPath();cx.moveTo(x0+w*0.04,ys);cx.lineTo(x0+w*0.04,y0+h*0.95);cx.lineTo(xs+w*0.1,y0+h*0.95);cx.stroke();cx.lineWidth=1;
+  cx.fillStyle='#c9ced4';cx.fillRect(x0+w*0.02,ys-h*0.05,w*0.04,h*0.1);cx.fillRect(x0+w*0.06+gap,ys-h*0.04,xs-x0-w*0.06-gap,h*0.08);
+  if(gap>2){cx.fillStyle='#9aa3ad';cx.beginPath();cx.arc(x0+w*0.06+gap/2,ys,gap/2,0,TAU);cx.fill();}
+  cx.fillStyle='#e8dfe6';cx.fillRect(xs-u*0.4,ys-h*0.15,w*0.8,h*0.3);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.beginPath();cx.moveTo(xs-u*0.4,ys);cx.lineTo(xt,ys);cx.stroke();
+  cx.font=F12;cx.textAlign='center';for(let k=0;k<=40;k++){const x=xs+k*0.5*u;if(x>xt+2)break;cx.beginPath();if(k%2===0){cx.moveTo(x,ys);cx.lineTo(x,ys-h*(k%10===0?0.12:0.08));if(k%10===0){cx.fillStyle='#f0cfe1';cx.fillText(String(k/2),x,ys-h*0.18);cx.fillStyle='#2a0920';}}else{cx.moveTo(x,ys);cx.lineTo(x,ys+h*0.08);}cx.stroke();}
+  const tw=w*0.24,F=((val%0.5)+0.5)%0.5/0.01,s=h*0.075;cx.fillStyle='#d3c5cf';cx.fillRect(xt,ys-h*0.42,tw,h*0.84);cx.fillStyle='#b9a9b5';for(let k=0;k<8;k++)cx.fillRect(xt+tw*0.6+k*tw*0.05,ys-h*0.42,tw*0.025,h*0.84);
+  cx.save();cx.beginPath();cx.rect(xt,ys-h*0.41,tw,h*0.82);cx.clip();cx.fillStyle='#2a0920';cx.textAlign='left';cx.font=F12;
+  for(let j=Math.floor(F-6);j<=F+6;j++){const y=ys-(j-F)*s,jj=((j%50)+50)%50;cx.beginPath();cx.moveTo(xt,y);cx.lineTo(xt+(jj%5===0?tw*0.2:tw*0.11),y);cx.stroke();if(jj%5===0)cx.fillText(String(jj),xt+tw*0.24,y+4);}cx.restore();
+  cx.strokeStyle='#7a2e62';cx.strokeRect(xt,ys-h*0.42,tw,h*0.84);}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),t=tnow(),ok=sim&&key(sim.c)===key(c);cx.clearRect(0,0,W,H);
+  const yT=H*0.05,yB=H*0.95,Y=z=>yT+z/460*(yB-yT),cw=W*(c.D===40?0.055:0.1),xc=W*0.11,[z1,z2]=MK[c.mk];
+  cx.fillStyle=c.l==='g'?'rgba(240,235,200,0.25)':c.l==='c'?'rgba(230,200,90,0.32)':'rgba(190,220,240,0.22)';cx.fillRect(xc-cw/2,Y(ZS),cw,Y(450)-Y(ZS));
+  cx.strokeStyle='#d8c8d2';cx.lineWidth=2;cx.beginPath();cx.moveTo(xc-cw/2,Y(0));cx.lineTo(xc-cw/2,Y(450));cx.lineTo(xc+cw/2,Y(450));cx.lineTo(xc+cw/2,Y(0));cx.stroke();cx.lineWidth=1;
+  for(let z=0;z<=450;z+=10){cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xc+cw/2,Y(z));cx.lineTo(xc+cw/2+(z%50?4:8),Y(z));cx.stroke();if(z%50===0)lab(cx,String(z/10),xc+cw/2+11,Y(z)+4,'left');}
+  lab(cx,'cm',xc+cw/2+11,Y(0)-6,'left');
+  for(const zz of[z1,z2]){cx.fillStyle='#1a0613';cx.fillRect(xc-cw/2-4,Y(zz)-1.5,cw+8,3);}
+  const d=DA[c.m][c.di],bz=ok&&!sim.float?sim.z(t):ZS-1-d/2,bcol={st:'#c9ced4',gl:'#bfe6ef',al:'#e2e4e8',ny:'#f4efe2'}[c.m];
+  if(!ok||t>=0||sim.float){cx.fillStyle=bcol;cx.beginPath();cx.arc(xc,Y(bz),Math.max(2.2,d/460*(yB-yT)/2),0,TAU);cx.fill();}
+  // close-up views at the two marks
+  const ix=W*0.27,iw=W*0.22,ih=H*0.39,span=20;
+  [[z1,H*0.06],[z2,H*0.52]].forEach(([zz,iy],k)=>{const u=ih/span,Yi=z=>iy+ih/2+(z-zz)*u;cx.fillStyle='#120610';cx.fillRect(ix,iy,iw,ih);cx.save();cx.beginPath();cx.rect(ix,iy,iw,ih);cx.clip();
+    cx.fillStyle=c.l==='g'?'rgba(240,235,200,0.18)':c.l==='c'?'rgba(230,200,90,0.25)':'rgba(190,220,240,0.16)';cx.fillRect(ix,iy,iw*0.78,ih);cx.fillStyle='#e8dfe6';cx.fillRect(ix+iw*0.78,iy,iw*0.22,ih);
+    cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';for(let z=Math.floor(zz-span/2-1);z<=zz+span/2+1;z++){const y=Yi(z);cx.beginPath();cx.moveTo(ix+iw*0.78,y);cx.lineTo(ix+iw*0.78+(z%10===0?iw*0.1:z%5===0?iw*0.07:iw*0.04),y);cx.stroke();if(z%10===0)cx.fillText(String(z/10),ix+iw*0.89,y+4);}
+    cx.fillStyle='rgba(20,5,15,0.85)';cx.fillRect(ix,Yi(zz)-2.5,iw*0.8,5);
+    if(ok&&!sim.float&&(t>=0)){const z=sim.z(t),r=d/2*u;if(Math.abs(z-zz)<span/2+d){cx.fillStyle=bcol;cx.beginPath();cx.arc(ix+iw*0.4,Yi(z),r,0,TAU);cx.fill();cx.strokeStyle='rgba(42,9,32,0.6)';cx.beginPath();cx.moveTo(ix+iw*0.4-r-6,Yi(z));cx.lineTo(ix+iw*0.4+r+6,Yi(z));cx.stroke();}}
+    cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(ix,iy,iw,ih);lab(cx,T['mk'+k]+' (cm)',ix+4,iy+14,'left','#ffd166');
+    if(c.tm==='c'&&ok&&!sim.float)lab(cx,`t = ${dec(fi/FPS,2)} s · ${T.frame} ${fi}`,ix+5,iy+ih-8,'left','#ff6b6b');});
+  // micrometer, labels, timer
+  const mx=W*0.54;lab(cx,T.micro+($('mz').checked?' — '+T.closed:''),mx,H*0.07,'left','#ffd166');micro(cx,mx,H*0.09,W*0.44,H*0.4,($('mz').checked?0:d)+ZE);
+  const ly=H*0.55,lh=H*0.055;cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';
+  [`${T.liq}: ${T['l_'+c.l]}`,`${T.therm}: ${dec(TA[c.ti],1)} °C`,`${T.hydro}: ${Math.round(rhoL(c.l,TA[c.ti]))} kg/m³`,`${T.ball}: ${T['m_'+c.m]}, ρ = ${MT[c.m]} kg/m³`,`${T.cyl}: Ø ${dec(DC[c.D],1)} mm`].forEach((s,i)=>cx.fillText(s,mx,ly+i*lh));
+  cx.fillStyle='#120610';cx.fillRect(mx,H*0.83,W*0.26,H*0.11);cx.strokeStyle='#7a2e62';cx.strokeRect(mx,H*0.83,W*0.26,H*0.11);cx.font='20px monospace';cx.fillStyle='#ff6b6b';
+  if(c.tm==='m')cx.fillText(dec(swv(),2).padStart(6,' ')+' s',mx+W*0.03,H*0.905);else{cx.font=F12;cx.fillStyle='#f0cfe1';cx.fillText(ok&&!sim.float?`${T.rec}: ${sim.N} ${T.frames}, ${FPS} ${T.fps}`:T.nodrop,mx+8,H*0.895);}
+  if(ok&&sim.float)lab(cx,T.float,W*0.27,H*0.5,'left','#ff8a8a');}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T['l_'+r.l]} ${dec(TS[r.ti],0)} °C · Ø${r.D} · ${T['m_'+r.m]}</td><td>${dec(r.d,2)}</td><td>${dec(r.t,2)}</td><td>${sig(r.v,4)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.l} T=${TS[r.ti]} D=${r.D} ${r.m} d=${r.d} L=${r.L} t=${r.t} ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg(),g=$('gp').value;$('fitr').innerHTML='';
+  if(g==='a'){const Q=rows.filter(r=>r.ok&&r.l===c.l&&r.ti===c.ti&&r.m===c.m&&r.D===c.D),xs=Q.map(r=>r.d*r.d),ys=Q.map(r=>r.v),xm=Math.max(4,...xs)*1.1,ym=Math.max(1,...ys)*1.15,{X,Y}=axes(v,0,xm,0,ym,'d² (mm²)','v (mm/s)');dots(cx,X,Y,xs,ys);
+    if(Q.length>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,xm);$('fitr').innerHTML=`v = ${sig(f.a,3)} + ${sig(f.b,4)}·d² · r = ${dec(f.r,4)}`;}else $('fitr').innerHTML=T.need2;}
+  else{const Q=rows.filter(r=>r.ok&&r.l===c.l&&r.ti===c.ti&&r.m===c.m),xs=Q.map(r=>r.d/DC[r.D]),ys=Q.map(r=>r.v/(r.d*r.d)),xm=Math.max(0.05,...xs)*1.1,ym=Math.max(0.1,...ys)*1.15,{X,Y}=axes(v,0,xm,0,ym,'d/D','v/d² (mm⁻¹s⁻¹)');
+    dots(cx,X,Y,Q.filter(r=>r.D===80).map(r=>r.d/DC[80]),Q.filter(r=>r.D===80).map(r=>r.v/r.d/r.d),'#ff4fb0');dots(cx,X,Y,Q.filter(r=>r.D===40).map(r=>r.d/DC[40]),Q.filter(r=>r.D===40).map(r=>r.v/r.d/r.d),'#9ec5e8');
+    if(Q.length>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,xm);$('fitr').innerHTML=`v/d² = ${sig(f.a,4)} ${f.b<0?'−':'+'} ${sig(Math.abs(f.b),3)}·(d/D) · ${T.icpt}: ${sig(f.a,4)} mm⁻¹s⁻¹`;}else $('fitr').innerHTML=T.need2;}}
+$('rec').onclick=()=>{const c=cfg();if(!sim||key(sim.c)!==key(c)||sim.float){$('msg').textContent=sim&&sim.float?T.float:T.nodrop;return;}
+  if(c.tm==='m'&&tnow()<sim.t2){$('msg').textContent=T.wait;return;}
+  const r={l:c.l,ti:c.ti,D:c.D,m:c.m,d:num('vd'),L:num('vl'),t:num('vt')},bad=[];if(![r.d,r.L,r.t].every(x=>isFinite(x)&&x>0)){$('msg').textContent=T.need;return;}
+  if(!near(r.d,DA[c.m][c.di],0.012))bad.push('d');const[z1,z2]=MK[c.mk];if(!near(r.L,z2-z1,1.0))bad.push('L');const tt=sim.t2-sim.t1;if(!near(r.t,tt,c.tm==='m'?0.35+0.01*tt:0.05))bad.push('t');
+  r.v=r.L/r.t;r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', ')+(bad.includes('d')?T.zero:''):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),out=[],e=num('ce'),re=num('cre'),T0=TA[c.ti],et=eta(c.l,T0);
+  if(isFinite(e))out.push(`<span ${okc(near(e,et,0.05*et))}>η (${T['l_'+c.l]}, ${dec(T0,1)} °C): ${near(e,et,0.05*et)?T.okcalc:T.bade}</span>`);
+  if(isFinite(re)){const Q=rows.filter(r=>r.ok&&r.l===c.l&&r.ti===c.ti&&r.m===c.m&&r.D===c.D);if(!Q.length)out.push(T.noq);else{const r=Q.reduce((a,b)=>b.d>a.d?b:a),Re=rhoL(c.l,T0)*r.v*r.d*1e-6/et,ok=near(re,Re,0.12*Re);out.push(`<span ${okc(ok)}>Re (d = ${dec(r.d,2)} mm): ${ok?T.okcalc:T.badre}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+$('drop').onclick=()=>{sim=make(cfg());sim.t0=performance.now();fi=0;$('fr').value=0;$('msg').textContent=sim.float?T.float:'';info();};
+$('sw').onclick=()=>{if(sw.run){sw.acc+=(performance.now()-sw.t0)/1000;sw.run=false;}else{sw.t0=performance.now();sw.run=true;}scene();};
+$('swr').onclick=()=>{sw={run:false,t0:0,acc:0};scene();};
+const setf=n=>{if(!sim||sim.float)return;fi=Math.max(0,Math.min(sim.N,n));$('fr').value=Math.round(fi/sim.N*1000);scene();};
+$('fr').oninput=()=>{if(sim&&!sim.float){fi=Math.round(+$('fr').value/1000*sim.N);scene();}};
+$('bm').onclick=()=>setf(fi-25);$('fm').onclick=()=>setf(fi-1);$('fp').onclick=()=>setf(fi+1);$('bp').onclick=()=>setf(fi+25);
+function info(){const c=cfg();$('wm').style.display=c.tm==='m'?'':'none';$('wc').style.display=c.tm==='c'?'':'none';$('hi').textContent=T['h_'+c.tm];scene();gplot();}
+['lq','ts','cy','mt','bd','mk','tm'].forEach(i=>{$(i).onchange=()=>{sim=null;$('msg').textContent='';info();};});$('mz').onchange=scene;$('gp').onchange=gplot;
+function loop(){const c=cfg();if((sim&&c.tm==='m'&&!sim.float&&tnow()<sim.tb+0.5)||sw.run)scene();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();};
+window._demo=()=>{for(const D of[80,40])for(const di of[0,1,2,3,4,5,6]){const c={l:'g',ti:1,D,m:'st',di,mk:2,tm:'c'},s=make(c),[z1,z2]=MK[2];rows.push({l:'g',ti:1,D,m:'st',d:DA.st[di],L:z2-z1,t:s.t2-s.t1,v:(z2-z1)/(s.t2-s.t1),ok:true});}
+  $('lq').value='g';$('ts').value='1';$('cy').value='80';$('mt').value='st';$('bd').value='4';$('mk').value='2';$('tm').value='c';$('gp').value='b';sim=make(cfg());fi=Math.round((sim.t2+sim.toff)*FPS)-3;$('fr').value=Math.round(fi/sim.N*1000);tbl();info();};
+window._t={make,cfg,eta,rhoL,vterm,fw,MK,DA,TA,DC,ZE,LQ,rows:()=>rows,sim:()=>sim,setf,fi:()=>fi,FPS};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

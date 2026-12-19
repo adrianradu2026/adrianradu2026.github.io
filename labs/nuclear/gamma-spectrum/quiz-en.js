@@ -10,7 +10,7 @@ const QUIZ=[
  {q:"Predict, then check: you switch the amplification from × 1 to × 2. The peaks…",o:["move to channels about twice as high", "stay in the same channels as before", "move to channels about half as high"],a:0,
   e:"The channel is proportional to the pulse amplitude; the energy calibration must be redone."},
  {q:`Measure in the app: ¹³⁷Cs. What is the resolution R = FWHM/E of the 661.7 keV peak, in per cent?`,a:1.8*Math.sqrt(661.7)/661.7*100,u:"%",tol:0.13,e:`R ≈ 7% at 662 keV, typical of NaI(Tl) (accepted within 13%, that is roughly between 6.1% and 7.9%).`},
- {make(){const a=QCE(661.7);return{q:`Measure in the app: ¹³⁷Cs, after the energy calibration. At what energy is the Compton edge?`,a,u:"keV",tol:0.05,e:`E<sub>C</sub> = E·2α/(1 + 2α), with α = E/mc² = 1.295: about ${qf(a,3)} keV (accepted within 5%).`};}},
- {make(){const E=qr(30,150)*10,a=QCE(E);return{q:`Calculate: at what energy is the Compton edge for photons of ${E} keV? (mc² = 511.0 keV)`,a,u:"keV",tol:0.01,e:`E<sub>C</sub> = E·(2E/mc²)/(1 + 2E/mc²) = ${qf(a,4)} keV.`};}},
- {make(){const E=qr(30,150)*10,a=E/(1+2*E/511.0);return{q:`Calculate: what energy does a ${E} keV photon have after being scattered through 180° (the backscatter peak)?`,a,u:"keV",tol:0.01,e:`E′ = E/(1 + 2E/mc²) = ${qf(a,4)} keV.`};}}
+ {make(){const a=QCE(661.7);return{q:`Measure in the app: ¹³⁷Cs, after the energy calibration. At what energy is the Compton edge?`,a,u:"keV",tol:0.05,e:`E<sub>C</sub> = E·2α/(1 + 2α), with α = E/(mc²) = 1.295: about ${qf(a,3)} keV (accepted within 5%).`};}},
+ {make(){const E=qr(30,150)*10,a=QCE(E);return{q:`Calculate: at what energy is the Compton edge for photons of ${E} keV? (mc² = 511.0 keV)`,a,u:"keV",tol:0.01,e:`E<sub>C</sub> = E·(2E/(mc²))/(1 + 2E/(mc²)) = ${qf(a,4)} keV.`};}},
+ {make(){const E=qr(30,150)*10,a=E/(1+2*E/511.0);return{q:`Calculate: what energy does a ${E} keV photon have after being scattered through 180° (the backscatter peak)?`,a,u:"keV",tol:0.01,e:`E′ = E/(1 + 2E/(mc²)) = ${qf(a,4)} keV.`};}}
 ];

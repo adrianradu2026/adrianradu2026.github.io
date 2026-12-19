@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el equivalente mecánico del calor (español).
+const QUIZ=[
+ {q:"¿Por qué se empieza con el tambor más frío que la habitación?",o:["para que el intercambio de calor con la habitación se compense","para que el rozamiento sea mayor","para que el termómetro sea más preciso"],a:0,e:"El calor ganado por debajo de la temperatura ambiente compensa aproximadamente el perdido por encima de ella."},
+ {q:"¿Por qué la fuerza de rozamiento es M·g − F′ y no M·g?",o:["parte del peso lo sostiene el dinamómetro","la cinta tiene masa","el tambor está acelerando"],a:0,e:"La cinta está en equilibrio bajo el peso, el rozamiento y la fuerza del dinamómetro."},
+ {q:"Predice y luego comprueba: con la misma pesa y el mismo número de vueltas, el tambor de aluminio, respecto al de cobre, se calienta…",o:["casi lo mismo","tres veces más","tres veces menos"],a:0,e:"Su masa es unas tres veces menor, pero su calor específico es 2,3 veces mayor: las capacidades caloríficas son parecidas."},
+ {q:"Predice y luego comprueba: si detienes la manivela con el tambor más caliente que la habitación, la temperatura…",o:["baja lentamente hacia la ambiente","se mantiene constante","sigue subiendo"],a:0,e:"El tambor cede calor al aire, en proporción a la diferencia de temperatura."},
+ {make(){const M=qr(2,5),d=qr(45,50),n=qr(100,300),F=M*9.81*0.96,W=F*Math.PI*d/1000*n;return{q:`Calcula: el trabajo para M = ${M} kg, F′ = ${qf(M*9.81*0.04,3)} N, d = ${d} mm y n = ${n} vueltas (en J).`,a:W,u:"J",tol:0.02,e:`W = (M·g − F′)·π·d·n = ${qf(W,4)} J.`};}},
+ {make(){const W=qr(1000,2000),m=qr(600,700),dt=qr(40,70)/10,c=(W/dt-4.19)/(m/1000);return{q:`Calcula: W = ${W} J eleva la temperatura de un tambor de ${m} g en ${qf(dt,2)} K (C₀ = 4,19 J/K). ¿El calor específico (J/(kg·K))?`,a:c,u:"J/(kg·K)",tol:0.02,e:`c = (W/Δθ − C₀)/m = ${qf(c,3)} J/(kg·K).`};}},
+ {q:"Mide en la aplicación: con la pesa de 5 kg, el dinamómetro marca durante el giro…",o:["1–3 N","unos 49 N","exactamente 0 N"],a:0,e:"El rozamiento en dos vueltas y media soporta casi todo el peso."},
+ {q:"Mide en la aplicación: con el tambor de cobre y 5 kg, 100 vueltas elevan la temperatura aproximadamente…",o:["2,5–3,5 K","0,3 K","30 K"],a:0,e:"Unos 7 J por vuelta y 250 J/K de capacidad calorífica."}
+];

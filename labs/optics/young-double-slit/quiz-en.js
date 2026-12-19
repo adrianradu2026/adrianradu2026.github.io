@@ -3,10 +3,10 @@ const NF=(d,b)=>{const m=d/b,K=Math.abs(m-Math.round(m))<1e-9?Math.round(m)-1:Ma
 const QUIZ=[
  {q:"The fringe spacing in Young’s experiment is i = λD/d. If you double the slit separation d…",o:["the fringes become twice as close", "the fringes become twice as far apart", "the spacing does not change"],a:0,
   e:"i ∝ 1/d: sources farther apart give a faster change of the path difference across the screen."},
- {q:"The brightness of the fringes decreases away from the center because…",o:["the fringes are modulated by the diffraction pattern of each slit", "the laser beam gets weaker toward its edges, like any beam", "the screen is farther from the slits at the edges of the pattern"],a:0,
+ {q:"The brightness of the fringes decreases away from the centre because…",o:["the fringes are modulated by the diffraction pattern of each slit", "the laser beam gets weaker towards its edges, like any beam", "the screen is farther from the slits at the edges of the pattern"],a:0,
   e:"I(x) is the product of cos² interference and the single-slit (sin u/u)² envelope, whose first zero is at x = λD/b."},
- {q:"Predict, then check: with the white LED, the fringes…",o:["are colored, and only a few are visible", "are identical to those of a laser", "disappear completely from the screen"],a:0,
-  e:"Each wavelength gives its own spacing; they all coincide only at the center, and away from it the colors mix and wash out."},
+ {q:"Predict, then check: with the white LED, the fringes…",o:["are coloured, and only a few are visible", "are identical to those of a laser", "disappear completely from the screen"],a:0,
+  e:"Each wavelength gives its own spacing; they all coincide only at the centre, and away from it the colours mix and wash out."},
  {q:"Predict, then check: same slits and distance, the blue laser (450 nm) instead of the red one (650 nm). The fringe spacing…",o:["decreases", "increases", "does not change"],a:0,
   e:"i = λD/d decreases with λ."},
  {q:`Measure in the app: He-Ne laser, slit separation d = 0.25 mm, D = 2.0 m. What is the fringe spacing i?`,a:632.8e-9*2/0.25e-3*1000,u:"mm",tol:0.02,e:`i = λD/d = 632.8 nm × 2 m / 0.25 mm ≈ 5.06 mm (accepted within 2%). Measure n spacings at once.`},

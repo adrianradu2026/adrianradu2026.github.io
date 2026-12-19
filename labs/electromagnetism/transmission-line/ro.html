@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propagarea impulsurilor pe un cablu coaxial (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: un generator trimite impulsuri scurte într-un cablu coaxial de 10–100 m, iar osciloscopul de la intrare arată impulsul incident și ecoul lui de la capăt. Cu capătul în gol, în scurtcircuit, pe un rezistor reglabil sau pe un condensator, măsori viteza de propagare, impedanța caracteristică, permitivitatea izolatorului, atenuarea și identifici un cablu necunoscut.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/transmission-line/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/transmission-line/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/transmission-line/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/transmission-line/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/transmission-line/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propagarea impulsurilor pe un cablu coaxial (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: un generator trimite impulsuri scurte într-un cablu coaxial de 10–100 m, iar osciloscopul de la intrare arată impulsul incident și ecoul lui de la capăt. Cu capătul în gol, în scurtcircuit, pe un rezistor reglabil sau pe un condensator, măsori viteza de propagare, impedanța caracteristică, permitivitatea izolatorului, atenuarea și identifici un cablu necunoscut.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/transmission-line/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/transmission-line/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/4.6}#f1{aspect-ratio:16/9}#f1 canvas{touch-action:none;cursor:crosshair}@media(max-width:600px){#f0{aspect-ratio:16/7}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#electromagnetism">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Propagarea impulsurilor pe un cablu coaxial</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Pe un cablu lung, un semnal electric nu ajunge instantaneu la capăt: călătorește ca o <span class="hl hw">undă</span>, cu circa două treimi din viteza luminii, și se <span class="hl hc">reflectă</span> dacă sarcina de la capăt nu este egală cu <span class="hl hb">impedanța caracteristică</span> a cablului.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="transmission-line-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="cb">Cablul</label><select id="cb"><option value="rg58" selected>RG-58 (polietilenă)</option><option value="rg59">RG-59 (polietilenă)</option><option value="foam">cu izolație de spumă</option><option value="ux">cablu necunoscut X</option></select></div><div><label for="ln">Lungimea</label><select id="ln"><option value="10">10 m</option><option value="20" selected>20 m</option><option value="50">50 m</option><option value="100">100 m</option></select></div></div><div class="row"><div><label for="tm">Capătul cablului</label><select id="tm"><option value="o" selected>în gol</option><option value="s">în scurtcircuit</option><option value="r">rezistor reglabil</option><option value="c">condensator 470 pF</option></select></div><div><label for="pw">Impulsul</label><select id="pw"><option value="10">10 ns</option><option value="20" selected>20 ns</option><option value="50">50 ns</option><option value="st">treaptă</option></select></div></div><div id="rw"><label for="rr" id="lrr"></label><input id="rr" type="range" min="0" max="250" step="1" value="100"><div class="row"><button id="rm">◀ 1 Ω</button><button id="rp">1 Ω ▶</button></div></div><p class="er" id="hi"></p><div class="row"><div><label for="tb2">Baza de timp</label><select id="tb2"><option value="0">5 ns/div</option><option value="1">10 ns/div</option><option value="2">20 ns/div</option><option value="3" selected>50 ns/div</option><option value="4">100 ns/div</option><option value="5">200 ns/div</option><option value="6">500 ns/div</option></select></div><div><label for="vd2">Sensibilitatea</label><select id="vd2"><option value="0">50 mV/div</option><option value="1">100 mV/div</option><option value="2">200 mV/div</option><option value="3" selected>500 mV/div</option><option value="4">1 V/div</option></select></div></div><div class="meter" id="r1"></div><div class="meter" id="r2"></div><div class="meter" id="r3"></div><div class="row"><div><label for="vdt">Δt (ns)</label><input id="vdt" type="number" step="0.1"></div><div><label for="vvi">U_i (mV)</label><input id="vvi" type="number" step="1"></div><div><label for="vvr">U_r (mV)</label><input id="vvr" type="number" step="1"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>configurația</th><th>Δt (ns)</th><th>U_i (mV)</th><th>U_r (mV)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gr">Graficul</label><select id="gr"><option value="t" selected>Δt în funcție de L</option><option value="r">U_r/U_i în funcție de R</option><option value="a">ln(U_r/U_i) în funcție de L (capăt în gol)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Pentru cablul ales calculează viteza de propagare, permitivitatea relativă a izolatorului, impedanța caracteristică (rezistența la care ecoul dispare), atenuarea și capacitatea pe unitatea de lungime.</p><div class="row"><div><label for="cv">v (10⁸ m/s)</label><input id="cv" type="number" step="0.001"></div><div><label for="ce">ε_r</label><input id="ce" type="number" step="0.01"></div><div><label for="cz">Z₀ (Ω)</label><input id="cz" type="number" step="0.1"></div></div><div class="row"><div><label for="ca">α (dB/100 m)</label><input id="ca" type="number" step="0.1"></div><div><label for="cc">C′ (pF/m)</label><input id="cc" type="number" step="0.1"></div></div><div class="row"><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(!Number.isInteger(v)||v<1||v>5)v=0;
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Un generator de impulsuri cu rezistența internă de 50 Ω produce impulsuri dreptunghiulare cu durata de 10, 20 sau 50 ns (sau o treaptă lungă), cu fronturi de 2 ns, repetate suficient de rar pentru ca ecourile să se stingă între ele. Ieșirea lui este legată printr-un racord în T la intrarea de impedanță mare a unui osciloscop rapid și la un capăt al cablului studiat: RG-58 sau RG-59 (izolație de polietilenă plină), un cablu cu izolație de polietilenă expandată (spumă) sau un cablu necunoscut X, în colaci de 10, 20, 50 și 100 m.</p><p>La capătul îndepărtat al cablului se poate lăsa mufa liberă (gol), se poate monta un dop de scurtcircuit, un rezistor reglabil neinductiv de 0–250 Ω sau un condensator de 470 pF. Osciloscopul are două cursoare în cruce, care se trag cu mouse-ul sau cu degetul; fiecare dă timpul și tensiunea.</p><p>Ce simulează aplicația: undele care circulă în cele două sensuri pe cablu, cu întârzierea și atenuarea corespunzătoare lungimii, reflexia la sarcină (inclusiv încărcarea condensatorului) și reflexia la generator atunci când impedanța cablului diferă de 50 Ω, ceea ce produce ecouri multiple. Atenuarea este luată independentă de frecvență, deci impulsurile nu se deformează pe drum (într-un cablu real fronturile se rotunjesc). Viteza, impedanța și atenuarea fiecărui cablu, ca și amplitudinea generatorului, diferă puțin de la un student la altul; cablul X este altul pentru fiecare. Citirile cu cursoarele și calculele sunt ale tale.</p></details>
+<details><summary>Teoria</summary><p>Un cablu coaxial are, pe unitatea de lungime, o inductanță L′ și o capacitate C′. Tensiunea și curentul satisfac ecuația undelor, cu viteza v = 1/√(L′C′) = c/√ε<sub>r</sub>, care depinde numai de izolatorul dintre conductoare, nu de dimensiunile cablului. Pentru o undă care merge într-un singur sens, raportul dintre tensiune și curent este o constantă reală, impedanța caracteristică Z₀ = √(L′/C′) = (60 Ω/√ε<sub>r</sub>)·ln(D/d), fixată de raportul diametrelor conductoarelor. De aici C′ = 1/(vZ₀).</p><p>La capătul cablului, sarcina R impune U = RI, ceea ce în general nu este compatibil cu o singură undă: apare o undă reflectată, cu amplitudinea Γ ori cea incidentă, unde Γ = (R − Z₀)/(R + Z₀) este coeficientul de reflexie. Capătul în gol dă Γ = +1 (ecou de același semn), scurtcircuitul dă Γ = −1 (ecou inversat), iar R = Z₀ dă Γ = 0: sarcina adaptată absoarbe toată energia incidentă pe ea, iar unda reflectată lipsește. Ecoul ajunge la intrare după Δt = 2L/v.</p><p>Generatorul cu rezistența internă R<sub>g</sub> „vede” la început doar Z₀, deci lansează în cablu U<sub>i</sub> = E·Z₀/(R<sub>g</sub> + Z₀). Ecoul întors se reflectă la rândul lui la generator, cu Γ<sub>g</sub> = (R<sub>g</sub> − Z₀)/(R<sub>g</sub> + Z₀); pentru cablurile de 50 Ω el este absorbit, pentru celelalte apar ecouri multiple, din ce în ce mai slabe. Pierderile din conductoare și din izolator atenuează unda exponențial cu drumul: după un dus-întors, amplitudinea scade cu factorul 10<sup>−2αL/20</sup>, cu α în decibeli pe unitatea de lungime.</p><p>Un condensator la capăt nu poate fi încărcat instantaneu: la sosirea frontului se comportă ca un scurtcircuit (Γ = −1), apoi se încarcă prin Z₀, cu constanta de timp τ = Z₀C, și sfârșește prin a se comporta ca un capăt în gol (Γ = +1).</p></details>
+<details><summary>Modul de lucru</summary><p>Alege cablul RG-58 de 20 m, capătul în gol și impulsul de 20 ns. Reglează baza de timp astfel încât impulsul incident și ecoul să fie amândouă pe ecran, cât mai depărtate. Pune cursoarele pe fronturile crescătoare ale celor două impulsuri, la jumătatea înălțimii fiecăruia, și citește Δt; măsoară apoi cu cursoarele înălțimile U<sub>i</sub> și U<sub>r</sub> (față de linia de zero). Înregistrează și repetă pentru toate lungimile.</p><p>Montează rezistorul reglabil și urmărește ecoul: pozitiv pentru R mare, negativ pentru R mic. Înregistrează 8–10 valori și caută apoi, cu pași de 1 Ω și cu sensibilitate mare, valoarea la care ecoul dispare. Treapta lungă arată același lucru sub forma unui palier. Repetă pentru RG-59, pentru cablul cu spumă și pentru cablul X; la cablurile cu Z₀ ≠ 50 Ω observă ecourile multiple. La sfârșit, privește ecoul de pe condensator.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Graficul Δt în funcție de L este o dreaptă prin origine cu panta 2/v; de aici v și ε<sub>r</sub> = (c/v)². Compară cu polietilena (ε<sub>r</sub> ≈ 2,25–2,3) și explică de ce cablul cu spumă este mai rapid. Z₀ este rezistența de adaptare; verifică și relația Γ = (R − Z₀)/(R + Z₀) pe graficul U<sub>r</sub>/U<sub>i</sub> în funcție de R, ținând seama că raportul măsurat mai conține factorul de atenuare (și, la cablurile de 75 Ω, factorul 1 + Γ<sub>g</sub>).</p><p>Pentru atenuare, cu capătul în gol, ln(U<sub>r</sub>/U<sub>i</sub>) în funcție de L este o dreaptă cu panta s = −2α·ln10/20, deci α = −434,3·s dB/100 m (cu s în m⁻¹). Calculează C′ = 1/(vZ₀) și L′ = Z₀/v. Pentru cablul X determină v, ε<sub>r</sub> și Z₀ și spune ce fel de izolație are.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Viteza de două treimi din c pentru polietilenă înseamnă 5 ns pe metru: la frecvențe de zeci de megahertzi, un cablu de câțiva metri nu mai poate fi tratat ca un simplu fir. Adaptarea impedanțelor (50 Ω în aparatura de laborator și radio, 75 Ω în televiziune) evită ecourile care ar deforma semnalele sau ar apărea ca „stafii” pe imagine.</p><p>Metoda folosită aici este reflectometria în domeniul timp: din întârzierea ecoului se află unde este un defect pe un cablu îngropat sau pe o fibră optică, iar din semnul și forma lui, ce fel de defect este (întrerupere, scurtcircuit, strivire). Același fenomen apare pe traseele plăcilor de circuit rapide și pe liniile de înaltă tensiune.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: cablul coaxial", "gen": "generator", "osc": "osciloscop (1 MΩ)", "c_rg58": "RG-58", "c_rg59": "RG-59", "c_foam": "spumă", "c_ux": "cablu X", "t_o": "gol", "t_s": "scurtcircuit", "rr": "Rezistorul de la capăt", "slope": "panta", "need_t": "Înregistrează cel puțin două lungimi ale aceluiași cablu.", "need_r": "Înregistrează ecoul pentru mai multe valori ale rezistorului, la aceeași lungime.", "need_a": "Înregistrează ecoul cu capătul în gol pentru cel puțin două lungimi.", "nocap": "Cu condensatorul la capăt ecoul își schimbă forma: observă-l, dar nu se înregistrează.", "need": "Scrie Δt, U_i și U_r (cu semn).", "badr": "Valori greșite: ", "ok": "rezultat corect ✓", "badv": "v = 2L/Δt (din panta dreptei Δt(L): v = 2/pantă).", "bade": "ε_r = (c/v)², cu c = 2,998·10⁸ m/s.", "badz": "Z₀ este valoarea rezistorului de la capăt pentru care ecoul dispare.", "bada": "Din panta s a dreptei ln(U_r/U_i)(L): α = −s·434,3 dB/100 m (drumul parcurs este 2L).", "badc": "C′ = 1/(v·Z₀).", "needr": "Scrie cel puțin un rezultat.", "h_o": "Capăt în gol: ecoul are același semn ca impulsul incident. Pune cursorul 1 pe frontul impulsului incident și cursorul 2 pe frontul ecoului, la jumătatea înălțimii.", "h_s": "Capăt în scurtcircuit: ecoul este inversat.", "h_r": "Variază rezistorul până când ecoul dispare: atunci toată energia este absorbită de sarcină.", "h_c": "Condensatorul se comportă la început ca un scurtcircuit, apoi, pe măsură ce se încarcă, ca un capăt în gol."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){window.addEventListener('blur',()=>{hold=0;});for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){if(![f.a,f.b,x0,x1].every(Number.isFinite))return;cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// pulse on a coaxial cable: travelling waves with delay, attenuation, reflection at the load (R, open, short, capacitor) and at the 50 Ω generator
+const C0=2.99792458e8,ZG=50,VG=2.0*(1+0.02*gauss()),TR=2e-9,CL=470e-12;
+const CB={rg58:{z:50*(1+0.01*gauss()),vf:0.66*(1+0.008*gauss()),al:7},rg59:{z:75*(1+0.01*gauss()),vf:0.66*(1+0.008*gauss()),al:5},foam:{z:50*(1+0.01*gauss()),vf:0.82*(1+0.008*gauss()),al:3.5},ux:{z:60+50*Math.random(),vf:0.62+0.26*Math.random(),al:3+5*Math.random()}};
+const TB=[5e-9,1e-8,2e-8,5e-8,1e-7,2e-7,5e-7],VD=[0.05,0.1,0.2,0.5,1];
+const cfg=()=>({cb:$('cb').value,L:+$('ln').value,tm:$('tm').value,R:+$('rr').value,pw:$('pw').value});
+const gam=c=>c.tm==='o'?1:c.tm==='s'?-1:(c.R-CB[c.cb].z)/(c.R+CB[c.cb].z);
+const A1=c=>Math.pow(10,-CB[c.cb].al*c.L/100/20),Td=c=>c.L/(CB[c.cb].vf*C0);
+let W=null,cur=[[0.15,2],[0.6,1]],drag=-1,rows=[];
+function simulate(){const c=cfg(),tb=TB[+$('tb2').value],win=10*tb,dt=Math.min(1e-10,win/3000),N=Math.ceil(win/dt)+1,k=CB[c.cb],D=Td(c)/dt,a1=A1(c),gg=(ZG-k.z)/(ZG+k.z),G=gam(c),t0=tb,w=c.pw==='st'?1:+c.pw*1e-9;
+  const a=new Float64Array(N),bL=new Float64Array(N),v=new Float64Array(N);let vc=0;const tau=k.z*CL,ef=1-Math.exp(-dt/tau);
+  const at=(arr,x)=>{if(x<0)return 0;const i=Math.floor(x),f=x-i;return i+1<N?arr[i]*(1-f)+arr[i+1]*f:arr[N-1];};
+  const src=t=>{const u=t-t0;if(u<=0)return 0;const up=Math.min(1,u/TR),dn=c.pw==='st'?0:Math.max(0,Math.min(1,(u-w)/TR));return VG*(up-dn);};
+  for(let n=0;n<N;n++){const bg=a1*at(bL,n-D);a[n]=src(n*dt)*k.z/(ZG+k.z)+gg*bg;const aL=a1*at(a,n-D);
+    if(c.tm==='c'){vc+=ef*(2*aL-vc);bL[n]=vc-aL;}else bL[n]=G*aL;v[n]=a[n]+bg;}
+  W={v,dt,N,tb,win,c};}
+const Vt=t=>{if(!W)return 0;const x=t/W.dt;if(x<0)return 0;const i=Math.min(W.N-2,Math.floor(x)),f=x-i;return W.v[i]*(1-f)+W.v[i+1]*f;};
+const fT=t=>dec(t*1e9,Math.abs(t)<2e-7?1:0)+' ns',fV=u=>dec(u*1000,0)+' mV';
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W:Wd,H}=v,c=cfg(),y=H*0.5;cx.clearRect(0,0,Wd,H);
+  cx.fillStyle='#1c0a16';cx.strokeStyle='#7a2e62';cx.fillRect(8,y-26,Wd*0.15,52);cx.strokeRect(8,y-26,Wd*0.15,52);lab(cx,T.gen,8+Wd*0.075,y-6,'center','#7dffa0');lab(cx,'50 Ω',8+Wd*0.075,y+12,'center','#7dffa0');
+  const x1=8+Wd*0.15,xt=Wd*0.27,x2=Wd*0.8;cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(xt,y);cx.stroke();
+  cx.fillStyle='#d0d4da';cx.fillRect(xt-7,y-7,14,14);cx.lineWidth=1;cx.strokeStyle='#5ff5f0';cx.beginPath();cx.moveTo(xt,y+7);cx.lineTo(xt,H-14);cx.stroke();lab(cx,T.osc,xt+6,H-8,'left','#5ff5f0');
+  const col={rg58:'#3a3a44',rg59:'#6a5a40',foam:'#44505c',ux:'#5a3a5a'}[c.cb];cx.strokeStyle=col;cx.lineWidth=7;cx.beginPath();cx.moveTo(xt+7,y);const nl=Math.max(1,Math.round(c.L/12)),xm=(xt+x2)/2;cx.lineTo(xm-30,y);for(let i=0;i<nl;i++){cx.ellipse(xm,y,30,Math.min(H*0.38,14+i*3),0,Math.PI,3*Math.PI);}cx.lineTo(x2,y);cx.stroke();cx.lineWidth=1;
+  lab(cx,`${T['c_'+c.cb]} · ${c.L} m`,xm,H*0.1+4,'center','#ffffff');
+  cx.strokeStyle='#ffd166';cx.fillStyle='#ffd166';cx.lineWidth=2;
+  if(c.tm==='o'){cx.beginPath();cx.arc(x2+5,y,4,0,TAU);cx.stroke();lab(cx,T.t_o,x2+16,y+4,'left','#ffd166');}
+  else if(c.tm==='s'){cx.beginPath();cx.moveTo(x2,y-12);cx.lineTo(x2+10,y-12);cx.lineTo(x2+10,y+12);cx.lineTo(x2,y+12);cx.stroke();lab(cx,T.t_s,x2+18,y+4,'left','#ffd166');}
+  else if(c.tm==='r'){cx.strokeRect(x2+2,y-8,26,16);lab(cx,`${c.R} Ω`,x2+34,y+4,'left','#ffd166');}
+  else{cx.beginPath();cx.moveTo(x2+8,y-12);cx.lineTo(x2+8,y+12);cx.moveTo(x2+14,y-12);cx.lineTo(x2+14,y+12);cx.stroke();lab(cx,'470 pF',x2+22,y+4,'left','#ffd166');}cx.lineWidth=1;}
+function scope(){const v=CV.c1;if(!v||!W)return;const{x:cx,W:Wd,H}=v,vd=VD[+$('vd2').value],X=t=>t/W.win*Wd,Y=u=>H*0.6-u/vd*H/8;
+  cx.fillStyle='#06140c';cx.fillRect(0,0,Wd,H);cx.strokeStyle='rgba(120,200,150,.22)';for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*Wd/10,0);cx.lineTo(i*Wd/10,H);cx.stroke();}for(let j=0;j<=8;j++){cx.beginPath();cx.moveTo(0,j*H/8);cx.lineTo(Wd,j*H/8);cx.stroke();}
+  cx.strokeStyle='rgba(120,200,150,.5)';cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(Wd,Y(0));cx.stroke();
+  cx.strokeStyle='#5ff5f0';cx.lineWidth=1.6;cx.beginPath();const n=Math.round(Wd*2);for(let i=0;i<=n;i++){const t=i/n*W.win,u=Vt(t)+0.004*gauss(),yy=Math.max(-5,Math.min(H+5,Y(u)));i?cx.lineTo(X(t),yy):cx.moveTo(X(t),yy);}cx.stroke();cx.lineWidth=1;
+  cur.forEach((q,k)=>{const col=k?'#ff4fb0':'#ffd166',xx=q[0]*Wd,yy=H*0.6-q[1]*H/8;cx.strokeStyle=col;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(xx,0);cx.lineTo(xx,H);cx.moveTo(0,yy);cx.lineTo(Wd,yy);cx.stroke();cx.setLineDash([]);cx.fillStyle=col;cx.beginPath();cx.arc(xx,yy,4,0,TAU);cx.fill();lab(cx,String(k+1),xx+8,yy-6,'left',col);});
+  lab(cx,`${fT(W.tb)}/div · ${fV(vd)}/div`,8,H-8,'left','#7dffb0');const t1=cur[0][0]*W.win,t2=cur[1][0]*W.win,u1=cur[0][1]*vd,u2=cur[1][1]*vd;
+  $('r1').textContent=`1: t = ${fT(t1)}, U = ${fV(u1)}`;$('r2').textContent=`2: t = ${fT(t2)}, U = ${fV(u2)}`;$('r3').textContent=`Δt = ${fT(t2-t1)} · ΔU = ${fV(u2-u1)}`;}
+const pos=e=>{const b=$('c1').getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),(b.height*0.6-(e.clientY-b.top))/(b.height/8)];};
+$('c1').onpointerdown=e=>{const p=pos(e),d=q=>Math.hypot((q[0]-p[0])*10,q[1]-p[1]);drag=d(cur[0])<d(cur[1])?0:1;$('c1').setPointerCapture(e.pointerId);cur[drag]=p;scope();};
+$('c1').onpointermove=e=>{if(drag<0)return;cur[drag]=pos(e);scope();};$('c1').onpointerup=()=>{drag=-1;};
+const tdesc=r=>r.tm==='o'?T.t_o:r.tm==='s'?T.t_s:`${r.R} Ω`;
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['c_'+r.cb]} · ${r.L} m · ${tdesc(r)}</td><td>${dec(r.dt,1)}</td><td>${dec(r.vi,0)}</td><td>${dec(r.vr,0)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.cb} L=${r.L} m term=${r.tm==='r'?r.R+' ohm':r.tm} dt=${r.dt} ns Ui=${r.vi} mV Ur=${r.vr} mV ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),g=$('gr').value,cx=v.x;$('fitr').innerHTML='';const Q=rows.filter(r=>r.ok&&r.cb===c.cb);
+  if(g==='t'){const m={};for(const r of Q)(m[r.L]=m[r.L]||[]).push(r.dt);const xs=Object.keys(m).map(Number),ys=xs.map(L=>m[L].reduce((a,b)=>a+b)/m[L].length),{X,Y}=axes(v,0,110,0,Math.max(100,...ys)*1.15,'L (m)','Δt (ns)');dots(cx,X,Y,xs,ys);
+    if(xs.length>=2){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,105);$('fitr').innerHTML=`Δt = ${sig(f.b,4)} ns/m · L`;}else $('fitr').innerHTML=T.need_t;}
+  else if(g==='r'){const S=Q.filter(r=>r.L===c.L&&r.tm==='r').sort((a,b)=>a.R-b.R),xs=S.map(r=>r.R),ys=S.map(r=>r.vr/r.vi),{X,Y}=axes(v,0,260,-1,1,'R (Ω)','U_r/U_i');cx.strokeStyle='rgba(255,255,255,.4)';cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(260),Y(0));cx.stroke();
+    cx.strokeStyle='rgba(255,209,102,.6)';cx.beginPath();xs.forEach((q,i)=>i?cx.lineTo(X(q),Y(ys[i])):cx.moveTo(X(q),Y(ys[i])));cx.stroke();dots(cx,X,Y,xs,ys);if(S.length<2)$('fitr').innerHTML=T.need_r;}
+  else{const S=Q.filter(r=>r.tm==='o'&&r.vr>0&&r.vi>0),xs=S.map(r=>r.L),ys=S.map(r=>Math.log(r.vr/r.vi)),{X,Y}=axes(v,0,110,Math.min(-0.5,...ys)*1.15,0.2,'L (m)','ln(U_r/U_i)');dots(cx,X,Y,xs,ys);
+    if(new Set(xs).size>=2){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,105);$('fitr').innerHTML=`${T.slope}: ${sig(f.b,3)} m⁻¹`;}else $('fitr').innerHTML=T.need_a;}}
+$('rec').onclick=()=>{const c=cfg(),dtv=num('vdt'),vi=num('vvi'),vr=num('vvr');if(c.tm==='c'){$('msg').textContent=T.nocap;return;}if(![dtv,vi,vr].every(isFinite)){$('msg').textContent=T.need;return;}
+  const k=CB[c.cb],t=2*Td(c)*1e9,ui=VG*k.z/(ZG+k.z)*1000,ur=ui*A1(c)**2*gam(c)*(1+(ZG-k.z)/(ZG+k.z)),bad=[];
+  if(!near(dtv,t,0.012*t+1))bad.push('Δt');if(!near(vi,ui,0.04*ui+8))bad.push('U_i');if(!near(vr,ur,0.05*Math.abs(ur)+10))bad.push('U_r');
+  rows.push(Object.assign({},c,{dt:dtv,vi,vr,ok:!bad.length}));$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),k=CB[c.cb],o=[],vv=num('cv'),er=num('ce'),z=num('cz'),al=num('ca'),cp=num('cc');const chk=(val,tr,tol,nm,hint)=>{if(isFinite(val)){const ok=near(val,tr,tol*tr);o.push(`<span ${okc(ok)}>${nm}: ${ok?T.ok:hint}</span>`);}};
+  chk(vv,k.vf*C0/1e8,0.02,'v',T.badv);chk(er,1/(k.vf*k.vf),0.04,'ε_r',T.bade);chk(z,k.z,0.04,'Z₀',T.badz);chk(al,k.al,0.1,'α',T.bada);chk(cp,1e12/(k.vf*C0*k.z),0.06,'C′',T.badc);
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('rw').style.display=c.tm==='r'?'':'none';$('lrr').innerHTML=`${T.rr}: <b>${c.R} Ω</b>`;$('hi').textContent=T['h_'+c.tm];simulate();scene();scope();gplot();}
+['cb','ln','tm','rr','pw','tb2','vd2'].forEach(i=>$(i).addEventListener('input',info));$('gr').onchange=gplot;
+$('rm').onclick=()=>{$('rr').value=Math.max(0,+$('rr').value-1);info();};$('rp').onclick=()=>{$('rr').value=Math.min(250,+$('rr').value+1);info();};
+window.redraw=()=>{scene();scope();gplot();};
+window._demo=()=>{$('cb').value='rg58';$('ln').value='20';$('tm').value='o';$('pw').value='20';$('tb2').value='3';$('vd2').value='3';info();const c=cfg(),k=CB.rg58,t=2*Td(c);cur=[[(W.tb+TR/2)/W.win,VG*k.z/(ZG+k.z)/VD[3]],[(W.tb+TR/2+t)/W.win,VG*k.z/(ZG+k.z)*A1(c)**2/VD[3]]];
+  for(const L of[10,20,50,100]){const q=Object.assign({},c,{L}),ui=VG*k.z/(ZG+k.z)*1000;rows.push(Object.assign(q,{dt:2*Td(q)*1e9,vi:ui,vr:ui*A1(q)**2,ok:true}));}$('gr').value='t';tbl();scope();};
+window._t={CB,VG,Td,A1,gam,Vt,cfg,W:()=>W,rows:()=>rows};
+info();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

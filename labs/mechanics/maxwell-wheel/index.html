@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maxwell's Wheel (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a wheel on an axle hanging from two threads goes down unwinding them and climbs back up; with a timer, a photogate, a maximum indicator, a calliper and a balance you determine the acceleration, the moment of inertia of the wheel and the energy lost at the turnaround, for steel and aluminium discs, a rimmed wheel and an unknown wheel.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/maxwell-wheel/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/maxwell-wheel/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/maxwell-wheel/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/maxwell-wheel/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/maxwell-wheel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maxwell's Wheel (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a wheel on an axle hanging from two threads goes down unwinding them and climbs back up; with a timer, a photogate, a maximum indicator, a calliper and a balance you determine the acceleration, the moment of inertia of the wheel and the energy lost at the turnaround, for steel and aluminium discs, a rimmed wheel and an unknown wheel.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/maxwell-wheel/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/maxwell-wheel/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/5.2}#f2{aspect-ratio:16/4.2}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Maxwell's Wheel</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>The wheel goes down slowly because almost all its <span class="hl hw">potential energy</span> goes into <span class="hl hc">rotation</span>: the acceleration depends on the ratio of the <span class="hl hb">moment of inertia</span> to mr². From the descent times you find the moment of inertia, and from the height it climbs back to, the energy lost.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="maxwell-wheel-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="wh">Wheel</label><select id="wh"><option value="s" selected>solid steel disc, Ø 130 × 10 mm</option><option value="a">solid aluminium disc, Ø 130 × 10 mm</option><option value="r">wheel with steel rim (4 mm Al disc)</option><option value="x">unknown wheel X</option></select></div><div class="row"><div><label for="ax">Axle (nominal radius)</label><select id="ax"><option value="3">3 mm</option><option value="4" selected>4 mm</option><option value="5">5 mm</option></select></div><div><label for="sp">Animation speed</label><select id="sp"><option value="1" selected>real</option><option value="4">× 4</option></select></div></div><div><label for="hr">Electromagnet height: <b id="hv"></b> mm</label><input id="hr" type="range" min="120" max="720" step="1" value="500"></div><div class="row"><button id="go">Release the wheel</button></div><p class="er">The threads are wound until the lower edge of the axle reaches the electromagnet. The timer starts at release and stops when the axle reaches the photogate (20.0 mm on the ruler); Δt is the time the axle blocks the beam.</p><div><label for="pan">Move the calliper viewer (axle diameter)</label><input id="pan" type="range" min="0" max="20" step="0.5" value="2"></div><div class="row"><div><label for="vm">m (g)</label><input id="vm" type="number" step="0.1"></div><div><label for="vd">d (mm)</label><input id="vd" type="number" step="0.05"></div></div><div class="row"><div><label for="vh0">H₀ (mm)</label><input id="vh0" type="number" step="0.1"></div><div><label for="vh1">H₁ (mm)</label><input id="vh1" type="number" step="0.1"></div></div><div class="row"><div><label for="vt">t (s)</label><input id="vt" type="number" step="0.001"></div><div><label for="vdt">Δt (ms)</label><input id="vdt" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>h (mm)</th><th>t (s)</th><th>v (m/s)</th><th>H₁/H₀</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Graph</label><select id="gp"><option value="ht" selected>h versus t² (h = H₀ − 20 mm)</option><option value="vh">v² versus h (v = d/Δt)</option><option value="eh">H₁ versus H₀</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate the moment of inertia I from the slope of h(t²) and the relative energy loss at the turnaround η = 1 − H₁/H₀ (from the slope of H₁(H₀)), for the wheel and axle now selected.</p><div class="row"><div><label for="ci">I (kg·m²)</label><input id="ci" type="number" step="0.000001"></div><div><label for="ce">η</label><input id="ce" type="number" step="0.001"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The wheel is fixed on a 160 mm steel axle, to whose ends two thin threads (0.50 mm in diameter) are tied, hanging from a rigid frame. Turning the wheel winds the threads on the axle and the wheel rises until the lower edge of the axle touches an electromagnet, which holds it. When the current is cut, the wheel goes down, the threads unwind, and at the lowest point the wheel, still spinning, starts winding them the other way and climbs back up.</p><p>A vertical millimetre ruler is fixed on the frame, with zero at the lowest position of the lower edge of the axle. The electromagnet can be raised or lowered; its position sets the starting height H₀. A photogate has its beam at 20.0 mm on the ruler: the memory timer starts at release and stops when the axle begins to block the beam (time t), then measures the blocking time Δt. A maximum indicator, a light ring pushed by the axle, stays at the highest point H₁ reached on the first climb.</p><p>Four wheels are available: solid steel and aluminium discs 130 mm in diameter and 10 mm thick, a rimmed wheel (a 4 mm aluminium disc with a steel ring between radii 55 and 65 mm) and an unknown wheel X. The axles have nominal radii of 3, 4 and 5 mm; the real diameter is measured with a 0.05 mm vernier calliper, and the mass of the wheel–axle assembly with a 0.1 g balance.</p><p>What the app simulates: the descent and climb with constant accelerations, with a little friction (air and thread winding), the energy loss at the turnaround at the lowest point, the position of the axle relative to the photogate, and the maximum indicator. The densities of the materials, the axle diameters, the friction and the turnaround loss differ slightly from one student to another; wheel X has an unknown mass and moment of inertia. The readings of the rulers, the timer and the calliper, and all calculations, are up to you.</p></details>
+<details><summary>Theory</summary><p>The wheel is acted on by its weight mg and the tensions in the threads, with a vertical resultant F applied at a distance r from the rotation axis, where r is the axle radius plus half the thread thickness. The translation of the centre of mass and the rotation about it obey ma = mg − F and Iα = Fr. The thread does not slip on the axle, so a = αr.</p><p>Eliminating F gives a = g/(1 + I/(mr²)). For a solid disc I = mR²/2, and with R = 65 mm and r = 4.25 mm the ratio I/(mr²) is of the order of 100: the wheel descends about a hundred times more slowly than in free fall. The acceleration does not depend on the mass, only on how it is distributed, through the ratio of the radius of gyration to the axle radius.</p><p>Energy conservation, mgh = mv²/2 + Iω²/2 with ω = v/r, gives v² = 2gh/(1 + I/(mr²)) = 2ah: the same acceleration, now checked through velocities. The ratio of rotational to translational kinetic energy is I/(mr²), so nearly all the potential energy becomes rotational energy.</p><p>The motion starts from rest, so h = at²/2: the line h(t²) passes through the origin with slope a/2. The moment of inertia follows from the acceleration: I = mr²(g/a − 1).</p><p>At the lowest point the threads are completely unwound; the translational velocity reverses within a short time, while the axle turns around the threads, and the threads receive a jerk. Part of the energy is lost (vibrations, deformation of the threads, heat). If η is the fraction of energy lost at the turnaround, the wheel climbs to H₁ = (1 − η)H₀, neglecting friction along the way.</p></details>
+<details><summary>Procedure</summary><p>Choose the wheel and the axle. Read the mass on the balance and measure the axle diameter with the calliper: move the viewer until you see the vernier zero, read the whole millimetres on the main scale and add the vernier division that best lines up with a main-scale division, times 0.05 mm.</p><p>Set the electromagnet at a height, read H₀ on the ruler (the magnified window shows the position of the lower edge of the axle) and release the wheel. Read the time t and the blocking time Δt on the timer, wait for the wheel to climb back and read H₁ at the maximum indicator. The “× 4” speed only shortens the animation, not the measured times.</p><p>Repeat for at least six heights between 120 and 720 mm, then for other axles and wheels.</p></details>
+<details><summary>Data processing</summary><p>For each descent the distance travelled to the gate is h = H₀ − 20.0 mm. Plot h against t²: the slope of the line through the origin is a/2. Calculate a, the effective radius r = d/2 + 0.25 mm and the moment of inertia I = mr²(g/a − 1).</p><p>The velocity at the gate is v = d/Δt (the axle, of diameter d, blocks the beam). The graph of v² against h should be a line through the origin with slope 2a; compare the two values of the acceleration.</p><p>For the solid discs compare the measured I with the theoretical value mR²/2, with R = 65 mm (the axle mass is small and its contribution to the moment of inertia negligible). For the rimmed wheel, compare its moment of inertia with that of the aluminium disc: how is the difference explained, for a mass only slightly different?</p><p>The turnaround loss comes from the slope of H₁(H₀): η = 1 − slope. The uncertainty of I comes mainly from r² (twice the relative error of the diameter; 0.05 mm in 8 mm means almost 1.3 % for I), much less from the times.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The linear graphs h(t²) and v²(h) confirm uniformly accelerated motion, and the agreement between the accelerations obtained in the two ways verifies energy conservation with the rotational energy included.</p><p>The acceleration does not depend on the mass: the steel and aluminium discs, of the same geometry, descend practically alike, although their masses differ by almost a factor of three. The rimmed wheel descends more slowly: its mass is concentrated at the edge and its radius of gyration is larger. With a thicker axle the ratio I/(mr²) drops several times and the wheel descends visibly faster.</p><p>The measured moment of inertia comes out slightly larger than the calculated one, because the small friction slows the descent and the measured acceleration is lower than the ideal one. The difference, a few tenths of a per cent, is well below the uncertainty due to the axle diameter.</p><p>The turnaround loss η, a few per cent, does not depend on the height (the points H₁(H₀) lie on a line through the origin) but on the wheel: it characterises the jerk of the threads at the lowest point. Maxwell's wheel is in fact a yo-yo: the same principles explain why a good yo-yo has its mass concentrated towards the rim and a thin axle.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Maxwell's wheel", "mag": "electromagnet", "gate": "photogate", "ind": "maximum indicator", "edge": "lower edge of the axle", "timer": "timer", "bal": "balance", "r1": "ruler at the axle edge (mm)", "r2": "ruler at the maximum indicator (mm)", "vern": "vernier calliper, 0.05 mm: axle diameter", "w_s": "steel", "w_a": "aluminium", "w_r": "rim", "w_x": "X", "slope": "slope", "need2": "Record at least two correct descents with this wheel and axle.", "norun": "Release the wheel and wait until it climbs back (the maximum indicator stops).", "need": "Enter all the required quantities.", "badr": "Wrong values: ", "okcalc": "correct calculation ✓", "noq": "You need at least three correct descents with this wheel and axle.", "needr": "Enter at least one result.", "badi": "a = 2·slope of h(t²), r = d/2 + 0.25 mm (axle radius plus half the thread thickness), I = m r²(g/a − 1).", "bade": "η = 1 − slope of H₁(H₀)."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Maxwell wheel: wheel on an axle hanging from two threads; release magnet, photogate 20 mm above the lowest point, memory timer, max-height indicator, calliper, balance
+const G=9.81,YG=20,TH=0.5,RA={3:3+0.015*gauss(),4:4+0.015*gauss(),5:5+0.015*gauss()},WH={},ETA={s:0.05,a:0.07,r:0.04,x:0.06},PHI=0.003+0.002*Math.random(),
+  rho=(r)=>r*(1+0.008*gauss());
+(function(){const st=rho(7850),al=rho(2700),R=0.065,tk=0.010;
+  const ds=st*Math.PI*R*R*tk,da=al*Math.PI*R*R*tk,dr=al*Math.PI*R*R*0.004,rr=st*Math.PI*(R*R-0.055*0.055)*0.006;
+  WH.s={M:ds,I:ds*R*R/2};WH.a={M:da,I:da*R*R/2};WH.r={M:dr+rr,I:dr*R*R/2+rr*(R*R+0.055*0.055)/2};
+  const M=0.4+0.5*Math.random(),k=0.04+0.02*Math.random();WH.x={M,I:M*k*k};})();
+let run=null,t0=0,rows=[];const cfg=()=>({w:$('wh').value,ax:+$('ax').value,H:+$('hr').value,sp:+$('sp').value});
+function sys(c){const ra=RA[c.ax]/1000,ma=7850*Math.PI*ra*ra*0.16,w=WH[c.w],m=w.M+ma,I=w.I+ma*ra*ra/2,r=ra+TH/2000;return{m,I,r,ra,k:I/(m*r*r)};}
+const SY={};for(const w of['s','a','r','x'])for(const ax of[3,4,5])SY[w+ax]=sys({w,ax});
+const mass=c=>SY[c.w+c.ax].m*1000;
+// motion of the axle lower edge y (mm) above its lowest position: down with a, turnaround with energy loss, up with a'
+function simulate(c){const S=SY[c.w+c.ax],ad=G*(1-PHI)/(1+S.k),au=G*(1+PHI)/(1+S.k),eta=Math.max(0.01,ETA[c.w]+0.008*gauss()),ph=[];let y=c.H/1000,t=0;
+  for(let n=0;n<3;n++){const td=Math.sqrt(2*y/ad),vb=ad*td;ph.push({t0:t,t1:t+td,y0:y,v0:0,a:-ad});t+=td;const vu=vb*Math.sqrt(1-eta),tu=vu/au,yp=vu*vu/(2*au);ph.push({t0:t,t1:t+tu,y0:0,v0:vu,a:-au});t+=tu;y=yp;}
+  const Y=tt=>{const p=ph.find(q=>tt<q.t1)||ph[ph.length-1],u=Math.min(tt,p.t1)-p.t0;return p.y0+p.v0*u-0.5*Math.abs(p.a)*u*u*(p.a<0?1:1);};
+  const yg=YG/1000,tg=Math.sqrt(2*(c.H/1000-yg)/ad),t2=Math.sqrt(2*(c.H/1000-yg+2*S.ra)/ad);
+  return{c,ph,Y,T:t,tg,dtg:t2-tg,H1:ph[1].v0*ph[1].v0/(2*au)*1000,S,ad,eta,dist:tt=>{let L=0;for(const q of ph){const e=Math.min(tt,q.t1);if(e<=q.t0)break;const u=e-q.t0,yy=q.y0+q.v0*u-0.5*Math.abs(q.a)*u*u;L+=Math.abs(yy-q.y0);}return L;}};}
+const tnow=()=>run?Math.min(run.T,(performance.now()-t0)/1000*run.c.sp):0;
+function rise(){if(!run)return null;const t=tnow();return t>=run.ph[1].t1?run.H1:t>run.ph[1].t0?run.Y(t)*1000:0;}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),S=SY[c.w+c.ax],k=H/0.95,yb=H*0.93,P=y=>yb-y*k,xr=W*0.5;cx.clearRect(0,0,W,H);
+  const t=tnow(),y=run?run.Y(t):c.H/1000,R=0.065*k,ang=run?run.dist(t)/S.r:0;
+  // frame, ruler
+  cx.fillStyle='#8f8a94';cx.fillRect(W*0.2,H*0.03,W*0.6,6);cx.fillRect(W*0.2,H*0.03,6,H*0.92);cx.fillRect(W*0.8-6,H*0.03,6,H*0.92);
+  const xl=W*0.27;cx.fillStyle='#e8dfe6';cx.fillRect(xl,P(0.8),14,P(0)-P(0.8));cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='right';
+  for(let q=0;q<=800;q+=10){cx.beginPath();cx.moveTo(xl+14,P(q/1000));cx.lineTo(xl+(q%100?9:2),P(q/1000));cx.stroke();if(q%100===0){cx.fillStyle='#f0cfe1';cx.fillText(String(q/10),xl-4,P(q/1000)+4);cx.fillStyle='#2a0920';}}
+  lab(cx,'cm',xl+7,P(0.8)-8);
+  // magnet at release height, photogate, max indicator
+  const ya=y+S.ra;cx.fillStyle='#9ec5e8';cx.fillRect(xr-14,P(c.H/1000+2*S.ra)-10,28,8);lab(cx,T.mag,xr+40,P(c.H/1000+2*S.ra)-4,'left');
+  const blk=run&&y*1000<YG&&(y+2*S.ra)*1000>YG;cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.moveTo(xr-R-30,P(YG/1000)-12);cx.lineTo(xr-R-30,P(YG/1000)+12);cx.moveTo(xr+R+30,P(YG/1000)-12);cx.lineTo(xr+R+30,P(YG/1000)+12);cx.stroke();cx.lineWidth=1;
+  cx.strokeStyle=blk?'#ff4fb0':'rgba(255,79,176,0.35)';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(xr-R-30,P(YG/1000));cx.lineTo(xr+R+30,P(YG/1000));cx.stroke();cx.setLineDash([]);lab(cx,T.gate,xr+R+36,P(YG/1000)+4,'left');
+  const hi=rise();if(hi!==null){cx.fillStyle='#ffd166';cx.fillRect(xl+14,P(hi/1000)-2,22,4);lab(cx,T.ind,xl+40,P(hi/1000)+4,'left','#ffd166');}
+  // threads and wheel (face-on)
+  const yc=P(ya);cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(xr-S.r*k-1,H*0.03+6);cx.lineTo(xr-S.r*k-1,yc);cx.stroke();
+  cx.fillStyle=c.w==='s'?'#9aa3ad':c.w==='x'?'#3f8f7a':'#c9ced4';cx.beginPath();cx.arc(xr,yc,R,0,TAU);cx.fill();
+  if(c.w==='r'){cx.strokeStyle='#6c747c';cx.lineWidth=0.01*k;cx.beginPath();cx.arc(xr,yc,0.06*k,0,TAU);cx.stroke();cx.lineWidth=1;}
+  cx.strokeStyle='#2a0920';for(let j=0;j<6;j++){const a=ang+j*TAU/6;cx.beginPath();cx.moveTo(xr+0.012*k*Math.cos(a),yc+0.012*k*Math.sin(a));cx.lineTo(xr+R*0.85*Math.cos(a),yc+R*0.85*Math.sin(a));cx.stroke();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(xr+R*0.7*Math.cos(ang),yc+R*0.7*Math.sin(ang),4,0,TAU);cx.fill();
+  cx.fillStyle='#4a4f55';cx.beginPath();cx.arc(xr,yc,Math.max(3,S.ra*k),0,TAU);cx.fill();
+  cx.strokeStyle='#ff4fb0';cx.beginPath();cx.moveTo(xl+14,P(y));cx.lineTo(xr-S.ra*k,P(y));cx.stroke();
+  lab(cx,T.edge,xr+R+8,P(y)+4,'left','#ff8ccf');}
+function msk(cx,w,v,H){const z=w/2-v*Math.max(6,w/40)-1;if(z>0){cx.fillStyle='#2a0920';cx.fillRect(0,H*0.42,z,H*0.37);}}
+function panel(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg(),S=SY[c.w+c.ax],t=tnow(),w=W*0.3;cx.clearRect(0,0,W,H);
+  const y0=run?run.Y(t)*1000:c.H;cx.save();cx.beginPath();cx.rect(0,0,w,H);cx.clip();strip(cx,w,H*0.42,H*0.36,y0,Math.max(6,w/40),1,10,'');msk(cx,w,y0,H);cx.restore();lab(cx,T.r1,6,H*0.2,'left');
+  const hi=rise();cx.save();cx.translate(w+W*0.02,0);cx.beginPath();cx.rect(0,0,w,H);cx.clip();strip(cx,w,H*0.42,H*0.36,hi===null?0:hi,Math.max(6,w/40),1,10,'');msk(cx,w,hi===null?0:hi,H);cx.restore();lab(cx,T.r2,w+W*0.02+6,H*0.2,'left');
+  const x=W*0.64,ww=W*0.2;cx.fillStyle='#120610';cx.fillRect(x,H*0.08,ww,H*0.84);cx.strokeStyle='#7a2e62';cx.strokeRect(x,H*0.08,ww,H*0.84);lab(cx,T.timer,x+8,H*0.22,'left');
+  cx.font='16px monospace';cx.fillStyle='#ff6b6b';cx.textAlign='left';const done=run&&t>=run.tg+run.dtg;
+  cx.fillText('t  '+(run&&t>=run.tg?run.tg.toFixed(3).replace('.',T.dec)+' s':(run?t.toFixed(3).replace('.',T.dec)+' s':' -.--- s'.replace('.',T.dec))),x+10,H*0.5);cx.fillText('Δt '+(done?(run.dtg*1000).toFixed(2).replace('.',T.dec)+' ms':'  --.-- ms'.replace('.',T.dec)),x+10,H*0.75);
+  const x2=W*0.86,w2=W*0.13;cx.fillStyle='#120610';cx.fillRect(x2,H*0.08,w2,H*0.84);cx.strokeStyle='#7a2e62';cx.strokeRect(x2,H*0.08,w2,H*0.84);lab(cx,T.bal,x2+6,H*0.22,'left');
+  cx.font='15px monospace';cx.fillStyle='#7dffb0';cx.fillText(`${mass(c).toFixed(1).replace('.',T.dec)} g`,x2+6,H*0.55);}
+function caliper(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,c=cfg(),DA=2*RA[c.ax],s=W/30,o=+$('pan').value,X=mm=>(mm-o)*s,y0=H*0.5;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#d6d2d9';cx.fillRect(0,H*0.12,W,y0-H*0.12);cx.fillStyle='#c4bfc8';cx.fillRect(X(DA-3),y0,X(DA+42)-X(DA-3),H*0.34);
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F12;cx.textAlign='center';
+  for(let mm=Math.floor(o)-1;mm<=o+31;mm++){if(mm<0)continue;const x=X(mm),L=mm%10===0?0.2:mm%5===0?0.14:0.09;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y0-H*L);cx.stroke();if(mm%10===0)cx.fillText(String(mm/10),x,y0-H*0.25);}
+  for(let k=0;k<=20;k++){const x=X(DA+k*1.95),L=k%2===0?0.14:0.08;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y0+H*L);cx.stroke();if(k%2===0)cx.fillText(String(k/2),x,y0+H*0.27);}
+  lab(cx,'cm',W-8,H*0.1,'right');lab(cx,T.vern,8,H*0.97,'left');}
+const WN=r=>`${T['w_'+r.w]}, ${r.ax} mm`;
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${WN(r)}</td><td>${dec(r.H0-YG,1)}</td><td>${dec(r.t,3)}</td><td>${dec(r.d/r.dt,3)}</td><td>${dec(r.H1/r.H0,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.w}/${r.ax}, m = ${r.m} g, d = ${r.d} mm, H0 = ${r.H0} mm, t = ${r.t} s, dt = ${r.dt} ms, H1 = ${r.H1} mm ${r.ok?'ok':'x'}`).join('\n'));}
+function series(){const c=cfg();return rows.filter(r=>r.ok&&r.w===c.w&&r.ax===c.ax);}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,g=$('gp').value,Q=series();$('fitr').innerHTML='';
+  const P=g==='ht'?Q.map(r=>[r.t*r.t,(r.H0-YG)/1000]):g==='vh'?Q.map(r=>[(r.H0-YG)/1000,(r.d/r.dt)**2]):Q.map(r=>[r.H0,r.H1]);
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),xm=Math.max(g==='ht'?20:g==='vh'?0.7:700,...xs)*1.08,ym=Math.max(g==='ht'?0.7:g==='vh'?0.12:700,...ys)*1.1;
+  const{X,Y}=axes(v,0,xm,0,ym,g==='ht'?'t² (s²)':g==='vh'?'h (m)':'H₀ (mm)',g==='ht'?'h (m)':g==='vh'?'v² (m²/s²)':'H₁ (mm)');dots(cx,X,Y,xs,ys);
+  if(P.length>=2){const f=origfit(xs,ys);fitline(cx,X,Y,f,0,xm);$('fitr').innerHTML=`${T.slope}: ${sig(f.b,4)} ${g==='ht'?'m/s²':g==='vh'?'m/s²':''} (${WN({w:cfg().w,ax:cfg().ax})})`;}else $('fitr').innerHTML=T.need2;}
+$('rec').onclick=()=>{const c=cfg();if(!run||tnow()<run.ph[1].t1){$('msg').textContent=T.norun;return;}
+  const r={w:run.c.w,ax:run.c.ax,m:num('vm'),d:num('vd'),H0:num('vh0'),t:num('vt'),dt:num('vdt'),H1:num('vh1')};
+  if(Object.values(r).some(q=>typeof q==='number'&&!isFinite(q))){$('msg').textContent=T.need;return;}
+  const bad=[];if(!near(r.m,mass(run.c),0.15))bad.push('m');if(!near(r.d,2*RA[run.c.ax],0.06))bad.push('d');if(!near(r.H0,run.c.H,0.6))bad.push('H₀');
+  if(!near(r.t,run.tg,0.0015))bad.push('t');if(!near(r.dt,run.dtg*1000,0.015))bad.push('Δt');if(!near(r.H1,run.H1,1.0))bad.push('H₁');
+  r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const out=[],Q=series(),I=num('ci'),e=num('ce');
+  if(isFinite(I)){if(Q.length<3)out.push(T.noq);else{const f=origfit(Q.map(r=>r.t*r.t),Q.map(r=>(r.H0-YG)/1000)),a=2*f.b,m=Q.reduce((s,r)=>s+r.m,0)/Q.length/1000,d=Q.reduce((s,r)=>s+r.d,0)/Q.length,rr=(d/2+TH/2)/1000,Ie=m*rr*rr*(G/a-1),ok=near(I,Ie,0.015*Ie);
+    out.push(`<span ${okc(ok)}>I: ${ok?T.okcalc:T.badi}</span>`);}}
+  if(isFinite(e)){if(Q.length<2)out.push(T.noq);else{const f=origfit(Q.map(r=>r.H0),Q.map(r=>r.H1)),ee=1-f.b,ok=near(e,ee,0.005);out.push(`<span ${okc(ok)}>η: ${ok?T.okcalc:T.bade}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){$('hv').textContent=$('hr').value;scene();panel();caliper();gplot();}
+['wh','ax','hr','sp'].forEach(i=>{$(i).oninput=$(i).onchange=()=>{if(i!=='sp')run=null;info();};});['pan','gp'].forEach(i=>{$(i).oninput=$(i).onchange=info;});
+$('go').onclick=()=>{run=simulate(cfg());t0=performance.now();};
+function loop(){if(run&&tnow()<run.T+0.2){scene();panel();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();panel();caliper();gplot();};
+window._demo=()=>{$('wh').value='s';$('ax').value='4';for(const H of[200,300,400,500,600,700]){$('hr').value=H;const q=simulate(cfg());rows.push({w:'s',ax:4,m:mass(cfg()),d:2*RA[4],H0:H,t:q.tg,dt:q.dtg*1000,H1:q.H1,ok:true});}
+  $('hr').value=600;run=simulate(cfg());t0=performance.now()-run.tg*1000*0.9;$('gp').value='ht';tbl();info();};
+window._t={simulate,SY,RA,PHI,mass,cfg,run:()=>run,rows:()=>rows,skip:x=>{t0=performance.now()-(x??run.T)*1000/run.c.sp;}};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tunnel Diode: a Characteristic with Negative Resistance (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: record point by point the current–voltage characteristic of a tunnel diode, find the peak and the valley, determine the constants of the empirical relation and compare the computed curve with the measurements; with a large series resistance observe the jump and the hysteresis.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/solid-state/tunnel-diode/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/solid-state/tunnel-diode/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/solid-state/tunnel-diode/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/solid-state/tunnel-diode/">
+<link rel="canonical" href="https://adrianradu.com/labs/solid-state/tunnel-diode/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Tunnel Diode: a Characteristic with Negative Resistance (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: record point by point the current–voltage characteristic of a tunnel diode, find the peak and the valley, determine the constants of the empirical relation and compare the computed curve with the measurements; with a large series resistance observe the jump and the hysteresis.">
+<meta property="og:url" content="https://adrianradu.com/labs/solid-state/tunnel-diode/">
+<meta property="og:image" content="https://adrianradu.com/labs/solid-state/tunnel-diode/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/7}#f1{aspect-ratio:16/8}
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#solid-state">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Tunnel Diode: a Characteristic with Negative Resistance</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>In a very heavily doped p–n junction the electrons cross the barrier by the <span class="hl hw">tunnel effect</span>. The characteristic has an astonishing portion in which the <span class="hl hc">current decreases</span> as the voltage increases. By measuring it point by point you find the <span class="hl hb">peak and the valley</span> and the constants that describe it.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="tunnel-diode-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="td">Diode</label><select id="td"><option value="ge">germanium</option><option value="gaas">gallium arsenide</option><option value="un">unknown</option></select></div><div><label for="rs">Series resistance</label><select id="rs"><option value="2">2 Ω</option><option value="50">50 Ω</option></select></div></div><div><label for="us">Supply voltage</label><input id="us" type="range" min="0" max="1.5" step="0.001" value="0"></div><div class="row"><button id="bm">◀◀</button><button id="fm">◀ fine</button><button id="fp">fine ▶</button><button id="bp">▶▶</button></div><div><label for="rg">Milliammeter range</label><select id="rg"><option value="5">5 mA</option><option value="25" selected>25 mA</option></select></div><p class="er">With the 2 Ω series resistance, increase the supply voltage in small steps; at each step read the current and record (the voltage across the diode is stored automatically). Take more points around the peak and the valley and continue until the current rises again.</p><div class="row"><div><label for="ii">I (mA)</label><input id="ii" type="number" step="0.01"></div><button id="rec">Record</button><button id="clr">Clear</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>R<sub>s</sub> (Ω)</th><th>U (mV)</th><th>I (mA)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Type the coordinates of the peak and the valley read from your measurements, then α = 1/U<sub>p</sub> and C = e·α·I<sub>p</sub> (e = 2.718). After checking, the app draws the computed curve.</p><div class="row"><div><label for="up">U<sub>p</sub> (mV)</label><input id="up" type="number" step="1"></div><div><label for="ip">I<sub>p</sub> (mA)</label><input id="ip" type="number" step="0.01"></div></div><div class="row"><div><label for="uv">U<sub>v</sub> (mV)</label><input id="uv" type="number" step="1"></div><div><label for="iv">I<sub>v</sub> (mA)</label><input id="iv" type="number" step="0.01"></div></div><div class="row"><div><label for="al">α (V⁻¹)</label><input id="al" type="number" step="0.01"></div><div><label for="cc">C (mA/V)</label><input id="cc" type="number" step="0.1"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message contains the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The tunnel diode is fed by a stabilised supply with coarse and fine adjustment, through a series resistance that can be 2 Ω or 50 Ω. An electronic voltmeter measures the voltage directly across the diode, in millivolts, and a two-range analogue milliammeter measures the current. A germanium diode, a gallium arsenide diode and an unknown one are available.</p><p>What the app simulates: the diode characteristic as the sum of the tunnel current and the ordinary diffusion current, the operating point given by the intersection of the characteristic with the load line of the supply, and the milliammeter noise. With the large series resistance the load line cuts the characteristic at three points: the circuit stays on the branch it is on until that branch disappears, then jumps to the other one. The diode parameters have a small random deviation, and those of the unknown diode are random. The measurements, finding the peak and the valley and computing the constants are done by the student.</p></details>
+<details><summary>Theory</summary><p>In an ordinary junction the depletion layer is hundreds of nanometres wide and electrons can cross it only if their energy exceeds the barrier. If both regions are doped so heavily that the Fermi level enters the conduction band in the n region and the valence band in the p region, the depletion layer narrows to about 10 nm. Electrons can then cross the barrier by tunnelling, without going over it, provided there are empty states at the same energy on the other side.</p><p>At small forward voltages the occupied states of the conduction band of the n region come opposite the empty states of the valence band of the p region: the tunnel current grows. When the overlap is largest the current reaches the peak (U<sub>p</sub>, I<sub>p</sub>). As the voltage increases the bands shift apart, the overlap decreases and the current drops: the diode has negative differential resistance. At the valley (U<sub>v</sub>, I<sub>v</sub>) the total current reaches a minimum, and beyond it the current rises again, as in an ordinary diode.</p><p>A simple empirical relation describes the whole characteristic: I = C·U·exp(−αU) + B·[exp(βU) − 1]. The first term is the tunnel current, the second the diffusion current. If the second term is negligible around the peak, the maximum of the first lies at U<sub>p</sub> = 1/α and has the value I<sub>p</sub> = C/(e·α), with e = 2.718: hence α = 1/U<sub>p</sub> and C = e·α·I<sub>p</sub>. The constants B and β follow from the valley and from a point at high voltage.</p><p>Negative resistance makes the operating point stable only if the resistance of the external circuit is smaller than the magnitude of the differential resistance of the diode. Otherwise the circuit flips between two states: this is the basis of the use of the tunnel diode in very fast switches and oscillators, the tunnel effect being practically instantaneous.</p></details>
+<details><summary>Procedure</summary><p>Choose the diode and the 2 Ω series resistance. Increase the supply voltage in steps of a few millivolts, reading the current at each step. The current climbs quickly to the peak, then descends slowly to the valley and rises again; switch to the 5 mA range when the current is small. Take dense points around the peak and the valley.</p><p>Continue until the current is again close to the peak value. Read the coordinates of the peak and the valley from the table and the plot.</p><p>Select germanium and the 50 Ω series resistor. Slowly raise the supply voltage past the peak until the operating point jumps to the upper-voltage branch. Then decrease the voltage and notice that the jump back occurs at a different point.</p></details>
+<details><summary>Data processing</summary><p>Type the coordinates of the peak and the valley; the app checks whether they match the real characteristic, that is, whether your points were dense enough. Compute α = 1/U<sub>p</sub> (with U<sub>p</sub> in volts) and C = e·α·I<sub>p</sub> and type them in the check fields.</p><p>When all values are correct, the app computes B and β from the valley and from your point at the highest voltage, draws over the measurements the curve given by the empirical relation and shows the ratio I<sub>p</sub>/I<sub>v</sub>.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The computed curve passes through the peak and the valley, but between them it departs from the measurements: a relation with four constants cannot follow such a complicated characteristic exactly. The agreement is good on the rising branch and beyond the valley, and poorer in the negative-resistance region.</p><p>The ratio I<sub>p</sub>/I<sub>v</sub> measures the quality of the diode: the larger it is, the more pronounced the negative-resistance region. The gallium arsenide diode has its peak and valley at higher voltages than the germanium one, because its band gap is wider.</p><p>On the falling branch, points with 1/R<sub>s</sub> + dI/dU &lt; 0 are unstable. The interval skipped at the jump depends on the specimen and series resistance. The points obtained with increasing and with decreasing voltage do not coincide: this is a hysteresis, on which the use of the diode as a memory or switching element is based.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: tunnel diode", "src": "supply", "dio": "tunnel diode", "ma": "milliammeter", "pk": "peak", "vl": "valley", "mdl": "computed curve", "more": "At least eight correctly measured points are needed.", "need": "Type the current you read.", "over": "The needle is off scale: change the range.", "badi": "The current does not match the milliammeter reading: read the scale again.", "okm": "matches the characteristic ✓", "badpk": "is not the maximum of the characteristic: measure more densely around the peak", "badvl": "is not the minimum of the characteristic: measure more densely around the valley", "okcalc": "calculation correct ✓", "bada": "does not follow from the peak: α = 1/U_p, with U_p in volts", "badc": "does not follow from the peak: C = e·α·I_p, with e = 2.718", "hi": "The computed curve also needs a point measured well beyond the valley, where the current rises again.", "needr": "Type at least the coordinates of the peak."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(n-1-e>15)return v.toExponential(n-1).replace('.',T.dec).replace(/-/g,'−');return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const rnd=(a,b)=>a+(b-a)*Math.random(),mk=(up,ip,be,B,um)=>({al:1/up,C:ip*Math.E/up,be,B,um}),TD={ge:mk(0.065*rnd(0.95,1.05),10*rnd(0.95,1.05),22,2.5e-4,0.55),gaas:mk(0.12*rnd(0.95,1.05),10*rnd(0.95,1.05),14,1e-4,0.8),un:mk(rnd(0.07,0.11),rnd(4,12),18,2e-4,0.65)};   // i = C·U·exp(−αU) + B·(exp(βU) − 1), in mA and V
+let rows=[],last=performance.now(),iC=0,uC=0,nz=0,pu=0,mdl=null;
+const td=()=>TD[$('td').value],Rs=()=>+$('rs').value,Us=()=>+$('us').value,I=(u,d)=>{d=d||td();return d.C*u*Math.exp(-d.al*u)+d.B*(Math.exp(d.be*u)-1);};
+// operating point: intersection of the diode characteristic with the load line of the source; with a large series resistance there are several, and the circuit stays on the branch it is on until it disappears
+function op(){
+  const supply=Us(),resistance=Rs(),residual=u=>u+resistance*I(u)/1000-supply;
+  if(supply===0)return pu=0;
+  const start=Math.min(pu,supply),error=residual(start);
+  if(Math.abs(error)<1e-10)return pu=start;
+  // Follow the junction voltage towards the first stable load-line intersection.
+  const direction=error>0?-1:1,limit=direction>0?supply:0;
+  let previous=start;
+  while(previous!==limit){
+    const next=direction>0?Math.min(limit,previous+0.0005):Math.max(limit,previous-0.0005);
+    if(direction*residual(next)>=0){
+      let lo=Math.min(previous,next),hi=Math.max(previous,next);
+      for(let k=0;k<25;k++){
+        const mid=(lo+hi)/2;
+        if(residual(mid)>0)hi=mid;else lo=mid;
+      }
+      return pu=(lo+hi)/2;
+    }
+    previous=next;
+  }
+  return pu=limit;
+}
+function ext(){const d=td();let up=0,ip=0;for(let u=0;u<2/d.al;u+=0.0005){const i=I(u);if(i>ip){ip=i;up=u;}}let uv=up,iv=ip;for(let u=up;u<d.um;u+=0.0005){const i=I(u);if(i<iv){iv=i;uv=u;}}return{up,ip,uv,iv};}
+window.demo=()=>{rows=[];const d=td(),e=ext(),U=[];for(let u=0.01;u<e.up*0.8;u+=e.up/5)U.push(u);for(const f of[0.85,0.93,1,1.07,1.15,1.3])U.push(e.up*f);for(let u=e.up*1.6;u<e.uv*0.9;u+=(e.uv-e.up)/5)U.push(u);for(const f of[0.92,1,1.08])U.push(e.uv*f);for(let u=e.uv*1.15;u<d.um&&I(u)<24;u+=0.02)U.push(u);
+  for(const u of U)rows.push({d:$('td').value,r:2,u:Math.round(u*1000),i:+(I(u)*(1+0.005*gauss())).toFixed(2),ok:true});$('rs').value='2';$('us').value=e.up*1.5;pu=e.up*1.5;$('rg').value='25';table();draw();};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const x0=W*0.06,x1=W*0.5,y0=H*0.22,y1=H*0.78;cx.strokeStyle='#f0cfe1';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y0);cx.lineTo(x1,y1);cx.lineTo(x0,y1);cx.closePath();cx.stroke();
+  const box=(x,y,w,h,t,c)=>{cx.fillStyle='#2a0920';cx.fillRect(x-w/2,y-h/2,w,h);cx.strokeStyle=c||'#f0cfe1';cx.strokeRect(x-w/2,y-h/2,w,h);lab(cx,t,x,y+4,'center',c||'#f0cfe1');};
+  box(x0,(y0+y1)/2,W*0.07,H*0.2,T.src,'#ffd166');box(x0+W*0.14,y0,W*0.09,H*0.1,Rs()+' Ω');box(x0+W*0.3,y0,W*0.05,H*0.11,'A','#8de0a6');
+  cx.fillStyle='#2a0920';cx.fillRect(x1-W*0.03,(y0+y1)/2-H*0.09,W*0.06,H*0.18);cx.fillStyle='#ff4fb0';cx.strokeStyle='#ff4fb0';cx.beginPath();cx.moveTo(x1-W*0.022,(y0+y1)/2-H*0.05);cx.lineTo(x1+W*0.022,(y0+y1)/2-H*0.05);cx.lineTo(x1,(y0+y1)/2+H*0.04);cx.closePath();cx.fill();cx.lineWidth=2;cx.beginPath();cx.moveTo(x1-W*0.026,(y0+y1)/2+H*0.02);cx.lineTo(x1-W*0.026,(y0+y1)/2+H*0.045);cx.lineTo(x1+W*0.026,(y0+y1)/2+H*0.045);cx.lineTo(x1+W*0.026,(y0+y1)/2+H*0.02);cx.stroke();cx.lineWidth=1.5;
+  cx.strokeStyle='#f0cfe1';cx.beginPath();cx.moveTo(x1,y0);cx.lineTo(x1+W*0.09,y0);cx.lineTo(x1+W*0.09,y1);cx.lineTo(x1,y1);cx.stroke();box(x1+W*0.09,(y0+y1)/2,W*0.05,H*0.11,'V','#9ec5e8');cx.lineWidth=1;
+  lab(cx,T.dio,x1-W*0.07,(y0+y1)/2+H*0.16,'center','#ff4fb0');lab(cx,`U_s = ${dec(Us()*1000,0)} mV`,x0+W*0.02,y1+H*0.13,'left','#ffd166');lab(cx,`U = ${dec(uC*1000,0)} mV`,x1+W*0.04,y1+H*0.13,'center','#9ec5e8');
+  const rg=+$('rg').value;gauge(cx,W*0.81,H*0.84,H*0.56,iC,rg,5,'mA');lab(cx,T.ma,W*0.81,H*0.94);}
+function plot(){const v=CV.c1;if(!v)return;const cx=v.x,d=td(),P=rows.filter(r=>r.d===$('td').value&&r.ok),{X,Y}=axes(v,0,d.um*1000,0,Math.max(12,...P.map(r=>r.i))*1.1,'U (mV)','I (mA)');
+  if(mdl&&mdl.d===$('td').value){cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();for(let u=0;u<=d.um;u+=0.004){const i=I(u,mdl);u?cx.lineTo(X(u*1000),Y(Math.min(i,40))):cx.moveTo(X(0),Y(0));}cx.stroke();}
+  for(const[r,c]of[[2,'#ff4fb0'],[50,'#9ec5e8']]){const Q=P.filter(q=>q.r===r);dots(cx,X,Y,Q.map(q=>q.u),Q.map(q=>q.i),c);}cx.strokeStyle='#8de0a6';cx.beginPath();cx.arc(X(uC*1000),Y(iC),6,0,TAU);cx.stroke();}
+function table(){$('tb').innerHTML=rows.filter(r=>r.d===$('td').value).sort((a,b)=>a.u-b.u).map((r,i)=>`<tr><td>${i+1}</td><td>${r.r}</td><td>${r.u}</td><td>${dec(r.i,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.d}, Rs = ${r.r}, U = ${r.u} mV, I = ${r.i} mA${r.ok?'':' (x)'}`).join('\n'));}
+$('rec').onclick=()=>{draw();const i=num('ii'),rg=+$('rg').value,tr=I(pu);if(!isFinite(i)){$('msg').textContent=T.need;return;}if(tr>rg*1.02){$('msg').textContent=T.over;return;}const ok=near(i,tr,rg*0.025);$('msg').textContent=ok?'':T.badi;rows.push({d:$('td').value,r:Rs(),u:Math.round(pu*1000),i,ok});table();$('ii').value='';};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.d!==$('td').value);mdl=null;table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const up=num('up'),ip=num('ip'),uv=num('uv'),iv=num('iv'),al=num('al'),cc=num('cc'),e=ext(),P=rows.filter(r=>r.d===$('td').value&&r.ok),out=[];if(P.length<8){$('res').textContent=T.more;return;}
+  const o1=near(up,e.up*1000,0.1*e.up*1000),o2=near(ip,e.ip,0.03*e.ip),o3=near(uv,e.uv*1000,0.1*e.uv*1000),o4=near(iv,e.iv,0.08*e.iv+0.03);
+  if(isFinite(up)&&isFinite(ip))out.push(`<span ${okc(o1&&o2)}>${T.pk}: ${o1&&o2?T.okm:T.badpk}</span>`);if(isFinite(uv)&&isFinite(iv))out.push(`<span ${okc(o3&&o4)}>${T.vl}: ${o3&&o4?T.okm:T.badvl}</span>`);
+  if(isFinite(al)&&up>0){const ok=near(al,1000/up,0.02*1000/up);out.push(`<span ${okc(ok)}>α: ${ok?T.okcalc:T.bada}</span>`);}
+  if(isFinite(cc)&&up>0&&ip>0){const s=ip*Math.E*1000/up,ok=near(cc,s,0.02*s);out.push(`<span ${okc(ok)}>C: ${ok?T.okcalc:T.badc}</span>`);}
+  if(o1&&o2&&o3&&o4&&near(al,1000/up,0.02*1000/up)&&near(cc,ip*Math.E*1000/up,0.02*ip*Math.E*1000/up)){const a=1000/up,C=ip*Math.E*a,hi=P.reduce((p,q)=>q.u>p.u?q:p),tn=u=>C*u*Math.exp(-a*u),d1=iv-tn(uv/1000),d2=hi.i-tn(hi.u/1000);if(d1>0&&d2>d1&&hi.u>uv*1.08){let lo=1,h2=80;for(let k=0;k<60;k++){const b=(lo+h2)/2;(Math.exp(b*hi.u/1000)-1)/(Math.exp(b*uv/1000)-1)>d2/d1?h2=b:lo=b;}const be=(lo+h2)/2;mdl={d:$('td').value,al:a,C,be,B:d1/(Math.exp(be*uv/1000)-1)};out.push(`${T.mdl}: β = ${dec(be,1)} V⁻¹, B = ${sig(mdl.B,2)} mA; I_p/I_v = <b>${dec(ip/iv,1)}</b>`);plot();}else out.push(T.hi);}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+$('td').onchange=()=>{pu=0;table();$('res').innerHTML='';};$('rs').onchange=()=>{};holdBtns([['bm',-0.08],['fm',-0.006],['fp',0.006],['bp',0.08]]);
+function draw(){nz=0.9*nz+0.1*gauss();op();uC=pu;iC=I(pu)*(1+0.003*nz);scene();}
+window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('us');s.value=Math.max(0,Math.min(1.5,+s.value+hold*D));}draw();plot();requestAnimationFrame(loop);})(last);table();window._t={ext,I,op};
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <time id="upd" datetime="2026-12-19">19 December 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

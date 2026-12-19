@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio del giroscopio (español).
+const QUIZ=[
+ {q:"¿Por qué la masa añadida no vuelca el giroscopio?",o:["su momento cambia la dirección del momento angular en el plano horizontal, no su inclinación","el contrapeso anula el peso de la masa añadida","un rotor que gira no tiene peso"],a:0,e:"dL/dt = M: la variación de L es horizontal y perpendicular al brazo, así que el brazo gira en acimut."},
+ {q:"¿Cómo depende el periodo de la precesión de la velocidad de giro del rotor?",o:["es proporcional a ella","es inversamente proporcional a ella","no depende de ella"],a:0,e:"T_p = 4π²If/(mgd)."},
+ {q:"Predice y luego comprueba: duplicas la masa añadida con la misma velocidad de giro. El periodo de la precesión…",o:["se reduce a la mitad","se duplica","no cambia"],a:0,e:"El momento se duplica, así que Ω se duplica."},
+ {q:"Predice y luego comprueba: sueltas el brazo desde el reposo con la velocidad de giro más alta. Comparada con la velocidad baja, la nutación es…",o:["más rápida y más pequeña","más lenta y más grande","igual"],a:0,e:"ω_n = Iω/I⊥ crece; la amplitud ∝ 1/ω² disminuye."},
+ {q:"Mide en la aplicación: con la misma velocidad de giro y distancia, ¿cuánto vale la razón T_p(50 g)/T_p(200 g)?",a:4,u:"",tol:0.05,e:"T_p es inversamente proporcional a la masa: la razón es 4."},
+ {q:"Mide en la aplicación: ¿cuánto vale la razón de T_p·m·d/f para dos medidas con masas y distancias distintas (segunda entre primera)?",a:1,u:"",tol:0.03,e:"T_p·m·d/f = 4π²I/g no depende de la masa ni de la distancia."},
+ {make(){const m=qr(50,200)/1000,d=qr(15,25)/100,f=qr(10,20),I=qr(110,140)/10000,T=4*Math.PI**2*I*f/(m*9.81*d);return{q:`Calcula: un rotor con I = ${qf(I)} kg·m² gira a ${f} Hz; la masa de ${qf(m*1000)} g está a ${qf(d*100)} cm del pivote. ¿Cuál es el periodo de la precesión (g = 9,81 m/s²)?`,a:T,u:"s",tol:0.01,e:`T_p = 4π²If/(mgd) = ${qf(T,3)} s.`};}},
+ {make(){const m=qr(50,200)/1000,d=qr(15,25)/100,f=qr(10,20),T=+(4*Math.PI**2*qr(110,140)/10000*f/(m*9.81*d)).toPrecision(3),I=T*m*9.81*d/(4*Math.PI**2*f);return{q:`Calcula: con ${qf(m*1000)} g a ${qf(d*100)} cm y una velocidad de giro de ${f} Hz, el periodo de la precesión es ${qf(T)} s. ¿Cuál es el momento de inercia del rotor (g = 9,81 m/s²)?`,a:I,u:"kg·m²",tol:0.01,e:`I = T_p m g d/(4π²f) = ${qf(I,3)} kg·m².`};}}
+];

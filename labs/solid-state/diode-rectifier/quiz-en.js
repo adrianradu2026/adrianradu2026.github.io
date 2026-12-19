@@ -1,0 +1,11 @@
+// Quiz questions for the semiconductor diode and rectification (English).
+const QUIZ=[
+ {q:"Why does a germanium diode “turn on” at a lower voltage than a silicon one?",o:["its saturation current is much larger (narrower band gap)","its series resistance is larger","it is thicker"],a:0,e:"I<sub>s</sub> grows exponentially as the band gap decreases, so the same current is reached at a lower voltage."},
+ {q:"Why, with a filter capacitor, does the diode conduct only briefly in each period?",o:["it conducts only while the secondary voltage exceeds the capacitor voltage","the capacitor blocks direct current","the diode heats up"],a:0,e:"For the rest of the period the diode is reverse biased and the load is fed by the capacitor."},
+ {q:"Predict, then check: going from half-wave to bridge, with the same capacitor and load, the ripple…",o:["drops to about half","doubles","does not change"],a:0,e:"The capacitor is recharged twice per period, so it discharges for half the time."},
+ {q:"Predict, then check: if you increase the load resistance, the ripple…",o:["decreases","increases","does not change"],a:0,e:"The discharge current is smaller: ΔU ≈ U<sub>max</sub>/(p·f·R·C)."},
+ {q:"Measure in the app: what is the forward voltage of the silicon diode at 10 mA (V)? (approximately)",a:0.72,u:"V",tol:0.06,e:"Silicon rectifier diodes have about 0.7 V at 10 mA."},
+ {q:"Measure in the app: what is the peak-to-peak ripple for half-wave, silicon diodes, 470 µF and 220 Ω (V)? (approximately)",a:1.75,u:"V",tol:0.12,e:"ΔU ≈ U<sub>max</sub>/(f·R·C) ≈ 12/(50·220·470·10⁻⁶) ≈ 2.3 V; the real value is somewhat smaller."},
+ {make(){const U=qr(8,20),R=[100,220,470,1000][qr(0,3)],C=[220,470,1000,2200][qr(0,3)],d=U/(50*R*C*1e-6);return{q:`Calculate: the estimated ripple of a half-wave rectifier at 50 Hz, with U<sub>max</sub> = ${U} V, R = ${R} Ω and C = ${C} µF (in V).`,a:d,u:"V",tol:0.01,e:`ΔU ≈ U<sub>max</sub>/(f·R·C) = ${qf(d,3)} V.`};}},
+ {make(){const U=qr(6,24),k=qr(1,2),Um=U*Math.SQRT2-k*0.7;return{q:`Calculate: the peak load voltage for a ${U} V (rms) secondary and a rectifier with ${k===1?"one diode":"a bridge (two diodes in series)"}, with 0.7 V across each diode (in V).`,a:Um,u:"V",tol:0.01,e:`U<sub>max</sub> = ${U}·√2 − ${k}·0.7 = ${qf(Um,4)} V.`};}}
+];

@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para la banda prohibida (español).
+const QUIZ=[
+ {q:"¿Por qué aparece el factor 2 en exp(−E<sub>g</sub>/(2k<sub>B</sub>T)) para la conducción intrínseca?",o:["en una muestra intrínseca n = p, por lo que la densidad de portadores es la raíz cuadrada de np","el electrón tiene dos espines","la corriente atraviesa la muestra dos veces"],a:0,e:"El producto n·p ∝ exp[−E<sub>g</sub>/(k<sub>B</sub>T)], y n = p, luego n ∝ exp[−E<sub>g</sub>/(2k<sub>B</sub>T)]."},
+ {q:"¿Por qué se mide la plaquita con los dos sentidos de la corriente?",o:["para eliminar la tensión termoeléctrica parásita","para duplicar la resistencia","para enfriar la muestra"],a:0,e:"La tensión parásita no cambia de signo con la corriente, así que desaparece en la semidiferencia."},
+ {q:"Predice y luego comprueba: al calentar de 25 a 100 °C, la resistencia de la plaquita de germanio intrínseco…",o:["disminuye unas 20 veces","disminuye un 20 %","aumenta unas 2 veces"],a:0,e:"exp[(E<sub>g</sub>/2k<sub>B</sub>)(1/298 − 1/373)] ≈ exp(3,05) ≈ 21."},
+ {q:"Predice y luego comprueba: con la misma corriente y temperatura, ¿qué diodo tiene mayor tensión directa?",o:["el de silicio","el de germanio","son iguales"],a:0,e:"Una banda prohibida más ancha implica una corriente de saturación mucho menor y una tensión mayor."},
+ {q:"Mide en la aplicación: ¿cuánto vale el coeficiente de temperatura del diodo de silicio a 1 mA (valor absoluto, mV/K)? (aproximadamente)",a:2.3,u:"mV/K",tol:0.12,e:"La pendiente de la recta U(T) es de unos −2,3 mV/K a 1 mA."},
+ {q:"Mide en la aplicación: ¿cuál es la pendiente de ln R frente a 1000/T para el germanio intrínseco (en K)? (aproximadamente)",a:4.53,u:"",tol:0.08,e:"b = E<sub>g0</sub>/(2k<sub>B</sub>·1000) ≈ 0,78/(2·8,617·10⁻⁵·1000) ≈ 4,5."},
+ {make(){const b=qr(20,70)/10,E=2*8.617e-5*b*1000;return{q:`Calcula: la pendiente de la recta ln R(1000/T) es ${qf(b,2)} (kelvin). ¿Cuánto vale E<sub>g</sub> (en eV)?`,a:E,u:"eV",tol:0.01,e:`E<sub>g</sub> = 2·k<sub>B</sub>·b·1000 = ${qf(E,3)} eV.`};}},
+ {make(){const U=qr(55,70)/100,k=-qr(18,24)/10,dT=qr(20,60),U2=U+k*dT/1000;return{q:`Calcula: un diodo tiene ${qf(U,2)} V a 25 °C y un coeficiente de ${qf(k,2)} mV/K. ¿Qué tensión tiene a ${25+dT} °C (en V)?`,a:U2,u:"V",tol:0.01,e:`U = ${qf(U,2)} + (${qf(k,2)}·10⁻³)·${dT} = ${qf(U2,3)} V.`};}}
+];

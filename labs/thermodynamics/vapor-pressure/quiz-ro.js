@@ -1,0 +1,11 @@
+// Întrebările quizului pentru laboratorul presiunii vaporilor saturați (română).
+const QUIZ=[
+ {q:"De ce fierbe apa la o temperatură mai mică la munte?",o:["presiunea atmosferică este mai mică, iar presiunea vaporilor saturați o egalează la o temperatură mai mică","aerul este mai rece","apa conține mai puțin aer dizolvat"],a:0,e:"Fierberea începe când p_s(T) = p exterioară."},
+ {q:"Ce mărime se obține din panta dreptei ln p în funcție de 1/T?",o:["căldura latentă molară de vaporizare, L = −R·panta","capacitatea calorică a lichidului","temperatura critică"],a:0,e:"d(ln p)/d(1/T) = −L/R."},
+ {q:"Prezice, apoi verifică: reduci presiunea de la 100 kPa la 50 kPa. Temperatura de fierbere a apei scade cu aproximativ…",o:["19 °C","50 °C","2 °C"],a:0,e:"La 50 kPa apa fierbe la aproximativ 81 °C."},
+ {q:"Prezice, apoi verifică: scoți pietrele de fierbere. Termometrul din lichid arată…",o:["o temperatură care urcă peste punctul de fierbere și coboară brusc, periodic","exact aceeași temperatură","o temperatură mai mică decât punctul de fierbere"],a:0,e:"Lichidul se supraîncălzește și fierbe în salturi."},
+ {q:"Măsoară în aplicație: la ce temperatură fierbe apa la aproximativ 50 kPa?",a:81.3,u:"°C",abs:0.8,e:"Ecuația lui Antoine pentru apă dă 81,3 °C la 50 kPa."},
+ {q:"Măsoară în aplicație: la aceeași presiune (oriunde între 30 și 90 kPa), cu câte grade fierbe apa mai sus decât etanolul?",a:20,u:"°C",abs:1.8,e:"Diferența crește de la aproximativ 19 °C la 30 kPa la 21 °C la 90 kPa."},
+ {make(){const t1=qr(50,70),t2=t1+qr(15,25),L=qr(35,44)*1000,p1=qr(15,40),T1=t1+273.15,T2=t2+273.15,p2=p1*Math.exp(-L/8.314*(1/T2-1/T1));return{q:`Calculează: un lichid fierbe la ${t1} °C sub ${p1} kPa și la ${t2} °C sub ${qf(p2,4)} kPa. Cât este căldura latentă molară de vaporizare (kJ/mol)?`,a:L/1000,u:"kJ/mol",tol:0.02,e:`L = R·ln(p₂/p₁)/(1/T₁ − 1/T₂) = ${qf(L/1000,3)} kJ/mol.`};}},
+ {make(){const pa=qr(985,1020)/10,dh=qr(100,650),r=13540,p=pa-r*9.806*dh/1e6;return{q:`Calculează: barometrul arată ${qf(pa)} kPa, iar diferența de nivel a mercurului (ρ = ${r} kg/m³) este de ${dh} mm, cu nivelul mai sus în ramura legată la aparat. Cât este presiunea din aparat (kPa)?`,a:p,u:"kPa",tol:0.01,e:`p = p_atm − ρgΔh = ${qf(p,4)} kPa.`};}}
+];

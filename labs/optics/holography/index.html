@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holography (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: you record a holographic grating from the interference of two laser beams, reconstruct it with a goniometer and a detector, and do real-time holographic interferometry on a cantilever bar. You determine the period of the recorded fringes, the angle of the object beam, the diffraction efficiency and the elastic modulus of the bar.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/holography/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/holography/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/holography/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/holography/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/holography/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Holography (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: you record a holographic grating from the interference of two laser beams, reconstruct it with a goniometer and a detector, and do real-time holographic interferometry on a cantilever bar. You determine the period of the recorded fringes, the angle of the object beam, the diffraction efficiency and the elastic modulus of the bar.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/holography/">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/holography/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f0 canvas{cursor:crosshair}#f1{aspect-ratio:16/6}@media(max-width:600px){#f0{aspect-ratio:4/3.4}#f1{aspect-ratio:4/2.6}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#optics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Holography</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A photograph keeps only the intensity of light; a hologram also keeps the <span class="hl hw">phase</span>, hidden in the interference fringes between the object wave and a reference wave. Lit again with the reference wave, the plate <span class="hl hc">rebuilds the object wave</span>, direction and all. And if the object moves a quarter of a micrometre in the meantime, <span class="hl hb">fringes</span> appear that measure its deformation.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="holography-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Experiment</label><select id="md"><option value="g" selected>holographic grating (two plane waves)</option><option value="i">real-time holographic interferometry</option></select></div><div id="gg"><div><label for="tr" id="ltr"></label><input id="tr" type="range" min="10" max="40" step="0.5" value="25"></div><div class="row"><div><label for="kk">Intensity ratio object : reference</label><select id="kk"><option value="1" selected>1 : 1</option><option value="4">1 : 4</option><option value="10">1 : 10</option></select></div></div><div><label for="te" id="lte"></label><input id="te" type="range" min="1" max="60" step="1" value="10"></div><div class="row"><button id="expo">Expose and develop</button><button id="newp">New plate</button></div><div><label for="ls">Reconstruction laser</label><select id="ls"><option value="r" selected>He–Ne, 632.8 nm</option><option value="g">green, 532 nm</option></select></div><div><label for="ti" id="lti"></label><input id="ti" type="range" min="-60" max="60" step="0.05" value="0"></div><div class="row"><button id="t1">◀ 0.05°</button><button id="t2">0.05° ▶</button></div><div><label for="be" id="lbe"></label><input id="be" type="range" min="-85" max="85" step="0.05" value="0"></div><div class="row"><button id="b1">◀ 0.05°</button><button id="b2">0.05° ▶</button></div></div><div id="gi"><div><label for="mm" id="lmm"></label><input id="mm" type="range" min="0" max="5" step="0.01" value="0"></div><div class="row"><button id="m1">◀ 0.01 g</button><button id="m2">0.01 g ▶</button></div><div><label for="vn">Fringe order at the free end, N</label><input id="vn" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>θ / m</th><th>β / N</th><th>I (%)</th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Calculate: the fringe period on the present plate, the angle of the object beam from the normal (absolute value) and the elastic modulus of the bar.</p><div class="row"><div><label for="r1">Λ (µm)</label><input id="r1" type="number" step="0.001"></div><div><label for="r2">θ<sub>O</sub> (°)</label><input id="r2" type="number" step="0.1"></div><div><label for="r3">E (GPa)</label><input id="r3" type="number" step="1"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>Holographic grating: the expanded beam of a He–Ne laser (632.8 nm) is split in two. The reference beam falls on the holographic plate at the adjustable angle θ<sub>R</sub>; the object beam, sent by a fixed mirror, falls on the other side of the normal at an unknown angle. You choose the intensity ratio and the exposure time, then the plate is developed and bleached (thin phase hologram).</p><p>For reconstruction the plate sits at the centre of a goniometer: it is lit with the red laser or a green one (532 nm) at the angle θ, and a detector on a rotating arm measures the intensity in the direction β as a percentage of the incident beam. Angles are read to 0.05°; a recorder traces I(β).</p><p>Real-time interferometry: the hologram of a metal bar clamped at one end (L = 80 mm, b = 10 mm, h = 3 mm) was recorded with the bar unloaded and put back in place after development. Looking at the bar through the hologram, the reconstructed wave interferes with the one coming from the real bar. Masses of up to 5 g are hung from the free end. The light falls on the bar and is observed almost at right angles to it.</p><p>What the app simulates: the fringe period given by two plane waves, the efficiencies of a thin phase grating, J<sub>m</sub>²(φ), with the modulation φ proportional to the exposure and to the fringe visibility, the grating equation at reconstruction, and the deflection of the cantilever. The object-beam angle and the elastic modulus of the bar differ from one student to another.</p></details>
+<details><summary>Theory</summary><p>Two coherent plane waves falling on the plate at the angles θ<sub>R</sub> and θ<sub>O</sub> give straight interference fringes of period Λ = λ/|sin θ<sub>R</sub> − sin θ<sub>O</sub>| and visibility V = 2·√K/(1 + K), where K is the intensity ratio. After development the plate is a diffraction grating: lit at the angle θ with wavelength λ′, it sends light into the directions sin β<sub>m</sub> = sin θ + m·λ′/Λ. If θ = θ<sub>R</sub> and λ′ = λ, the −1 order has sin β = sin θ<sub>O</sub>: the plate rebuilds exactly the object wave. This is holography in its simplest case.</p><p>For a thin phase hologram of modulation φ the efficiency of order m is J<sub>m</sub>²(φ), where J<sub>m</sub> is the Bessel function; order 1 reaches at most 33.9 %, for φ = 1.84 rad. Too long an exposure reduces the efficiency of order 1 and strengthens the higher orders.</p><p>In holographic interferometry the reconstructed wave (the object in its initial state) interferes with the wave from the deformed object. For normal illumination and observation a displacement w changes the optical path by 2w: bright fringes appear where w = N·λ/2. The deflection of a cantilever loaded at its end with the force F is w(x) = F·x²·(3L − x)/(6·E·I), with I = b·h³/12; at the end, w = 4·F·L³/(E·b·h³).</p></details>
+<details><summary>Procedure</summary><p>Grating: choose θ<sub>R</sub> = 25°, ratio 1 : 1 and a time of 10 s; expose. At reconstruction with the red laser and θ = 0°, find the ±1 orders with the detector and record the angles and intensities. Repeat with the green laser. Then set θ = θ<sub>R</sub> with the red laser and find the −1 order.</p><p>Efficiency: take new plates and expose them for 5, 10, 15, 20, 30 and 45 s, measuring the intensity of order 1 each time. Repeat for the ratio 1 : 10 at the best time.</p><p>Interferometry: slowly increase the mass from zero and count the maxima passing through the end of the bar; at 1, 2, 3, 4 and 5 g note the order N (integer plus the fraction deduced from the intensity: I = I₀·cos²(π·N)). Touch the image to read the fringe positions along the bar.</p></details>
+<details><summary>Data processing</summary><p>Calculate Λ from the angles of the ±1 orders for each laser and compare. Calculate the object-beam angle from Λ and θ<sub>R</sub> and compare it with the measured direction of the −1 order at θ = θ<sub>R</sub>. Plot the efficiency of order 1 against exposure time and find the maximum.</p><p>Plot N against mass; from the slope calculate the deflection per gram and then the elastic modulus E. From the fringe positions at 5 g check the shape w(x).</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The fringe period is below one micrometre: this is why holography needs plates resolving thousands of lines per millimetre and a vibration-free table. The two values of Λ, obtained with red and green, must agree: the grating is the same, only the diffraction angles change. The measured maximum efficiency must be close to 34 %; with the ratio 1 : 10 the visibility drops to 0.57 and a longer exposure is needed.</p><p>The elastic modulus identifies the material: about 70 GPa for aluminium, 100–120 GPa for brass and bronze, 200–210 GPa for steel. One fringe means 0.32 µm: holographic interferometry sees deformations tens of times smaller than a mechanical dial gauge, over the whole surface at once, which is why it is used in non-destructive testing and in the study of vibrations.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: holography", "tr": "Reference beam angle, θ_R", "te": "Exposure time", "ti": "Angle of incidence at reconstruction, θ", "be": "Detector arm angle, β", "mm": "Mass at the end of the bar", "ref": "reference", "obj": "object (unknown angle)", "unexp": "unexposed plate", "exp_": "hologram:", "det": "detector", "plate": "holographic plate", "bar": "image of the bar through the hologram (L = 80 mm, b = 10 mm, h = 3 mm)", "itip": "I at the end (%)", "noh": "Expose a plate first.", "need": "Enter the fringe order.", "badN": "The order is not correct: count the maxima passing through the end of the bar as the mass rises from zero and add the fraction deduced from the intensity.", "ok": "correct result ✓", "bad1": "At normal incidence the ±1 orders appear at sin β = ±λ/Λ; use the mean of the two angles.", "bad2": "Illuminate the plate at the angle θ_R with the red laser: the −1 order leaves along the direction of the object beam. Or: sin θ_O = sin θ_R − λ/Λ.", "bad3": "w = N·λ/2 at the end and E = 4·m·g·L³/(b·h³·w); use the slope of N(m).", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=n>15?(+v).toExponential(3):(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let k=Math.ceil(x0/sx-1e-9), i=0;i<32 && k<=x1/sx+1e-9;k++,i++){const s=k*sx;cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let k=Math.ceil(y0/sy-1e-9), i=0;i<32 && k<=y1/sy+1e-9;k++,i++){const s=k*sy;cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// (g) holographic grating: two plane waves recorded on a thin phase plate, reconstruction with goniometer detector; (i) real-time holographic interferometry of a cantilever
+const R=(a,b)=>a+(b-a)*Math.random(),LR=0.6328,LG=0.532,TO=-Math.round(R(8,25)*10)/10,EY=R(60,210),BL=80,BB=10,BH=3,II=BB*BH**3/12;
+const bes=(n,x)=>{let s=0;for(let k=0;k<80;k++){const t=(k+0.5)/80*Math.PI;s+=Math.cos(n*t-x*Math.sin(t));}return s/80;};
+let holo=null,rows=[],nz=0,cx_=40;
+const cfg=()=>({md:$('md').value,tr:+$('tr').value,K:+$('kk').value,te:+$('te').value,ls:$('ls').value,ti:+$('ti').value,be:+$('be').value,m:+$('mm').value});
+const lam=c=>c.ls==='r'?LR:LG;
+function ords(c){if(!holo)return[];const o=[];for(let m=-3;m<=3;m++){const s=Math.sin(rad(c.ti))+m*lam(c)/holo.L;if(Math.abs(s)<1)o.push({m,b:Math.asin(s)*180/Math.PI,e:bes(m,holo.phi)**2});}return o;}
+const det=(c,b,orders=ords(c))=>{let I=0;for(const o of orders)I+=100*o.e*Math.exp(-((((b===undefined?c.be:b)-o.b)/0.12)**2));return I;};
+const wdef=(x,m,E)=>m*9.81e-3*x*x*(3*BL-x)/(6*(E||EY)*1000*II),Nfr=(x,m)=>2*wdef(x,m)/(LR*1e-3),Ibar=(x,m)=>100*Math.cos(Math.PI*Nfr(x,m))**2;
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);
+  if(c.md==='g'){const x0=W/2,y0=H/2,L=Math.min(W*0.42,H*0.8);
+    const P=(a,len,side)=>[x0+side*len*Math.cos(rad(a)),y0-side*len*Math.sin(rad(a))];
+    cx.fillStyle=holo?'rgba(158,197,232,.5)':'rgba(255,209,102,.5)';cx.fillRect(x0-3,y0-H*0.3,6,H*0.6);cx.strokeStyle='rgba(255,255,255,.2)';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(x0-L,y0);cx.lineTo(x0+L,y0);cx.stroke();cx.setLineDash([]);
+    const beam=(a,len,side,col,lw)=>{const p=P(a,len,side);cx.strokeStyle=col;cx.lineWidth=lw;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(...p);cx.stroke();cx.lineWidth=1;return p;};
+    if(!holo){let p=beam(c.tr,L,-1,'rgba(255,60,50,.9)',3);lab(cx,`${T.ref} θ_R = ${dec(c.tr,1)}°`,p[0]+4,p[1]+(p[1]<y0?-6:14),'left','#ff8a80');p=beam(TO,L,-1,'rgba(255,60,50,.6)',3);lab(cx,T.obj,p[0]+4,p[1]+(p[1]<y0?-6:14),'left','#ff8a80');lab(cx,T.unexp,x0+10,y0-H*0.32,'left','#ffd166');}
+    else{const col=c.ls==='r'?'255,60,50':'90,255,110';const p=beam(c.ti,L,-1,`rgba(${col},.9)`,3);lab(cx,`θ = ${dec(c.ti,2)}°`,p[0]+4,p[1]+(p[1]<y0?-6:14),'left');for(const o of ords(c)){const q=P(o.b,L*0.9,1);cx.strokeStyle=`rgba(${col},${Math.min(1,0.08+o.e*2.5)})`;cx.lineWidth=3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(q[0],q[1]);cx.stroke();cx.lineWidth=1;cx.font=F11;cx.fillStyle='#c9ccd2';cx.textAlign='left';cx.fillText((o.m>0?'+':'')+o.m,q[0]+4,q[1]+4);}
+      const d=P(c.be,L*1.02,1);cx.fillStyle='#39424f';cx.fillRect(d[0]-7,d[1]-7,14,14);cx.strokeStyle='#8d99a8';cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(d[0],d[1]);cx.stroke();lab(cx,T.exp_+` ${holo.t} s · 1:${holo.K}`,x0+10,y0-H*0.32,'left','#9ec5e8');}
+    lab(cx,holo?`${T.det}: β = ${dec(c.be,2)}° · ${dec(Math.max(0,det(c)+0.02*nz),2)} %`:'',W-8,16,'right','#7dffa0');lab(cx,T.plate,x0,y0+H*0.36,'center');}
+  else{const xa=W*0.12,xb=W*0.92,y1=H*0.38,y2=H*0.62,X=x=>xa+(xb-xa)*x/BL;cx.fillStyle='#39424f';cx.fillRect(xa-W*0.06,y1-H*0.12,W*0.06,y2-y1+H*0.24);
+    for(let px=Math.floor(xa);px<xb;px++){const x=(px-xa)/(xb-xa)*BL,I=Ibar(x,c.m)/100;cx.fillStyle=`rgb(${Math.round(30+225*I)},${Math.round(8+50*I)},${Math.round(8+40*I)})`;cx.fillRect(px,y1,1.5,y2-y1);}
+    cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(X(cx_),y1-8);cx.lineTo(X(cx_),y2+8);cx.stroke();for(let x=0;x<=BL;x+=10){cx.strokeStyle='#c9ccd2';cx.beginPath();cx.moveTo(X(x),y2+12);cx.lineTo(X(x),y2+18);cx.stroke();cx.font=F11;cx.fillStyle='#c9ccd2';cx.textAlign='center';cx.fillText(x,X(x),y2+31);}
+    cx.fillStyle='#ffd166';cx.beginPath();cx.moveTo(X(BL),y1-4);cx.lineTo(X(BL)-5,y1-14);cx.lineTo(X(BL)+5,y1-14);cx.fill();lab(cx,`m = ${dec(c.m,2)} g`,X(BL),y1-20,'right','#ffd166');
+    lab(cx,T.bar,8,16,'left');lab(cx,`x = ${dec(cx_,1)} mm · I = ${dec(Math.max(0,Ibar(cx_,c.m)+0.3*nz),1)} %`,8,34,'left','#7dffa0');lab(cx,'x (mm)',xb,y2+46,'right');}}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,c=cfg();if(c.md==='g'){const orders=ords(c),top=Math.max(40,Math.ceil(Math.max(0,...orders.map(o=>100*o.e))/10)*10);const{X,Y}=axes(v,-85,85,0,top,'β (°)','I (%)');if(!holo)return;cx.strokeStyle=c.ls==='r'?'#ff5a4a':'#6dff7d';cx.lineWidth=1.3;cx.beginPath();for(let b=-85;b<=85;b+=0.05)b===-85?cx.moveTo(X(b),Y(det(c,b,orders))):cx.lineTo(X(b),Y(det(c,b,orders)));cx.stroke();cx.lineWidth=1;cx.strokeStyle='#fff';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(c.be),Y(0));cx.lineTo(X(c.be),Y(top));cx.stroke();cx.setLineDash([]);}
+  else{const{X,Y}=axes(v,0,5,0,100,'m (g)',T.itip);cx.strokeStyle='#7dffa0';cx.lineWidth=1.3;cx.beginPath();for(let m=0;m<=c.m;m+=0.005)m?cx.lineTo(X(m),Y(Ibar(BL,m))):cx.moveTo(X(m),Y(Ibar(BL,m)));cx.stroke();cx.lineWidth=1;}}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>r.md==='g'?`<tr><td>${i+1} ${r.ls==='r'?'633 nm':'532 nm'}<br>${dec(r.tr,1)}° · 1:${r.K} · ${r.exposure} s</td><td>${dec(r.ti,2)}</td><td>${dec(r.be,2)}</td><td>${dec(r.I,2)}</td></tr>`:`<tr><td>${i+1}</td><td>${dec(r.m,2)} g</td><td>N = ${dec(r.N,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');mail(rows.map((r,i)=>`${i+1}: ${JSON.stringify(r)}`).join('\n'));}
+$('rec').onclick=()=>{const c=cfg();$('msg').textContent='';if(c.md==='g'){if(!holo){$('msg').textContent=T.noh;return;}rows.push({md:'g',tr:holo.tr,K:holo.K,exposure:holo.t,ls:c.ls,ti:c.ti,be:c.be,I:Math.max(0,Math.round((det(c)+0.02*nz)*100)/100)});}else{const n=num('vn');if(!isFinite(n)){$('msg').textContent=T.need;return;}const ok=near(n,Nfr(BL,c.m),0.08);rows.push({md:'i',m:c.m,N:n,ok});if(!ok)$('msg').textContent=T.badN;}tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('expo').onclick=()=>{const c=cfg(),V=2*Math.sqrt(c.K)/(1+c.K);holo={L:LR/Math.abs(Math.sin(rad(c.tr))-Math.sin(rad(TO))),phi:0.12*c.te*V,t:c.te,K:c.K,tr:c.tr};info();};
+$('newp').onclick=()=>{holo=null;info();};
+$('chk').onclick=()=>{const o=[],l=num('r1'),a=num('r2'),e=num('r3');
+  if(isFinite(l)){if(!holo)o.push(T.noh);else{const ok=near(l,holo.L,0.01*holo.L);o.push(`<span ${okc(ok)}>Λ: ${ok?T.ok:T.bad1}</span>`);}}
+  if(isFinite(a)){const ok=near(Math.abs(a),Math.abs(TO),0.5);o.push(`<span ${okc(ok)}>θ<sub>O</sub>: ${ok?T.ok:T.bad2}</span>`);}
+  if(isFinite(e)){const ok=near(e,EY,0.05*EY);o.push(`<span ${okc(ok)}>E: ${ok?T.ok:T.bad3}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('gg').style.display=c.md==='g'?'':'none';$('gi').style.display=c.md==='i'?'':'none';$('ltr').innerHTML=`${T.tr}: <b>${dec(c.tr,1)}°</b>`;$('lte').innerHTML=`${T.te}: <b>${c.te} s</b>`;$('lti').innerHTML=`${T.ti}: <b>${dec(c.ti,2)}°</b>`;$('lbe').innerHTML=`${T.be}: <b>${dec(c.be,2)}°</b>`;$('lmm').innerHTML=`${T.mm}: <b>${dec(c.m,2)} g</b>`;chart();}
+['md','tr','kk','te','ls','ti','be','mm'].forEach(i=>$(i).addEventListener('input',info));
+const nud=(b,i,d,a,z)=>{$(b).onclick=()=>{$(i).value=Math.round(Math.max(a,Math.min(z,+$(i).value+d))*100)/100;info();};};
+nud('t1','ti',-0.05,-60,60);nud('t2','ti',0.05,-60,60);nud('b1','be',-0.05,-85,85);nud('b2','be',0.05,-85,85);nud('m1','mm',-0.01,0,5);nud('m2','mm',0.01,0,5);
+$('c0').onclick=e=>{if(cfg().md!=='i')return;const r=$('c0').getBoundingClientRect(),f=((e.clientX-r.left)/r.width-0.12)/0.8;cx_=Math.round(Math.max(0,Math.min(BL,f*BL))*10)/10;};
+let fr=0;function loop(){fr++;if(fr%20===0)nz=gauss();setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();chart();};
+window._demo=()=>{$('md').value='g';$('tr').value='25';$('te').value='15';$('kk').value='1';$('expo').onclick();$('ti').value='25';const c=cfg();$('be').value=Math.round(ords(c).find(o=>o.m===-1).b*20)/20;info();};
+window._t={TO,EY,bes,cfg,ords,det,Nfr,wdef,holo:()=>holo,expo:()=>$('expo').onclick(),II};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <time id="upd" datetime="2026-12-19">19 December 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://adrianradu2026.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+</script>
+</body></html>

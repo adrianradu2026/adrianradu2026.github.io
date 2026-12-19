@@ -6,7 +6,7 @@ const QUIZ=[
   e:"The motion is periodic, with a closed path, only when ν<sub>y</sub>/ν<sub>x</sub> is a ratio of integers."},
  {q:"Predict, then check (Theory mode): ν<sub>y</sub> : ν<sub>x</sub> = 2 : 1. The figure touches the top side of its rectangle…",o:["twice, and the right side once", "once, and the right side twice", "twice, and the right side twice"],a:0,
   e:"During a common period y completes 2 oscillations and x one: ν<sub>y</sub>/ν<sub>x</sub> = n<sub>x</sub>/n<sub>y</sub> = 2/1."},
- {q:"Predict, then check (Lab mode): the closer the frequency ratio comes to the exact value, the figure…",o:["rotates more and more slowly", "rotates faster and faster", "shrinks toward the center"],a:0,
+ {q:"Predict, then check (Lab mode): the closer the frequency ratio comes to the exact value, the figure…",o:["rotates more and more slowly", "rotates faster and faster", "shrinks towards the centre"],a:0,
   e:"A small mismatch acts as a slowly changing phase difference; a full cycle takes 1/|n<sub>y</sub>ν<sub>y</sub> − n<sub>x</sub>ν<sub>x</sub>|."},
  {q:`Measure in the app: Theory mode, ν<sub>y</sub> : ν<sub>x</sub> = 3 : 2, φ = 90°. How many times does the figure touch the top side of its rectangle?`,a:3,u:"",abs:0.01,e:`n<sub>x</sub> = 3: y completes three oscillations during the common period (and the figure touches the right side twice).`},
  {q:`Measure in the app: Lab mode. With ν<sub>x</sub> near 500 Hz, tune ν<sub>y</sub> until the figure with two touches on the top side and one on the right side stands still, then measure both frequencies with the counter. What is ν<sub>y</sub>/ν<sub>x</sub>?`,a:2,u:"",tol:0.004,e:`ν<sub>y</sub>/ν<sub>x</sub> = n<sub>x</sub>/n<sub>y</sub> = 2 (accepted within 0.4%; use the 10 s gate time).`},

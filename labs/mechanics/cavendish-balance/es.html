@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La balanza de Cavendish (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un péndulo de torsión con dos bolas pequeñas de plomo, dos bolas grandes que pueden girarse de un lado a otro y un haz láser reflejado por el espejo del péndulo sobre una escala lejana. Sigues las lentas oscilaciones del punto luminoso en un registrador, hallas el período y las posiciones de equilibrio y determinas la constante de gravitación G.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/cavendish-balance/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/cavendish-balance/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/cavendish-balance/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/cavendish-balance/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/cavendish-balance/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La balanza de Cavendish (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un péndulo de torsión con dos bolas pequeñas de plomo, dos bolas grandes que pueden girarse de un lado a otro y un haz láser reflejado por el espejo del péndulo sobre una escala lejana. Sigues las lentas oscilaciones del punto luminoso en un registrador, hallas el período y las posiciones de equilibrio y determinas la constante de gravitación G.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/cavendish-balance/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/cavendish-balance/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/7}#f1 canvas{touch-action:none;cursor:crosshair}@media(max-width:600px){#f0{aspect-ratio:4/3.6}#f1{aspect-ratio:4/3}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#mechanics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La balanza de Cavendish</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Dos bolas de plomo se atraen con una fuerza <span class="hl hw">decenas de miles de millones de veces</span> menor que su peso, y aun así se puede medir. Un hilo de torsión muy fino convierte esa fuerza en un giro minúsculo, que un <span class="hl hc">punto de luz</span> amplía sobre una escala situada a unos metros. De ahí se obtiene <span class="hl hb">G</span>.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="cavendish-balance-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<p id="lpos" style="margin:0"></p><div class="row"><button id="p1">Bolas grandes en la posición I</button><button id="p0">Neutra</button><button id="p2">Posición II</button></div><div class="row"><div><label for="sp">Paso del tiempo</label><select id="sp"><option value="1">tiempo real</option><option value="30" selected>×30</option><option value="120">×120</option><option value="480">×480</option></select></div><div><label for="win">Registrador</label><select id="win"><option value="h" selected>última hora</option><option value="all">todo</option></select></div></div><p class="er">Mueve el cursor (o el dedo) sobre el registro para leer el tiempo y la posición del punto luminoso. Anota los puntos de retorno del punto para cada posición de las bolas grandes.</p><div class="row"><div><label for="vt">t (s)</label><input id="vt" type="number" step="1"></div><div><label for="vs">S (mm)</label><input id="vs" type="number" step="0.1"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>pos.</th><th>t (s)</th><th>S (mm)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula: el período de las oscilaciones, la distancia ΔS entre las posiciones de equilibrio del punto luminoso en las dos posiciones de las bolas grandes y la constante G.</p><div class="row"><div><label for="rt">T (s)</label><input id="rt" type="number" step="1"></div><div><label for="rd">ΔS (mm)</label><input id="rd" type="number" step="0.1"></div><div><label for="rg">G (10⁻¹¹ N·m²/kg²)</label><input id="rg" type="number" step="0.01"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>En una caja metálica estrecha, protegida de las corrientes de aire, cuelga de un hilo fino de wolframio una barra ligera con dos bolas pequeñas de plomo (m = 15 g, radio 6,8 mm), situadas a d = 50,0 mm del hilo. La barra lleva pegado un pequeño espejo. Fuera de la caja, en un soporte que gira alrededor del mismo eje, hay dos bolas grandes de plomo de masa M (indicada en la figura). El soporte tiene dos posiciones extremas, I y II, en las que el centro de cada bola grande queda a b = 46,5 mm del centro de la bola pequeña vecina, a uno u otro lado de la barra, y una posición neutra.</p><p>Un haz láser incide en el espejo y se refleja sobre una escala milimétrica situada a la distancia L del espejo. Cuando la barra gira un ángulo θ, el rayo reflejado gira 2θ y el punto luminoso se desplaza 2Lθ. Un registrador sigue la posición del punto; en su gráfica puedes leer con un cursor el tiempo y la posición. Como el período del péndulo es de casi diez minutos, el tiempo se puede acelerar.</p><p>Qué simula la aplicación: la oscilación amortiguada del péndulo de torsión en torno a un equilibrio que depende de la posición de las bolas grandes, la atracción de la bola grande más lejana (la corrección β), una deriva lenta del cero y el ruido de lectura. La masa de las bolas grandes, la distancia a la escala, el período, el amortiguamiento y la deriva varían de un estudiante a otro.</p></details>
+<details><summary>Teoría</summary><p>Cada bola grande atrae a la bola pequeña vecina con la fuerza F = G·m·M/b², perpendicular a la barra. Las dos fuerzas forman un par de momento 2F·d, equilibrado por el momento elástico del hilo, κ·θ. Al pasar las bolas grandes de la posición I a la II, el par cambia de sentido y el equilibrio se desplaza 2θ₀ = 4G·m·M·d/(b²·κ); el punto luminoso se desplaza ΔS = 2L·2θ₀.</p><p>No hace falta conocer de antemano la constante de torsión κ: se obtiene del período de las oscilaciones, T = 2π·√(I/κ), con el momento de inercia I = 2m·(d² + 2r²/5). Al sustituir, la masa de las bolas pequeñas se simplifica: G = π²·ΔS·b²·(d² + 2r²/5)/(T²·M·L·d).</p><p>Sin embargo, cada bola grande atrae también a la bola pequeña lejana, con un momento de sentido contrario. La relación entre los dos momentos es β = b³/(b² + 4d²)^(3/2), aquí alrededor de 0,075, y la fórmula corregida se obtiene dividiendo por (1 − β). Como las oscilaciones se amortiguan lentamente, no se espera al equilibrio: se calcula a partir de tres puntos de retorno sucesivos, S_e = (S₁ + 2S₂ + S₃)/4.</p></details>
+<details><summary>Procedimiento</summary><p>Con las bolas grandes en la posición neutra, observa el punto luminoso unos minutos. Pasa las bolas a la posición I y acelera el tiempo. Anota el tiempo y la posición del punto en al menos cinco puntos de retorno sucesivos. Pasa luego, sin sacudidas, a la posición II y anota de nuevo al menos cinco puntos de retorno.</p><p>Si quieres comprobar la deriva, vuelve a la posición I y anota otros tres puntos de retorno: el equilibrio obtenido ahora puede diferir un poco del inicial.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Período: el intervalo entre dos puntos de retorno sucesivos es T/2; promedia todos los intervalos. Equilibrio para cada posición: aplica la fórmula de los tres puntos a cada terna sucesiva y promedia. ΔS es la diferencia entre los dos equilibrios.</p><p>Calcula G con la fórmula corregida, con todas las magnitudes en unidades del SI. Estima la incertidumbre: las contribuciones principales proceden de b (entra al cuadrado, y 0,5 mm supone un 2 %), de ΔS y de T (al cuadrado). El decremento logarítmico de las amplitudes te indica cuánto difiere el período medido del no amortiguado.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>El valor recomendado es G = 6,674·10⁻¹¹ N·m²/kg². Una desviación de unos pocos por ciento es un buen resultado para este método. Sin la corrección β el resultado saldría un 7,5 % demasiado pequeño. La fuerza medida es del orden de 7·10⁻¹⁰ N, el peso de una mota de polvo.</p><p>G es la constante fundamental conocida con peor precisión (unas 2·10⁻⁵), precisamente porque la gravedad es tan débil y no se puede apantallar. Conocida G, la masa de la Tierra se obtiene de la aceleración de la gravedad y del radio terrestre: por eso se dijo que el experimento «pesó la Tierra». Las balanzas de torsión modernas ponen a prueba la ley en 1/r² a distancias submilimétricas y la igualdad entre masa inercial y masa gravitatoria.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: balanza de Cavendish", "top": "vista superior", "las": "láser", "scl": "escala a la distancia L", "clk": "Reloj", "spot": "posición del punto (mm)", "pos": "Posición de las bolas grandes", "curh": "mueve el cursor sobre el registro", "gh": "Puntos anotados: rosa – posición I, azul – posición II.", "need": "Escribe el tiempo y la posición.", "badr": "Los valores escritos no corresponden al registro.", "ok": "resultado correcto ✓", "badt": "El período es el doble del intervalo entre dos puntos de retorno sucesivos; promedia varios.", "badd": "Equilibrio a partir de tres puntos de retorno sucesivos: (S₁ + 2S₂ + S₃)/4; ΔS es la diferencia entre los equilibrios de las dos posiciones.", "badg": "G = π²·ΔS·b²·(d² + 0,4·r²)/[T²·M·L·d·(1 − β)], con β = b³/(b² + 4d²)^(3/2) ≈ 0,075; todas las magnitudes en el SI.", "needr": "Escribe al menos un resultado."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Cavendish torsion balance: θ'' + 2γθ' + ω0²(θ − s·θe) = 0, light spot S = S0 + 2Lθ on a scale at distance L; chart recorder with a cursor
+const GN=6.6743e-11,MB=Math.round((1.45+0.1*Math.random())*1000)/1000,DA=0.05,BB=0.0465,RS=0.0068,LS=Math.round((4.8+0.8*Math.random())*100)/100,T0=480+120*Math.random(),W0=TAU/T0,GAM=Math.log(1/(0.62+0.1*Math.random()))/T0;
+const BET=Math.pow(BB,3)/Math.pow(BB*BB+4*DA*DA,1.5),THE=GN*MB*DA*(1-BET)/(BB*BB*(DA*DA+0.4*RS*RS)*W0*W0),S00=-60+120*Math.random(),DR=(Math.random()<0.5?-1:1)*(0.3+0.5*Math.random())/3600;   // mm/s
+let th=THE*0.25*gauss(),om=0,ts=0,pos=0,tr=[],rows=[],cur=null,last=performance.now(),acc=0,nxt=0;
+const cfg=()=>({sp:+$('sp').value});
+const spot=()=>S00+DR*ts+2*LS*th*1000;
+function adv(dt){let r=dt;while(r>1e-9){const h=Math.min(0.5,r);om+=(-2*GAM*om-W0*W0*(th-pos*THE))*h;th+=om*h;ts+=h;r-=h;if(ts>=nxt){tr.push([ts,spot()+0.15*gauss()]);nxt+=2;if(tr.length>20000)tr.splice(0,2000);}}}
+const clk=s=>{const m=Math.floor(s/60);return m+':'+String(Math.floor(s-60*m)).padStart(2,'0');};
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const sh=H-56,mx=W*0.3,my=sh*0.56,k=Math.min(W*0.0042,sh*0.0052)*1000;   // px per m
+  cx.fillStyle='#39424f';cx.fillRect(mx-DA*k*1.5,my-18,DA*k*3,36);cx.fillStyle='#1c0a16';cx.fillRect(mx-DA*k*1.4,my-14,DA*k*2.8,28);
+  const a=th*25;cx.save();cx.translate(mx,my);cx.rotate(-a);cx.strokeStyle='#c9ccd2';cx.lineWidth=2;cx.beginPath();cx.moveTo(-DA*k,0);cx.lineTo(DA*k,0);cx.stroke();cx.fillStyle='#9aa0ab';for(const s of[-1,1]){cx.beginPath();cx.arc(s*DA*k,0,Math.max(4,RS*k),0,TAU);cx.fill();}cx.fillStyle='#e8f0ff';cx.fillRect(-4,-2,8,4);cx.restore();cx.lineWidth=1;
+  const RM=0.032*k;for(const s of[-1,1]){const bx=mx+s*DA*k,by=my+(pos===0?s*BB*k*2.2:pos*s*BB*k);cx.fillStyle='#6f7684';cx.beginPath();cx.arc(pos===0?mx+s*(DA+0.02)*k*1.9:bx,pos===0?my:by,RM,0,TAU);cx.fill();cx.strokeStyle='#c9ccd2';cx.stroke();}
+  lab(cx,T.top,mx,18,'center');lab(cx,`M = ${dec(MB,3)} kg · m = 15 g · r = 6,8 mm`.replace(',',T.dec),W-10,sh-22,'right');lab(cx,`d = 50,0 mm · b = 46,5 mm · L = ${dec(LS,2)} m`.replace(/,/g,T.dec),W-10,sh-6,'right');
+  // laser path (schematic) and scale
+  const sx=W*0.62,sw=W*0.34,sy=sh*0.2;cx.fillStyle='#e8dfe6';cx.fillRect(sx,sy,sw,10);const sp=spot(),px=sx+sw/2+sp/400*sw/2;cx.strokeStyle='rgba(255,60,60,.8)';cx.beginPath();cx.moveTo(sx+sw/2,sh*0.72);cx.lineTo(mx,my);cx.lineTo(Math.max(sx,Math.min(sx+sw,px)),sy+10);cx.stroke();cx.fillStyle='#ff3c3c';cx.beginPath();cx.arc(Math.max(sx,Math.min(sx+sw,px)),sy+5,4,0,TAU);cx.fill();cx.fillStyle='#39424f';cx.fillRect(sx+sw/2-10,sh*0.72,20,10);lab(cx,T.las,sx+sw/2-16,sh*0.72+9,'right');lab(cx,T.scl,sx+sw/2,sy-6,'center');
+  lab(cx,`${T.clk}: ${clk(ts)} (${dec(ts,0)} s)`,W-10,18,'right','#7dffa0');
+  strip(cx,W,H-44,44,sp,Math.max(5,W/70),1,10,T.spot);}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(1800,ts),t0=$('win').value==='all'?0:Math.max(0,t1-3600);let lo=1e9,hi=-1e9;for(const p of tr)if(p[0]>=t0){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);}if(lo>hi){lo=-50;hi=50;}const pad=Math.max(5,(hi-lo)*0.1),mm={l:52,r:14,t:26,b:30},{X,Y}=axes(v,t0,t1,lo-pad,hi+pad,'t (s)','S (mm)',mm);
+  cx.strokeStyle='#7dffa0';cx.lineWidth=1.3;cx.beginPath();let f=1;for(const p of tr){if(p[0]<t0)continue;f?cx.moveTo(X(p[0]),Y(p[1])):cx.lineTo(X(p[0]),Y(p[1]));f=0;}cx.stroke();cx.lineWidth=1;
+  if(cur!==null&&tr.length){const tc=t0+(cur-mm.l)/(v.W-mm.l-mm.r)*(t1-t0);let b=tr[0];for(const p of tr)if(Math.abs(p[0]-tc)<Math.abs(b[0]-tc))b=p;cx.strokeStyle='#ffd166';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(b[0]),mm.t);cx.lineTo(X(b[0]),v.H-mm.b);cx.moveTo(mm.l,Y(b[1]));cx.lineTo(v.W-mm.r,Y(b[1]));cx.stroke();cx.setLineDash([]);cx.font=F12;cx.fillStyle='#ffd166';cx.textAlign='left';cx.fillText(`t = ${dec(b[0],0)} s · S = ${dec(b[1],1)} mm`,mm.l,16);}
+  else lab(cx,T.curh,v.W-16,16,'right');}
+const cset=e=>{const b=$('c1').getBoundingClientRect();cur=e.clientX-b.left;chart();};$('c1').onpointerdown=$('c1').onpointermove=e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse'&&!e.buttons)return;cset(e);};
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.p>0?'I':r.p<0?'II':'0'}</td><td>${dec(r.t,0)}</td><td>${dec(r.S,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();mail(rows.map((r,i)=>`${i+1}: pos ${r.p} t=${r.t} s S=${r.S} mm ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok),xs=Q.map(r=>r.t),ys=Q.map(r=>r.S),{X,Y}=axes(v,Math.min(0,...xs),Math.max(600,...xs)*1.05,Math.min(-20,...ys)-10,Math.max(20,...ys)+10,'t (s)','S (mm)');dots(cx,X,Y,Q.filter(r=>r.p>0).map(r=>r.t),Q.filter(r=>r.p>0).map(r=>r.S),'#ff4fb0');dots(cx,X,Y,Q.filter(r=>r.p<0).map(r=>r.t),Q.filter(r=>r.p<0).map(r=>r.S),'#9ec5e8');dots(cx,X,Y,Q.filter(r=>r.p===0).map(r=>r.t),Q.filter(r=>r.p===0).map(r=>r.S),'#ffd166');$('fitr').innerHTML=T.gh;}
+for(const[id,p]of[['p1',1],['p0',0],['p2',-1]])$(id).onclick=()=>{pos=p;om+=2e-7*gauss();info();};
+$('rec').onclick=()=>{const t=num('vt'),S=num('vs');if(!isFinite(t)||!isFinite(S)){$('msg').textContent=T.need;return;}let b=null;for(const p of tr)if(!b||Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;const ok=!!b&&Math.abs(b[0]-t)<=3&&near(S,b[1],0.8);let pp=pos;rows.push({p:pp,t,S,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const o=[],t=num('rt'),d=num('rd'),g=num('rg');
+  if(isFinite(t)){const tt=TAU/Math.sqrt(W0*W0-GAM*GAM),ok=near(t,tt,0.015*tt);o.push(`<span ${okc(ok)}>T: ${ok?T.ok:T.badt}</span>`);}
+  if(isFinite(d)){const tt=4*LS*THE*1000,ok=near(Math.abs(d),tt,0.04*tt);o.push(`<span ${okc(ok)}>ΔS: ${ok?T.ok:T.badd}</span>`);}
+  if(isFinite(g)){const ok=near(g,6.674,0.4);o.push(`<span ${okc(ok)}>G: ${ok?T.ok:T.badg}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){$('lpos').innerHTML=`${T.pos}: <b>${pos>0?'I':pos<0?'II':'0'}</b>`;}
+$('win').onchange=chart;
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;adv(dt*cfg().sp);acc+=dt;setup();if(acc>0.25){acc=0;chart();}requestAnimationFrame(loop);}
+window.redraw=()=>{setup();chart();gplot();};
+window._demo=()=>{pos=1;adv(2400);pos=-1;adv(2100);info();cur=null;chart();};
+window._t={GN,MB,LS,T0,W0,GAM,THE,BET,S00,DR,step:adv,spot,set:p=>{pos=p;},tr:()=>tr,get:()=>({th,ts,pos})};
+info();adv(60);requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

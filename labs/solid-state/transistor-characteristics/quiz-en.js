@@ -1,0 +1,11 @@
+// Quiz questions for transistor characteristics (English).
+const QUIZ=[
+ {q:"How are the junctions of an npn transistor biased in the active region?",o:["base–emitter forward, base–collector reverse","both forward","both reverse"],a:0,e:"Both forward means saturation, both reverse means cut-off."},
+ {q:"Why is the collector signal in antiphase with the base signal?",o:["when the current rises, the drop across R<sub>C</sub> rises and U<sub>CE</sub> falls","the transistor reverses the current","the capacitor shifts the phase by 180°"],a:0,e:"U<sub>CE</sub> = U<sub>CC</sub> − R<sub>C</sub>·I<sub>C</sub>."},
+ {q:"Predict, then check: in the active region, if you double I<sub>B</sub> the current I<sub>C</sub>…",o:["roughly doubles","stays the same","grows four times"],a:0,e:"I<sub>C</sub> = β·I<sub>B</sub>."},
+ {q:"Predict, then check: with R<sub>C</sub> = 2.2 kΩ and U<sub>CC</sub> = 12 V, as I<sub>B</sub> keeps increasing the voltage U<sub>CE</sub>…",o:["falls to about 0.1–0.2 V and stays there","falls to exactly zero","rises towards 12 V"],a:0,e:"The transistor saturates: I<sub>C</sub> is limited to nearly U<sub>CC</sub>/R<sub>C</sub>."},
+ {make(){const ic=qr(10,60)/10,rc=[470,1000,2200][qr(0,2)],A=rc*ic/25.85;return{q:`Calculate: the magnitude of the voltage gain for I<sub>C</sub> = ${qf(ic,2)} mA and R<sub>C</sub> = ${rc} Ω (U<sub>T</sub> = 25.85 mV).`,a:A,u:"",tol:0.02,e:`|A| = R<sub>C</sub>·I<sub>C</sub>/U<sub>T</sub> = ${qf(A,3)}.`};}},
+ {make(){const i1=qr(30,60)/10,va=qr(50,120),i2=i1*(1+12/va)/(1+2/va);return{q:`Calculate: the Early voltage, if I<sub>C</sub> = ${qf(i1,4)} mA at U<sub>CE</sub> = 2 V and ${qf(i2,4)} mA at 12 V (in V).`,a:va,u:"V",tol:0.04,e:`U<sub>A</sub> = I<sub>C1</sub>·(U<sub>2</sub> − U<sub>1</sub>)/(I<sub>C2</sub> − I<sub>C1</sub>) − U<sub>1</sub> = ${qf(va,3)} V.`};}},
+ {q:"Measure in the app: in the active region, at I<sub>C</sub> of a few milliamperes, U<sub>BE</sub> is about…",o:["620–720 mV","200 mV","1.5 V"],a:0,e:"It is the voltage of a forward-biased silicon junction."},
+ {q:"Measure in the app: with R<sub>C</sub> = 1 kΩ, U<sub>CC</sub> = 12 V and U<sub>CE</sub> ≈ 6 V, a signal of 5 mV amplitude gives at the output, peak to peak, about…",o:["2–2.5 V","0.05 V","11 V"],a:0,e:"The gain is R<sub>C</sub>·I<sub>C</sub>/U<sub>T</sub> ≈ 230, and 10 mV peak to peak give about 2.3 V."}
+];

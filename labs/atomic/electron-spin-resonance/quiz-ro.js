@@ -1,0 +1,11 @@
+// Întrebările quizului pentru rezonanța electronică de spin (română).
+const QUIZ=[
+ {q:"Ce condiție trebuie îndeplinită la rezonanță?",o:["h·f = g·μ_B·B","h·f = k_B·T","f = 50 Hz"],a:0,e:"Cuanta de radiofrecvență trebuie să fie egală cu distanța dintre cele două nivele de spin."},
+ {q:"De ce curenții de rezonanță diferă puțin când inversezi sensul curentului prin bobine?",o:["câmpul ambiant are o componentă pe axa bobinelor","factorul g depinde de sensul câmpului","oscilatorul își schimbă frecvența"],a:0,e:"Componenta axială a câmpului ambiant se adună într-un sens și se scade în celălalt."},
+ {q:"Prezice, apoi verifică: dacă dublezi frecvența oscilatorului, curentul de rezonanță…",o:["se dublează (aproximativ)","se înjumătățește","rămâne același"],a:0,e:"B la rezonanță este proporțional cu f, iar B este proporțional cu I."},
+ {q:"Pentru proba de DPPH sub formă de pulbere, la 60 MHz, fixează amplitudinea modulației la 0,10 A și centrează rezonanța reglând curentul continuu. Cum se prezintă minimele de absorbție în modul cu bază de timp?",o:["apar la intervale egale","apar în perechi","dispar"],a:0,e:"La o frecvență de modulație de 50 Hz, câmpul trece prin valoarea de rezonanță de două ori pe perioadă, la intervale de 10 ms. La modulație nulă, câmpul rămâne constant și minimele periodice dispar."},
+ {q:"Măsoară în aplicație: cât este curentul de rezonanță la 60 MHz, pentru DPPH? (aproximativ, în A)",a:0.505,u:"A",tol:0.08,e:"B = f/(28,04 MHz/mT) ≈ 2,14 mT, iar bobinele dau circa 4,2 mT/A."},
+ {q:"Cu proba de DPPH la 60 MHz, centrează minimul și fixează amplitudinea modulației la 0,1 A. Câte minime de absorbție apar într-o perioadă (20 ms) în modul cu bază de timp?",a:2,u:"",abs:0,e:"Câmpul trece prin valoarea de rezonanță o dată la creștere și o dată la scădere."},
+ {make(){const B=qr(10,40)/10,f=28.043*B;return{q:`Calculează: frecvența de rezonanță a DPPH (g = 2,0036) într-un câmp de ${qf(B,1)} mT (în MHz).`,a:f,u:"MHz",tol:0.01,e:`f = g·μ_B·B/h = ${qf(f,2)} MHz.`};}},
+ {make(){const N=[250,320,400][qr(0,2)],R=qr(60,80),I=qr(3,12)/10,B=0.7155*4e-7*Math.PI*N*I/(R/1000)*1000;return{q:`Calculează: câmpul în centrul unei perechi Helmholtz cu N = ${N}, R = ${R} mm, la I = ${qf(I,1)} A (în mT).`,a:B,u:"mT",tol:0.01,e:`B = 0,7155·μ₀·N·I/R = ${qf(B,3)} mT.`};}}
+];

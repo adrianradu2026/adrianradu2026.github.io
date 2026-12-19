@@ -1,0 +1,11 @@
+// Întrebările quizului pentru echivalentul mecanic al caloriei (română).
+const QUIZ=[
+ {q:"De ce se pornește cu tamburul mai rece decât camera?",o:["ca schimbul de căldură cu camera să se compenseze","ca frecarea să fie mai mare","ca termometrul să fie mai precis"],a:0,e:"Căldura primită sub temperatura camerei compensează aproximativ căldura cedată deasupra ei."},
+ {q:"De ce forța de frecare este M·g − F′ și nu M·g?",o:["o parte din greutate este ținută de dinamometru","banda are masă","tamburul este în mișcare accelerată"],a:0,e:"Banda este în echilibru sub acțiunea greutății, a frecării și a forței din dinamometru."},
+ {q:"Prezice, apoi verifică: cu aceeași greutate și același număr de rotații, tamburul de aluminiu, față de cel de cupru, se încălzește…",o:["aproape la fel","de trei ori mai mult","de trei ori mai puțin"],a:0,e:"Masa lui este de circa trei ori mai mică, dar căldura specifică este de 2,3 ori mai mare: capacitățile calorice sunt apropiate."},
+ {q:"Prezice, apoi verifică: dacă oprești manivela cu tamburul mai cald decât camera, temperatura…",o:["scade încet spre cea a camerei","rămâne constantă","continuă să crească"],a:0,e:"Tamburul cedează căldură aerului, proporțional cu diferența de temperatură."},
+ {make(){const M=qr(2,5),d=qr(45,50),n=qr(100,300),F=M*9.81*0.96,W=F*Math.PI*d/1000*n;return{q:`Calculează: lucrul mecanic pentru M = ${M} kg, F′ = ${qf(M*9.81*0.04,3)} N, d = ${d} mm și n = ${n} rotații (în J).`,a:W,u:"J",tol:0.02,e:`W = (M·g − F′)·π·d·n = ${qf(W,4)} J.`};}},
+ {make(){const W=qr(1000,2000),m=qr(600,700),dt=qr(40,70)/10,c=(W/dt-4.19)/(m/1000);return{q:`Calculează: W = ${W} J ridică temperatura unui tambur de ${m} g cu ${qf(dt,2)} K (C₀ = 4,19 J/K). Căldura specifică (J/(kg·K))?`,a:c,u:"J/(kg·K)",tol:0.02,e:`c = (W/Δθ − C₀)/m = ${qf(c,3)} J/(kg·K).`};}},
+ {q:"Măsoară în aplicație: cu greutatea de 5 kg, dinamometrul arată în timpul rotirii…",o:["1–3 N","aproximativ 49 N","exact 0 N"],a:0,e:"Frecarea pe două spire și jumătate preia aproape toată greutatea."},
+ {q:"Măsoară în aplicație: cu tamburul de cupru și 5 kg, 100 de rotații ridică temperatura cu aproximativ…",o:["2,5–3,5 K","0,3 K","30 K"],a:0,e:"Circa 7 J pe rotație și 250 J/K capacitate calorică."}
+];

@@ -3,7 +3,7 @@ const TH=(l,N,k)=>Math.asin(k*l*1e-9*N*1e3)*180/Math.PI;   // l in nm, N lines/m
 const QUIZ=[
  {q:"Why is each line measured on both sides of the central maximum, θ = (φ<sub>R</sub> − φ<sub>L</sub>)/2?",o:["so that the result does not depend on the unknown zero position of the telescope", "so that the measured wavelength is doubled and easier to read", "because the lines on the right-hand side are always brighter"],a:0,
   e:"The circle reading has an arbitrary origin; the difference of the two symmetric readings is 2θ, whatever the zero."},
- {q:"With N slits, between two neighboring principal maxima there are…",o:["N − 2 weak secondary maxima", "N weak secondary maxima", "no secondary maxima at all"],a:0,
+ {q:"With N slits, between two neighbouring principal maxima there are…",o:["N − 2 weak secondary maxima", "N weak secondary maxima", "no secondary maxima at all"],a:0,
   e:"The intensity vanishes N − 1 times between two principal maxima, so N − 2 secondary maxima appear; the principal maxima narrow as 1/N."},
  {q:"Predict, then check: in the first order of the mercury spectrum, which line is deviated the most?",o:["the yellow line (≈ 578 nm)", "the violet line (404.7 nm)", "all are deviated equally"],a:0,
   e:"sin θ = kλ/d grows with λ: longer wavelengths are diffracted more, the opposite of a prism."},

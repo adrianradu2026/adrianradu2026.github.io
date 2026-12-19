@@ -51,8 +51,14 @@ summary{cursor:pointer;color:var(--sky);font-weight:600}
 details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 .meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/4}#f2,#f3{aspect-ratio:16/9}
-.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}</style></head><body>
-<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#optics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>La ley de Malus</h1>
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#optics">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La ley de Malus</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
 <p>Un <span class="hl hw">polarizador</span> deja pasar solo la componente del campo eléctrico paralela a su eje. Al girar un segundo polarizador, el <span class="hl hc">analizador</span>, la intensidad transmitida varía entre un máximo y casi cero, según la <span class="hl hb">ley de Malus</span>: I = I<sub>m</sub>cos²θ. Mides el ángulo y la fotocorriente y compruebas la dependencia.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="malus-law-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
@@ -65,6 +71,7 @@ details p{margin:6px 0 2px}
 <p class="er" id="dk"></p>
 <div><label for="an" id="anl">Giro del analizador</label><input id="an" type="range" min="0" max="359.9" step="0.1" value="0"></div>
 <div class="row"><button id="bm">◀◀</button><button id="fm">◀ fino</button><button id="fp">fino ▶</button><button id="bp">▶▶</button></div>
+<label><input id="dark" type="checkbox"> Cubrir el detector (corriente de oscuridad)</label>
 <div class="meter" id="iv"></div>
 <p class="er">Gira, lee el ángulo en el limbo (a 0,5°) y registra: la fotocorriente se anota junto con el ángulo. Cubre todo el círculo de 10 en 10°, con más densidad cerca de máximos y mínimos. Después introduce el ángulo θ₀ del máximo (con tres polarizadores: del mínimo, cuando el eje intermedio es paralelo a P).</p>
 <div class="row"><div><label for="ai">Ángulo leído θ (°)</label><input id="ai" type="number" step="0.5"></div><button id="rec" style="align-self:end">Registrar</button></div>
@@ -101,8 +108,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <details><summary>Montaje experimental</summary><p>En un banco óptico hay una fuente de luz (una lámpara incandescente, cuya luz no está polarizada, o un láser He-Ne), un polarizador fijo P, un analizador A montado en un limbo graduado en grados y un fotodetector conectado a un microamperímetro. En la variante con tres polarizadores, P y A están fijos, con los ejes perpendiculares, y entre ellos se gira un tercer polarizador.</p><p>Qué simula la aplicación: la intensidad transmitida para cualquier ángulo del elemento que gira, con una pequeña transmisión residual de los polarizadores (que no son ideales), una corriente de fondo del detector y ruido. La orientación del eje del polarizador en el limbo es aleatoria. La lectura del ángulo, la elección de los puntos y el tratamiento de datos los hace el estudiante.</p></details>
 <details><summary>Teoría</summary><p>La luz natural contiene ondas con todas las direcciones de oscilación del campo eléctrico, transversales a la dirección de propagación. Un polarizador transmite solo la componente paralela a su eje, así que la luz sale linealmente polarizada, con la mitad de la intensidad.</p><p>Si el eje del analizador forma el ángulo θ con la dirección de polarización, la amplitud transmitida es E₀cos θ, y la intensidad, proporcional al cuadrado de la amplitud, es I = I<sub>m</sub>cos²θ (ley de Malus). Para θ = 90° (polarizadores cruzados) la luz se extingue.</p><p>Un polarizador intermedio, con el eje a un ángulo φ de P, «devuelve» la luz entre dos polarizadores cruzados: I = I<sub>m</sub>cos²φ·cos²(90° − φ) = (I<sub>m</sub>/4)sen²2φ, máxima para φ = 45°. Para luz parcialmente polarizada, la intensidad varía entre I<sub>max</sub> e I<sub>min</sub> ≠ 0, y el grado de polarización es P = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub>).</p></details>
-<details><summary>Procedimiento</summary><p>Anota primero la corriente de fondo, con el analizador en extinción. Gira luego el analizador por todo el círculo de 10 en 10° (con más densidad cerca de los máximos y mínimos), lee el ángulo en el limbo y registra. En la gráfica busca el ángulo θ₀ del máximo (que corresponde al eje del polarizador) e introdúcelo; la aplicación representa I frente a cos²(θ − θ₀). Repite para el haz láser y para el experimento de los tres polarizadores.</p></details>
-<details><summary>Tratamiento de datos</summary><p>La gráfica I(θ) debe tener dos máximos y dos mínimos en el círculo, separados 180°. La gráfica de I frente a cos²(θ − θ₀) debe ser una recta: la pendiente es I<sub>m</sub>, la ordenada en el origen es el fondo más la transmisión residual, y el coeficiente de correlación muestra lo bien que se cumple la ley. Para el láser se calcula el grado de polarización, y para tres polarizadores se comprueba la dependencia sen²2φ.</p></details>
+<details><summary>Procedimiento</summary><p>Cubre el detector, anota la corriente de oscuridad y vuelve a descubrirlo. Gira luego el analizador por todo el círculo de 10 en 10° (con más densidad cerca de los máximos y mínimos), lee el ángulo en el limbo y registra. En la gráfica busca el ángulo θ₀ del máximo (que corresponde al eje del polarizador) e introdúcelo; la aplicación representa I frente a cos²(θ − θ₀). Repite para el haz láser y para el experimento de los tres polarizadores.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Al girar el analizador, los máximos sucesivos están separados 180°. Ajuste I = A + B cos²(θ − θ₀). A incluye la corriente de oscuridad y la contribución de la luz transmitida en el mínimo. Cubra el detector para medir por separado la corriente de oscuridad I<sub>b</sub>. Para el láser parcialmente polarizado, P = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>). Con tres polarizadores, gire el central. La intensidad sigue la ley sen²(2φ) y los máximos sucesivos están separados 90°.</p></details>
 <details><summary>Interpretación, validación y conclusiones</summary><p>La linealidad en cos²θ confirma que la luz es una onda transversal y que el detector mide una magnitud proporcional al cuadrado de la amplitud. Las pequeñas desviaciones proceden de los polarizadores no ideales y del fondo. La luz que atraviesa polarizadores cruzados al introducir un tercero muestra que el polarizador no solo «filtra», sino que proyecta el campo sobre su eje.</p><p>La ley de Malus está en la base de las gafas de sol polarizadas, los filtros fotográficos, las pantallas de cristal líquido y la medida de tensiones mecánicas por fotoelasticidad.</p></details>
 </div>
 </main>
@@ -110,7 +117,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 {
 const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Comentarios: ley de Malus", "laser": "láser", "lamp": "lámpara", "det": "fotodetector", "mid": "intermedio", "rot": "Giro del analizador", "rot3": "Giro del polarizador intermedio", "dial": "limbo del analizador", "dial3": "limbo del polarizador intermedio", "pdeg": "Grado de polarización del haz", "need": "Introduce el ángulo leído en el limbo.", "needt0": "Introduce el ángulo θ₀ para comprobar la linealidad.", "dk_m": "La luz natural de la lámpara atraviesa un polarizador P fijo; se gira el analizador A.", "dk_l": "El haz láser está parcialmente polarizado; se gira el analizador A directamente en el haz.", "dk_3": "P y A están fijos y cruzados (sin luz); entre ellos se gira un tercer polarizador.", "spread": "Todas las lecturas tienen prácticamente la misma abscisa: mide también en otros ángulos (por ejemplo a 90° de θ₀) para poder ajustar la recta."};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
-const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=n>15?(+v).toExponential(3):(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
 function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
@@ -123,8 +130,8 @@ function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;i
   const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
   cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
   const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
-  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
-  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  for(let k=Math.ceil(x0/sx-1e-9), i=0;i<32 && k<=x1/sx+1e-9;k++,i++){const s=k*sx;cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let k=Math.ceil(y0/sy-1e-9), i=0;i<32 && k<=y1/sy+1e-9;k++,i++){const s=k*sy;cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
   cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
 function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
   const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
@@ -133,7 +140,7 @@ function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURI
 const P0=Math.round(360*Math.random()),I0=180*(1+0.1*Math.random()),IB=1.5+2*Math.random(),EXT=0.004;    // polarizer axis on the analyzer dial (deg), peak photocurrent (µA), background (µA), polarizer leakage
 let th=0,hold=0,rows=[],last=performance.now(),tq=0,cur=0;
 const md=()=>$('md').value,rad=a=>a*Math.PI/180;
-function inten(){const t=rad(th),p=rad(P0);if(md()==='m')return IB+I0*((1-EXT)*Math.cos(t-p)**2+EXT/2);
+function inten(){if($('dark').checked)return IB;const t=rad(th),p=rad(P0);if(md()==='m')return IB+I0*((1-EXT)*Math.cos(t-p)**2+EXT/2);
   if(md()==='l'){const P=0.92;return IB+I0*(P*Math.cos(t-p)**2+(1-P)/2);}                 // laser beam, partially polarized
   return IB+I0*((1-EXT)*Math.cos(t-p)**2*Math.sin(t-p)**2+EXT/4)*1;}                      // middle polarizer between crossed polarizers
 function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,yc=H*0.5;cx.clearRect(0,0,W,H);const pol=(x,a,lab,col)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.ellipse(x,yc,W*0.025,H*0.34,0,0,TAU);cx.stroke();
@@ -153,13 +160,14 @@ function plots(){const v=CV.c2,w=CV.c3;if(!v||!w)return;const R=rows.filter(r=>r
   const f3=md()==='3',xs=R.map(r=>f3?Math.sin(2*rad(r.a-t0))**2:Math.cos(rad(r.a-t0))**2),ys=R.map(r=>r.I);const{X,Y}=axes(w,0,1,0,ym,f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)','I (µA)'),cx=w.x;cx.fillStyle='#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),3.5,0,TAU);cx.fill();});
   if(R.length>=3&&Math.max(...xs)-Math.min(...xs)<0.05){$('fitr').textContent=T.spread;return;}
   if(R.length>=3){const f=linfit(xs,ys);cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(X(0),Y(f.a));cx.lineTo(X(1),Y(f.a+f.b));cx.stroke();
-    $('fitr').innerHTML=`I = I<sub>b</sub> + I<sub>m</sub>·${f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)'}: I<sub>m</sub> = <b>${dec(f.b,1)}</b> µA, I<sub>b</sub> = <b>${dec(f.a,1)}</b> µA, r = ${dec(f.r,4)}`+(md()==='l'?`<br>${T.pdeg}: P ≈ (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>)`:'');}else $('fitr').textContent='';}
+    $('fitr').innerHTML=`I = A + B·${f3?'sin²2(θ−θ₀)':'cos²(θ−θ₀)'}: B = <b>${dec(f.b,1)}</b> µA, A = <b>${dec(f.a,1)}</b> µA, r = ${dec(f.r,4)}`+(md()==='l'?`<br>${T.pdeg}: P ≈ (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>b</sub>)`:'');}else $('fitr').textContent='';}
 function table(){$('tb').innerHTML=rows.filter(r=>r.m===md()).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.a,1)}</td><td>${dec(r.I,1)}</td><td style="color:${r.ok?'#8de0a6':'#ff8a8a'}">${r.ok?'✓':'✗ '+dec(r.ta,1)}</td></tr>`).join('');plots();
   mail(rows.map((r,i)=>`${i+1}: ${r.m}, theta = ${r.a}, I = ${r.I.toFixed(1)} uA`).join('\n'));}
 $('rec').onclick=()=>{const a=parseFloat(($('ai').value||'').replace(',','.'));if(!isFinite(a)){$('msg').textContent=T.need;return;}$('msg').textContent='';const ta=((th%360)+360)%360,da=Math.abs(((a-ta)%360+540)%360-180);
   rows.push({m:md(),a,I:cur,ta,ok:da<=0.6});table();};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.m!==md());table();};
-$('an').oninput=()=>{th=+$('an').value;cur=inten()*(1+0.003*gauss())+0.05*gauss();draw();};$('t0').oninput=plots;$('md').onchange=()=>{$('dk').textContent=T['dk_'+md()];$('anl').textContent=md()==='3'?T.rot3:T.rot;table();draw();};
+$('dark').onchange=()=>{cur=inten();$('rec').disabled=$('dark').checked;draw();};
+$('an').oninput=()=>{th=+$('an').value;cur=inten()*(1+0.003*gauss())+0.05*gauss();draw();};$('t0').oninput=plots;$('md').onchange=()=>{$('dk').textContent=T['dk_'+md()];$('anl').textContent=md()==='3'?T.rot3:T.rot;cur=inten();table();draw();};
 for(const[id,d]of[['bm',-1],['bp',1],['fm',-0.1],['fp',0.1]]){const b=$(id);b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}
 function draw(){scene();dial();$('iv').textContent=`I = ${dec(cur,1)} µA`;}
 window.redraw=()=>{draw();plots();};
@@ -171,8 +179,15 @@ document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='num
 fit();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Última actualización: <span id="upd"></span></div>
-<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <time id="upd" datetime="2026-12-19">19 de diciembre de 2026</time></div>
 <script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
-<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://adrianradu2026.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+</script>
 </body></html>

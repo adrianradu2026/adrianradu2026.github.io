@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faraday's Law of Induction (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a magnet falls through a tube with three coils and a storage oscilloscope records the induced voltages; from the area of the pulses you check that they depend only on the change of flux, not on speed, and find the magnetic moment; then a coil rotated in the field of Helmholtz coils gives an AC voltage proportional to the angular velocity, from which you determine the magnetic field.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/faraday-induction/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/faraday-induction/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/faraday-induction/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/faraday-induction/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/faraday-induction/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faraday's Law of Induction (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a magnet falls through a tube with three coils and a storage oscilloscope records the induced voltages; from the area of the pulses you check that they depend only on the change of flux, not on speed, and find the magnetic moment; then a coil rotated in the field of Helmholtz coils gives an AC voltage proportional to the angular velocity, from which you determine the magnetic field.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/faraday-induction/">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/faraday-induction/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/8}#f1 canvas{touch-action:none;cursor:ew-resize}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+@media(max-width:520px){#f0{aspect-ratio:4/3}}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#electromagnetism">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Faraday's Law of Induction</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>The voltage induced in a coil is the rate of change of the magnetic flux: a magnet that falls faster gives <span class="hl hw">taller but shorter pulses</span>, with the <span class="hl hc">same area</span>. A coil rotated in a uniform field turns the same law into an <span class="hl hb">AC generator</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="faraday-induction-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Experiment</label><select id="mo"><option value="d" selected>magnet falling through coils</option><option value="g">coil rotating in a field (generator)</option></select></div><div id="dw"><div class="row"><div><label for="hh">Release height</label><select id="hh"><option value="0.05">5 cm</option><option value="0.1" selected>10 cm</option><option value="0.2">20 cm</option><option value="0.4">40 cm</option></select></div><button id="drop">Drop the magnet</button></div><div class="row"><div><label for="zm">Oscilloscope window</label><select id="zm"><option value="a" selected>whole record</option><option value="0">coil 1</option><option value="1">coil 2</option><option value="2">coil 3</option></select></div><div><label for="vd">Sensitivity</label><select id="vd"><option value="0.05">50 mV/div</option><option value="0.1">0,1 V/div</option><option value="0.2" selected>0,2 V/div</option><option value="0.5">0,5 V/div</option></select></div></div></div><div id="gw"><div><label for="rp">Coil speed (rpm)</label><input id="rp" type="range" min="300" max="1800" step="60" value="900"></div><div><label for="ih">Helmholtz coil current (A)</label><input id="ih" type="range" min="0.5" max="2" step="0.25" value="1"></div><div class="row"><div><label for="tbg">Time base</label><select id="tbg"><option value="0.002">2 ms/div</option><option value="0.005">5 ms/div</option><option value="0.01" selected>10 ms/div</option><option value="0.02">20 ms/div</option></select></div><div><label for="vg">Sensitivity</label><select id="vg"><option value="0.002">2 mV/div</option><option value="0.005" selected>5 mV/div</option><option value="0.01">10 mV/div</option></select></div></div></div><div class="meter" id="r1"></div><div class="meter" id="r2"></div><div class="meter" id="r3"></div><p class="er" id="hi"></p><div id="dw2"><div><label for="cc">Coil measured</label><select id="cc"><option value="0" selected>coil 1</option><option value="1">coil 2</option><option value="2">coil 3</option></select></div></div><div class="row"><div><label for="va" id="lva"></label><input id="va" type="number" step="0.001"></div><div><label for="vu" id="lvu"></label><input id="vu" type="number" step="0.001"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th></th><th></th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c2"></canvas></div><p class="er">From the mean pulse area calculate the magnetic moment of the magnet; from the line ε₀(ω) at the current setting calculate the magnetic field.</p><div class="row"><div><label for="mm">m (A·m²)</label><input id="mm" type="number" step="0.001"></div><div><label for="bb">B (mT)</label><input id="bb" type="number" step="0.001"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(!Number.isInteger(v)||v<1||v>5)v=0;
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>Part one: a vertical plastic tube carries three identical coils (N = 200 turns, radius a = 1.5 cm), 20 cm apart, connected in series to a storage oscilloscope. A small neodymium magnet is dropped through the tube from a chosen height above the first coil; recording starts when the magnet enters the tube.</p><p>Part two: a flat 100-turn coil, 4 cm × 4 cm, is spun by a motor of adjustable speed in the uniform field between two Helmholtz coils (130 turns each, radius 15 cm) carrying an adjustable current. Its voltage appears on the same oscilloscope.</p><p>The oscilloscope has two vertical cursors: they give the time and voltage at the chosen points and the integral of the voltage between them, calculated numerically from the record.</p><p>What the app simulates: free fall with a little air drag, the flux of the magnet's dipole field through the turns, the sinusoidal voltage of the rotating coil, oscilloscope noise; the magnetic moment of the magnet is random, and the real field differs by a few per cent from the ideal formula. Placing the cursors and the calculations are done by the student.</p></details>
+<details><summary>Theory</summary><p>Faraday's law of induction: the electromotive force induced in a coil of N turns is ε = −N·dΦ/dt, where Φ is the magnetic flux through one turn. The minus sign (Lenz's law) shows that the induced current opposes the change that produced it.</p><p>Integrating over a time interval, ∫ε dt = −N·ΔΦ: the area of a pulse depends only on the total change of flux, not on how fast it happened. As the magnet approaches a coil the flux rises from almost zero to its maximum (magnet at the centre of the coil), then falls again: the voltage has two lobes of opposite sign and equal area, separated by a zero crossing exactly when the magnet is at the centre.</p><p>For a magnetic dipole of moment m on the axis of a loop of radius a, the maximum flux (dipole at the centre) is Φ<sub>max</sub> = μ₀m/(2a). The area of one lobe, N·Φ<sub>max</sub>, therefore gives the magnetic moment: m = 2a·Φ<sub>max</sub>/μ₀.</p><p>The height of the peaks grows with the speed of the magnet: ε = −N(dΦ/dz)·v. The magnet reaches a coil at distance h below the release point with v ≈ √(2gh).</p><p>Rotating coil: the flux through a loop of area A in the field B is Φ = BA cos ωt, so ε = NBAω sin ωt. The amplitude ε₀ = NBA·ω grows linearly with angular velocity, and the slope of the line ε₀(ω) is NBA. Between Helmholtz coils the field is B = (4/5)<sup>3/2</sup>μ₀N<sub>H</sub>I/R ≈ 0.7155·μ₀N<sub>H</sub>I/R.</p></details>
+<details><summary>Procedure</summary><p>Magnet: choose the height and drop the magnet. For each coil open its window, put one cursor where the first lobe starts (the voltage leaves zero) and the other at the zero crossing, read the area, then put a cursor on the peak for the peak voltage. Record for each coil and repeat from at least two heights.</p><p>Generator: choose the Helmholtz current and the speed. Measure the period with the cursors and the amplitude on a peak, enter f = 1/T and ε₀ and record. Repeat for at least four speeds, then at another current.</p></details>
+<details><summary>Data processing</summary><p>Compare the lobe areas for different coils and heights: they should be equal. From the mean area, converted to V·s, calculate Φ<sub>max</sub> = area/N and the magnetic moment m = 2aΦ<sub>max</sub>/μ₀.</p><p>The app plots the peak voltage against √(2gh), with h the fall distance to the coil: the points lie close to a line through the origin.</p><p>For the generator, the app plots ε₀ against ω = 2πf: from the slope (converted to V·s) you get B = slope/(N·A) and compare it with the Helmholtz-coil formula.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>Equal lobe areas at very different speeds are direct proof that the induced voltage is the derivative of the flux: speed changes only the shape of the pulse. Lobes of opposite sign show Lenz's law: on approach the induced current repels the magnet, on departure it attracts it.</p><p>The peaks at the lower coils lie slightly below the line √(2gh): air drag slows the magnet. In a copper tube, eddy currents would brake it much more strongly.</p><p>The generator shows the principle of every alternator: the voltage grows with speed, field and number of turns. The measured field differs by a few per cent from the ideal formula because of the finite size of the rotating coil and construction tolerances.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: electromagnetic induction", "coil": "coil", "dsc": "vertical plastic tube with three identical coils in series", "dr": "recording triggered as the magnet enters the tube", "hc": "Helmholtz coils", "rc": "rotating coil", "la": "Area of one lobe (mV·s)", "lu": "Peak voltage of the lobe (V)", "lf": "Frequency f (Hz)", "le": "Amplitude ε₀ (mV)", "slope": "slope", "h_d": "Drop the magnet. Choose the window of one coil, put the cursors at the start and the end of the first lobe (where the voltage crosses zero) and read the area ∫U dt; then put a cursor on the peak. Repeat from other heights.", "h_g": "Choose the speed and the current. Measure the period with the cursors (between two zero crossings in the same direction) and the amplitude (cursor on a peak). Enter f and ε₀ and record; repeat at other speeds.", "nodrop": "Drop the magnet first.", "need": "Enter the two values you read.", "bada": "The area does not match a whole lobe: put the cursors exactly at the start of the lobe and at the zero crossing.", "badu": "The peak voltage is not the peak of this coil’s lobe.", "bade": "The amplitude does not match the peak of the sine wave.", "badf": "The frequency does not match the measured period (f = 1/T).", "okcalc": "correct calculation ✓", "nod": "You have no correctly recorded pulses.", "nog": "You need at least two speeds at the current setting.", "badm": "m = 2a·(area/N)/μ₀, with the area in V·s, a = 1.5 cm, N = 200.", "badb": "B = slope/(N·A), with the slope in V·s, N = 100, A = 16 cm².", "helm": "the Helmholtz-coil formula gives", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){window.addEventListener('blur',()=>{hold=0;});for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){if(![f.a,f.b,x0,x1].every(Number.isFinite))return;cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const MU=4*Math.PI*1e-7,NC=200,AC=0.015,DS=0.20,MM=0.6+0.3*Math.random(),G0=9.81,N2=100,A2=0.04*0.04,RH=0.15,NH=130,BH=1+0.03*gauss();
+let tr=null,c1=0.2,c2=0.8,drag=0,rows=[],th=0,last=performance.now();
+const mo=()=>$('mo').value;
+const phi=z=>MU*MM*AC*AC/(2*Math.pow(AC*AC+z*z,1.5)),dphi=z=>-1.5*MU*MM*AC*AC*z/Math.pow(AC*AC+z*z,2.5);
+function drop(){const h0=+$('hh').value,dt=1e-4,P=[];let z=-h0,v=0,t=0;const k=0.08;while(t<0.75){const a=G0-k*v*v;v+=a*dt;z+=v*dt;t+=dt;let u=0;for(let c=0;c<3;c++){const zc=z-c*DS;u+=-NC*dphi(zc)*v;}P.push([t,-u]);}
+  tr={P,T:0.75,h0,lobe:NC*phi(0)};}
+function genU(t){const w=TAU*(+$('rp').value)/60,B=BH*0.7155*MU*NH*(+$('ih').value)/RH;return N2*B*A2*w*Math.sin(w*t);}
+function trace(){if(mo()==='d')return tr?tr.P:[];const P=[],tb=+$('tbg').value,T=tb*10;for(let i=0;i<=1000;i++){const t=i/1000*T;P.push([t,genU(t)+0.0002*gauss()]);}return P;}
+function win(){if(mo()==='g'){const tb=+$('tbg').value;return[0,tb*10];}if(!tr)return[0,0.75];const z=$('zm').value;if(z==='a')return[0,tr.T];const ta=tcross(+z);return[ta-0.03,ta+0.03];}
+function tcross(c){let z=-tr.h0,v=0,t=0;while(z<c*DS){v+=(G0-0.08*v*v)*1e-4;z+=v*1e-4;t+=1e-4;}return t;}
+function scope(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,P=trace(),[t0,t1]=win(),vd=+(mo()==='d'?$('vd').value:$('vg').value),z=4,X=t=>(t-t0)/(t1-t0)*W,Y=u=>(z-u/vd)*H/8;
+  cx.clearRect(0,0,W,H);cx.fillStyle='#06140c';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(120,200,150,.25)';for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*W/10,0);cx.lineTo(i*W/10,H);cx.stroke();}for(let j=0;j<=8;j++){cx.beginPath();cx.moveTo(0,j*H/8);cx.lineTo(W,j*H/8);cx.stroke();}
+  cx.strokeStyle='#7dffb0';cx.lineWidth=1.5;cx.beginPath();let first=true;for(const p of P){if(p[0]<t0||p[0]>t1)continue;const y=Y(p[1]+(mo()==='d'?0.002*gauss():0));first?cx.moveTo(X(p[0]),y):cx.lineTo(X(p[0]),y);first=false;}cx.stroke();cx.lineWidth=1;
+  for(const[c,col]of[[c1,'#ffd166'],[c2,'#9ec5e8']]){cx.strokeStyle=col;cx.beginPath();cx.moveTo(c*W,0);cx.lineTo(c*W,H);cx.stroke();}
+  const ta=t0+c1*(t1-t0),tb=t0+c2*(t1-t0),uu=t=>{let b=null;for(const p of P)if(p[0]>=t){b=p;break;}return b?b[1]:0;};let I=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(a[0]>=Math.min(ta,tb)&&b[0]<=Math.max(ta,tb))I+=(a[1]+b[1])/2*(b[0]-a[0]);}
+  lab(cx,`${fmtT((t1-t0)/10)}/div · ${fmtV(vd)}/div`,8,H-8,'left','#7dffb0');$('r1').textContent=`t₁ = ${fmtT(ta)}, U₁ = ${fmtV(uu(ta))}`;$('r2').textContent=`t₂ = ${fmtT(tb)}, U₂ = ${fmtV(uu(tb))}`;$('r3').textContent=`Δt = ${fmtT(tb-ta)} · ∫U dt = ${dec(I*1000*Math.sign(tb-ta),3)} mV·s`;}
+const fmtT=t=>Math.abs(t)<0.1?dec(t*1000,2)+' ms':dec(t,3)+' s',fmtV=u=>Math.abs(u)<1?dec(u*1000,1)+' mV':dec(u,3)+' V';
+const pos=e=>{const r=$('c1').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));};
+$('c1').onpointerdown=e=>{const p=pos(e);drag=Math.abs(p-c1)<Math.abs(p-c2)?1:2;$('c1').setPointerCapture(e.pointerId);$('c1').onpointermove(e);};$('c1').onpointermove=e=>{if(!drag)return;drag===1?c1=pos(e):c2=pos(e);scope();};$('c1').onpointerup=()=>{drag=0;};
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);
+  if(mo()==='d'){const tx=W*0.18,ty=H*0.05,th2=H*0.9,sc=th2/1.0,top=ty+0.12*sc;cx.strokeStyle='#d8c8d2';cx.strokeRect(tx-12,ty,24,th2);
+    for(let c=0;c<3;c++){const y=top+(+$('hh').value)*sc+c*DS*sc;cx.fillStyle='#d9875a';for(let k=0;k<6;k++)cx.fillRect(tx-20,y-8+k*3,40,2);lab(cx,`${T.coil} ${c+1}`,tx+28,y+4,'left');}
+    cx.fillStyle='#ff4fb0';cx.fillRect(tx-6,top-12,12,12);lab(cx,`h = ${dec(+$('hh').value*100,0)} cm`,tx+28,top,'left');
+    cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(tx+20,top-6);cx.lineTo(tx+20,top+(+$('hh').value)*sc);cx.stroke();cx.setLineDash([]);
+    const caption=(t,y)=>{if(W>=520){lab(cx,t,W*0.62,y);return;}cx.font=F11;cx.fillStyle='#f0cfe1';cx.textAlign='center';let line='';for(const word of t.split(' ')){const next=line?line+' '+word:word;if(line&&cx.measureText(next).width>W*0.50){cx.fillText(line,W*0.73,y);y+=12;line=word;}else line=next;}if(line)cx.fillText(line,W*0.73,y);};caption(T.dsc,H*(W<520?0.21:0.3));caption(`N = ${NC}, a = 1,5 cm, d = 20 cm`.replace('1,5','1'+T.dec+'5'),H*(W<520?0.43:0.4));caption(T.dr,H*(W<520?0.63:0.55));}
+  else{const cxx=W*0.4,cy=H*0.5,r=H*0.34;cx.strokeStyle='#d9875a';cx.lineWidth=6;cx.beginPath();cx.ellipse(cxx-r*0.5,cy,r*0.18,r,0,0,TAU);cx.stroke();cx.beginPath();cx.ellipse(cxx+r*0.5,cy,r*0.18,r,0,0,TAU);cx.stroke();cx.lineWidth=1;
+    const s=Math.cos(th),w=r*0.35;cx.strokeStyle='#9ec5e8';cx.lineWidth=3;cx.strokeRect(cxx-w*Math.abs(s),cy-w,2*w*Math.abs(s)+1,2*w);cx.lineWidth=1;cx.strokeStyle='#d8c8d2';cx.beginPath();cx.moveTo(cxx,cy-r*1.1);cx.lineTo(cxx,cy+r*1.1);cx.stroke();
+    lab(cx,`${T.hc}: N = ${NH}, R = 15 cm, I = ${dec(+$('ih').value,2)} A`,W*0.4,H*0.95);lab(cx,`${T.rc}: N = ${N2}`,W*0.79,H*0.3);lab(cx,'4 cm × 4 cm',W*0.79,H*0.3+14);lab(cx,`${$('rp').value} rpm`,W*0.8,H*0.42,'center','#7dffb0');}}
+function plot(){$('fitr').innerHTML='';}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m==='d'?`h = ${dec(r.h*100,0)} cm, ${T.coil} ${r.c+1}`:`I = ${dec(r.I,2)} A, ${r.rpm} rpm`}</td><td>${r.m==='d'?dec(r.a,3)+' mV·s':dec(r.u,2)+' mV'}</td><td>${r.m==='d'?dec(r.u,3)+' V':dec(r.f,2)+' Hz'}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>r.m==='d'?`${i+1}: h = ${r.h} m, coil ${r.c+1}, area = ${r.a} mV·s, Umax = ${r.u} V`:`${i+1}: I = ${r.I} A, ${r.rpm} rpm, e0 = ${r.u} mV, f = ${r.f} Hz`).join('\n'));}
+function gplot(){const v=CV.c2;if(!v)return;const cx=v.x;if(mo()==='d'){const P=rows.filter(r=>r.ok&&r.m==='d'),xs=P.map(r=>Math.sqrt(2*G0*(r.h+r.c*DS)));const{X,Y}=axes(v,0,Math.max(4,...xs)*1.1,0,Math.max(0.5,...P.map(r=>r.u))*1.15,'√(2gh) (m/s)','U_max (V)');dots(cx,X,Y,xs,P.map(r=>r.u));
+    if(P.length>=3){const f=origfit(xs,P.map(r=>r.u));fitline(cx,X,Y,f,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`U<sub>max</sub> = ${sig(f.b,3)} V·s/m · v`;}}
+  else{const P=rows.filter(r=>r.ok&&r.m==='g');const{X,Y}=axes(v,0,220,0,Math.max(30,...P.map(r=>r.u))*1.15,'ω (rad/s)','ε₀ (mV)');const txt=[];for(const I of [...new Set(P.map(r=>r.I))]){const Q=P.filter(r=>r.I===I),xs=Q.map(r=>TAU*r.f);dots(cx,X,Y,xs,Q.map(r=>r.u));if(Q.length>=2){const f=origfit(xs,Q.map(r=>r.u));fitline(cx,X,Y,f,0,220);txt.push(`I = ${dec(I,2)} A: ${T.slope} = ${sig(f.b,4)} mV·s`);}}$('fitr').innerHTML=txt.join('<br>');}}
+$('rec').onclick=()=>{const a=num('va'),u=num('vu');if(mo()==='d'){if(!tr){$('msg').textContent=T.nodrop;return;}const c=+$('cc').value;if(!isFinite(a)||!isFinite(u)){$('msg').textContent=T.need;return;}
+    const ta=tcross(c),Pk=tr.P.filter(p=>Math.abs(p[0]-ta)<0.02),um=Math.max(...Pk.map(p=>Math.abs(p[1]))),ok1=near(Math.abs(a),tr.lobe*1000,0.05*tr.lobe*1000),ok2=near(Math.abs(u),um,0.04*um);
+    $('msg').textContent=!ok1?T.bada:!ok2?T.badu:'';rows.push({m:'d',h:tr.h0,c,a:Math.abs(a),u:Math.abs(u),ok:ok1&&ok2});}
+  else{const w=TAU*(+$('rp').value)/60,e0=Math.abs(genU(Math.PI/2/w))*1000,f0=w/TAU;if(!isFinite(a)||!isFinite(u)){$('msg').textContent=T.need;return;}const ok1=near(u,e0,0.03*e0+0.2),ok2=near(a,f0,0.02*f0);
+    $('msg').textContent=!ok1?T.bade:!ok2?T.badf:'';rows.push({m:'g',I:+$('ih').value,rpm:+$('rp').value,u,f:a,ok:ok1&&ok2});}table();};
+$('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const out=[],m=num('mm'),b=num('bb');
+  if(isFinite(m)){const P=rows.filter(r=>r.ok&&r.m==='d');if(!P.length)out.push(T.nod);else{const A=P.reduce((s,r)=>s+r.a,0)/P.length/1000,s=2*AC*(A/NC)/MU,ok=near(m,s,0.03*s);out.push(`<span ${okc(ok)}>m: ${ok?T.okcalc:T.badm}</span>`);}}
+  if(isFinite(b)){const I=+$('ih').value,Q=rows.filter(r=>r.ok&&r.m==='g'&&r.I===I);if(Q.length<2)out.push(T.nog);else{const f=origfit(Q.map(r=>TAU*r.f),Q.map(r=>r.u)),s=f.b/1000/(N2*A2)*1000,th=0.7155*MU*NH*I/RH*1000,ok=near(b,s,0.03*s);out.push(`<span ${okc(ok)}>B: ${ok?T.okcalc+` (${T.helm}: ${dec(th,3)} mT)`:T.badb}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const d=mo()==='d';for(const i of ['dw','dw2'])$(i).style.display=d?'':'none';$('gw').style.display=d?'none':'';$('lva').innerHTML=d?T.la:T.lf;$('lvu').innerHTML=d?T.lu:T.le;$('hi').textContent=T['h_'+mo()];scene();scope();gplot();}
+['mo','zm','vd','vg','tbg','hh','ih','rp','cc'].forEach(i=>{$(i).onchange=()=>{if(i==='hh'||i==='mo')tr=null;info();};});
+$('drop').onclick=()=>{drop();$('zm').value='a';info();};
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(mo()==='g'){th+=TAU*(+$('rp').value)/60*dt*0.05;scene();scope();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();scope();gplot();};
+window._demo=()=>{$('hh').value='0.1';drop();c1=0.2;c2=0.4;$('zm').value='a';for(const[h,c]of[[0.05,0],[0.05,1],[0.05,2],[0.2,0],[0.2,1],[0.2,2]]){$('hh').value=h;drop();const ta=tcross(c),um=Math.max(...tr.P.filter(p=>Math.abs(p[0]-ta)<0.02).map(p=>Math.abs(p[1])));rows.push({m:'d',h,c,a:tr.lobe*1000,u:um,ok:true});}$('hh').value='0.1';drop();table();info();};
+window._t={MM,lobe:()=>tr&&tr.lobe,tcross};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

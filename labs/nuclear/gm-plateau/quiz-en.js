@@ -1,11 +1,11 @@
 // Quiz questions for the Geiger–Müller characteristic lab (English).
 const QUIZ=[
- {q:"On the plateau, the count rate hardly depends on the voltage because…",o:["every particle that ionizes the gas triggers a full discharge, large enough to be counted", "the source emits fewer particles when the voltage on the tube is raised", "the scaler is saturated and cannot count faster than a fixed rate"],a:0,
+ {q:"On the plateau, the count rate hardly depends on the voltage because…",o:["every particle that ionises the gas triggers a full discharge, large enough to be counted", "the source emits fewer particles when the voltage on the tube is raised", "the scaler is saturated and cannot count faster than a fixed rate"],a:0,
   e:"Above the knee all pulses exceed the threshold of the scaler; the small slope comes from spurious pulses."},
  {q:"Why must the voltage not be raised beyond the end of the plateau?",o:["a continuous discharge sets in, which quickly damages the tube", "the tube stops counting and must be replaced by a new one", "the source becomes more active and the count rate is falsified"],a:0,
-  e:"The quenching vapor can no longer stop the discharge; the operating voltage is chosen in the first part of the plateau."},
+  e:"The quenching vapour can no longer stop the discharge; the operating voltage is chosen in the first part of the plateau."},
  {q:"Predict, then check: the aged tube C, compared with the new tube A, has a plateau…",o:["shorter and with a steeper slope", "longer and with a smaller slope", "identical in length and slope"],a:0,
-  e:"As the quenching vapor is used up, spurious pulses multiply: the slope grows and the plateau shortens."},
+  e:"As the quenching vapour is used up, spurious pulses multiply: the slope grows and the plateau shortens."},
  {q:"Predict, then check: you move the source from shelf 1 to shelf 3. The threshold and the plateau voltages…",o:["stay the same; only the count rate drops", "move to higher voltages; the count rate drops", "move to lower voltages; the count rate drops"],a:0,
   e:"The characteristic belongs to the tube; the source only sets how many particles enter the window."},
  {q:`Measure in the app: tube A. At what voltage does the tube start counting (the threshold voltage)?`,a:340,u:"V",abs:18,e:`About 340 V for tube A (accepted ±18 V: it differs by a few volts from one session to another, and the voltage changes in 10 V steps).`},

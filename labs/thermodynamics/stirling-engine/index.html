@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Stirling Engine: p–V Cycle, Power and Efficiency (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a demonstration Stirling engine with an electric heater, water cooling, a Prony brake and pressure and volume sensors; measure the work per cycle from the area of the p–V loop, the brake power, the real efficiency compared with the Carnot limit, then run the machine driven as a refrigerator and find its coefficient of performance.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/stirling-engine/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/stirling-engine/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/stirling-engine/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/stirling-engine/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/stirling-engine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Stirling Engine: p–V Cycle, Power and Efficiency (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a demonstration Stirling engine with an electric heater, water cooling, a Prony brake and pressure and volume sensors; measure the work per cycle from the area of the p–V loop, the brake power, the real efficiency compared with the Carnot limit, then run the machine driven as a refrigerator and find its coefficient of performance.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/stirling-engine/">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/stirling-engine/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/10}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#thermodynamics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Stirling Engine</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>The gas in the engine is heated and cooled periodically, and its cycle appears on the oscilloscope as a <span class="hl hw">p–V loop</span>, whose area is the work per cycle. You compare the <span class="hl hc">brake power</span> with the heating power and with the <span class="hl hb">Carnot limit</span>; driven by an electric motor, the same machine becomes a refrigerator.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="stirling-engine-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="mo">Mode</label><select id="mo"><option value="e" selected>heat engine</option><option value="f">refrigerator (driven)</option></select></div><div><label for="sp">Time speed</label><select id="sp"><option value="1">× 1</option><option value="5" selected>× 5</option><option value="20">× 20</option></select></div></div><div><label for="ph" id="lph"></label><input id="ph" type="range" min="0" max="250" step="1" value="0"></div><div id="ew"><label for="fb2" id="lfb"></label><input id="fb2" type="range" min="0" max="2.5" step="0.01" value="0"></div><div id="fw"><div><label for="fm">Drive motor speed</label><select id="fm"><option value="2">2 Hz</option><option value="4">4 Hz</option><option value="6" selected>6 Hz</option><option value="8">8 Hz</option></select></div></div><button id="kick"></button><p class="er" id="hi"></p><div class="row"><div><label for="ff">f (Hz)</label><input id="ff" type="number" step="0.01"></div><div><label for="ww">W (J)</label><input id="ww" type="number" step="0.001"></div><div id="sw2"><div><label for="ss">|dT/dt| (K/min)</label><input id="ss" type="number" step="0.01"></div></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>f (Hz)</th><th>W (J)</th><th>F (N)</th><th>P<sub>el</sub> (W)</th><th>T<sub>h</sub></th><th>T<sub>c</sub></th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c2"></canvas></div><div class="meter" id="crd"></div><p class="er">For the last correct row, calculate the efficiencies (engine) or the coefficient of performance (refrigerator); brake arm r = 5.0 cm.</p><div id="er"><div class="row"><div><label for="em">η<sub>m</sub> (%)</label><input id="em" type="number" step="0.01"></div><div><label for="ei">η<sub>i</sub> (%)</label><input id="ei" type="number" step="0.01"></div><div><label for="ec">η<sub>C</sub> (%)</label><input id="ec" type="number" step="0.1"></div></div></div><div id="fr"><div><label for="cop">COP</label><input id="cop" type="number" step="0.01"></div></div><button id="chk">Check</button><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The demonstration Stirling engine has a vertical glass cylinder with a displacer piston and, below it, a working piston, linked to a flywheel by cranks 90° apart. The cylinder head is heated by an electric resistor fed at adjustable voltage (voltmeter and ammeter), and the lower part is cooled by running water. Two thermocouples give the temperatures of the head (T<sub>h</sub>) and of the cooled zone (T<sub>c</sub>), and a tachometer gives the speed.</p><p>A pressure sensor in the cylinder and a displacement sensor on the working piston feed an oscilloscope in X–Y mode, which draws the cycle in the p–V diagram; the grid has 5 cm³ per horizontal division and 5 kPa per vertical division, so one square is worth 25 mJ. A Prony brake can be tightened on the flywheel shaft: a friction band held by a dynamometer at the arm r = 5.0 cm.</p><p>In refrigerator mode the flywheel is driven by an electric motor at fixed speed. The head, of heat capacity C = 120 J/K, can be preheated by a few degrees, and its temperature is recorded against time.</p><p>What the app simulates: the Stirling cycle by the Schmidt model (ideal gas, sinusoidally varying volumes, dead volumes and regenerator), with imperfect heat exchange that reduces the gas temperature difference as the speed rises; the flywheel dynamics with friction and brake; the heating of the head with losses to the air and the water cooling. Counting the squares, the readings and the calculations are done by the student.</p></details>
+<details><summary>Theory</summary><p>The ideal Stirling cycle has two isothermal processes (expansion at T<sub>h</sub>, compression at T<sub>c</sub>) and two isochoric ones, in which the gas passes through the regenerator: it takes up the heat of the gas being cooled and returns it when the gas is heated. With a perfect regenerator, the efficiency of the ideal cycle equals the Carnot efficiency, η<sub>C</sub> = 1 − T<sub>c</sub>/T<sub>h</sub>.</p><p>The work done by the gas in one cycle is the integral ∮p dV, i.e. the area of the loop in the p–V diagram; a loop traversed clockwise gives positive work (engine), one traversed counterclockwise receives work (refrigerator). The indicated power is P<sub>i</sub> = W·f.</p><p>The useful power, measured at the brake, is P<sub>m</sub> = M·ω = 2πf·F·r. It is smaller than the indicated power because of friction in the mechanism. The useful efficiency is η<sub>m</sub> = P<sub>m</sub>/P<sub>el</sub> and the indicated one η<sub>i</sub> = P<sub>i</sub>/P<sub>el</sub>, where P<sub>el</sub> = UI is the heating power.</p><p>Refrigerator: driven from outside, the machine extracts heat at a rate Q<sub>c</sub> from the head and gives it to the cooling water. The coefficient of performance is COP = Q<sub>c</sub>/P<sub>i</sub>; the Carnot limit is T<sub>cold</sub>/(T<sub>hot</sub> − T<sub>cold</sub>). The cooling power can be found from the rate at which the head cools: Q<sub>c</sub> = C·|dT/dt|. So that heat exchange with the air does not spoil the result, the rate is measured exactly when the head passes through room temperature, where this exchange vanishes. Conduction to the cooled zone may still contribute to the net cooling. A Carnot COP is meaningful here when the head is colder than the cooled zone.</p></details>
+<details><summary>Procedure</summary><p>Engine: choose the heating power, start the flywheel and wait for steady state (you can speed up time). Without the brake, read the speed, count the squares inside the loop (estimate partial ones as halves), note U and I, enter f and W and record. Tighten the brake step by step (for example in 0.3 N steps) and repeat at each force, almost until the engine stops. Repeat at another heating power.</p><p>Refrigerator: switch to refrigerator mode and choose the speed. Preheat the head 4–6 K above room temperature, switch off the heater and start the motor. On the T(t) graph read with the cursor two close points on either side of room temperature and calculate the cooling rate. Note the speed and loop area as the head crosses room temperature, then record. Repeat at other speeds (stop the motor, preheat again).</p></details>
+<details><summary>Data processing</summary><p>For each engine row: P<sub>i</sub> = W·f, P<sub>m</sub> = 2πf·F·r, P<sub>el</sub> = UI, then η<sub>i</sub>, η<sub>m</sub> and η<sub>C</sub> = 1 − T<sub>c</sub>/T<sub>h</sub> (in kelvin). The app plots P<sub>m</sub> and P<sub>i</sub> against speed: find the speed at which the useful power is largest.</p><p>For the refrigerator: Q<sub>c</sub> = C·|dT/dt| (with dT/dt in K/s), COP = Q<sub>c</sub>/(W·f). Compare with the Carnot COP if the head is colder than the heat sink. The rate measures the net cooling power of the head at room temperature.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The real efficiency of the demonstration engine is a few per cent, while the Carnot limit, at more than 200 °C difference, is around 50%. Most of the electrical power never enters the cycle: it is lost from the hot head straight to the air. Of the heat that does enter the gas, part flows by conduction to the cold zone, the regenerator is not perfect, and the gas does not reach the wall temperatures, so the real loop is much “thinner” than the ideal one.</p><p>The brake power has a maximum: at low speed the brake is tight and the engine labours, while at high speed the p–V loop thins (the heat exchange has no time) and friction grows. The difference between P<sub>i</sub> and P<sub>m</sub> is the power lost to friction in the mechanism.</p><p>As a refrigerator, the machine pumps heat out of the head even with no temperature difference, with a high COP that drops as the head has to be kept colder. Stirling machines are used as cryocoolers (to cool infrared detectors) and as quiet engines that can use any heat source, including concentrated solar energy.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "the engine is stopped", "reset": "Reset", "com": "Comments", "subj": "Feedback: Stirling engine", "dyn": "brake dynamometer", "motor": "electric drive motor", "th": "cylinder head", "tc": "cooled zone", "tach": "tachometer", "dTh": "change of head temperature", "lph": "Heater power", "lph2": "Heater in the head (for preheating only)", "capC": "heat capacity of the head", "kick": "Start the flywheel (push)", "mon": "Start the drive motor", "moff": "Stop the drive motor", "needs": "Enter the cooling rate of the head at room temperature.", "nocross": "The head temperature has not yet fallen through room temperature: preheat the head by a few degrees, switch off the heater and start the motor.", "bads": "The cooling rate does not match the slope of the curve T(t) where it crosses room temperature (dashed line).", "lfb": "Prony brake force", "me": "engine", "mf": "refrigerator", "leg": "pink: brake P · blue: indicated P", "h_e": "Heat the head (for example 200 W) and start the flywheel. Wait for steady state (T_h changes by less than 0.5 K/min). Read the speed, count the squares inside the p–V loop for the work per cycle, read the brake force, U and I. Record, then increase the brake force and repeat.", "h_f": "Preheat the head 4–6 K above room temperature, switch off the heater and start the drive motor. The head cools and passes through room temperature (dashed line). With the cursor (click on the graph) read two points on either side of it and calculate the cooling rate. Measure the speed and the loop area (the work received by the gas per cycle) and record.", "need": "Enter the frequency and the work per cycle.", "unst": "Not yet in steady state: the head temperature changes faster than 0.5 K/min. Wait (you can speed up time).", "badf": "The frequency does not match the tachometer (f = rpm/60).", "bigw": "The work per cycle is too large: count only the squares inside the loop (1 square = 25 mJ).", "smallw": "The work per cycle is too small: also count the partial squares along the outline.", "norow": "You have no correct row.", "okcalc": "correct calculation ✓", "bad_em": "η_m = 2πf·F·r/(UI).", "bad_ei": "η_i = W·f/(UI).", "bad_ec": "η_C = 1 − T_c/T_h, with temperatures in kelvin.", "bad_cop": "COP = C·|dT/dt|/(W·f), with dT/dt in K/s.", "copc": "Carnot limit for these temperatures", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const VP=60e-6,VD=120e-6,VHD=20e-6,VCD=30e-6,VR=40e-6,AL=Math.PI/2,TRM=293+2*Math.random(),TW=286+3*Math.random(),RA=0.05,RH=25,
+  CH=120,GH=0.55+0.05*Math.random(),GC=0.08,GW=8,IN=3e-3,MR=1e5*(VHD+VCD+VR+VD+VP/2)/TRM;
+let mon=0,ts=0,TH=[],cur=0,AX2=null,Th=TRM,Tc=TRM,f=0,th=0,thd=0,mode='e',rows=[],last=performance.now(),dT=0,cy=null,Thh=[];
+const mo=()=>$('mo').value;
+function cycle(Te,Tk){const Tr=Math.abs(Te-Tk)>0.01?(Te-Tk)/Math.log(Te/Tk):Te,N=120,P=[];let W=0,Q=0;
+  for(let i=0;i<=N;i++){const a=TAU*i/N,Ve=VHD+VD/2*(1-Math.cos(a)),Vc=VCD+VD/2*(1+Math.cos(a))+VP/2*(1-Math.cos(a-AL)),p=MR/(Ve/Te+Vc/Tk+VR/Tr);P.push([Ve+Vc+VR,p,Ve]);}
+  for(let i=0;i<N;i++){const pm=(P[i][1]+P[i+1][1])/2;W+=pm*(P[i+1][0]-P[i][0]);Q+=pm*(P[i+1][2]-P[i][2]);}return{W,Q,P};}
+function gas(){const k=f/(f+4);if(mo()==='e')return[Th-(Th-Tc)*0.6*k,Tc+(Th-Tc)*0.15*k];return[Th-35*k,Tc+15*k];}
+function adv(dt){const[Te,Tk]=gas();cy=cycle(Te,Tk);
+  if(mo()==='e'){const Mi=f>0.05?cy.W/TAU:0,Mf=0.02+0.008*f,Mb=f>0.05?(+$('fb2').value)*RA:0;f+=(Mi-Mf-Mb)/(IN*TAU)*dt;if(f<0.05)f=0;
+    const Ph=+$('ph').value,Qin=f*Math.max(0,cy.Q)+GC*(Th-Tc);Th+=(Ph-Qin-GH*(Th-TRM))/CH*dt;const Qr=f*Math.max(0,cy.Q-cy.W)+GC*(Th-Tc);Tc+=((TW+Qr/GW)-Tc)*dt/20;}
+  else{f+=((mon?+$('fm').value:0)-f)*dt/1.5;const Ph=+$('ph').value,Qp=f*cy.Q;Th+=(Ph+GH*(TRM-Th)+GC*(Tc-Th)-Qp)/CH*dt;const Qr=f*(cy.Q-cy.W)+GC*(Th-Tc);Tc+=((TW+Math.max(0,Qr)/GW)-Tc)*dt/20;}}
+const UI=()=>{const P=+$('ph').value,U=Math.sqrt(P*RH);return[U,U/RH];};
+function dig(cx,x,y,w,h,txt,lb){cx.fillStyle='#14060f';cx.strokeStyle='#7a2e62';cx.lineWidth=1;cx.fillRect(x,y,w,h);cx.strokeRect(x,y,w,h);
+  cx.fillStyle='#7dffb0';cx.font=`600 ${Math.round(h*0.55)}px "Hanken Grotesk",sans-serif`;cx.textAlign='right';cx.fillText(txt,x+w-6,y+h*0.72);if(lb)lab(cx,lb,x+w/2,y-5);}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const e=mo()==='e';
+  const x0=W*0.14,cw=W*0.12,yt=H*0.2,ch=H*0.46,hot=Math.max(0,Math.min(1,(Th-TRM)/350)),cold=Math.max(0,Math.min(1,(TRM-Th)/30));
+  cx.fillStyle=e?`rgba(${120+135*hot},${60+40*hot},60,1)`:`rgba(${90-40*cold},${120+60*cold},${200+55*cold},1)`;cx.fillRect(x0-6,yt-10,cw+12,14);
+  cx.strokeStyle=e?`rgba(255,${120-80*hot},60,${0.3+0.7*hot})`:'rgba(255,120,60,.6)';cx.lineWidth=2;for(let i=0;i<4;i++){cx.beginPath();cx.arc(x0+cw/2,yt-16-i*5,cw*0.35,Math.PI,0);cx.stroke();}cx.lineWidth=1;
+  cx.fillStyle='rgba(80,150,230,.35)';cx.fillRect(x0-12,yt+ch*0.55,cw+24,ch*0.45);cx.strokeStyle='#d8c8d2';cx.strokeRect(x0,yt,cw,ch);
+  const dpos=yt+ch*0.08+(ch*0.3)*(1+Math.cos(thd))/2;cx.fillStyle='#8b6f86';cx.fillRect(x0+4,dpos,cw-8,ch*0.16);
+  const pp=yt+ch*0.72+(ch*0.18)*(1-Math.cos(thd-AL))/2*0.9;cx.fillStyle='#a61e6e';cx.fillRect(x0+2,pp,cw-4,ch*0.08);
+  const fx=W*0.5,fy=H*0.78,fr=H*0.16;cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.arc(fx,fy,fr,0,TAU);cx.stroke();cx.lineWidth=1;
+  for(let k=0;k<6;k++){const a=thd+k*TAU/6;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx+fr*Math.cos(a),fy+fr*Math.sin(a));cx.stroke();}
+  const c1=[fx+fr*0.4*Math.cos(thd),fy+fr*0.4*Math.sin(thd)],c2=[fx+fr*0.4*Math.cos(thd-AL),fy+fr*0.4*Math.sin(thd-AL)];
+  cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(x0+cw/2,pp+ch*0.08);cx.lineTo(c2[0],c2[1]);cx.stroke();cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(x0+cw/2,dpos);cx.lineTo(x0+cw/2,yt-2);cx.lineTo(x0+cw+W*0.03,yt-2);cx.lineTo(c1[0],c1[1]);cx.stroke();
+  if(e){cx.strokeStyle='#ff4fb0';cx.lineWidth=2;cx.beginPath();cx.arc(fx,fy,fr*0.25,Math.PI*0.2,Math.PI*1.8);cx.stroke();cx.lineWidth=1;cx.beginPath();cx.moveTo(fx+fr*0.25,fy-fr*0.15);cx.lineTo(W*0.66,fy-fr*0.15);cx.stroke();
+    cx.strokeStyle='#d8c8d2';for(let i=0;i<8;i++){cx.beginPath();cx.moveTo(W*0.66+i*6,fy-fr*0.15-5);cx.lineTo(W*0.66+i*6+3,fy-fr*0.15+5);cx.stroke();}
+    dig(cx,W*0.72,fy-fr*0.15-H*0.05,W*0.12,H*0.09,dec(f>0.05?+$('fb2').value:0,2)+' N',T.dyn);}
+  else{cx.fillStyle='#4a1c3c';cx.fillRect(W*0.68,fy-H*0.07,W*0.12,H*0.14);lab(cx,T.motor,W*0.74,fy+H*0.1);lab(cx,`${T.capC} = ${CH} J/K`,W*0.43,H*0.52,'center','#ffd166');cx.strokeStyle='#d8c8d2';cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(W*0.68,fy);cx.stroke();}
+  dig(cx,W*0.36,H*0.08,W*0.14,H*0.09,dec(Th-273.15,1)+' °C',T.th);dig(cx,W*0.36,H*0.3,W*0.14,H*0.09,dec(Tc-273.15,1)+' °C',T.tc);
+  dig(cx,W*0.56,H*0.08,W*0.14,H*0.09,Math.round(f*60+0.4*gauss()*(f>0))+' rpm',T.tach);dig(cx,W*0.76,H*0.08,W*0.1,H*0.09,dec(UI()[0],1)+' V','U');dig(cx,W*0.88,H*0.08,W*0.1,H*0.09,dec(UI()[1],2)+' A','I');
+  lab(cx,`${T.dTh}: ${dec(dT,1)} K/min`,W*0.43,H*0.45,'center',Math.abs(dT)<0.5?'#8de0a6':'#ffd166');}
+const X0=200,Y0=85,DX=5,DY=5,NX=16,NY=18;
+function scope(){const v=CV.c1;if(!v||!cy)return;const{x:cx,W,H}=v,m=30,w=W-m-10,h=H-m-10,X=q=>m+(q*1e6-X0)/(DX*NX)*w,Y=q=>10+h-(q/1000-Y0)/(DY*NY)*h;
+  cx.clearRect(0,0,W,H);cx.fillStyle='#06140c';cx.fillRect(m,10,w,h);cx.strokeStyle='rgba(120,200,150,.22)';for(let i=0;i<=NX;i++){cx.beginPath();cx.moveTo(m+i*w/NX,10);cx.lineTo(m+i*w/NX,10+h);cx.stroke();}for(let j=0;j<=NY;j++){cx.beginPath();cx.moveTo(m,10+j*h/NY);cx.lineTo(m+w,10+j*h/NY);cx.stroke();}
+  cx.font=F11;cx.fillStyle='#9fd8b4';cx.textAlign='center';for(let i=0;i<=NX;i+=2)cx.fillText(X0+i*DX,m+i*w/NX,10+h+14);cx.textAlign='right';for(let j=0;j<=NY;j+=2)cx.fillText(Y0+j*DY,m-4,10+h-j*h/NY+4);
+  lab(cx,'V (cm³) · p (kPa) · 1 □ = 5 cm³ × 5 kPa = 25 mJ',m+w-6,24,'right','#9fd8b4');
+  if(f<0.05&&mo()==='e'){lab(cx,T.stop,m+w/2,10+h/2,'center','#9fd8b4');return;}
+  cx.strokeStyle='#7dffb0';cx.lineWidth=1.6;cx.beginPath();cy.P.forEach((q,i)=>{const xx=X(q[0])+0.6*gauss(),yy=Y(q[1])+0.6*gauss();i?cx.lineTo(xx,yy):cx.moveTo(xx,yy);});cx.closePath();cx.stroke();cx.lineWidth=1;
+  const k=Math.floor((thd/TAU%1+1)%1*cy.P.length),q=cy.P[Math.min(k,cy.P.length-1)];cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),4,0,TAU);cx.fill();}
+function pplot(){const v=CV.c2;if(!v)return;if(mo()==='f'){const t1=TH.length?TH[TH.length-1][0]:1,t0=Math.max(0,t1-600);const D=TH.filter(q=>q[0]>=t0);let lo=Math.min(TRM-275.15,...D.map(q=>q[2]-273.15)),hi=Math.max(TRM-271.15,...D.map(q=>q[2]-273.15));
+  const{X,Y}=axes(v,t0,Math.max(t0+60,t1),lo-0.5,hi+0.5,'t (s)','T (°C)');AX2={t0,t1:Math.max(t0+60,t1)};v.x.strokeStyle='#9ec5e8';v.x.setLineDash([4,4]);v.x.beginPath();v.x.moveTo(X(t0),Y(TRM-273.15));v.x.lineTo(X(AX2.t1),Y(TRM-273.15));v.x.stroke();v.x.setLineDash([]);
+  v.x.strokeStyle='#ff8ccf';v.x.beginPath();D.forEach((q,i)=>i?v.x.lineTo(X(q[0]),Y(q[2]-273.15)):v.x.moveTo(X(q[0]),Y(q[2]-273.15)));v.x.stroke();
+  if(D.length){const c=Math.max(t0,Math.min(t1,cur));const q=D.reduce((a,b)=>Math.abs(b[0]-c)<Math.abs(a[0]-c)?b:a);v.x.strokeStyle='#ffd166';v.x.beginPath();v.x.moveTo(X(q[0]),Y(hi+0.5));v.x.lineTo(X(q[0]),Y(lo-0.5));v.x.stroke();$('crd').textContent=`t = ${dec(q[0],1)} s · T = ${dec(q[2]-273.15,2)} °C`;}return;}
+  const P=rows.filter(r=>r.ok&&r.m==='e');const{X,Y}=axes(v,0,14,0,Math.max(4,...P.map(r=>r.pm*1.2)),'f (Hz)','P (W)');
+  dots(v.x,X,Y,P.map(r=>r.f),P.map(r=>r.pm));dots(v.x,X,Y,P.map(r=>r.f),P.map(r=>r.pi),'#9ec5e8');lab(v.x,T.leg,X(0.3),Y(0)-(v.H-42)+28,'left');}
+function table(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.m==='e'?T.me:T.mf}</td><td>${dec(r.f,2)}</td><td>${dec(r.W,3)}</td><td>${r.m==='e'?dec(r.F,2):'—'}</td><td>${r.m==='e'?dec(r.U*r.I,1):dec(r.s,2)+' K/min'}</td><td>${dec(r.Th-273.15,1)}</td><td>${dec(r.Tc-273.15,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');pplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.m==='e'?T.me:T.mf}, f = ${dec(r.f,2)} Hz, W = ${dec(r.W,3)} J, F = ${dec(r.F,2)} N, U = ${dec(r.U,1)} V, I = ${dec(r.I,2)} A, Th = ${dec(r.Th-273.15,1)} °C, Tc = ${dec(r.Tc-273.15,1)} °C ${r.ok?'✓':'✗'}`).join('\n'));}
+function crossingData(){for(let i=TH.length-1;i>0;i--)if(TH[i-1][1]>=TRM&&TH[i][1]<TRM){const point=TH[i],tc=point[0],P=TH.filter(q=>Math.abs(q[0]-tc)<=15);if(P.length<10||P.at(-1)[0]-tc<2||!point[6]||point[7]>0||!(point[5]<0))return null;const g=linfit(P.map(q=>q[0]),P.map(q=>q[1]));return {s:-g.b*60,Th:TRM,Tc:point[3],f:point[4],W:Math.abs(point[5])};}return null;}
+function crossing(){return crossingData()?.s??null;}
+$('rec').onclick=()=>{const ff=num('ff'),Wm=num('ww'),e=mo()==='e';if(!(ff>0)||!(Wm>0)){$('msg').textContent=T.need;return;}let sr=NaN,oks=true,measurement=null;if(e){if(f<=0.05||+$('ph').value<=0||!(cy.W>0)){$('msg').textContent='Start the engine with the heater on and wait for a steady running cycle.';return;}}else{const sx=num('ss');measurement=crossingData();if(!(sx>0)){$('msg').textContent=T.needs;return;}if(!measurement){$('msg').textContent=T.nocross;return;}sr=sx;oks=near(sx,measurement.s,0.1*measurement.s);}
+  const freq=measurement?.f??f,Wt=measurement?.W??Math.abs(cy.W),okf=near(ff,freq,0.02*freq+0.02),okw=near(Wm,Wt,0.12*Wt);const stE=!e||Math.abs(dT)<0.5;
+  $('msg').textContent=!stE?T.unst:!oks?T.bads:!okf?T.badf:!okw?(Wm>Wt?T.bigw:T.smallw):'';const[U,I]=UI();
+  rows.push({m:mo(),f:ff,W:Wm,F:e?+$('fb2').value:0,U,I,Th:measurement?.Th??Th,Tc:measurement?.Tc??Tc,pm:TAU*ff*(e?+$('fb2').value:0)*RA,s:sr,pi:Wm*ff,ok:okf&&okw&&stE&&oks});table();};
+$('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
+$('chk').onclick=()=>{const r=rows.filter(q=>q.ok).pop(),out=[];if(!r){$('res').textContent=T.norow;return;}const P=r.U*r.I;
+  if(r.m==='e'){const vals=[['em',100*TAU*r.f*r.F*RA/P,'η<sub>m</sub>'],['ei',100*r.W*r.f/P,'η<sub>i</sub>'],['ec',100*(1-r.Tc/r.Th),'η<sub>C</sub>']];
+    for(const[id,s,nm]of vals){const x=num(id);if(isFinite(x)){const ok=near(x,s,0.03*s+0.02);out.push(`<span ${okc(ok)}>${nm}: ${ok?T.okcalc:T['bad_'+id]}</span>`);}}}
+  else{const x=num('cop'),s=CH*r.s/60/(r.W*r.f);if(isFinite(x)){const ok=near(x,s,0.03*s);out.push(`<span ${okc(ok)}>COP: ${ok?T.okcalc+(r.Tc>r.Th?` (${T.copc}: ${dec(r.Th/(r.Tc-r.Th),1)})`:' · Carnot comparison requires the cooled head to be colder than the heat sink.'):T.bad_cop}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const e=mo()==='e';$('ew').style.display=e?'':'none';$('fw').style.display=e?'none':'';$('sw2').style.display=e?'none':'';$('crd').style.display=e?'none':'';$('er').style.display=e?'':'none';$('fr').style.display=e?'none':'';$('kick').textContent=e?T.kick:mon?T.moff:T.mon;
+  const s=$('ph');s.max=e?250:40;if(+s.value>+s.max)s.value=s.max;$('hi').textContent=T['h_'+mo()];$('lph').innerHTML=(e?T.lph:T.lph2)+` <b>${s.value} W</b>`;$('lfb').innerHTML=`${T.lfb} <b>${dec(+$('fb2').value,2)} N</b>`;}
+$('mo').onchange=()=>{mon=0;TH=[];info();fit();};
+$('c2').onpointerdown=e=>{if(mo()!=='f'||!AX2)return;const r=$('c2').getBoundingClientRect();cur=AX2.t0+(e.clientX-r.left-52)/(r.width-66)*(AX2.t1-AX2.t0);pplot();};['ph','fb2'].forEach(i=>$(i).oninput=info);
+$('kick').onclick=()=>{if(mo()==='e'){if(f<2)f=3;}else{mon=!mon;info();}};
+function loop(now){const dtr=Math.min(0.1,(now-last)/1000);last=now;const sp=+$('sp').value;let t=dtr*sp;while(t>0){const h=Math.min(0.05,t);adv(h);t-=h;ts+=h;if(mo()==='f'&&(!TH.length||ts-TH[TH.length-1][0]>=0.5)){TH.push([ts,Th,Th+0.03*gauss(),Tc,f,cy.W,!!mon,+$('ph').value]);if(TH.length>2400)TH.shift();}}if(mo()==='f')pplot();
+  if(window._og)dT=0.1;else Thh.push([now,Th]);while(Thh.length&&now-Thh[0][0]>3000)Thh.shift();if(Thh.length>2){const a=Thh[0],b=Thh[Thh.length-1];dT=(b[1]-a[1])/((b[0]-a[0])/1000*sp)*60;}
+  thd+=TAU*Math.min(f,1.2)*dtr;scene();scope();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();scope();pplot();};
+window._demo=()=>{window._og=1;$('ph').value=200;Th=273.15+330;Tc=TW+3;f=7;for(let i=0;i<4000;i++)adv(0.05);thd=1;Thh=[];dT=0.1;info();scene();scope();};
+window._t={crossing:()=>crossing(),TH:()=>TH,adv,st:()=>({Th,Tc,f,W:cy&&cy.W,Q:cy&&cy.Q,dT}),set:(a,b,c)=>{Th=a;Tc=b;f=c;}};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

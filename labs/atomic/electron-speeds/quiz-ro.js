@@ -3,7 +3,7 @@ const QKQ=1.319e5;   // m·α²/(2k_B), K/A²
 const QUIZ=[
  {q:"Fără tensiune anodică, prin anod trece totuși un curent mic deoarece…",o:["electronii părăsesc catodul fierbinte cu viteze termice proprii", "anodul îi atrage chiar și atunci când nu i se aplică tensiune", "câmpul magnetic al bobinei îi împinge spre anod"],a:0,
   e:"Electronii emiși formează un gaz cu distribuție Maxwell la temperatura catodului."},
- {q:"Câmpul magnetic al bobinei lasă să ajungă la anod doar electronii…",o:["mai rapizi decât o viteză de prag v₀ proporțională cu curentul prin bobină", "mai lenți decât o viteză de prag v₀ proporțională cu curentul prin bobină", "emiși exact de-a lungul axei, oricare ar fi viteza lor"],a:0,
+ {q:"Câmpul magnetic al bobinei lasă să ajungă la anod doar electronii…",o:["cu viteza transversală peste pragul v₀ proporțională cu curentul prin bobină", "mai lenți decât o viteză de prag v₀ proporțională cu curentul prin bobină", "emiși exact de-a lungul axei, oricare ar fi viteza lor"],a:0,
   e:"Electronii mai lenți se mișcă pe cercuri prea mici ca să ajungă la anod; v₀ = α·I<sub>B</sub>."},
  {q:"Prezice, apoi verifică: graficul lui ln I<sub>A</sub> în funcție de I<sub>B</sub>² este…",o:["o dreaptă cu pantă negativă", "o dreaptă cu pantă pozitivă", "o parabolă"],a:0,
   e:"I<sub>A</sub> = I₀·e<sup>−mv₀²/(2kT)</sup>, cu v₀ ∝ I<sub>B</sub>: panta este −mα²/(2kT)."},

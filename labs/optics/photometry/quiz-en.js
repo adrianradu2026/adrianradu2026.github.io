@@ -8,7 +8,7 @@ const QUIZ=[
   e:"For a disc of radius a, E = I/(r² + a²): the 1/r² law holds only for r ≫ a."},
  {q:"Predict, then check: you turn the lux meter by 60° away from the source. The illuminance…",o:["is halved", "drops to zero", "does not change"],a:0,
   e:"Lambert’s law: E = I cos θ/r², and cos 60° = 0.5."},
- {q:`Measure in the app: small bulb (I = 40 cd), dark room, lux meter perpendicular at r = 50 cm from the filament. What illuminance does it show (background subtracted)?`,a:160,u:"lx",tol:0.09,e:`E = I/r² = 40/0.25 = 160 lx (accepted within 9%, since the detector calibration and the filament position are slightly uncertain).`},
+ {"q": "Measure the illuminance of the small bulb at 50 cm and 100 cm with the detector facing the source. After subtracting the background, what ratio E(50 cm)/E(100 cm) do you obtain?", "a": 4, "u": "", "tol": 0.06, "e": "The inverse-square law gives (100/50)² = 4. The calibration factor cancels in the ratio."},
  {q:`Measure in the app: small bulb, lux meter at a fixed distance, turned by 60°. What is E(60°)/E(0°) (background subtracted)?`,a:0.5,u:"",abs:0.03,e:`cos 60° = 0.5 (accepted ±0.03).`},
  {make(){const I=qr(20,200),r=qr(20,150),t=qr(0,8)*10,a=I*Math.cos(t*Math.PI/180)/(r/100)**2;return{q:`Calculate: a point source of ${I} cd, a surface at r = ${r} cm, tilted by θ = ${t}° to the rays. What is the illuminance?`,a,u:"lx",tol:0.01,e:`E = I cos θ/r² = ${qf(a,3)} lx.`};}},
  {make(){const A=qr(2,10),r=qr(10,60),a=(1-r*r/(r*r+A*A))*100;return{q:`Calculate: a luminous disc of radius a = ${A} cm, observed on its axis at r = ${r} cm. By how much (in %) is E lower than the point-source value I/r²?`,a,u:"%",tol:0.01,e:`E = I/(r² + a²), so the relative deficit is a²/(r² + a²) = ${qf(a,3)}%.`};}}

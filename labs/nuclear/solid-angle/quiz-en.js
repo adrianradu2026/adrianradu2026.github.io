@@ -1,7 +1,7 @@
 // Quiz questions for the solid-angle method lab (English).
 const QG=(r,d)=>(1-d/Math.sqrt(d*d+r*r))/2;   // geometry factor Ω/4π of a circular aperture
 const QUIZ=[
- {q:"The geometry factor G = Ω/4π is…",o:["the fraction of the emitted particles that travel toward the aperture", "the detection efficiency of the counter for particles entering the window", "the correction for the pulses lost during the dead time of the counter"],a:0,
+ {q:"The geometry factor G = Ω/4π is…",o:["the fraction of the emitted particles that travel towards the aperture", "the detection efficiency of the counter for particles entering the window", "the correction for the pulses lost during the dead time of the counter"],a:0,
   e:"A point source emits isotropically, so the fraction entering the aperture equals the solid angle it subtends divided by 4π."},
  {q:"Far from the aperture (d much larger than its radius r), the geometry factor is approximately…",o:["r²/(4d²)", "r/(2d)", "r²/d²"],a:0,
   e:"Ω ≈ πr²/d², and G = Ω/4π; the exact expression is G = ½[1 − d/√(d² + r²)]."},

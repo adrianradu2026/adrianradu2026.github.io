@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Band Gap of Semiconductors (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: an intrinsic germanium plate, a doped one and an unknown one, then silicon, germanium and X diodes, in a small oven with a thermocouple, fed at constant current. You measure the voltage versus temperature, build the ln R(1/T) and U(T) graphs and determine the band gap from intrinsic conduction and from the forward voltage of the diode.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/">
+<link rel="canonical" href="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Band Gap of Semiconductors (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: an intrinsic germanium plate, a doped one and an unknown one, then silicon, germanium and X diodes, in a small oven with a thermocouple, fed at constant current. You measure the voltage versus temperature, build the ln R(1/T) and U(T) graphs and determine the band gap from intrinsic conduction and from the forward voltage of the diode.">
+<meta property="og:url" content="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/">
+<meta property="og:image" content="https://adrianradu.com/labs/solid-state/semiconductor-bandgap/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/7}#f1{aspect-ratio:16/6}@media(max-width:600px){#f0{aspect-ratio:4/4.2}#f1{aspect-ratio:4/3}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#solid-state">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Band Gap of Semiconductors</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>In a pure semiconductor, electrons can carry current only if they receive the energy needed to jump across the <span class="hl hw">band gap</span>. Their number grows exponentially with temperature, so the <span class="hl hc">resistance drops</span> by a factor of tens on heating, and the voltage of a diode at constant current falls linearly. Both dependences give <span class="hl hb">E_g</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="semiconductor-bandgap-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="ob">Sample in the oven</label><select id="ob"><option value="ge" selected>intrinsic Ge plate</option><option value="gd">n-doped Ge plate</option><option value="sx">plate X</option><option value="ds">Si diode</option><option value="dg">Ge diode</option><option value="dx">diode X</option></select></div><div class="row"><div><label for="cu">Source current</label><select id="cu"><option value="0.00001">10 µA</option><option value="0.0001">100 µA</option><option value="0.001" selected>1 mA</option><option value="0.005">5 mA</option></select></div><div><label for="po">Direction</label><select id="po"><option value="1" selected>+</option><option value="-1">−</option></select></div></div><div><label for="ts" id="lts"></label><input id="ts" type="range" min="20" max="180" step="1" value="20"></div><div><label for="sp">Time flow</label><select id="sp"><option value="1">real time</option><option value="10" selected>×10</option><option value="30">×30</option></select></div><p class="er">Choose the temperature and wait until the temperature and the voltage stop changing (the recorder below the setup helps). Enter the values read on the instruments.</p><div class="row"><div><label for="vt">T (°C)</label><input id="vt" type="number" step="0.1"></div><div><label for="vu">U (mV)</label><input id="vu" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>sample</th><th>T (°C)</th><th>U (mV)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="tm">Line ln R(1/T): only points with T ≥ (°C)</label><input id="tm" type="number" step="1"></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate the band gap from the slope of the line ln R(1000/T) (for the chosen plate) and, for the chosen diode, the voltage extrapolated to 0 K and the temperature coefficient of the voltage.</p><div class="row"><div><label for="e1">E<sub>g</sub> (eV)</label><input id="e1" type="number" step="0.01"></div><div><label for="u0">U₀ (V)</label><input id="u0" type="number" step="0.001"></div><div><label for="du">dU/dT (mV/K)</label><input id="du" type="number" step="0.01"></div></div><div class="row"><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The sample sits in a small oven: an aluminium block with a heating resistor, a temperature controller (20–180 °C) and a thermocouple displayed with 0.1 °C resolution. The samples are semiconductor plates of 20 × 10 × 1 mm with four contacts (two at the ends for the current and two intermediate ones for the voltage), and small glass-cased diodes. The plates are: high-purity germanium, germanium lightly doped with donors, and a plate X of an unknown semiconductor.</p><p>A constant-current source sends 10 µA, 100 µA, 1 mA or 5 mA through the sample; for the plates the current direction can be reversed. A high-impedance digital voltmeter measures the voltage in millivolts. A recorder draws the block temperature and the voltage (between its minimum and maximum in the window) over the last ten minutes, so that you can see when equilibrium has been reached.</p><p>What the app simulates: intrinsic conduction and impurity conduction, the ideal diode characteristic with the temperature dependence of the saturation current, the thermal inertia of the block and the lag of the sample behind the thermocouple, the heating of the sample by the measuring current, the parasitic thermoelectric voltage of the contacts (a few tenths of a millivolt, independent of the current direction) and instrument noise. The plate resistances, the diode voltages, the parasitic voltage and the material of plate X differ from one student to another.</p></details>
+<details><summary>Theory</summary><p>In a semiconductor crystal the electron states are grouped into bands. At 0 K the valence band is full, the conduction band is empty, and between them lies the band gap, of width E<sub>g</sub>. At temperature T, thermal agitation lifts electrons into the conduction band and leaves holes in the valence band; their intrinsic concentration is n<sub>i</sub> ∝ T<sup>3/2</sup>·exp(−E<sub>g</sub>/(2k<sub>B</sub>T)). At equilibrium, np is proportional to exp[−E<sub>g</sub>/(k<sub>B</sub>T)]. In an intrinsic sample n = p, so taking the square root halves the exponent.</p><p>The conductivity is σ = e·(n·μ<sub>n</sub> + p·μ<sub>p</sub>). The mobilities fall with temperature roughly as T<sup>−3/2</sup>, because of collisions with lattice vibrations, and almost exactly cancel the factor in front of the exponential. What remains is R ∝ exp(E<sub>g</sub>/(2k<sub>B</sub>T)): the graph of ln R against 1/T is a straight line of slope E<sub>g</sub>/(2k<sub>B</sub>). Since E<sub>g</sub> decreases almost linearly with temperature, E<sub>g</sub>(T) ≈ E<sub>g0</sub> − αT, the slope gives the value extrapolated to 0 K, E<sub>g0</sub>, not the room-temperature value. In a doped semiconductor the carriers supplied by impurities, constant in number, dominate at low temperatures: the resistance varies little (it even rises slightly with T), and the intrinsic line appears only at higher temperatures.</p><p>A forward-biased p–n junction carries the current I ≈ I<sub>s</sub>·exp(eU/(k<sub>B</sub>T)), with I<sub>s</sub> ∝ T³·exp(−E<sub>g0</sub>/(k<sub>B</sub>T)). At constant current this gives U = E<sub>g0</sub>/e − (k<sub>B</sub>T/e)·ln(C·T³/I): the voltage falls almost linearly with temperature, by about 2 mV/K, and extrapolated to 0 K it tends to E<sub>g0</sub>/e. Because of the T³ factor, the straight line drawn through an interval around the temperature T<sub>m</sub> cuts the axis at U₀ ≈ E<sub>g0</sub>/e + 3k<sub>B</sub>T<sub>m</sub>/e, a few hundredths of a volt above E<sub>g0</sub>/e.</p></details>
+<details><summary>Procedure</summary><p>Choose the intrinsic germanium plate and a current of 1 mA. Note the voltage at room temperature for both current directions: the signed half-difference [U(+I) − U(−I)]/2 removes the parasitic voltage. Compare with the reading at 5 mA and notice that the sample heats itself. Then raise the temperature in steps of 10–15 °C up to 170 °C; at each step wait for it to settle and record T and U. When the voltage becomes small, reverse the direction and average, or switch to a larger current.</p><p>Repeat for the doped germanium plate and for plate X. Then switch to the silicon diode at 100 µA and cover the same temperature range; repeat at 10 µA and 1 mA, then with the germanium diode and with diode X. You can also measure on cooling: the difference between heating and cooling values shows whether you waited long enough.</p></details>
+<details><summary>Data processing</summary><p>For the plates, the app calculates R = |U|/I and plots ln R against 1000/T (T in kelvin). Choose the temperature above which the points line up (the intrinsic part) and read the slope b; E<sub>g0</sub> = 2·k<sub>B</sub>·b·1000, with k<sub>B</sub> = 8.617·10⁻⁵ eV/K. For the doped plate, compare the low-temperature part with the high-temperature part and estimate the temperature of the crossover.</p><p>For the diodes, the graph U(T) with T in kelvin is a straight line: the slope is the temperature coefficient dU/dT and the intercept is U₀. Correct it: E<sub>g0</sub> ≈ e·U₀ − 3k<sub>B</sub>T<sub>m</sub>, where T<sub>m</sub> is the middle of your temperature range. Compare the lines obtained at different currents: they should all lead to the same U₀, with different slopes.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>Reference values for E<sub>g0</sub> (linearly extrapolated to 0 K) and E<sub>g</sub> at 300 K: germanium 0.78 and 0.66 eV; silicon 1.21 and 1.12 eV; gallium arsenide 1.52 and 1.42 eV; indium antimonide 0.24 and 0.17 eV; indium arsenide 0.43 and 0.35 eV; tellurium 0.34 and 0.33 eV. Identify plate X and diode X. The germanium diode departs from the straight line at high temperatures and small currents: the saturation current becomes comparable to the imposed one, and the junction is no longer strongly forward biased.</p><p>The exponential fall of resistance with temperature sharply distinguishes a semiconductor from a metal, whose resistance rises slowly. It is the basis of thermistors and explains why germanium devices cannot work at high temperatures. The −2 mV/K coefficient of the silicon diode is used in integrated temperature sensors and has to be compensated in any precision circuit; the extrapolated voltage U₀ ≈ 1.2 V is the “bandgap voltage” on which the voltage references in integrated circuits rely.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: band gap", "thm": "Thermocouple", "vm": "Voltmeter", "src": "Current source", "rel": "min–max", "pts": "points", "o_ge": "intrinsic Ge", "o_gd": "n-doped Ge", "o_sx": "plate X", "o_ds": "Si diode", "o_dg": "Ge diode", "o_dx": "diode X", "ts": "Set temperature", "need": "Enter the temperature and voltage displayed.", "badr": "The values entered do not match the instruments.", "need3": "Record at least three points with the same sample and current.", "ok": "correct result ✓", "bade": "E_g = 2·k_B·b·1000, where b is the slope of ln R versus 1000/T on the intrinsic part (high temperatures); k_B = 8.617·10⁻⁵ eV/K.", "badu": "U₀ is the intercept of the line U(T), with T in kelvin; use points taken at thermal equilibrium.", "badd": "dU/dT is the slope of the line U(T), in mV/K (about −2 mV/K for silicon at 1 mA).", "nop": "E_g from ln R(1/T) is checked for a plate.", "nod": "U₀ and dU/dT are checked for a diode.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(n-1-e>15)return v.toExponential(n-1).replace('.',T.dec).replace(/-/g,'−');return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// semiconductor plate (intrinsic + extrinsic conduction) or diode at constant current, in a small oven with thermal lag and self-heating
+const KB=8.617333e-5,XP=[['InSb',0.24,30],['InAs',0.43,150],['Te',0.34,80]][Math.floor(3*Math.random())],v5=()=>1+0.05*gauss();
+const OB={ge:{t:'p',Eg:0.78,R3:940*v5(),ss:0.004},gd:{t:'p',Eg:0.78,R3:940*v5(),ss:1.3*v5()},sx:{t:'p',Eg:XP[1],R3:XP[2]*v5(),ss:0.01},
+  ds:{t:'d',Eg:1.205,U1:0.60+0.01*gauss()},dg:{t:'d',Eg:0.78,U1:0.26+0.008*gauss()},dx:{t:'d',Eg:1.52,U1:0.98+0.01*gauss()}};
+const UOFF=(Math.random()<0.5?-1:1)*(0.08+0.12*Math.random()),RTH=60,TA=21+3*Math.random();   // mV, K/W, °C
+const Rp=(o,T)=>1/(Math.exp(-o.Eg/(2*KB)*(1/T-1/300))/o.R3+o.ss/o.R3*Math.pow(T/300,-1.5));
+const Ud=(o,T,I)=>{const Is=1e-3*Math.exp(-o.U1/(KB*300))*Math.pow(T/300,3)*Math.exp(-o.Eg/KB*(1/T-1/300));return KB*T*Math.log(I/Is+1);};   // V
+let Tb=TA,Tp=TA,rows=[],hist=[],tsim=0,last=performance.now(),acc=0,dT=TA,dU=0;
+const cfg=()=>({ob:$('ob').value,I:+$('cu').value,po:+$('po').value,ts:+$('ts').value,sp:+$('sp').value});
+function Utrue(c){const o=OB[c.ob],T=Tp+273.15;return o.t==='p'?c.po*c.I*Rp(o,T)*1000+UOFF:Ud(o,T,c.I)*1000;}   // mV
+function phys(dt,c){const o=OB[c.ob],tau=c.ts>Tb?60:110;Tb+=(c.ts-Tb)*(1-Math.exp(-dt/tau));if(Tb<TA)Tb=TA;
+  const P=o.t==='p'?c.I*c.I*Rp(o,Tp+273.15):c.I*Ud(o,Tp+273.15,c.I);Tp+=(Tb+P*RTH-Tp)*(1-Math.exp(-dt/6));tsim+=dt;}
+const ufmt=u=>Math.abs(u)<200?dec(u,2):dec(u,1);
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),o=OB[c.ob],nar=W<520;cx.clearRect(0,0,W,H);
+  const sw=nar?W:W*0.55,sh=nar?H*0.5:H,ox=sw*0.14,oy=sh*0.16,ow=sw*0.72,oh=sh*0.6,hot=Math.max(0,Math.min(1,(Tb-TA)/160));
+  cx.fillStyle='#5b5560';cx.fillRect(ox,oy,ow,oh);cx.fillStyle=`rgb(${Math.round(40+150*hot)},${Math.round(24+20*hot)},${Math.round(34-10*hot)})`;cx.fillRect(ox+10,oy+10,ow-20,oh-20);
+  cx.strokeStyle=c.ts>Tb+0.5?'#ff9a4a':'#8a6a5a';cx.lineWidth=2;cx.beginPath();for(let k=0;k<=24;k++){const x=ox+16+(ow-32)*k/24,y=oy+oh-18+(k%2?-5:5);k?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();cx.lineWidth=1;
+  const mx=ox+ow/2,my=oy+oh*0.42;
+  if(o.t==='p'){cx.fillStyle='#8c95a4';cx.fillRect(mx-ow*0.26,my-9,ow*0.52,18);cx.strokeStyle='#ffd166';for(const q of[-0.26,-0.12,0.12,0.26]){cx.beginPath();cx.moveTo(mx+ow*q,my-9);cx.lineTo(mx+ow*q,oy-10);cx.stroke();}lab(cx,'I',mx-ow*0.26,oy-14,'center','#ffd166');lab(cx,'U',mx-ow*0.12,oy-14,'center','#ffd166');lab(cx,'U',mx+ow*0.12,oy-14,'center','#ffd166');lab(cx,'I',mx+ow*0.26,oy-14,'center','#ffd166');}
+  else{cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(mx-ow*0.26,oy-10);cx.lineTo(mx-ow*0.26,my);cx.lineTo(mx+ow*0.26,my);cx.lineTo(mx+ow*0.26,oy-10);cx.stroke();cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(mx-10,my-10);cx.lineTo(mx-10,my+10);cx.lineTo(mx+8,my);cx.closePath();cx.fill();cx.fillRect(mx+8,my-10,3,20);lab(cx,'+',mx-ow*0.26,oy-14,'center','#ffd166');lab(cx,'−',mx+ow*0.26,oy-14,'center','#ffd166');}
+  cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(mx+ow*0.36,oy-10);cx.lineTo(mx+ow*0.36,my+14);cx.stroke();cx.fillStyle='#9ec5e8';cx.beginPath();cx.arc(mx+ow*0.36,my+14,3,0,TAU);cx.fill();
+  lab(cx,T['o_'+c.ob],mx,oy+oh+16,'center','#f0cfe1');
+  const dx=nar?10:sw+4,dw=nar?W-20:W-sw-14,n=3,g=nar?4:H*0.05,dy=nar?sh+2:H*0.08,dh=nar?(H-sh-8-2*g)/n:(H*0.84-2*g)/n;
+  const box=(k,l,t)=>{const y=dy+k*(dh+g);cx.fillStyle='#1c0a16';cx.fillRect(dx,y,dw,dh);cx.strokeStyle='#7a2e62';cx.strokeRect(dx,y,dw,dh);lab(cx,l,dx+8,y+14,'left','#f0cfe1');cx.font='600 '+Math.min(22,dh*0.46)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(t,dx+dw-10,y+dh-7);};
+  box(0,T.thm,dec(dT,1)+' °C');box(1,T.vm,ufmt(dU)+' mV');box(2,T.src,(c.I>=1e-3?dec(c.I*1e3,0)+' mA':dec(c.I*1e6,0)+' µA')+(o.t==='p'?(c.po>0?'  (+)':'  (−)'):''));}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,t1=tsim,t0=Math.max(0,t1-600),H2=hist.filter(h=>h[0]>=t0);let um=-1e9,un=1e9;for(const h of H2){um=Math.max(um,Math.abs(h[2]));un=Math.min(un,Math.abs(h[2]));}if(um-un<1e-6*Math.max(1,um))um=un+1e-6*Math.max(1,um)+1e-9;
+  const{X,Y}=axes(v,t0,Math.max(t0+600,t1),0,200,'t (s)','T (°C)');cx.strokeStyle='#ff4fb0';cx.lineWidth=1.5;cx.beginPath();H2.forEach((h,i)=>{i?cx.lineTo(X(h[0]),Y(h[1])):cx.moveTo(X(h[0]),Y(h[1]));});cx.stroke();
+  cx.strokeStyle='#7dffa0';cx.beginPath();H2.forEach((h,i)=>{const y=Y(8+180*(Math.abs(h[2])-un)/(um-un));i?cx.lineTo(X(h[0]),y):cx.moveTo(X(h[0]),y);});cx.stroke();cx.lineWidth=1;const lt='|U| ('+T.rel+')';cx.font=F11;const lw=cx.measureText(lt).width;lab(cx,lt,v.W-20,26,'right','#7dffa0');lab(cx,'T',v.W-30-lw,26,'right','#ff4fb0');}
+const cstr=I=>I>=1e-3?I*1e3+' mA':Math.round(I*1e6)+' µA';
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['o_'+r.ob]} · ${cstr(r.I)}${OB[r.ob].t==='p'?(r.po>0?' (+)':' (−)'):''}</td><td>${dec(r.T,1)}</td><td>${ufmt(r.U)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.ob} I=${r.I} A pol=${r.po} T=${r.T} C U=${r.U} mV ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),o=OB[c.ob],cx=v.x,Q=rows.filter(r=>r.ok&&(o.t!=='p'||r.U!==0)&&r.ob===c.ob&&r.I===c.I);$('fitr').innerHTML='';
+  if(o.t==='p'){const tm=num('tm'),xs=Q.map(r=>1000/(r.T+273.15)),ys=Q.map(r=>Math.log(Math.abs(r.U)/1000/r.I)),lo=Math.min(2.2,...xs),hi=Math.max(3.45,...xs),y0=Math.min(...ys,2),y1=Math.max(...ys,7),{X,Y}=axes(v,lo,hi,Math.floor(y0),Math.ceil(y1),'1000/T (K⁻¹)','ln R');
+    dots(cx,X,Y,xs,ys);const S=Q.filter(r=>!isFinite(tm)||r.T>=tm);if(new Set(S.map(r=>r.T)).size>=3){const g=linfit(S.map(r=>1000/(r.T+273.15)),S.map(r=>Math.log(Math.abs(r.U)/1000/r.I)));fitline(cx,X,Y,g,lo,hi);$('fitr').innerHTML=`ln R = ${dec(g.a,2)} + ${dec(g.b,3)}·(1000/T) · ${S.length} ${T.pts}`;}else $('fitr').innerHTML=T.need3;}
+  else{const xs=Q.map(r=>r.T+273.15),ys=Q.map(r=>r.U/1000),{X,Y}=axes(v,0,480,0,o.Eg+0.3,'T (K)','U (V)');dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const g=linfit(xs,ys);fitline(cx,X,Y,g,0,480);$('fitr').innerHTML=`U = ${dec(g.a,4)} ${g.b<0?'−':'+'} ${dec(Math.abs(g.b)*1000,3)}·10⁻³·T (V, K)`;}else $('fitr').innerHTML=T.need3;}}
+const dref=(o,I)=>{const xs=[],ys=[];for(let T=293;T<=423;T+=10){xs.push(T);ys.push(Ud(o,T,I));}return linfit(xs,ys);};
+$('rec').onclick=()=>{const c=cfg(),t=num('vt'),u=num('vu');if(!isFinite(t)||!isFinite(u)){$('msg').textContent=T.need;return;}const ok=near(t,dT,0.25)&&near(u,dU,Math.max(0.06,0.003*Math.abs(dU)));rows.push({ob:c.ob,I:c.I,po:OB[c.ob].t==='p'?c.po:1,T:t,U:u,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),o=OB[c.ob],out=[],e1=num('e1'),u0=num('u0'),du=num('du');
+  if(isFinite(e1)){if(o.t!=='p')out.push(T.nop);else{const ok=near(e1,o.Eg,0.05*o.Eg);out.push(`<span ${okc(ok)}>E_g: ${ok?T.ok+(c.ob==='sx'?' — '+XP[0]:''):T.bade}</span>`);}}
+  if(isFinite(u0)||isFinite(du)){if(o.t!=='d')out.push(T.nod);else{const g=dref(o,c.I);if(isFinite(u0)){const ok=near(u0,g.a,0.03*g.a);out.push(`<span ${okc(ok)}>U₀: ${ok?T.ok:T.badu}</span>`);}if(isFinite(du)){const ok=near(du,g.b*1000,0.06*Math.abs(g.b)*1000);out.push(`<span ${okc(ok)}>dU/dT: ${ok?T.ok:T.badd}</span>`);}}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('lts').innerHTML=`${T.ts}: <b>${c.ts} °C</b>`;$('po').disabled=OB[c.ob].t!=='p';$('tm').disabled=OB[c.ob].t!=='p';gplot();}
+['ob','cu','po','ts','sp'].forEach(i=>$(i).addEventListener('input',info));$('tm').addEventListener('input',gplot);
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;const c=cfg();let rem=dt*c.sp;while(rem>1e-9){const h=Math.min(0.5,rem);phys(h,c);rem-=h;}acc+=dt;
+  if(acc>0.3){acc=0;dT=Tb+0.04*gauss();dU=Utrue(c)+0.02*gauss();hist.push([tsim,Tb,dU]);if(hist.length>4000)hist.splice(0,1000);setup();chart();}requestAnimationFrame(loop);}
+window.redraw=()=>{setup();chart();gplot();};
+window._demo=()=>{$('ob').value='ge';$('cu').value='0.001';info();for(let t=25;t<=170;t+=12){const U=1e-3*Rp(OB.ge,t+273.15)*1000;rows.push({ob:'ge',I:1e-3,po:1,T:t,U,ok:true});}for(let k=0;k<=600;k+=3){const tt=20+150*(1-Math.exp(-k/150));hist.push([k,tt,1e-3*Rp(OB.ge,tt+273.15)*1000]);}tsim=600;Tb=Tp=165;$('ts').value='165';info();tbl();};
+window._t={OB,XP,Rp,Ud,dref,UOFF,KB,set:(a,b)=>{Tb=a;Tp=b===undefined?a:b;},get:()=>({Tb,Tp,dT,dU}),cfg,rows:()=>rows};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <time id="upd" datetime="2026-12-19">19 December 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

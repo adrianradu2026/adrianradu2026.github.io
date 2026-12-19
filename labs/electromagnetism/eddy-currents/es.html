@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrientes de Foucault: un imán que cae por un tubo (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un imán de neodimio cae por un tubo vertical de un metro de cobre, aluminio, latón, acero inoxidable, una aleación desconocida o plástico, con distintos diámetros y espesores de pared, a temperatura ambiente o enfriado en nitrógeno líquido. Cronometras la caída o lees los impulsos de las bobinas del tubo, y hallas la velocidad límite, el coeficiente de frenado y la conductividad de una aleación desconocida.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/electromagnetism/eddy-currents/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/electromagnetism/eddy-currents/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/electromagnetism/eddy-currents/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/electromagnetism/eddy-currents/">
+<link rel="canonical" href="https://adrianradu.com/labs/electromagnetism/eddy-currents/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corrientes de Foucault: un imán que cae por un tubo (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un imán de neodimio cae por un tubo vertical de un metro de cobre, aluminio, latón, acero inoxidable, una aleación desconocida o plástico, con distintos diámetros y espesores de pared, a temperatura ambiente o enfriado en nitrógeno líquido. Cronometras la caída o lees los impulsos de las bobinas del tubo, y hallas la velocidad límite, el coeficiente de frenado y la conductividad de una aleación desconocida.">
+<meta property="og:url" content="https://adrianradu.com/labs/electromagnetism/eddy-currents/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/electromagnetism/eddy-currents/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/10}#f1{aspect-ratio:16/7}#f1 canvas{touch-action:none;cursor:ew-resize}.big{font:600 34px monospace;color:#7dffa0;background:#1c0a16;border:1px solid #7a2e62;border-radius:8px;text-align:center;padding:4px}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#electromagnetism">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Corrientes de Foucault: un imán que cae por un tubo</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un imán que se deja caer por un tubo de cobre baja <span class="hl hw">despacio y a velocidad constante</span>, aunque el tubo no es magnético. El flujo variable induce <span class="hl hc">corrientes de Foucault</span> en la pared, y su campo frena el imán (ley de Lenz). Mides la <span class="hl hb">velocidad límite</span> y ves cómo depende el frenado del material y de la geometría.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="eddy-currents-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="mt">Tubo</label><select id="mt"><option value="cu" selected>cobre</option><option value="al">aluminio</option><option value="br">latón</option><option value="ss">acero inoxidable</option><option value="ux">aleación desconocida X</option><option value="pvc">plástico (PVC)</option></select></div><div><label for="tc">Temperatura del tubo</label><select id="tc"><option value="r" selected>ambiente (20 °C)</option><option value="c">enfriado en nitrógeno líquido (77 K)</option></select></div></div><div class="row"><div><label for="id">Diámetro interior</label><select id="id"><option value="13">13 mm</option><option value="16" selected>16 mm</option><option value="20">20 mm</option></select></div><div><label for="wt">Espesor de la pared</label><select id="wt"><option value="1">1 mm</option><option value="1.5" selected>1,5 mm</option><option value="2">2 mm</option><option value="3">3 mm</option></select></div></div><div class="row"><div><label for="mg">Cuerpo que cae</label><select id="mg"><option value="1" selected>un imán</option><option value="2">dos imanes unidos</option><option value="3">tres imanes unidos</option><option value="d">cilindro de aluminio (control)</option></select></div><div><label for="me">Medida</label><select id="me"><option value="s" selected>cronómetro de mano</option><option value="c">bobinas en el tubo y registrador</option></select></div></div><p class="er" id="hi"></p><div class="row"><button id="go">Soltar</button><button id="stp">Detener el cronómetro</button><button id="ffw">⏩ ×10</button></div><div class="meter" id="rt"></div><div class="row"><div><label for="vt">t o Δt medido (s)</label><input id="vt" type="number" step="0.001"></div><button id="rec">Registrar</button></div><div class="row"><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>configuración</th><th>tiempo</th><th>v (cm/s)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gr">Gráfica</label><select id="gr"><option value="s" selected>k frente a σ (misma geometría)</option><option value="w">k frente al espesor de la pared</option><option value="n">v frente al número de imanes</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Para la configuración actual calcula la velocidad límite v, el coeficiente de frenado k = mg/v y, comparando la aleación X con los tubos conocidos de la misma geometría, su conductividad.</p><div class="row"><div><label for="cv">v (cm/s)</label><input id="cv" type="number" step="0.01"></div><div><label for="ck">k (N·s/m)</label><input id="ck" type="number" step="0.001"></div><div><label for="cs">σ_X (10⁷ S/m)</label><input id="cs" type="number" step="0.01"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(!Number.isInteger(v)||v<1||v>5)v=0;
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>Un tubo vertical de 1,000 m de largo está sujeto en un soporte sobre un cojín de espuma. Los tubos tienen un diámetro interior de 13, 16 o 20 mm y paredes de 1, 1,5, 2 o 3 mm, de cobre, aluminio, latón, acero inoxidable (no magnético), una aleación desconocida X o PVC transparente. El tubo metálico puede enfriarse en nitrógeno líquido antes de la medida. El cuerpo que cae es un imán cilíndrico de neodimio-hierro-boro, de 12 mm de diámetro y 12 mm de altura, magnetizado axialmente, o dos o tres de estos imanes unidos; un cilindro de aluminio del mismo tamaño sirve de control. La masa se lee en una balanza.</p><p>El tiempo de caída se mide con un cronómetro de mano, que se pone en marcha al soltar el cuerpo y se detiene cuando sale por el extremo inferior, o con cuatro bobinas de 50 espiras enrolladas en el tubo a 20, 40, 60 y 80 cm del extremo superior, conectadas a un registrador. En la pantalla del registrador se arrastran dos cursores verticales.</p><p>Qué simula la aplicación: el movimiento del cuerpo bajo su peso y la fuerza de frenado de las corrientes de Foucault. El flujo del imán a través de cada anillo de la pared se calcula exactamente para un cilindro magnetizado uniformemente (con integrales elípticas), y la fuerza se obtiene de la potencia disipada en la pared, también cuando el imán entra en el tubo y sale de él. Se supone que el imán cae centrado, sin rozar la pared y sin inclinarse, y que las corrientes inducidas son lentas (su propio campo es despreciable). La inducción remanente del imán, las conductividades de los tubos y la de la aleación X varían un poco de un estudiante a otro. El cronometraje, las lecturas y los cálculos son tuyos.</p></details>
+<details><summary>Teoría</summary><p>Cuando el imán baja, el flujo magnético a través de cada anillo horizontal de la pared del tubo varía: crece debajo del imán y disminuye encima de él. En el anillo aparece una fuerza electromotriz e = −dΦ/dt = −v·∂Φ/∂z, y por el metal circulan corrientes circulares, las corrientes de Foucault. Según la ley de Lenz, las corrientes de debajo del imán lo repelen y las de encima lo atraen: ambas frenan el movimiento. La potencia disipada por efecto Joule en la pared, P = σ∫e²/(2πr) dr dz, es igual al trabajo de la fuerza de frenado, P = F·v; como e es proporcional a v, la fuerza es proporcional a la velocidad: F = k·v.</p><p>La ecuación del movimiento, m·dv/dt = mg − kv, da una aproximación exponencial a la velocidad límite v<sub>lím</sub> = mg/k, con constante de tiempo τ = m/k = v<sub>lím</sub>/g. Para un imán en un tubo de cobre τ es de unos milisegundos: prácticamente todo el recorrido se hace a velocidad constante. El coeficiente k es proporcional a la conductividad σ y crece con el espesor de la pared, pero cada vez más despacio, porque las capas exteriores están más lejos del imán. Para un imán pequeño frente al tubo (un dipolo de momento m<sub>d</sub>) y una pared delgada de espesor w de radio a, k = 45μ₀²m<sub>d</sub>²σw/(1024a⁴): el frenado disminuye muy deprisa con el diámetro del tubo.</p><p>Un imán largo no es un dipolo: su campo se parece al de dos polos magnéticos en sus extremos. El frenado procede sobre todo de las zonas cercanas a los polos, así que con dos o tres imanes unidos k crece mucho más despacio que el peso, y la velocidad límite aumenta. Enfriar los metales puros en nitrógeno líquido aumenta mucho su conductividad (la del cobre unas 6–7 veces), y por tanto el frenado; en las aleaciones el aumento es menor. El acero inoxidable conduce unas 40 veces peor que el cobre: el cuerpo acelera casi libremente y no alcanza la velocidad límite en un metro. El tubo de plástico y el cilindro no magnético muestran la caída libre, t = √(2L/g) ≈ 0,45 s.</p></details>
+<details><summary>Modo de trabajo</summary><p>Elige el tubo de cobre de 16 mm de diámetro interior y pared de 1,5 mm y un solo imán. Con el cronómetro, suelta el imán y detén el cronómetro cuando salga por abajo; repite 3–5 veces y calcula la media. Pasa luego a las bobinas del tubo: tras la caída, coloca los cursores en los cruces por cero de las señales de B1 y B4 y lee Δt (las bobinas están separadas 60 cm). Compara las velocidades obtenidas con los dos métodos.</p><p>Manteniendo la geometría y el imán, cambia el material: cobre, aluminio, latón, aleación X, y después el cobre y el aluminio enfriados en nitrógeno líquido. Para el cobre, varía el espesor de la pared y el diámetro interior. Repite con dos y tres imanes unidos. Usa el control de aluminio y el tubo de plástico para ver la caída libre, y después el tubo de acero inoxidable.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Con las bobinas, v = 0,600 m/Δt; con el cronómetro, v ≈ (L + ℓ)/t, donde ℓ es la altura del imán (el cuerpo debe salir del todo del tubo), una corrección despreciable con un frenado fuerte. El coeficiente de frenado es k = mg/v. La gráfica de k frente a σ, para los tubos conocidos de la misma geometría con el mismo imán, es una recta que pasa por el origen; el nivel de k de la aleación X, sobre la misma recta, da σ<sub>X</sub>. Las conductividades a 20 °C son: cobre 5,8·10⁷ S/m, aluminio (aleación de tubos) 3,3·10⁷ S/m, latón 1,6·10⁷ S/m, acero inoxidable 1,4·10⁶ S/m.</p><p>Para los tubos enfriados, el cociente k(77 K)/k(20 °C) es el cociente de las conductividades. Representa k frente al espesor de la pared y comenta su crecimiento cada vez más lento. Compara k para los diámetros interiores de 13, 16 y 20 mm. Representa la velocidad límite frente al número de imanes y explica por qué aumenta. Estima la constante de tiempo τ = v/g y comprueba que el movimiento es prácticamente uniforme.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>La proporcionalidad entre k y σ confirma el origen eléctrico del frenado: el tubo de plástico, igual de grueso, no frena nada, y un cuerpo no magnético cae libremente por el tubo de cobre. La velocidad constante significa que la energía potencial perdida se convierte íntegramente en calor en la pared (P = mgv). Si el tiempo del cronómetro da una velocidad algo menor que las bobinas, la causa es el tiempo de reacción y que el imán tiene que salir del todo del tubo.</p><p>El mismo frenado sin contacto se usa en los frenos de corrientes de Foucault de trenes y camiones, en los amortiguadores de los instrumentos de medida, en los contadores eléctricos antiguos, en los separadores de residuos no férricos y en los trenes de levitación magnética. Las corrientes de Foucault son indeseables en los núcleos de los transformadores, que por eso se hacen de chapas aisladas o de ferrita.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: corrientes de Foucault", "t_cu": "cobre", "t_al": "aluminio", "t_br": "latón", "t_ss": "acero inox.", "t_ux": "aleación X", "t_pvc": "PVC", "mass": "masa en la balanza", "dummy": "cilindro de aluminio Ø 12 × 12 mm, no magnético", "magn": "imán NdFeB", "coils": "bobinas B1–B4: 20, 40, 60, 80 cm", "sw": "cronómetro (s)", "nolog": "El registrador solo se usa con las bobinas en el tubo.", "noff": "El avance rápido solo es posible con el registrador; el cronómetro se lee en tiempo real.", "dum": "control", "uxl": "línea de puntos: aleación X", "need_s": "Registra al menos dos materiales conocidos con el mismo diámetro, el mismo espesor y el mismo imán.", "need_w": "Registra varios espesores de pared para el mismo material, diámetro e imán.", "nm": "número de imanes", "need_n": "Registra uno, dos y tres imanes en el mismo tubo.", "need": "Escribe el tiempo medido.", "nofall": "Deja primero que el cuerpo caiga hasta salir del tubo.", "badc": "El Δt entre los pasos por el centro de las bobinas B1 y B4 (donde la señal cruza el cero) es otro.", "bads": "Detén el cronómetro y escribe exactamente el tiempo que muestra.", "novt": "El cuerpo no magnético o el tubo de plástico no frenan: la caída es libre.", "novt2": "En este tubo el frenado es demasiado débil: el cuerpo no alcanza la velocidad límite en un metro, y v = L/t no es la velocidad límite.", "ok": "resultado correcto ✓", "badv": "Velocidad límite: v = 0,6 m/Δt (bobinas) o v ≈ (L + ℓ)/t (cronómetro), con L = 1 m y ℓ la longitud del imán.", "badk": "k = mg/v, con m en kilogramos y v en m/s.", "badsx": "En la misma geometría k es proporcional a σ: σ_X = σ_Cu·k_X/k_Cu.", "needr": "Escribe al menos un resultado.", "h_s": "Pulsa «Soltar»: el cronómetro arranca con el imán. Detenlo (el botón o la barra espaciadora) cuando el imán salga por abajo.", "h_c": "Las cuatro bobinas del tubo dan un impulso doble al paso del imán. Lleva los cursores del registrador a los cruces por cero de las señales B1 y B4 y lee Δt."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){window.addEventListener('blur',()=>{hold=0;});for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){if(![f.a,f.b,x0,x1].every(Number.isFinite))return;cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// magnet (uniformly magnetized cylinder) falling in a conducting tube; quasi-static eddy currents: F = v·σ∫∫(∂Φ/∂z)²/(2πr) dr dz, exact axisymmetric flux
+const MU0=4e-7*Math.PI,G0=9.81,LT=1.000,RM=0.006,LM1=0.012,BR=1.25*(1+0.02*gauss()),M1=7500*Math.PI*RM*RM*LM1*(1+0.01*gauss()),ZC=[0.2,0.4,0.6,0.8],NC=50;
+const SIG={cu:5.8e7,al:3.3e7,br:1.6e7,ss:1.4e6,pvc:0,ux:(1.2+2.4*Math.random())*1e7},COLD={cu:6.5,al:2.4,br:1.5,ss:1.25,pvc:1,ux:1.8};
+for(const k in SIG)if(k!=='ux')SIG[k]*=1+0.02*gauss();
+function KE(m){let a=1,b=Math.sqrt(1-m),sum=m/2,p=0.5;for(let i=0;i<40&&Math.abs(a-b)>1e-15;i++){const an=(a+b)/2,bn=Math.sqrt(a*b),cn=(a-b)/2;p*=2;sum+=p*cn*cn;a=an;b=bn;}const K=Math.PI/(2*a);return[K,K*(1-sum)];}
+function mloop(a,b,z){const m=4*a*b/((a+b)**2+z*z),k=Math.sqrt(m),[K,E]=KE(Math.min(m,1-1e-12));return MU0*Math.sqrt(a*b)*((2/k-k)*K-2/k*E);}
+// dPhi/dz of the magnet through a circle of radius r at axial offset u from the magnet centre
+const dphi=(r,u,L)=>BR/MU0*(mloop(RM,r,u+L/2)-mloop(RM,r,u-L/2));
+const cfg=()=>({mt:$('mt').value,id:+$('id').value,w:+$('wt').value,tc:$('tc').value,mg:$('mg').value,me:$('me').value});
+const nmag=c=>c.mg==='d'?0:+c.mg,Lmag=c=>c.mg==='d'?LM1:LM1*nmag(c),mass=c=>c.mg==='d'?2700*Math.PI*RM*RM*LM1:M1*nmag(c);
+const sigma=c=>SIG[c.mt]*(c.tc==='c'?COLD[c.mt]:1);
+const DU=5e-4,NU=1200;let gcache={};
+// cumulative ∫ g(u) du with g(u) = ∫ (dΦ/dz)²/(2πr) dr over the wall, for a tube of given radii and magnet length
+function gcum(c){const key=[c.id,c.w,c.mg].join();if(gcache[key])return gcache[key];const a=c.id/2000,b=a+c.w/1000,L=Lmag(c),nr=10,C=new Float64Array(2*NU+1);let acc=0;
+  for(let i=-NU;i<=NU;i++){const u=i*DU;let g=0;for(let j=0;j<nr;j++){const r=a+(j+0.5)*(b-a)/nr,d=dphi(r,u,L);g+=d*d/(TAU*r)*(b-a)/nr;}acc+=g*DU;C[i+NU]=acc;}
+  return gcache[key]=C;}
+const Cat=(C,u)=>{const x=u/DU+NU;if(x<=0)return 0;if(x>=2*NU)return C[2*NU];const i=Math.floor(x),f=x-i;return C[i]*(1-f)+C[i+1]*f;};
+// damping coefficient k(p) for magnet centre at depth p (tube from 0 to LT)
+function kof(c,C,p){if(c.mg==='d')return 0;return sigma(c)*(Cat(C,LT-p)-Cat(C,-p));}
+function run(c){const C=c.mg==='d'||c.mt==='pvc'?null:gcum(c),m=mass(c),L=Lmag(c),dt=2e-4,P=[];let p=-L/2,v=0,t=0,tex=NaN,k0=C?kof(c,C,LT/2):0;
+  for(let i=0;i<5e6&&p<LT+0.25;i++){const k=C?kof(c,C,p):0,a=G0-k*v/m;v+=a*dt;p+=v*dt;t+=dt;if(isNaN(tex)&&p-L/2>=LT)tex=t;if(i%25===0)P.push([t,p,v]);}
+  return{P,tex,vt:k0?m*G0/k0:NaN,k0,m,L};}
+function pAt(tr,t){const P=tr.P;if(t<=0)return P[0][1];let lo=0,hi=P.length-1;if(t>=P[hi][0])return P[hi][1];while(hi-lo>1){const md=(lo+hi)>>1;P[md][0]<t?lo=md:hi=md;}const f=(t-P[lo][0])/(P[hi][0]-P[lo][0]);return P[lo][1]*(1-f)+P[hi][1]*f;}
+// pickup-coil voltages (50 turns around the tube)
+function coilU(c,tr,t){if(c.mg==='d')return[0,0,0,0];const P=tr.P;let lo=0,hi=P.length-1;while(hi-lo>1){const md=(lo+hi)>>1;P[md][0]<t?lo=md:hi=md;}const q=P[lo],ro=c.id/2000+c.w/1000+0.001;
+  return ZC.map(z=>-NC*q[2]*dphi(ro,z-q[1],tr.L));}
+let tr=null,t0=0,run0=false,sw=0,swOn=false,ff=1,cur=[0.2,0.8],drag=-1,rows=[],last=performance.now(),tsim=0;
+const fmtS=t=>dec(t,2)+' s';
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),y0=H*0.07,sc=H*0.78/LT,Y=z=>y0+z*sc,tx=W*0.2,tw=Math.max(14,(c.id/1000+2*c.w/1000)*sc*1.6),iw=c.id/1000*sc*1.6;cx.clearRect(0,0,W,H);
+  // ruler
+  cx.fillStyle='#e8dfe6';cx.fillRect(tx-tw/2-38,Y(0),16,LT*sc);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='center';for(let z=0;z<=100;z+=2){const y=Y(z/100);cx.beginPath();cx.moveTo(tx-tw/2-38,y);cx.lineTo(tx-tw/2-38+(z%10?5:10),y);cx.stroke();}
+  for(let z=0;z<=100;z+=20)lab(cx,String(z),tx-tw/2-46,Y(z/100)+4,'right');
+  // tube
+  const col={cu:'#c87a4a',al:'#c9ccd2',br:'#d6b25c',ss:'#9aa0a8',pvc:'rgba(220,230,240,0.25)',ux:'#a79a8e'}[c.mt];cx.fillStyle=col;cx.fillRect(tx-tw/2,Y(0),tw,LT*sc);
+  if(c.tc==='c'){cx.fillStyle='rgba(180,220,255,.25)';cx.fillRect(tx-tw/2-3,Y(0),tw+6,LT*sc);lab(cx,'77 K',tx,Y(0)-6,'center','#9ec5e8');}
+  if(c.mt==='pvc'){cx.strokeStyle='#d8d8e8';cx.strokeRect(tx-tw/2,Y(0),tw,LT*sc);cx.strokeRect(tx-iw/2,Y(0),iw,LT*sc);}
+  if(c.me==='c'){cx.strokeStyle='#ffd166';cx.lineWidth=3;for(const z of ZC){cx.beginPath();cx.moveTo(tx-tw/2-4,Y(z));cx.lineTo(tx+tw/2+4,Y(z));cx.stroke();}cx.lineWidth=1;ZC.forEach((z,i)=>lab(cx,`B${i+1}`,tx+tw/2+8,Y(z)+4,'left','#ffd166'));}
+  // magnet: visible outside the metal tube, or through PVC
+  const L=Lmag(c),p=tr?pAt(tr,tsim):-L/2,top=Math.min(p-L/2,LT+0.12),bot=Math.min(p+L/2,LT+0.12);const mw=RM*2*sc*1.6;
+  cx.save();if(c.mt!=='pvc'){cx.beginPath();cx.rect(0,0,W,Y(0));cx.rect(0,Y(LT),W,H-Y(LT));cx.clip();}
+  if(c.mg==='d'){cx.fillStyle='#d9dde2';cx.fillRect(tx-mw/2,Y(top),mw,Math.max(2,(bot-top)*sc));}else for(let k=0;k<nmag(c);k++){const zt=top+k*LM1;cx.fillStyle='#c0303a';cx.fillRect(tx-mw/2,Y(zt),mw,LM1*sc/2);cx.fillStyle='#3a5fc0';cx.fillRect(tx-mw/2,Y(zt+LM1/2),mw,LM1*sc/2);}cx.restore();
+  // pad
+  cx.fillStyle='#5a4a60';cx.fillRect(tx-30,Y(LT+0.13),60,8);
+  // info panel
+  const rx=W*0.42;lab(cx,`${T['t_'+c.mt]} · Ø ${c.id} mm · ${dec(c.w,1)} mm · L = 1,000 m`.replace('1,000',dec(1,3)),rx,H*0.1,'left','#ffffff');
+  lab(cx,`${T.mass}: ${dec(mass(c)*1000,2)} g`,rx,H*0.18,'left');lab(cx,`${c.mg==='d'?T.dummy:T.magn+' Ø 12 × '+dec(L*1000,0)+' mm'}`,rx,H*0.25,'left');
+  if(c.me==='c')lab(cx,T.coils,rx,H*0.32,'left','#ffd166');
+  lab(cx,T.sw,rx,H*0.47,'left');cx.fillStyle='#1c0a16';cx.fillRect(rx,H*0.5,W*0.36,H*0.17);cx.strokeStyle='#7a2e62';cx.strokeRect(rx,H*0.5,W*0.36,H*0.17);cx.font=`600 ${Math.round(H*0.12)}px monospace`;cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(dec(sw,2),rx+W*0.34,H*0.645);
+  if(ff>1)lab(cx,'×10',rx,H*0.78,'left','#ffd166');}
+function logger(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.fillStyle='#06140c';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(120,200,150,.22)';for(let i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*W/10,0);cx.lineTo(i*W/10,H);cx.stroke();}for(let j=0;j<=4;j++){cx.beginPath();cx.moveTo(0,j*H/4);cx.lineTo(W,j*H/4);cx.stroke();}
+  if(c.me!=='c'){lab(cx,T.nolog,W/2,H/2,'center','#7dffb0');return;}
+  const tm=tr&&isFinite(tr.tex)?tr.tex*1.05:20,X=t=>t/tm*W,cols=['#ffd166','#5ff5f0','#ff8ccf','#9ec5e8'];let umax=1e-4;
+  if(tr){const tt=Math.min(tsim,tm);for(let i=0;i<=800;i++){const t=i/800*tt,u=coilU(c,tr,t);for(const q of u)umax=Math.max(umax,Math.abs(q));}
+    for(let k=0;k<4;k++){cx.strokeStyle=cols[k];cx.lineWidth=1.4;cx.beginPath();for(let i=0;i<=800;i++){const t=i/800*tt,u=coilU(c,tr,t)[k]+umax*0.004*gauss();const y=H/2-u/umax*H*0.42;i?cx.lineTo(X(t),y):cx.moveTo(X(t),y);}cx.stroke();}cx.lineWidth=1;}
+  for(const[k,cl]of[[0,'#ff8ccf'],[1,'#ff4fb0']]){cx.strokeStyle=cl;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(cur[k]*W,0);cx.lineTo(cur[k]*W,H);cx.stroke();cx.setLineDash([]);}
+  const ta=cur[0]*tm,tb=cur[1]*tm;lab(cx,`${dec(tm/10,tm<2?3:2)} s/div`,W-8,H-8,'right','#7dffb0');$('rt').textContent=`t₁ = ${dec(ta,3)} s, t₂ = ${dec(tb,3)} s, Δt = ${dec(Math.abs(tb-ta),3)} s`;}
+const xpos=e=>{const b=$('c1').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));};
+$('c1').onpointerdown=e=>{const x=xpos(e);drag=Math.abs(x-cur[0])<Math.abs(x-cur[1])?0:1;$('c1').setPointerCapture(e.pointerId);cur[drag]=x;logger();};
+$('c1').onpointermove=e=>{if(drag<0)return;cur[drag]=xpos(e);logger();};$('c1').onpointerup=()=>{drag=-1;};
+$('go').onclick=()=>{tr=run(cfg());tsim=0;sw=0;swOn=true;run0=true;ff=1;$('msg').textContent='';};
+$('stp').onclick=()=>{swOn=false;};
+$('ffw').onclick=()=>{if(cfg().me!=='c'){$('msg').textContent=T.noff;return;}if(run0)ff=10;};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&swOn&&document.activeElement.tagName!=='INPUT'){e.preventDefault();swOn=false;}});
+const cfgs=r=>`${T['t_'+r.mt]}${r.tc==='c'?' 77 K':''} · Ø${r.id}/${dec(r.w,1)} · ${r.mg==='d'?T.dum:r.mg+'×'}`;
+const vrow=r=>r.me==='c'?0.6/r.t:(LT+Lmag(r))/r.t,krow=r=>mass(r)*G0/vrow(r);
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="white-space:normal;text-align:left">${cfgs(r)}</td><td>${r.me==='c'?'Δt':'t'} = ${dec(r.t,r.me==='c'?3:2)} s</td><td>${dec(vrow(r)*100,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.mt}${r.tc==='c'?' 77K':''} ID=${r.id}mm w=${r.w}mm magnets=${r.mg} ${r.me==='c'?'dt':'t'}=${r.t} s v=${dec(vrow(r)*100,3)} cm/s ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),g=$('gr').value,cx=v.x;$('fitr').innerHTML='';let Q=rows.filter(r=>r.ok&&r.mg!=='d'&&r.mt!=='pvc');
+  if(g==='s'){Q=Q.filter(r=>r.id===c.id&&r.w===c.w&&r.mg===c.mg);const NOM={cu:5.8,al:3.3,br:1.6,ss:0.14},K=Q.filter(r=>r.mt!=='ux'&&r.tc==='r'),U=Q.filter(r=>r.mt==='ux'&&r.tc==='r'),xs=K.map(r=>NOM[r.mt]),ys=Q.map(krow),{X,Y}=axes(v,0,Math.max(6,...xs)*1.1,0,Math.max(0.2,...K.map(krow),...U.map(krow))*1.15,'σ (10⁷ S/m)','k (N·s/m)');dots(cx,X,Y,xs,K.map(krow));
+    for(const r of U){cx.strokeStyle='#9ec5e8';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(krow(r)));cx.lineTo(v.W-14,Y(krow(r)));cx.stroke();cx.setLineDash([]);}
+    if(K.length>=2){const f=origfit(xs,K.map(krow));fitline(cx,X,Y,f,0,Math.max(...xs)*1.1);$('fitr').innerHTML=`k = ${sig(f.b,4)} N·s/m · σ/(10⁷ S/m)`+(U.length?` · ${T.uxl}`:'');}else $('fitr').innerHTML=T.need_s;}
+  else if(g==='w'){Q=Q.filter(r=>r.mt===c.mt&&r.tc===c.tc&&r.id===c.id&&r.mg===c.mg);const xs=Q.map(r=>r.w),ys=Q.map(krow),{X,Y}=axes(v,0,3.3,0,Math.max(0.2,...ys)*1.15,'w (mm)','k (N·s/m)');dots(cx,X,Y,xs,ys);$('fitr').innerHTML=Q.length<2?T.need_w:'';}
+  else{Q=Q.filter(r=>r.mt===c.mt&&r.tc===c.tc&&r.id===c.id&&r.w===c.w);const xs=Q.map(r=>+r.mg),ys=Q.map(r=>vrow(r)*100),{X,Y}=axes(v,0,3.5,0,Math.max(1,...ys)*1.15,T.nm,'v (cm/s)');dots(cx,X,Y,xs,ys);$('fitr').innerHTML=Q.length<2?T.need_n:'';}}
+$('rec').onclick=()=>{const c=cfg(),t=num('vt');if(!isFinite(t)||t<=0){$('msg').textContent=T.need;return;}if(!tr||!isFinite(tr.tex)||tsim<tr.tex){$('msg').textContent=T.nofall;return;}let ok;
+  if(c.me==='c'){const i1=tr.P.findIndex(q=>q[1]>=ZC[0]),i4=tr.P.findIndex(q=>q[1]>=ZC[3]),dt=tr.P[i4][0]-tr.P[i1][0];ok=near(t,dt,0.01*dt+0.003);$('msg').textContent=ok?'':T.badc;}
+  else{ok=!swOn&&near(t,sw,0.006);$('msg').textContent=ok?'':T.bads;}
+  rows.push(Object.assign({},c,{t,ok}));tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),o=[],vv=num('cv'),kk=num('ck'),sx=num('cs');const r=tr||run(c);
+  const far=isFinite(r.vt)&&3*r.vt*r.vt/G0>0.3;if((isFinite(vv)||isFinite(kk))&&far)o.push(T.novt2);if(isFinite(vv)&&!far){if(!isFinite(r.vt))o.push(T.novt);else{const ok=near(vv,r.vt*100,0.05*r.vt*100);o.push(`<span ${okc(ok)}>v: ${ok?T.ok:T.badv}</span>`);}}
+  if(isFinite(kk)&&!far){if(!r.k0)o.push(T.novt);else{const ok=near(kk,r.k0,0.06*r.k0);o.push(`<span ${okc(ok)}>k: ${ok?T.ok:T.badk}</span>`);}}
+  if(isFinite(sx)){const st=SIG.ux/1e7,ok=near(sx,st,0.08*st);o.push(`<span ${okc(ok)}>σ_X: ${ok?T.ok:T.badsx}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();if(c.mt==='pvc'&&c.tc==='c'){$('tc').value='r';}$('hi').textContent=T['h_'+c.me];tr=null;tsim=0;sw=0;swOn=false;run0=false;scene();logger();gplot();}
+['mt','id','wt','tc','mg','me'].forEach(i=>{$(i).onchange=info;});$('gr').onchange=gplot;
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(run0&&tr){tsim+=dt*ff;if(swOn)sw+=dt*ff;if(tsim>tr.P[tr.P.length-1][0]){run0=false;}scene();logger();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();logger();gplot();};
+window._demo=()=>{$('mt').value='cu';$('id').value='16';$('wt').value='1.5';$('me').value='c';$('mg').value='1';info();const c=cfg();tr=run(c);tsim=tr.tex+0.3;sw=0;run0=false;const tm=tr.tex*1.05;const i1=tr.P.findIndex(q=>q[1]>=ZC[0]),i4=tr.P.findIndex(q=>q[1]>=ZC[3]);cur=[tr.P[i1][0]/tm,tr.P[i4][0]/tm];
+  for(const[mt,tc]of[['cu','r'],['al','r'],['br','r'],['ss','r'],['cu','c'],['ux','r']]){const q=Object.assign({},c,{mt,tc,me:'c'}),t2=run(q),a=t2.P.findIndex(x=>x[1]>=ZC[0]),b=t2.P.findIndex(x=>x[1]>=ZC[3]);rows.push(Object.assign(q,{t:t2.P[b][0]-t2.P[a][0],ok:true}));}$('gr').value='s';tbl();scene();logger();};
+window._t={run,cfg,SIG,M1,BR,kof,gcum,mass,Lmag,dphi,sigma,rows:()=>rows,tr:()=>tr};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

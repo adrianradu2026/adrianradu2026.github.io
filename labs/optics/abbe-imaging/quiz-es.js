@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para la formación de imágenes según Abbe (español).
+const QUIZ=[
+ {q:"¿Qué se ve en el plano focal de la lente cuando el objeto es una red?",o:["los máximos de difracción de la red","la imagen reducida de la red","una mancha uniforme"],a:0,e:"El plano focal contiene la transformada de Fourier del objeto."},
+ {"q": "¿Qué par de órdenes reproduce en la imagen el período fundamental de la red A?", "o": ["0 y +1", "−1 y +1", "0 y +2"], "a": 0, "e": "El período de las franjas es el período de la red ampliada dividido por el valor absoluto de la diferencia entre los órdenes."},
+ {q:"Predice y luego comprueba: con la malla B y una rendija horizontal estrecha (solo pasa la fila central de puntos), en la pantalla se ven…",o:["solo líneas verticales","solo líneas horizontales","la misma malla"],a:0,e:"La fila horizontal de puntos contiene solo la periodicidad en la dirección x, es decir, líneas verticales."},
+ {q:"Predice y luego comprueba: con la red A y el anillo ajustado para que solo pasen los órdenes ±1, el período de la imagen…",o:["se reduce a la mitad","se duplica","no cambia"],a:0,e:"Los órdenes +1 y −1 difieren en dos unidades, así que su interferencia tiene el período p/2."},
+ {make(){const p=qr(30,90),d=632.8e-6*100/(p*1e-3);return{q:`Calcula: la distancia entre máximos vecinos en el plano focal (f = 100 mm, λ = 632,8 nm) para una red de p = ${p} µm (en mm).`,a:d,u:"mm",tol:0.02,e:`Δ = λ·f/p = ${qf(d,3)} mm.`};}},
+ {make(){const d=qr(80,200)/100,p=632.8e-6*100/d*1000;return{q:`Calcula: el período de una red cuyos máximos vecinos distan ${qf(d,3)} mm (f = 100 mm, λ = 632,8 nm), en µm.`,a:p,u:"µm",tol:0.02,e:`p = λ·f/Δ = ${qf(p,3)} µm.`};}},
+ {q:"Mide en la aplicación: para la malla B, los máximos están más juntos en la dirección…",o:["y (vertical)","x (horizontal)","igual en ambas"],a:0,e:"El período vertical es mayor, así que el paso λ·f/p es menor."},
+ {q:"Mide en la aplicación: con la red A y el diafragma circular, las líneas desaparecen de la imagen cuando el radio baja de…",o:["la distancia Δ entre máximos vecinos","la mitad de Δ","el doble de Δ"],a:0,e:"Entonces el diafragma corta los órdenes ±1 y solo queda el orden cero."}
+];

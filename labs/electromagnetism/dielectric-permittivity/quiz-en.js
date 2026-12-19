@@ -1,0 +1,11 @@
+// Quiz questions for the permittivity of dielectrics (English).
+const QUIZ=[
+ {q:"Why does the capacitance of a capacitor increase when a dielectric is inserted?",o:["the dielectric polarises, and the bound charges weaken the field for the same charge on the plates","the dielectric conducts current","the dielectric reduces the distance between the plates"],a:0,e:"C = ε_rε₀A/d."},
+ {q:"What effect does a thin layer of air between the glass plate and the electrode have?",o:["it reduces the capacitance, hence the apparent ε_r","it increases the capacitance","it has no effect"],a:0,e:"The air layer is in series with the dielectric."},
+ {q:"Predict, then check: in air, when the distance between the plates doubles, the measured capacitance…",o:["falls, but slightly less than by half","falls exactly by half","stays the same"],a:0,e:"The stray capacitance and the edge effect do not halve."},
+ {q:"Predict, then check: for distilled water, the apparent capacitance at 100 Hz compared with 100 kHz is…",o:["much larger","smaller","the same"],a:0,e:"Electrode polarisation by the ions in the water."},
+ {q:"Measure in the app: approximately what is ε_r of Perspex at 100 Hz?",a:3.7,u:"",abs:0.2,e:"Perspex, which is polar, has ε_r ≈ 3.7 at low frequencies and ≈ 2.9 at 100 kHz."},
+ {q:"Measure in the app: what is the capacitance of the plates in air, with the guard ring connected, at a distance of 2.00 mm? (approximately, in pF)",a:145,u:"pF",abs:6,e:"With the guard ring: ε₀A/d ≈ 139 pF for the 200 mm electrode, plus the stray capacitance."},
+ {make(){const D=qr(200,300),d=qr(10,50)/10,C=8.854e-12*Math.PI*(D/2000)**2/(d*1e-3)*1e12;return{q:`Calculate: the capacitance (pF) of two discs ${D} mm in diameter, ${qf(d,2)} mm apart in air, without the edge effect.`,a:C,u:"pF",tol:0.02,e:`C = ε₀πR²/d = ${qf(C,4)} pF.`};}},
+ {make(){const t=qr(10,50)/10,er=qr(25,75)/10,g=qr(2,8)/100,app=t/(g+t/er);return{q:`Calculate: a plate ${qf(t,2)} mm thick with ε_r = ${qf(er,2)} is pressed between the electrodes, but an air layer of ${qf(g,2)} mm remains. What apparent ε_r do you get if you assume the dielectric fills the distance t?`,a:app,u:"",tol:0.02,e:`ε_ap = t/(g + t/ε_r) = ${qf(app,3)}.`};}}
+];

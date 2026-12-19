@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo Peltier (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un módulo termoeléctrico entre un bloque refrigerado por agua y un bloque aislado con calefactor, usado como enfriador, como bomba de calor y como generador. Mides la diferencia de temperatura en función de la corriente, la tensión y la potencia entregadas a una carga, y determinas el coeficiente Seebeck, la resistencia interna, la conductancia térmica, el coeficiente de rendimiento y la eficiencia.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/solid-state/peltier-module/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/solid-state/peltier-module/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/solid-state/peltier-module/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/solid-state/peltier-module/">
+<link rel="canonical" href="https://adrianradu.com/labs/solid-state/peltier-module/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Módulo Peltier (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un módulo termoeléctrico entre un bloque refrigerado por agua y un bloque aislado con calefactor, usado como enfriador, como bomba de calor y como generador. Mides la diferencia de temperatura en función de la corriente, la tensión y la potencia entregadas a una carga, y determinas el coeficiente Seebeck, la resistencia interna, la conductancia térmica, el coeficiente de rendimiento y la eficiencia.">
+<meta property="og:url" content="https://adrianradu.com/labs/solid-state/peltier-module/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/solid-state/peltier-module/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/6}@media(max-width:600px){#f0{aspect-ratio:4/3.8}#f1{aspect-ratio:4/2.6}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#solid-state">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Módulo Peltier</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una plaquita cerámica de cuatro centímetros, sin ninguna pieza móvil: haces pasar corriente por ella y una cara <span class="hl hw">se enfría</span> mientras la otra se calienta; calientas una cara y la plaquita <span class="hl hc">da corriente</span>. Los efectos Peltier y Seebeck son dos caras del mismo fenómeno, y tres números, <span class="hl hb">α, R y K</span>, dicen todo lo que puede hacer el módulo.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="peltier-module-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="md">Régimen</label><select id="md"><option value="c" selected>enfriador / bomba de calor (fuente de corriente)</option><option value="g">generador (resistencia de carga)</option></select></div><div><label for="sp">Tiempo</label><select id="sp"><option value="1">real</option><option value="10" selected>×10</option><option value="60">×60</option></select></div></div><div id="gc"><div><label for="ii" id="lii"></label><input id="ii" type="range" min="-3" max="8" step="0.01" value="0"></div></div><div id="gg"><div><label for="rl">Resistencia de carga</label><select id="rl"><option value="0" selected>sin carga (circuito abierto)</option><option value="0.5">0,5 Ω</option><option value="1">1 Ω</option><option value="2">2 Ω</option><option value="3">3 Ω</option><option value="5">5 Ω</option><option value="10">10 Ω</option><option value="20">20 Ω</option></select></div></div><div><label for="pp" id="lpp"></label><input id="pp" type="range" min="0" max="30" step="0.1" value="0"></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button><button id="rst">Cronómetro a cero</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>I (A)</th><th>U (V)</th><th>T<sub>B</sub> − T<sub>A</sub> (K)</th><th>P<sub>h</sub> (W)</th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gv">Gráfica</label><select id="gv"><option value="see" selected>generador: U₀(ΔT)</option><option value="pw">generador: P(I)</option><option value="dt">enfriador: T_A − T_B frente a I</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula: el coeficiente Seebeck del módulo, su resistencia interna y la conductancia térmica entre los bloques.</p><div class="row"><div><label for="r1">α (mV/K)</label><input id="r1" type="number" step="0.1"></div><div><label for="r2">R (Ω)</label><input id="r2" type="number" step="0.01"></div><div><label for="r3">K (W/K)</label><input id="r3" type="number" step="0.001"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>El módulo Peltier (127 pares de elementos semiconductores p y n, conectados eléctricamente en serie y térmicamente en paralelo, entre dos plaquitas cerámicas) está apretado entre dos bloques de aluminio. Por el bloque A circula agua de la red y permanece a la temperatura T<sub>A</sub>. El bloque B está aislado térmicamente y tiene un calefactor eléctrico cuya potencia P<sub>h</sub> se regula entre 0 y 30 W; una protección lo apaga por encima de 110 °C. En cada bloque hay un termómetro (0,01 °C).</p><p>Como enfriador o bomba de calor, el módulo se alimenta con una fuente de corriente (−3…+8 A; la corriente positiva enfría el bloque B). Como generador, el módulo se conecta a una resistencia de carga o se deja en circuito abierto. Se miden la corriente y la tensión en los bornes del módulo (1 mA, 1 mV). Un registrador traza T<sub>B</sub> en función del tiempo; el tiempo se puede acelerar.</p><p>Qué simula la aplicación: el balance térmico del bloque B, con el calor Peltier, la mitad del calor Joule, la conducción a través del módulo y pequeñas pérdidas por el aislamiento, y el circuito eléctrico con la tensión Seebeck. Los parámetros del módulo, la capacidad calorífica del bloque y la temperatura del agua varían de un estudiante a otro.</p></details>
+<details><summary>Teoría</summary><p>Tres efectos actúan a la vez. Seebeck: una diferencia de temperatura ΔT da una tensión α·ΔT. Peltier: la corriente I transporta de una cara a la otra la potencia Π·I = α·T·I, con T la temperatura absoluta de la cara. Joule: en el módulo se disipa R·I², la mitad hacia cada cara. A ellos se suma la conducción térmica, K·ΔT, de la cara caliente a la fría.</p><p>Enfriador: la potencia extraída del bloque frío es Q<sub>f</sub> = α·T<sub>B</sub>·I − R·I²/2 − K·(T<sub>A</sub> − T<sub>B</sub>), y la tensión en bornes U = R·I + α·(T<sub>A</sub> − T<sub>B</sub>). El coeficiente de rendimiento es ε = Q<sub>f</sub>/(U·I). En equilibrio, sin calefactor, Q<sub>f</sub> solo cubre las pérdidas, y la diferencia de temperatura tiene un máximo para la corriente óptima I = α·T<sub>B</sub>/R: por encima, el calor Joule vence al efecto Peltier.</p><p>Generador: la tensión en vacío es U₀ = α·ΔT, y con la carga R<sub>c</sub> la corriente es I = U₀/(R + R<sub>c</sub>). La potencia útil P = U·I es máxima para R<sub>c</sub> = R. La eficiencia η = P/P<sub>h</sub> es una pequeña fracción de la eficiencia de Carnot, tanto mayor cuanto mayor es el factor de mérito Z = α²/(R·K).</p></details>
+<details><summary>Modo de trabajo</summary><p>Generador, circuito abierto: pon el calefactor a 5 W y espera el equilibrio (usa el tiempo acelerado y observa el registro). Registra U y ΔT. Repite a 10, 15 y 20 W. A 15 W, conecta una tras otra las resistencias de carga, espera cada vez el equilibrio y registra U e I.</p><p>Enfriador: apaga el calefactor y pasa a la fuente de corriente. A 0,5; 1; 1,5; … 8 A, espera el equilibrio y registra. A 2 A, enciende el calefactor y ajusta su potencia hasta que el bloque B vuelva a la temperatura T<sub>A</sub>: esa potencia es la potencia de enfriamiento para ΔT = 0.</p><p>Bomba de calor: invierte la corriente (−1 A y −2 A) y mide cuánto se calienta el bloque B; compara con el calentamiento producido por el calefactor con la misma potencia eléctrica.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Con la pendiente de la recta U₀(ΔT) calcula α; con P<sub>h</sub>/ΔT en circuito abierto, la conductancia K; con U e I en carga a aproximadamente la misma ΔT, la resistencia interna R (ten en cuenta que ΔT baja un poco cuando el módulo entrega corriente). Calcula el factor de mérito Z = α²/(R·K) y el producto Z·T.</p><p>Representa la potencia útil frente a la corriente y halla la carga óptima; calcula la eficiencia máxima y compárala con la de Carnot. Para el enfriador, representa T<sub>A</sub> − T<sub>B</sub> frente a I, halla la corriente óptima y compara la diferencia máxima con Z·T<sub>B</sub>²/2. Calcula el coeficiente de rendimiento a 2 A y ΔT = 0.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Para un módulo corriente de telururo de bismuto, α ≈ 50 mV/K, R ≈ 2 Ω, K ≈ 0,5 W/K y Z·T ≈ 0,7. Calcula el rendimiento del generador a partir de la potencia del calefactor y la potencia entregada a la carga en equilibrio. La conductancia térmica medida en circuito abierto incluye las pérdidas por el aislamiento. Como bomba de calor, el módulo entrega al bloque B más calor que la energía eléctrica recibida: la diferencia se toma del agua del bloque A.</p><p>La baja eficiencia es el precio de la sencillez. Los módulos Peltier enfrían procesadores, detectores y neveras portátiles, y los generadores termoeléctricos alimentan las sondas espaciales lejanas, donde una fuente radiactiva mantiene la cara caliente a cientos de grados durante décadas.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: módulo Peltier", "ii": "Corriente de la fuente (positiva: enfría el bloque B)", "pp": "Potencia del calefactor del bloque B", "trip": "protección térmica: calefactor apagado", "md": {"c": "enfriador / bomba de calor", "g": "generador"}, "ok": "resultado correcto ✓", "bad1": "En régimen de generador, en circuito abierto, U₀ = α·(T_B − T_A): usa la pendiente de la recta U₀(ΔT), en equilibrio.", "bad2": "En régimen de generador, con la misma diferencia de temperatura, U = U₀ − R·I. O bien, como enfriador: R = [U − α·(T_A − T_B)]/I.", "bad3": "En régimen de generador, en circuito abierto y en equilibrio, toda la potencia del calefactor pasa por conducción: K = P_h/(T_B − T_A).", "needr": "Escribe al menos un resultado."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(n-1-e>15)return v.toExponential(n-1).replace('.',T.dec).replace(/-/g,'−');return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Peltier module between a water-cooled block A (fixed temperature) and an insulated block B with heater: cooler/heat pump (current source) or generator (load resistor)
+const R=(a,b)=>a+(b-a)*Math.random(),AL=R(0.045,0.055),RM=R(1.8,2.4),KM=R(0.45,0.6),KL=0.03,CB=R(130,170),TA=Math.round(R(18,22)*10)/10;
+let TB=TA,ts=0,tr=[],rows=[],last=performance.now(),nxt=0,nz=[0,0,0],trip=false;
+const cfg=()=>({md:$('md').value,I:+$('ii').value,RL:+$('rl').value,P:+$('pp').value,sp:+$('sp').value,gv:$('gv').value});
+const cur=c=>c.md==='c'?c.I:(c.RL>0?AL*(TB-TA)/(RM+c.RL):0),volt=c=>c.md==='c'?c.I*RM+AL*(TA-TB):cur(c)*c.RL||(c.RL>0?0:AL*(TB-TA));
+function adv(dt,c){let r=dt;while(r>1e-9){const h=Math.min(0.5,r),I=cur(c),Tk=TB+273.15,Q=AL*I*Tk-0.5*I*I*RM-KM*(TA-TB);TB+=(-Q+(trip?0:c.P)+KL*(TA-TB))/CB*h;if(TB>110){trip=true;}if(TB<60)trip=false;ts+=h;r-=h;if(ts>=nxt){tr.push([ts,TB]);nxt+=Math.max(1,c.sp/2);if(tr.length>3000)tr.splice(0,600);}}}
+const rdg=c=>({I:Math.round((cur(c)+0.0005*nz[0])*1000)/1000,U:Math.round((volt(c)+0.0005*nz[1])*1000)/1000,TB:Math.round((TB+0.004*nz[2])*100)/100});
+function box(cx,x,y,w,h,txt,lb,col){cx.fillStyle='#0b0f14';cx.fillRect(x,y,w,h);cx.strokeStyle='#39424f';cx.strokeRect(x,y,w,h);cx.fillStyle=col||'#7dffa0';cx.font='600 '+Math.min(19,h*0.42,w*0.15)+'px monospace';cx.textAlign='center';cx.fillText(txt,x+w/2,y+h*0.66);cx.font=F11;cx.fillStyle='#c9ccd2';cx.fillText(lb,x+w/2,y-5);}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),q=rdg(c),mob=W<500,x0=mob?W*0.5:W*0.27,bw=Math.min(W*0.3,170),y0=mob?H*0.07:H*0.14,bh=mob?H*0.15:H*0.26,mh=bh*0.28;cx.clearRect(0,0,W,H);
+  const tc=t=>{const k=Math.max(0,Math.min(1,(t+30)/130));return`rgb(${Math.round(60+195*k)},${Math.round(120+40*(1-Math.abs(k-0.4)*2))},${Math.round(240-200*k)})`;};
+  cx.fillStyle='#8d99a8';cx.fillRect(x0-bw/2,y0,bw,bh);cx.fillStyle=tc(TB);cx.fillRect(x0-bw/2+4,y0+4,bw-8,bh-8);cx.strokeStyle='rgba(255,209,102,.8)';cx.lineWidth=3;cx.strokeRect(x0-bw/2-5,y0-5,bw+10,bh+5);cx.lineWidth=1;
+  if(c.P>0&&!trip){cx.strokeStyle='#ff4fb0';cx.beginPath();for(let k=0;k<=24;k++){const x=x0-bw*0.35+bw*0.7*k/24,y=y0+bh*0.3+(k%2?-5:5);k?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();}
+  const my=y0+bh;cx.fillStyle='#e8e8e8';cx.fillRect(x0-bw*0.4,my,bw*0.8,3);cx.fillRect(x0-bw*0.4,my+mh-3,bw*0.8,3);for(let k=0;k<12;k++){cx.fillStyle=k%2?'#c77dff':'#7dffa0';cx.fillRect(x0-bw*0.4+bw*0.8*k/12+2,my+3,bw*0.8/12-4,mh-6);}
+  const ay=my+mh;cx.fillStyle='#8d99a8';cx.fillRect(x0-bw/2,ay,bw,bh);cx.fillStyle=tc(TA);cx.fillRect(x0-bw/2+4,ay+4,bw-8,bh-8);cx.strokeStyle='#4aa3df';cx.lineWidth=4;cx.beginPath();cx.moveTo(x0-bw/2-16,ay+bh*0.5);cx.lineTo(x0+bw/2+16,ay+bh*0.5);cx.stroke();cx.lineWidth=1;
+  lab(cx,'B',x0-bw/2+12,y0+18,'left','#0b0f14');lab(cx,'A',x0-bw/2+12,ay+18,'left','#0b0f14');lab(cx,trip?T.trip:'',x0,y0-10,'center','#ff4fb0');lab(cx,T.md[c.md],8,16,'left');
+  const w2=mob?W*0.29:W*0.2,h2=mob?H*0.1:H*0.17,B=(i,t,l,col)=>mob?box(cx,W*0.03+(i%3)*(w2+W*0.035),H*0.64+Math.floor(i/3)*(h2+H*0.07),w2,h2,t,l,col):box(cx,W*0.55+(i%2)*(w2+12),H*0.13+Math.floor(i/2)*(h2+H*0.11),w2,h2,t,l,col);
+  B(0,dec(q.TB,2)+' °C','T_B','#ffd166');B(1,dec(TA,2)+' °C','T_A','#9ec5e8');B(2,dec(q.U,3)+' V','U');B(3,dec(q.I,3)+' A','I');B(4,dec(ts,0)+' s','t');B(5,dec(trip?0:c.P,1)+' W','P_h','#ff4fb0');}
+function chart(){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(600,ts),t0=tr.length?tr[0][0]:0,ys=tr.map(p=>p[1]),{X,Y}=axes(v,t0,t1,Math.floor(Math.min(TA-5,...ys)/5)*5,Math.ceil(Math.max(TA+5,...ys)/5)*5,'t (s)','θ (°C)');
+  cx.strokeStyle='#9ec5e8';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(t0),Y(TA));cx.lineTo(X(t1),Y(TA));cx.stroke();cx.setLineDash([]);cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();tr.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.stroke();cx.lineWidth=1;}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1} ${r.md==='c'?'P':'G'}</td><td>${dec(r.I,3)}</td><td>${dec(r.U,3)}</td><td>${dec(r.dT,2)}</td><td>${dec(r.P,1)}</td></tr>`).join('');gplot();mail(rows.map((r,i)=>`${i+1}: ${r.md} I=${r.I} U=${r.U} dT=${r.dT} Ph=${r.P} RL=${r.RL}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg();$('fitr').innerHTML='';
+  if(c.gv==='see'){const S=rows.filter(r=>r.md==='g'&&r.RL===0),xs=S.map(r=>r.dT),ys=S.map(r=>r.U),{X,Y}=axes(v,Math.min(0,...xs)*1.1,Math.max(20,...xs)*1.1,Math.min(0,...ys)*1.1,Math.max(1,...ys)*1.1,'ΔT (K)','U₀ (V)');dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const f=origfit(xs,ys);fitline(cx,X,Y,f,Math.min(0,...xs),Math.max(0,...xs));$('fitr').innerHTML=`U₀ = ${dec(f.b*1000,2)} mV/K · ΔT`;}}
+  else if(c.gv==='pw'){const S=rows.filter(r=>r.md==='g'&&r.RL>0),xs=S.map(r=>r.I),ys=S.map(r=>r.U*r.I),{X,Y}=axes(v,Math.min(0,...xs)*1.1,Math.max(0.5,...xs)*1.1,0,Math.max(0.2,...ys)*1.15,'I (A)','P (W)');dots(cx,X,Y,xs,ys);}
+  else{const S=rows.filter(r=>r.md==='c'&&r.P===0),xs=S.map(r=>r.I),ys=S.map(r=>-r.dT),{X,Y}=axes(v,-3,8,Math.min(0,...ys),Math.max(50,...ys)*1.1,'I (A)','T_A − T_B (K)');dots(cx,X,Y,xs,ys);}}
+$('rec').onclick=()=>{const c=cfg(),q=rdg(c);rows.push({md:c.md,I:q.I,U:q.U,dT:Math.round((q.TB-TA)*100)/100,P:trip?0:c.P,RL:c.md==='g'?c.RL:-1});tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('rst').onclick=()=>{ts=0;nxt=0;tr=[];};
+$('chk').onclick=()=>{const o=[],a=num('r1'),r=num('r2'),k=num('r3');
+  if(isFinite(a)){const ok=near(a,AL*1000,30*AL);o.push(`<span ${okc(ok)}>α: ${ok?T.ok:T.bad1}</span>`);}
+  if(isFinite(r)){const ok=near(r,RM,0.04*RM);o.push(`<span ${okc(ok)}>R: ${ok?T.ok:T.bad2}</span>`);}
+  if(isFinite(k)){const ok=near(k,KM+KL,0.04*(KM+KL));o.push(`<span ${okc(ok)}>K: ${ok?T.ok:T.bad3}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg();$('gc').style.display=c.md==='c'?'':'none';$('gg').style.display=c.md==='g'?'':'none';$('lii').innerHTML=`${T.ii}: <b>${dec(c.I,2)} A</b>`;$('lpp').innerHTML=`${T.pp}: <b>${dec(c.P,1)} W</b>`;}
+['md','ii','pp','rl'].forEach(i=>$(i).addEventListener('input',info));$('gv').addEventListener('input',gplot);
+let acc=0;function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const c=cfg();adv(dt*c.sp,c);acc+=dt;if(acc>0.3){acc=0;nz=[gauss(),gauss(),gauss()];chart();}setup();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();chart();gplot();};
+window._demo=()=>{$('md').value='c';$('ii').value='3';$('pp').value='0';info();const c=cfg();adv(900,c);for(const I of[0.5,1,1.5,2,2.5,3,3.5,4]){const Tk=1;let t=TA;for(let k=0;k<200;k++){const Q=AL*I*(t+273.15)-0.5*I*I*RM-KM*(TA-t);t+=(-Q+KL*(TA-t))/CB*20;}rows.push({md:'c',I,U:I*RM+AL*(TA-t),dT:t-TA,P:0,RL:-1});}$('gv').value='dt';tbl();chart();};
+window._t={AL,RM,KM,KL,CB,TA,cfg,adv:d=>adv(d,cfg()),rdg,TB:()=>TB,set:v=>{TB=v;}};
+info();gplot();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <time id="upd" datetime="2026-12-19">19 de diciembre de 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

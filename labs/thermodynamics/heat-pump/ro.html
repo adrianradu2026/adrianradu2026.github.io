@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pompa de căldură: coeficientul de performanță (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: o pompă de căldură cu compresor și R134a mută căldura dintr-un vas cu apă rece (sau din aerul camerei) într-un vas cu apă caldă. Citești termometrele, manometrele și wattmetrul, obții coeficientul de performanță real din vitezele de încălzire și răcire, îl compari cu cel ideal și reconstruiești ciclul în diagrama presiune–entalpie.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/heat-pump/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/heat-pump/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/heat-pump/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/heat-pump/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/heat-pump/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pompa de căldură: coeficientul de performanță (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: o pompă de căldură cu compresor și R134a mută căldura dintr-un vas cu apă rece (sau din aerul camerei) într-un vas cu apă caldă. Citești termometrele, manometrele și wattmetrul, obții coeficientul de performanță real din vitezele de încălzire și răcire, îl compari cu cel ideal și reconstruiești ciclul în diagrama presiune–entalpie.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/heat-pump/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/heat-pump/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/10}#f4{aspect-ratio:16/10;touch-action:none;cursor:crosshair}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#thermodynamics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Pompa de căldură</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Cu un compresor de circa 150 W, apa dintr-un vas se încălzește cu peste 500 W, în timp ce apa din celălalt vas se răcește: pompa de căldură <span class="hl hw">mută căldura</span> de la rece la cald, pe seama <span class="hl hc">lucrului mecanic</span>. Raportul dintre căldura livrată și puterea electrică, <span class="hl hb">coeficientul de performanță</span>, scade pe măsură ce diferența de temperatură crește.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="heat-pump-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f4"><canvas id="c4"></canvas></div>
+</div>
+<aside>
+<div><label for="src">Sursa rece</label><select id="src"><option value="w" selected>vas cu apă</option><option value="a">aerul din cameră (evaporator cu ventilator)</option></select></div><div class="row"><div><label for="mh">Apa în vasul cald</label><select id="mh"><option value="2">2 kg</option><option value="3">3 kg</option><option value="4" selected>4 kg</option><option value="5">5 kg</option></select></div><div><label for="mc">Apa în vasul rece</label><select id="mc"><option value="2">2 kg</option><option value="3">3 kg</option><option value="4" selected>4 kg</option><option value="5">5 kg</option></select></div></div><div class="row"><div><label for="ins">Vasele</label><select id="ins"><option value="i" selected>izolate termic</option><option value="u">neizolate</option></select></div><div><label for="sp">Viteza timpului</label><select id="sp"><option value="1">×1</option><option value="10" selected>×10</option><option value="30">×30</option></select></div></div><div class="row"><button id="onb"></button></div><div class="row"><button id="pz"></button><button id="rs">Resetează</button></div><p class="er" id="hi"></p><div class="row"><div><label for="vt">t (s)</label><input id="vt" type="number" step="1"></div><div><label for="vh">θ_h (°C)</label><input id="vh" type="number" step="0.1"></div><div><label for="vc" id="lc"></label><input id="vc" type="number" step="0.1"></div></div><div class="row"><div><label for="vpc">p_c (bar, manometru)</label><input id="vpc" type="number" step="0.1"></div><div><label for="vpe">p_e (bar, manometru)</label><input id="vpe" type="number" step="0.05"></div><div><label for="vp">P (W)</label><input id="vp" type="number" step="0.1"></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>t (s)</th><th>θ_h</th><th>θ_c / θ_a</th><th>p_c</th><th>p_e</th><th>P (W)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><div><label for="tw">Fereastra pentru pante, centrată la: <b id="twv"></b> min ± 2 min</label><input id="tw" type="range" min="0" max="40" step="0.5" value="5"></div><p class="er">Pentru fereastra aleasă calculează COP la încălzire (COP_h), COP la răcire (COP_c) și COP Carnot cu temperaturile apei. Cu compresorul pornit, citește presiunile și temperaturile 1–3 de pe conducte, găsește în diagramă entalpiile h₁ (aspirație), h₂ (refulare), h₃ (ieșirea din condensator), apoi COP-ul ciclului și randamentul izentropic al compresorului.</p><div class="row"><div><label for="ch">COP_h</label><input id="ch" type="number" step="0.01"></div><div><label for="cc">COP_c</label><input id="cc" type="number" step="0.01"></div><div><label for="cr">COP_Carnot</label><input id="cr" type="number" step="0.1"></div></div><div><label for="phz">Diagrama p–h (sub figura aparatului)</label><select id="phz"><option value="f" selected>tot ciclul</option><option value="v">zona vaporilor</option><option value="l">zona lichidului</option></select></div><div class="row"><div><label for="h1">h₁ (kJ/kg)</label><input id="h1" type="number" step="1"></div><div><label for="h2">h₂ (kJ/kg)</label><input id="h2" type="number" step="1"></div><div><label for="h3">h₃ (kJ/kg)</label><input id="h3" type="number" step="1"></div></div><div class="row"><div><label for="cy">COP ciclului</label><input id="cy" type="number" step="0.01"></div><div><label for="es">η_s</label><input id="es" type="number" step="0.01"></div></div><div class="row"><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Pompa de căldură didactică are un compresor ermetic cu piston, un condensator și un evaporator din țeavă de cupru în formă de serpentină și un ventil de laminare. Agentul frigorific este R134a (tetrafluoroetan). Condensatorul este scufundat într-un vas cu apă (vasul cald), evaporatorul fie într-un al doilea vas cu apă (vasul rece), fie, în a doua variantă, este un schimbător cu aripioare și ventilator care ia căldura din aerul camerei. Fiecare vas are o constantă calorimetrică C_v scrisă pe el (vasul, serpentina și agitatorul); apa se amestecă continuu.</p><p>Instrumente: două termometre de sticlă cu diviziuni de 0,1 °C, citite la lupă (vasul cald și vasul rece sau aerul camerei); două manometre Bourdon care arată presiunea relativă (față de atmosferă) pe partea de înaltă presiune (0–20 bar, diviziuni de 0,5 bar) și pe cea de joasă presiune (0–8 bar, diviziuni de 0,2 bar); un barometru; patru senzori de contact pe conducte: 1 la aspirația compresorului, 2 la refulare, 3 la ieșirea din condensator, 4 după ventil; un wattmetru digital cu contor de energie. Protecții: un presostat oprește compresorul peste 15,5 bar absoluți, iar un termostat îl oprește dacă apa rece coboară sub 1,5 °C, ca să nu înghețe pe serpentină.</p><p>Ce simulează aplicația: ciclul cu compresie de vapori, cu proprietățile reale ale R134a (presiunea de saturație, entalpiile lichidului și vaporilor, entropia), compresorul cu randament volumic și izentropic, transferul de căldură prin serpentine, încălzirea și răcirea apei, pierderile spre cameră și egalizarea presiunilor după oprire. Timpul poate fi accelerat. Temperatura camerei, presiunea atmosferică, constanta vaselor, coeficienții de transfer, cilindreea și randamentul compresorului diferă de la un student la altul. Toate citirile și calculele le faci tu.</p></details>
+<details><summary>Teoria</summary><p>O pompă de căldură transportă căldură de la o sursă rece la una caldă consumând lucru mecanic; principiul al doilea al termodinamicii arată că fără lucru mecanic acest transport nu este posibil. Dacă Q̇_h este puterea termică cedată sursei calde, Q̇_c cea luată de la sursa rece și P puterea consumată, bilanțul energetic al agentului este Q̇_h = Q̇_c + Ẇ, unde Ẇ este puterea transmisă gazului de compresor (puțin mai mică decât P, din cauza pierderilor din motor).</p><p>Coeficientul de performanță la încălzire este COP_h = Q̇_h/P, iar la răcire (funcționarea ca frigider) COP_c = Q̇_c/P. Pentru o mașină reversibilă între temperaturile absolute T_h și T_c, COP_h = T_h/(T_h − T_c) și COP_c = T_c/(T_h − T_c): ambele scad când diferența de temperatură crește. De aceea o pompă de căldură este cea mai eficientă când încălzește puțin peste temperatura sursei reci.</p><p>Ciclul real: (1→2) compresorul aspiră vapori ușor supraîncălziți și îi comprimă aproape adiabatic, dar ireversibil; (2→3) în condensator vaporii se răcesc, condensează la presiunea înaltă și lichidul se subrăcește puțin, cedând căldură apei calde; (3→4) în ventilul de laminare presiunea scade brusc, la entalpie constantă, iar o parte din lichid se vaporizează; (4→1) în evaporator lichidul rămas fierbe la presiunea joasă, luând căldură de la sursa rece. Temperaturile de condensare și de vaporizare sunt determinate de presiuni (curba de saturație) și sunt cu câteva grade peste, respectiv sub temperaturile apei, pentru că prin serpentine căldura trece doar dacă există o diferență de temperatură.</p><p>În diagrama presiune–entalpie (cu presiunea pe scară logaritmică) laminarea este o verticală, condensarea și vaporizarea sunt orizontale, iar căldurile și lucrul mecanic pe unitatea de masă se citesc direct ca diferențe de entalpie: q_h = h₂ − h₃, q_c = h₁ − h₄ = h₁ − h₃, w = h₂ − h₁. Coeficientul de performanță al ciclului este COP_ciclu = (h₂ − h₃)/(h₂ − h₁). Dacă din punctul 1 urmezi izentropa (linia de entropie constantă) până la presiunea de refulare, ajungi în punctul 2s al compresiei ideale; randamentul izentropic este η_s = (h₂s − h₁)/(h₂ − h₁). Debitul masic de agent rezultă din ṁ = Q̇_h/(h₂ − h₃).</p></details>
+<details><summary>Modul de lucru</summary><p>Alege sursa rece, masele de apă și izolarea vaselor (orice schimbare repornește experimentul de la temperatura camerei). Notează constanta calorimetrică a vaselor, temperatura camerei și presiunea atmosferică. Cu ×10 sau ×30 experimentul durează câteva minute reale; folosește pauza ori de câte ori citești.</p><p>Pornește compresorul. La fiecare minut pune pe pauză și înregistrează timpul, θ_h, θ_c (sau θ_a), presiunile relative de la cele două manometre și puterea de la wattmetru; aplicația îți spune dacă citirile sunt corecte. Continuă până la aproximativ 45 °C în vasul cald sau până când un dispozitiv de protecție oprește compresorul.</p><p>De două sau trei ori în timpul încălzirii, la pauză, citește și temperaturile de pe conducte 1, 2 și 3 împreună cu presiunile: din ele vei construi ciclul în diagrama p–h. În final oprește compresorul și înregistrează încă 5–10 minute evoluția temperaturilor: viteza de răcire a vasului cald dă coeficientul de pierderi spre cameră.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Reprezintă θ_h și θ_c în funcție de timp. Alege o fereastră de patru minute: aplicația calculează pantele dθ/dt prin regresie și puterea medie P̄. Puterea primită de apa caldă este (m_h·c + C_v)·dθ_h/dt; adaugă pierderile spre cameră, k·(θ_h − θ_a), unde k = (m_h·c + C_v)·|dθ_h/dt|/(θ_h − θ_a) se obține din răcirea după oprire. Așa obții Q̇_h și COP_h = Q̇_h/P̄. La fel, din vasul rece obții Q̇_c (aici pierderile sunt căldură primită din cameră) și COP_c. Cu c = 4,186 kJ/(kg·K).</p><p>Calculează pentru aceeași fereastră COP_Carnot = T_h/(T_h − T_c) cu temperaturile absolute ale apei și compară. Repetă la începutul și spre sfârșitul încălzirii: COP real și COP ideal scad amândouă, iar raportul lor arată cât de departe este mașina de cea reversibilă.</p><p>În diagrama p–h: transformă presiunile relative în presiuni absolute adunând presiunea atmosferică. Punctul 1 este la presiunea de joasă și temperatura 1 (vapori supraîncălziți), punctul 2 la presiunea înaltă și temperatura 2, punctul 3 la presiunea înaltă, în zona de lichid, pe izoterma temperaturii 3 (aproape verticală), iar punctul 4 sub el, la presiunea joasă. Mută cursorul pe diagramă ca să citești entalpiile; după ce le scrii, ciclul tău apare desenat. Calculează COP_ciclu, η_s și debitul masic, apoi verifică bilanțul Q̇_h ≈ Q̇_c + Ẇ.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Temperatura de condensare citită din presiunea înaltă trebuie să fie cu câțiva grade peste θ_h, iar cea de vaporizare cu câțiva grade sub θ_c: aceste diferențe fac ca ciclul real să lucreze între temperaturi mai depărtate decât cele ale apei, deci cu un COP mai mic. COP-ul ciclului din diagramă este mai mare decât COP_h măsurat, pentru că puterea electrică include și pierderile motorului.</p><p>Bilanțul Q̇_h < Q̇_c + P arată că o parte din energia electrică încălzește carcasa compresorului și aerul camerei. Cu sursa rece în aer, COP_h scade mai încet, pentru că temperatura de vaporizare rămâne constantă; cu vasul rece, ea scade continuu.</p><p>Pompele de căldură moderne ale clădirilor ating COP 3–5 tocmai pentru că ridică temperatura cu puțin (încălzire prin pardoseală la 30–35 °C). Frigiderul este aceeași mașină, folosită pe partea rece: COP_c contează acolo. Agentul R134a este înlocuit astăzi, din cauza efectului de seră, cu agenți ca R1234yf, izobutanul sau propanul, dar ciclul rămâne același.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: pompa de căldură", "phh": "diagrama presiune–entalpie a R134a (mută cursorul pentru citire)", "hot": "vasul cald (condensator)", "cold": "vasul rece (evaporator)", "airev": "evaporator în aerul camerei", "valve": "ventil de laminare", "comp": "compresor", "hp": "înaltă presiune", "lp": "joasă presiune", "watt": "wattmetru · contor de energie", "clock": "timpul", "paused": "pauză", "baro": "barometru", "room": "camera", "run": "compresorul funcționează", "off": "compresorul este oprit", "trip_hp": "oprit de presostatul de înaltă presiune", "trip_lt": "oprit de termostatul de protecție (apa rece sub 1,5 °C)", "startc": "Pornește compresorul", "stopc": "Oprește compresorul", "pause": "Pauză", "resume": "Continuă", "src": "sursa rece", "h_w": "Pornește compresorul și pune pe pauză la fiecare minut ca să citești ceasul, cele două termometre (la lupă, 0,1 °C), manometrele (presiune relativă) și wattmetrul. La sfârșit oprește compresorul și urmărește câteva minute răcirea vasului cald: din ea afli pierderile spre cameră.", "h_a": "Evaporatorul ia căldura din aerul camerei, a cărui temperatură rămâne constantă. Citește la fiecare minut ceasul, termometrul vasului cald, termometrul camerei, manometrele și wattmetrul.", "need": "Scrie cel puțin timpul, cele două temperaturi și puterea.", "badr": "Valori greșite: ", "need3": "Pentru pante sunt necesare cel puțin trei măsurători corecte în fereastră.", "okcalc": "calcul corect ✓", "nowin": "Fereastra aleasă trebuie să cadă într-un interval în care compresorul a funcționat tot timpul.", "loss": "aproape, dar ai uitat pierderile spre cameră: adaugă k·(θ − θ_a), cu k din curba de răcire.", "badch": "COP_h = (m_h·c + C_v)·(dθ_h/dt)/P̄, plus pierderile.", "badcc": "COP_c = (m_c·c + C_v)·|dθ_c/dt|/P̄, plus căldura primită de vasul rece din cameră.", "airc": "În modul cu aer, Q̇_c nu se măsoară calorimetric: îl afli din bilanț, Q̇_c ≈ ṁ(h₁ − h₃).", "badcr": "COP_Carnot = T_h/(T_h − T_c), cu temperaturile absolute ale apei la mijlocul ferestrei.", "needon": "Entalpiile se citesc cu compresorul pornit, în regim aproape staționar.", "badh1": "punctul 1: presiunea de aspirație (absolută) și temperatura 1, în zona de vapori supraîncălziți.", "badh2": "punctul 2: presiunea de refulare (absolută) și temperatura 2, pe izoterma corespunzătoare.", "badh3": "punctul 3: lichid subrăcit; h₃ ≈ entalpia lichidului saturat la temperatura 3.", "badcy": "COP_ciclu = (h₂ − h₃)/(h₂ − h₁).", "bades": "η_s = (h₂s − h₁)/(h₂ − h₁): urmează izentropa din punctul 1 până la presiunea de refulare.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// heat pump: small water-to-water R134a unit; condenser coil in the hot vessel, evaporator coil in the cold vessel (or a finned evaporator in room air)
+// R134a saturation data, IIR reference (h = 200 kJ/kg, s = 1 kJ/(kg·K) for saturated liquid at 0 °C); superheated vapour with cp(p)
+const TT=[-40,-30,-20,-10,0,10,20,30,40,50,60,70],LP=[0.5121,0.8436,1.3273,2.0060,2.9280,4.1461,5.7171,7.7020,10.166,13.179,16.818,21.168].map(Math.log),
+  HL=[148.1,161.1,173.6,186.7,200.0,213.6,227.5,241.7,256.4,271.6,287.5,304.3],HV=[374.0,380.3,386.6,392.7,398.6,404.3,409.8,414.8,419.4,423.4,426.6,428.6],SV=[1.7655,1.7519,1.7413,1.7334,1.7271,1.7218,1.7180,1.7142,1.7111,1.7071,1.7017,1.6943];
+function itp(A,T){const i=Math.max(1,Math.min(TT.length-3,Math.floor((T+40)/10))),x=(T-TT[i])/10,p0=A[i-1],p1=A[i],p2=A[i+1],p3=A[i+2];return p1+0.5*x*(p2-p0+x*(2*p0-5*p1+4*p2-p3+x*(3*(p1-p2)+p3-p0)));}
+const psat=T=>Math.exp(itp(LP,T)),cpv=p=>0.78+0.032*p,hl=T=>itp(HL,T),hv=T=>itp(HV,T),sv=T=>itp(SV,T);
+function tsat(p){let a=-60,b=100;const L=Math.log(p);for(let k=0;k<44;k++){const m=(a+b)/2;if(itp(LP,m)<L)a=m;else b=m;}return(a+b)/2;}
+const hsup=(p,T)=>{const s=tsat(p);return T<=s?hl(T):hv(s)+cpv(p)*(T-s);};
+// apparatus (each student gets slightly different values)
+const TA=20.5+2.5*Math.random(),PATM=0.990+0.04*Math.random(),VS=1.8e-4*(1+0.03*gauss()),ES=0.68+0.025*gauss(),EM=0.80,UH=62*(1+0.05*gauss()),UC=55*(1+0.05*gauss()),UAIR=36*(1+0.05*gauss()),
+  CVS=420*(1+0.04*gauss()),SH=6,SC=3,KI={i:0.9*(1+0.1*gauss()),u:4.5*(1+0.08*gauss())};
+const cfg=()=>({src:$('src').value,mh:+$('mh').value,mc:+$('mc').value,ins:$('ins').value,sp:+$('sp').value}),CH=c=>c.mh*4186+CVS,CC=c=>c.mc*4186+CVS;
+function cyc(Tev,Tcd){const pe=psat(Tev),pc=psat(Tcd),T1=Tev+SH,c1=cpv(pe),h1=hv(Tev)+c1*SH,s1=sv(Tev)+c1*Math.log((T1+273.15)/(Tev+273.15)),rho=pe*1e5/(0.92*81.49*(T1+273.15)),
+  m=Math.max(0,1-0.045*(pc/pe-1))*VS*rho,c2=cpv(pc),T2s=(Tcd+273.15)*Math.exp((s1-sv(Tcd))/c2)-273.15,h2s=hv(Tcd)+c2*(T2s-Tcd),h2=h1+(h2s-h1)/ES,T2=Tcd+(h2-hv(Tcd))/c2,T3=Tcd-SC,h3=hl(T3);
+  return{pe,pc,T1,T2,T3,T4:Tev,h1,h2,h2s,h3,m,Qc:m*(h1-h3)*1000,Qh:m*(h2-h3)*1000,W:m*(h2-h1)*1000};}
+let st,rows=[],hist=[],paused=false,last=performance.now(),dP=0,dPt=0,mx=null;
+function reset(){st={t:0,Th:TA,Tc:TA,Tcd:TA,Tev:TA,E:0,on:false,trip:'',P:0,Qh:0,Qc:0,y:null,ht:-9};hist=[];dP=0;}
+function stepSim(dt){const c=cfg(),air=c.src==='a',n=Math.max(1,Math.ceil(dt/0.5)),h=dt/n,k=KI[c.ins];
+  for(let i=0;i<n;i++){const Tcs=air?TA:st.Tc;
+    if(st.on){const y=cyc(st.Tev,st.Tcd),f=1-Math.exp(-h/25);st.Tcd+=(st.Th+y.Qh/UH-st.Tcd)*f;st.Tev+=(Tcs-y.Qc/(air?UAIR:UC)-st.Tev)*f;
+      st.P=y.W/EM+(air?14:7);st.E+=st.P*h/3600;st.Qh=y.Qh;st.Qc=air?0:y.Qc;st.y=y;
+      st.Th+=(y.Qh-k*(st.Th-TA))*h/CH(c);if(!air)st.Tc+=(-y.Qc+k*(TA-st.Tc))*h/CC(c);
+      if(y.pc>15.5){st.on=false;st.trip='hp';}else if(!air&&st.Tc<1.5){st.on=false;st.trip='lt';}}
+    else{const f=1-Math.exp(-h/60),Te=Tcs+0.25*(st.Th-Tcs);st.Tcd+=(Te-st.Tcd)*f;st.Tev+=(Te-st.Tev)*f;st.P=0;st.Qh=st.Qc=0;st.y=null;
+      st.Th+=-k*(st.Th-TA)*h/CH(c);if(!air)st.Tc+=k*(TA-st.Tc)*h/CC(c);}
+    st.t+=h;if(st.t-st.ht>=2){st.ht=st.t;hist.push({t:st.t,Th:st.Th,Tc:air?TA:st.Tc,Qh:st.Qh,Qc:st.Qc,L:k*(st.Th-TA),Lc:air?0:k*(TA-st.Tc),P:st.P,on:st.on});}}}
+const gp=()=>({pc:psat(st.Tcd)-PATM,pe:psat(st.Tev)-PATM}),lineT=()=>{const y=st.y||{T1:st.Tev,T2:st.Tcd,T3:st.Tcd,T4:st.Tev};return y;};
+// thermometer seen through a magnifier: scale window around the column top
+function col(cx,x,y,w,h,c0,span,val,stp,lb,cap,fill){const u=h/span,Yv=s=>y+h/2-(s-c0)*u;cx.fillStyle='#120610';cx.fillRect(x,y,w,h);cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();
+  const yl=Yv(val);cx.fillStyle=fill;cx.fillRect(x+w*0.12,yl,w*0.3,y+h-yl);cx.strokeStyle='#c9ced4';cx.strokeRect(x+w*0.12,y-2,w*0.3,h+4);cx.fillStyle='#e8dfe6';cx.fillRect(x+w*0.5,y,w*0.5,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F11;cx.textAlign='left';
+  const k0=Math.floor((c0-span/2)/stp)-1,k1=Math.ceil((c0+span/2)/stp)+1;for(let k=k0;k<=k1;k++){const s=k*stp,yy=Yv(s),big=Math.abs(s/lb-Math.round(s/lb))<1e-6,mid=Math.abs(2*s/lb-Math.round(2*s/lb))<1e-6;cx.beginPath();cx.moveTo(x+w*0.5,yy);cx.lineTo(x+w*0.5+(big?w*0.16:mid?w*0.11:w*0.06),yy);cx.stroke();if(big)cx.fillText(String(Math.round(s)),x+w*0.66,yy+4);}
+  cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(x,y,w,h);lab(cx,cap,x+w/2,y-6,'center','#ffd166');}
+// Bourdon gauge, 270° sweep, gauge pressure in bar
+function mano(cx,x,y,R,v,max,mi,lb,cap){const A=q=>rad(-225+270*q/max);cx.fillStyle='#8f8a94';cx.beginPath();cx.arc(x,y,R*1.06,0,TAU);cx.fill();cx.fillStyle='#e8dfe6';cx.beginPath();cx.arc(x,y,R,0,TAU);cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=Math.round(max/mi);
+  for(let k=0;k<=n;k++){const q=k*mi,a=A(q),big=Math.abs(q/lb-Math.round(q/lb))<1e-6,mid=Math.abs(2*q/lb-Math.round(2*q/lb))<1e-6,r0=R*(big?0.74:mid?0.8:0.84);cx.lineWidth=big?1.5:1;cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+R*0.93*Math.cos(a),y+R*0.93*Math.sin(a));cx.stroke();
+    if(big)cx.fillText(String(Math.round(q)),x+R*0.58*Math.cos(a),y+R*0.58*Math.sin(a)+4);}
+  cx.lineWidth=1;cx.fillText('bar',x,y+R*0.42);cx.font='9px sans-serif';cx.fillText('R134a',x,y+R*0.6);const a=A(Math.max(-0.02*max,Math.min(max*1.02,v)));cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-R*0.15*Math.cos(a),y-R*0.15*Math.sin(a));cx.lineTo(x+R*0.9*Math.cos(a),y+R*0.9*Math.sin(a));cx.stroke();
+  cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();lab(cx,cap,x,y-R*1.06-6,'center','#ffd166');}
+function lcd(cx,x,y,txt,cap){cx.font='13px monospace';const w=cx.measureText(txt).width+10;cx.fillStyle='#0d1a12';cx.fillRect(x-w/2,y-11,w,16);cx.strokeStyle='#5a6a60';cx.strokeRect(x-w/2,y-11,w,16);cx.fillStyle='#7dffa0';cx.textAlign='center';cx.fillText(txt,x,y+2);if(cap)lab(cx,cap,x,y-15,'center','#f0cfe1');}
+function coil(cx,x0,x1,y0,y1,c){cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();const n=7;for(let i=0;i<=n;i++){const y=y0+(y1-y0)*i/n;if(i===0)cx.moveTo(x0,y);cx.lineTo(i%2?x0:x1,y);}cx.stroke();cx.lineWidth=1;}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),air=c.src==='a',L=lineT(),g=gp();cx.clearRect(0,0,W,H);
+  const wcol=T=>`rgba(${Math.round(90+(T-5)*3.2)},${Math.round(150-(Math.abs(T-20))*0.6)},${Math.round(235-(T-5)*3.2)},0.75)`;
+  // vessels
+  const vy=H*0.47,vh=H*0.44,hx=W*0.04,hw=W*0.19,cxx=W*0.67,cw=W*0.19;
+  cx.fillStyle=wcol(st.Th);cx.fillRect(hx,vy+vh*0.1,hw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(hx,vy);cx.lineTo(hx,vy+vh);cx.lineTo(hx+hw,vy+vh);cx.lineTo(hx+hw,vy);cx.stroke();cx.lineWidth=1;
+  coil(cx,hx+hw*0.25,hx+hw*0.7,vy+vh*0.25,vy+vh*0.85,'#d08a5a');lab(cx,`${T.hot} · ${c.mh} kg`,hx+hw/2,vy+vh+14);
+  if(!air){cx.fillStyle=wcol(st.Tc);cx.fillRect(cxx,vy+vh*0.1,cw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(cxx,vy);cx.lineTo(cxx,vy+vh);cx.lineTo(cxx+cw,vy+vh);cx.lineTo(cxx+cw,vy);cx.stroke();cx.lineWidth=1;
+    coil(cx,cxx+cw*0.3,cxx+cw*0.75,vy+vh*0.25,vy+vh*0.85,'#9ec5e8');lab(cx,`${T.cold} · ${c.mc} kg`,cxx+cw/2,vy+vh+14);}
+  else{cx.fillStyle='#4a2140';cx.fillRect(cxx,vy+vh*0.15,cw,vh*0.75);for(let i=0;i<16;i++){cx.strokeStyle='#9aa3ad';cx.beginPath();cx.moveTo(cxx+cw*(0.05+0.9*i/15),vy+vh*0.18);cx.lineTo(cxx+cw*(0.05+0.9*i/15),vy+vh*0.87);cx.stroke();}
+    coil(cx,cxx+cw*0.1,cxx+cw*0.9,vy+vh*0.25,vy+vh*0.8,'#9ec5e8');const fx=cxx+cw*0.5,fy=vy+vh*0.52,ph=st.on?performance.now()/60:0;cx.fillStyle='rgba(200,210,230,0.55)';for(let i=0;i<3;i++){cx.beginPath();cx.ellipse(fx+Math.cos(ph+i*TAU/3)*12,fy+Math.sin(ph+i*TAU/3)*12,12,5,ph+i*TAU/3,0,TAU);cx.fill();}
+    lab(cx,T.airev,cxx+cw/2,vy+vh+14);}
+  // pipes: compressor (bottom centre) → discharge → condenser → liquid line → valve (top centre) → evaporator → suction
+  const kx=W*0.45,ky=H*0.78,vx=W*0.45,vyv=H*0.36;cx.lineWidth=3;
+  cx.strokeStyle='#ff6b6b';cx.beginPath();cx.moveTo(kx-W*0.03,ky-H*0.05);cx.lineTo(kx-W*0.03,vy-H*0.02);cx.lineTo(hx+hw*0.7,vy-H*0.02);cx.lineTo(hx+hw*0.7,vy+vh*0.25);cx.stroke();
+  cx.strokeStyle='#ffb36b';cx.beginPath();cx.moveTo(hx+hw*0.25,vy+vh*0.85);cx.lineTo(hx+hw*0.12,vy+vh*0.85);cx.lineTo(hx+hw*0.12,vyv);cx.lineTo(vx-10,vyv);cx.stroke();
+  cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(vx+10,vyv);cx.lineTo(cxx+cw*0.3,vyv);cx.lineTo(cxx+cw*0.3,vy+vh*0.25);cx.stroke();
+  cx.strokeStyle='#8fb8ff';cx.beginPath();cx.moveTo(cxx+cw*(air?0.9:0.75),vy+vh*(air?0.8:0.85));cx.lineTo(cxx+cw*0.9,vy+vh*0.85);cx.lineTo(cxx+cw*0.9,vy-H*0.05);cx.lineTo(kx+W*0.03,vy-H*0.05);cx.lineTo(kx+W*0.03,ky-H*0.05);cx.stroke();cx.lineWidth=1;
+  cx.fillStyle='#c9ced4';cx.beginPath();cx.moveTo(vx-10,vyv-8);cx.lineTo(vx+10,vyv+8);cx.lineTo(vx+10,vyv-8);cx.lineTo(vx-10,vyv+8);cx.closePath();cx.fill();lab(cx,T.valve,vx,vyv-14);
+  cx.fillStyle=st.on?'#5a6f8a':'#4a4652';cx.beginPath();cx.ellipse(kx,ky,W*0.055,H*0.065,0,0,TAU);cx.fill();cx.strokeStyle='#9aa3ad';cx.stroke();lab(cx,T.comp,kx,ky+4,'center','#fff');
+  // line thermometers (contact sensors)
+  lcd(cx,kx-W*0.03,H*0.56,dec(L.T2,1)+' °C','2');lcd(cx,hx+hw*0.12+W*0.06,vyv+H*0.075,dec(L.T3,1)+' °C','3');lcd(cx,W*0.57,vyv+H*0.075,dec(L.T4,1)+' °C','4');lcd(cx,kx+W*0.09,H*0.62,dec(L.T1,1)+' °C','1');
+  // gauges
+  const R=H*0.145;mano(cx,W*0.285,H*0.19,R,g.pc,20,0.5,2,T.hp);mano(cx,W*0.61,H*0.19,R,g.pe,8,0.2,1,T.lp);
+  // thermometers
+  col(cx,W*0.232,vy,W*0.052,vh,Math.round(st.Th),5,st.Th,0.1,1,'θ_h','#ff6b6b');col(cx,W*0.872,vy,W*0.052,vh,Math.round(air?TA:st.Tc),5,air?TA:st.Tc,0.1,1,air?'θ_a':'θ_c','#ff6b6b');
+  // wattmeter and energy counter
+  const now=performance.now();if(!paused&&(now-dPt>400||Math.abs(dP-st.P)>0.03*st.P+0.5)){dPt=now;dP=st.P>0?st.P*(1+0.003*gauss()):0;}
+  cx.fillStyle='#1c0a16';cx.fillRect(W*0.33,H*0.87,W*0.24,H*0.11);cx.strokeStyle='#7a2e62';cx.strokeRect(W*0.33,H*0.87,W*0.24,H*0.11);cx.font='15px monospace';cx.fillStyle='#ff6b6b';cx.textAlign='left';
+  cx.fillText(`${dec(dP,1).padStart(6,' ')} W`,W*0.345,H*0.92);cx.fillStyle='#ffd166';cx.fillText(`${dec(st.E,1).padStart(6,' ')} Wh`,W*0.345,H*0.965);lab(cx,T.watt,W*0.45,H*0.86);
+  cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(`${T.clock}: ${Math.floor(st.t/60)} min ${String(Math.floor(st.t%60)).padStart(2,'0')} s (×${c.sp})${paused?' · '+T.paused:''}`,W*0.01,H*0.035);
+  cx.textAlign='right';cx.fillText(`${T.baro}: ${dec(PATM*1000,0)} hPa`,W*0.99,H*0.035);cx.fillText(`${T.room}: ${dec(TA,1)} °C`,W*0.99,H*0.075);
+  cx.textAlign='left';cx.fillStyle=st.on?'#8de0a6':'#ff8a8a';cx.fillText(st.on?T.run:st.trip?T['trip_'+st.trip]:T.off,W*0.01,H*0.075);}
+// table, temperature graph with a slope window, p–h diagram
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.t,0)}</td><td>${dec(r.h,1)}</td><td>${dec(r.c,1)}</td><td>${isFinite(r.pc)?dec(r.pc,1):'—'}</td><td>${isFinite(r.pe)?dec(r.pe,2):'—'}</td><td>${dec(r.P,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();phd();
+  mail(`${T.src}: ${$('src').selectedOptions[0].text}, m_h = ${cfg().mh} kg, m_c = ${cfg().mc} kg, ${$('ins').selectedOptions[0].text}, C_v = ${dec(CVS/1000,2)} kJ/K, p_atm = ${dec(PATM*1000,0)} hPa, t_room = ${dec(TA,1)} C\n`+rows.map((r,i)=>`${i+1}: t=${r.t} s, th=${r.h}, tc=${r.c}, pc=${r.pc}, pe=${r.pe}, P=${r.P} W ${r.ok?'ok':'x'}`).join('\n'));}
+function win(){const t0=+$('tw').value*60;return[t0-120,t0+120];}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok),tm=Math.max(10,...Q.map(r=>r.t/60))+1,ys=Q.flatMap(r=>[r.h,r.c]),y0=Math.floor(Math.min(TA-2,...ys)),y1=Math.ceil(Math.max(TA+2,...ys));
+  const{X,Y}=axes(v,0,tm,y0,y1,'t (min)','θ (°C)'),[a,b]=win();cx.fillStyle='rgba(255,209,102,0.12)';cx.fillRect(X(Math.max(0,a/60)),Y(y1),X(b/60)-X(Math.max(0,a/60)),Y(y0)-Y(y1));
+  dots(cx,X,Y,Q.map(r=>r.t/60),Q.map(r=>r.h),'#ff4fb0');dots(cx,X,Y,Q.map(r=>r.t/60),Q.map(r=>r.c),'#9ec5e8');
+  const S=Q.filter(r=>r.t>=a&&r.t<=b),o=[];if(new Set(S.map(r=>r.t)).size>=3){for(const[k,cl,nm]of[['h','#ff4fb0','θ_h'],['c','#9ec5e8',cfg().src==='a'?'θ_a':'θ_c']]){const f=linfit(S.map(r=>r.t/60),S.map(r=>r[k]));fitline(cx,X,Y,f,a/60,b/60,cl);o.push(`d${nm}/dt = ${sig(f.b,3)} K/min`);}
+    const Pm=S.reduce((s,r)=>s+r.P,0)/S.length;o.push(`P̄ = ${dec(Pm,1)} W`);$('fitr').innerHTML=o.join(' · ');}else $('fitr').innerHTML=T.need3;}
+// p–h diagram: saturation dome, isotherms every 10 °C, isentropes; the student reads enthalpies with the crosshair
+const PH={p0:0.5,p1:22,h0:140,h1:480};const phz=()=>{const z=$('phz').value;PH.h0=z==='v'?370:z==='l'?180:140;PH.h1=z==='v'?480:z==='l'?300:480;PH.p0=z==='v'?1:0.5;PH.p1=z==='v'?20:22;};
+function phmap(v){const m={l:46,r:12,t:22,b:30},W=v.W,H=v.H,X=h=>m.l+(h-PH.h0)/(PH.h1-PH.h0)*(W-m.l-m.r),Y=p=>H-m.b-Math.log(p/PH.p0)/Math.log(PH.p1/PH.p0)*(H-m.t-m.b);
+  return{m,X,Y,iX:x=>PH.h0+(x-m.l)/(W-m.l-m.r)*(PH.h1-PH.h0),iY:y=>PH.p0*Math.exp((H-m.b-y)/(H-m.t-m.b)*Math.log(PH.p1/PH.p0))};}
+let PHBG=null,PHK='';
+function phbase(v){phz();const k=v.W+'x'+v.H+T.dec+$('phz').value;if(PHBG&&PHK===k)return PHBG;const c=document.createElement('canvas'),r=devicePixelRatio||1;c.width=v.W*r;c.height=v.H*r;const cx=c.getContext('2d');cx.setTransform(r,0,0,r,0,0);
+  const{m,X,Y}=phmap(v);cx.font=F11;cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;cx.textAlign='center';
+  const hs_=PH.h1-PH.h0>200?10:5,hl_=PH.h1-PH.h0>200?50:20;for(let h=Math.ceil(PH.h0/hs_)*hs_;h<=PH.h1;h+=hs_){cx.globalAlpha=h%hl_?0.3:1;cx.beginPath();cx.moveTo(X(h),m.t);cx.lineTo(X(h),v.H-m.b);cx.stroke();if(h%hl_===0)cx.fillText(String(h),X(h),v.H-m.b+15);}
+  cx.textAlign='right';for(const d of[0.1,1,10])for(let q=1;q<10;q++){const p=q*d;if(p<PH.p0||p>PH.p1)continue;cx.globalAlpha=q===1?1:0.35;cx.beginPath();cx.moveTo(m.l,Y(p));cx.lineTo(v.W-m.r,Y(p));cx.stroke();if(q===1||q===2||q===5)cx.fillText(String(p).replace('.',T.dec),m.l-5,Y(p)+4);}
+  cx.globalAlpha=1;cx.fillText('h (kJ/kg)',v.W-m.r-4,v.H-m.b-5);cx.textAlign='left';cx.fillText('p (bar, abs.)',m.l+5,m.t-7);cx.save();cx.beginPath();cx.rect(m.l,m.t,v.W-m.l-m.r,v.H-m.t-m.b);cx.clip();
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.8;cx.beginPath();for(let T_=-40;T_<=70;T_+=1){const x=X(hl(T_)),y=Y(psat(T_));T_===-40?cx.moveTo(x,y):cx.lineTo(x,y);}for(let T_=70;T_>=-40;T_-=1)cx.lineTo(X(hv(T_)),Y(psat(T_)));cx.stroke();cx.lineWidth=1;
+  const lbl=[];for(let Tq=-30;Tq<=90;Tq+=10){cx.strokeStyle='rgba(255,140,207,0.8)';cx.beginPath();let f=1,lx=0,ly=0;const top=Tq<=70?psat(Tq):PH.p1;
+    if(Tq<=70){cx.stroke();cx.beginPath();cx.globalAlpha=0.5;cx.moveTo(X(hl(Tq)),Y(PH.p1*1.2));cx.lineTo(X(hl(Tq)),Y(top));cx.stroke();cx.globalAlpha=1;cx.beginPath();cx.moveTo(X(hl(Tq)),Y(top));cx.lineTo(X(hv(Tq)),Y(top));f=0;lbl.push([X(hl(Tq))-4,Y(top)-3,Tq,'#ff8ccf','right']);}
+    for(let i=0;i<=90;i++){const p=top*Math.exp(-i/90*Math.log(top/PH.p0*1.05));const h=hsup(p,Tq);const x=X(h),y=Y(p);if(f){cx.moveTo(x,y);f=0;lx=x;ly=y;}else cx.lineTo(x,y);}cx.stroke();
+    lbl.push(Tq<=70?[X(hv(Tq))+4,Y(psat(Tq))-3,Tq]:[X(hsup(PH.p1*0.8,Tq))+3,Y(PH.p1*0.8),Tq]);}
+  cx.setLineDash([5,4]);const SL=[[1.70,16],[1.72,10],[1.74,6],[1.76,3.5],[1.78,2],[1.80,1.3]];for(const[s,pl]of SL){cx.strokeStyle='rgba(158,197,232,0.85)';cx.beginPath();let f=1,ll=null;for(let i=0;i<=90;i++){const p=PH.p0*Math.exp(i/90*Math.log(PH.p1/PH.p0)),Ts=tsat(p),c_=cpv(p);if(s<sv(Ts))continue;const Tq=(Ts+273.15)*Math.exp((s-sv(Ts))/c_)-273.15,h=hv(Ts)+c_*(Tq-Ts),x=X(h),y=Y(p);f?(cx.moveTo(x,y),f=0):cx.lineTo(x,y);if(!ll&&p>=pl)ll=[x,y];}cx.stroke();
+    if(ll)lbl.push([ll[0]+3,ll[1]+3,'s = '+s.toFixed(2).replace('.',T.dec),'#9ec5e8']);}cx.setLineDash([]);cx.restore();
+  cx.font=F11;for(const[x,y,t,c_,al]of lbl){if(x<m.l+20||x>v.W-m.r-8||y<m.t||y>v.H-m.b)continue;cx.textAlign=al||'left';cx.fillStyle=c_||'#ff8ccf';cx.fillText(typeof t==='number'?t+' °C':t,x,y);}
+  PHBG=c;PHK=k;return c;}
+function phd(){const v=CV.c4;if(!v)return;const cx=v.x;cx.clearRect(0,0,v.W,v.H);cx.drawImage(phbase(v),0,0,v.W,v.H);const P=phmap(v);
+  const hs=['h1','h2','h3'].map(num),lr=[...rows].reverse().find(r=>r.ok&&isFinite(r.pc)&&isFinite(r.pe));
+  if(lr&&hs.every(h=>Number.isFinite(h)&&h>=100&&h<=600)&&hs[1]>hs[0]&&hs[0]>hs[2]&&lr.pc>lr.pe&&lr.pe+PATM>0){const pc=lr.pc+PATM,pe=lr.pe+PATM,pts=[[hs[0],pe],[hs[1],pc],[hs[2],pc],[hs[2],pe]];cx.save();cx.beginPath();cx.rect(P.m.l,P.m.t,v.W-P.m.l-P.m.r,v.H-P.m.t-P.m.b);cx.clip();cx.strokeStyle='#7dffa0';cx.lineWidth=2;cx.beginPath();pts.forEach(([h,p],i)=>i?cx.lineTo(P.X(h),P.Y(p)):cx.moveTo(P.X(h),P.Y(p)));cx.closePath();cx.stroke();cx.lineWidth=1;
+    pts.forEach(([h,p],i)=>{cx.fillStyle='#7dffa0';cx.beginPath();cx.arc(P.X(h),P.Y(p),4,0,TAU);cx.fill();lab(cx,String(i+1),P.X(h)+(i===2||i===3?-9:9),P.Y(p)-6,'center','#7dffa0');});cx.restore();}
+  if(mx){const[x,y]=mx;if(x>P.m.l&&x<v.W-P.m.r&&y>P.m.t&&y<v.H-P.m.b){cx.strokeStyle='#fff';cx.globalAlpha=0.7;cx.beginPath();cx.moveTo(x,P.m.t);cx.lineTo(x,v.H-P.m.b);cx.moveTo(P.m.l,y);cx.lineTo(v.W-P.m.r,y);cx.stroke();cx.globalAlpha=1;
+    const t=`h = ${dec(P.iX(x),0)} kJ/kg · p = ${sig(P.iY(y),3)} bar`;cx.font=F12;const w=cx.measureText(t).width+12;cx.fillStyle='rgba(42,9,32,0.9)';cx.fillRect(v.W-P.m.r-w,P.m.t+2,w,20);cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(t,v.W-P.m.r-w+6,P.m.t+16);}}
+  lab(cx,T.phh,v.W/2,14,'center','#ffd166');}
+$('c4').addEventListener('pointermove',e=>{const r=e.target.getBoundingClientRect();mx=[e.clientX-r.left,e.clientY-r.top];phd();});$('c4').addEventListener('pointerdown',e=>{const r=e.target.getBoundingClientRect();mx=[e.clientX-r.left,e.clientY-r.top];phd();});
+['h1','h2','h3'].forEach(i=>$(i).addEventListener('input',phd));$('phz').onchange=phd;
+// recording and checking
+$('rec').onclick=()=>{const t=num('vt'),h=num('vh'),c=num('vc'),pc=num('vpc'),pe=num('vpe'),P=num('vp'),air=cfg().src==='a',g=gp(),bad=[];
+  if(![t,h,c,P].every(isFinite)){$('msg').textContent=T.need;return;}
+  if(!near(t,st.t,1.5))bad.push('t');if(!near(h,st.Th,0.07))bad.push('θ_h');if(!near(c,air?TA:st.Tc,0.07))bad.push(air?'θ_a':'θ_c');
+  if(isFinite(pc)&&!near(pc,g.pc,0.15))bad.push('p_c');if(isFinite(pe)&&!near(pe,g.pe,0.07))bad.push('p_e');if(!near(P,st.P,Math.max(2,0.012*st.P)))bad.push('P');
+  rows.push({t,h,c,pc,pe,P,ok:!bad.length});rows.sort((a,b)=>a.t-b.t);$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+function wavg(){const[a,b]=win(),H_=hist.filter(q=>q.t>=a&&q.t<=b);if(H_.length<20||H_.some(q=>!q.on))return null;const s=k=>H_.reduce((u,q)=>u+q[k],0)/H_.length,mid=H_[H_.length>>1];
+  return{Qh:s('Qh'),Qc:s('Qc'),L:s('L'),Lc:s('Lc'),P:s('P'),Th:mid.Th,Tc:mid.Tc};}
+$('chk').onclick=()=>{const out=[],air=cfg().src==='a',w=wavg(),y=st.y,v={};['ch','cc','cr','h1','h2','h3','cy','es'].forEach(k=>v[k]=num(k));
+  if(isFinite(v.ch)||isFinite(v.cc)||isFinite(v.cr)){if(!w)out.push(T.nowin);else{
+    if(isFinite(v.ch)){const e=w.Qh/w.P,u=(w.Qh-w.L)/w.P,ok=near(v.ch,e,0.07*e);out.push(`<span ${okc(ok)}>COP_h: ${ok?T.okcalc:near(v.ch,u,0.04*u)&&Math.abs(u-e)>0.05*e?T.loss:T.badch}</span>`);}
+    if(isFinite(v.cc)){if(air)out.push(T.airc);else{const e=w.Qc/w.P,u=(w.Qc-w.Lc)/w.P,ok=near(v.cc,e,0.08*e);out.push(`<span ${okc(ok)}>COP_c: ${ok?T.okcalc:near(v.cc,u,0.04*u)&&Math.abs(u-e)>0.05*e?T.loss:T.badcc}</span>`);}}
+    if(isFinite(v.cr)){const e=(w.Th+273.15)/(w.Th-w.Tc),ok=near(v.cr,e,0.05*e);out.push(`<span ${okc(ok)}>COP_Carnot: ${ok?T.okcalc:T.badcr}</span>`);}}}
+  if(['h1','h2','h3','cy','es'].some(k=>isFinite(v[k]))){if(!st.on||!y)out.push(T.needon);else{
+    for(const[k,e,tl]of[['h1',y.h1,5],['h2',y.h2,6],['h3',y.h3,4]])if(isFinite(v[k])){const ok=near(v[k],e,tl);out.push(`<span ${okc(ok)}>${k}: ${ok?T.okcalc:T['bad'+k]}</span>`);}
+    if(isFinite(v.cy)){const e=(y.h2-y.h3)/(y.h2-y.h1),ok=near(v.cy,e,0.07*e);out.push(`<span ${okc(ok)}>COP_cycle: ${ok?T.okcalc:T.badcy}</span>`);}
+    if(isFinite(v.es)){const ok=near(v.es,ES,0.07);out.push(`<span ${okc(ok)}>η_s: ${ok?T.okcalc:T.bades}</span>`);}}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('hi').textContent=T['h_'+c.src];$('lc').textContent=c.src==='a'?'θ_a (°C)':'θ_c (°C)';$('onb').textContent=st.on?T.stopc:T.startc;$('pz').textContent=paused?T.resume:T.pause;$('twv').textContent=dec(+$('tw').value,1);scene();gplot();phd();}
+$('onb').onclick=()=>{st.on=!st.on;st.trip='';info();};$('pz').onclick=()=>{paused=!paused;info();};$('rs').onclick=()=>{reset();rows=[];tbl();$('res').innerHTML='';info();};
+['src','mh','mc','ins'].forEach(i=>{$(i).onchange=()=>{reset();rows=[];tbl();info();};});$('sp').onchange=info;$('tw').oninput=$('tw').onchange=()=>{$('twv').textContent=dec(+$('tw').value,1);gplot();};
+function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(!paused)stepSim(dt*cfg().sp);scene();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();gplot();phd();};
+window._demo=()=>{reset();st.on=true;for(let k=1;k<=12;k++){stepSim(60);const g=gp();rows.push({t:Math.round(st.t),h:Math.round(st.Th*10)/10,c:Math.round(st.Tc*10)/10,pc:Math.round(g.pc*10)/10,pe:Math.round(g.pe*20)/20,P:Math.round(st.P*10)/10,ok:true});}stepSim(25);$('tw').value=6;tbl();info();};
+window._t={st:()=>st,stepSim,cyc,psat,tsat,hl,hv,sv,cpv,hsup,gp,wavg,ES,PATM,TA,CVS,KI,UH,UC,VS,hist:()=>hist,rows:()=>rows,cfg,set:(o)=>Object.assign(st,o),pause:(p)=>{paused=p;}};
+reset();info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

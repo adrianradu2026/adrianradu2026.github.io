@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para la permitividad de los dieléctricos (español).
+const QUIZ=[
+ {q:"¿Por qué aumenta la capacidad de un condensador al introducir un dieléctrico?",o:["el dieléctrico se polariza y las cargas ligadas debilitan el campo para la misma carga en las placas","el dieléctrico conduce la corriente","el dieléctrico reduce la distancia entre las placas"],a:0,e:"C = ε_rε₀A/d."},
+ {q:"¿Qué efecto tiene una capa fina de aire entre la placa de vidrio y la armadura?",o:["reduce la capacidad y, por tanto, la ε_r aparente","aumenta la capacidad","no tiene ningún efecto"],a:0,e:"La capa de aire está en serie con el dieléctrico."},
+ {q:"Predice y luego comprueba: en aire, al duplicar la distancia entre las placas, la capacidad medida…",o:["disminuye, pero algo menos de la mitad","se reduce exactamente a la mitad","no cambia"],a:0,e:"La capacidad parásita y el efecto de borde no se reducen a la mitad."},
+ {q:"Predice y luego comprueba: para el agua destilada, la capacidad aparente a 100 Hz frente a 100 kHz es…",o:["mucho mayor","menor","la misma"],a:0,e:"Polarización de los electrodos por los iones del agua."},
+ {q:"Mide en la aplicación: ¿cuánto vale aproximadamente la ε_r del metacrilato a 100 Hz?",a:3.7,u:"",abs:0.2,e:"El metacrilato, polar, tiene ε_r ≈ 3,7 a frecuencias bajas y ≈ 2,9 a 100 kHz."},
+ {q:"Mide en la aplicación: ¿cuánto vale la capacidad de las placas en aire, con el anillo de guarda conectado, a 2,00 mm de distancia? (aproximadamente, en pF)",a:145,u:"pF",abs:6,e:"Con el anillo de guarda: ε₀A/d ≈ 139 pF para el electrodo de 200 mm, más la capacidad parásita."},
+ {make(){const D=qr(200,300),d=qr(10,50)/10,C=8.854e-12*Math.PI*(D/2000)**2/(d*1e-3)*1e12;return{q:`Calcula: la capacidad (pF) de dos discos de ${D} mm de diámetro, separados ${qf(d,2)} mm en aire, sin efecto de borde.`,a:C,u:"pF",tol:0.02,e:`C = ε₀πR²/d = ${qf(C,4)} pF.`};}},
+ {make(){const t=qr(10,50)/10,er=qr(25,75)/10,g=qr(2,8)/100,app=t/(g+t/er);return{q:`Calcula: una placa de ${qf(t,2)} mm de espesor y ε_r = ${qf(er,2)} se aprieta entre las armaduras, pero queda una capa de aire de ${qf(g,2)} mm. ¿Qué ε_r aparente obtienes si supones que el dieléctrico llena la distancia t?`,a:app,u:"",tol:0.02,e:`ε_ap = t/(g + t/ε_r) = ${qf(app,3)}.`};}}
+];

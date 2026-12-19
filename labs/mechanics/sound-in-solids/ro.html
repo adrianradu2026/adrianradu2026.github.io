@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viteza sunetului în solide (laborator virtual)</title>
+<meta name="description" content="Laborator virtual: viteza sunetului în bare de aluminiu, cupru, oțel, alamă, sticlă și un material necunoscut, măsurată prin două metode: tubul lui Kundt, cu grămezile de pulbere formate de unda staționară din aer, și timpul de zbor al unui puls între doi senzori piezoelectrici; din viteză și densitate rezultă modulul lui Young dinamic.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/sound-in-solids/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/sound-in-solids/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/sound-in-solids/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/sound-in-solids/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/sound-in-solids/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viteza sunetului în solide (laborator virtual)">
+<meta property="og:description" content="Laborator virtual: viteza sunetului în bare de aluminiu, cupru, oțel, alamă, sticlă și un material necunoscut, măsurată prin două metode: tubul lui Kundt, cu grămezile de pulbere formate de unda staționară din aer, și timpul de zbor al unui puls între doi senzori piezoelectrici; din viteză și densitate rezultă modulul lui Young dinamic.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/sound-in-solids/ro.html">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/sound-in-solids/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/4.2}#f2{aspect-ratio:16/6}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Viteza sunetului în solide</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>O bară frecată în lung cântă pe frecvența ei proprie, iar în tubul lui Kundt <span class="hl hw">pulberea se adună în noduri</span>, la jumătăți de lungime de undă în aer. Același sunet, ca <span class="hl hc">puls</span>, străbate un metru de oțel în 0,2 ms. Viteza lui dă <span class="hl hb">modulul de elasticitate</span> al materialului.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="sound-in-solids-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Metoda</label><select id="mo"><option value="k" selected>tubul lui Kundt (bara frecată)</option><option value="p">timpul de zbor al unui puls</option></select></div><div class="row"><div><label for="rod">Bara</label><select id="rod"><option value="al" selected>aluminiu</option><option value="cu">cupru</option><option value="st">oțel</option><option value="br">alamă</option><option value="gl">sticlă</option><option value="x">material necunoscut X</option></select></div><div><label for="ll">Lungimea barei</label><select id="ll"><option value="1000" selected>1000 mm</option><option value="1200">1200 mm</option><option value="1500">1500 mm</option></select></div></div><div id="wk"><div><label for="cl">Prinderea barei</label><select id="cl"><option value="1" selected>la mijloc (modul fundamental)</option><option value="2">la L/4 și 3L/4 (armonica a doua)</option></select></div><div><label for="pp">Poziția pistonului: <b id="pv"></b> mm</label><input id="pp" type="range" min="600" max="1180" step="0.5" value="900"></div><div class="row"><button id="pm">◀ 0,5 mm</button><button id="pl">0,5 mm ▶</button></div><div><label for="lu">Poziția lupei: <b id="luv"></b> mm</label><input id="lu" type="range" min="0" max="1180" step="1" value="100"></div></div><div id="wp"><div><label for="xs">Poziția senzorului S₂: <b id="xv"></b> mm</label><input id="xs" type="range" min="200" max="1450" step="10" value="600"></div><div class="row"><div><label for="ca">Cursorul A</label><input id="ca" type="range" min="0" max="1000" step="1" value="50"></div><div><label for="cb">Cursorul B</label><input id="cb" type="range" min="0" max="1000" step="1" value="300"></div></div></div><div class="row"><button id="go">Excită bara</button></div><p class="er" id="hi"></p><div id="wkin"><div class="row"><div><label for="vt">t (°C)</label><input id="vt" type="number" step="0.1"></div><div><label for="vn">N</label><input id="vn" type="number" step="1"></div></div><div class="row"><div><label for="vxa">x₁ (mm)</label><input id="vxa" type="number" step="0.5"></div><div><label for="vxb">x₂ (mm)</label><input id="vxb" type="number" step="0.5"></div></div><div class="row"><div><label for="vv">v în bară (m/s)</label><input id="vv" type="number" step="1"></div></div></div><div id="wpin"><div class="row"><div><label for="vx">x (mm)</label><input id="vx" type="number" step="1"></div><div><label for="vdt">Δt (µs)</label><input id="vdt" type="number" step="0.1"></div></div></div><div class="row"><button id="rec">Înregistrează</button><button id="clr">Golește tabelul</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>L · x (mm)</th><th>d (mm) · Δt (µs)</th><th>v (m/s)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Graficul</label><select id="gp"><option value="dt" selected>Δt în funcție de distanța dintre senzori</option><option value="vv">vitezele obținute pe bare și metode</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Pentru bara aleasă acum calculează densitatea ρ = 4m/(πd²L) și modulul lui Young E = ρv², cu media vitezelor obținute.</p><div class="row"><div><label for="cr">ρ (kg/m³)</label><input id="cr" type="number" step="1"></div><div><label for="ce">E (GPa)</label><input id="ce" type="number" step="0.1"></div><button id="chk">Verifică</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-ro.pdf" target="_blank" rel="noopener" style="color:inherit">Fișa aplicației (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispozitivul experimental</summary><p>Tubul lui Kundt este un tub de sticlă lung de 1,25 m, cu o riglă milimetrică de-a lungul lui, în care s-a presărat o pulbere fină și uscată (plută măcinată). La un capăt intră, fără să atingă pereții, un disc ușor fixat pe capătul unei bare metalice cu diametrul de 12 mm; la celălalt capăt, un piston poate fi deplasat fin. Bara este prinsă într-o menghină fie la mijloc, fie în două puncte, la un sfert și la trei sferturi din lungime. Frecată în lung cu o cârpă cu sacâz, bara vibrează longitudinal pe frecvența ei proprie, iar discul excită coloana de aer.</p><p>Pentru metoda timpului de zbor, bara stă orizontal pe două suporturi moi; un ciocănel lovește un capăt, iar doi senzori piezoelectrici lipiți de bară, S₁ fix la 100 mm de capătul lovit și S₂ mobil, sunt legați la un osciloscop cu două canale. Cursoarele osciloscopului dau momentele în care le așezi.</p><p>Masa barei se citește pe o balanță, diametrul cu un micrometru, lungimea cu o ruletă, iar temperatura aerului cu un termometru.</p><p>Ce simulează aplicația: frecvența modului longitudinal al barei, unda staționară din tub cu rezonanța determinată de poziția pistonului, grămezile de pulbere, ușor neregulate, pulsul care se propagă cu viteza sunetului în bară și reflexiile lui la capete, zgomotul senzorilor. Vitezele și densitățile diferă puțin de la un student la altul; bara X este necunoscută. Citirile, numărarea grămezilor și toate calculele le faci tu.</p></details>
+<details><summary>Teoria</summary><p>Într-o bară subțire, o undă longitudinală se propagă cu viteza v = √(E/ρ), unde E este modulul lui Young și ρ densitatea. Condiția de bară subțire (diametrul mult mai mic decât lungimea de undă) este îndeplinită aici: lungimile de undă în bară sunt de ordinul metrilor.</p><p>Bara prinsă într-un punct are acolo un nod de deplasare, iar capetele libere sunt ventre. Prinsă la mijloc, ea vibrează pe modul fundamental, cu lungimea de undă 2L și frecvența f = v/(2L); prinsă la L/4 și 3L/4, pe armonica a doua, cu f = v/L. În general f = nv/(2L).</p><p>Discul impune aceeași frecvență aerului din tub. Unda reflectată de piston se suprapune peste cea incidentă; la rezonanță, când lungimea coloanei este un multiplu de jumătăți de lungime de undă, apare o undă staționară intensă. Pulberea este aruncată din ventre și se adună în nodurile de deplasare, aflate la distanța d = λ_aer/2 unele de altele.</p><p>Egalând frecvențele, v_aer/(2d) = nv/(2L), rezultă v = v_aer·L/(nd). Viteza sunetului în aer depinde de temperatură: v_aer = 331,3·√(1 + t/273,15) m/s, cu t în grade Celsius.</p><p>Metoda timpului de zbor măsoară direct viteza: pulsul ajunge la S₂ după Δt = (x − x₁)/v față de S₁. Graficul Δt în funcție de distanța dintre senzori este o dreaptă prin origine cu panta 1/v. La capătul liber pulsul de compresie se reflectă ca puls de întindere, cu semn schimbat.</p><p>Modulul lui Young dinamic se obține din E = ρv²; el este de obicei puțin mai mare decât cel static, măsurat prin întindere, pentru că vibrațiile rapide sunt adiabatice.</p></details>
+<details><summary>Modul de lucru</summary><p>Tubul lui Kundt: alege bara, lungimea și prinderea, citește temperatura. Deplasează pistonul, la sfârșit cu pași de 0,5 mm, până când nivelul sonor este maxim și grămezile de pulbere sunt clare. Cu lupa, citește pozițiile x₁ și x₂ ale centrelor a două grămezi cât mai depărtate (nu cea de lângă disc) și numără intervalele N dintre ele. Calculează d = (x₂ − x₁)/N și viteza în bară.</p><p>Timpul de zbor: alege bara, pune S₂ la o poziție și lovește bara. Așază cursorul A pe un punct caracteristic al primului puls de la S₁ (de exemplu trecerea prin zero dintre cei doi lobi) și cursorul B pe același punct al primului puls de la S₂; citește Δt. Repetă pentru cel puțin cinci poziții ale lui S₂.</p><p>Citește masa, diametrul și lungimea barei pentru calculul densității.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Pentru fiecare bară compară vitezele obținute cu cele două metode și cu diferite lungimi și prinderi. Pentru timpul de zbor, reprezintă Δt în funcție de x − x₁ și ia inversul pantei.</p><p>Calculează densitatea ρ = 4m/(πd²L) și modulul lui Young E = ρv². Eroarea relativă a lui E este dublul erorii relative a vitezei plus erorile densității; în tubul lui Kundt numărarea a cât mai multe intervale reduce eroarea lui d sub 0,5 %.</p><p>Temperatura contează: o eroare de 1 °C schimbă viteza în aer, deci și rezultatul, cu aproape 0,2 %.</p></details>
+<details><summary>Interpretare, validare, concluzii</summary><p>Cele două metode, foarte diferite, trebuie să dea aceeași viteză în limita incertitudinilor. Raportul dintre viteza în bară și cea în aer, de 10–16, se vede direct în tub: distanța dintre grămezi e de atâtea ori mai mică decât lungimea barei.</p><p>Oțelul și aluminiul au viteze aproape egale, deși densitățile lor diferă de aproape trei ori: raportul E/ρ este aproape același. Cuprul și alama, mai dense și mai moi, conduc sunetul mai încet.</p><p>Pentru bara necunoscută, viteza și densitatea, deci și modulul de elasticitate, permit identificarea clasei de material. Modulul dinamic obținut aici se poate compara cu cel static din laboratorul modulului lui Young.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: viteza sunetului în solide", "clamp": "menghina", "therm": "termometrul", "sl": "nivelul sonor în tub", "ham": "ciocan", "kshort": "Kundt", "pshort": "puls", "m_k": "tubul lui Kundt: bara frecată în lung excită coloana de aer", "m_p": "timpul de zbor: un ciocănel lovește capătul barei", "zoomk": "lupa: rigla tubului și pulberea (mm)", "zoomp": "măsurătorile barei", "bal": "balanța", "micro": "micrometrul (diametrul)", "tape": "ruleta (lungimea)", "scopek": "osciloscopul se folosește la metoda timpului de zbor", "strike": "apasă „Excită bara”", "rub": "Bara este frecată cu o cârpă cu sacâz; deplasează pistonul până la rezonanță (nivel sonor maxim, grămezi clare).", "h_k": "Mută pistonul până când nivelul sonor e maxim și pulberea formează grămezi clare. Apoi, cu lupa, citește pozițiile a două grămezi depărtate și numără intervalele dintre ele.", "h_p": "Fixează senzorul S₂, lovește bara și citește cu cursoarele întârzierea dintre primele sosiri ale pulsului la S₁ și la S₂ (aceeași fază a pulsului). Pulsurile ulterioare sunt reflexii la capătul liber.", "nores": "Pistonul nu este la rezonanță: pulberea nu formează grămezi clare.", "need": "Scrie toate mărimile cerute.", "badr": "Valori greșite: ", "r_al": "Al", "r_cu": "Cu", "r_st": "oțel", "r_br": "alamă", "r_gl": "sticlă", "r_x": "X", "slope": "panta", "need2": "Înregistrează cel puțin două poziții ale lui S₂ pentru această bară.", "leg": "auriu: Kundt · albastru: timp de zbor (din pantă)", "okcalc": "calcul corect ✓", "badrho": "ρ = 4m/(πd²L), cu m în kg și d, L în m.", "nov": "Nu ai viteze corecte pentru această bară.", "bade": "E = ρv², cu v media vitezelor din tubul lui Kundt și din panta timpului de zbor.", "needr": "Scrie cel puțin un rezultat."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// Kundt tube driven by a rubbed metal rod; time of flight of a hammer pulse between two piezo sensors on the rod
+const RD={al:[5080,2700],cu:[3750,8930],st:[5150,7850],br:[3450,8470],gl:[5300,2520]},RT={},TC=19+5*Math.random(),D0=12;
+for(const k in RD)RT[k]={v:RD[k][0]*(1+0.012*gauss()),rho:RD[k][1]*(1+0.004*gauss())};RT.x=(([v,r])=>({v:v*(1+0.012*gauss()),rho:r*(1+0.004*gauss())}))([[5070,4510],[3890,7140],[4740,8910],[5090,1740],[2620,7290]][Math.floor(Math.random()*5)]);   // X: Ti, Zn, Ni, Mg or Sn
+const DI={};for(const k in RT)DI[k]=Math.round((D0+0.01*gauss())*100)/100;
+const VA=t=>331.3*Math.sqrt(1+t/273.15),X1=100;let rows=[],hp=null,pulse=null;
+const cfg=()=>({mo:$('mo').value,rod:$('rod').value,L:+$('ll').value,cl:+$('cl').value,P:+$('pp').value,lu:+$('lu').value,x:+$('xs').value});
+const mass=c=>RT[c.rod].rho*Math.PI*(DI[c.rod]/2000)**2*c.L/1000*1000;
+// powder heaps: positions of displacement nodes in the tube (mm from the rod disc), slightly irregular, strength from the resonance factor
+function heaps(c){const f=c.cl*RT[c.rod].v/(2*c.L/1000),lam=VA(TC)/f*1000,Q=35,s=Math.sin(Math.PI*c.P/(lam/2)),F=1/(1+(Q*s)**2),key=c.rod+c.L+c.cl;
+  if(!hp||hp.key!==key)hp={key,off:[...Array(60)].map(()=>0.6*gauss())};const H=[];for(let k=0;k*lam/2<=c.P;k++)H.push(k*lam/2+(k?hp.off[k]:0));return{f,lam,F,H};}
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);
+  if(c.mo==='k'){const hs=heaps(c),x0=W*0.3,X=mm=>x0+mm/1250*(W*0.67),ty=H*0.55,th=H*0.18;
+    cx.fillStyle='#9aa3ad';cx.fillRect(W*0.02,ty-5,x0-W*0.02,10);cx.fillStyle='#5b5560';const cp=c.cl===1?[0.5]:[0.25,0.75];cp.forEach(p=>{const xx=W*0.02+p*(x0-W*0.02);cx.fillRect(xx-5,ty-22,10,44);});lab(cx,T.clamp,W*0.16,ty+40);
+    cx.strokeStyle='rgba(200,230,255,0.6)';cx.lineWidth=2;cx.strokeRect(x0-4,ty-th/2,X(1250)-x0+4,th);cx.lineWidth=1;cx.fillStyle='#d8c8d2';cx.fillRect(x0-3,ty-th/2+3,5,th-6);
+    cx.fillStyle='#8f8a94';cx.fillRect(X(c.P),ty-th/2+2,6,th-4);cx.fillRect(X(c.P)+6,ty-3,X(1250)-X(c.P)+20,6);
+    const A=hs.F;cx.fillStyle='#e0c27a';for(let xm=4;xm<c.P;xm+=2){let nr=1e9;for(const h of hs.H)nr=Math.min(nr,Math.abs(xm-h));const amp=0.15+A*0.85*Math.exp(-((nr/6)**2))+(1-A)*0.1;cx.fillRect(X(xm),ty+th/2-2-amp*th*0.45,Math.max(1,X(2)-X(0)),amp*th*0.45);}
+    for(let mm=0;mm<=1200;mm+=100){cx.fillStyle='#f0cfe1';cx.fillRect(X(mm),ty+th/2+4,1,6);lab(cx,String(mm/10),X(mm),ty+th/2+20);}
+    cx.strokeStyle='#ffd166';cx.strokeRect(X(c.lu-25),ty-th/2-4,X(25)-X(0)+X(25)-X(0),th+8);lab(cx,T.sl,W*0.98,H*0.14,'right');
+    cx.fillStyle='#ffd166';cx.fillRect(W*0.98-120,H*0.18,120*A,8);cx.strokeStyle='#7a2e62';cx.strokeRect(W*0.98-120,H*0.18,120,8);lab(cx,`${T.therm}: ${dec(TC,1)} °C`,W*0.02,H*0.14,'left');}
+  else{const X=mm=>W*0.06+mm/1600*(W*0.88),ty=H*0.5;cx.fillStyle='#9aa3ad';cx.fillRect(X(0),ty-6,X(c.L)-X(0),12);for(const p of[0.25,0.75]){cx.fillStyle='#5b5560';cx.fillRect(X(p*c.L)-4,ty+6,8,H*0.25);}
+    cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(0)-14,ty,8,0,TAU);cx.fill();lab(cx,T.ham,X(0)-14,ty-16);
+    for(const[xx,l]of[[X1,'S₁'],[c.x,'S₂']]){cx.fillStyle='#ff4fb0';cx.fillRect(X(xx)-5,ty-16,10,10);lab(cx,l,X(xx),ty-22);}
+    for(let mm=0;mm<=c.L;mm+=100){cx.fillStyle='#f0cfe1';cx.fillRect(X(mm),ty+8,1,6);lab(cx,String(mm/10),X(mm),ty+26);}lab(cx,'cm',X(c.L)+16,ty+26);}
+  lab(cx,T['m_'+c.mo],W/2,16,'center','#ffd166');}
+function zoom(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);
+  if(c.mo==='k'){const hs=heaps(c),u=W/50,X=mm=>W/2+(mm-c.lu)*u,y0=H*0.62;cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,H*0.3);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.font=F12;cx.textAlign='center';
+    for(let mm=Math.floor(c.lu-26);mm<=c.lu+26;mm++){const x=X(mm),L=mm%10===0?0.14:mm%5===0?0.1:0.06;cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y0+H*L);cx.stroke();if(mm%10===0&&mm>=0)cx.fillText(String(mm),x,y0+H*0.25);}
+    cx.fillStyle='#e0c27a';for(let xm=c.lu-26;xm<c.lu+26;xm+=0.5){if(xm<2||xm>c.P)continue;let nr=1e9;for(const h of hs.H)nr=Math.min(nr,Math.abs(xm-h));const amp=0.15+hs.F*0.85*Math.exp(-((nr/6)**2))+(1-hs.F)*0.1;cx.fillRect(X(xm),y0-amp*H*0.45,u*0.5+0.5,amp*H*0.45);}
+    lab(cx,T.zoomk,8,16,'left');}
+  else{lab(cx,T.zoomp,8,16,'left');const box=(x,w,t,val)=>{cx.fillStyle='#120610';cx.fillRect(x,H*0.25,w,H*0.65);cx.strokeStyle='#7a2e62';cx.strokeRect(x,H*0.25,w,H*0.65);lab(cx,t,x+8,H*0.42,'left');cx.font='18px monospace';cx.fillStyle='#7dffb0';cx.textAlign='left';cx.fillText(val,x+10,H*0.75);};
+    box(W*0.02,W*0.3,T.bal,`${mass(c).toFixed(1).replace('.',T.dec)} g`);box(W*0.35,W*0.3,T.micro,`${DI[c.rod].toFixed(2).replace('.',T.dec)} mm`);box(W*0.68,W*0.3,T.tape,`${dec(c.L,0)} mm`);}}
+function scope(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,c=cfg();cx.clearRect(0,0,W,H);if(c.mo==='k'){lab(cx,T.scopek,W/2,H/2);return;}
+  const tm=800,{X,Y}=axes(v,0,tm,-1.3,1.3,'t (µs)','U');if(!pulse){lab(cx,T.strike,W/2,H/2);return;}
+  const tr=(xx,sg)=>t=>{let s=0;const L=c.L,v0=pulse.v/1e6,arr=[[xx/v0,1],[(2*L-xx)/v0,-1],[(2*L+xx)/v0,1]];for(const[ta,sn]of arr){const u=(t-ta-pulse.t0)/9;s+=sn*u*Math.exp(-u*u/2)*1.6;}return sg*s+0.03*gauss();};
+  for(const[xx,col,dy]of[[X1,'#ff4fb0',0.55],[c.x,'#9ec5e8',-0.55]]){const f=tr(xx,1);cx.strokeStyle=col;cx.beginPath();for(let t=0;t<=tm;t+=1){const y=dy+0.45*f(t);t?cx.lineTo(X(t),Y(y)):cx.moveTo(X(t),Y(y));}cx.stroke();}
+  const ta=+$('ca').value/1000*tm,tb=+$('cb').value/1000*tm;for(const[tt,col,l]of[[ta,'#ffd166','A'],[tb,'#7dffb0','B']]){cx.strokeStyle=col;cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(tt),Y(-1.3));cx.lineTo(X(tt),Y(1.3));cx.stroke();cx.setLineDash([]);lab(cx,l,X(tt)+4,Y(-1.2),'left',col);}
+  lab(cx,`A: ${dec(ta,1)} µs   B: ${dec(tb,1)} µs   B − A = ${dec(tb-ta,1)} µs`,W-16,22,'right','#ffd166');lab(cx,'S₁',W-20,Y(0.55)-8,'right','#ff4fb0');lab(cx,'S₂',W-20,Y(-0.55)-8,'right','#9ec5e8');}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T['r_'+r.rod]} · ${r.mo==='k'?T.kshort+' n = '+r.cl:T.pshort}</td><td>${r.mo==='k'?dec(r.L,0):dec(r.x,0)}</td><td>${r.mo==='k'?dec((r.xb-r.xa)/r.N,2):dec(r.dt,1)}</td><td>${r.mo==='k'?dec(r.v,0):'—'}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(`T = ${dec(TC,1)} C\n`+rows.map((r,i)=>`${i+1}: ${JSON.stringify(r)}`).join('\n'));}
+function pfit(rod){const Q=rows.filter(r=>r.ok&&r.mo==='p'&&r.rod===rod);return Q.length>=2?origfit(Q.map(r=>(r.x-X1)/1000),Q.map(r=>r.dt*1e-6)):null;}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,g=$('gp').value,c=cfg();$('fitr').innerHTML='';
+  if(g==='dt'){const Q=rows.filter(r=>r.ok&&r.mo==='p'&&r.rod===c.rod),xs=Q.map(r=>(r.x-X1)/1000),ys=Q.map(r=>r.dt),{X,Y}=axes(v,0,1.5,0,Math.max(300,...ys)*1.1,'x − x₁ (m)','Δt (µs)');dots(cx,X,Y,xs,ys);
+    const f=pfit(c.rod);if(f){fitline(cx,X,Y,{a:0,b:f.b*1e6},0,1.5);$('fitr').innerHTML=`${T.slope}: ${sig(f.b*1e6,4)} µs/m (${T['r_'+c.rod]})`;}else $('fitr').innerHTML=T.need2;}
+  else{const ks=['al','cu','st','br','gl','x'],{X,Y}=axes(v,-0.5,5.5,0,7000,'','v (m/s)');ks.forEach((k,i)=>{lab(cx,T['r_'+k],X(i),Y(0)-6);const K=rows.filter(r=>r.ok&&r.mo==='k'&&r.rod===k);K.forEach(r=>dots(cx,X,Y,[i-0.12],[r.v],'#ffd166'));const f=pfit(k);if(f)dots(cx,X,Y,[i+0.12],[1/f.b],'#9ec5e8');});$('fitr').innerHTML=T.leg;}}
+$('rec').onclick=()=>{const c=cfg(),bad=[];let r;
+  if(c.mo==='k'){const hs=heaps(c);if(hs.F<0.6){$('msg').textContent=T.nores;return;}r={mo:'k',rod:c.rod,L:c.L,cl:c.cl,t:num('vt'),xa:num('vxa'),xb:num('vxb'),N:num('vn'),v:num('vv')};
+    if([r.t,r.xa,r.xb,r.N,r.v].some(q=>!isFinite(q))){$('msg').textContent=T.need;return;}if(!near(r.t,TC,0.06))bad.push('t');
+    const hit=x=>hs.H.findIndex(h=>Math.abs(h-x)<1.5),ia=hit(r.xa),ib=hit(r.xb);if(ia<1)bad.push('x₁');if(ib<1)bad.push('x₂');if(ia>=1&&ib>=1&&r.N!==ib-ia)bad.push('N');
+    if(r.N>0){const ve=VA(r.t)*c.L/1000/(c.cl*(r.xb-r.xa)/r.N/1000);if(!near(r.v,ve,0.005*ve))bad.push('v');}}
+  else{if(!pulse){$('msg').textContent=T.strike;return;}r={mo:'p',rod:c.rod,x:num('vx'),dt:num('vdt')};if([r.x,r.dt].some(q=>!isFinite(q))){$('msg').textContent=T.need;return;}
+    if(!near(r.x,c.x,1))bad.push('x');const te=(c.x-X1)/RT[c.rod].v*1e6;if(!near(r.dt,te,2))bad.push('Δt');}
+  r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),out=[],rho=num('cr'),E=num('ce'),re=mass(c)/1000/(Math.PI*(DI[c.rod]/2000)**2*c.L/1000);
+  if(isFinite(rho)){const ok=near(rho,re,0.005*re);out.push(`<span ${okc(ok)}>ρ: ${ok?T.okcalc:T.badrho}</span>`);}
+  if(isFinite(E)){const K=rows.filter(r=>r.ok&&r.mo==='k'&&r.rod===c.rod).map(r=>r.v),f=pfit(c.rod),V=K.concat(f?[1/f.b]:[]);if(!V.length)out.push(T.nov);else{const vm=V.reduce((a,b)=>a+b)/V.length,Ee=re*vm*vm/1e9,ok=near(E,Ee,0.015*Ee);out.push(`<span ${okc(ok)}>E: ${ok?T.okcalc:T.bade}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('wk').style.display=c.mo==='k'?'':'none';$('f2').style.display=c.mo==='k'?'none':'';$('wp').style.display=c.mo==='p'?'':'none';$('wkin').style.display=c.mo==='k'?'':'none';$('wpin').style.display=c.mo==='p'?'':'none';
+  $('pv').textContent=dec(c.P,1);$('luv').textContent=dec(c.lu,0);$('xv').textContent=dec(c.x,0);$('xs').max=c.L-50;$('hi').textContent=T['h_'+c.mo];scene();zoom();scope();gplot();}
+['mo','rod','ll','cl'].forEach(i=>{$(i).onchange=()=>{pulse=null;info();};});['pp','lu','xs'].forEach(i=>{$(i).oninput=()=>{if(i==='xs')pulse=null;info();};});['ca','cb','gp'].forEach(i=>{$(i).oninput=$(i).onchange=()=>{scope();gplot();};});
+$('pm').onclick=()=>{$('pp').value=+$('pp').value-0.5;info();};$('pl').onclick=()=>{$('pp').value=+$('pp').value+0.5;info();};
+$('go').onclick=()=>{const c=cfg();if(c.mo==='p'){pulse={v:RT[c.rod].v,t0:20+10*Math.random()};scope();}else{$('msg').textContent=T.rub;}};
+window.redraw=()=>{scene();zoom();scope();gplot();};
+window._demo=()=>{$('mo').value='p';$('rod').value='st';$('ll').value='1500';info();for(const x of[300,500,700,900,1100,1300]){rows.push({mo:'p',rod:'st',x,dt:(x-X1)/RT.st.v*1e6,ok:true});}
+  $('xs').value=900;pulse={v:RT.st.v,t0:25};$('ca').value=Math.round((25+X1/RT.st.v*1e3+0)/800*1000);$('cb').value=Math.round((25+900/RT.st.v*1e3)/800*1000);$('gp').value='dt';tbl();info();};
+window._t={heaps,RT,TC,VA,DI,mass,cfg,X1,rows:()=>rows,pulse:()=>pulse};
+info();
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

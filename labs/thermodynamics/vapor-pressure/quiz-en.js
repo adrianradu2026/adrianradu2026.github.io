@@ -1,0 +1,11 @@
+// Quiz questions for the saturated vapour pressure lab (English).
+const QUIZ=[
+ {q:"Why does water boil at a lower temperature in the mountains?",o:["the atmospheric pressure is lower, and the saturated vapour pressure reaches it at a lower temperature","the air is colder","the water contains less dissolved air"],a:0,e:"Boiling starts when p_s(T) = external pressure."},
+ {q:"What quantity is obtained from the slope of the line ln p versus 1/T?",o:["the molar latent heat of vaporisation, L = −R·slope","the heat capacity of the liquid","the critical temperature"],a:0,e:"d(ln p)/d(1/T) = −L/R."},
+ {q:"Predict, then check: you lower the pressure from 100 kPa to 50 kPa. The boiling point of water drops by about…",o:["19 °C","50 °C","2 °C"],a:0,e:"At 50 kPa water boils at about 81 °C."},
+ {q:"Predict, then check: you take out the boiling chips. The thermometer in the liquid shows…",o:["a temperature that climbs above the boiling point and drops suddenly, periodically","exactly the same temperature","a temperature below the boiling point"],a:0,e:"The liquid superheats and boils in bumps."},
+ {q:"Measure in the app: at what temperature does water boil at about 50 kPa?",a:81.3,u:"°C",abs:0.8,e:"Antoine\u2019s equation for water gives 81.3 °C at 50 kPa."},
+ {q:"Measure in the app: at the same pressure (anywhere between 30 and 90 kPa), how many degrees higher does water boil than ethanol?",a:20,u:"°C",abs:1.8,e:"The difference grows from about 19 °C at 30 kPa to 21 °C at 90 kPa."},
+ {make(){const t1=qr(50,70),t2=t1+qr(15,25),L=qr(35,44)*1000,p1=qr(15,40),T1=t1+273.15,T2=t2+273.15,p2=p1*Math.exp(-L/8.314*(1/T2-1/T1));return{q:`Calculate: a liquid boils at ${t1} °C under ${p1} kPa and at ${t2} °C under ${qf(p2,4)} kPa. What is the molar latent heat of vaporisation (kJ/mol)?`,a:L/1000,u:"kJ/mol",tol:0.02,e:`L = R·ln(p₂/p₁)/(1/T₁ − 1/T₂) = ${qf(L/1000,3)} kJ/mol.`};}},
+ {make(){const pa=qr(985,1020)/10,dh=qr(100,650),r=13540,p=pa-r*9.806*dh/1e6;return{q:`Calculate: the barometer reads ${qf(pa)} kPa, and the mercury level difference (ρ = ${r} kg/m³) is ${dh} mm, higher in the limb connected to the apparatus. What is the pressure in the apparatus (kPa)?`,a:p,u:"kPa",tol:0.01,e:`p = p_atm − ρgΔh = ${qf(p,4)} kPa.`};}}
+];

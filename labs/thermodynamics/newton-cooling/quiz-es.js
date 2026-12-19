@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de enfriamiento de los cuerpos (español).
+const QUIZ=[
+ {q:"¿Qué representa la constante de tiempo τ en la ley de enfriamiento de Newton?",o:["el tiempo en que la diferencia de temperatura se reduce en un factor e","el tiempo hasta el enfriamiento completo","el tiempo en que la temperatura se reduce a la mitad"],a:0,e:"T − T_a = (T₀ − T_a)e^(−t/τ), con τ = mc/(hA)."},
+ {q:"¿Por qué un cuerpo pulido apenas se enfría en una campana de vacío?",o:["en el vacío no hay convección y su emisividad es muy pequeña","el vacío aísla por conducción","en el vacío aumenta el calor específico"],a:0,e:"La radiación es proporcional a ε, de unas centésimas en una superficie pulida; la conducción por el soporte también es pequeña."},
+ {q:"Predice y luego comprueba: en aire en calma, el cilindro de aluminio negro, frente al pulido y partiendo de la misma temperatura, se enfría…",o:["más deprisa","más despacio","igual"],a:0,e:"La radiación añade a h un término comparable a la convección natural."},
+ {q:"Predice y luego comprueba: con el ventilador, el exponente n de la ley de enfriamiento es, frente al aire en calma…",o:["más cercano a 1","mayor","igual a 4"],a:0,e:"En la convección forzada, h casi no depende de ΔT."},
+ {q:"Mide en la aplicación: en aire en calma, con superficie negra, ¿cuánto vale el exponente n para el cilindro de aluminio, desde 120 °C? (aproximadamente)",a:1.2,u:"",abs:0.12,e:"La convección natural da n ≈ 1,25; la radiación lo modifica un poco."},
+ {q:"Mide en la aplicación: ¿cuántas veces es mayor h con el ventilador a 4 m/s que en aire en calma, para el cilindro negro? (aproximadamente)",a:3.2,u:"",abs:0.8,e:"La convección forzada multiplica h varias veces."},
+ {make(){const m=qr(100,400),c=qr(380,900,10),A=qr(50,150),tau=qr(600,2000,10),h=m/1000*c/(A*1e-4*tau);return{q:`Calcula: un cuerpo con m = ${m} g, c = ${c} J/(kg·K) y A = ${A} cm² tiene la constante de enfriamiento τ = ${tau} s. ¿Cuánto vale h (W·m⁻²·K⁻¹)?`,a:h,u:"W·m⁻²·K⁻¹",tol:0.02,e:`h = mc/(Aτ) = ${qf(h,3)} W·m⁻²·K⁻¹.`};}},
+ {make(){const e=qr(50,95)/100,T=qr(320,380),h=4*e*5.67e-8*T**3;return{q:`Calcula: el coeficiente de transferencia por radiación h_r ≈ 4εσT³ para ε = ${qf(e,2)} y T = ${T} K.`,a:h,u:"W·m⁻²·K⁻¹",tol:0.02,e:`h_r = ${qf(h,3)} W·m⁻²·K⁻¹.`};}}
+];

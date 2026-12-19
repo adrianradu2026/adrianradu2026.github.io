@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de la bomba de calor (español).
+const QUIZ=[
+ {q:"¿Por qué el COP de una bomba de calor puede ser mayor que 1?",o:["porque traslada calor tomado del foco frío, y la potencia eléctrica solo lo transporta","porque viola el primer principio","porque la resistencia del compresor produce mucho calor"],a:0,e:"Q̇_h = Q̇_c + Ẇ: la mayor parte del calor entregado procede del foco frío."},
+ {q:"¿Qué proceso sufre el refrigerante en la válvula de expansión?",o:["una expansión a entalpía constante","una compresión adiabática","una condensación a presión constante"],a:0,e:"En el diagrama p–h, la expansión es una línea vertical."},
+ {q:"Predice y luego comprueba: a medida que se calienta el agua del recipiente caliente, COP_h…",o:["disminuye","aumenta","se mantiene constante"],a:0,e:"Aumenta la diferencia entre las temperaturas de condensación y de evaporación."},
+ {q:"Predice y luego comprueba: si el foco frío es el aire de la sala, a la misma temperatura del recipiente caliente COP_h es, frente al caso de un recipiente frío a pocos grados…",o:["mayor","menor","igual"],a:0,e:"El aire de la sala sigue templado, así que la temperatura de evaporación es mayor."},
+ {q:"Mide en la aplicación: ¿cuántos grados está la temperatura de condensación (a partir de la presión alta) por encima de la del agua caliente, a mitad del calentamiento? (aproximadamente)",a:8,u:"K",abs:4,e:"Hace falta una diferencia de unos grados para que pasen unos cientos de vatios por el serpentín."},
+ {q:"Mide en la aplicación: ¿cuánto vale COP_h al principio del calentamiento, con recipientes de 4 kg? (aproximadamente)",a:5.5,u:"",abs:1.5,e:"Al principio la diferencia de temperatura es pequeña y COP_h es alto, entre 4 y 6."},
+ {make(){const th=qr(30,55),tc=qr(0,15);const e=(th+273.15)/(th-tc);return{q:`Calcula: el COP ideal de calefacción de una bomba de calor entre ${tc} °C y ${th} °C.`,a:e,u:"",tol:0.02,e:`COP = T_h/(T_h − T_c) = ${qf(e,3)}.`};}},
+ {make(){const h1=qr(400,412),h2=qr(430,448),h3=qr(240,265),e=(h2-h3)/(h2-h1);return{q:`Calcula: en un ciclo, h₁ = ${h1} kJ/kg, h₂ = ${h2} kJ/kg, h₃ = ${h3} kJ/kg. ¿Cuánto vale el COP de calefacción del ciclo?`,a:e,u:"",tol:0.02,e:`COP = (h₂ − h₃)/(h₂ − h₁) = ${qf(e,3)}.`};}}
+];

@@ -1,0 +1,11 @@
+// Quiz questions for the fluid flow lab (English).
+const QUIZ=[
+ {q:"Why does the piezometer level drop at the throat of the Venturi meter?",o:["the speed increases there and the static pressure drops","the water cools in the throat","the throat is higher than the inlet"],a:0,e:"p + ρv²/2 stays almost constant: where v increases, p drops."},
+ {q:"What does the difference between the Pitot tube level and the static tapping level measure?",o:["the dynamic pressure ρu²/2, hence the local speed","the total flow rate through the pipe","the head loss of the pipe"],a:0,e:"Δh = u²/(2g)."},
+ {q:"Predict, then check: you double the flow rate through the Venturi meter. The difference Δh = h₁ − h₃ becomes…",o:["almost 4 times larger","2 times larger","the same"],a:0,e:"Δh ∝ Q²."},
+ {q:"Predict, then check: you warm the water from 20 °C to 40 °C, at the same level, with laminar flow through the capillary. The flow rate…",o:["rises by about half","drops","stays the same"],a:0,e:"In laminar flow Q ∝ 1/ν, and ν drops from 1.00 to 0.66 mm²/s."},
+ {q:"Measure in the app: what is the ratio of the speed on the pipe axis to the mean speed Q/A, with the valve fully open?",a:1.22,u:"",tol:0.05,e:"For the turbulent profile with n ≈ 7, u_max/V = (n + 1)(2n + 1)/(2n²) ≈ 1.22."},
+ {q:"Measure in the app: what fraction of the drop h₁ − h₃ is lost for good in the Venturi meter, i.e. (h₁ − h₆)/(h₁ − h₃)?",a:0.2,u:"",tol:0.2,e:"The diffuser recovers about 80 % of the drop at the throat."},
+ {make(){const d1=26,d2=[10,12.5,16][qr(0,2)],dh=qr(40,300),cd=qr(95,99)/100,a1=Math.PI*(d1/1000)**2/4,a2=Math.PI*(d2/1000)**2/4,Q=cd*a2*Math.sqrt(2*9.81*dh/1000/(1-(a2/a1)**2))*1000;return{q:`Calculate: a Venturi meter has D₁ = ${d1} mm, D₂ = ${qf(d2)} mm and C_d = ${qf(cd)}; the level difference between inlet and throat is ${dh} mm. What is the flow rate (L/s)? (g = 9.81 m/s²)`,a:Q,u:"L/s",tol:0.02,e:`Q = C_d·A₂·√(2gΔh/(1 − (A₂/A₁)²)) = ${qf(Q,3)} L/s.`};}},
+ {make(){const d=[1,1.5,2][qr(0,2)],Q=qr(5,40)/10,nu=qr(66,131)/100,Re=4*Q*1e-6/(Math.PI*nu*1e-6*d/1000);return{q:`Calculate: ${qf(Q)} mL/s of water with ν = ${qf(nu)} mm²/s flow through the capillary with d = ${qf(d)} mm. What is the Reynolds number?`,a:Re,u:"",tol:0.02,e:`Re = 4Q/(πνd) = ${qf(Re,3)}.`};}}
+];

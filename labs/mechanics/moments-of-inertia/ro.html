@@ -51,8 +51,14 @@ summary{cursor:pointer;color:var(--sky);font-weight:600}
 details p{margin:6px 0 2px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
 #f1{aspect-ratio:2/1}#f2{aspect-ratio:16/7;touch-action:none;cursor:ew-resize}#f3{aspect-ratio:16/7}
-.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}</style></head><body>
-<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><h1>Momentele de inerție și teorema lui Steiner</h1>
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../ro.html">← Acasă</a> · <a href="../../virtual-labs/ro.html#mechanics">← Laboratoare virtuale</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Momentele de inerție și teorema lui Steiner</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
 <p>Un corp fixat pe un ax cu <span class="hl hw">arc spiral</span> execută oscilații de torsiune cu perioada T = 2π√(I/k). Un <span class="hl hc">senzor de rotație</span> înregistrează unghiul în timp; din perioada citită pe semnal se obține <span class="hl hb">momentul de inerție</span>, comparat cu valoarea teoretică, iar cilindrii mobili de pe o tijă verifică teorema lui Steiner.</p><p class="fisa"><a class="fv" href="fisa-ro.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fișa aplicației (PDF)</a><a class="fd" href="fisa-ro.pdf" download="moments-of-inertia-fisa-ro.pdf" title="Descarcă fișa" aria-label="Descarcă fișa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
@@ -66,14 +72,14 @@ details p{margin:6px 0 2px}
 <div id="g_rod" style="display:none"><div><label for="rp">Poziția cilindrilor față de ax r = <b id="rpv"></b></label><input id="rp" type="range" min="0" max="25" step="2.5" value="10"></div></div>
 <div class="row"><div><label for="a0">Unghiul inițial = <b id="a0v"></b>°</label><input id="a0" type="range" min="30" max="180" step="5" value="120"></div><div><label for="du">Durata înregistrării</label><select id="du"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="40">40 s</option></select></div></div>
 <div><label for="sr">Intervalul de eșantionare al senzorului</label><select id="sr"><option value="10">10 ms</option><option value="20" selected>20 ms</option><option value="50">50 ms</option><option value="100">100 ms</option></select></div>
-<div class="row"><button id="rel">Rotește și eliberează</button><button id="go"></button></div>
+<div class="row"><button id="rel">Rotește și eliberează</button><button id="go">Pornește</button></div>
 <h2>Citirea perioadei pe semnal</h2>
 <p class="er">Trage cursoarele 1 și 2 pe grafic în puncte echivalente (de exemplu două maxime) cât mai depărtate și numără perioadele complete dintre ele.</p>
 <p class="er" id="dtv"></p>
 <div class="row"><div><label for="np">Perioade între cursoare, n</label><input id="np" type="number" min="1" max="100" step="1" value="5"></div><div style="align-self:end"><button id="rec">Înregistrează</button></div></div>
 <button id="clr">Golește tabelul</button>
 <p class="er" id="msg"></p>
-<table><thead><tr><th>#</th><th>Corp</th><th>Δt (s)</th><th>n</th><th>T (s)</th><th>I<sub>exp</sub> (10⁻⁴ kg·m²)</th><th>I<sub>teor</sub></th><th>Abatere (%)</th></tr></thead><tbody id="tb"></tbody></table>
+<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Corp</th><th>Δt (s)</th><th>n</th><th>T (s)</th><th>I<sub>exp</sub> (10⁻⁴ kg·m²)</th><th>I<sub>teor</sub></th><th>Abatere (%)</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="er">I<sub>exp</sub> = kT²/(4π²), cu valoarea de catalog a constantei arcului k = 22,3·10⁻³ N·m/rad (±3%).</p>
 <p class="er" id="fitr"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține măsurătorile din tabel.</p>
@@ -112,7 +118,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 {
-const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Părere: momente de inerție", "nocyl": "fără cilindri", "cyl": "cilindri", "nodata": "Înregistrează întâi semnalul (rotește și eliberează) și așteaptă sfârșitul înregistrării.", "nint": "Numărul de perioade trebuie să fie un întreg pozitiv.", "need2": "Pentru verificarea teoremei lui Steiner sunt necesare cel puțin două poziții ale cilindrilor.", "fit": "Din dreapta T² = f(r²)", "slope": "pantă", "cat": "valoarea de catalog", "bn": {"disc": "disc", "sph": "sferă", "cyl": "cilindru", "hol": "cilindru gol", "ring": "inel", "cone": "con", "plate": "placă", "rod": "tijă"}};
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "oe": "e", "subj": "Părere: momente de inerție", "nocyl": "fără cilindri", "cyl": "cilindri", "nodata": "Înregistrează întâi semnalul (rotește și eliberează) și așteaptă sfârșitul înregistrării.", "nint": "Numărul de perioade trebuie să fie un întreg pozitiv.", "need2": "Pentru verificarea teoremei lui Steiner sunt necesare cel puțin două poziții ale cilindrilor.", "fit": "Din dreapta T² = f(r²)", "slope": "pantă", "cat": "valoarea de catalog", "bn": {"disc": "disc", "sph": "sferă", "cyl": "cilindru", "hol": "cilindru gol", "ring": "inel", "cone": "con", "plate": "placă", "rod": "tijă"}};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
 const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
@@ -146,7 +152,7 @@ function Ith(){const b=$('bd').value,o=BD[b];if(b!=='rod')return o.I(o.m,o.r);co
 function setup(){const b=$('bd').value;$('g_rod').style.display=b==='rod'?'contents':'none';const o=BD[b];
   B={b,I:Ith()+IS,dt:+$('sr').value/1000};B.w=Math.sqrt(Math.max(KT/B.I-BETA*BETA,1e-9));
   $('rpv').textContent=+$('rp').value?dec(+$('rp').value,1)+' cm':T.nocyl;$('a0v').textContent=$('a0').value;
-  const dims=b==='hol'||b==='ring'?`r<sub>i</sub> = ${dec(o.ri*100,2)} cm, r<sub>e</sub> = ${dec(o.r*100,2)} cm`:b==='plate'?`a = 24,0 cm, b = 8,0 cm`.replaceAll(',',T.dec):b==='rod'?`L = ${dec(RL*100,0)} cm; ${T.cyl}: m = ${CM*1000} g, l = ${dec(CL*100,1)} cm, r = ${dec(CR*100,1)} cm`:`r = ${dec(o.r*100,2)} cm`;
+  const dims=b==='hol'||b==='ring'?`r<sub>i</sub> = ${dec(o.ri*100,2)} cm, r<sub>${T.oe}</sub> = ${dec(o.r*100,2)} cm`:b==='plate'?`a = 24,0 cm, b = 8,0 cm`.replaceAll(',',T.dec):b==='rod'?`L = ${dec(RL*100,0)} cm; ${T.cyl}: m = ${CM*1000} g, l = ${dec(CL*100,1)} cm, r = ${dec(CR*100,1)} cm`:`r = ${dec(o.r*100,2)} cm`;
   $('dims').innerHTML=`m = ${dec(o.m*1000,0)} g, ${dims}`;run=false;t=0;ph=0;data=[];drawAll();}
 function phi(tt){const a0=+$('a0').value*Math.PI/180;return a0*Math.exp(-BETA*tt)*(Math.cos(B.w*tt)+BETA/B.w*Math.sin(B.w*tt));}
 function drawBody(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,s=Math.min(W,H)*0.42/0.33,xc=W/2,yc=H/2;cx.clearRect(0,0,W,H);
@@ -198,7 +204,7 @@ document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='num
 fit();
 }
 </script>
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu · Ultima actualizare: <span id="upd"></span></div>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
 <script src="../../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

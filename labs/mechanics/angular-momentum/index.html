@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conservation of Angular Momentum (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: a turntable on ball bearings with a rotation sensor; you measure the moment of inertia of the turntable with a falling weight, then verify conservation of angular momentum when a ring or a disc is dropped onto the turntable and when two masses slide along a radial rod, and calculate the kinetic energy lost.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/mechanics/angular-momentum/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/mechanics/angular-momentum/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/mechanics/angular-momentum/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/mechanics/angular-momentum/">
+<link rel="canonical" href="https://adrianradu.com/labs/mechanics/angular-momentum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conservation of Angular Momentum (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: a turntable on ball bearings with a rotation sensor; you measure the moment of inertia of the turntable with a falling weight, then verify conservation of angular momentum when a ring or a disc is dropped onto the turntable and when two masses slide along a radial rod, and calculate the kinetic energy lost.">
+<meta property="og:url" content="https://adrianradu.com/labs/mechanics/angular-momentum/">
+<meta property="og:image" content="https://adrianradu.com/labs/mechanics/angular-momentum/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8}#f1{aspect-ratio:16/6.5}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#mechanics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Conservation of Angular Momentum</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>When no external torques act on a system, its <span class="hl hw">angular momentum</span> Iω stays constant: if the moment of inertia grows, the <span class="hl hc">angular velocity</span> drops. Kinetic energy, on the other hand, <span class="hl hb">is not conserved</span> when two bodies spinning differently lock together.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="angular-momentum-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="mo">Experiment</label><select id="mo"><option value="r" selected>ring or disc dropped onto the turntable</option><option value="m">masses sliding along the radial rod</option><option value="t">moment of inertia of the turntable (falling weight)</option></select></div><div id="wob"><div><label for="ob">Dropped body</label><select id="ob"><option value="a" selected>aluminium ring</option><option value="s">steel ring</option><option value="b">solid brass disc</option></select></div></div><div id="wm"><div><label for="ms">Masses on the rod</label><select id="ms"><option value="1" selected>2 × 100 g</option><option value="2">2 × 200 g</option></select></div><div class="row"><div><label for="r1">Initial radius</label><select id="r1"><option value="5" selected>5 cm</option><option value="10">10 cm</option></select></div><div><label for="r2">Stops</label><select id="r2"><option value="15">15 cm</option><option value="20" selected>20 cm</option><option value="25">25 cm</option></select></div></div></div><div id="wt"><div class="row"><div><label for="hm">Weight</label><select id="hm"><option value="0">20 g</option><option value="1" selected>50 g</option><option value="2">100 g</option></select></div><div><label for="rs">Spool (nominal diameter)</label><select id="rs"><option value="20">20 mm</option><option value="30" selected>30 mm</option></select></div></div></div><div id="wsp"><div><label for="sp">Turntable launch (by hand)</label><select id="sp"><option value="0">slow</option><option value="1" selected>medium</option><option value="2">fast</option></select></div></div><div class="row"><button id="go">Start recording</button></div><p class="er" id="hi"></p><p class="er" id="inf"></p><div class="row"><div><label for="ca">Cursor A</label><input id="ca" type="range" min="0" max="1000" step="1" value="0"></div><div><label for="cb">Cursor B</label><input id="cb" type="range" min="0" max="1000" step="1" value="1000"></div></div><div class="row"><div><label for="va" id="la"></label><input id="va" type="number" step="0.001"></div><div><label for="vb" id="lb"></label><input id="vb" type="number" step="0.001"></div></div><div class="row"><div id="wi0"><div><label for="vi0">I₀ (kg·m²)</label><input id="vi0" type="number" step="0.0001"></div></div><div id="wio"><div><label for="vio">I of the body (kg·m²)</label><input id="vio" type="number" step="0.0001"></div></div><div id="wmm"><div><label for="vmm">m (g)</label><input id="vmm" type="number" step="0.1"></div></div><div id="wmw"><div><label for="vmw">m (g)</label><input id="vmw" type="number" step="0.1"></div></div><div id="wd"><div><label for="vd">2r (mm)</label><input id="vd" type="number" step="0.01"></div></div></div><p class="er">With the cursors, read on the recording the angular velocities just before and just after coupling; for the falling weight, α and α_f are the slopes of ω(t) while the thread pulls and after it comes off (α_f negative).</p><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>ω₁ · α</th><th>ω₂ · α_f</th><th>L₂/L₁ · I₀</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gp">Graph</label><select id="gp"><option value="ll" selected>angular momentum after coupling versus before</option><option value="kk">energy ratio K₂/K₁ versus I₁/I₂</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calculate the mean moment of inertia of the turntable from the falling-weight measurements and the mean ratio L₂/L₁ from the coupling experiments.</p><div class="row"><div><label for="ci">I₀ (kg·m²)</label><input id="ci" type="number" step="0.0001"></div><div><label for="cl">L₂/L₁</label><input id="cl" type="number" step="0.001"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>A horizontal aluminium turntable 300 mm in diameter, with a radial rod fixed on it, turns on a vertical shaft mounted on ball bearings. The shaft carries an optical encoder with 2000 slots per turn; the electronics count the slots and calculate the angular velocity 100 times per second, and the screen shows the recording ω(t). Two cursors give the time and the angular velocity at two points of your choice.</p><p>For coupling by dropping, a holder keeps above the turntable, centred on the shaft, an aluminium or steel ring (radii 60 and 100 mm, 10 mm thick) or a solid brass disc (radius 100 mm, 6 mm thick); at t = 3 s the holder releases it without turning it. Two equal cylindrical masses can be fitted on the rod, held by a latch at a radius of 5 or 10 cm; at t = 3 s the latch releases them and they slide out to the stops at 15, 20 or 25 cm.</p><p>The moment of inertia of the turntable with the rod is found with a thread wound on a spool (nominal diameters 20 and 30 mm, measured with a micrometer), passed over a light pulley and tied to a weight of 20, 50 or 100 g. The weight falls 60 cm, then the thread comes off the spool. The masses are read on a 0.1 g balance.</p><p>What the app simulates: the rotation of the turntable with the small friction in the bearings, the ring slipping on the turntable until they turn together, the masses sliding along the rod and hitting the stops, the fall of the weight and the release of the thread, the encoder noise. The moment of inertia of the turntable, the friction, the masses and the diameters differ slightly from one student to another. The readings on the recording, the calculation of the moments of inertia and all processing are up to you.</p></details>
+<details><summary>Theory</summary><p>The angular momentum of a rigid body turning about a fixed axis is L = Iω. The law of rotational dynamics, dL/dt = M, shows that L stays constant when the torque of the external forces about the axis is zero. The forces between the ring and the turntable, or between the masses and the rod, are internal: they change the angular velocities of the parts, but not the total angular momentum.</p><p>A ring dropped without spinning slips briefly on the turntable, and the friction between them speeds it up and slows the turntable down, until they turn together. Then I₁ω₁ = (I₁ + I₂)ω₂. The moments of inertia are calculated from the geometry: for a ring of radii R₁ and R₂, I = m(R₁² + R₂²)/2; for a solid disc, I = mR²/2.</p><p>Masses sliding outwards raise the moment of inertia from I₀ + 2mr₁² to I₀ + 2mr₂² (the own moment of the small cylinders is negligible), so the angular velocity drops in the same ratio. Like any perfectly inelastic collision, stopping the masses at the stops dissipates energy.</p><p>The rotational kinetic energy is K = L²/(2I). Since L is conserved, K₂/K₁ = I₁/I₂ < 1: in both experiments energy is lost, turned into heat by friction or by the impact on the stops. The loss does not depend on the details of the friction, only on the moments of inertia.</p><p>The moment of inertia of the turntable. The thread, with tension F = m(g − rα), produces the torque Fr. Friction in the bearings adds a small torque M_f, measured separately from the slowing down after the thread comes off: M_f = −I₀α_f. The equation I₀α = m r(g − rα) − M_f gives I₀ = m r(g − rα)/(α − α_f), with α_f negative.</p><p>Bearing friction is also present in the coupling experiments: the turntable slows down slowly before and after coupling. That is why ω₁ and ω₂ must be read as close to the coupling as possible; the effect of friction can be corrected by extrapolating the straight parts of the recording to the moment of coupling.</p></details>
+<details><summary>Procedure</summary><p>Start with the moment of inertia of the turntable: choose the weight and the spool, read the mass and the spool diameter and start the recording. On the part where the angular velocity grows linearly, put the cursors at two distant points and calculate α; likewise, after the thread comes off, calculate α_f. Repeat for all weights and both spools.</p><p>Coupling by dropping: choose the body, read its mass and calculate its moment of inertia from the dimensions. Start the recording, read ω₁ just before the drop and ω₂ right after the slip has ended (the recording becomes nearly flat again). Enter the I₀ obtained before and record. Repeat for all bodies and for different launch speeds.</p><p>Masses on the rod: choose the masses, the initial radius and the stops, start and read ω₁ and ω₂. For each combination, think first how much the angular velocity should drop.</p></details>
+<details><summary>Data processing</summary><p>Calculate I₀ from each falling-weight measurement and take the mean. The values for different weights and spools should agree: the dependence on m and r is contained in the formula. Compare with the result without the friction correction (α_f = 0): the difference shows how much friction matters.</p><p>For each coupling calculate L₁ = I₁ω₁ and L₂ = I₂ω₂, the ratio L₂/L₁ and the energy ratio K₂/K₁ = I₂ω₂²/(I₁ω₁²). On the graph L₂(L₁) the points should lie on the diagonal; on the graph of K₂/K₁ against I₁/I₂, also on the diagonal.</p><p>The uncertainty of L₂/L₁ comes mainly from I₀ (which enters both moments of inertia) and from reading ω, and for the masses on the rod from their positions: an error of 1 mm at r = 20 cm means 1 % in 2mr².</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>A ratio L₂/L₁ close to 1 confirms conservation of angular momentum, even though a large part of the kinetic energy is lost: with the steel ring, for example, more than a third. Angular momentum and energy are independent quantities; the first is conserved in any internal interaction, the second only in elastic ones.</p><p>A ratio L₂/L₁ slightly below 1 is due to bearing friction between the readings; a larger deviation usually indicates a wrong value of I₀ or a reading of ω₂ before the end of the slip.</p><p>Masses sliding outwards reproduce, in reverse, the spins of figure skaters: pulling the arms in lowers the moment of inertia and raises the angular velocity. The same conservation explains why a contracting star ends up spinning very fast (pulsars).</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: conservation of angular momentum", "holder": "ring holder", "enc": "turntable on ball bearings with an optical encoder (2000 pulses per turn)", "bal": "balance", "each": "each", "cyl": "cylinders 30 mm in diameter", "spool": "spool", "fallh": "the weight falls 60 cm, then the thread comes off", "m_r": "the ring falls onto the spinning turntable", "m_m": "a latch releases the masses at t = 3 s", "m_t": "the falling weight spins the turntable", "h_r": "Start: the turntable is launched, and at t = 3 s the ring falls centred onto it; after a short slip they turn together. Read ω₁ just before and ω₂ after the slip.", "h_m": "Start: the turntable spins with the masses held at the initial radius; at t = 3 s they slide out to the stops. Read ω₁ and ω₂.", "h_t": "Start: the weight falls and spins the turntable; after 60 cm the thread comes off the spool and friction slows the turntable. With the cursors, read two points on each part and calculate the slopes.", "norec": "press “Start recording”", "norun": "Start the recording and wait until it ends.", "need": "Enter all the required quantities.", "badr": "Wrong values: ", "iobj": "I of the body", "s_r": "ring", "s_m": "masses", "s_t": "weight", "o_a": "Al", "o_s": "steel", "o_b": "brass", "leg": "pink: dropped body · blue: masses on the rod · dashed line: exact conservation", "okcalc": "correct calculation ✓", "noi": "You have no correct falling-weight measurements.", "nol": "You have no correct coupling experiments.", "badi": "I₀ = m r (g − r α)/(α − α_f), with r the spool radius (half of the measured 2r), averaged over the measurements.", "badl": "L₂/L₁ = I₂ω₂/(I₁ω₁), averaged over the experiments.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// turntable on ball bearings with a rotary encoder (ω(t) recorded at 100 Hz); ring dropped on it, masses sliding along a radial rod, falling weight on a spool
+const G=9.81,I0=(0.0172+0.0025)*(1+0.03*gauss()),TF=0.0012*(1+0.1*gauss()),RO=0.022,
+  OB={a:{M:2700*Math.PI*(0.01-0.0036)*0.01,R1:0.06,R2:0.10},s:{M:7850*Math.PI*(0.01-0.0036)*0.01,R1:0.06,R2:0.10},b:{M:8500*Math.PI*0.01*0.006,R1:0,R2:0.10}},
+  MS={1:100+0.3*gauss(),2:200+0.4*gauss()},HM=[20+0.1*gauss(),50+0.15*gauss(),100+0.2*gauss()],RS={20:20+0.03*gauss(),30:30+0.03*gauss()};
+for(const k in OB){OB[k].M*=1+0.01*gauss();OB[k].I=OB[k].M*(OB[k].R1**2+OB[k].R2**2)/2;}
+let run=null,t0=0,rows=[];const cfg=()=>({mo:$('mo').value,ob:$('ob').value,ms:$('ms').value,r1:+$('r1').value,r2:+$('r2').value,sp:+$('sp').value,hm:+$('hm').value,rs:+$('rs').value});
+const Ims=m=>2*(m/1000)*0.015*0.015/2;
+// integrate the rotation; returns ω(t) samples (true) and the measured trace with encoder noise
+function simulate(c){const dt=1e-4,N=c.mo==='t'?1400:800,W=[],TH=[],Rr=[],Y=[];let w=c.mo==='t'?0:[6,9,12][c.sp]*(1+0.04*gauss()),th=0,t=0,tc=3,ev={};
+  let wr=0,cpl=false,r=c.r1/100,vr=0,hit=false,s=0,att=true;const ob=OB[c.ob],m=MS[c.ms]/1000,mw=HM[c.hm]/1000,rs=RS[c.rs]/1000,tq=0.15+0.08*Math.random();
+  for(let i=0;i<N*100;i++){let a=-TF*Math.sign(w||1)/I0;
+    if(c.mo==='r'&&t>=tc){if(ev.w1===undefined)ev.w1=w;if(!cpl){const tr=tq*Math.sign(w-wr),wn=w-(TF+tr)/I0*dt,rn=wr+tr/ob.I*dt;
+        if(Math.sign(wn-rn)!==Math.sign(w-wr)){const L=I0*wn+ob.I*rn;w=wr=L/(I0+ob.I);cpl=true;ev.tc2=t;}else{w=wn;wr=rn;}a=0;}else{a=-TF/(I0+ob.I);}}
+    if(c.mo==='m'){const Ib=I0+2*m*r*r+Ims(MS[c.ms]);if(t>=tc&&!hit){if(ev.w1===undefined)ev.w1=w;const L=Ib*w;vr+=w*w*r*dt;r+=vr*dt;const In=I0+2*m*r*r+Ims(MS[c.ms]);w=(L-TF*dt)/In;
+        if(r>=c.r2/100){r=c.r2/100;hit=true;ev.tc2=t;}a=0;}else a=-TF/Ib;}
+    if(c.mo==='t'){const tw=0.5;if(t>=tw&&att){const aa=(mw*G*rs-TF)/(I0+mw*rs*rs);a=aa;s+=w*rs*dt;if(s>=0.6){att=false;ev.td=t;}}else if(t<tw)a=0;else a=-TF/I0;if(t<tw)w=0;}
+    w+=a*dt;if(c.mo==='t'&&w<0)w=0;th+=w*dt;t+=dt;if(i%100===0){W.push(w);TH.push(th);Rr.push(r);Y.push(s);}}
+  const D=W.map(q=>q+0.006*gauss());return{c,W,D,TH,Rr,Y,T:N/100,ev,tc,ob,m,mw,rs};}
+const tnow=()=>run?Math.min(run.T,(performance.now()-t0)/1000):0,idx=()=>run?Math.min(run.W.length-1,Math.floor(tnow()*100)):0;
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),i=idx(),th=run?run.TH[i]:0,t=tnow(),cx0=W*0.42,cy0=H*0.62,Rx=W*0.24,Ry=H*0.2,k=Rx/0.15;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#5b5560';cx.fillRect(cx0-14,cy0,28,H*0.3);cx.fillStyle='#8f8a94';cx.beginPath();cx.ellipse(cx0,cy0+8,Rx,Ry,0,0,TAU);cx.fill();
+  cx.fillStyle='#c9ced4';cx.beginPath();cx.ellipse(cx0,cy0,Rx,Ry,0,0,TAU);cx.fill();cx.strokeStyle='#5b5560';for(let j=0;j<24;j++){const a=th+j*TAU/24;cx.beginPath();cx.moveTo(cx0+Rx*0.92*Math.cos(a),cy0+Ry*0.92*Math.sin(a));cx.lineTo(cx0+Rx*Math.cos(a),cy0+Ry*Math.sin(a));cx.stroke();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(cx0+Rx*0.8*Math.cos(th),cy0+Ry*0.8*Math.sin(th),5,0,TAU);cx.fill();
+  if(c.mo==='m'){const r=run?run.Rr[i]:c.r1/100;cx.strokeStyle='#2a0920';cx.lineWidth=4;cx.beginPath();cx.moveTo(cx0-0.26*k*Math.cos(th),cy0-0.26*k*Ry/Rx*Math.sin(th));cx.lineTo(cx0+0.26*k*Math.cos(th),cy0+0.26*k*Ry/Rx*Math.sin(th));cx.stroke();cx.lineWidth=1;
+    for(const sg of[-1,1]){cx.fillStyle='#ffd166';cx.beginPath();cx.ellipse(cx0+sg*r*k*Math.cos(th),cy0+sg*r*k*Ry/Rx*Math.sin(th)-6,9,6,0,0,TAU);cx.fill();
+      cx.fillStyle='#ff4fb0';cx.beginPath();cx.arc(cx0+sg*(c.r2/100+0.017)*k*Math.cos(th),cy0+sg*(c.r2/100+0.017)*k*Ry/Rx*Math.sin(th),3,0,TAU);cx.fill();}}
+  if(c.mo==='r'){const o=OB[c.ob],drop=run?Math.max(0,1-Math.max(0,t-run.tc+0.25)/0.25):1,yo=cy0-6-drop*H*0.35;cx.strokeStyle=c.ob==='a'?'#e8e8f0':c.ob==='s'?'#8a939c':'#d4a94c';cx.lineWidth=o.R1?(o.R2-o.R1)*k*0.55:4;
+    if(o.R1){cx.beginPath();cx.ellipse(cx0,yo,(o.R1+o.R2)/2*k,(o.R1+o.R2)/2*k*Ry/Rx,0,0,TAU);cx.stroke();}else{cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.ellipse(cx0,yo,o.R2*k,o.R2*k*Ry/Rx,0,0,TAU);cx.fill();}cx.lineWidth=1;
+    if(drop>0){cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(cx0,yo-(o.R2*k*Ry/Rx));cx.lineTo(cx0,H*0.02);cx.stroke();lab(cx,T.holder,cx0+8,H*0.08,'left');}}
+  if(c.mo==='t'){cx.fillStyle='#4a4f55';cx.beginPath();cx.ellipse(cx0,cy0-6,RS[c.rs]/1000*k*1.4,RS[c.rs]/1000*k*1.4*Ry/Rx,0,0,TAU);cx.fill();const px=W*0.86,py=cy0-6,s=run?run.Y[i]:0;
+    cx.strokeStyle='#f0cfe1';if(!run||!run.ev.td||t<run.ev.td){cx.beginPath();cx.moveTo(cx0,py-RS[c.rs]/1000*k*1.4*Ry/Rx);cx.lineTo(px,py-10);cx.stroke();cx.beginPath();cx.moveTo(px+10,py);cx.lineTo(px+10,py+H*0.05+s*H*0.5);cx.stroke();}
+    cx.fillStyle='#8f8a94';cx.beginPath();cx.arc(px,py,10,0,TAU);cx.fill();cx.fillStyle='#ffd166';cx.fillRect(px+3,py+H*0.05+s*H*0.5,14,10+c.hm*5);lab(cx,`${dec(HM[c.hm],1)} g`,px-6,py+H*0.08+s*H*0.5,'right');}
+  lab(cx,T['m_'+c.mo],W/2,16,'center','#ffd166');lab(cx,T.enc,cx0,H*0.97);}
+function graph(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();if(!run){axes(v,0,c.mo==='t'?14:8,0,14,'t (s)','ω (rad/s)');lab(cx,T.norec,W/2,H/2);return;}
+  const n=idx()+1,D=run.D,mx=Math.max(1,...D)*1.12,{X,Y}=axes(v,0,run.T,0,mx,'t (s)','ω (rad/s)');cx.strokeStyle='#ff4fb0';cx.lineWidth=1.3;cx.beginPath();for(let i=0;i<n;i++)i?cx.lineTo(X(i/100),Y(D[i])):cx.moveTo(X(i/100),Y(D[i]));cx.stroke();cx.lineWidth=1;
+  const N=D.length,ia=Math.round(+$('ca').value/1000*(N-1)),ib=Math.round(+$('cb').value/1000*(N-1));
+  for(const[i,col,l]of[[ia,'#ffd166','A'],[ib,'#9ec5e8','B']]){cx.strokeStyle=col;cx.beginPath();cx.moveTo(X(i/100),Y(0));cx.lineTo(X(i/100),Y(mx));cx.stroke();lab(cx,l,X(i/100)+5,Y(0)-6,'left',col);}
+  if(n>=N)lab(cx,`A: t = ${dec(ia/100,2)} s, ω = ${dec(D[ia],3)} rad/s    B: t = ${dec(ib/100,2)} s, ω = ${dec(D[ib],3)} rad/s`,W-16,24,'right','#ffd166');}
+function panel(){const c=cfg(),o=OB[c.ob];$('inf').innerHTML=c.mo==='r'?`${T.bal}: <b>${dec(o.M*1000,1)} g</b> · ${o.R1?`R₁ = ${o.R1*1000} mm, R₂ = ${o.R2*1000} mm`:`R = ${o.R2*1000} mm`}`:
+  c.mo==='m'?`${T.bal}: <b>${dec(MS[c.ms],1)} g</b> ${T.each} · ${T.cyl}`:`${T.bal}: <b>${dec(HM[c.hm],1)} g</b> · ${T.spool} 2r = ${dec(2*RS[c.rs],2)} mm · ${T.fallh}`;}
+const tru=r=>{const e=r.ev,i1=Math.round(r.tc*100)-2,i2=Math.min(r.W.length-1,Math.round(e.tc2*100)+20);return{w1:r.W[i1],w2:r.W[i2]};};
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>{const R=res(r);return`<tr><td>${i+1}</td><td>${T['s_'+r.mo]}${r.mo==='r'?' · '+T['o_'+r.ob]:r.mo==='m'?` · ${r.r1}→${r.r2} cm`:''}</td><td>${dec(r.a,3)}</td><td>${dec(r.b,3)}</td><td>${r.mo==='t'?sig(R.I,4):dec(R.LL,4)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`;}).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.mo}, ${JSON.stringify(r)}`).join('\n'));}
+function res(r){if(r.mo==='t'){const m=r.mw/1000,rr=r.d/2000;return{I:m*rr*(G-rr*r.a)/(r.a-r.b)};}
+  const I1=r.I0,I2=r.mo==='r'?r.I0+r.Io:r.I0+2*r.m/1000*(r.r2/100)**2,I1b=r.mo==='r'?r.I0:r.I0+2*r.m/1000*(r.r1/100)**2;return{L1:I1b*r.a,L2:I2*r.b,LL:I2*r.b/(I1b*r.a),KK:I2*r.b*r.b/(I1b*r.a*r.a),II:I1b/I2};}
+function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,g=$('gp').value,Q=rows.filter(r=>r.ok&&r.mo!=='t').map(r=>[r.mo,res(r)]);$('fitr').innerHTML='';
+  if(g==='ll'){const mx=Math.max(0.1,...Q.map(q=>Math.max(q[1].L1,q[1].L2)))*1.1,{X,Y}=axes(v,0,mx,0,mx,'L₁ (kg·m²/s)','L₂ (kg·m²/s)');cx.strokeStyle='#ffd166';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(mx),Y(mx));cx.stroke();cx.setLineDash([]);
+    Q.forEach(([mo,q])=>dots(cx,X,Y,[q.L1],[q.L2],mo==='r'?'#ff4fb0':'#9ec5e8'));}
+  else{const{X,Y}=axes(v,0,1,0,1,'I₁/I₂','K₂/K₁');cx.strokeStyle='#ffd166';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(1),Y(1));cx.stroke();cx.setLineDash([]);Q.forEach(([mo,q])=>dots(cx,X,Y,[q.II],[q.KK],mo==='r'?'#ff4fb0':'#9ec5e8'));}
+  $('fitr').innerHTML=T.leg;}
+$('rec').onclick=()=>{const c=cfg();if(!run||tnow()<run.T){$('msg').textContent=T.norun;return;}if(run.c.mo!==c.mo){$('msg').textContent=T.norun;return;}
+  const r={mo:c.mo,ob:c.ob,r1:c.r1,r2:c.r2,a:num('va'),b:num('vb')},bad=[];
+  if(c.mo==='r'){r.Io=num('vio');r.I0=num('vi0');}if(c.mo==='m'){r.m=num('vmm');r.I0=num('vi0');}if(c.mo==='t'){r.mw=num('vmw');r.d=num('vd');}
+  if(Object.values(r).some(q=>typeof q==='number'&&!isFinite(q))){$('msg').textContent=T.need;return;}
+  if(c.mo==='t'){const al=(run.mw*G*run.rs-TF)/(I0+run.mw*run.rs**2),af=-TF/I0;if(!near(r.a,al,0.02*al))bad.push('α');if(!near(r.b,af,0.25*Math.abs(af)+0.004))bad.push('α_f');
+    if(!near(r.mw,HM[c.hm],0.15))bad.push('m');if(!near(r.d,2*RS[c.rs],0.02))bad.push('2r');}
+  else{const tw=tru(run);if(!near(r.a,tw.w1,0.012*tw.w1+0.01))bad.push('ω₁');if(!near(r.b,tw.w2,0.012*tw.w2+0.01))bad.push('ω₂');if(!(r.I0>0.005&&r.I0<0.05))bad.push('I₀');
+    if(c.mo==='r'){const o=OB[c.ob];if(!near(r.Io,o.I,0.015*o.I))bad.push(T.iobj);}if(c.mo==='m'&&!near(r.m,MS[c.ms],0.15))bad.push('m');}
+  r.ok=!bad.length;$('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(r);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const out=[],I=num('ci'),L=num('cl'),av=a=>a.reduce((p,q)=>p+q,0)/a.length;
+  if(isFinite(I)){const Q=rows.filter(r=>r.ok&&r.mo==='t');if(!Q.length)out.push(T.noi);else{const m=av(Q.map(r=>res(r).I)),ok=near(I,m,0.01*m);out.push(`<span ${okc(ok)}>I₀: ${ok?T.okcalc:T.badi}</span>`);}}
+  if(isFinite(L)){const Q=rows.filter(r=>r.ok&&r.mo!=='t');if(!Q.length)out.push(T.nol);else{const m=av(Q.map(r=>res(r).LL)),ok=near(L,m,0.005);out.push(`<span ${okc(ok)}>L₂/L₁: ${ok?T.okcalc:T.badl}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function info(){const c=cfg();$('wob').style.display=c.mo==='r'?'':'none';$('wm').style.display=c.mo==='m'?'':'none';$('wt').style.display=c.mo==='t'?'':'none';$('wsp').style.display=c.mo==='t'?'none':'';
+  $('wio').style.display=c.mo==='r'?'':'none';$('wmm').style.display=c.mo==='m'?'':'none';$('wi0').style.display=c.mo==='t'?'none':'';$('wmw').style.display=$('wd').style.display=c.mo==='t'?'':'none';
+  $('la').textContent=c.mo==='t'?'α (rad/s²)':'ω₁ (rad/s)';$('lb').textContent=c.mo==='t'?'α_f (rad/s²)':'ω₂ (rad/s)';$('hi').textContent=T['h_'+c.mo];panel();scene();graph();gplot();}
+['mo','ob','ms','r1','r2','sp','hm','rs'].forEach(i=>{$(i).onchange=()=>{if(+$('r2').value<=+$('r1').value)$('r2').value=String(Math.min(25,+$('r1').value+10));run=null;info();};});
+['ca','cb','gp'].forEach(i=>{$(i).oninput=$(i).onchange=()=>{graph();gplot();};});
+$('go').onclick=()=>{run=simulate(cfg());t0=performance.now();$('ca').value=0;$('cb').value=1000;};
+function loop(){if(run&&tnow()<run.T+0.1){scene();graph();}requestAnimationFrame(loop);}
+window.redraw=()=>{scene();graph();gplot();};
+window._demo=()=>{$('mo').value='r';$('ob').value='s';info();const I=I0;
+  for(const[ob,sp]of[['a',0],['a',2],['s',1],['s',2],['b',0],['b',1]]){$('ob').value=ob;$('sp').value=sp;const q=simulate(cfg()),w=tru(q);rows.push({mo:'r',ob,r1:5,r2:20,a:w.w1,b:w.w2,Io:OB[ob].I,I0:I,ok:true});}
+  $('ob').value='s';$('sp').value='2';run=simulate(cfg());t0=performance.now()-run.T*1000;$('ca').value=Math.round((run.tc-0.3)/run.T*1000);$('cb').value=Math.round((run.tc+0.6)/run.T*1000);$('gp').value='ll';tbl();info();};
+window._t={simulate,tru,res,I0,TF,OB,MS,HM,RS,cfg,run:()=>run,rows:()=>rows,skip:()=>{t0=performance.now()-run.T*1000;}};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

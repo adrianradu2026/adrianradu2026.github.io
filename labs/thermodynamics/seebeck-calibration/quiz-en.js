@@ -10,6 +10,6 @@ const QUIZ=[
   e:"About 53 µV/K for type J against about 41 µV/K for type K."},
  {q:`Measure in the app: thermocouple K. What sensitivity do you obtain from the slope of the calibration line?`,a:41,u:"µV/K",tol:0.04,e:`S ≈ 41 µV/K for type K (accepted within 4%).`},
  {q:`Measure in the app: thermocouple J. What sensitivity do you obtain?`,a:53,u:"µV/K",tol:0.04,e:`S ≈ 53 µV/K for type J (accepted within 4%).`},
- {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],T=T0+qr(4,16)*5,a=S*(T-T0)/1000;return{q:`Calculate: thermocouple with S = ${S} µV/K, reference junction at ${T0} °C, measuring junction at ${T} °C. What voltage does it give?`,a,u:"mV",tol:0.01,e:`U = S(T − T₀) = ${qf(a,3)} mV.`};}},
- {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],U=qr(50,400)/100,a=T0+U*1000/S;return{q:`Calculate: thermocouple with S = ${S} µV/K, reference junction at ${T0} °C; the voltage is ${qf(U)} mV. What is the temperature of the measuring junction?`,a,u:"°C",tol:0.01,e:`T = T₀ + U/S = ${qf(a,4)} °C.`};}}
+ {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],T=T0+qr(4,16)*5,a=S*(T-T0)/1000;return{q:`Calculate: thermocouple with S = ${S} µV/K, reference junction at ${T0} °C, measuring junction at ${T} °C. What voltage does it give?`,a,u:"mV",tol:0.01,e:`U = S(T − T₀)/1000 = ${qf(a,3)} mV.`};}},
+ {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],U=qr(50,400)/100,a=T0+U*1000/S;return{q:`Calculate: thermocouple with S = ${S} µV/K, reference junction at ${T0} °C; the voltage is ${qf(U)} mV. What is the temperature of the measuring junction?`,a,u:"°C",tol:0.01,e:`T = T₀ + 1000·U/S = ${qf(a,4)} °C.`};}}
 ];

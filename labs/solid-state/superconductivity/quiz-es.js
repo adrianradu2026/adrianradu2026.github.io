@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para la superconductividad (español).
+const QUIZ=[
+ {q:"¿Por qué la levitación de un imán colocado tras enfriar prueba más que la resistencia nula?",o:["muestra la expulsión del campo (efecto Meissner), que un simple conductor perfecto no produciría","el imán es más difícil de medir","la resistencia nula no se puede medir"],a:0,e:"Un conductor perfecto solo reaccionaría a las variaciones del campo; el superconductor expulsa activamente el flujo."},
+ {q:"¿Por qué en el método de las cuatro puntas no importa la resistencia de los contactos?",o:["por los contactos de tensión no circula corriente","los contactos son superconductores","la corriente es alterna"],a:0,e:"El voltímetro tiene una impedancia muy alta, así que en sus contactos no hay caída de tensión."},
+ {q:"Predice y luego comprueba: por debajo de T<sub>c</sub>, al invertir el sentido de la corriente, la tensión leída…",o:["no cambia (es solo la tensión parásita)","cambia de signo","se duplica"],a:0,e:"Con R = 0 solo queda la tensión termoeléctrica, independiente de la corriente."},
+ {q:"Predice y luego comprueba: un imán de 1 g enfriado en campo a 4 mm queda, tras enfriar, a…",o:["4 mm, anclado por el flujo atrapado","la altura máxima de levitación","sobre el disco"],a:0,e:"Los vórtices anclados lo mantienen a la altura a la que se enfrió."},
+ {q:"Mide en la aplicación: ¿cuál es la temperatura crítica de la muestra de YBCO a 10 mA (K)? (aproximadamente)",a:91.5,u:"K",abs:2,e:"El YBCO tiene T<sub>c</sub> alrededor de 92 K."},
+ {q:"Mide en la aplicación: ¿a qué altura levita el imán de 1 g a 77 K, enfriado sin campo (mm)? (aproximadamente)",a:10.1,u:"mm",abs:0.8,e:"La lectura en la regla ampliada es de unos 10 mm."},
+ {make(){const U=qr(50,400),I=[50,100,200][qr(0,2)],R=U/I,rho=R*1e-3*4e-6/0.01*1e8;return{q:`Calcula: con I = ${I} mA, la semidiferencia de las tensiones es ${U} µV. ¿Cuánto vale la resistividad (S = 4 mm², l = 10 mm), en µΩ·cm?`,a:rho,u:"µΩ·cm",tol:0.01,e:`R = ${qf(R,4)} mΩ; ρ = R·S/l = ${qf(rho,4)} µΩ·cm.`};}},
+ {make(){const a=qr(100,300)/10,b=-qr(20,90)/10,off=(a+b)/2;return{q:`Calcula: con la corriente directa lees ${qf(a,3)} µV y con la invertida ${qf(b,3)} µV. ¿Cuánto vale la tensión parásita (µV)?`,a:off,u:"µV",abs:0.06,e:`U<sub>p</sub> = (U₊ + U₋)/2 = ${qf(off,3)} µV.`};}}
+];

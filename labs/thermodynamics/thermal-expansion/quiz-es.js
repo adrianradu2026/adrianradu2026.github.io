@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de dilatación térmica (español).
+const QUIZ=[
+ {q:"¿Por qué hay que corregir la dilatación medida con el dilatómetro de capilar?",o:["porque el bulbo de vidrio también se dilata, y el capilar solo muestra la dilatación aparente","porque el líquido se evapora","porque el termómetro tiene inercia"],a:0,e:"γ = γ_ap + 3α_vidrio."},
+ {q:"¿Por qué se usa el invar en los patrones de longitud?",o:["su coeficiente de dilatación es muy pequeño","es muy duro","conduce bien el calor"],a:0,e:"α(invar) ≈ 1,3·10⁻⁶ K⁻¹, diez veces menor que el del acero."},
+ {q:"Predice y luego comprueba: una varilla el doble de larga, del mismo material, calentada igual. El alargamiento…",o:["se duplica","no cambia","se reduce a la mitad"],a:0,e:"ΔL = αL₀Δt."},
+ {q:"Predice y luego comprueba: el dilatómetro con bulbo de vidrio común, lleno de agua, está en equilibrio a temperatura ambiente; calientas bruscamente el baño. En los primeros segundos el nivel en el capilar…",o:["baja un poco y luego sube","sube enseguida","se mantiene constante"],a:0,e:"El vidrio se calienta y se dilata antes que el líquido."},
+ {q:"Mide en la aplicación: ¿cuánto vale el cociente de los alargamientos de las varillas de aluminio y de acero para el mismo calentamiento?",a:1.93,u:"",tol:0.05,e:"23,1/12 ≈ 1,9."},
+ {q:"Mide en la aplicación: con el bulbo de borosilicato, ¿a qué temperatura tiene un mínimo el nivel del agua en el capilar?",a:4.6,u:"°C",abs:0.6,e:"El nivel es mínimo donde γ_agua = 3α_vidrio, algo por encima de 3,98 °C, la temperatura de densidad máxima."},
+ {make(){const L=qr(400,1000),a=qr(80,300)/10,dt=qr(30,70),dl=a*1e-6*L*dt;return{q:`Calcula: una varilla de ${L} mm se alarga ${qf(dl,3)} mm al calentarla ${dt} K. ¿Cuánto vale α (en 10⁻⁶ K⁻¹)?`,a:a,u:"10⁻⁶ K⁻¹",tol:0.02,e:`α = ΔL/(L₀Δt) = ${qf(a,3)}·10⁻⁶ K⁻¹.`};}},
+ {make(){const V=5,d=1.5,A=Math.PI*d*d/4,g=qr(50,110)*1e-5,dt=qr(20,40),ag=3.3e-6,dh=V*1000*(g-3*ag)*dt/A;return{q:`Calcula: en el dilatómetro con V₀ = ${V} cm³ y un capilar de d = ${qf(d)} mm (borosilicato, α = 3,3·10⁻⁶ K⁻¹), el nivel sube ${qf(dh,3)} mm al calentar ${dt} K. ¿Cuánto vale γ del líquido (en 10⁻⁶ K⁻¹)?`,a:g*1e6,u:"10⁻⁶ K⁻¹",tol:0.02,e:`γ = AΔh/(V₀Δt) + 3α = ${qf(g*1e6,3)}·10⁻⁶ K⁻¹.`};}}
+];

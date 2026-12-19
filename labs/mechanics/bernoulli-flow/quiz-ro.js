@@ -1,0 +1,11 @@
+// Întrebările quizului pentru laboratorul curgerii fluidelor (română).
+const QUIZ=[
+ {q:"De ce scade nivelul piezometrului la gâtuirea tubului Venturi?",o:["viteza crește acolo, iar presiunea statică scade","apa se răcește în gâtuire","gâtuirea este mai sus decât intrarea"],a:0,e:"p + ρv²/2 rămâne aproape constant: unde v crește, p scade."},
+ {q:"Ce măsoară diferența dintre nivelul tubului Pitot și cel al prizei statice?",o:["presiunea dinamică ρu²/2, deci viteza locală","debitul total prin conductă","pierderea de sarcină a conductei"],a:0,e:"Δh = u²/(2g)."},
+ {q:"Prezice, apoi verifică: dublezi debitul prin tubul Venturi. Diferența Δh = h₁ − h₃ devine…",o:["de aproape 4 ori mai mare","de 2 ori mai mare","aceeași"],a:0,e:"Δh ∝ Q²."},
+ {q:"Prezice, apoi verifică: încălzești apa de la 20 °C la 40 °C, la același nivel, cu curgere laminară prin capilar. Debitul…",o:["crește cu aproximativ jumătate","scade","rămâne același"],a:0,e:"În regim laminar Q ∝ 1/ν, iar ν scade de la 1,00 la 0,66 mm²/s."},
+ {q:"Măsoară în aplicație: cât este raportul dintre viteza din axa conductei și viteza medie Q/A, la robinetul deschis complet?",a:1.22,u:"",tol:0.05,e:"Pentru profilul turbulent cu n ≈ 7, u_max/V = (n + 1)(2n + 1)/(2n²) ≈ 1,22."},
+ {q:"Măsoară în aplicație: ce fracțiune din căderea h₁ − h₃ se pierde definitiv în tubul Venturi, adică (h₁ − h₆)/(h₁ − h₃)?",a:0.2,u:"",tol:0.2,e:"Difuzorul recuperează aproximativ 80 % din căderea de la gâtuire."},
+ {make(){const d1=26,d2=[10,12.5,16][qr(0,2)],dh=qr(40,300),cd=qr(95,99)/100,a1=Math.PI*(d1/1000)**2/4,a2=Math.PI*(d2/1000)**2/4,Q=cd*a2*Math.sqrt(2*9.81*dh/1000/(1-(a2/a1)**2))*1000;return{q:`Calculează: un tub Venturi are D₁ = ${d1} mm, D₂ = ${qf(d2)} mm și C_d = ${qf(cd)}; diferența de nivel între intrare și gâtuire este ${dh} mm. Cât este debitul (L/s)? (g = 9,81 m/s²)`,a:Q,u:"L/s",tol:0.02,e:`Q = C_d·A₂·√(2gΔh/(1 − (A₂/A₁)²)) = ${qf(Q,3)} L/s.`};}},
+ {make(){const d=[1,1.5,2][qr(0,2)],Q=qr(5,40)/10,nu=qr(66,131)/100,Re=4*Q*1e-6/(Math.PI*nu*1e-6*d/1000);return{q:`Calculează: prin capilarul cu d = ${qf(d)} mm curg ${qf(Q)} mL/s de apă cu ν = ${qf(nu)} mm²/s. Cât este numărul Reynolds?`,a:Re,u:"",tol:0.02,e:`Re = 4Q/(πνd) = ${qf(Re,3)}.`};}}
+];

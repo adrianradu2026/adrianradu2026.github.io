@@ -1,0 +1,11 @@
+// Preguntas del cuestionario para el laboratorio de flujo de fluidos (español).
+const QUIZ=[
+ {q:"¿Por qué baja el nivel del piezómetro en la garganta del tubo de Venturi?",o:["allí la velocidad aumenta y la presión estática disminuye","el agua se enfría en la garganta","la garganta está más alta que la entrada"],a:0,e:"p + ρv²/2 se mantiene casi constante: donde v aumenta, p disminuye."},
+ {q:"¿Qué mide la diferencia entre el nivel del tubo de Pitot y el de la toma estática?",o:["la presión dinámica ρu²/2, es decir, la velocidad local","el caudal total por la tubería","la pérdida de carga de la tubería"],a:0,e:"Δh = u²/(2g)."},
+ {q:"Predice y luego comprueba: duplicas el caudal por el tubo de Venturi. La diferencia Δh = h₁ − h₃ pasa a ser…",o:["casi 4 veces mayor","2 veces mayor","la misma"],a:0,e:"Δh ∝ Q²."},
+ {q:"Predice y luego comprueba: calientas el agua de 20 °C a 40 °C, al mismo nivel, con flujo laminar por el capilar. El caudal…",o:["aumenta aproximadamente a la mitad más","disminuye","no cambia"],a:0,e:"En régimen laminar Q ∝ 1/ν, y ν baja de 1,00 a 0,66 mm²/s."},
+ {q:"Mide en la aplicación: ¿cuál es el cociente entre la velocidad en el eje de la tubería y la velocidad media Q/A, con la válvula totalmente abierta?",a:1.22,u:"",tol:0.05,e:"Para el perfil turbulento con n ≈ 7, u_max/V = (n + 1)(2n + 1)/(2n²) ≈ 1,22."},
+ {q:"Mide en la aplicación: ¿qué fracción de la caída h₁ − h₃ se pierde definitivamente en el tubo de Venturi, es decir, (h₁ − h₆)/(h₁ − h₃)?",a:0.2,u:"",tol:0.2,e:"El difusor recupera aproximadamente el 80 % de la caída de la garganta."},
+ {make(){const d1=26,d2=[10,12.5,16][qr(0,2)],dh=qr(40,300),cd=qr(95,99)/100,a1=Math.PI*(d1/1000)**2/4,a2=Math.PI*(d2/1000)**2/4,Q=cd*a2*Math.sqrt(2*9.81*dh/1000/(1-(a2/a1)**2))*1000;return{q:`Calcula: un tubo de Venturi tiene D₁ = ${d1} mm, D₂ = ${qf(d2)} mm y C_d = ${qf(cd)}; la diferencia de nivel entre la entrada y la garganta es de ${dh} mm. ¿Cuál es el caudal (L/s)? (g = 9,81 m/s²)`,a:Q,u:"L/s",tol:0.02,e:`Q = C_d·A₂·√(2gΔh/(1 − (A₂/A₁)²)) = ${qf(Q,3)} L/s.`};}},
+ {make(){const d=[1,1.5,2][qr(0,2)],Q=qr(5,40)/10,nu=qr(66,131)/100,Re=4*Q*1e-6/(Math.PI*nu*1e-6*d/1000);return{q:`Calcula: por el capilar de d = ${qf(d)} mm fluyen ${qf(Q)} mL/s de agua con ν = ${qf(nu)} mm²/s. ¿Cuál es el número de Reynolds?`,a:Re,u:"",tol:0.02,e:`Re = 4Q/(πνd) = ${qf(Re,3)}.`};}}
+];

@@ -5,7 +5,7 @@ const QUIZ=[
   e:"The waves reflected by successive planes have the path difference 2d sin θ; they reinforce one another when it is a whole number of wavelengths."},
  {q:"The continuous background of the spectrum starts abruptly at a minimum wavelength because…",o:["a photon cannot have more energy than the kinetic energy eU of an electron", "the crystal absorbs all the wavelengths shorter than its plane spacing", "the counter is not sensitive to photons of such a short wavelength"],a:0,
   e:"hc/λ<sub>min</sub> = eU (Duane–Hunt law); measuring λ<sub>min</sub> at several voltages gives Planck’s constant."},
- {q:"Predict, then check: molybdenum anode, voltage lowered below 20 kV. The Kα and Kβ lines…",o:["disappear: the electrons can no longer ionize the K shell", "become stronger: the background under them is weaker", "move to larger angles: their wavelength increases"],a:0,
+ {q:"Predict, then check: molybdenum anode, voltage lowered below 20 kV. The Kα and Kβ lines…",o:["disappear: the electrons can no longer ionise the K shell", "become stronger: the background under them is weaker", "move to larger angles: their wavelength increases"],a:0,
   e:"The characteristic lines appear only above the excitation threshold of the anode (20.0 kV for Mo); their positions do not depend on the voltage."},
  {q:"Predict, then check: you insert the zirconium filter (Mo anode). In the spectrum…",o:["the Kβ line is strongly weakened, while Kα remains", "both lines disappear", "only the continuous background disappears"],a:0,
   e:"The K absorption edge of zirconium lies between the two lines, so Kβ is absorbed much more than Kα."},

@@ -1,0 +1,11 @@
+// Întrebările quizului pentru supraconductibilitate (română).
+const QUIZ=[
+ {q:"De ce levitația unui magnet pus după răcire dovedește mai mult decât rezistența zero?",o:["arată expulzarea câmpului (efectul Meissner), pe care un simplu conductor perfect nu ar produce-o","magnetul este mai greu de măsurat","rezistența zero nu poate fi măsurată"],a:0,e:"Un conductor perfect ar reacționa doar la variațiile câmpului; supraconductorul expulzează activ fluxul."},
+ {q:"De ce în metoda celor patru sonde nu contează rezistența contactelor?",o:["prin contactele de tensiune nu trece curent","contactele sunt supraconductoare","curentul este alternativ"],a:0,e:"Voltmetrul are impedanță foarte mare, așa că pe contactele lui nu apare cădere de tensiune."},
+ {q:"Prezice, apoi verifică: sub T<sub>c</sub>, când inversezi sensul curentului, tensiunea citită…",o:["rămâne aceeași (este doar tensiunea parazită)","își schimbă semnul","se dublează"],a:0,e:"Cu R = 0 rămâne numai tensiunea termoelectrică, independentă de curent."},
+ {q:"Prezice, apoi verifică: un magnet răcit în câmp la 4 mm, cu masa de 1 g, stă după răcire la…",o:["4 mm, ancorat de fluxul prins","înălțimea maximă de levitație","pe disc"],a:0,e:"Vortexurile ancorate îl țin la înălțimea la care a fost răcit."},
+ {q:"Măsoară în aplicație: care este temperatura critică a probei de YBCO la 10 mA (K)? (aproximativ)",a:91.5,u:"K",abs:2,e:"YBCO are T<sub>c</sub> în jur de 92 K."},
+ {q:"Măsoară în aplicație: la ce înălțime levitează magnetul de 1 g la 77 K, răcit fără câmp (mm)? (aproximativ)",a:10.1,u:"mm",abs:0.8,e:"Citirea pe rigla mărită este de circa 10 mm."},
+ {make(){const U=qr(50,400),I=[50,100,200][qr(0,2)],R=U/I,rho=R*1e-3*4e-6/0.01*1e8;return{q:`Calculează: la I = ${I} mA, semidiferența tensiunilor este ${U} µV. Cât este rezistivitatea (S = 4 mm², l = 10 mm), în µΩ·cm?`,a:rho,u:"µΩ·cm",tol:0.01,e:`R = ${qf(R,4)} mΩ; ρ = R·S/l = ${qf(rho,4)} µΩ·cm.`};}},
+ {make(){const a=qr(100,300)/10,b=-qr(20,90)/10,off=(a+b)/2;return{q:`Calculează: cu curentul direct citești ${qf(a,3)} µV, iar cu cel inversat ${qf(b,3)} µV. Cât este tensiunea parazită (µV)?`,a:off,u:"µV",abs:0.06,e:`U<sub>p</sub> = (U₊ + U₋)/2 = ${qf(off,3)} µV.`};}}
+];

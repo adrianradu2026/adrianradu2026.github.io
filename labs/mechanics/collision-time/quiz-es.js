@@ -5,7 +5,7 @@ const MAT={st:[210e9,0.30,7850],br:[100e9,0.34,8500],al:[70e9,0.33,2700],cu:[120
    return 2.94*Math.pow(15*ms*v*v/(16*Es*Math.sqrt(Rs)),0.4)/v*1e6;};   // Hertz, identical balls, µs
 const QUIZ=[
  {q:"Según la teoría de Hertz, el tiempo de colisión de dos bolas elásticas depende de la velocidad de impacto como…",o:["τ ∝ v<sup>−1/5</sup>: una dependencia débil", "τ ∝ v<sup>−1</sup>: una dependencia fuerte", "τ no depende en absoluto de v"],a:0,
-  e:"La fuerza de contacto crece como δ<sup>3/2</sup>: el «muelle» de contacto se endurece al comprimirse, así que un impacto más rápido, que comprime más, dura un poco menos. Un muelle lineal daría un tiempo de contacto independiente de la velocidad."},
+  e:"La fuerza de contacto crece como δ<sup>3/2</sup>: el «resorte» de contacto se endurece al comprimirse, así que un impacto más rápido, que comprime más, dura un poco menos. Un resorte lineal daría un tiempo de contacto independiente de la velocidad."},
  {q:"¿Por qué se mide el tiempo de colisión eléctricamente, con un contador de 0,1 µs de resolución?",o:["dura solo decenas o cientos de microsegundos, demasiado poco para un cronómetro", "las bolas se mueven demasiado deprisa para seguirlas con la vista durante el choque", "el contador electrónico mide también la fuerza entre las bolas"],a:0,
   e:"Las bolas y los hilos cierran un circuito solo mientras se tocan, lo que convierte un suceso mecánico de ~10⁻⁴ s en un pulso eléctrico cuya duración mide directamente el contador."},
  {q:"Predice y luego comprueba: bolas de acero idénticas, misma suspensión y mismo d<sub>0</sub>; cambias el diámetro de 20 mm a 40 mm. El tiempo de colisión…",o:["se duplica", "se reduce a la mitad", "no cambia"],a:0,

@@ -4,7 +4,7 @@ const QUIZ=[
   e:"σ² = m, so σ = √m: a single count of N pulses has the uncertainty √N."},
  {q:"The relative fluctuation of the number of pulses counted in an interval…",o:["decreases as 1/√m when the mean number grows", "does not depend on the mean number of pulses", "increases as √m when the mean number grows"],a:0,
   e:"σ/m = 1/√m: this is why long counting times give precise results."},
- {q:"Predict, then check: source far away, 1 s intervals. The histogram is…",o:["strongly asymmetric, with 0 and 1 the most frequent values", "symmetric and bell-shaped, centered on the mean", "flat, with all the values equally frequent"],a:0,
+ {q:"Predict, then check: source far away, 1 s intervals. The histogram is…",o:["strongly asymmetric, with 0 and 1 the most frequent values", "symmetric and bell-shaped, centred on the mean", "flat, with all the values equally frequent"],a:0,
   e:"For m below 1 the Poisson distribution decreases from k = 0 or has its maximum at the very beginning."},
  {q:"Predict, then check: source near, 10 s intervals. The histogram…",o:["is almost symmetric, close to a Gauss curve", "is strongly asymmetric, with a long tail", "has two maxima, on either side of the mean"],a:0,
   e:"For a large mean the Poisson distribution approaches the normal distribution with σ = √m."},

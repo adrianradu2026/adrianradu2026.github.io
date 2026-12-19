@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispersión de Rutherford (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: un haz colimado de partículas alfa incide en vacío sobre láminas delgadas de oro, plata, cobre y aluminio, y un detector en un brazo giratorio cuenta las partículas dispersadas. Mides la tasa de recuento en función del ángulo, compruebas la ley 1/sen⁴(θ/2) y la dependencia con el espesor y el número atómico, y estimas el tamaño máximo del núcleo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/nuclear/rutherford-scattering/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/nuclear/rutherford-scattering/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/nuclear/rutherford-scattering/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/nuclear/rutherford-scattering/">
+<link rel="canonical" href="https://adrianradu.com/labs/nuclear/rutherford-scattering/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dispersión de Rutherford (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: un haz colimado de partículas alfa incide en vacío sobre láminas delgadas de oro, plata, cobre y aluminio, y un detector en un brazo giratorio cuenta las partículas dispersadas. Mides la tasa de recuento en función del ángulo, compruebas la ley 1/sen⁴(θ/2) y la dependencia con el espesor y el número atómico, y estimas el tamaño máximo del núcleo.">
+<meta property="og:url" content="https://adrianradu.com/labs/nuclear/rutherford-scattering/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/nuclear/rutherford-scattering/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/8;min-height:285px}#f1{aspect-ratio:16/2.4}@media(max-width:600px){#f0{aspect-ratio:4/4.6}#f1{aspect-ratio:4/1.1}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#nuclear">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Dispersión de Rutherford</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Casi todas las partículas alfa atraviesan una lámina de oro como si estuviera vacía, pero <span class="hl hw">una de cada varios miles</span> sale despedida a gran ángulo. Solo una carga positiva concentrada en un volumen minúsculo puede hacerlo. Contando las partículas a <span class="hl hc">distintos ángulos</span> recuperas la ley de Rutherford y el <span class="hl hb">núcleo atómico</span>.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="rutherford-scattering-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="fo">Lámina</label><select id="fo"><option value="au2" selected>oro, 2 µm</option><option value="au1">oro, 1 µm</option><option value="ag">plata, 2 µm</option><option value="cu">cobre, 2 µm</option><option value="al">aluminio, 6 µm</option><option value="x">oro, lámina X</option><option value="no">sin lámina</option></select></div><div><label for="co">Colimador</label><select id="co"><option value="w" selected>ancho (±1,5°)</option><option value="n">estrecho (±0,6°)</option></select></div></div><p class="er">Gira el brazo del detector con los botones (mantenlos pulsados) y lee el ángulo en la escala bajo la cámara.</p><div class="row"><button id="tmm">◀◀</button><button id="tm1">◀ θ</button><button id="tp1">θ ▶</button><button id="tpp">▶▶</button></div><div class="row"><div><label for="pt">Tiempo prefijado</label><select id="pt"><option value="10">10 s</option><option value="100" selected>100 s</option><option value="1000">1000 s</option><option value="10000">10 000 s</option><option value="100000">100 000 s</option></select></div><div><label for="sp">Paso del tiempo</label><select id="sp"><option value="1">tiempo real</option><option value="100" selected>×100</option><option value="10000">×10 000</option></select></div></div><div class="row"><button id="go">Contar</button><button id="stp">Detener</button></div><div><label><input type="checkbox" id="snd"> sonido de los impulsos</label></div><p class="er">Cuando termine el recuento, escribe el ángulo leído en la escala y el número de cuentas.</p><div class="row"><div><label for="va">θ (°)</label><input id="va" type="number" step="0.1"></div><div><label for="vn">N</label><input id="vn" type="number" step="1"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>lámina</th><th>θ (°)</th><th>N</th><th>t (s)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div><label for="gr">Gráfica</label><select id="gr"><option value="an" selected>log(N/t) frente a θ</option><option value="lg">log(N/t) frente a log sen(θ/2)</option></select></div><div class="row"><div><label for="z0">Cero de la escala, θ₀ (°)</label><input id="z0" type="number" step="0.1"></div><div><label for="tm">Recta: |θ − θ₀| ≥ (°)</label><input id="tm" type="number" step="1"></div></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula: el exponente m de N/t ∝ sen^m(θ/2), el error de cero de la escala angular, el espesor de la lámina X de oro y la distancia de máximo acercamiento D en el choque frontal con un núcleo de oro.</p><div class="row"><div><label for="rm">m</label><input id="rm" type="number" step="0.01"></div><div><label for="rz">θ₀ (°)</label><input id="rz" type="number" step="0.1"></div></div><div class="row"><div><label for="rd">d<sub>X</sub> (µm)</label><input id="rd" type="number" step="0.01"></div><div><label for="rc">D (fm)</label><input id="rc" type="number" step="0.1"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>En una cámara cilíndrica en vacío hay una fuente de Am-241, un colimador que deja pasar un haz estrecho de partículas alfa (su energía a la salida del colimador está escrita en el dibujo), un soporte para láminas metálicas en el centro de la cámara y un detector de silicio montado en un brazo que gira alrededor de la lámina, a 40 mm de ella, con un diafragma circular de 6 mm. La posición del brazo se lee en una escala graduada de medio en medio grado.</p><p>Los impulsos del detector pasan por un discriminador y los cuenta un contador de tiempo prefijado. Hay dos colimadores (uno ancho, de haz intenso, y otro estrecho, seis veces más débil pero mejor definido) y seis láminas: oro de 2 µm y 1 µm, plata de 2 µm, cobre de 2 µm, aluminio de 6 µm y una lámina X de oro de espesor desconocido. Como a ángulos grandes solo llegan unas pocas partículas por hora, el tiempo se puede acelerar.</p><p>Qué simula la aplicación: el perfil angular del haz, su ensanchamiento por múltiples dispersiones pequeñas en la lámina, la dispersión de Rutherford por un núcleo a ángulos grandes, la pérdida de energía en la lámina, la estadística de Poisson del recuento, un fondo muy pequeño y un error de cero de la escala angular. La energía del haz, la intensidad de la fuente, el error de cero y el espesor de la lámina X varían de un estudiante a otro.</p></details>
+<details><summary>Teoría</summary><p>Una partícula alfa de carga 2e y energía cinética E que pasa junto a un núcleo de carga Ze es repelida electrostáticamente y describe una hipérbola. El ángulo de desviación θ depende del parámetro de impacto b (la distancia a la que pasaría la partícula del núcleo si no fuera repelida): b = (D/2)·cot(θ/2), donde D = 2Ze²/(4πε₀E) es la distancia de máximo acercamiento en el choque frontal. Las desviaciones grandes exigen parámetros de impacto muy pequeños, del orden de D, es decir, decenas de femtómetros, miles de veces menos que el radio del átomo.</p><p>De ahí resulta la sección eficaz diferencial de Rutherford, dσ/dΩ = (D/4)²/sen⁴(θ/2). El número de partículas registradas por unidad de tiempo por un detector que cubre el ángulo sólido ΔΩ es N/t = I₀·n·d·(dσ/dΩ)·ΔΩ, con I₀ la intensidad del haz, n el número de átomos por unidad de volumen y d el espesor de la lámina. La ley predice, pues, proporcionalidad con el espesor, con Z², con 1/E² y, lo más llamativo, con 1/sen⁴(θ/2): entre 10° y 60° la tasa de recuento disminuye más de mil veces.</p><p>A ángulos pequeños, de unos pocos grados, la ley ya no se aplica directamente: la partícula sufre muchas desviaciones muy pequeñas en átomos distintos, que se componen estadísticamente y ensanchan el haz (dispersión múltiple), y la carga del núcleo está apantallada por los electrones. Un modelo de átomo con la carga positiva repartida en todo su volumen solo daría esas desviaciones pequeñas; las partículas observadas a ángulos grandes son las que lo refutaron.</p></details>
+<details><summary>Modo de trabajo</summary><p>Sin lámina, pasa el detector por el haz y mide la tasa de recuento de grado en grado: obtienes el centro y la anchura del haz. Coloca la lámina de oro de 2 µm y repite: el haz es más ancho. Mide después a ±5°, ±7,5°, ±10°, ±15°, ±20°, ±30° y, a un lado, a 40°, 50° y 60°, eligiendo el tiempo de modo que reúnas, si es posible, al menos cien cuentas. De un lado a otro, las tasas a ángulos simétricos difieren: la escala tiene un error de cero.</p><p>Con un ángulo fijo de 15–20° mide todas las láminas, incluida la lámina X, con el mismo colimador. Repite algunos ángulos con el colimador estrecho y compara la forma de la curva a ángulos pequeños.</p></details>
+<details><summary>Tratamiento de datos</summary><p>Determina el cero de la escala θ₀ e introdúcelo en la aplicación; la gráfica de log(N/t) frente a log sen(θ/2) usa el ángulo corregido. Elige el ángulo a partir del cual los puntos se alinean y lee la pendiente: es el exponente m. La incertidumbre relativa de un recuento es 1/√N; tenla en cuenta al comparar los puntos con la recta.</p><p>Para la misma geometría, el cociente de las tasas de recuento de dos láminas es (n·d·Z²/E²)₁/(n·d·Z²/E²)₂, con n = ρ·N<sub>A</sub>/A. Datos: Au ρ = 19,32 g/cm³, A = 197,0; Ag 10,49 y 107,9; Cu 8,96 y 63,55; Al 2,70 y 26,98. Comprueba la proporcionalidad con el espesor (oro de 1 y 2 µm) y luego con Z². La energía media en la lámina es menor que la del haz en la mitad de la pérdida de energía: unos 0,24 MeV/µm en oro, 0,21 en plata, 0,25 en cobre y 0,15 en aluminio. Halla el espesor de la lámina X y calcula D para el oro.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Un exponente de −4, dentro de unas décimas, a lo largo de tres órdenes de magnitud de la tasa de recuento, confirma la fuerza en 1/r² entre la partícula alfa y un centro prácticamente puntual. La desviación respecto a la recta por debajo de unos 10° es el dominio de la dispersión múltiple, no un fallo de la ley. Como la ley sigue siendo válida hasta los mayores ángulos medidos, el radio del núcleo de oro es menor que la distancia de máximo acercamiento, D ≈ 45 fm; el valor real es de unos 7 fm.</p><p>Solo con partículas alfa de mayor energía o con núcleos ligeros, en los que D desciende hasta el radio nuclear, aparecen desviaciones de la ley de Rutherford: ahí intervienen las fuerzas nucleares. La misma idea (enviar proyectiles y medir la distribución angular) condujo al descubrimiento de los quarks en el protón y se usa en todos los experimentos con aceleradores. En ciencia de materiales, la retrodispersión de Rutherford sirve para analizar la composición y el espesor de capas delgadas.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: dispersión de Rutherford", "cnt": "Contador", "tim": "Tiempo", "det": "detector", "ang": "θ (°)", "pts": "puntos", "f_au2": "Au 2 µm", "f_au1": "Au 1 µm", "f_ag": "Ag 2 µm", "f_cu": "Cu 2 µm", "f_al": "Al 6 µm", "f_x": "Au X", "f_no": "sin lámina", "c_w": "ancho", "c_n": "estrecho", "need": "Escribe el ángulo y el número de cuentas.", "wait": "Espera a que termine el recuento (o detenlo).", "badr": "Los valores escritos no corresponden a la escala o al contador.", "need3": "Registra al menos tres ángulos más allá del límite elegido.", "g_an": "La tasa de recuento disminuye muchos órdenes de magnitud; mide a ambos lados del haz para hallar el cero de la escala.", "ok": "resultado correcto ✓", "badm": "La pendiente de log(N/t) frente a log sen(θ/2), para ángulos desde unos 15° en adelante, con el cero de la escala corregido.", "badz": "El cero es el punto medio entre dos ángulos, a uno y otro lado, en los que las tasas de recuento son iguales (o el centro del haz sin lámina).", "badd": "Con el mismo ángulo y el mismo colimador, N/t es proporcional al espesor: d_X = 2 µm · (N/t)_X/(N/t)_Au 2 µm; elige un ángulo de al menos 15°.", "badc": "D = 2·Z·e²/(4πε₀·E) = 2·Z·1,44 MeV·fm / E, con Z = 79 y E la energía del haz.", "needr": "Escribe al menos un resultado."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{
+  const field=$(id);
+  if(field.type==='number')return field.valueAsNumber;
+  const text=field.value.trim().replace(',','.');
+  return text ? Number(text) : NaN;
+},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+function holdBtns(list){
+  const step=0.1;
+  let timer;
+  function stop(){clearTimeout(timer);}
+  for(const [id,speed] of list){
+    const button=$(id),direction=Math.sign(speed);
+    const steps=Math.max(1,Math.round(Math.abs(speed)*0.05/step));
+    const delay=1000*steps*step/Math.abs(speed);
+    function move(){
+      const next=Math.max(-40,Math.min(150,Math.round((th+direction*steps*step)*10)/10));
+      if(next===th)return;
+      th=next;
+      resetCounter();
+      info();
+    }
+    function repeat(){move();timer=setTimeout(repeat,delay);}
+    button.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      stop();
+      button.setPointerCapture(e.pointerId);
+      move();
+      timer=setTimeout(repeat,Math.max(300,delay));
+    };
+    button.onpointerup=button.onpointercancel=button.onlostpointercapture=stop;
+    button.onclick=e=>{if(e.detail===0)move();};
+  }
+  window.addEventListener('blur',stop);
+}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al='center',c='#f0cfe1',maxWidth=Infinity){
+  cx.fillStyle=c;
+  cx.font=F11;
+  cx.textAlign=al;
+  const v=CV[cx.canvas.id],limit=Math.min(v.W-8,maxWidth);
+  const w=Math.min(limit,cx.measureText(t).width);
+  const left=al==='right'?w:al==='center'?w/2:0;
+  const anchor=Math.min(v.W-4-w+left,Math.max(4+left,x));
+  cx.fillText(t,anchor,Math.max(12,Math.min(v.H-4,y)),limit);
+}
+
+// collimated alpha beam on a thin foil in vacuum; detector on a rotating arm: multiple-scattering core + Rutherford tail, Poisson counting
+const E0=Math.round((4.9+0.3*Math.random())*100)/100,TH0=(Math.random()<0.5?-1:1)*(0.5+Math.random()),I00=16000*(1+0.08*gauss()),DOM=Math.PI*9/1600,NA=6.02214e23,DX=Math.round((0.6+2.9*Math.random())*100)/100;
+const mk=(Z,A,rho,t,S)=>({Z,A,rho,t,S,nt:rho/A*NA*t*1e-4});   // t in µm, nt in cm^-2
+const FO={au2:mk(79,196.97,19.32,2,0.24),au1:mk(79,196.97,19.32,1,0.24),ag:mk(47,107.87,10.49,2,0.21),cu:mk(29,63.55,8.96,2,0.25),al:mk(13,26.98,2.70,6,0.15),x:mk(79,196.97,19.32,DX,0.24),no:null};
+const DIV={w:1.5,n:0.6},BFR={w:1,n:0.16};
+function rate(c,th){const a=Math.abs(th-TH0),I0=I00*BFR[c.co]/100,F=FO[c.fo],sb=DIV[c.co];let sg=sb,tail=0;
+  if(F){const ms=0.5*F.Z/79*Math.sqrt(F.nt/1e18)*5/E0;sg=Math.sqrt(sb*sb+ms*ms);const Ee=E0-F.S*F.t/2,ae=Math.max(a,0.05),cut=Math.pow(ae,4)/(Math.pow(ae,4)+Math.pow(2.5*sg,4)),ds=Math.pow(1.44*2*F.Z/(4*Ee),2)/Math.pow(Math.sin(rad(ae)/2),4)*1e-26;tail=I0*F.nt*ds*DOM*cut;}   // fm² → cm²
+  const s=rad(sg),acc=rad(4.3),core=I0*Math.min(1,DOM/(TAU*s*s+DOM))*Math.exp(-a*a/(2*(sg*sg+2.2*2.2)));return core+tail+2e-5;}
+function pois(m){if(m<30){const L=Math.exp(-m);let k=0,q=1;do{k++;q*=Math.random();}while(q>L);return k-1;}return Math.max(0,Math.round(m+Math.sqrt(m)*gauss()));}
+let th=0,N=0,el=0,run=false,rows=[],last=performance.now(),acc=0,actx=null;
+const cfg=()=>({fo:$('fo').value,co:$('co').value,pt:+$('pt').value,sp:+$('sp').value});
+function click(n){if(!$('snd').checked||!n)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const k=Math.min(n,4);for(let i=0;i<k;i++){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+i*0.03;o.frequency.value=1800;g.gain.setValueAtTime(0.15,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+0.02);o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+0.025);}}catch(_){}}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),nar=W<520;cx.clearRect(0,0,W,H);const sw=nar?W:W*0.62,sh=nar?H*0.62:H,mx=sw*0.5,my=sh*0.54,R=Math.min(sw*0.42,sh*0.42);
+  cx.fillStyle='#231426';cx.beginPath();cx.arc(mx,my,R,0,TAU);cx.fill();cx.strokeStyle='#c8ccd4';cx.lineWidth=3;cx.stroke();cx.lineWidth=1;
+  cx.fillStyle='#8a8f99';cx.fillRect(mx-R*0.92,my-9,R*0.22,18);cx.fillStyle='#ffd166';cx.fillRect(mx-R*0.72,my-4,4,8);cx.fillStyle='#5b6170';cx.fillRect(mx-R*0.6,my-10,R*0.22,8);cx.fillRect(mx-R*0.6,my+2+(c.co==='w'?1:0),R*0.22,8);cx.fillStyle='#231426';cx.fillRect(mx-R*0.6,my-(c.co==='w'?2.5:1),R*0.22,c.co==='w'?5:2);
+  cx.strokeStyle='rgba(255,209,102,.8)';cx.lineWidth=c.co==='w'?2.5:1.2;cx.beginPath();cx.moveTo(mx-R*0.7,my);cx.lineTo(mx,my);cx.stroke();cx.lineWidth=1;
+  if(FO[c.fo]){cx.strokeStyle=c.fo[0]==='a'&&c.fo!=='al'&&c.fo!=='ag'||c.fo==='x'?'#f5c542':c.fo==='cu'?'#e08a50':'#d8dde6';cx.lineWidth=3;cx.beginPath();cx.moveTo(mx,my-R*0.2);cx.lineTo(mx,my+R*0.2);cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='rgba(255,209,102,.25)';for(const a of[-50,-25,-10,10,25,50,80,120]){cx.beginPath();cx.moveTo(mx,my);cx.lineTo(mx+R*0.6*Math.cos(rad(a)),my-R*0.6*Math.sin(rad(a)));cx.stroke();}}
+  else{cx.strokeStyle='rgba(255,209,102,.8)';cx.beginPath();cx.moveTo(mx,my);cx.lineTo(mx+R*0.9,my);cx.stroke();}
+  const a=rad(th),ax=mx+R*0.72*Math.cos(a),ay=my-R*0.72*Math.sin(a);cx.strokeStyle='#9ec5e8';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(ax,ay);cx.stroke();cx.lineWidth=1;cx.save();cx.translate(ax,ay);cx.rotate(-a);cx.fillStyle='#39424f';cx.fillRect(0,-9,20,18);cx.fillStyle='#ff8ccf';cx.fillRect(0,-6,3,12);cx.restore();
+  lab(cx,`E = ${dec(E0,2)} MeV`,mx-R*0.8,my-16,'left','#ffd166');lab(cx,T['f_'+c.fo],mx,my+R*0.2+14,'center','#f0cfe1');lab(cx,T.det,ax+14*Math.cos(a),ay-14*Math.sin(a)-14,'center','#ff8ccf');
+  const bx=nar?10:sw+8,bw=nar?W-20:W-sw-18,g=nar?4:H*0.06,by=nar?sh+4:H*0.14,bh=nar?(H-sh-10-g)/2:(H*0.72-g)/2;
+  const box=(k,l,t)=>{const y=by+k*(bh+g);cx.fillStyle='#1c0a16';cx.fillRect(bx,y,bw,bh);cx.strokeStyle='#7a2e62';cx.strokeRect(bx,y,bw,bh);lab(cx,l,bx+8,y+15,'left','#f0cfe1');cx.font='600 '+Math.min(26,bh*0.42)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(t,bx+bw-10,y+bh-8);};
+  box(0,T.cnt+(run?'  ●':''),String(N));box(1,T.tim,dec(el,el<1?3:el<100?1:0)+' / '+c.pt+' s');}
+function scale(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);strip(cx,W,H*0.36,H*0.56,th,W/14,0.5,5,T.ang);}
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['f_'+r.fo]} · ${T['c_'+r.co]}</td><td>${dec(r.th,1)}</td><td>${r.N}</td><td>${dec(r.t,Number.isInteger(r.t)?0:3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.fo} ${r.co} theta=${r.th} N=${r.N} t=${r.t} s ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x,g=$('gr').value,z=isFinite(num('z0'))?num('z0'):0,Q=rows.filter(r=>r.ok&&r.fo===c.fo&&r.co===c.co&&r.N>0);$('fitr').innerHTML='';
+  if(g==='an'){const xs=Q.map(r=>r.th),ys=Q.map(r=>Math.log10(r.N/r.t)),{X,Y}=axes(v,Math.min(-30,...xs),Math.max(60,...xs),Math.floor(Math.min(-3,...ys)),Math.ceil(Math.max(1,...ys)),'θ (°)','lg(N/t)');dots(cx,X,Y,xs,ys);$('fitr').innerHTML=T.g_an;}
+  else{const tm=isFinite(num('tm'))?num('tm'):15,S=Q.filter(r=>Math.abs(r.th-z)>=3&&Math.abs(r.th-z)<=180),fx=r=>Math.log10(Math.sin(rad(Math.abs(r.th-z))/2)),xs=S.map(fx),ys=S.map(r=>Math.log10(r.N/r.t)),{X,Y}=axes(v,-1.8,0,Math.floor(Math.min(-3,...ys)),Math.ceil(Math.max(1,...ys)),'lg sin(θ/2)','lg(N/t)');
+    dots(cx,X,Y,S.filter(r=>r.th>z).map(fx),S.filter(r=>r.th>z).map(r=>Math.log10(r.N/r.t)),'#ff4fb0');dots(cx,X,Y,S.filter(r=>r.th<z).map(fx),S.filter(r=>r.th<z).map(r=>Math.log10(r.N/r.t)),'#9ec5e8');
+    const F=S.filter(r=>Math.abs(r.th-z)>=tm);if(new Set(F.map(fx)).size>=3){const q=linfit(F.map(fx),F.map(r=>Math.log10(r.N/r.t)));fitline(cx,X,Y,q,-1.8,0);$('fitr').innerHTML=`lg(N/t) = ${dec(q.a,2)} ${q.b<0?'−':'+'} ${dec(Math.abs(q.b),2)}·lg sin(θ/2) · ${F.length} ${T.pts}`;}else $('fitr').innerHTML=T.need3;}}
+$('go').onclick=()=>{resetCounter();run=true;};$('stp').onclick=()=>{run=false;};
+$('rec').onclick=()=>{const c=cfg(),a=num('va'),n=num('vn');if(!isFinite(a)||!isFinite(n)){$('msg').textContent=T.need;return;}if(run||el<=0||!Number.isInteger(n)||n<0){$('msg').textContent=T.wait;return;}const ok=near(a,th,0.3)&&n===N;rows.push({fo:c.fo,co:c.co,th:a,N:n,t:el,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const o=[],m=num('rm'),z=num('rz'),d=num('rd'),dm=num('rc');
+  if(isFinite(m)){const ok=near(m,-4,0.4);o.push(`<span ${okc(ok)}>m: ${ok?T.ok:T.badm}</span>`);}
+  if(isFinite(z)){const ok=near(z,TH0,0.4);o.push(`<span ${okc(ok)}>θ₀: ${ok?T.ok:T.badz}</span>`);}
+  if(isFinite(d)){const ok=near(d,DX,0.12*DX);o.push(`<span ${okc(ok)}>d_X: ${ok?T.ok:T.badd}</span>`);}
+  if(isFinite(dm)){const t=1.44*2*79/E0,ok=near(dm,t,0.03*t);o.push(`<span ${okc(ok)}>D: ${ok?T.ok:T.badc}</span>`);}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){gplot();setup();}
+function resetCounter(){
+  run=false;
+  N=el=0;
+  $('va').value=$('vn').value='';
+  $('msg').textContent='';
+}
+['fo','co'].forEach(id=>$(id).addEventListener('input',()=>{resetCounter();info();}));
+$('pt').addEventListener('input',()=>{run=false;info();});$('gr').onchange=gplot;['z0','tm'].forEach(i=>$(i).addEventListener('input',gplot));
+holdBtns([['tmm',-10],['tm1',-1],['tp1',1],['tpp',10]]);
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;const c=cfg();
+  if(run){const ds=Math.min(dt*c.sp,c.pt-el),n=pois(rate(c,th)*ds);N+=n;el+=ds;click(n);if(el>=c.pt-1e-9){el=c.pt;run=false;}}
+  acc+=dt;if(acc>0.2){acc=0;setup();}scale();requestAnimationFrame(loop);}
+window.redraw=()=>{setup();scale();gplot();};
+window._demo=()=>{$('fo').value='au2';info();th=25;N=37;el=1000;const c=cfg();for(const a of[-30,-20,-15,-10,-7.5,-5,5,7.5,10,15,20,30,40,60]){const t=Math.abs(a)<12?100:Math.abs(a)<25?1000:1e5,n=Math.round(rate(c,a+TH0)*t);rows.push({fo:'au2',co:'w',th:a+TH0,N:n,t,ok:true});}$('gr').value='lg';$('z0').value=TH0.toFixed(1);tbl();};
+window._t={E0,TH0,DX,FO,rate,cfg,set:a=>{th=a;},get:()=>({th,N,el,run}),rows:()=>rows};
+info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

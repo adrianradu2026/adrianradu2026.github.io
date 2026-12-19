@@ -1,9 +1,9 @@
 // Quiz questions for the electron velocity distribution lab (English).
 const QKQ=1.319e5;   // m·α²/(2k_B), K/A²
 const QUIZ=[
- {q:"With no anode voltage, a small anode current still flows because…",o:["the electrons leave the hot cathode with thermal speeds of their own", "the anode attracts them even when no voltage is applied to it", "the magnetic field of the coil pushes them toward the anode"],a:0,
+ {q:"With no anode voltage, a small anode current still flows because…",o:["the electrons leave the hot cathode with thermal speeds of their own", "the anode attracts them even when no voltage is applied to it", "the magnetic field of the coil pushes them towards the anode"],a:0,
   e:"The emitted electrons form a gas with a Maxwell distribution at the cathode temperature."},
- {q:"The magnetic field of the coil lets through to the anode only the electrons…",o:["faster than a threshold speed v₀ proportional to the coil current", "slower than a threshold speed v₀ proportional to the coil current", "emitted exactly along the axis, whatever their speed"],a:0,
+ {q:"The magnetic field of the coil lets through to the anode only the electrons…",o:["with transverse speed above the threshold v₀ proportional to the coil current", "slower than a threshold speed v₀ proportional to the coil current", "emitted exactly along the axis, whatever their speed"],a:0,
   e:"The slower electrons move on circles too small to reach the anode; v₀ = α·I<sub>B</sub>."},
  {q:"Predict, then check: the plot of ln I<sub>A</sub> against I<sub>B</sub>² is…",o:["a straight line with negative slope", "a straight line with positive slope", "a parabola"],a:0,
   e:"I<sub>A</sub> = I₀·e<sup>−mv₀²/(2kT)</sup>, with v₀ ∝ I<sub>B</sub>: the slope is −mα²/(2kT)."},

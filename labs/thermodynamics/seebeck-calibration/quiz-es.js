@@ -10,6 +10,6 @@ const QUIZ=[
   e:"Unos 53 µV/K para el tipo J frente a unos 41 µV/K para el tipo K."},
  {q:`Mide en la aplicación: termopar K. ¿Qué sensibilidad obtienes de la pendiente de la recta de calibración?`,a:41,u:"µV/K",tol:0.04,e:`S ≈ 41 µV/K para el tipo K (se acepta un 4%).`},
  {q:`Mide en la aplicación: termopar J. ¿Qué sensibilidad obtienes?`,a:53,u:"µV/K",tol:0.04,e:`S ≈ 53 µV/K para el tipo J (se acepta un 4%).`},
- {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],T=T0+qr(4,16)*5,a=S*(T-T0)/1000;return{q:`Calcula: termopar con S = ${S} µV/K, unión de referencia a ${T0} °C, unión de medida a ${T} °C. ¿Qué tensión da?`,a,u:"mV",tol:0.01,e:`U = S(T − T₀) = ${qf(a,3)} mV.`};}},
- {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],U=qr(50,400)/100,a=T0+U*1000/S;return{q:`Calcula: termopar con S = ${S} µV/K, unión de referencia a ${T0} °C; la tensión es ${qf(U)} mV. ¿Cuál es la temperatura de la unión de medida?`,a,u:"°C",tol:0.01,e:`T = T₀ + U/S = ${qf(a,4)} °C.`};}}
+ {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],T=T0+qr(4,16)*5,a=S*(T-T0)/1000;return{q:`Calcula: termopar con S = ${S} µV/K, unión de referencia a ${T0} °C, unión de medida a ${T} °C. ¿Qué tensión da?`,a,u:"mV",tol:0.01,e:`U = S(T − T₀)/1000 = ${qf(a,3)} mV.`};}},
+ {make(){const S=[41,43,53][qr(0,2)],T0=[0,20,40][qr(0,2)],U=qr(50,400)/100,a=T0+U*1000/S;return{q:`Calcula: termopar con S = ${S} µV/K, unión de referencia a ${T0} °C; la tensión es ${qf(U)} mV. ¿Cuál es la temperatura de la unión de medida?`,a,u:"°C",tol:0.01,e:`T = T₀ + 1000·U/S = ${qf(a,4)} °C.`};}}
 ];

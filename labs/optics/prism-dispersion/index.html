@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispersion of Light in a Prism (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: with a goniometer-spectrometer with two verniers, measure the angle of a prism by reflection and the minimum deviation for the spectral lines of mercury and helium lamps; plot the dispersion curve n(λ), fit it with Cauchy’s formula and determine the wavelengths of an unknown lamp.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/optics/prism-dispersion/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/optics/prism-dispersion/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/optics/prism-dispersion/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/optics/prism-dispersion/">
+<link rel="canonical" href="https://adrianradu.com/labs/optics/prism-dispersion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dispersion of Light in a Prism (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: with a goniometer-spectrometer with two verniers, measure the angle of a prism by reflection and the minimum deviation for the spectral lines of mercury and helium lamps; plot the dispersion curve n(λ), fit it with Cauchy’s formula and determine the wavelengths of an unknown lamp.">
+<meta property="og:url" content="https://adrianradu.com/labs/optics/prism-dispersion/">
+<meta property="og:image" content="https://adrianradu.com/labs/optics/prism-dispersion/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/6}#f2{aspect-ratio:16/7}#tb td{font-size:13px;padding-left:4px;padding-right:4px;white-space:nowrap}input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#optics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Dispersion of Light in a Prism</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A glass prism bends violet light more than red light, because the <span class="hl hw">refractive index</span> depends on wavelength. By measuring the <span class="hl hc">minimum deviation</span> for each line of a known lamp you obtain the <span class="hl hb">dispersion curve</span> of the glass; with it, the prism becomes a spectroscope that tells you the wavelengths of an unknown source.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="prism-dispersion-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2"></canvas></div>
+</div>
+<aside>
+<div><label for="gl">Prism</label><select id="gl"><option value="bk" selected>crown glass</option><option value="f2">flint glass</option><option value="sf">dense flint</option><option value="x">unknown glass</option></select></div><div><label for="sr">Lamp</label><select id="sr"><option value="hg" selected>mercury</option><option value="he">helium</option><option value="x">unknown lamp</option></select></div><div><label for="pt">Prism table (coarse rotation, °)</label><input id="pt" type="range" min="0" max="360" step="0.1" value="0"></div><div class="row"><button id="pm2">◀ 1°</button><button id="pm1">◀ 0.1°</button><button id="pp1">0.1° ▶</button><button id="pp2">1° ▶</button></div><div><label for="tl">Telescope (coarse rotation, °)</label><input id="tl" type="range" min="0" max="360" step="0.01" value="0"></div><div class="row"><button id="tm2">◀ 10′</button><button id="tm1">◀ 1′</button><button id="tp1">1′ ▶</button><button id="tp2">10′ ▶</button></div><div><label for="vo">Magnifier: move along the verniers (divisions)</label><input id="vo" type="range" min="0" max="30" step="0.5" value="0"></div><div class="row"><div><label for="wh">What you sight</label><select id="wh"><option value="d" selected>the direct beam</option><option value="r">a reflected image</option><option value="l">a spectral line</option></select></div><div><label for="ln">Line</label><select id="ln"></select></div></div><p class="er" id="hi"></p><div class="row"><div><label for="ra">Vernier A</label><input id="ra" type="text" placeholder="123 45"></div><div><label for="rb">Vernier B</label><input id="rb" type="text" placeholder="303 47"></div><button id="rec">Record</button></div><div class="row"><button id="clr">Clear the current prism</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th></th><th>A</th><th>B</th><th>φ</th><th>δ</th><th>n</th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Prism angle from the two reflected images (degrees and minutes, for example 60 05):</p><div class="row"><div><label for="aa">A</label><input id="aa" type="text" placeholder="60 05"></div><button id="cha">Check</button></div><p class="er" id="amv"></p><div><label for="ft">Cauchy's formula</label><select id="ft"><option value="2" selected>n = a + b/λ² (2 terms)</option><option value="3">n = a + b/λ² + c/λ⁴ (3 terms)</option></select></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">For the chosen line of the unknown lamp, calculate the wavelength from the dispersion curve.</p><div class="row"><div><label for="lx">λ (nm)</label><input id="lx" type="number" step="0.1"></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The goniometer-spectrometer has three parts that turn about the same vertical axis: the fixed collimator, with the slit lit by the lamp and a lens that makes the beam parallel; the table carrying the prism; and the telescope, which turns together with a graduated circle. The telescope position is read on the circle with two diametrically opposite verniers, A and B: the main scale has 0.5° divisions, and the 30-division vernier gives the minute of arc.</p><p>The graduated circle is not perfectly centred on the axis (an eccentricity of a few minutes); that is why reading A and reading B minus 180° differ slightly, and their mean is the true position.</p><p>The prisms: crown glass, flint glass, dense flint and an unknown glass, all with an angle of about 60°. The lamps: mercury (lines at 404.7, 435.8, 491.6, 546.1, 577.0 and 579.1 nm), helium (447.1, 471.3, 501.6, 587.6, 667.8 and 706.5 nm) and a lamp with unknown lines.</p><p>What the app simulates: the path of the ray through the prism by the law of refraction, for any orientation of the table, with the refractive index of real glass types (slightly different for each student), the reflections on the two faces, the image in the telescope field and the eccentricity of the graduated circle. Turning the table and the telescope, reading the verniers and all the calculations are yours.</p></details>
+<details><summary>Theory</summary><p>A ray passing through a prism of angle A is deviated by an angle δ that depends on the angle of incidence. As the table turns, δ goes through a minimum; at that point the ray crosses the prism symmetrically, parallel to the base, with refraction angle A/2 at both faces. The law of refraction then gives n = sin((A + δmin)/2) / sin(A/2).</p><p>The minimum has a measuring advantage: around it, δ varies very little with the orientation of the prism, so the table need not be set exactly. The deviation angle, on the other hand, is read to the precision of the vernier.</p><p>The prism angle is measured by reflection: with the apex towards the collimator, the parallel beam is reflected by both faces; the two reflected images make an angle 2A with each other, whatever the exact orientation of the prism.</p><p>The refractive index of glass decreases with wavelength (normal dispersion): violet is deviated more than red. In the visible range the curve n(λ) is approximated by Cauchy’s formula, n = a + b/λ² (+ c/λ⁴). For crown glass two terms are enough; for flint, where the dispersion is much larger, n against 1/λ² is no longer a straight line, and the third term becomes necessary.</p><p>Once the dispersion curve is known, the prism becomes an instrument for measuring wavelengths: the minimum deviation of an unknown line gives n, and the curve gives λ.</p></details>
+<details><summary>Procedure</summary><p>First sight the direct beam (with the light not passing through the prism): turn the telescope until the white image of the slit falls on the cross-hair and read verniers A and B. For each reading, the degrees (and half-degrees) are taken from the main scale at the zero of the vernier, and the minutes are the number of the vernier division that coincides with a scale division (the magnifier moves along the verniers).</p><p>Turn the prism with its apex towards the collimator. Find with the telescope the two reflected images, on either side of the direct beam, and record both; calculate A and check it.</p><p>Turn the table so that light enters through one face and leaves through the other; find the spectrum with the telescope. Follow a line while slowly turning the table: the line moves, stops and starts back. Stop at the turning point, set the cross-hair on the line and read the verniers. Repeat for each line, with the mercury and helium lamps, then for the lines of the unknown lamp.</p><p>Compare the prisms: with flint the spectrum is several times wider than with crown, and wider still with dense flint.</p></details>
+<details><summary>Data analysis</summary><p>For each reading, the telescope position is the mean of A and (B − 180°). The minimum deviation is the difference between the position of the line and that of the direct beam; the app calculates the refractive index from it once you have checked the prism angle.</p><p>The graph shows n against 1/λ² (λ in micrometres) for the calibration lines and the fitted Cauchy curve; the lines of the unknown lamp appear as horizontal lines at the level of their index. Choose two or three terms according to how well the curve follows the points.</p><p>For an unknown line, n = a + b/λ² gives λ = √(b/(n − a)); with three terms you solve a quadratic equation in 1/λ².</p><p>Error in n: an error of 1′ in δmin gives, for a 60° prism, an error of about 2·10⁻⁴ in n; an error of 1′ in A gives a comparable one. For wavelengths, the error is divided by the slope of the dispersion curve, which is several times larger for flint: that is why flint makes a better spectroscope.</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>The indices obtained for the same line with different prisms differ a lot (crown around 1.52, flint around 1.62, dense flint above 1.78), but all of them decrease with wavelength: the dispersion is normal over the whole visible range.</p><p>If for a flint glass the two-term formula leaves systematic deviations (points above the curve at the ends and below it in the middle), this is not a measurement error but the limit of the formula: the ultraviolet absorption of lead glasses lies closer to the visible.</p><p>The wavelengths of the unknown lamp, compared with tables of lines, allow the element in the lamp to be identified; the precision of about 1 nm shows how well a prism works as a spectroscope.</p><p>The mean of the two verniers removes the eccentricity error of the circle: if you use only vernier A, the position may be off by a few minutes, more than the reading error.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: dispersion in a prism", "src_hg": "Hg lamp", "src_he": "He lamp", "src_x": "lamp ?", "col": "collimator", "tel": "telescope", "pr": "prism", "top": "top view", "g_bk": "crown", "g_f2": "flint", "g_sf": "dense flint", "g_x": "unknown", "fld": "telescope field", "va": "vernier A", "vb": "vernier B (opposite)", "vh": "main scale: 0.5°; vernier: 1′ (the coinciding division)", "c_v": "violet", "c_b": "blue", "c_bg": "blue-green", "c_g": "green", "c_y1": "yellow", "c_y2": "yellow", "c_b2": "blue", "c_y": "yellow", "c_r": "red", "c_r2": "deep red", "lx": "line", "x_a": "a", "x_b": "b", "x_c": "c", "x_d": "d", "wd": "direct", "wr": "reflection", "inum": "in µm", "sd": "standard deviation", "curv": "The points curve away from the line: for this glass the two-term formula is not enough; try three terms.", "h_d": "Turn the telescope until the image of the slit, seen directly (white), falls on the vertical cross-hair; read both verniers.", "h_r": "Turn the prism with its apex towards the collimator: each face reflects a white image of the slit. Sight them in turn and record them; the angle between them is 2A.", "h_l": "Find the spectrum with the telescope, then turn the table slowly: the line moves, stops and turns back. At the turning point (minimum deviation) set the cross-hair on the line and read the verniers.", "need": "Enter both readings, in degrees and minutes.", "noal": "The cross-hair is not on the chosen image: adjust the telescope.", "badr": "Wrong reading: look at the vernier again (the coinciding division).", "nomin": "The line is not at minimum deviation: turn the table until the line turns back.", "needr2": "First record the two reflected images of this prism.", "needa": "Enter the angle A.", "okc": "correct calculation ✓", "bada": "A = half the difference between the positions of the two reflected images.", "noa": "The prism angle has not been checked yet: without it n cannot be calculated.", "selx": "Choose the unknown lamp and the line you measured.", "nof": "You need calibration points on the dispersion curve (at least 3, or 4 for three terms).", "nox": "The chosen line of the unknown lamp has no correct minimum deviation yet.", "needl": "Enter the wavelength.", "real": "Actual line:", "dev": "deviation", "bl2": "from n = a + b/λ² it follows that λ = √(b/(n − a)).", "bl3": "solve c·x² + b·x + (a − n) = 0 for x = 1/λ², then λ = 1/√x."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=n>15?(+v).toExponential(3):(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let k=Math.ceil(x0/sx-1e-9), i=0;i<32 && k<=x1/sx+1e-9;k++,i++){const s=k*sx;cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let k=Math.ceil(y0/sy-1e-9), i=0;i<32 && k<=y1/sy+1e-9;k++,i++){const s=k*sy;cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// approximate color of a wavelength (nm)
+function wcol(l,a){let r=0,g=0,b=0;if(l<380){r=0.7;g=0.4;b=1;}else if(l<440){r=(440-l)/60*0.7+0.3;g=0.25;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else{r=1;}
+  const f=l<420?0.7+0.3*(l-380)/40:l>680?Math.max(0.35,0.35+0.65*(750-l)/70):1,c=q=>Math.round(255*Math.max(0,Math.min(1,q*Math.max(0.45,f))));return`rgba(${c(r)},${c(g)},${c(b)},${a==null?1:a})`;}
+// Hartmann fit  λ = λ0 + C/(x − x0)  to calibration points: scan λ0, linear fit of x against 1/(λ − λ0)
+function hartmann(xs,ls){let best=null;for(let l0=60;l0<=360;l0+=1){const u=ls.map(l=>1/(l-l0)),f=linfit(u,xs);let s=0;xs.forEach((x,i)=>{s+=(x-f.a-f.b*u[i])**2;});if(!best||s<best.s)best={s,l0,x0:f.a,C:f.b};}
+  best.rms=Math.sqrt(best.s/xs.length);best.lam=x=>best.l0+best.C/(x-best.x0);return best;}
+
+// Prism spectrometer: glass prism on a turntable, collimator + telescope, two opposite verniers (A, B) on an eccentric circle.
+// Refraction traced with vector Snell's law; n(λ) from Sellmeier formulas of real glass types, slightly shifted for each student.
+const D=Math.PI/180,wrap=a=>((a%360)+540)%360-180,
+  SEL={bk:[[1.03961212,0.231792344,1.01046945],[0.00600069867,0.0200179144,103.560653]],f2:[[1.34533359,0.209073176,0.937357162],[0.00997743871,0.0470450767,111.886764]],
+       sf:[[1.73759695,0.313747346,1.89878101],[0.013188707,0.0623068142,155.23629]]};
+{const w=0.25+0.6*Math.random();SEL.x=[0,1].map(k=>SEL.bk[k].map((q,i)=>q+w*(SEL.f2[k][i]-q)));}
+const AP={},DN={};for(const g in SEL){AP[g]=60+(Math.round(6*gauss())/60);DN[g]=2e-4*gauss();}
+const SRC={hg:[[404.7,'v',0.6],[435.8,'b',0.9],[491.6,'bg',0.25],[546.1,'g',1],[577.0,'y1',0.7],[579.1,'y2',0.7]],he:[[447.1,'b',0.5],[471.3,'b2',0.25],[501.6,'g',0.5],[587.6,'y',1],[667.8,'r',0.6],[706.5,'r2',0.35]],
+  x:[[467.8,'a',0.7],[480.0,'b',0.8],[508.6,'c',0.9],[643.8,'d',1]]};
+const PHI0=100+60*Math.random(),EPS=(1.5+1.5*Math.random())/60,PHE=360*Math.random();
+let tp=PHI0+20+20*Math.random(),pt=360*Math.random(),hk=null,rows=[],AM={};
+const cfg=()=>({g:$('gl').value,s:$('sr').value,wh:$('wh').value,li:+$('ln').value,ft:+$('ft').value});
+function nG(g,l){const[B,C]=SEL[g],x=(l/1000)**2;let s=1;for(let i=0;i<3;i++)s+=B[i]*x/(x-C[i]);return Math.sqrt(s)+DN[g];}
+function refr(d,N,eta){const ci=-(d[0]*N[0]+d[1]*N[1]),k=1-eta*eta*(1-ci*ci);if(k<0)return null;const f=eta*ci-Math.sqrt(k);return[eta*d[0]+f*N[0],eta*d[1]+f*N[1]];}
+// all beams leaving the table: direct (0), reflections on the two faces, refracted lines; beta = direction in degrees (counterclockwise from the direct beam)
+function beams(c,t){const A=AP[c.g],a=[t+90-A/2,t-90+A/2],nv=a.map(q=>[Math.cos(q*D),Math.sin(q*D)]),out=[{k:'d',b:0,a:0.35}],d=[1,0];
+  nv.forEach((q,i)=>{if(q[0]<0)out.push({k:'r',b:wrap(2*a[i]-180),a:0.3,f:i});});
+  for(const[e,x]of[[0,1],[1,0]]){if(nv[e][0]>=0)continue;SRC[c.s].forEach((L,j)=>{const n=nG(c.g,L[0]),u=refr(d,nv[e],1/n);if(!u)return;if(u[0]*nv[x][0]+u[1]*nv[x][1]<=0)return;
+    const w=refr(u,[-nv[x][0],-nv[x][1]],n);if(!w)return;out.push({k:'l',b:Math.atan2(w[1],w[0])/D,a:L[2],lam:L[0],j});});}
+  return out;}
+const dmin=(g,l)=>2*Math.asin(nG(g,l)*Math.sin(AP[g]/2*D))/D-AP[g];
+const rdA=t=>t+EPS*Math.sin((t-PHE)*D),rdB=t=>t+180-EPS*Math.sin((t-PHE)*D),m360=a=>((a%360)+360)%360;
+function scene(B){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),C=[W*0.52,H*0.5],R=Math.min(H*0.25,W*0.17),P=(r,a)=>[C[0]+r*Math.cos(a*D),C[1]-r*Math.sin(a*D)];cx.clearRect(0,0,W,H);
+  cx.fillStyle='#2a0920';cx.beginPath();cx.arc(C[0],C[1],R*1.05,0,TAU);cx.fill();cx.strokeStyle='#7a2e62';cx.lineWidth=2;cx.stroke();cx.lineWidth=1;
+  // collimator and lamp
+  cx.fillStyle='#5b5560';cx.fillRect(C[0]-R*2.15,C[1]-6,R*1.0,12);cx.fillStyle='#ffd166';cx.beginPath();cx.arc(C[0]-R*2.4,C[1],9,0,TAU);cx.fill();lab(cx,T['src_'+c.s],C[0]-R*2.4,C[1]+26);lab(cx,T.col,C[0]-R*1.65,C[1]-14);
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(C[0]-R*1.15,C[1]);cx.lineTo(C[0],C[1]);cx.stroke();
+  for(const q of B){const e=P(R*1.75,q.b);cx.strokeStyle=q.k==='l'?wcol(q.lam,0.85):`rgba(255,255,255,${q.k==='d'?0.22:0.45})`;cx.lineWidth=q.k==='l'?1.4:1;cx.beginPath();cx.moveTo(C[0],C[1]);cx.lineTo(e[0],e[1]);cx.stroke();}
+  // prism: apex towards angle pt
+  const A=AP[c.g],s=R*0.75,ap=P(s*0.6,pt),b1=[ap[0]+s*Math.cos((pt+180-A/2)*D),ap[1]-s*Math.sin((pt+180-A/2)*D)],b2=[ap[0]+s*Math.cos((pt+180+A/2)*D),ap[1]-s*Math.sin((pt+180+A/2)*D)];
+  cx.fillStyle='rgba(158,197,232,.28)';cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(...ap);cx.lineTo(...b1);cx.lineTo(...b2);cx.closePath();cx.fill();cx.stroke();
+  // telescope
+  const ta=tp-PHI0,t0=P(R*1.12,ta),t1=P(R*1.72,ta);cx.strokeStyle='#8f8a94';cx.lineWidth=12;cx.beginPath();cx.moveTo(...t0);cx.lineTo(...t1);cx.stroke();cx.lineWidth=1;const tl=P(R*1.9,ta);lab(cx,T.tel,tl[0],tl[1]+4);
+  lab(cx,`${T.pr}: ${T['g_'+c.g]}`,8,16,'left','#ffd166');lab(cx,T.top,W-8,16,'right');}
+function field(B){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,cxx=W/2,cy=H/2,R2=H*0.46,fov=1.2,X=b=>cxx+(PHI0+b-tp)/fov*R2;cx.clearRect(0,0,W,H);
+  cx.save();cx.beginPath();cx.arc(cxx,cy,R2,0,TAU);cx.clip();cx.fillStyle='#05020a';cx.fillRect(0,0,W,H);
+  for(const q of B){const x=X(q.b);if(x<cxx-R2-10||x>cxx+R2+10)continue;const col=q.k==='l'?wcol(q.lam,Math.min(1,q.a+0.15)):`rgba(255,250,240,${q.a+0.4})`;const g=cx.createLinearGradient(x-5,0,x+5,0);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.5,col);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(x-5,cy-R2*0.6,10,R2*1.2);}
+  cx.strokeStyle='rgba(255,255,255,.7)';cx.beginPath();cx.moveTo(cxx,cy-R2);cx.lineTo(cxx,cy+R2);cx.moveTo(cxx-R2,cy);cx.lineTo(cxx+R2,cy);cx.stroke();cx.restore();
+  cx.strokeStyle='#7a2e62';cx.lineWidth=4;cx.beginPath();cx.arc(cxx,cy,R2,0,TAU);cx.stroke();cx.lineWidth=1;lab(cx,T.fld,8,16,'left');}
+function vstrip(cx,x0,y0,w,h,rd,vo,name){const c=rd+vo*14.5/30,ppd=w/3,X=a=>x0+w/2+(a-c)*ppd,ym=y0+h*0.5;cx.save();cx.beginPath();cx.rect(x0,y0,w,h);cx.clip();
+  cx.fillStyle='#e8dfe6';cx.fillRect(x0,y0,w,h*0.5);cx.fillStyle='#d4c3cf';cx.fillRect(x0,ym,w,h*0.5);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.textAlign='center';cx.font=F12;
+  for(let a=Math.floor((c-1.8)*2)/2;a<=c+1.8;a+=0.5){const xx=X(a),big=Math.abs(a-Math.round(a))<1e-9;cx.beginPath();cx.moveTo(xx,ym);cx.lineTo(xx,ym-(big?h*0.2:h*0.12));cx.stroke();if(big)cx.fillText(m360(Math.round(a))+'°',xx,ym-h*0.27);}
+  for(let j=0;j<=30;j++){const xx=X(rd+j*14.5/30);if(xx<x0-5||xx>x0+w+5)continue;cx.beginPath();cx.moveTo(xx,ym);cx.lineTo(xx,ym+(j%5===0?h*0.2:h*0.12));cx.stroke();if(j%5===0)cx.fillText(j,xx,ym+h*0.36);}
+  cx.restore();cx.strokeStyle='#7a2e62';cx.strokeRect(x0,y0,w,h);lab(cx,name,x0+4,y0-5,'left');}
+function verniers(){const v=CV.c2;if(!v)return;const{x:cx,W,H}=v,vo=+$('vo').value;cx.clearRect(0,0,W,H);
+  vstrip(cx,6,H*0.12,W/2-12,H*0.74,rdA(tp),vo,T.va);vstrip(cx,W/2+6,H*0.12,W/2-12,H*0.74,rdB(tp),vo,T.vb);lab(cx,T.vh,W/2,H*0.98);}
+function loop(){if(hk){if(hk[0]==='t')tp+=hk[1];else pt=m360(pt+hk[1]);$('tl').value=m360(tp).toFixed(2);$('pt').value=pt.toFixed(1);}
+  const B=beams(cfg(),pt);scene(B);field(B);verniers();requestAnimationFrame(loop);}
+function rdg(s){const m=String(s).trim().replace(/,/g,'.').match(/^(\d+(?:\.\d+)?)(?:\s*°?\s*(\d+(?:\.\d+)?)\s*'?)?$/);return m&&(!m[2]||(+m[2]<60&&Number.isInteger(+m[1])))?+m[1]+(m[2]?+m[2]/60:0):NaN;}
+const fmt=a=>{a=m360(a);let d=Math.floor(a),mm=Math.round((a-d)*60);if(mm===60){d=(d+1)%360;mm=0;}return`${d}°${String(mm).padStart(2,'0')}′`;};
+function phi0(){const Q=rows.filter(r=>r.ok&&r.wh==='d');return Q.length?Q[Q.length-1].phi:null;}
+function nrow(r){const p0=phi0(),A=AM[r.g];if(r.wh!=='l'||p0===null||!A)return null;const d=Math.abs(wrap(r.phi-p0));return Math.sin((A+d)/2*D)/Math.sin(A/2*D);}
+function cal(g){return rows.filter(r=>r.ok&&r.wh==='l'&&r.g===g&&r.s!=='x').map(r=>[1e6/(r.lam*r.lam),nrow(r)]).filter(q=>q[1]!==null);}
+function qfit(xs,ys){const n=xs.length;let S=[0,0,0,0,0],Y=[0,0,0];xs.forEach((x,i)=>{let p=1;for(let k=0;k<5;k++){S[k]+=p;if(k<3)Y[k]+=p*ys[i];p*=x;}});
+  const M=[[S[0],S[1],S[2],Y[0]],[S[1],S[2],S[3],Y[1]],[S[2],S[3],S[4],Y[2]]];for(let i=0;i<3;i++){for(let k=i+1;k<3;k++){const f=M[k][i]/M[i][i];for(let j=i;j<4;j++)M[k][j]-=f*M[i][j];}}
+  const c=[0,0,0];for(let i=2;i>=0;i--){let s=M[i][3];for(let j=i+1;j<3;j++)s-=M[i][j]*c[j];c[i]=s/M[i][i];}return{a:c[0],b:c[1],c:c[2]};}
+function cfit(){const c=cfg(),P=cal(c.g);if(P.length<(c.ft===3?4:3))return null;const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);if(new Set(xs).size<c.ft)return null;if(Math.max(...xs)-Math.min(...xs)<0.3)return null;
+  const f=c.ft===3?qfit(xs,ys):(q=>({a:q.a,b:q.b,c:0}))(linfit(xs,ys));f.sd=Math.sqrt(ys.reduce((s,y,i)=>s+(y-f.a-f.b*xs[i]-f.c*xs[i]*xs[i])**2,0)/ys.length);return f;}
+const inv=(f,n)=>{if(!f.c)return 1000*Math.sqrt(f.b/(n-f.a));const r=Math.sqrt(f.b*f.b-4*f.c*(f.a-n)),x1=(-f.b+r)/(2*f.c),x2=(-f.b-r)/(2*f.c),xl=(n-f.a)/f.b,X=Math.abs(x1-xl)<Math.abs(x2-xl)?x1:x2;return 1000/Math.sqrt(X);};
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),P=cal(c.g),cx=v.x,f=cfit();$('fitr').innerHTML='';const ys=P.map(q=>q[1]),U=rows.filter(r=>r.ok&&r.wh==='l'&&r.g===c.g&&r.s==='x').map(nrow).filter(q=>q!==null);
+  const all=ys.concat(U),y0=all.length?Math.min(...all):1.5,y1=all.length?Math.max(...all):1.52,pad=Math.max(0.002,(y1-y0)*0.12);
+  const{X,Y}=axes(v,2,6.5,y0-pad,y1+pad,'1/λ² (µm⁻²)','n');cx.setLineDash([5,4]);cx.strokeStyle='#9ec5e8';U.forEach(n=>{cx.beginPath();cx.moveTo(X(2),Y(n));cx.lineTo(X(6.5),Y(n));cx.stroke();});cx.setLineDash([]);
+  if(f){cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();for(let i=0;i<=60;i++){const x=2+4.5*i/60,y=f.a+f.b*x+f.c*x*x;i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();cx.lineWidth=1;
+    $('fitr').innerHTML=`n = ${dec(f.a,5)} + ${dec(f.b,5)}/λ²`+(c.ft===3?` ${f.c<0?'−':'+'} ${dec(Math.abs(f.c),6)}/λ⁴`:'')+` (λ ${T.inum}), ${T.sd} = ${sig(f.sd,2)}`;if(c.ft===2&&P.length>=5&&f.sd>1.8e-4)$('fitr').innerHTML+='<br>'+T.curv;}
+  dots(cx,X,Y,P.map(q=>q[0]),ys);}
+function lnopts(){const c=cfg(),sel=$('ln'),k=sel.value;sel.innerHTML=SRC[c.s].map((L,j)=>`<option value="${j}">${c.s==='x'?T.lx+' '+T['x_'+L[1]]:T['c_'+L[1]]+' '+dec(L[0],1)+' nm'}</option>`).join('');if(+k<sel.options.length)sel.value=k;}
+function tbl(){const c=cfg();$('tb').innerHTML=rows.filter(r=>r.g===c.g||r.wh==='d').map((r,i)=>{const n=nrow(r),p0=phi0(),d=r.wh==='l'&&p0!==null?Math.abs(wrap(r.phi-p0)):null;
+    return`<tr><td ${okc(r.ok)}>${i+1}${r.ok?'✓':'✗'}</td><td>${r.lbl}</td><td>${r.ra}</td><td>${r.rb}</td><td>${fmt(r.phi)}</td><td>${d===null?'':fmt(d)}</td><td>${n===null?'':dec(n,5)}</td></tr>`;}).join('');gplot();
+  mail(rows.map((r,i)=>`${i+1}: ${r.g}, ${r.wh}, ${r.lbl}, A = ${r.ra}, B = ${r.rb} ${r.ok?'ok':'x'}`).join('\n'));}
+$('rec').onclick=()=>{const c=cfg(),B=beams(c,pt),pa=rdg($('ra').value),pb=rdg($('rb').value);if(!isFinite(pa)||!isFinite(pb)){$('msg').textContent=T.need;return;}
+  let tg=null,lbl='';if(c.wh==='d'){tg=B.find(q=>q.k==='d');lbl=T.wd;}else if(c.wh==='r'){const Q=B.filter(q=>q.k==='r').sort((p,q)=>Math.abs(wrap(PHI0+p.b-tp))-Math.abs(wrap(PHI0+q.b-tp)));tg=Q[0];lbl=T.wr;}
+  else{tg=B.find(q=>q.k==='l'&&q.j===c.li);const L=SRC[c.s][c.li];lbl=c.s==='x'?T.lx+' '+T['x_'+L[1]]:dec(L[0],1);}
+  if(!tg||Math.abs(wrap(PHI0+tg.b-tp))>1.2/60){$('msg').textContent=T.noal;return;}
+  const okr=Math.abs(wrap(pa-rdA(tp)))<=1.2/60&&Math.abs(wrap(pb-rdB(tp)))<=1.2/60,phi=pa+wrap(pb-180-pa)/2;let ok=okr,m=okr?'':T.badr;
+  if(okr&&c.wh==='l'&&Math.abs(tg.b)-dmin(c.g,tg.lam)>1.5/60){ok=false;m=T.nomin;}
+  $('msg').textContent=m;rows.push({g:c.g,s:c.s,wh:c.wh,lam:c.wh==='l'?tg.lam:null,li:c.li,lbl,ra:$('ra').value.trim(),rb:$('rb').value.trim(),phi,ok});tbl();};
+$('clr').onclick=()=>{const c=cfg();rows=rows.filter(r=>r.g!==c.g&&r.wh!=='d');delete AM[c.g];tbl();$('res').innerHTML='';};
+$('cha').onclick=()=>{const c=cfg(),a=rdg($('aa').value),R=rows.filter(r=>r.ok&&r.wh==='r'&&r.g===c.g);let pr=null;
+  for(let i=R.length-1;i>0&&!pr;i--)for(let k=i-1;k>=0;k--)if(Math.abs(wrap(R[i].phi-R[k].phi))>1){pr=[R[i],R[k]];break;}
+  if(!pr){$('res').textContent=T.needr2;return;}if(!isFinite(a)){$('res').textContent=T.needa;return;}const Ac=Math.abs(wrap(pr[0].phi-pr[1].phi))/2;
+  if(near(a,Ac,0.6/60)){AM[c.g]=a;$('res').innerHTML=`<span ${okc(1)}>A: ${T.okc}</span>`;}else $('res').innerHTML=`<span ${okc(0)}>A: ${T.bada}</span>`;tbl();};
+$('chk').onclick=()=>{const c=cfg(),f=cfit(),l=num('lx');if(c.s!=='x'){$('res').textContent=T.selx;return;}if(!f){$('res').textContent=T.nof;return;}
+  const Q=rows.filter(r=>r.ok&&r.wh==='l'&&r.g===c.g&&r.s==='x'&&r.li===c.li&&nrow(r)!==null);if(!Q.length){$('res').textContent=T.nox;return;}if(!isFinite(l)){$('res').textContent=T.needl;return;}
+  const lc=inv(f,nrow(Q[Q.length-1])),ok=near(l,lc,0.8),lt=SRC.x[c.li][0];$('res').innerHTML=ok?`<span ${okc(1)}>λ: ${T.okc}</span> ${T.real} ${dec(lt,1)} nm (${T.dev} ${dec(l-lt,1)} nm).`:`<span ${okc(0)}>λ: ${c.ft===3?T.bl3:T.bl2}</span>`;};
+function info(){lnopts();const c=cfg();$('hi').textContent=T['h_'+c.wh];$('ln').disabled=c.wh!=='l';$('amv').textContent=AM[c.g]?`A = ${fmt(AM[c.g])} ✓`:T.noa;tbl();}
+['gl','sr','wh','ft'].forEach(i=>{$(i).onchange=$(i).oninput=()=>{if(i!=='wh')$('res').innerHTML='';info();};});$('ln').onchange=()=>{$('res').innerHTML='';};
+$('tl').oninput=()=>{tp=+$('tl').value;};$('pt').oninput=()=>{pt=+$('pt').value;};
+for(const[id,w,d]of[['tm2','t',-10/60],['tm1','t',-1/60],['tp1','t',1/60],['tp2','t',10/60],['pm2','p',-1],['pm1','p',-0.1],['pp1','p',0.1],['pp2','p',1]]){const b=$(id);let t0=0,iv=null;
+  b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId);}catch(_){}hk=null;if(w==='t')tp+=d;else pt=m360(pt+d);t0=setTimeout(()=>{hk=[w,d/4];},350);};
+  b.onpointerup=b.onpointercancel=()=>{clearTimeout(t0);hk=null;$('tl').value=m360(tp).toFixed(2);$('pt').value=pt.toFixed(1);};}
+window.redraw=()=>{verniers();gplot();};
+function minT(c,l){let best=null;for(let t=0;t<360;t+=0.05){const q=beams(c,t).find(z=>z.k==='l'&&z.lam===l);if(q&&(!best||Math.abs(q.b)<best[1]))best=[t,Math.abs(q.b),q.b];}return best;}
+window._demo=()=>{$('gl').value='f2';$('sr').value='hg';info();const c=cfg(),m=minT(c,546.1);pt=m[0];tp=PHI0+m[2];$('tl').value=m360(tp).toFixed(2);$('pt').value=pt.toFixed(1);};
+window._t={cfg,beams,nG,AP,DN,PHI0,dmin,rdA,rdB,minT,setT:(a,b)=>{tp=a;pt=b;},tp:()=>tp,pt:()=>pt,rows:()=>rows,AM,cfit,nrow,inv,fmt,SRC};
+$('tl').value=m360(tp).toFixed(2);$('pt').value=pt.toFixed(1);info();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <time id="upd" datetime="2026-12-19">19 December 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://adrianradu2026.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+</script>
+</body></html>

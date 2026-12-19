@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specific Heat of Solids: the Method of Mixtures (Virtual Lab)</title>
+<meta name="description" content="Virtual lab: determine the water equivalent of a calorimeter with hot water or by electrical heating, then the specific heat of aluminium, copper, iron, brass, lead and an unknown sample, correcting heat losses by extrapolating the temperature curve; check the Dulong–Petit law.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/thermodynamics/calorimetry/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/thermodynamics/calorimetry/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/thermodynamics/calorimetry/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/thermodynamics/calorimetry/">
+<link rel="canonical" href="https://adrianradu.com/labs/thermodynamics/calorimetry/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Specific Heat of Solids: the Method of Mixtures (Virtual Lab)">
+<meta property="og:description" content="Virtual lab: determine the water equivalent of a calorimeter with hot water or by electrical heating, then the specific heat of aluminium, copper, iron, brass, lead and an unknown sample, correcting heat losses by extrapolating the temperature curve; check the Dulong–Petit law.">
+<meta property="og:url" content="https://adrianradu.com/labs/thermodynamics/calorimetry/">
+<meta property="og:image" content="https://adrianradu.com/labs/thermodynamics/calorimetry/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/9}#f1{aspect-ratio:16/8}#f1 canvas{touch-action:none;cursor:ew-resize}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../index.html">← Home</a> · <a href="../../virtual-labs/index.html#thermodynamics">← Virtual labs</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Calorimetry: Specific Heat of Solids</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
+<p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>A metal sample heated in boiling water is dropped into the water of a calorimeter. From the <span class="hl hw">temperature rise</span> of the water, corrected for heat exchange with the room, you obtain the <span class="hl hc">specific heat</span> of the metal, and the molar heat capacities of different metals turn out almost equal: the <span class="hl hb">Dulong–Petit law</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="calorimetry-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div class="row"><div><label for="ex">Experiment</label><select id="ex"><option value="a1" selected>A: K with hot water</option><option value="a2">A: K by electrical heating</option><option value="b">B: specific heat of a sample</option></select></div><div><label for="sp">Playback speed</label><select id="sp"><option value="10" selected>× 10</option><option value="30">× 30</option><option value="60">× 60</option></select></div></div><div class="row"><div><label for="mw">Water in the calorimeter</label><select id="mw"><option value="100">100 g</option><option value="150" selected>150 g</option><option value="200">200 g</option><option value="250">250 g</option></select></div><div id="bw"><div><label for="sm">Sample</label><select id="sm"><option value="al">aluminium</option><option value="cu" selected>copper</option><option value="fe">iron</option><option value="br">brass</option><option value="pb">lead</option><option value="un">unknown</option></select></div></div><div id="hw"><div><label for="m2">Hot water</label><select id="m2"><option value="60">60 g</option><option value="80" selected>80 g</option><option value="100">100 g</option></select></div></div></div><div class="row"><button id="run"></button><button id="mix"></button><button id="hb"></button></div><div class="row"><button id="new">Empty the calorimeter (new run)</button></div><div class="meter" id="cr"></div><div class="row"><button id="cl">◀ t</button><button id="cr2">t ▶</button></div><p class="er" id="hi"></p><div class="row"><div><label for="t1">T₁ (°C)</label><input id="t1" type="number" step="0.01"></div><div id="w2"><label for="t2" id="l2"></label><input id="t2" type="number" step="0.01"></div><div><label for="tf">T<sub>f</sub> (°C)</label><input id="tf" type="number" step="0.01"></div></div><div class="row"><button id="rec">Record</button><button id="clr">Clear table</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>sample</th><th>m₁ (g)</th><th>m / Q</th><th>T₁</th><th>T₂ / T<sub>b</sub></th><th>T<sub>f</sub></th><th></th></tr></thead><tbody id="tb"></tbody></table></div><p class="er">Calculate the water equivalent K (mean of the A runs) and the specific heat c of the last recorded sample. For the unknown sample, choose the material.</p><div class="row"><div><label for="kk">K (J/K)</label><input id="kk" type="number" step="0.1"></div><div><label for="cc">c (J/(kg·K))</label><input id="cc" type="number" step="1"></div></div><div class="row"><div><label for="id">The unknown sample is</label><select id="id"><option value="">—</option><option value="mg">magnesium</option><option value="ti">titanium</option><option value="ni">nickel</option><option value="zn">zinc</option><option value="sn">tin</option></select></div><button id="chk">Check</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the measurements in the table.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-en.pdf" target="_blank" rel="noopener" style="color:inherit">Lab Worksheet (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{const saved=+localStorage.getItem(K);if(Number.isInteger(saved)&&saved>=1&&saved<=5)v=saved;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Experimental setup</summary><p>The calorimeter is a thin-walled aluminium vessel inside an insulating jacket, with a lid, a stirrer and a digital thermometer of 0.01 °C resolution. Water is weighed on an electronic balance (0.1 g). The metal samples (aluminium, copper, iron, brass, lead and an unknown sample) hang on a thread in a bath of boiling water whose temperature is shown by a second thermometer.</p><p>For the water equivalent of the calorimeter there are two options: a beaker of weighed hot water with its own thermometer, or a heating resistor mounted in the calorimeter, fed from a supply with a voltmeter and an ammeter, with a timer measuring the heating time.</p><p>The temperature of the calorimeter water is recorded against time. A cursor on the graph (dragged with the mouse or moved with the buttons) gives the time and temperature at the chosen point.</p><p>What the app simulates: the heat exchange between sample and water, with a time constant that depends on the material; the heat losses of the calorimeter to the room air, proportional to the temperature difference; the thermometer lag; the cooling of the sample or the hot water during transfer; thermometer noise. The water equivalent of the calorimeter, the room temperature and the masses have random values, and the unknown sample is chosen at random. Readings, extrapolations and calculations are done by the student.</p></details>
+<details><summary>Theory</summary><p>The heat absorbed by a body that does not change phase is Q = m·c·ΔT, where c is the specific heat, in J/(kg·K). The product m·c is the heat capacity of the body. The heat capacity K of the calorimeter (vessel, stirrer, thermometer, resistor) is measured in J/K and is the calorimeter constant K used in this experiment. Its equivalent mass of water is K/c<sub>water</sub>.</p><p>Method of mixtures: in an isolated system, the heat given off by the hot body equals the heat taken up by the water and the calorimeter. For a sample of mass m brought to the bath temperature T<sub>b</sub> and dropped into water of mass m₁ at T₁, with common final temperature T<sub>f</sub>: m·c·(T<sub>b</sub> − T<sub>f</sub>) = (m₁c<sub>water</sub> + K)(T<sub>f</sub> − T₁), hence c = (m₁c<sub>water</sub> + K)(T<sub>f</sub> − T₁)/[m(T<sub>b</sub> − T<sub>f</sub>)].</p><p>The water equivalent is found in the same way, with a mass m₂ of hot water at temperature T₂: K = m₂c<sub>water</sub>(T₂ − T<sub>f</sub>)/(T<sub>f</sub> − T₁) − m₁c<sub>water</sub>. Electrically, the energy U·I·t released in the resistor heats the water and the calorimeter: K = UIt/(T<sub>f</sub> − T₁) − m₁c<sub>water</sub>. The specific heat of water is c<sub>water</sub> = 4.18 kJ/(kg·K).</p><p>The calorimeter is not perfectly insulated: it exchanges heat with the room at a rate proportional to the temperature difference (Newton's law of cooling). That is why the final temperature is not read at the maximum of the curve. The drift line before mixing (initial period) and the one after mixing is over (final period) are extended to the moment of mixing; the temperatures on the two lines at that moment are the T₁ and T<sub>f</sub> we would have had without heat exchange with the surroundings. For electrical heating, which lasts several minutes, the extrapolation is made to the middle of the heating interval.</p><p>The Dulong–Petit law: at room temperature the molar heat capacity of many solids is nearly the same, C<sub>m</sub> = c·M ≈ 3R ≈ 25 J/(mol·K). The reason: each atom vibrates about its equilibrium position in three directions, and each direction holds on average the energy k<sub>B</sub>T (half kinetic, half potential), so the molar internal energy is 3RT. In light, stiff solids (beryllium, diamond) the vibrations are not fully excited at room temperature and the molar heat capacity is smaller; the full explanation is given by the quantum theory of Einstein and Debye.</p></details>
+<details><summary>Procedure</summary><p>Water equivalent: choose the mass of water in the calorimeter and one of the options. Start recording and wait at least one minute to see the initial drift. Note the hot-water temperature and pour it in, or switch on the heater for two to three minutes and switch it off, noting U, I and the duration. Keep recording for at least four more minutes after the temperature has stopped rising quickly.</p><p>With the cursor, read a few points of the initial and final periods and extrapolate them to the moment of mixing or to the middle of the heating. Enter T₁, T₂ (if needed) and T<sub>f</sub> and record. Make two or three runs, with both options if you like, and use the mean of K.</p><p>Specific heat: for each sample, empty the calorimeter, choose the sample and the mass of water (little water for samples of small heat capacity), note the bath temperature, start recording, drop the sample in after one minute and continue for at least four minutes. Extrapolate, enter T₁, T<sub>b</sub> and T<sub>f</sub> and record.</p><p>The playback speed can be increased; the time on the graph stays the real time of the experiment.</p></details>
+<details><summary>Data processing</summary><p>Extrapolation: from two points (t<sub>a</sub>, T<sub>a</sub>) and (t<sub>c</sub>, T<sub>c</sub>) of a drift line, the temperature at time t<sub>m</sub> is T(t<sub>m</sub>) = T<sub>a</sub> + (T<sub>c</sub> − T<sub>a</sub>)(t<sub>m</sub> − t<sub>a</sub>)/(t<sub>c</sub> − t<sub>a</sub>). Choose the final-period points after mixing is over, when the curve has become nearly straight, and as far apart as possible.</p><p>Calculate K from each run and take the mean. For each sample calculate c from the mixing relation. In the check fields enter the mean of K and the specific heat of the last recorded sample.</p><p>Calculate the molar heat capacity c·M, with the molar masses Al 26.98; Cu 63.55; Fe 55.85; brass ≈ 64.5; Pb 207.2 g/mol, and compare it with 3R = 24.9 J/(mol·K).</p></details>
+<details><summary>Interpretation, validation, conclusions</summary><p>Table values, in J/(kg·K): Al 897, Cu 385, Fe 449, brass ≈ 380, Pb 129. Your results should agree within a few per cent. Although the specific heats differ by a factor of almost seven, the molar heat capacities all come out near 25 J/(mol·K): this is the Dulong–Petit law. It shows that, at the same temperature, each atom stores about the same thermal energy regardless of its mass.</p><p>The water equivalent K is the difference of two large quantities (for example 900 J/K and 850 J/K), so an error of 0.1 K in the temperatures changes it by tens of per cent. In the result for c, however, K enters only as a correction of a few per cent to m₁c<sub>water</sub>. Averaging several runs reduces the error.</p><p>The sample cools slightly in the air while it is moved from the bath to the calorimeter, so it enters at a temperature below the T<sub>b</sub> you read, and c comes out slightly low. The hot water also cools while being poured, so K comes out slightly high and c, through K, slightly high: the two systematic errors have opposite signs and partly cancel. Electrical heating has no transfer loss and gives a more reliable K. For samples of small heat capacity (lead) the temperature rise is small and the relative error grows: that is why less water is used.</p><p>Without extrapolation, for mixtures that end above room temperature, a T<sub>f</sub> read at the maximum of the curve would be too low, because some heat has already been lost. Compare the two values for one run.</p><p>For the unknown sample, the specific heat and the molar heat capacity let you identify the material from a list of candidates (Mg 1023, Ti 523, Ni 444, Zn 388, Sn 228 J/(kg·K)).</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: calorimetry", "thc": "calorimeter thermometer", "clk": "time", "bal": "weighed beforehand:", "mw": "water in the calorimeter", "ms": "sample", "m2": "hot water", "thb": "bath (boiling water)", "thh": "hot water", "ht": "heating time", "start": "Start recording", "pause": "Stop recording", "drop": "Drop the sample", "pour": "Pour the hot water", "hon": "Switch heater on", "hoff": "Switch heater off", "h_a1": "Record for at least one minute, note the hot-water temperature, then pour it in. Continue for at least 4 minutes. With the cursor (drag on the graph or use the buttons) read points of the initial and final periods and extrapolate them to the moment of pouring.", "h_a2": "Record for at least one minute, then heat for 2–3 minutes. Note U, I and the heating time. Continue for at least 4 minutes and extrapolate the drift lines to the middle of the heating interval.", "h_b": "Note the bath temperature, record for at least one minute, then drop the sample in. Continue for at least 4 minutes and extrapolate the drift lines to the moment the sample went in.", "lose": "To change the parameters, first empty the calorimeter (new run).", "pre": "First record for at least one minute (the initial period).", "done": "For a new run, empty the calorimeter.", "short": "The heating was very short: the temperature rise will be small.", "nomix": "You have not mixed (or heated) yet.", "wait": "Record for at least 4 minutes after the mixing is over, to have the final period.", "need": "Fill in the read and extrapolated temperatures.", "bad1": "T₁ does not match the initial-period line at the moment of mixing (or at the middle of heating).", "bad2": "The hot-water or bath temperature is not the one shown on its thermometer.", "badf_lo": "T_f is too low: you probably read the curve after it had started to fall, without extrapolating the final line back.", "badf_hi": "T_f is too high: extrapolate the final-period line (after mixing is over) back to the moment of mixing.", "hw": "hot water", "el": "electrical heating", "okcalc": "correct calculation ✓", "mean": "mean of", "badK": "does not follow from the measurements: K = m₂c(T₂ − T_f)/(T_f − T₁) − m₁c or K = UIt/(T_f − T₁) − m₁c, with c = 4180 J/(kg·K); enter the mean of your runs.", "badc": "does not follow from the measurements: c = (m₁c_water + K)(T_f − T₁)/[m(T_b − T_f)]", "noA": "You have no correct A run.", "noB": "You have no correctly recorded sample.", "needK": "Enter K first.", "tab": "table value", "dev": "deviation", "idn": "Compare with the specific heats of the candidates and choose the material.", "noU": "The last recorded sample is not the unknown one.", "okid": "correct identification ✓", "badid": "no: compare c (and c·M) with the candidates.", "needr": "Enter at least one result."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx,j=0;j<100&&s<=x1+sx*1e-6;s+=sx,j++){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy,j=0;j<100&&s<=y1+sy*1e-6;s+=sy,j++){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>{const s=$(id).value.trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN;},rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+const CW=4180,TR=21.5+2*Math.random(),KC=40+15*Math.random(),HL=0.28+0.1*Math.random(),R3=24.94;
+// c (J/(kg K)), M (g/mol), mixing time constant (s), nominal mass (g)
+const MAT={al:[897,26.98,12,80],cu:[385,63.55,10,200],fe:[449,55.85,20,180],br:[380,64.5,14,200],pb:[129,207.2,18,400],
+  mg:[1023,24.31,12,60],ti:[523,47.87,30,120],sn:[228,118.71,16,300]},UNK=['mg','ti','sn'][Math.floor(3*Math.random())],MS={};
+for(const k in MAT)MS[k]=MAT[k][3]*(1+0.02*(Math.random()-0.5));
+const ex=()=>$('ex').value,smp=()=>$('sm').value,mat=k=>MAT[k==='un'?UNK:k];
+let S0=null,rows=[],cur=0,acc=0,last=performance.now();
+function newRun(){const e=ex(),m1=+$('mw').value*(1+0.006*gauss()),T1=TR-(1.2+2*Math.random());
+  S0={e,m1,t:0,Tw:T1,Th:T1,run:false,mixed:false,tm:NaN,heat:false,th0:NaN,th1:NaN,d:[],dn:[]};
+  if(e==='b'){const k=smp(),p=mat(k);Object.assign(S0,{k,ms:MS[k==='un'?UNK:k],cs:p[0],tau:p[2]*(0.9+0.2*Math.random()),T2:99.1+0.7*Math.random(),loss:0.3+0.4*Math.random()});}
+  if(e==='a1')Object.assign(S0,{ms:+$('m2').value*(1+0.01*gauss()),cs:CW,tau:4,T2:48+20*Math.random(),loss:0.2+0.3*Math.random()});
+  if(e==='a2'){const U=12*(0.985+0.03*Math.random());Object.assign(S0,{U,I:U/(4.2+0.6*Math.random())});}
+  cur=0;info();}
+function adv(dt){const s=S0,Cw=s.m1/1000*CW+KC;let q=-HL*(s.Tw-TR);
+  if(s.mixed&&s.e!=='a2'){const Cs=s.ms/1000*s.cs,f=Cs/s.tau*(s.Ts-s.Tw);s.Ts-=f/Cs*dt;q+=f;}
+  if(s.heat)q+=s.U*s.I;s.Tw+=q/Cw*dt;s.Th+=(s.Tw-s.Th)/3*dt;s.t+=dt;
+  if(Math.abs(s.t-Math.round(s.t))<dt/2){s.d.push([Math.round(s.t),s.Th]);s.dn.push([Math.round(s.t),Math.round((s.Th+0.004*gauss())*100)/100]);}}
+const disp=()=>S0.dn.length?S0.dn[S0.dn.length-1][1]:Math.round(S0.Th*100)/100,tx=()=>S0.e==='a2'?(S0.th0+S0.th1)/2:S0.tm,tend=()=>S0.e==='a2'?S0.th1:S0.tm;
+function wfit(a,b){const P=S0.d.filter(p=>p[0]>=a&&p[0]<=b);return P.length<5?null:linfit(P.map(p=>p[0]),P.map(p=>p[1]));}
+function truth(){const s=S0;if(!(isFinite(tend())))return null;const t1=tend()+(s.e==='b'?Math.max(60,6*s.tau):60);if(s.t<t1+180)return null;
+  const pre=wfit(0,(s.e==='a2'?s.th0:s.tm)-1),post=wfit(t1,t1+600),x=tx();return pre&&post?{T1:pre.a+pre.b*x,Tf:post.a+post.b*x}:null;}
+function dig(cx,x,y,w,h,txt,lb){cx.fillStyle='#14060f';cx.strokeStyle='#7a2e62';cx.lineWidth=1;cx.fillRect(x,y,w,h);cx.strokeRect(x,y,w,h);
+  cx.fillStyle='#7dffb0';cx.font=`600 ${Math.round(h*0.6)}px "Hanken Grotesk",sans-serif`;cx.textAlign='right';cx.fillText(txt,x+w-6,y+h*0.74);if(lb)lab(cx,lb,x+w/2,y-5);}
+function scene(){const v=CV.c0;if(!v||!S0)return;const{x:cx,W,H}=v,s=S0;cx.clearRect(0,0,W,H);
+  // calorimeter
+  const x0=W*0.06,x1=W*0.36,y0=H*0.38,y1=H*0.93;cx.fillStyle='#5a3a4e';cx.fillRect(x0,y0,x1-x0,y1-y0);cx.fillStyle='#2a0920';cx.fillRect(x0+12,y0+10,x1-x0-24,y1-y0-20);
+  const ix0=x0+20,ix1=x1-20,iy1=y1-18,vol=s.m1+(s.e==='a1'&&s.mixed?s.ms:0),wl=iy1-(iy1-y0-30)*Math.min(1,vol/420);
+  cx.fillStyle='#b9b9c6';cx.fillRect(ix0-3,y0+14,3,iy1-y0-14);cx.fillRect(ix1,y0+14,3,iy1-y0-14);cx.fillRect(ix0-3,iy1,ix1-ix0+6,3);
+  const hot=Math.max(0,Math.min(1,(disp()-15)/30));cx.fillStyle=`rgba(${80+120*hot},${140-40*hot},${220-120*hot},.55)`;cx.fillRect(ix0,wl,ix1-ix0,iy1-wl);
+  cx.fillStyle='#7a2e62';cx.fillRect(x0-6,y0-8,x1-x0+12,10);
+  cx.strokeStyle='#d8c8d2';cx.lineWidth=2;const sx=ix0+(ix1-ix0)*0.28;cx.beginPath();cx.moveTo(sx,y0-40);cx.lineTo(sx,iy1-14);cx.stroke();cx.beginPath();cx.moveTo(sx-14,iy1-14);cx.lineTo(sx+14,iy1-14);cx.stroke();
+  const px=ix0+(ix1-ix0)*0.72;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(px,H*0.2);cx.lineTo(px,iy1-30);cx.stroke();cx.lineWidth=1;
+  if(s.e==='b'&&s.mixed){cx.fillStyle=MCOL[s.k];cx.fillRect(ix0+(ix1-ix0)*0.42,iy1-48,(ix1-ix0)*0.18,40);}
+  if(s.e==='a2'){cx.strokeStyle=s.heat?'#ff6b3d':'#a87b8f';cx.lineWidth=3;cx.beginPath();for(let i=0;i<7;i++){const yy=iy1-20-i*6;cx.moveTo(ix0+(ix1-ix0)*0.4,yy);cx.lineTo(ix0+(ix1-ix0)*0.6,yy-3);}cx.stroke();cx.lineWidth=1;}
+  dig(cx,px-W*0.08,H*0.08,W*0.16,H*0.11,dec(disp(),2)+' °C',T.thc);
+  const mm=Math.floor(s.t/60),ss=Math.floor(s.t%60);dig(cx,W*0.40,H*0.08,W*0.14,H*0.11,`${mm}:${String(ss).padStart(2,'0')}`,T.clk);
+  // balance readings (weighed before the run)
+  cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(T.bal,W*0.40,H*0.27);dig(cx,W*0.40,H*0.36,W*0.14,H*0.09,dec(s.m1,1)+' g',T.mw);
+  if(s.e!=='a2')dig(cx,W*0.40,H*0.55,W*0.14,H*0.09,dec(s.ms,1)+' g',s.e==='b'?T.ms:T.m2);
+  // right side
+  const rx=W*0.60;if(s.e==='b'){if(!s.mixed){cx.strokeStyle='#d8c8d2';cx.beginPath();cx.moveTo(W*0.78,H*0.3);cx.lineTo(W*0.78,H*0.6);cx.stroke();cx.fillStyle=MCOL[s.k];cx.fillRect(W*0.755,H*0.6,W*0.05,H*0.16);}
+    cx.strokeStyle='#b9b9c6';cx.lineWidth=2;cx.strokeRect(W*0.68,H*0.5,W*0.2,H*0.33);cx.lineWidth=1;cx.fillStyle='rgba(220,120,90,.45)';cx.fillRect(W*0.682,H*0.55,W*0.196,H*0.278);
+    for(let i=0;i<9;i++){cx.strokeStyle='rgba(255,255,255,.5)';cx.beginPath();cx.arc(W*(0.69+0.18*((i*0.37+performance.now()/3000)%1)),H*(0.8-0.22*((i*0.61+performance.now()/900)%1)),3,0,TAU);cx.stroke();}
+    cx.fillStyle='#7a2e62';cx.fillRect(W*0.66,H*0.84,W*0.24,H*0.06);dig(cx,W*0.71,H*0.2,W*0.16,H*0.11,dec(s.T2,2)+' °C',T.thb);}
+  if(s.e==='a1'){cx.strokeStyle='#b9b9c6';cx.lineWidth=2;cx.strokeRect(W*0.68,H*0.5,W*0.17,H*0.38);cx.lineWidth=1;if(!s.mixed){cx.fillStyle='rgba(220,120,90,.5)';cx.fillRect(W*0.682,H*0.62,W*0.166,H*0.258);}
+    dig(cx,W*0.685,H*0.2,W*0.16,H*0.11,s.mixed?'—':dec(s.T2,2)+' °C',T.thh);}
+  if(s.e==='a2'){cx.fillStyle='#4a1c3c';cx.fillRect(rx,H*0.36,W*0.34,H*0.5);dig(cx,rx+W*0.02,H*0.46,W*0.14,H*0.1,dec(s.U,2)+' V','U');dig(cx,rx+W*0.18,H*0.46,W*0.14,H*0.1,(s.heat?dec(s.I,3):dec(0,3))+' A','I');
+    const th=s.heat?s.t-s.th0:isFinite(s.th1)?s.th1-s.th0:0;dig(cx,rx+W*0.09,H*0.67,W*0.16,H*0.1,dec(th,1)+' s',T.ht);
+    cx.strokeStyle='#ff4fb0';cx.beginPath();cx.moveTo(rx,H*0.6);cx.lineTo(x1+10,H*0.6);cx.lineTo(x1+10,y0-30);cx.lineTo(ix0+(ix1-ix0)*0.5,y0-30);cx.lineTo(ix0+(ix1-ix0)*0.5,iy1-40);cx.stroke();}}
+const MCOL={al:'#c9ccd6',cu:'#d9875a',fe:'#8b8f99',br:'#d6b55a',pb:'#6e7380',un:'#a9c4b8'};
+let AX=null;
+function plot(){const v=CV.c1;if(!v||!S0)return;const s=S0,D=s.dn,cx=v.x,t1=Math.max(300,s.t+30);
+  let lo=Infinity,hi=-Infinity;for(const p of D){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);}if(!D.length){lo=s.Th-1;hi=s.Th+1;}const pad=Math.max(0.2,(hi-lo)*0.08);
+  AX={t0:0,t1};const{X,Y}=axes(v,0,t1,lo-pad,hi+pad,'t (s)','T (°C)');AX.X=X;cx.strokeStyle='#ff8ccf';cx.lineWidth=1.4;cx.beginPath();D.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.stroke();
+  for(const q of [s.tm,s.th0,s.th1])if(isFinite(q)){cx.strokeStyle='rgba(158,197,232,.6)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(q),Y(hi+pad));cx.lineTo(X(q),Y(lo-pad));cx.stroke();cx.setLineDash([]);}
+  if(D.length){const c=Math.min(Math.max(0,Math.round(cur)),D[D.length-1][0]),p=D.find(q=>q[0]===c)||D[D.length-1];cx.strokeStyle='#ffd166';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(X(p[0]),Y(hi+pad));cx.lineTo(X(p[0]),Y(lo-pad));cx.stroke();
+    $('cr').textContent=`t = ${p[0]} s · T = ${dec(p[1],2)} °C`;}else $('cr').textContent='t = — · T = —';}
+const cpos=e=>{const r=$('c1').getBoundingClientRect(),W=r.width;return AX?AX.t0+(e.clientX-r.left-52)/(W-66)*(AX.t1-AX.t0):0;};let drag=0;
+$('c1').onpointerdown=e=>{drag=1;$('c1').setPointerCapture(e.pointerId);cur=cpos(e);plot();};$('c1').onpointermove=e=>{if(drag){cur=cpos(e);plot();}};$('c1').onpointerup=()=>{drag=0;};
+holdBtns([['cl',-1],['cr2',1]]);
+function info(){const e=ex();$('bw').style.display=e==='b'?'':'none';$('hw').style.display=e==='a1'?'':'none';$('mix').style.display=e==='a2'?'none':'';$('hb').style.display=e==='a2'?'':'none';
+  $('mix').textContent=e==='b'?T.drop:T.pour;$('l2').innerHTML=e==='b'?'T<sub>b</sub> (°C)':'T₂ (°C)';$('w2').style.display=e==='a2'?'none':'';$('run').textContent=S0&&S0.run?T.pause:T.start;$('hb').textContent=S0&&S0.heat?T.hoff:T.hon;
+  $('hi').textContent=T['h_'+e];table();scene();plot();}
+let SEL={};['ex','mw','sm','m2'].forEach(i=>{SEL[i]=$(i).value;$(i).onchange=()=>{if(S0&&S0.d.length>1){$(i).value=SEL[i];$('msg').textContent=T.lose;return;}SEL[i]=$(i).value;$('msg').textContent='';newRun();};});
+$('new').addEventListener('click',()=>{for(const i in SEL)SEL[i]=$(i).value;});
+$('run').onclick=()=>{S0.run=!S0.run;info();};$('new').onclick=()=>newRun();
+$('mix').onclick=()=>{const s=S0;if(s.mixed){$('msg').textContent=T.done;return;}if(!s.run||s.t<60){$('msg').textContent=T.pre;return;}$('msg').textContent='';s.Ts=s.T2-s.loss;s.mixed=true;s.tm=s.t;info();};
+$('hb').onclick=()=>{const s=S0;if(!s.run||(!s.heat&&s.t<60)){$('msg').textContent=T.pre;return;}if(isFinite(s.th1)){$('msg').textContent=T.done;return;}$('msg').textContent='';
+  if(!s.heat){s.heat=true;s.th0=s.t;}else{s.heat=false;s.th1=s.t;if(s.th1-s.th0<60)$('msg').textContent=T.short;}info();};
+function table(){const nm=r=>r.e==='b'?$('sm').querySelector(`[value=${r.k}]`).text:r.e==='a1'?T.hw:T.el;
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${nm(r)}</td><td>${dec(r.m1,1)}</td><td>${r.e==='a2'?dec(r.U*r.I*r.th,0)+' J':dec(r.ms,1)}</td><td>${dec(r.T1,2)}</td><td>${r.e==='a2'?'':dec(r.T2,2)}</td><td>${dec(r.Tf,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');
+  mail(rows.map((r,i)=>`${i+1}: ${nm(r)}, m1 = ${dec(r.m1,1)} g, ${r.e==='a2'?`U = ${dec(r.U,2)} V, I = ${dec(r.I,3)} A, t = ${dec(r.th,1)} s`:`m = ${dec(r.ms,1)} g, T2 = ${dec(r.T2,2)} °C`}, T1 = ${dec(r.T1,2)} °C, Tf = ${dec(r.Tf,2)} °C ${r.ok?'✓':'✗'}`).join('\n'));}
+$('rec').onclick=()=>{const s=S0,tr=truth(),a=num('t1'),b=num('t2'),f=num('tf');
+  if(!(s.mixed||isFinite(s.th1))){$('msg').textContent=T.nomix;return;}if(!tr){$('msg').textContent=T.wait;return;}
+  if(!isFinite(a)||!isFinite(f)||(s.e!=='a2'&&!isFinite(b))){$('msg').textContent=T.need;return;}
+  const o1=near(a,tr.T1,0.06),o2=s.e==='a2'||near(b,s.T2,0.03),o3=near(f,tr.Tf,0.12);
+  $('msg').textContent=!o2?T.bad2:!o1?T.bad1:!o3?(f>tr.Tf?T.badf_hi:T.badf_lo):'';
+  rows.push({e:s.e,k:s.k,m1:s.m1,ms:s.ms,T1:a,T2:b,Tf:f,U:s.U,I:s.I,th:s.th1-s.th0,ok:o1&&o2&&o3});table();};
+$('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
+const Kof=r=>r.e==='a1'?r.ms/1000*CW*(r.T2-r.Tf)/(r.Tf-r.T1)-r.m1/1000*CW:r.U*r.I*r.th/(r.Tf-r.T1)-r.m1/1000*CW;
+$('chk').onclick=()=>{const K=num('kk'),c=num('cc'),A=rows.filter(r=>r.ok&&r.e!=='b'),B=rows.filter(r=>r.ok&&r.e==='b'),out=[];
+  if(isFinite(K)){if(!A.length)out.push(T.noA);else{const Ks=A.map(Kof),m=Ks.reduce((p,q)=>p+q)/Ks.length,ok=near(K,m,0.03*Math.abs(m)+1);
+    out.push(`<span ${okc(ok)}>K: ${ok?T.okcalc+(A.length>1?` (${T.mean} ${A.length})`:''):T.badK}</span>`);}}
+  if(isFinite(c)){const r=B[B.length-1];if(!r)out.push(T.noB);else if(!isFinite(K))out.push(T.needK);else{
+    const cs=(r.m1/1000*CW+K)*(r.Tf-r.T1)/(r.ms/1000*(r.T2-r.Tf)),ok=near(c,cs,0.02*cs);let t=`<span ${okc(ok)}>c: ${ok?T.okcalc:T.badc}</span>`;
+    if(ok&&r.k!=='un'){const p=MAT[r.k];t+=`<br>${T.tab}: ${p[0]} J/(kg·K), ${T.dev} ${dec(100*(c/p[0]-1),1)} %; c·M = ${dec(c*p[1]/1000,1)} J/(mol·K), 3R = ${dec(R3,1)} J/(mol·K)`;}
+    if(ok&&r.k==='un')t+=`<br>${T.idn}`;out.push(t);}}
+  const id=$('id').value;if(id){const r=B[B.length-1];if(!r||r.k!=='un')out.push(T.noU);else{const ok=id===UNK;out.push(`<span ${okc(ok)}>${ok?T.okid+` (${MAT[UNK][0]} J/(kg·K), c·M = ${dec(MAT[UNK][0]*MAT[UNK][1]/1000,1)} J/(mol·K))`:T.badid}</span>`);}}
+  $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
+function loop(now){const s=S0,dtr=Math.min(0.1,(now-last)/1000);last=now;if(s.run){acc+=dtr*(+$('sp').value);while(acc>=0.1){adv(0.1);acc-=0.1;}}
+  if(hold)cur=Math.max(0,cur+hold*(+$('sp').value>10?2:1));scene();plot();requestAnimationFrame(loop);}
+window.redraw=()=>{scene();plot();};
+window._demo=()=>{$('ex').value='b';$('sm').value='cu';newRun();const s=S0;for(let i=0;i<900;i++)adv(0.1);s.Ts=s.T2-s.loss;s.mixed=true;s.tm=s.t;for(let i=0;i<3600;i++)adv(0.1);cur=200;scene();plot();};
+window._t={S:()=>S0,truth,adv,KC,MAT,UNK,newRun};newRun();requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
+<script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});</script>
+<script src="../../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

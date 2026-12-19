@@ -1,0 +1,11 @@
+// Quiz questions for superconductivity (English).
+const QUIZ=[
+ {q:"Why does the levitation of a magnet placed after cooling prove more than zero resistance?",o:["it shows field expulsion (the Meissner effect), which a mere perfect conductor would not produce","the magnet is harder to measure","zero resistance cannot be measured"],a:0,e:"A perfect conductor would react only to changes of the field; a superconductor actively expels the flux."},
+ {q:"Why does contact resistance not matter in the four-probe method?",o:["no current flows through the voltage contacts","the contacts are superconducting","the current is alternating"],a:0,e:"The voltmeter has a very high impedance, so there is no voltage drop across its contacts."},
+ {q:"Predict, then check: below T<sub>c</sub>, when you reverse the current, the voltage reading…",o:["stays the same (it is only the parasitic voltage)","changes sign","doubles"],a:0,e:"With R = 0 only the thermoelectric voltage remains, independent of the current."},
+ {q:"Predict, then check: a 1 g magnet field-cooled at 4 mm stays, after cooling, at…",o:["4 mm, pinned by the trapped flux","the maximum levitation height","on the disc"],a:0,e:"The pinned vortices hold it at the height where it was cooled."},
+ {q:"Measure in the app: what is the critical temperature of the YBCO sample at 10 mA (K)? (approximately)",a:91.5,u:"K",abs:2,e:"YBCO has T<sub>c</sub> around 92 K."},
+ {q:"Measure in the app: at what height does the 1 g magnet levitate at 77 K, zero-field cooled (mm)? (approximately)",a:10.1,u:"mm",abs:0.8,e:"The reading on the magnified rule is about 10 mm."},
+ {make(){const U=qr(50,400),I=[50,100,200][qr(0,2)],R=U/I,rho=R*1e-3*4e-6/0.01*1e8;return{q:`Calculate: at I = ${I} mA the half-difference of the voltages is ${U} µV. What is the resistivity (S = 4 mm², l = 10 mm), in µΩ·cm?`,a:rho,u:"µΩ·cm",tol:0.01,e:`R = ${qf(R,4)} mΩ; ρ = R·S/l = ${qf(rho,4)} µΩ·cm.`};}},
+ {make(){const a=qr(100,300)/10,b=-qr(20,90)/10,off=(a+b)/2;return{q:`Calculate: with direct current you read ${qf(a,3)} µV and with reversed current ${qf(b,3)} µV. What is the parasitic voltage (µV)?`,a:off,u:"µV",abs:0.06,e:`U<sub>p</sub> = (U₊ + U₋)/2 = ${qf(off,3)} µV.`};}}
+];

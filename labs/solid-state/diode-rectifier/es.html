@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El diodo semiconductor y la rectificación (laboratorio virtual)</title>
+<meta name="description" content="Laboratorio virtual: diodos de silicio, germanio, Schottky y Zener en un circuito de corriente continua, y después un rectificador de media onda y de onda completa con transformador de 9 V, condensador de filtrado y carga, observado en un osciloscopio con cursores. Trazas la característica I(U) directa e inversa, hallas la tensión de conducción y la tensión Zener y mides el rizado de la tensión rectificada.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/labs/solid-state/diode-rectifier/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/labs/solid-state/diode-rectifier/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/labs/solid-state/diode-rectifier/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/labs/solid-state/diode-rectifier/">
+<link rel="canonical" href="https://adrianradu.com/labs/solid-state/diode-rectifier/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El diodo semiconductor y la rectificación (laboratorio virtual)">
+<meta property="og:description" content="Laboratorio virtual: diodos de silicio, germanio, Schottky y Zener en un circuito de corriente continua, y después un rectificador de media onda y de onda completa con transformador de 9 V, condensador de filtrado y carga, observado en un osciloscopio con cursores. Trazas la característica I(U) directa e inversa, hallas la tensión de conducción y la tensión Zener y mides el rizado de la tensión rectificada.">
+<meta property="og:url" content="https://adrianradu.com/labs/solid-state/diode-rectifier/es.html">
+<meta property="og:image" content="https://adrianradu.com/labs/solid-state/diode-rectifier/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0f2c;--panel:#2a0920;--ink:#ffffff;--dim:#f0cfe1;--line:#7a2e62;--sky:#ff8ccf;--fx:#ff4fb0;--fy:#9ec5e8;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#f7e3ee;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(255,79,176,.32)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--fx);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#a61e6e;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#c2177e}
+.er{font-size:14px;margin:0;color:var(--dim)}.er b{color:var(--ink)}
+.meter{font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+.meter{font-size:19px}#f0{aspect-ratio:16/6}#f1{aspect-ratio:16/9}#f1 canvas{touch-action:none}@media(max-width:600px){#f0{aspect-ratio:4/3.6}#f1{aspect-ratio:4/3.4}}
+
+.fisa{display:flex;gap:8px;margin:16px 0 0}.fisa a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--sky);border-radius:22px;color:var(--sky);text-decoration:none;font-size:16px;font-weight:600}.fisa a:hover{background:rgba(255,140,207,.14)}.fisa .fd{padding:0 14px}.fisa svg{width:18px;height:18px;flex:none}@media(max-width:820px){.fisa .fv{flex:1;justify-content:center;min-height:46px}.fisa .fd{min-height:46px}}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../../es.html">← Inicio</a> · <a href="../../virtual-labs/es.html#solid-state">← Laboratorios virtuales</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El diodo semiconductor y la rectificación</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
+<p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un diodo deja pasar la corriente <span class="hl hw">en un solo sentido</span>: a partir de unas décimas de voltio conduce cada vez mejor, y en inversa casi nada. Colocado tras un transformador, recorta un semiciclo y convierte la corriente alterna en corriente pulsante, que un <span class="hl hc">condensador</span> alisa hasta dejar un pequeño <span class="hl hb">rizado</span>.</p><p class="fisa"><a class="fv" href="fisa-es.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ficha de la aplicación (PDF)</a><a class="fd" href="fisa-es.pdf" download="diode-rectifier-fisa-es.pdf" title="Descargar la ficha" aria-label="Descargar la ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
+</div>
+<aside>
+<div><label for="md">Montaje</label><select id="md"><option value="st" selected>característica estática</option><option value="hw">rectificador de media onda</option><option value="fw">rectificador de onda completa (puente)</option></select></div><h2>Característica estática</h2><div><label for="dd">Diodo</label><select id="dd"><option value="si" selected>silicio (rectificador)</option><option value="ge">germanio (de punta de contacto)</option><option value="sk">Schottky</option><option value="z5">Zener 5,1 V</option><option value="zx">Zener X</option></select></div><div><label for="us" id="lus"></label><input id="us" type="range" min="-12" max="12" step="0.01" value="0"></div><div class="row"><button id="u2m">◀◀</button><button id="u1m">◀ 10 mV</button><button id="u1p">10 mV ▶</button><button id="u2p">▶▶</button></div><h2>Rectificador</h2><div class="row"><div><label for="rd">Diodos del rectificador</label><select id="rd"><option value="si" selected>silicio</option><option value="sk">Schottky</option></select></div><div><label for="cc">Condensador</label><select id="cc"><option value="0">sin</option><option value="100">100 µF</option><option value="470" selected>470 µF</option><option value="1000">1000 µF</option><option value="2200">2200 µF</option></select></div></div><div class="row"><div><label for="rl">Carga</label><select id="rl"><option value="47">47 Ω</option><option value="100">100 Ω</option><option value="220" selected>220 Ω</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option></select></div><div><label for="cp">Acoplamiento CH2</label><select id="cp"><option value="dc" selected>DC</option><option value="ac">AC</option></select></div></div><div class="row"><div><label for="vd">CH2: V/div</label><select id="vd"><option value="0.02">0,02 V</option><option value="0.05">0,05 V</option><option value="0.1">0,1 V</option><option value="0.2">0,2 V</option><option value="0.5">0,5 V</option><option value="1">1 V</option><option value="2">2 V</option><option value="5" selected>5 V</option></select></div><div><label for="td">Base de tiempo</label><select id="td"><option value="2">2 ms</option><option value="5" selected>5 ms</option><option value="10">10 ms</option></select></div></div><p class="er">Característica estática: escribe la tensión y la corriente leídas en los aparatos. Rectificador: arrastra los dos cursores horizontales de la pantalla al máximo y al mínimo de la tensión en la carga, y escribe U<sub>max</sub> y ΔU. Para rizados pequeños, pasa a acoplamiento AC y aumenta la sensibilidad.</p><div class="row"><div><label for="va" id="la">U (V)</label><input id="va" type="number" step="0.001"></div><div><label for="vb" id="lb">I (mA)</label><input id="vb" type="number" step="0.00001"></div></div><div class="row"><button id="rec">Registrar</button><button id="clr">Vaciar la tabla</button></div><p class="er" id="msg"></p><p class="er" id="fitr"></p><div style="max-height:260px;overflow:auto"><table><thead><tr><th>#</th><th>montaje</th><th>U / U<sub>max</sub> (V)</th><th>I / ΔU</th><th></th></tr></thead><tbody id="tb"></tbody></table></div><div class="fig" style="aspect-ratio:4/3"><canvas id="c3"></canvas></div><p class="er">Calcula la tensión directa del diodo elegido a 10 mA, la tensión Zener a 5 mA (para el diodo Zener elegido) y el rizado pico a pico del rectificador elegido.</p><div class="row"><div><label for="uf">U<sub>F</sub> (V)</label><input id="uf" type="number" step="0.001"></div><div><label for="uz">U<sub>Z</sub> (V)</label><input id="uz" type="number" step="0.01"></div><div><label for="du">ΔU (V)</label><input id="du" type="number" step="0.001"></div></div><div class="row"><button id="chk">Comprobar</button></div><p class="er" id="res"></p>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Enviar una opinión</a> (radu.adrian@upb.ro): el mensaje incluye las medidas de la tabla.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb"><a href="fisa-es.pdf" target="_blank" rel="noopener" style="color:inherit">Ficha de la aplicación (PDF)</a></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!'],es:['Valora esta aplicación:','¡Gracias!']}[document.documentElement.lang]||['Rate this app:','Thank you!'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<details><summary>Dispositivo experimental</summary><p>El primer montaje sirve para trazar la característica estática: una fuente de tensión continua ajustable entre −12 y +12 V, una resistencia de 220 Ω que limita la corriente, el diodo estudiado, un amperímetro digital en serie (pasa automáticamente de microamperios a miliamperios) y un voltímetro digital de impedancia muy alta conectado a los bornes del diodo. Los diodos son: un diodo rectificador de silicio, un diodo de germanio de punta de contacto, un diodo Schottky, un diodo Zener de 5,1 V y un diodo Zener X de tensión desconocida.</p><p>El segundo montaje es un rectificador: el secundario de 9 V (valor eficaz, 50 Hz) de un transformador pequeño, un diodo (media onda) o un puente de cuatro diodos (onda completa), un condensador electrolítico de filtrado que se puede retirar y una resistencia de carga. El osciloscopio muestra la tensión del secundario en el canal 1 y la tensión en la carga en el canal 2, con sensibilidad, acoplamiento y base de tiempo ajustables y con dos cursores horizontales cuyos niveles se indican. Con acoplamiento DC, la línea de cero está tres divisiones por debajo del centro de la pantalla; con acoplamiento AC, se elimina la componente continua y la traza queda centrada. Con el puente, el secundario no tiene punto común con la carga, por lo que su tensión se lleva al canal 1 mediante una sonda diferencial.</p><p>Qué simula la aplicación: la característica exponencial de los diodos con resistencia serie y corriente inversa, la ruptura Zener (con codo redondeado a tensiones bajas y abrupto a tensiones altas) y, en el rectificador, la resistencia del devanado del transformador, la caída de tensión en los diodos y la carga y descarga del condensador, calculadas paso a paso. Los parámetros de los diodos, la amplitud de la tensión del secundario y la tensión del diodo Zener X varían de un estudiante a otro.</p></details>
+<details><summary>Teoría</summary><p>En una unión p–n en equilibrio, la corriente de arrastre en el campo eléctrico interno compensa la corriente de difusión. La polarización directa rebaja la barrera y la corriente crece exponencialmente: I = I<sub>s</sub>·[exp(e·U/(n·k<sub>B</sub>T)) − 1], con k<sub>B</sub>T/e ≈ 25,7 mV a temperatura ambiente y el factor de idealidad n entre 1 y 2. La polarización inversa eleva la barrera y solo queda la corriente de saturación I<sub>s</sub>, muy pequeña. En la escala de los miliamperios el diodo parece «abrirse» a cierta tensión: unos 0,6–0,7 V en el silicio, 0,2–0,3 V en el germanio y en los diodos Schottky (contacto metal–semiconductor). La diferencia procede de I<sub>s</sub>, que depende exponencialmente de la anchura de la banda prohibida o de la altura de la barrera.</p><p>Con una tensión inversa suficientemente grande, la corriente aumenta bruscamente. En los diodos Zener, fuertemente dopados, la ruptura es controlada y reversible: por efecto túnel por debajo de unos 5 V, por multiplicación en avalancha por encima. La tensión permanece casi constante en un amplio intervalo de corrientes, lo que convierte al diodo Zener en un estabilizador sencillo.</p><p>Un rectificador de media onda solo deja pasar los semiciclos positivos; el puente invierte también los negativos, al precio de dos caídas de tensión en diodos. Con un condensador en paralelo con la carga, el diodo solo conduce brevemente, alrededor de los picos, mientras recarga el condensador; el resto del período el condensador se descarga por la carga. Si el rizado es pequeño, la descarga es casi lineal y el rizado pico a pico es ΔU ≈ I·Δt/C ≈ U<sub>max</sub>/(p·f·R·C), con p = 1 para media onda y p = 2 para onda completa. La estimación es conservadora: la descarga dura algo menos que un período completo.</p></details>
+<details><summary>Modo de trabajo</summary><p>En el montaje estático, elige el diodo de silicio. Aumenta la tensión de la fuente desde cero y registra pares (U, I) muy juntos donde arranca la corriente, y luego hasta unos 40 mA. Pasa a tensiones negativas y anota la corriente inversa. Repite con el germanio y el Schottky, y después con los diodos Zener, recorriendo con cuidado la zona de ruptura.</p><p>Pasa al rectificador de media onda sin condensador y observa los dos canales: fíjate en que el pico de la tensión rectificada queda por debajo del pico del secundario. Añade sucesivamente los condensadores y mide con los cursores U<sub>max</sub> y ΔU para varias resistencias de carga; para rizados pequeños usa el acoplamiento AC. Repite con el puente y compara. Cambia los diodos de silicio por diodos Schottky y observa U<sub>max</sub>.</p></details>
+<details><summary>Tratamiento de datos</summary><p>En la característica directa lee la tensión a 10 mA. La tangente a la parte de corrientes grandes (trazada por la aplicación para I ≥ 10 mA) da la resistencia dinámica r<sub>d</sub> = ΔU/ΔI y una «tensión de conducción» por su corte con el eje. En la característica inversa de los diodos Zener lee la tensión a 5 mA y estima la resistencia dinámica en ruptura.</p><p>Para cada rectificador con filtro, compara el ΔU medido con la estimación U<sub>max</sub>/(p·f·R·C): los puntos aparecen en la gráfica de la derecha, junto a la recta de pendiente 1. Calcula el rizado relativo de pico a pico ΔU/U<sub>med</sub>, con U<sub>med</sub> ≈ U<sub>max</sub> − ΔU/2. A partir de la diferencia entre la amplitud del secundario y U<sub>max</sub> halla la caída en los diodos.</p></details>
+<details><summary>Interpretación, validación, conclusiones</summary><p>Los valores esperados a 10 mA son unos 0,7 V para el silicio, 0,3–0,35 V para el germanio y 0,25 V para el Schottky. El diodo de germanio tiene una corriente inversa del orden de microamperios, visible con el amperímetro; en el silicio queda por debajo de la resolución del aparato. El diodo Zener de 3,3 V tiene el codo redondeado, y los de 6,8 y 9,1 V lo tienen abrupto: el mecanismo de ruptura es distinto.</p><p>Los puntos ΔU quedan algo por debajo de la recta, tanto más cuanto mayor es el rizado, porque la descarga no dura todo el período. El puente reduce el rizado a la mitad con el mismo condensador, pero pierde una caída de diodo más; los diodos Schottky recuperan parte de ella, y por eso se usan en las fuentes de baja tensión. Muchas fuentes alimentadas por la red utilizan un puente rectificador seguido de un filtro.</p></details>
+</div>
+</main>
+<script>
+{
+const T={"dec": ",", "go": "Iniciar", "stop": "Detener", "reset": "Restablecer", "com": "Comentarios", "subj": "Opinión: diodo semiconductor y rectificación", "vm": "Tensión en el diodo", "am": "Corriente", "us": "Tensión de la fuente", "d_si": "Si", "d_ge": "Ge", "d_sk": "Schottky", "d_z5": "Zener 5,1 V", "d_zx": "Zener X", "m_hw": "media onda", "m_fw": "puente", "r_si": "Si", "r_sk": "Schottky", "nopts": "Registra puntos (U, I) para ver la característica.", "need": "Escribe los dos valores.", "badr": "Los valores escritos no corresponden a los aparatos.", "badw": "Los valores no corresponden al oscilograma: coloca los cursores en el máximo y en el mínimo de la tensión en la carga (CH2).", "need3": "Registra al menos tres puntos con I ≥ 10 mA para la tangente.", "gth": "Línea de puntos: la estimación ΔU = U_max/(p·f·R·C), con p = 1 (media onda, rosa) o p = 2 (puente, azul).", "ok": "resultado correcto ✓", "badf": "Lee la tensión en el diodo con una corriente directa de 10 mA (interpola entre los puntos vecinos).", "badz": "La tensión Zener es la tensión inversa con una corriente de 5 mA.", "noz": "La tensión Zener se comprueba para un diodo Zener.", "nor": "El rizado se comprueba para un rectificador.", "badd": "ΔU = U_max − U_min en la carga; usa el acoplamiento AC y una sensibilidad alta.", "needr": "Escribe al menos un resultado."};
+const $=id=>document.getElementById(id),TAU=2*Math.PI;
+const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
+const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(n-1-e>15)return v.toExponential(n-1).replace('.',T.dec).replace(/-/g,'−');return dec(v,Math.max(0,n-1-e));};
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
+const nd=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+const CV={};
+function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+new ResizeObserver(fit).observe(document.querySelector('.figs'));
+// axes: cx context, m margins, data ranges; returns mapping functions
+function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!(x1>x0))x1=x0+1;if(!(y1>y0))y1=y0+1;
+  const{x:cx,W,H}=v,X=s=>m.l+(s-x0)/(x1-x0)*(W-m.l-m.r),Y=s=>H-m.b-(s-y0)/(y1-y0)*(H-m.t-m.b);
+  cx.clearRect(0,0,W,H);cx.font='12px "Hanken Grotesk",sans-serif';cx.strokeStyle='#7a2e62';cx.fillStyle='#f0cfe1';cx.lineWidth=1;
+  const sx=step(x1-x0),sy=step(y1-y0);cx.textAlign='center';
+  for(let s=Math.ceil(x0/sx-1e-9)*sx;s<=x1+1e-9;s+=sx){cx.beginPath();cx.moveTo(X(s),m.t);cx.lineTo(X(s),H-m.b);cx.stroke();cx.fillText(dec(Math.abs(s)<sx*1e-6?0:s,nd(sx)),X(s),H-m.b+16);}
+  cx.textAlign='right';for(let s=Math.ceil(y0/sy-1e-9)*sy;s<=y1+1e-9;s+=sy){cx.beginPath();cx.moveTo(m.l,Y(s));cx.lineTo(W-m.r,Y(s));cx.stroke();cx.fillText(dec(Math.abs(s)<sy*1e-6?0:s,nd(sy)),m.l-6,Y(s)+4);}
+  cx.fillText(xl,W-m.r-4,H-m.b-6);cx.textAlign='left';cx.fillText(yl,m.l+6,m.t+14);return{X,Y,m};}
+function linfit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);syy+=(y[i]-my)**2;}
+  const b=sxy/sxx,a=my-b*mx,s2=n>2?Math.max(0,syy-b*sxy)/(n-2):NaN;return{a,b,sb:Math.sqrt(s2/sxx),sa:Math.sqrt(s2*(1/n+mx*mx/sxx)),r:sxy/Math.sqrt(sxx*syy)};}
+function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(body+`\n\n${T.com}:\n`);}
+
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
+const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
+let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+// linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
+function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
+  for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
+    if(big){let q=Math.round(a*1000)/1000;if(mod)q=((q%mod)+mod)%mod;cx.fillText(String(q).replace('.',T.dec),xx,y0+h*0.85);}}
+  cx.fillStyle='#ff4fb0';cx.beginPath();cx.moveTo(W/2,y0+2);cx.lineTo(W/2-7,y0-10);cx.lineTo(W/2+7,y0-10);cx.fill();cx.fillRect(W/2-0.75,y0,1.5,h*0.5);if(lab){cx.fillStyle='#f0cfe1';cx.font=F11;cx.textAlign='left';cx.fillText(lab,6,y0-6);}}
+// analog meter: needle over an arc 0..max with nd major divisions (5 minor each); the student reads it
+function gauge(cx,x,y,R,val,max,nd,lab,zc){const a0=rad(zc?-50:-50),a1=rad(50),lo=zc?-max:0,A=v=>a0+(v-lo)/(max-lo)*(a1-a0);cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,R,-Math.PI/2+rad(-62),-Math.PI/2+rad(62));cx.closePath();cx.fill();
+  cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=nd*5*(zc?2:1),skip=Math.max(1,Math.ceil((cx.measureText(String(-max)).width+8)/(R*0.66*rad(100)/(n/5))));for(let k=0;k<=n;k++){const v=lo+(max-lo)*k/n,a=A(v)-Math.PI/2,big=k%5===0,r1=R*0.9,r0=R*(big?0.76:0.83);cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+r1*Math.cos(a),y+r1*Math.sin(a));cx.stroke();
+    if(big&&(k/5-(zc?nd:0))%skip===0){const q=Math.round(v*1000)/1000;cx.fillText(String(q).replace('.',T.dec).replace('-','−'),x+R*0.66*Math.cos(a),y+R*0.66*Math.sin(a)+4);}}
+  const a=A(Math.max(lo-(max-lo)*0.03,Math.min(max+(max-lo)*0.03,val)))-Math.PI/2;cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+R*0.88*Math.cos(a),y+R*0.88*Math.sin(a));cx.stroke();cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();cx.font=F12;cx.fillText(lab,x,y-R*0.3);}
+function dots(cx,X,Y,xs,ys,c){cx.fillStyle=c||'#ff4fb0';xs.forEach((q,i)=>{cx.beginPath();cx.arc(X(q),Y(ys[i]),4,0,TAU);cx.fill();});}
+function fitline(cx,X,Y,f,x0,x1,c){cx.strokeStyle=c||'#ffd166';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(X(x0),Y(f.a+f.b*x0));cx.lineTo(X(x1),Y(f.a+f.b*x1));cx.stroke();}
+function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q;});return{a:0,b:sxy/sxx};}
+const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(tol)&&Math.abs(a-b)<=tol;
+function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
+
+// static diode characteristic (source + 220 Ω) and mains rectifier (9 V transformer, half-wave or bridge, capacitor filter, load)
+const VT=0.02569,RS0=220,v3=()=>1+0.03*gauss(),ZX=[[3.3,0.22],[6.8,0.04],[9.1,0.03]][Math.floor(3*Math.random())];
+const DD={si:{Is:2e-9*Math.exp(0.3*gauss()),n:1.8,rs:0.6,Rp:5e9},ge:{Is:2e-6*Math.exp(0.2*gauss()),n:1.3,rs:6,Rp:2e6},sk:{Is:1e-6*Math.exp(0.2*gauss()),n:1.05,rs:0.4,Rp:5e6},
+  z5:{Is:2e-9,n:1.8,rs:0.8,Rp:5e9,Uz:5.1*(1+0.015*gauss()),Vz:0.06},zx:{Is:2e-9,n:1.8,rs:0.8,Rp:5e9,Uz:ZX[0]*(1+0.02*gauss()),Vz:ZX[1]}};
+const RD={si:{U0:0.62,rd:0.08},sk:{U0:0.22,rd:0.06}},EA=9*Math.SQRT2*v3(),RT=1.5,F0=50;
+const Idi=(D,u)=>D.Is*(Math.exp(Math.min(60,u/(D.n*VT)))-1)+u/D.Rp-(D.Uz?5e-3*Math.exp(Math.min(60,(-u-D.Uz)/D.Vz)):0);
+function sstat(D,Us){let a=-25,b=3;for(let k=0;k<70;k++){const m=(a+b)/2;if(m+Idi(D,m)*(RS0+D.rs)>Us)b=m;else a=m;}const u=(a+b)/2,I=Idi(D,u);return{I,U:u+I*D.rs};}
+function uat(D,I0){let a=-25,b=3;for(let k=0;k<70;k++){const m=(a+b)/2;if(Idi(D,m)>I0)b=m;else a=m;}const u=(a+b)/2;return u+I0*D.rs;}
+let rows=[],wv=null,wkey='',st={I:0,U:0},dU=0,dI=0,cur=[3,1],dragc=-1,last=performance.now(),acc=0;
+const cfg=()=>({md:$('md').value,dd:$('dd').value,us:+$('us').value,rd:$('rd').value,C:+$('cc').value*1e-6,R:+$('rl').value,vd:+$('vd').value,td:+$('td').value,ac:$('cp').value==='ac'});
+function wave(c){const key=[c.md,c.rd,c.C,c.R].join();if(key===wkey)return wv;wkey=key;const d=RD[c.rd],k=c.md==='fw'?2:1,n=1500,P=[],dt=1e-5,per=1/F0;let v=c.C?EA-k*d.U0:0,mx=-1e9,mn=1e9,sum=0,cnt=0;
+  const np=c.C?45:3,tot=np*per,t0=tot-3*per;for(let i=0,t=0;t<tot;i++,t+=dt){const e=EA*Math.sin(TAU*F0*t),es=c.md==='fw'?Math.abs(e):e;
+    if(c.C){const id=Math.max(0,(es-k*d.U0-v)/(RT+k*d.rd));v+=(id-v/c.R)/c.C*dt;}else v=Math.max(0,es-k*d.U0)*c.R/(RT+k*d.rd+c.R);
+    if(t>=t0){if(i%4===0)P.push([t-t0,e,v]);mx=Math.max(mx,v);mn=Math.min(mn,v);sum+=v;cnt++;}}
+  wv={P,mx,mn,mean:sum/cnt};return wv;}
+const ifmt=I=>Math.abs(I)<2e-4?dec(I*1e6,2)+' µA':dec(I*1e3,3)+' mA';
+function dsym(cx,x,y,dir,z){cx.fillStyle='#e8dfe6';cx.beginPath();cx.moveTo(x-8*dir,y-8);cx.lineTo(x-8*dir,y+8);cx.lineTo(x+7*dir,y);cx.closePath();cx.fill();cx.fillRect(x+7*dir-1,y-9,2.5,18);if(z){cx.fillRect(x+7*dir-1,y-9,-5*dir,2);cx.fillRect(x+7*dir+1,y+7,5*dir,2);}}
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),nar=W<520,stm=c.md==='st';cx.clearRect(0,0,W,H);const sw=nar||!stm?W*(nar?1:0.9):W*0.56,sh=nar&&stm?H*0.52:H,x0=stm?sw*0.12:W*0.2,x1=stm?x0+sw*0.74:W*0.8,y0=sh*0.24,y1=sh*0.78,my=(y0+y1)/2;
+  const bx=(x,y,w,h,t)=>{cx.fillStyle='#2a0920';cx.fillRect(x-w/2,y-h/2,w,h);cx.strokeStyle='#ffd166';cx.strokeRect(x-w/2,y-h/2,w,h);lab(cx,t,x,y+4,'center','#fff');};
+  const circ=(x,y,t)=>{cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,12,0,TAU);cx.fill();cx.strokeStyle='#ffd166';cx.stroke();lab(cx,t,x,y+4,'center','#fff');};
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.beginPath();cx.rect(x0,y0,x1-x0,y1-y0);cx.stroke();
+  if(stm){bx(x0,my,50,32,dec(c.us,2)+' V');bx(x0+(x1-x0)*0.3,y0,54,18,'220 Ω');circ(x0+(x1-x0)*0.68,y0,'A');cx.fillStyle='#2a0920';cx.fillRect(x1-12,my-14,24,28);cx.save();cx.translate(x1,my);cx.rotate(Math.PI/2);dsym(cx,0,0,1,c.dd[0]==='z');cx.restore();
+    cx.strokeStyle='#9ec5e8';cx.lineWidth=1;cx.beginPath();cx.moveTo(x1,my-26);cx.lineTo(x1+sw*0.08,my-26);cx.lineTo(x1+sw*0.08,my+26);cx.lineTo(x1,my+26);cx.stroke();circ(x1+sw*0.08,my,'V');lab(cx,T['d_'+c.dd],(x0+x1)/2,y1+18,'center','#f0cfe1');
+    const dx=nar?10:sw+10,dw=nar?W-20:W-sw-20,g=nar?4:H*0.08,dy=nar?sh+6:H*0.14,dh=nar?(H-sh-14-g)/2:(H*0.72-g)/2;
+    const box=(k,l,t)=>{const y=dy+k*(dh+g);cx.fillStyle='#1c0a16';cx.fillRect(dx,y,dw,dh);cx.strokeStyle='#7a2e62';cx.strokeRect(dx,y,dw,dh);lab(cx,l,dx+8,y+15,'left','#f0cfe1');cx.font='600 '+Math.min(24,dh*0.44)+'px monospace';cx.fillStyle='#7dffa0';cx.textAlign='right';cx.fillText(t,dx+dw-10,y+dh-8);};
+    box(0,T.vm,dec(dU,3)+' V');box(1,T.am,ifmt(dI));}
+  else{const w=x1-x0;cx.fillStyle='#3a0f2c';cx.fillRect(x0-14,my-24,28,48);cx.strokeStyle='#ffd166';for(let k=0;k<4;k++){cx.beginPath();cx.arc(x0-6,my-18+k*12,6,-Math.PI/2,Math.PI/2);cx.stroke();cx.beginPath();cx.arc(x0+6,my-18+k*12,6,Math.PI/2,-Math.PI/2);cx.stroke();}lab(cx,'9 V ~',x0-30,my+4,'right','#f0cfe1');
+    if(c.md==='hw'){cx.fillStyle='#2a0920';cx.fillRect(x0+w*0.25-12,y0-12,24,24);dsym(cx,x0+w*0.25,y0,1);}else{bx(x0+w*0.25,y0,62,26,'');dsym(cx,x0+w*0.25-16,y0,1);dsym(cx,x0+w*0.25+14,y0,1);lab(cx,'×4',x0+w*0.25,y0+26,'center','#f0cfe1');}
+    if(c.C){const xc=x0+w*0.6;cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(xc,y0);cx.lineTo(xc,my-4);cx.moveTo(xc,my+4);cx.lineTo(xc,y1);cx.stroke();cx.lineWidth=2.5;cx.beginPath();cx.moveTo(xc-12,my-4);cx.lineTo(xc+12,my-4);cx.moveTo(xc-12,my+4);cx.lineTo(xc+12,my+4);cx.stroke();cx.lineWidth=1.5;lab(cx,Math.round(c.C*1e6)+' µF',xc-16,my+4,'right','#f0cfe1');}
+    bx(x1,my,22,46,'');cx.save();cx.translate(x1+24,my);lab(cx,c.R>=1000?'1 kΩ':c.R+' Ω',0,4,'left','#f0cfe1');cx.restore();lab(cx,'CH1',x0+16,y0-8,'left','#9ec5e8');lab(cx,'CH2',x1-6,y0-8,'right','#7dffa0');lab(cx,T['m_'+c.md]+' · '+T['r_'+c.rd],(x0+x1)/2,y1+18,'center','#f0cfe1');}}
+function scope(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,c=cfg();
+  if(c.md==='st'){const Q=rows.filter(r=>r.ok&&r.k==='st'&&r.dd===c.dd),xs=Q.map(r=>r.a),ys=Q.map(r=>r.b),x0=Math.min(-1,...xs),x1=Math.max(1,...xs),ym=Math.max(1,...ys.map(Math.abs)),{X,Y}=axes(v,Math.floor(x0),Math.ceil(x1),ys.some(q=>q<-0.02*ym)?-ym*1.1:-ym*0.1,ym*1.1,'U (V)','I (mA)');
+    cx.strokeStyle='rgba(255,255,255,.4)';cx.beginPath();cx.moveTo(X(0),12);cx.lineTo(X(0),H-30);cx.moveTo(52,Y(0));cx.lineTo(W-14,Y(0));cx.stroke();dots(cx,X,Y,xs,ys);if(!Q.length)lab(cx,T.nopts,W/2,H*0.3,'center','#f0cfe1');return;}
+  const w=wave(c),m=8,gw=W-2*m,gh=H-2*m-18,X=q=>m+q/10*gw,Y=q=>m+18+(4-q)/8*gh;cx.clearRect(0,0,W,H);cx.fillStyle='#06140c';cx.fillRect(m,m+18,gw,gh);cx.strokeStyle='rgba(125,255,160,.22)';cx.lineWidth=1;
+  for(let k=0;k<=10;k++){cx.beginPath();cx.moveTo(X(k),Y(4));cx.lineTo(X(k),Y(-4));cx.stroke();}for(let k=-4;k<=4;k++){cx.beginPath();cx.moveTo(X(0),Y(k));cx.lineTo(X(10),Y(k));cx.stroke();}
+  cx.save();cx.beginPath();cx.rect(m,m+18,gw,gh);cx.clip();
+  const off=c.ac?w.mean:0,g0=c.ac?0:-3,tw=10*c.td/1000,tr=(ch,col,o)=>{cx.strokeStyle=col;cx.lineWidth=1.4;cx.beginPath();let f=1;for(const p of w.P){if(p[0]>tw)break;const y=Y(Math.max(-4.3,Math.min(4.3,(p[ch]-o)/c.vd+g0)));f?cx.moveTo(X(p[0]/tw*10),y):cx.lineTo(X(p[0]/tw*10),y);f=0;}cx.stroke();};
+  cx.strokeStyle='rgba(125,255,160,.55)';cx.beginPath();cx.moveTo(X(0),Y(g0));cx.lineTo(X(10),Y(g0));cx.stroke();if(!c.ac)tr(1,'rgba(158,197,232,.75)',0);tr(2,'#7dffa0',off);cx.lineWidth=1;cx.setLineDash([5,4]);cx.strokeStyle='#ffd166';for(const q of cur){cx.beginPath();cx.moveTo(X(0),Y(q));cx.lineTo(X(10),Y(q));cx.stroke();}cx.setLineDash([]);cx.restore();
+  cx.font=F12;cx.fillStyle='#7dffa0';cx.textAlign='left';cx.fillText(`${String(c.vd).replace('.',T.dec)} V/div ${c.ac?'AC':'DC'} · ${c.td} ms/div`,m+2,m+12);const cu=q=>(q-g0)*c.vd,nd2=c.vd<0.5?3:2,rt=`U₁ = ${dec(cu(cur[0]),nd2)} V · U₂ = ${dec(cu(cur[1]),nd2)} V · ΔU = ${dec(Math.abs(cur[0]-cur[1])*c.vd,nd2)} V`;cx.textAlign='right';cx.fillStyle='rgba(6,20,12,.8)';cx.fillRect(W-m-cx.measureText(rt).width-10,H-m-20,cx.measureText(rt).width+10,20);cx.fillStyle='#ffd166';cx.fillText(rt,W-m-5,H-m-6);cx.fillStyle='#7dffa0';cx.textAlign='left';cx.fillText('0 V',m+3,Y(g0)-3);v._g={m,gh};}
+const ypos=e=>{const v=CV.c1,b=$('c1').getBoundingClientRect(),g=v._g||{m:8,gh:v.H-34};return Math.max(-4,Math.min(4,4-(e.clientY-b.top-g.m-18)/g.gh*8));};
+$('c1').onpointerdown=e=>{if(cfg().md==='st')return;const q=ypos(e);dragc=Math.abs(q-cur[0])<Math.abs(q-cur[1])?0:1;cur[dragc]=q;try{$('c1').setPointerCapture(e.pointerId);}catch(_){}scope();};
+$('c1').onpointermove=e=>{if(dragc>=0){cur[dragc]=ypos(e);scope();}};$('c1').onpointerup=$('c1').onpointercancel=()=>{dragc=-1;};
+const cdesc=r=>r.k==='st'?T['d_'+r.dd]:`${T['m_'+r.md]} · ${T['r_'+r.rd]} · ${Math.round(r.C*1e6)} µF · ${r.R} Ω`;
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${cdesc(r)}</td><td>${dec(r.a,r.k==='st'?3:2)}</td><td>${r.k==='st'?(Math.abs(r.b)<0.2?dec(r.b*1000,2)+' µA':dec(r.b,3)+' mA'):dec(r.b,3)+' V'}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();scope();
+  mail(rows.map((r,i)=>`${i+1}: ${r.k==='st'?r.dd+' U='+r.a+' V I='+r.b+' mA':r.md+' '+r.rd+' C='+Math.round(r.C*1e6)+' uF R='+r.R+' Umax='+r.a+' V dU='+r.b+' V'} ${r.ok?'ok':'x'}`).join('\n'));}
+function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x;$('fitr').innerHTML='';
+  if(c.md==='st'){const Q=rows.filter(r=>r.ok&&r.k==='st'&&r.dd===c.dd&&r.b>0),xs=Q.map(r=>r.a),ys=Q.map(r=>r.b),x0=xs.length?Math.min(...xs):0,x1=xs.length?Math.max(...xs):1,{X,Y}=axes(v,Math.floor(x0*10)/10,Math.ceil(x1*10+0.01)/10,0,Math.max(1,...ys)*1.1,'U (V)','I (mA)');dots(cx,X,Y,xs,ys);
+    const S=Q.filter(r=>r.b>=10);if(new Set(S.map(r=>r.a)).size>=3&&new Set(S.map(r=>r.b)).size>=2){const q=linfit(S.map(r=>r.a),S.map(r=>r.b));fitline(cx,X,Y,q,-q.a/q.b,x1+0.05);$('fitr').innerHTML=`I ≥ 10 mA: I = ${dec(q.b,1)}·(U − ${dec(-q.a/q.b,3)}) (mA, V)`;}else $('fitr').innerHTML=T.need3;}
+  else{const Q=rows.filter(r=>r.ok&&r.k==='re'&&r.C>0),xs=Q.map(r=>r.a/(r.R*r.C*F0*(r.md==='fw'?2:1))),ys=Q.map(r=>r.b),mxv=Math.max(1,...xs,...ys)*1.1,{X,Y}=axes(v,0,mxv,0,mxv,'U_max/(p·f·R·C) (V)','ΔU (V)');
+    cx.strokeStyle='#ffd166';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(mxv),Y(mxv));cx.stroke();cx.setLineDash([]);dots(cx,X,Y,Q.filter(r=>r.md==='hw').map(r=>r.a/(r.R*r.C*F0)),Q.filter(r=>r.md==='hw').map(r=>r.b),'#ff4fb0');dots(cx,X,Y,Q.filter(r=>r.md==='fw').map(r=>r.a/(r.R*r.C*F0*2)),Q.filter(r=>r.md==='fw').map(r=>r.b),'#9ec5e8');$('fitr').innerHTML=T.gth;}}
+$('rec').onclick=()=>{const c=cfg(),a=num('va'),b=num('vb');if(!isFinite(a)||!isFinite(b)){$('msg').textContent=T.need;return;}let ok,r;
+  if(c.md==='st'){ok=near(a,dU,0.0025)&&near(b,dI*1000,Math.max(3e-5,0.006*Math.abs(dI)*1000));r={k:'st',dd:c.dd,a,b,ok};}
+  else{const w=wave(c);ok=near(a,w.mx,0.02*w.mx+0.03)&&near(b,w.mx-w.mn,0.07*(w.mx-w.mn)+0.004);r={k:'re',md:c.md,rd:c.rd,C:c.C,R:c.R,a,b,ok};}
+  rows.push(r);$('msg').textContent=ok?'':(c.md==='st'?T.badr:T.badw);tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+$('chk').onclick=()=>{const c=cfg(),o=[],uf=num('uf'),uz=num('uz'),du=num('du');
+  if(isFinite(uf)){const t=uat(DD[c.dd],0.01),ok=near(uf,t,0.03*t);o.push(`<span ${okc(ok)}>U_F: ${ok?T.ok:T.badf}</span>`);}
+  if(isFinite(uz)){const D=DD[c.dd];if(!D.Uz)o.push(T.noz);else{const t=-uat(D,-0.005),ok=near(Math.abs(uz),t,0.02*t);o.push(`<span ${okc(ok)}>U_Z: ${ok?T.ok:T.badz}</span>`);}}
+  if(isFinite(du)){if(c.md==='st')o.push(T.nor);else{const w=wave(c),t=w.mx-w.mn,ok=near(du,t,0.07*t+0.004);o.push(`<span ${okc(ok)}>ΔU: ${ok?T.ok:T.badd}</span>`);}}
+  $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
+function info(){const c=cfg(),s=c.md==='st';$('lus').innerHTML=`${T.us}: <b>${dec(c.us,2)} V</b>`;st=sstat(DD[c.dd],c.us);['dd','us','u1m','u1p','u2m','u2p'].forEach(i=>$(i).disabled=!s);['rd','cc','rl','vd','td','cp'].forEach(i=>$(i).disabled=s);
+  $('la').textContent=s?'U (V)':'U_max (V)';$('lb').textContent=s?'I (mA)':'ΔU (V)';setup();scope();gplot();}
+['md','dd','us','rd','cc','rl','vd','td','cp'].forEach(i=>$(i).addEventListener('input',info));
+const bump=d=>{const e=$('us');e.value=Math.max(-12,Math.min(12,+e.value+d)).toFixed(2);info();};
+$('u1m').onclick=()=>bump(-0.01);$('u1p').onclick=()=>bump(0.01);$('u2m').onclick=()=>bump(-0.2);$('u2p').onclick=()=>bump(0.2);
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;acc+=dt;if(acc>0.35){acc=0;dU=st.U+0.0005*gauss();dI=st.I*(1+0.002*gauss())+1e-8*gauss();if(cfg().md==='st')setup();}requestAnimationFrame(loop);}
+window.redraw=()=>{setup();scope();gplot();};
+window._demo=()=>{$('md').value='fw';$('cc').value='470';$('rl').value='100';$('vd').value='2';info();const w=wave(cfg());cur=[w.mx/2-3,w.mn/2-3];for(const md of['hw','fw'])for(const C of[100,470,2200])for(const R of[100,470]){$('md').value=md;$('cc').value=C;$('rl').value=R;const c=cfg(),q=wave(c);rows.push({k:'re',md,rd:c.rd,C:c.C,R,a:q.mx,b:q.mx-q.mn,ok:true});}$('md').value='fw';$('cc').value='470';$('rl').value='100';info();tbl();};
+window._t={DD,RD,EA,sstat,uat,wave,cfg,ZX,rows:()=>rows,get:()=>({dU,dI})};
+info();dU=st.U;dI=st.I;requestAnimationFrame(loop);
+
+fit();
+}
+</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <time id="upd" datetime="2026-12-19">19 de diciembre de 2026</time></div>
+<script src="../../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -11,6 +11,6 @@ const QUIZ=[
   e:"Faster electrons reach the screen sooner, so a shorter period, hence a stronger field, is needed."},
  {make(){const a=QIF(1000,0.150);return{q:`Measure in the app: Y plates (L = 150 mm), U = 1000 V. At what solenoid current does the line first shrink to a point?`,a,u:"A",tol:0.03,e:`B = (2π/L)√(2U/(e/m)) ≈ 4.47 mT and I = B/(μ₀N) ≈ ${qf(a,3)} A (accepted within 3%).`};}},
  {make(){const a=QIF(1000,0.120);return{q:`Measure in the app: X plates (L = 120 mm), U = 1000 V. What is the first focusing current?`,a,u:"A",tol:0.03,e:`The shorter path requires a stronger field: I ≈ ${qf(a,3)} A (accepted within 3%).`};}},
- {make(){const I=qr(30,200)/100,a=4e-7*Math.PI*5000*I*1000;return{q:`Calculate: the solenoid has N = 5000 turns per meter. What is the field at I = ${qf(I)} A?`,a,u:"mT",tol:0.01,e:`B = μ₀NI = ${qf(a,3)} mT.`};}},
+ {make(){const I=qr(30,200)/100,a=4e-7*Math.PI*5000*I*1000;return{q:`Calculate: the solenoid has N = 5000 turns per metre. What is the field at I = ${qf(I)} A?`,a,u:"mT",tol:0.01,e:`B = μ₀NI = ${qf(a,3)} mT.`};}},
  {make(){const U=qr(10,30)*50,L=[120,150][qr(0,1)],B=qr(300,650)/100,a=8*Math.PI**2*U/((B*1e-3)**2*(L/1000)**2)/1e11;return{q:`Calculate: first focus at U = ${U} V, L = ${L} mm and B = ${qf(B)} mT. What value of e/m follows?`,a,u:"× 10¹¹ C/kg",tol:0.01,e:`e/m = 8π²U/(B²L²) = ${qf(a,3)} × 10¹¹ C/kg.`};}}
 ];
