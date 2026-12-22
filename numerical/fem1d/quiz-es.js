@@ -1,0 +1,27 @@
+// Preguntas del cuestionario de la aplicación sobre elementos finitos 1D (español).
+const QUIZ=[
+ {make(){const k=qr(1,6),h=qr(10,50)/100;return{q:`Calcula: la entrada K₁₁ de la matriz de rigidez de un elemento lineal de longitud h = ${qf(h)}, con coeficiente constante k = ${k}.`,a:k/h,u:"",tol:0.01,
+  e:`Kₑ = (k/h)·[1 −1; −1 1], así que K₁₁ = k/h = ${k}/${qf(h)} = ${qf(k/h)}.`};}},
+ {make(){const k=qr(1,6),N=qr(4,20);return{q:`Calcula: en una malla uniforme de ${N} elementos lineales en [0, 1], con k = ${k}, ¿cuánto vale la entrada diagonal de la matriz global K para un nodo interior?`,a:2*k*N,u:"",tol:0.01,
+  e:`h = 1/${N}; el nodo interior recibe k/h de cada uno de sus dos elementos vecinos: 2k/h = 2·${k}·${N} = ${2*k*N}.`};}},
+ {make(){const f=qr(1,9),h=qr(10,50)/100;return{q:`Calcula: para una carga constante f = ${f} y un elemento lineal de longitud h = ${qf(h)}, ¿cuánto vale cada componente del vector Fₑ?`,a:f*h/2,u:"",tol:0.01,
+  e:`Fᵢ = ∫ f φᵢ dx = f·h/2, porque cada función de forma tiene área h/2 en el elemento: ${f}·${qf(h)}/2 = ${qf(f*h/2)}.`};}},
+ {q:"¿Por qué la matriz K ensamblada es singular antes de aplicar las condiciones de contorno?",o:["porque sumar una constante a todos los valores nodales no cambia las ecuaciones","porque tiene demasiados ceros","porque las funciones de forma se solapan"],a:0,
+  e:"Cada fila suma cero: desplazar toda la solución no cuesta energía. Una condición esencial (un valor impuesto) fija esa constante."},
+ {q:"¿Cuántas entradas no nulas tiene como máximo una fila de K con elementos lineales en una dimensión?",o:["3","2","todas"],a:0,
+  e:"La función de forma de un nodo solo se solapa consigo misma y con las de sus dos vecinos, así que la matriz es tridiagonal."},
+ {q:"¿Qué condición de contorno debe imponerse explícitamente en el sistema?",o:["el valor impuesto de u (condición esencial)","k u′ = 0 en un extremo libre (condición natural)","ambas"],a:0,
+  e:"La condición natural está contenida en la formulación débil a través del término de contorno y se cumple solo de forma aproximada; la condición esencial se impone explícitamente, por ejemplo sustituyendo la fila del nodo."},
+ {q:"Predice y luego comprueba: para una solución suave y elementos lineales, ¿qué le pasa al error máximo si reduces a la mitad la longitud de los elementos?",o:["disminuye unas 4 veces","disminuye unas 2 veces","disminuye unas 8 veces"],a:0,
+  e:"El error máximo es proporcional a h² con elementos lineales: h/2 da un error unas 4 veces menor. Con elementos cuadráticos, proporcional a h³, el cociente es unas 8 veces."},
+ {q:"Predice y luego comprueba: −u″ = 1 con u(0) = u(1) = 0 se resuelve con 3 elementos lineales. ¿Qué valores da la solución de elementos finitos en los nodos?",o:["exactamente los valores de la solución exacta","algo menores que los exactos","algo mayores que los exactos"],a:0,
+  e:"En este problema unidimensional, con k constante en los elementos y la carga integrada exactamente, los valores nodales son exactos (Tong, 1969); el error aparece solo entre los nodos."},
+ {q:"La interfaz entre dos materiales (k distinto) cae dentro de un elemento. ¿Qué ocurre?",o:["los valores nodales dejan de ser exactos y la precisión baja","no cambia nada","el método deja de poder aplicarse"],a:0,
+  e:"La derivada de la solución da un salto en la interfaz, que un elemento con funciones suaves no puede representar. Colocar un nodo en la interfaz resuelve el problema."},
+ {q:"¿Cómo es la derivada u′ de la solución calculada con elementos lineales?",o:["constante en cada elemento, con saltos en los nodos","continua y lineal","exacta en los nodos"],a:0,
+  e:"La derivada de una función lineal a trozos es constante a trozos. Por eso las magnitudes derivadas (flujos, tensiones) son menos precisas que la solución."},
+ {q:"¿Hasta qué grado integra exactamente los polinomios la cuadratura de Gauss de 2 puntos?",o:["3","2","1"],a:0,
+  e:"La cuadratura de Gauss con n puntos es exacta para polinomios de grado hasta 2n − 1, es decir 3 para n = 2."},
+ {q:"Una carga muy estrecha cae entre los puntos de Gauss de un elemento grande. ¿Qué da el cálculo?",o:["la carga se ignora prácticamente y la solución es demasiado pequeña","la carga se reparte correctamente entre los nodos","el cálculo se detiene con un error"],a:0,
+  e:"La integral de la carga se aproxima solo a partir de sus valores en los puntos de Gauss. La malla debe ser más fina que los detalles de la carga, al menos localmente."}
+];

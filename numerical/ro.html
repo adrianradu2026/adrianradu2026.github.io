@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metode numerice pentru fizică — Adrian Radu</title>
+<meta name="description" content="Aplicații interactive de metode numerice pentru fizică și inginerie: discretizare, ecuații neliniare, sisteme lineare, interpolare, integrare, ecuații diferențiale, diferențe finite, elementul finit 1D și 2D și metoda Monte Carlo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/">
+<link rel="canonical" href="https://adrianradu.com/numerical/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metode numerice pentru fizică — Adrian Radu">
+<meta property="og:description" content="Aplicații interactive de metode numerice pentru fizică și inginerie: discretizare, ecuații neliniare, sisteme lineare, interpolare, integrare, ecuații diferențiale, diferențe finite, elementul finit 1D și 2D și metoda Monte Carlo.">
+<meta property="og:url" content="https://adrianradu.com/numerical/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/fem1d/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+header{position:sticky;top:0;background:#fff;z-index:10}
+h1{color:#5a2d91}
+.intro2{color:#444;text-align:justify}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+#terms{font:13px sans-serif;padding:1px 9px;border:1px solid #5a2d91;border-radius:12px;background:#fff;color:#5a2d91;cursor:pointer}#terms.on{background:#5a2d91;color:#fff}
+#termsText{font-size:15px;color:#444;margin:6px 0 4px;text-align:justify}
+.trs{position:relative;margin:28px 0 10px;padding-left:46px}
+.trs::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;border-radius:2px;background:linear-gradient(#c9a7ff,#5a2d91)}
+.ch{position:relative;scroll-margin-top:70px;margin:0 0 26px}
+.ch h2{margin:0 0 12px;border:0;padding:0;font:600 20px sans-serif;color:#3b1d63}
+.ch .n{position:absolute;left:-46px;top:-3px;width:33px;height:33px;border-radius:50%;background:#5a2d91;color:#fff;font:700 15px/33px sans-serif;text-align:center;box-shadow:0 0 0 4px #fff}
+.carduri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}
+.card,.plan{border-radius:10px;overflow:hidden;font-size:15px;line-height:1.45}
+.card{border:1px solid #b9a3dc}.card:hover{border-color:#5a2d91;box-shadow:0 2px 10px rgba(90,45,145,.2)}
+.card>a{display:block;aspect-ratio:1/1;overflow:hidden;background:#2a1650}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:76% 50%}
+.card div,.plan div{padding:10px 12px 12px}
+.card .t{display:block;font-weight:bold;margin-bottom:4px;color:#5a2d91}
+.plan{border:1px dashed #c9b5e6;background:#faf7ff;color:#666}
+.plan .t{display:block;font-weight:bold;margin-bottom:4px;color:#7a5aa8}
+.lv{display:block;font:12px sans-serif;color:#7a5aa8;margin-bottom:4px;letter-spacing:.5px}
+.soon{display:inline-block;font:11px sans-serif;color:#fff;background:#b9a3dc;border-radius:9px;padding:0 7px;margin-left:6px;vertical-align:1px;letter-spacing:0}
+#sus{display:none;position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#5a2d91;color:#fff;text-align:center;font:22px/42px sans-serif;text-decoration:none;opacity:.85}#sus:hover{opacity:1}
+@media(max-width:600px){.trs{padding-left:38px}.ch .n{left:-38px;width:28px;height:28px;line-height:28px;font-size:13px}.trs::before{left:12px}}
+</style>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="../ro.html">← Acasă</a>
+    <span class="limba"><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span>
+  </nav>
+</header>
+
+<main>
+
+<div class="tit"><h1>Metode numerice pentru fizică</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p class="intro2">Aplicații interactive care arată cum lucrează metodele numerice folosite în fizică și inginerie, de la cele simple la cele complexe. Scopul nu este precizia, ci principiul de calcul: cu puține noduri și pași vizibili, mecanismul se vede mai bine. Poți regla discretizarea, poți muta nodurile și poți urmări calculul pas cu pas.</p>
+
+<div class="trs">
+<section class="ch" id="errors"><span class="n">0</span><h2>Discretizare și erori</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Derivata numerică și pasul h</span>Eroarea de trunchiere scade cu pasul, cea de rotunjire crește: de ce există un pas optim.</div></div>
+</div></section>
+<section class="ch" id="roots"><span class="n">1</span><h2>Ecuații neliniare</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Rădăcini: înjumătățire, coardă, Newton, secantă, punct fix</span>Intervale, coarde și tangente desenate pas cu pas; punctul de start se trage cu mouse-ul.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Bazinele lui Newton în planul complex</span>Fiecare punct de start colorat după rădăcina la care ajunge: granițe fractale.</div></div>
+</div></section>
+<section class="ch" id="linear"><span class="n">2</span><h2>Sisteme de ecuații lineare</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Eliminarea Gauss și metodele iterative</span>Eliminarea pas cu pas, pivotarea, apoi Jacobi și Gauss–Seidel ca drumuri spre soluție.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Valori și vectori proprii: metoda puterii</span>Un vector care se rotește spre direcția proprie dominantă la fiecare înmulțire cu matricea.</div></div>
+</div></section>
+<section class="ch" id="interp"><span class="n">3</span><h2>Interpolare și aproximare</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Interpolarea Lagrange și fenomenul Runge</span>Polinoame prin puncte pe care le muți; oscilațiile de la margini și nodurile Cebîșev.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Spline-uri și cele mai mici pătrate</span>Curbe netede pe porțiuni și dreapta care trece cel mai bine printre date experimentale.</div></div>
+</div></section>
+<section class="ch" id="integration"><span class="n">4</span><h2>Integrare numerică</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Dreptunghiuri, trapeze și Simpson</span>Ariile desenate efectiv sub curbă și erorile lor, comparate pe scară logaritmică.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Cuadratura Gauss</span>Puncte și ponderi pe care le muți, până când integrala polinoamelor devine exactă.</div></div>
+</div></section>
+<section class="ch" id="ode"><span class="n">5</span><h2>Ecuații diferențiale ordinare</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Euler, Runge–Kutta și Verlet: pendulul neliniar</span>Traiectorii în spațiul fazelor: energia care crește, scade sau se conservă.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Stabilitate și ecuații rigide</span>Regiunea de stabilitate în planul complex și pasul care o părăsește.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Metoda tragerii: probleme la limită</span>Trage soluții din capătul stâng până nimerești condiția din dreapta: stări proprii ale ecuației Schrödinger.</div></div>
+</div></section>
+<section class="ch" id="pde"><span class="n">6</span><h2>Ecuații cu derivate parțiale: diferențe finite</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Ecuația căldurii: scheme explicite și implicite</span>Grila de puncte, pasul de timp și oscilațiile care explodează când stabilitatea este încălcată.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Ecuația undelor și condiția CFL</span>Unde pe o grilă: dispersia numerică și viteza maximă a informației.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Ecuația Laplace prin relaxare</span>Desenezi electrozi pe grilă și vezi potențialul relaxându-se: Jacobi, Gauss–Seidel, SOR.</div></div>
+</div></section>
+<section class="ch" id="fem1d"><span class="n">7</span><h2>Elementul finit 1D</h2>
+<div class="carduri">
+<div class="card"><a href="fem1d/ro.html" aria-label="Deschide aplicația: Funcții de formă și asamblare"><img src="fem1d/og-ro.jpg" alt="" loading="lazy"></a><div><span class="lv">Nivel ●●○</span><a class="t" href="fem1d/ro.html">Funcții de formă și asamblare</a>Rețea de noduri pe care o tragi cu mouse-ul, matricea de rigiditate asamblată element cu element, condiții la limită, elemente liniare și pătratice, erori și convergență.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Formularea slabă și metoda Galerkin</span>Reziduul ecuației și funcțiile test: de ce eroarea devine „ortogonală” pe funcțiile de formă.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Probleme de valori proprii: coarda vibrantă și ecuația Schrödinger</span>Matricea de masă, modurile proprii și nivelele de energie care se apropie de valorile exacte la rafinare.</div></div>
+</div></section>
+<section class="ch" id="fem2d"><span class="n">8</span><h2>Elementul finit 2D</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●●○<span class="soon">în pregătire</span></span><span class="t">Rețele de triunghiuri</span>Pui noduri cu un click, triangularea Delaunay se face pe loc, iar triunghiurile ascuțite se colorează în roșu.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Funcții de formă și asamblare în 2D</span>Piramide peste triunghiuri, matricea rară și tiparul ei de elemente nenule.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Ecuația Poisson pe un domeniu desenat de tine</span>Harta colorată a soluției și rafinarea locală acolo unde gradientul este mare.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Modurile de vibrație ale membranelor</span>Tobe în formă de cerc, pătrat, L sau chitară, și stări cuantice în puncte cuantice 2D.</div></div>
+</div></section>
+<section class="ch" id="mc"><span class="n">9</span><h2>Metoda Monte Carlo</h2>
+<div class="carduri">
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Estimarea lui π și integrarea Monte Carlo</span>Puncte aleatoare, eroarea care scade ca 1/√N și avantajul în multe dimensiuni.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●○○<span class="soon">în pregătire</span></span><span class="t">Mers aleatoriu și difuzie</span>Sute de particule care fac pași la întâmplare și se adună în profilul gaussian.</div></div>
+<div class="plan"><div><span class="lv">Nivel ●●●<span class="soon">în pregătire</span></span><span class="t">Algoritmul Metropolis: modelul Ising</span>O rețea de spini care se ordonează sub temperatura critică, cu domenii colorate.</div></div>
+</div></section>
+</div>
+
+</main>
+
+<a id="sus" href="#" title="↑">↑</a>
+<footer>© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-22T23:30"></span></footer>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>window.addEventListener('scroll',function(){document.getElementById('sus').style.display=window.scrollY>600?'block':'none';});</script>
+</body>
+</html>

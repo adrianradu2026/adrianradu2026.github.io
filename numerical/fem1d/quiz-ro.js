@@ -1,0 +1,27 @@
+// Întrebările quizului pentru aplicația despre elementul finit 1D (română).
+const QUIZ=[
+ {make(){const k=qr(1,6),h=qr(10,50)/100;return{q:`Calculează: elementul K₁₁ al matricei de rigiditate a unui element liniar de lungime h = ${qf(h)}, cu coeficientul k = ${k} constant.`,a:k/h,u:"",tol:0.01,
+  e:`Kₑ = (k/h)·[1 −1; −1 1], deci K₁₁ = k/h = ${k}/${qf(h)} = ${qf(k/h)}.`};}},
+ {make(){const k=qr(1,6),N=qr(4,20);return{q:`Calculează: pe o rețea uniformă de ${N} elemente liniare pe [0, 1], cu k = ${k}, cât este elementul de pe diagonala matricei globale K pentru un nod interior?`,a:2*k*N,u:"",tol:0.01,
+  e:`h = 1/${N}; nodul interior primește k/h de la fiecare dintre cele două elemente vecine: 2k/h = 2·${k}·${N} = ${2*k*N}.`};}},
+ {make(){const f=qr(1,9),h=qr(10,50)/100;return{q:`Calculează: pentru o sarcină constantă f = ${f} și un element liniar de lungime h = ${qf(h)}, cât este fiecare componentă a vectorului Fₑ?`,a:f*h/2,u:"",tol:0.01,
+  e:`Fᵢ = ∫ f φᵢ dx = f·h/2, pentru că fiecare funcție de formă are aria h/2 pe element: ${f}·${qf(h)}/2 = ${qf(f*h/2)}.`};}},
+ {q:"De ce matricea K asamblată este singulară înainte de aplicarea condițiilor la limită?",o:["pentru că adăugarea unei constante la toate valorile nodale nu schimbă ecuațiile","pentru că are prea multe zerouri","pentru că funcțiile de formă se suprapun"],a:0,
+  e:"Suma fiecărui rând este zero: o translație a întregii soluții nu costă energie. O condiție esențială (o valoare impusă) fixează această constantă."},
+ {q:"Câte elemente nenule are cel mult un rând al matricei K pentru elemente liniare într-o dimensiune?",o:["3","2","toate"],a:0,
+  e:"Funcția de formă a unui nod se suprapune numai cu ea însăși și cu cele ale celor doi vecini, deci matricea este tridiagonală."},
+ {q:"Care condiție la limită trebuie impusă explicit în sistem?",o:["valoarea impusă a lui u (condiție esențială)","k u′ = 0 la un capăt liber (condiție naturală)","amândouă"],a:0,
+  e:"Condiția naturală este conținută în formularea slabă prin termenul de la margine și este satisfăcută doar aproximativ; condiția esențială se impune explicit, de exemplu înlocuind rândul nodului."},
+ {q:"Prezice, apoi verifică: pentru o soluție netedă și elemente liniare, ce se întâmplă cu eroarea maximă dacă înjumătățești lungimea elementelor?",o:["scade de aproximativ 4 ori","scade de aproximativ 2 ori","scade de aproximativ 8 ori"],a:0,
+  e:"Eroarea maximă este proporțională cu h² pentru elementele liniare: h/2 dă o eroare de circa 4 ori mai mică. Pentru elementele pătratice, proporțională cu h³, raportul este circa 8."},
+ {q:"Prezice, apoi verifică: −u″ = 1 cu u(0) = u(1) = 0 se rezolvă cu 3 elemente liniare. Ce valori au soluțiile element finit în noduri?",o:["exact valorile soluției exacte","valori puțin mai mici decât cele exacte","valori puțin mai mari decât cele exacte"],a:0,
+  e:"În această problemă unidimensională, cu k constant pe elemente și sarcina integrată exact, valorile nodale sunt exacte (Tong, 1969); eroarea apare doar între noduri."},
+ {q:"Interfața dintre două materiale (k diferit) cade în interiorul unui element. Ce se întâmplă?",o:["valorile din noduri nu mai sunt exacte și precizia scade","nu se schimbă nimic","metoda nu mai poate fi aplicată"],a:0,
+  e:"Derivata soluției are un salt la interfață, pe care un element cu funcții netede nu îl poate reprezenta. Un nod pus pe interfață rezolvă problema."},
+ {q:"Cum arată derivata u′ a soluției calculate cu elemente liniare?",o:["constantă pe fiecare element, cu salturi în noduri","continuă și liniară","exactă în noduri"],a:0,
+  e:"Derivata unei funcții liniare pe porțiuni este constantă pe porțiuni. De aceea mărimile derivate (fluxuri, tensiuni) sunt mai puțin precise decât soluția."},
+ {q:"Până la ce grad integrează exact polinoamele cuadratura Gauss cu 2 puncte?",o:["3","2","1"],a:0,
+  e:"Cuadratura Gauss cu n puncte este exactă pentru polinoame de grad cel mult 2n − 1, deci 3 pentru n = 2."},
+ {q:"O sarcină foarte îngustă cade între punctele Gauss ale unui element mare. Ce dă calculul?",o:["sarcina este practic ignorată și soluția este mult prea mică","sarcina este distribuită corect pe noduri","calculul se oprește cu o eroare"],a:0,
+  e:"Integrala sarcinii este aproximată numai din valorile ei în punctele Gauss. Rețeaua trebuie să fie mai fină decât detaliile sarcinii, cel puțin local."}
+];

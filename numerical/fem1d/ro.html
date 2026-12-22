@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementul finit 1D: funcții de formă și asamblare</title>
+<meta name="description" content="Aplicație interactivă: metoda elementului finit într-o dimensiune, pas cu pas. Funcțiile de formă, matricea de rigiditate a fiecărui element, asamblarea matricei globale, condițiile la limită și soluția, pe o rețea de noduri pe care o poți trage cu mouse-ul; elemente liniare și pătratice, erori și convergență.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/fem1d/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/fem1d/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/fem1d/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/fem1d/">
+<link rel="canonical" href="https://adrianradu.com/numerical/fem1d/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elementul finit 1D: funcții de formă și asamblare">
+<meta property="og:description" content="Aplicație interactivă: metoda elementului finit într-o dimensiune, pas cu pas. Funcțiile de formă, matricea de rigiditate a fiecărui element, asamblarea matricei globale, condițiile la limită și soluția, pe o rețea de noduri pe care o poți trage cu mouse-ul; elemente liniare și pătratice, erori și convergență.">
+<meta property="og:url" content="https://adrianradu.com/numerical/fem1d/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/fem1d/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Elementul finit 1D: funcții de formă și asamblare</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Metoda elementului finit taie domeniul în bucăți mici și caută soluția ca o sumă de <span class="hl hw">funcții de formă</span> simple, câte una pentru fiecare nod. Fiecare element contribuie cu o mică matrice la un sistem mare de ecuații, prin <span class="hl hc">asamblare</span>, iar după <span class="hl hb">condițiile la limită</span> sistemul dă valorile din noduri. Aici poți urmări fiecare operație și poți muta nodurile cu mouse-ul.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Elementul finit 1D — figura 1 din 3: soluția exactă și soluția element finit, funcțiile de formă, rețeaua de elemente cu nodurile care pot fi trase cu mouse-ul și, dedesubt, sarcina f(x) cu punctele Gauss folosite de fiecare element"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Elementul finit 1D — figura 2 din 3: matricea de rigiditate K, vectorul necunoscutelor U și vectorul sarcinilor F, colorate pe măsură ce sunt asamblate"></canvas></div>
+<div class="pc"><h3>Algoritmul</h3><ol id="pc" start="1"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Elementul finit 1D — figura 3 din 3: derivata soluției (fluxul sau forța) calculată și exactă, și eroarea maximă în funcție de numărul de elemente pentru elemente liniare și pătratice"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Nodurile interioare ale rețelei (cercurile albe de pe axa figurii de sus) se pot trage la stânga sau la dreapta cu mouse-ul sau cu degetul.</p>
+<h3>Scenariul 1. Prima asamblare, operație cu operație</h3><ol><li>Setările inițiale: bară încălzită, sarcină constantă, 4 elemente liniare. Apasă de mai multe ori <b>Pas</b> și urmărește algoritmul, matricea și figura de sus.</li><li>Comută „Culorile matricei” pe „după valoare”.</li></ol>
+<p><b>Ce observi:</b> fiecare element are o matrice proprie de 2×2, (k/h)·[1 −1; −1 1], adică [4 −4; −4 4] pentru h = 0,25. Ea se adună în rândurile și coloanele celor două noduri ale elementului. Celulele de pe diagonală ale nodurilor comune primesc contribuții de la două elemente (pătratele colorate în două culori) și ajung la 8. Matricea finală are doar 13 elemente nenule din 25, așezate pe trei diagonale. Înainte de condițiile la limită, suma fiecărui rând este zero: matricea este singulară, pentru că adăugarea aceleiași constante la toate valorile nodale nu schimbă nimic din ecuații.</p>
+<h3>Scenariul 2. Funcțiile de formă</h3><ol><li>Cu „Funcțiile de formă: φᵢ”, privește „căciulile”: fiecare valorează 1 în nodul ei și 0 în toate celelalte noduri.</li><li>Comută pe „Uᵢ φᵢ”. Trage apoi un nod interior la stânga sau la dreapta.</li></ol>
+<p><b>Ce observi:</b> fiecare funcție de formă este nenulă numai pe cele două elemente vecine nodului ei. Înmulțite cu valorile nodale Uᵢ și adunate, ele dau exact linia frântă colorată: soluția element finit. Când muți un nod, se deformează numai cele două căciuli vecine și numai două elemente își schimbă matricea.</p>
+<h3>Scenariul 3. Valori exacte în noduri</h3><ol><li>Setările inițiale, cu „arată eroarea” bifat. Privește în tabel eroarea în noduri și eroarea pe tot domeniul.</li><li>Schimbă numărul de elemente și trage nodurile într-o rețea neuniformă.</li><li>Alege sarcina sinusoidală.</li></ol>
+<p><b>Ce observi:</b> soluția exactă este o parabolă, iar linia frântă greșește între noduri cu până la 6 % din valoarea maximă. În noduri însă eroarea este zero, la nivelul erorilor de rotunjire, oricât de neuniformă ar fi rețeaua. Cu sarcina sinusoidală, eroarea în noduri devine mică, dar nu zero (2,7·10⁻⁴ pentru 4 elemente, față de 7·10⁻² între noduri): ea vine numai din integrarea numerică a sarcinii cu două puncte Gauss. Explicația este în nota „De ce sunt exacte valorile din noduri”.</p>
+<h3>Scenariul 4. Două materiale</h3><ol><li>Sarcina constantă, „Coeficientul k(x): două materiale” (k = 1 la stânga, 0,2 la dreapta), 4 elemente, apoi 3 elemente.</li><li>Cu 3 elemente, trage al doilea nod exact pe interfața de la x = 0,5.</li></ol>
+<p><b>Ce observi:</b> derivata soluției exacte are un salt la interfață, pentru că fluxul k u′ trebuie să fie continuu. Cu 4 elemente există un nod pe interfață, iar valorile nodale sunt din nou exacte. Cu 3 elemente, interfața cade în interiorul unui element: eroarea în noduri crește la 1,2·10⁻² și ajunge la 7,6·10⁻² pe domeniu. Când muți un nod pe interfață, precizia revine. În graficul convergenței, elementele pătratice dau soluția exactă pentru orice număr par de elemente și greșesc pentru numerele impare. De aceea, în programele reale, rețeaua se construiește astfel încât să urmărească interfețele dintre materiale.</p>
+<h3>Scenariul 5. O sarcină concentrată</h3><ol><li>„Problema fizică: coardă încărcată”: sarcina este concentrată lângă x = 0,7. Pune 2 elemente, apoi 3, 4, 5, 6.</li><li>Pune 4 elemente și trage nodurile din jur spre x = 0,7.</li></ol>
+<p><b>Ce observi:</b> cu 2 elemente, punctele Gauss (punctele albe de pe curba sarcinii) cad departe de sarcină, care este practic ignorată: eroarea depășește 70 % chiar și în noduri. Eroarea nu scade regulat cu numărul de elemente: 3 elemente sunt mai bune decât 4 sau 5, după cum punctele Gauss nimeresc sau nu sarcina. Rafinarea locală, cu noduri strânse în jurul sarcinii, este mult mai eficientă decât rafinarea uniformă.</p>
+<h3>Scenariul 6. Elemente pătratice</h3><ol><li>Sarcina sinusoidală, 8 elemente liniare. Notează eroarea maximă.</li><li>Comută pe 4 elemente pătratice: tot 9 noduri și tot 7 necunoscute.</li><li>Revino la sarcina constantă, cu elemente pătratice.</li></ol>
+<p><b>Ce observi:</b> cu același număr de necunoscute, elementele pătratice dau o eroare de circa 5 ori mai mică (3,6·10⁻³ față de 1,9·10⁻²). Fiecare element are acum un nod la mijloc și o matrice de 3×3, iar matricea globală are o bandă mai lată. Pentru sarcina constantă, soluția exactă este o parabolă, iar elementele pătratice o reproduc exact.</p>
+<h3>Scenariul 7. Derivata și capătul liber</h3><ol><li>„Problema fizică: bară trasă”: capătul drept este liber, deci forța axială k u′ trebuie să fie zero acolo. Privește graficul derivatei.</li><li>Mărește numărul de elemente: 2, 4, 8, 16.</li></ol>
+<p><b>Ce observi:</b> cu elemente liniare, derivata calculată este constantă pe fiecare element și are salturi în noduri: este mai puțin precisă decât soluția. La capătul liber, ea dă 0,25 cu 2 elemente, 0,125 cu 4, 0,0625 cu 8 și 0,031 cu 16, în loc de 0: condiția k u′ = 0 nu este impusă direct, ci rezultă din formularea slabă și este satisfăcută doar aproximativ, cu o eroare proporțională cu h. Valoarea u = 0 de la capătul stâng este impusă exact.</p>
+<h3>Scenariul 8. Cât de repede scade eroarea</h3><ol><li>Sarcina sinusoidală. Privește graficul convergenței și pantele de referință.</li><li>Compară cu sarcina concentrată și cu cele două materiale.</li></ol>
+<p><b>Ce observi:</b> în coordonate logaritmice, eroarea maximă scade după drepte: dublarea numărului de elemente o împarte la circa 4 pentru elementele liniare (de la 3,1·10⁻³ la 7,7·10⁻⁴ între 20 și 40 de elemente) și la circa 8 pentru cele pătratice (de la 3,1·10⁻⁵ la 3,9·10⁻⁶). Cu sarcina concentrată, curbele ating aceste pante abia după ce elementele devin mai mici decât lățimea sarcinii.</p>
+</div>
+</div>
+<aside>
+<h2>Problema</h2>
+<div><label for="pb">Problema fizică</label><select id="pb"><option value="heat" selected>bară încălzită (căldură)</option><option value="bar">bară trasă (elasticitate)</option><option value="string">coardă încărcată</option></select></div>
+<div class="row"><div><label for="f">Sarcina f(x)</label><select id="f"><option value="const" selected>constantă</option><option value="sin">sinusoidală</option><option value="gauss">concentrată la x = 0,7</option><option value="step">numai pe jumătatea dreaptă</option></select></div>
+<div><label for="mat">Coeficientul k(x)</label><select id="mat"><option value="one" selected>constant</option><option value="two">două materiale</option><option value="lin">crește liniar</option></select></div></div>
+<div><label for="bc">Capătul drept</label><select id="bc"><option value="d0" selected>valoare impusă: u = 0</option><option value="n0">liber sau izolat: k u′ = 0</option></select></div>
+<p class="cap" id="hi"></p>
+<h2>Discretizarea</h2>
+<div><label for="ne">Numărul de elemente: <b id="nev"></b></label><input id="ne" type="range" min="1" max="40" step="1" value="4"></div>
+<div class="row"><div><label for="ord">Elementele</label><select id="ord"><option value="1" selected>liniare (2 noduri)</option><option value="2">pătratice (3 noduri)</option></select></div>
+<div><label for="hs">Funcțiile de formă</label><select id="hs"><option value="none">ascunse</option><option value="phi" selected>φᵢ</option><option value="uphi">Uᵢ φᵢ</option></select></div></div>
+<div class="row"><button id="uni">Rețea uniformă</button><button id="ref">Împarte fiecare element</button></div>
+<div class="row"><div><label for="mc">Culorile matricei</label><select id="mc"><option value="e" selected>după element</option><option value="v">după valoare</option></select></div>
+<div style="display:flex;align-items:flex-end"><label class="ck"><input type="checkbox" id="er">arată eroarea</label></div></div>
+<h2>Calculul pas cu pas</h2>
+<div class="row"><button id="stp"></button><button id="run"></button></div>
+<button id="all" style="background:none;border:1px solid var(--sky);color:var(--sky)"></button>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Modelul: o problemă de echilibru pe un segment, −(k u′)′ = f pe [0, L], cu u = 0 la stânga și, la dreapta, fie u = 0, fie k u′ = 0. Aceeași ecuație descrie temperatura dintr-o bară cu surse de căldură (k: conductivitatea), deplasarea unei bare elastice trase de forțe distribuite (k = EA) și săgeata unei coarde întinse încărcate transversal (k: tensiunea). Lungimea este luată L = 1, iar mărimile sunt adimensionale.</p>
+<details><summary>Formularea slabă</summary><p>Ecuația se înmulțește cu o funcție test v, care se anulează acolo unde u este impus, și se integrează prin părți: ∫ k u′ v′ dx = ∫ f v dx + [k u′ v] la x = L. Ultimul termen dispare atât pentru u impus (v = 0), cât și pentru capătul liber (k u′ = 0). Metoda Galerkin caută soluția ca sumă uₕ = Σ Uⱼ φⱼ și folosește ca funcții test chiar funcțiile de formă, v = φᵢ. Rezultă sistemul Σⱼ Kᵢⱼ Uⱼ = Fᵢ, cu Kᵢⱼ = ∫ k φᵢ′ φⱼ′ dx și Fᵢ = ∫ f φᵢ dx. Formularea slabă cere doar derivata întâi a soluției, de aceea funcțiile liniare pe porțiuni, care nu au derivată a doua, sunt permise.</p></details>
+<details><summary>Funcțiile de formă</summary><p>Funcția de formă φᵢ valorează 1 în nodul i, 0 în celelalte noduri, și este liniară pe fiecare element: o „căciulă” peste cele două elemente vecine. De aceea coeficientul Uᵢ este chiar valoarea soluției în nodul i. Suma tuturor funcțiilor de formă este 1 în orice punct. Fiindcă fiecare φᵢ se suprapune numai cu funcțiile vecinilor, Kᵢⱼ este nenul doar pentru noduri ale aceluiași element: matricea este rară și, într-o dimensiune, cu elemente liniare, tridiagonală.</p></details>
+<details><summary>Matricea elementului și asamblarea</summary><p>Integralele se calculează element cu element. Pentru un element de lungime h cu k constant, Kₑ = (k/h)·[1 −1; −1 1], iar pentru o sarcină constantă Fₑ = (f h/2)·[1; 1]. Pentru bara elastică, k/h = EA/h este rigiditatea unui resort: matricea globală este cea a unui șir de resorturi legate în noduri. De aici vine numele de matrice de rigiditate, din „metoda rigidității directe” a inginerilor de structuri. Asamblarea adună fiecare Kₑ în rândurile și coloanele nodurilor elementului; în nodurile comune contribuțiile se adună.</p></details>
+<details><summary>Condițiile la limită</summary><p>Condițiile de tip u = valoare dată se numesc esențiale: ele trebuie impuse explicit. Aici rândul nodului respectiv este înlocuit cu ecuația Uᵢ = valoarea dată. Alte variante sunt eliminarea necunoscutei din sistem sau metoda penalizării. Condițiile de tip k u′ = valoare dată se numesc naturale: ele intră automat în formularea slabă, prin termenul de la margine, și sunt satisfăcute numai aproximativ. Fără cel puțin o condiție esențială, matricea este singulară, pentru că soluția ar fi determinată numai până la o constantă.</p></details>
+<details><summary>Integrarea numerică</summary><p>Integralele elementelor se calculează cu cuadratura Gauss: 2 puncte pentru elementele liniare (exactă pentru polinoame de grad cel mult 3) și 3 puncte pentru cele pătratice (exactă până la gradul 5). Punctele sunt desenate pe curba sarcinii. O sarcină mult mai îngustă decât un element poate cădea între punctele Gauss și atunci este pur și simplu pierdută. Rețeaua trebuie deci să fie mai fină decât detaliile sarcinii.</p></details>
+<details><summary>Elementele pătratice</summary><p>Un element pătratic are trei noduri, la capete și la mijloc, și trei funcții de formă de gradul 2. Pentru k constant, Kₑ = (k/3h)·[7 −8 1; −8 16 −8; 1 −8 7]. Cu același număr de necunoscute, elementele pătratice sunt mai precise dacă soluția este netedă, iar orice parabolă este reprodusă exact.</p></details>
+<details><summary>De ce sunt exacte valorile din noduri</summary><p>Pentru această problemă unidimensională, cu k constant pe fiecare element și cu sarcina integrată exact, soluția element finit coincide cu cea exactă în toate nodurile (P. Tong, 1969). Explicația: valoarea soluției într-un nod se poate scrie cu funcția Green a problemei, răspunsul la o sarcină punctiformă așezată în acel nod. Această funcție este liniară pe porțiuni, cu frângerea în nod, deci se află printre funcțiile pe care le poate reprezenta metoda. Proprietatea Galerkin, eroarea „ortogonală” pe toate aceste funcții, face ca eroarea în nod să fie zero. Proprietatea se pierde dacă o interfață dintre materiale sau o variație a lui k cade în interiorul unui element, dacă sarcina este integrată aproximativ și, în general, în două sau trei dimensiuni.</p></details>
+<details><summary>Erori și convergență</summary><p>Pentru o soluție netedă, eroarea maximă scade proporțional cu h² pentru elementele liniare și cu h³ pentru cele pătratice, iar eroarea derivatei cu h, respectiv h². În coordonate logaritmice, acestea sunt drepte de pantă 2 și 3. Comportarea apare doar după ce elementele devin suficient de mici față de detaliile soluției; o discontinuitate a lui k care nu cade pe un nod strică ordinul de convergență.</p></details>
+<p>Simplificări: o singură dimensiune; problemă liniară, staționară; lungimea L = 1 și mărimi adimensionale; condițiile esențiale sunt impuse prin înlocuirea rândului; sistemul este rezolvat prin eliminare Gauss obișnuită, deși programele reale folosesc algoritmi pentru matrice rare. Soluția exactă este calculată prin integrarea numerică a ecuației pe o rețea de 8000 de intervale, cu o precizie mult mai bună decât a oricărei rețele din aplicație.</p>
+<p>Surse: R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); M. J. Turner, R. W. Clough, H. C. Martin și L. J. Topp, J. Aeronaut. Sci. 23, 805 (1956); R. W. Clough, The finite element method in plane stress analysis, Proc. 2nd ASCE Conf. on Electronic Computation (1960); P. Tong, AIAA J. 7, 178 (1969); G. Strang și G. Fix, <i>An Analysis of the Finite Element Method</i>; O. C. Zienkiewicz, R. L. Taylor și J. Z. Zhu, <i>The Finite Element Method: Its Basis and Fundamentals</i>; J. N. Reddy, <i>An Introduction to the Finite Element Method</i>; T. J. R. Hughes, <i>The Finite Element Method: Linear Static and Dynamic Finite Element Analysis</i>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: elementul finit</h2>
+<p>Lectură facultativă: de unde vine metoda, cum a primit numele și unde este folosită azi.</p>
+<details><summary>Un matematician și niște ingineri de avioane</summary>
+<p><b>Courant, 1943.</b> Richard Courant a rezolvat problema torsiunii unei bare cu metoda Rayleigh–Ritz, folosind funcții de probă liniare pe triunghiuri mici. Lucrarea lui, publicată în Bulletin of the American Mathematical Society, este considerată una dintre originile metodei, dar a trecut multă vreme aproape neobservată.</p>
+<p><b>Boeing, anii 1950.</b> Independent, inginerii de structuri căutau o metodă pentru aripile de avion cu formă complicată. În verile anilor 1952 și 1953, M. J. Turner, șeful grupului de dinamică structurală de la Boeing, i-a invitat pe Ray Clough (Berkeley) și Harold Martin (Universitatea din Washington) să lucreze la această problemă. Articolul lor din 1956, semnat și de L. J. Topp, a descris metoda rigidității directe și un element triunghiular.</p>
+</details>
+<details><summary>Numele și primele succese</summary>
+<p>Ray Clough a introdus denumirea de „metoda elementului finit” într-o lucrare prezentată în 1960. În 1962, el a analizat barajul Norfork din Arkansas, înalt de circa 76 m, în care apăruse o fisură verticală în timpul construcției, în 1942. Calculul, cu aproximativ 200 de elemente triunghiulare, a explicat poziția și mărimea fisurii. În anii următori, O. C. Zienkiewicz și mulți alții au extins metoda de la structuri la căldură, fluide și câmpuri electromagnetice.</p>
+</details>
+<details><summary>Elementul finit astăzi</summary>
+<p>Metoda a devenit unealta de bază a simulării în inginerie: rezistența podurilor și a clădirilor, deformarea caroseriilor în testele de impact, răcirea circuitelor electronice, câmpurile din motoare și antene, mecanica oaselor și a implanturilor. În fizica semiconductoarelor, aceeași metodă rezolvă ecuația Schrödinger în puncte și fire cuantice cu forme realiste. Principiul este cel din această aplicație: funcții simple pe elemente mici, matrice locale, asamblare, condiții la limită și un sistem mare și rar de ecuații.</p>
+</details>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: element finit 1D",
+ "step":"▶ Pas","run":"▶▶ Rulează asamblarea","pause":"■ Oprește","all":"Arată tot",
+ "PB":{"heat":["temperatura u","sursa de căldură f","conductivitatea k","fluxul de căldură −k u′"],"bar":["deplasarea u","forța distribuită f","rigiditatea EA = k","forța axială k u′"],"string":["săgeata u","sarcina f","tensiunea k","componenta verticală k u′"]},
+ "hint":{"heat":"Bară încălzită în interior, cu capetele ținute la temperatura 0. Ecuația: −(k u′)′ = f.","bar":"Bară fixată la stânga, liberă la dreapta, trasă de o forță distribuită pe lungime. Ecuația: −(EA u′)′ = f.","string":"Coardă întinsă, fixată la capete, încărcată aproape punctual lângă x = 0,7. Ecuația: −(k u′)′ = f."},
+ "x":"x / L","ex":"soluția exactă","fem":"soluția element finit","load":"f(x) și punctele Gauss","phi":"funcțiile de formă φᵢ","uphi":"contribuțiile Uᵢ φᵢ","err":"eroarea",
+ "flux":"Derivata: ","conv":"Convergența pe rețele uniforme","xn":"numărul de elemente N","ye":"eroarea maximă","p1":"liniare","p2":"pătratice","cur":"rețeaua ta",
+ "mK":"K","mU":"U","mF":"F","unk":"?","mxt":"Sistemul K · U = F","bcr":"rând înlocuit (condiție la limită)",
+ "pc":["pentru fiecare element e:","  h ← x(e+1) − x(e)","  Kₑ ← ∫ k φᵢ′ φⱼ′ dx   (Gauss)","  Fₑ ← ∫ f φᵢ dx   (Gauss)","  adaugă Kₑ în K și Fₑ în F","condițiile la limită","rezolvă K · U = F","u_h(x) = Σ Uᵢ φᵢ(x)"],
+ "idle":"Apasă <b>Pas</b> ca să urmărești calculul de la început, operație cu operație. Până atunci, figurile arată rezultatul final.",
+ "nloc":(e,a,b,h,km)=>`Elementul <b>${e}</b>: de la x = ${a} la x = ${b}, h = <b>${h}</b>; k mediu pe element ≈ ${km}.`,
+ "nadd":(e,ids)=>`Kₑ și Fₑ ale elementului <b>${e}</b> se adună în rândurile și coloanele nodurilor ${ids}. Celulele comune cu elementul vecin își adună contribuțiile.`,
+ "nbc":{"d0":"Nodurile de la capete au valoarea impusă u = 0: rândurile lor sunt înlocuite cu ecuația Uᵢ = 0. Fără acest pas, K este singulară: o translație a întregii soluții nu costă nimic.","n0":"Capătul stâng are u = 0 impus (rândul lui este înlocuit). Capătul drept are k u′ = 0: o condiție naturală, conținută deja în formularea slabă, deci nu se impune nimic."},
+ "nsol":n=>`Eliminare Gauss pentru <b>${n}</b> ecuații. Rezultatul: valorile nodale U.`,
+ "nsum":"Soluția aproximativă este suma funcțiilor de formă, fiecare înmulțită cu valoarea ei nodală: uₕ(x) = Σ Uᵢ φᵢ(x).",
+ "tb":["Elemente; noduri","Necunoscute după condițiile la limită","h minim; h maxim","Elemente nenule în K","Eroarea maximă în noduri","Eroarea maximă pe tot domeniul","Eroarea maximă a derivatei k u′","k u′ calculat la capătul liber (exact: 0)"],
+ "of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff'];
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sci=x=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a<1e-13)return '0';if(a>=0.01&&a<1e4)return dec(x,a>=10?1:a>=1?3:4);const e=Math.floor(Math.log10(a));return dec(x/10**e,1)+'·10'+String(e).split('').map(c=>SUP[c]).join('');};
+const fm=v=>{const a=Math.abs(v);return a<5e-13?'0':a>=100?dec(v,0):a>=10?dec(v,1):a>=1?dec(v,2):dec(v,3);};
+// ---- the problem: −(k u′)′ = f on [0,1], u(0) = 0; right end u(1) = 0 or k u′(1) = 0
+const SG=0.03,X0=0.7,XI=0.5,K2=0.2;
+const FS={const:x=>1,sin:x=>Math.PI*Math.PI*Math.sin(Math.PI*x),gauss:x=>Math.exp(-((x-X0)**2)/(2*SG*SG))/(SG*Math.sqrt(TAU)),step:x=>x>0.5?2:0};
+const KS={one:x=>1,two:x=>x<XI?1:K2,lin:x=>1+3*x};
+const PRE={heat:{f:'const',mat:'one',bc:'d0'},bar:{f:'const',mat:'one',bc:'n0'},string:{f:'gauss',mat:'one',bc:'d0'}};
+const P={pb:'heat',f:'const',mat:'one',bc:'d0',ord:1,X:[0,.25,.5,.75,1]};
+// reference solution: q = k u′ = q0 − ∫f, u = ∫ q/k, on a fine grid
+let EX=null;
+function exact(){const M=8000,f=FS[P.f],k=KS[P.mat],G=new Float64Array(M+1),S=new Float64Array(M+1),H=new Float64Array(M+1),d=1/M;
+  for(let i=1;i<=M;i++){const a=(i-1)*d,b=i*d,m=a+d/2;G[i]=G[i-1]+d*(f(a+1e-12)+4*f(m)+f(b-1e-12))/6;S[i]=S[i-1]+d*(1/k(a+1e-12)+4/k(m)+1/k(b-1e-12))/6;
+    const gm=G[i-1]+d/2*(f(a+1e-12)+4*f(a+d/4)+f(m))/6;H[i]=H[i-1]+d*(G[i-1]/k(a+1e-12)+4*gm/k(m)+G[i]/k(b-1e-12))/6;}
+  const q0=P.bc==='d0'?H[M]/S[M]:G[M],u=new Float64Array(M+1),q=new Float64Array(M+1);
+  for(let i=0;i<=M;i++){u[i]=q0*S[i]-H[i];q[i]=q0-G[i];}EX={M,u,q,k,f};}
+// cubic Hermite interpolation between grid points, with the known slopes u′ = q/k and q′ = −f
+const her=(A,x,sl)=>{const M=EX.M,t=Math.min(Math.max(x,0),1)*M,i=Math.min(M-1,Math.floor(t)),r=t-i,d=1/M,a=i*d,b=a+d,
+  m0=sl(a+1e-12,A[i],i),m1=sl(b-1e-12,A[i+1],i+1),r2=r*r,r3=r2*r;return(2*r3-3*r2+1)*A[i]+(r3-2*r2+r)*d*m0+(-2*r3+3*r2)*A[i+1]+(r3-r2)*d*m1;};
+const ue=x=>her(EX.u,x,(y,v,i)=>EX.q[i]/EX.k(y)),qe=x=>her(EX.q,x,y=>-EX.f(y));
+// ---- finite elements
+const g3=Math.sqrt(1/3),g5=Math.sqrt(.6),GP={1:[[-g3,1],[g3,1]],2:[[-g5,5/9],[0,8/9],[g5,5/9]]};
+const shp=(o,s)=>o===1?[[(1-s)/2,(1+s)/2],[-.5,.5]]:[[s*(s-1)/2,1-s*s,s*(s+1)/2],[s-.5,-2*s,s+.5]];
+const dofs=(o,e)=>o===1?[e,e+1]:[2*e,2*e+1,2*e+2];
+function local(X,o,e){const a=X[e],b=X[e+1],h=b-a,m=o+1,Ke=[...Array(m)].map(()=>Array(m).fill(0)),Fe=Array(m).fill(0),f=FS[P.f],k=KS[P.mat],gp=[];let km=0;
+  for(const[s,w]of GP[o]){const x=(a+b)/2+s*h/2,[N,dN]=shp(o,s),kk=k(x),ff=f(x);km+=w*kk/2;gp.push([x,ff]);
+    for(let i=0;i<m;i++){Fe[i]+=w*ff*N[i]*h/2;for(let j=0;j<m;j++)Ke[i][j]+=w*kk*dN[i]*dN[j]*2/h;}}
+  return{Ke,Fe,h,a,b,km,gp};}
+function nodes(X,o){const xn=[];for(let e=0;e<X.length-1;e++){xn.push(X[e]);if(o===2)xn.push((X[e]+X[e+1])/2);}xn.push(X[X.length-1]);return xn;}
+function assemble(X,o,upto){const ne=X.length-1,n=o*ne+1,K=[...Array(n)].map(()=>new Float64Array(n)),F=new Float64Array(n),L=[];
+  for(let e=0;e<ne;e++){const l=local(X,o,e);L.push(l);if(e<upto){const d=dofs(o,e);d.forEach((I,i)=>{F[I]+=l.Fe[i];d.forEach((J,j)=>K[I][J]+=l.Ke[i][j]);});}}
+  return{K,F,L,n};}
+function applyBC(K,F,n){const fix=P.bc==='d0'?[0,n-1]:[0];for(const i of fix){K[i].fill(0);K[i][i]=1;F[i]=0;}return fix;}
+function gauss(K,F){const n=F.length,A=K.map(r=>Float64Array.from(r)),b=Float64Array.from(F);
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+    for(let r=c+1;r<n;r++){const m=A[r][c]/A[c][c];if(!m)continue;for(let j=c;j<n;j++)A[r][j]-=m*A[c][j];b[r]-=m*b[c];}}
+  const x=new Float64Array(n);for(let r=n-1;r>=0;r--){let s=b[r];for(let j=r+1;j<n;j++)s-=A[r][j]*x[j];x[r]=s/A[r][r];}return x;}
+function solve(X,o){const A=assemble(X,o,X.length-1);applyBC(A.K,A.F,A.n);return{U:gauss(A.K,A.F),L:A.L};}
+// u_h and k u_h′ inside element e at local coordinate s
+function evalE(X,o,U,e,s){const d=dofs(o,e),[N,dN]=shp(o,s),h=X[e+1]-X[e];let u=0,du=0;d.forEach((I,i)=>{u+=U[I]*N[i];du+=U[I]*dN[i]*2/h;});return[u,du];}
+function errors(X,o,U){let en=0,eu=0,eq=0;const xn=nodes(X,o),k=KS[P.mat];xn.forEach((x,i)=>{if(o===1||i%2===0)en=Math.max(en,Math.abs(U[i]-ue(x)));});
+  for(let e=0;e<X.length-1;e++)for(let j=0;j<=24;j++){const s=-1+2*j/24,x=(X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2,[u,du]=evalE(X,o,U,e,s);eu=Math.max(eu,Math.abs(u-ue(x)));
+    if(j>0&&j<24)eq=Math.max(eq,Math.abs(k(x)*du-qe(x)));}return{en,eu,eq};}
+// convergence on uniform meshes (recomputed only when the problem changes)
+const NS=[1,2,3,4,5,6,8,10,12,16,20,24,32,40];let CONV=null,CK='';
+function conv(){const key=P.f+P.mat+P.bc;if(key===CK)return;CK=key;CONV={1:[],2:[]};
+  for(const o of[1,2])for(const N of NS){const X=[...Array(N+1)].map((_,i)=>i/N),{U}=solve(X,o);CONV[o].push([N,errors(X,o,U).eu]);}}
+// ---- state of the step-by-step calculation
+let S=[],st=0,R=null;   // R: everything needed for drawing
+function steps(){S=[];for(let e=0;e<P.X.length-1;e++)S.push(['loc',e],['add',e]);S.push(['bc'],['solve'],['sum']);}
+function compute(){const X=P.X,o=P.ord,ne=X.length-1;steps();const sol=solve(X,o),Kf=assemble(X,o,ne);
+  let added=0,bc=false,solved=false;const se=st||S.length;for(let i=0;i<se;i++){const t=S[i][0];if(t==='add')added++;if(t==='bc')bc=true;if(t==='solve')solved=true;}
+  const A=assemble(X,o,added);let fix=[];if(bc)fix=applyBC(A.K,A.F,A.n);
+  R={X,o,ne,n:A.n,xn:nodes(X,o),K:A.K,F:A.F,Kmax:Math.max(...Kf.K.map(r=>Math.max(...r.map(Math.abs)))),Fmax:Math.max(1e-12,...Kf.F.map(Math.abs)),
+    U:sol.U,L:sol.L,added,bc,fix,solved,cur:st>0&&st<=S.length?S[st-1]:null,done:st===S.length||st===0,err:errors(X,o,sol.U)};}
+// ---- drawing helpers
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
+function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;
+  for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
+  for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
+  if(xl)lab(cx,xl,Rr,B+30,'right');lab(cx,yl,L+4,Tp+12,'left');}
+// ---- figure 1: solution, shape functions, mesh and load
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0],{X,o,ne,xn,U}=R,pb=T.PB[P.pb],k=KS[P.mat],f=FS[P.f];cx.clearRect(0,0,W,H);
+  const L=54,Rr=W-14,Tp=26,B=H*0.66,b0=H*0.76,b1=H-34;let mx=0;for(let i=0;i<=200;i++)mx=Math.max(mx,ue(i/200));U.forEach(v=>mx=Math.max(mx,v));mx=mx*1.12||1;
+  const Xs=v=>L+(Rr-L)*v,Y=v=>B-(B-Tp)*v/mx;G0={L,Rr,B,Xs};
+  // material regions
+  if(P.mat==='two'){cx.fillStyle='rgba(95,245,240,.08)';cx.fillRect(Xs(XI),Tp,Rr-Xs(XI),B-Tp);lab(cx,'k = 1',Xs(0.25),Tp+12,'center');lab(cx,'k = '+dec(K2,1),Xs(0.75),Tp+12,'center','#5ff5f0');}
+  else if(P.mat==='lin'){const g=cx.createLinearGradient(L,0,Rr,0);g.addColorStop(0,'rgba(95,245,240,0)');g.addColorStop(1,'rgba(95,245,240,.16)');cx.fillStyle=g;cx.fillRect(L,Tp,Rr-L,B-Tp);lab(cx,'k = 1 + 3x',Xs(0.5),Tp+12,'center','#5ff5f0');}
+  frame(cx,L,Rr,Tp,B,[],ticks(0,mx,4),Xs,Y,'',pb[0],v=>'',v=>dec(v,mx<0.5?2:1));
+  const cur=R.cur,ce=cur&&(cur[0]==='loc'||cur[0]==='add')?cur[1]:-1;
+  if(ce>=0){cx.fillStyle=rgba(PAL[ce%6],.13);cx.fillRect(Xs(X[ce]),Tp,Xs(X[ce+1])-Xs(X[ce]),b1-Tp);}
+  // shape functions
+  const mode=$('hs').value,hp=(B-Tp)*0.38,show=R.solved||mode==='phi';
+  if(mode!=='none'&&show)for(let i=0;i<xn.length;i++){const pts=[];for(let e=0;e<ne;e++){const d=dofs(o,e),li=d.indexOf(i);if(li<0)continue;
+      for(let j=0;j<=30;j++){const s=-1+2*j/30,[N]=shp(o,s),x=(X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2;pts.push([Xs(x),mode==='phi'?B-hp*N[li]:Y(U[i]*N[li])]);}}
+    const on=ce>=0&&dofs(o,ce).includes(i),col=on?PAL[ce%6]:'#e6d6ff';
+    if(mode==='uphi'){cx.fillStyle=rgba(on?PAL[ce%6]:'#c9a7ff',.18);cx.beginPath();cx.moveTo(pts[0][0],B);pts.forEach(p=>cx.lineTo(...p));cx.lineTo(pts[pts.length-1][0],B);cx.fill();}
+    line(cx,pts,col,on?2.2:1.2);}
+  // exact solution and error
+  const ex=[];for(let i=0;i<=400;i++)ex.push([Xs(i/400),Y(ue(i/400))]);
+  if(R.solved&&$('er').checked)for(let e=0;e<ne;e++){cx.fillStyle='rgba(255,111,181,.35)';cx.beginPath();const up=[],dn=[];
+    for(let j=0;j<=30;j++){const s=-1+2*j/30,x=(X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2;up.push([Xs(x),Y(evalE(X,o,U,e,s)[0])]);dn.push([Xs(x),Y(ue(x))]);}
+    up.concat(dn.reverse()).forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.fill();}
+  line(cx,ex,'#ffffff',1.6,[6,4]);
+  if(R.solved)for(let e=0;e<ne;e++){const p=[];for(let j=0;j<=30;j++){const s=-1+2*j/30,x=(X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2;p.push([Xs(x),Y(evalE(X,o,U,e,s)[0])]);}line(cx,p,PAL[e%6],3.2);}
+  if(R.solved)xn.forEach((x,i)=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(Xs(x),Y(U[i]),o===2&&i%2?2.6:3.6,0,TAU);cx.fill();});
+  // the mesh: elements as coloured bars, nodes as handles
+  for(let e=0;e<ne;e++){cx.fillStyle=PAL[e%6];cx.fillRect(Xs(X[e])+1,B-3,Xs(X[e+1])-Xs(X[e])-2,6);}
+  xn.forEach((x,i)=>{const v=o===1||i%2===0;cx.fillStyle=v?'#ffffff':'#c9a7ff';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();if(v)cx.arc(Xs(x),B,i===0||i===xn.length-1?6:8,0,TAU);else cx.rect(Xs(x)-3.5,B-3.5,7,7);cx.fill();cx.stroke();});
+  // load f(x) with the Gauss points used by each element
+  let fm_=0;for(let i=0;i<=600;i++)fm_=Math.max(fm_,f(i/600));fm_=fm_||1;const FY=v=>b1-(b1-b0)*v/fm_;
+  cx.fillStyle='rgba(255,209,102,.28)';cx.beginPath();cx.moveTo(Xs(0),b1);for(let i=0;i<=600;i++)cx.lineTo(Xs(i/600),FY(f(i/600)));cx.lineTo(Xs(1),b1);cx.fill();
+  line(cx,[[Xs(0),b1],[Xs(1),b1]],'rgba(201,167,255,.5)',1);
+  R.L.forEach((l,e)=>l.gp.forEach(([x,v])=>{cx.fillStyle=e===ce?PAL[e%6]:'#fff';cx.beginPath();cx.arc(Xs(x),FY(v),e===ce?4:2.6,0,TAU);cx.fill();}));
+  for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),Xs(v),b1+15,'center');lab(cx,T.x,Rr,b1-6,'right');lab(cx,T.load,L+4,b0-4,'left','#ffd166');
+  // legend
+  const lg=[[T.ex,'#fff'],[T.fem,PAL[0]]].concat(mode==='phi'?[[T.phi,'#e6d6ff']]:mode==='uphi'?[[T.uphi,'#c9a7ff']]:[],R.solved&&$('er').checked?[[T.err,'#ff6fb5']]:[]);
+  let lx=Rr;cx.font=F12;for(const[t,c]of lg){lab(cx,t,lx,14,'right',c);lx-=cx.measureText(t).width+14;}}
+// ---- figure 2: the matrix K, the unknowns U and the load vector F
+function draw1(){const{x:cx,W,H}=CV[1],{n,K,F,o,ne}=R;cx.clearRect(0,0,W,H);
+  const cs=Math.min((W-24)/(n+3.4),(H-58)/n),x0=(W-cs*(n+3.4))/2,y0=40,xu=x0+cs*(n+0.7),xf=x0+cs*(n+2.4),mode=$('mc').value;
+  lab(cx,T.mxt,W/2,18,'center','#c9a7ff',F14);lab(cx,T.mK,x0+cs*n/2,y0-6,'center');lab(cx,T.mU,xu+cs/2,y0-6,'center');lab(cx,T.mF,xf+cs/2,y0-6,'center');
+  lab(cx,'·',x0+cs*(n+0.35),y0+cs*n/2+5,'center','#fff',F14);lab(cx,'=',x0+cs*(n+2.05),y0+cs*n/2+5,'center','#fff',F14);
+  // which elements contributed to each cell
+  const own=[...Array(n)].map(()=>Array(n).fill(null));for(let e=0;e<R.added;e++){const d=dofs(o,e);d.forEach(I=>d.forEach(J=>{(own[I][J]=own[I][J]||[]).push(e);}));}
+  const cur=R.cur,ce=cur&&cur[0]==='add'?cur[1]:cur&&cur[0]==='loc'?cur[1]:-1,cd=ce>=0?dofs(o,ce):[],big=cs>=30;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=x0+j*cs,y=y0+i*cs,v=K[i][j],fx=R.fix.includes(i);
+    cx.fillStyle='rgba(201,167,255,.05)';cx.fillRect(x+.5,y+.5,cs-1,cs-1);
+    if(Math.abs(v)>1e-12){if(mode==='v'||fx){const a=0.18+0.82*Math.min(1,Math.abs(v)/R.Kmax);cx.fillStyle=fx?rgba('#ffd166',.85):v>0?rgba('#ff6fb5',a):rgba('#5ff5f0',a);cx.fillRect(x+.5,y+.5,cs-1,cs-1);}
+      else{const ow=own[i][j]||[];if(ow.length===1){cx.fillStyle=PAL[ow[0]%6];cx.fillRect(x+.5,y+.5,cs-1,cs-1);}
+        else if(ow.length>1){cx.fillStyle=PAL[ow[0]%6];cx.beginPath();cx.moveTo(x+.5,y+.5);cx.lineTo(x+cs-.5,y+.5);cx.lineTo(x+.5,y+cs-.5);cx.fill();cx.fillStyle=PAL[ow[1]%6];cx.beginPath();cx.moveTo(x+cs-.5,y+.5);cx.lineTo(x+cs-.5,y+cs-.5);cx.lineTo(x+.5,y+cs-.5);cx.fill();}}
+      if(big)lab(cx,fm(v),x+cs/2,y+cs/2+4,'center','#1c0e38',`600 ${Math.min(13,cs*0.3)}px sans-serif`);}
+    else if(fx&&big)lab(cx,'0',x+cs/2,y+cs/2+4,'center','#ffd166',`${Math.min(13,cs*0.3)}px sans-serif`);}
+  if(cd.length){cx.strokeStyle=PAL[ce%6];cx.lineWidth=2.5;for(const I of cd)for(const J of cd)cx.strokeRect(x0+J*cs+1,y0+I*cs+1,cs-2,cs-2);}
+  for(const i of R.fix){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.strokeRect(x0+.5,y0+i*cs+.5,cs*n-1,cs-1);}
+  // U and F columns
+  let um=1e-12;R.U.forEach(v=>um=Math.max(um,Math.abs(v)));
+  for(let i=0;i<n;i++){const y=y0+i*cs;cx.fillStyle=R.solved?rgba('#ffffff',0.15+0.75*Math.abs(R.U[i])/um):'rgba(201,167,255,.12)';cx.fillRect(xu+.5,y+.5,cs-1,cs-1);
+    if(big)lab(cx,R.solved?fm(R.U[i]):T.unk,xu+cs/2,y+cs/2+4,'center',R.solved?'#1c0e38':'#c9a7ff',`600 ${Math.min(13,cs*0.3)}px sans-serif`);
+    const v=F[i];cx.fillStyle=Math.abs(v)>1e-14?rgba('#ffd166',0.15+0.8*Math.min(1,Math.abs(v)/R.Fmax)):'rgba(201,167,255,.05)';cx.fillRect(xf+.5,y+.5,cs-1,cs-1);
+    if(cd.includes(i)){cx.strokeStyle=PAL[ce%6];cx.lineWidth=2.5;cx.strokeRect(xf+1,y+1,cs-2,cs-2);}
+    if(big&&Math.abs(v)>1e-14)lab(cx,fm(v),xf+cs/2,y+cs/2+4,'center','#1c0e38',`600 ${Math.min(13,cs*0.3)}px sans-serif`);}
+  if(R.fix.length)lab(cx,'▭ '+T.bcr,x0,y0+cs*n+16,'left','#ffd166');}
+// ---- figure 3: derivative (flux) and convergence
+function draw2(){const{x:cx,W,H}=CV[2],{X,o,ne,U}=R,k=KS[P.mat],pb=T.PB[P.pb],sg=P.pb==='heat'?-1:1,vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  // flux
+  let L=50,Rr=w-12,Tp=28,B=hh-42;let lo=0,hi=0;for(let i=0;i<=200;i++){const v=sg*qe(i/200);lo=Math.min(lo,v);hi=Math.max(hi,v);}const pad=(hi-lo)*0.15||1;lo-=pad;hi+=pad;
+  let Xs=v=>L+(Rr-L)*v,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo);lab(cx,T.flux+pb[3],L,16,'left','#c9a7ff',F14);
+  frame(cx,L,Rr,Tp,B,[0,.25,.5,.75,1],ticks(lo,hi,4),Xs,Y,T.x,'',v=>dec(v,2),v=>dec(v,1));
+  line(cx,[[L,Y(0)],[Rr,Y(0)]],'rgba(255,255,255,.4)',1);
+  const ex=[];for(let i=0;i<=300;i++)ex.push([Xs(i/300),Y(sg*qe(i/300))]);line(cx,ex,'#fff',1.6,[6,4]);
+  if(R.solved){for(let e=0;e<ne;e++){const p=[];for(let j=1;j<30;j++){const s=-1+2*j/30,x=(X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2;p.push([Xs(x),Y(sg*k(x)*evalE(X,o,U,e,s)[1])]);}line(cx,p,PAL[e%6],3);}
+    if(P.bc==='n0'){const v=sg*KS[P.mat](1)*evalE(X,o,U,ne-1,1)[1];cx.fillStyle='#ffd166';cx.beginPath();cx.arc(Xs(1),Y(v),4.5,0,TAU);cx.fill();}}
+  // convergence
+  conv();const ox=vert?0:w,oy=vert?hh:0;L=ox+52;Rr=ox+w-12;Tp=oy+48;B=oy+hh-42;
+  const FL=1e-14,all=CONV[1].concat(CONV[2]).map(p=>Math.max(p[1],FL));all.push(Math.max(R.err.eu,FL));let ymin=Math.log10(Math.min(...all)),ymax=Math.log10(Math.max(...all));ymin=Math.floor(ymin);ymax=Math.ceil(ymax+0.1);if(ymax-ymin<2)ymin=ymax-2;
+  Xs=v=>L+(Rr-L)*Math.log10(v)/Math.log10(40);Y=v=>B-(B-Tp)*(Math.log10(Math.max(v,1e-16))-ymin)/(ymax-ymin);
+  lab(cx,T.conv,L,oy+16,'left','#c9a7ff',F14);const yt=[];for(let e=ymin;e<=ymax;e+=Math.max(1,Math.round((ymax-ymin)/5)))yt.push(10**e);
+  frame(cx,L,Rr,Tp,B,[1,2,5,10,20,40],yt,Xs,Y,T.xn,T.ye,v=>String(v),v=>'10'+String(Math.round(Math.log10(v))).split('').map(c=>SUP[c]).join(''));
+  for(const[oo,col]of[[1,'#ff6fb5'],[2,'#5ff5f0']]){const pts=CONV[oo].map(p=>[p[0],Math.max(p[1],FL)]);line(cx,pts.map(p=>[Xs(p[0]),Y(p[1])]),col,2);pts.forEach(p=>{cx.fillStyle=col;cx.beginPath();cx.arc(Xs(p[0]),Y(p[1]),2.8,0,TAU);cx.fill();});}
+  // reference slopes h² and h³ through the first points
+  for(const[oo,pw]of[[1,2],[2,3]]){const p=CONV[oo][2];if(p[1]>1e-12){line(cx,[[Xs(3),Y(p[1])],[Xs(40),Y(p[1]*(3/40)**pw)]],'rgba(255,255,255,.35)',1,[3,3]);lab(cx,pw===2?'∝ h²':'∝ h³',Xs(40)-2,Y(p[1]*(3/40)**pw)-6,'right','rgba(255,255,255,.6)');}}
+  if(R.ne<=40){cx.fillStyle='#ffd166';cx.strokeStyle='#1c0e38';cx.lineWidth=2;const x=Xs(R.ne),y=Y(Math.max(R.err.eu,FL));cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?3.5:8;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}cx.closePath();cx.fill();cx.stroke();}
+  let lx=Rr;cx.font=F12;for(const[t,c]of[[T.cur,'#ffd166'],[T.p2,'#5ff5f0'],[T.p1,'#ff6fb5']]){lab(cx,t,lx,oy+36,'right',c);lx-=cx.measureText(t).width+12;}}
+// ---- the panel with the pseudo-code and the numbers of the current operation
+const mat=A=>`<table class="mx">${A.map(r=>`<tr>${r.map(v=>`<td>${fm(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+function panel(){const cur=R.cur,on={loc:[1,2,3],add:[4],bc:[5],solve:[6],sum:[7]}[cur?cur[0]:'']||[];
+  $('pc').innerHTML=T.pc.map((t,i)=>`<li class="${on.includes(i)||(cur&&cur[0]==='loc'&&i===0)?'on':''}">${t}</li>`).join('');
+  let h=T.idle;if(cur&&st>0){const t=cur[0];
+    if(t==='loc'){const e=cur[1],l=R.L[e];h=T.nloc(e+1,dec(l.a,3),dec(l.b,3),dec(l.h,3),dec(l.km,3))+`<br>Kₑ = ${mat(l.Ke)} Fₑ = ${mat(l.Fe.map(v=>[v]))}`;}
+    else if(t==='add'){const e=cur[1];h=T.nadd(e+1,dofs(R.o,e).map(i=>i+1).join(', '));}
+    else if(t==='bc')h=T.nbc[P.bc];else if(t==='solve')h=T.nsol(R.n)+(R.n<=9?`<br>U = (${Array.from(R.U).map(fm).join('; ')})`:'');else h=T.nsum;}
+  $('now').innerHTML=h;}
+function table(){const{ne,n,X,err,o}=R;let hm=9,hx=0;for(let e=0;e<ne;e++){hm=Math.min(hm,X[e+1]-X[e]);hx=Math.max(hx,X[e+1]-X[e]);}
+  const Kf=assemble(X,o,ne).K;let nz=0;Kf.forEach(r=>r.forEach(v=>{if(Math.abs(v)>1e-13)nz++;}));
+  let um=0;for(let i=0;i<=200;i++)um=Math.max(um,Math.abs(ue(i/200)));const rel=x=>`${sci(x)} (${dec(100*x/um,x/um<1e-3?4:2)} %)`;
+  const r=[[T.tb[0],`${ne}; ${n}`],[T.tb[1],String(n-(P.bc==='d0'?2:1))],[T.tb[2],`${dec(hm,3)}; ${dec(hx,3)}`],[T.tb[3],`${nz} ${T.of} ${n*n}`],[T.tb[4],rel(err.en)],[T.tb[5],rel(err.eu)],[T.tb[6],sci(err.eq)]];
+  if(P.bc==='n0')r.push([T.tb[7],sci(KS[P.mat](1)*evalE(X,o,R.U,ne-1,1)[1])]);
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(s){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+s)}`;}
+function draw(){compute();draw0();draw1();draw2();panel();table();
+  $('nev').textContent=P.X.length-1;$('hi').textContent=T.hint[P.pb];
+  mail(`problem ${P.pb}, f ${P.f}, k ${P.mat}, bc ${P.bc}, order ${P.ord}, nodes ${P.X.map(v=>v.toFixed(3)).join(' ')}, step ${st}/${S.length}`);}
+// ---- controls
+let tm=0;const stop=()=>{if(tm)clearInterval(tm);tm=0;$('run').textContent=T.run;};
+const uni=N=>{P.X=[...Array(N+1)].map((_,i)=>i/N);};
+function changed(){stop();st=0;draw();}
+$('pb').onchange=()=>{P.pb=$('pb').value;const p=PRE[P.pb];for(const k in p){P[k]=p[k];$(k).value=p[k];}CK='';exact();changed();};
+for(const i of['f','mat','bc'])$(i).onchange=()=>{P[i]=$(i).value;CK='';exact();changed();};
+$('ord').onchange=()=>{P.ord=+$('ord').value;changed();};
+$('ne').oninput=()=>{uni(+$('ne').value);changed();};
+$('uni').onclick=()=>{uni(P.X.length-1);changed();};
+$('ref').onclick=()=>{if(P.X.length-1>20)return;const X=[];for(let i=0;i<P.X.length-1;i++)X.push(P.X[i],(P.X[i]+P.X[i+1])/2);X.push(1);P.X=X;$('ne').value=P.X.length-1;changed();};
+for(const i of['hs','mc','er'])$(i).onchange=draw;
+$('stp').onclick=()=>{stop();st=st>=S.length?1:st+1;draw();};
+$('run').onclick=()=>{if(tm)return stop();if(st>=S.length)st=0;$('run').textContent=T.pause;tm=setInterval(()=>{st++;draw();if(st>=S.length)stop();},650);};
+$('all').onclick=()=>{stop();st=0;draw();};
+// dragging the interior vertices of the mesh along x
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.onpointerdown=e=>{if(!G0)return;const[x,y]=pos(e);if(Math.abs(y-G0.B)>26)return;let b=-1,bd=18;for(let i=1;i<P.X.length-1;i++){const d=Math.abs(G0.Xs(P.X[i])-x);if(d<bd){bd=d;b=i;}}
+   if(b<0)return;dr=b;stop();c.setPointerCapture(e.pointerId);e.preventDefault();};
+ c.onpointermove=e=>{if(dr<0){if(G0){const[x,y]=pos(e);c.style.cursor=Math.abs(y-G0.B)<26&&P.X.some((v,i)=>i>0&&i<P.X.length-1&&Math.abs(G0.Xs(v)-x)<18)?'ew-resize':'';}return;}
+   const[x]=pos(e),g=0.004;P.X[dr]=Math.min(P.X[dr+1]-g,Math.max(P.X[dr-1]+g,(x-G0.L)/(G0.Rr-G0.L)));st=0;draw();};
+ c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('run').textContent=T.run;$('all').textContent=T.all;
+window._t={P,solve,errors,exact,conv,get CONV(){return CONV;},get R(){return R;},get st(){return st;},set st(v){st=v;},draw,uni,nodes,local,assemble};
+exact();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-22T23:30"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

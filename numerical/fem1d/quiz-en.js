@@ -1,0 +1,27 @@
+// Quiz questions for the 1D finite element app (English).
+const QUIZ=[
+ {make(){const k=qr(1,6),h=qr(10,50)/100;return{q:`Calculate: the entry K₁₁ of the stiffness matrix of a linear element of length h = ${qf(h)}, with constant coefficient k = ${k}.`,a:k/h,u:"",tol:0.01,
+  e:`Kₑ = (k/h)·[1 −1; −1 1], so K₁₁ = k/h = ${k}/${qf(h)} = ${qf(k/h)}.`};}},
+ {make(){const k=qr(1,6),N=qr(4,20);return{q:`Calculate: on a uniform mesh of ${N} linear elements on [0, 1], with k = ${k}, what is the diagonal entry of the global matrix K for an interior node?`,a:2*k*N,u:"",tol:0.01,
+  e:`h = 1/${N}; the interior node receives k/h from each of its two neighbouring elements: 2k/h = 2·${k}·${N} = ${2*k*N}.`};}},
+ {make(){const f=qr(1,9),h=qr(10,50)/100;return{q:`Calculate: for a constant load f = ${f} and a linear element of length h = ${qf(h)}, what is each component of the vector Fₑ?`,a:f*h/2,u:"",tol:0.01,
+  e:`Fᵢ = ∫ f φᵢ dx = f·h/2, because each shape function has area h/2 on the element: ${f}·${qf(h)}/2 = ${qf(f*h/2)}.`};}},
+ {q:"Why is the assembled matrix K singular before the boundary conditions are applied?",o:["because adding a constant to all nodal values does not change the equations","because it has too many zeros","because the shape functions overlap"],a:0,
+  e:"Every row sums to zero: shifting the whole solution costs no energy. An essential condition (a prescribed value) fixes this constant."},
+ {q:"At most how many nonzero entries does a row of K have for linear elements in one dimension?",o:["3","2","all of them"],a:0,
+  e:"The shape function of a node overlaps only with itself and with those of its two neighbours, so the matrix is tridiagonal."},
+ {q:"Which boundary condition must be imposed explicitly in the system?",o:["the prescribed value of u (essential condition)","k u′ = 0 at a free end (natural condition)","both"],a:0,
+  e:"The natural condition is contained in the weak form through the boundary term and is satisfied only approximately; the essential condition is imposed explicitly, for example by replacing the row of the node."},
+ {q:"Predict, then check: for a smooth solution and linear elements, what happens to the maximum error if you halve the length of the elements?",o:["it decreases about 4 times","it decreases about 2 times","it decreases about 8 times"],a:0,
+  e:"The maximum error is proportional to h² for linear elements: h/2 gives an error about 4 times smaller. For quadratic elements, proportional to h³, the ratio is about 8."},
+ {q:"Predict, then check: −u″ = 1 with u(0) = u(1) = 0 is solved with 3 linear elements. What are the finite element values at the nodes?",o:["exactly the values of the exact solution","slightly smaller than the exact values","slightly larger than the exact values"],a:0,
+  e:"In this one-dimensional problem, with k constant on the elements and the load integrated exactly, the nodal values are exact (Tong, 1969); the error appears only between the nodes."},
+ {q:"The interface between two materials (different k) falls inside an element. What happens?",o:["the nodal values are no longer exact and the accuracy drops","nothing changes","the method can no longer be applied"],a:0,
+  e:"The derivative of the solution jumps at the interface, which an element with smooth functions cannot represent. Placing a node on the interface solves the problem."},
+ {q:"What does the derivative u′ of the solution computed with linear elements look like?",o:["constant on each element, with jumps at the nodes","continuous and linear","exact at the nodes"],a:0,
+  e:"The derivative of a piecewise-linear function is piecewise constant. This is why derived quantities (fluxes, stresses) are less accurate than the solution."},
+ {q:"Up to what degree does 2-point Gaussian quadrature integrate polynomials exactly?",o:["3","2","1"],a:0,
+  e:"Gaussian quadrature with n points is exact for polynomials of degree up to 2n − 1, that is 3 for n = 2."},
+ {q:"A very narrow load falls between the Gauss points of a large element. What does the calculation give?",o:["the load is practically ignored and the solution is far too small","the load is correctly distributed to the nodes","the calculation stops with an error"],a:0,
+  e:"The integral of the load is approximated only from its values at the Gauss points. The mesh must be finer than the details of the load, at least locally."}
+];

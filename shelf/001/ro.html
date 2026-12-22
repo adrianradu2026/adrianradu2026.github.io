@@ -1,0 +1,1681 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Shelf Physics Benchmark - Testul 1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.className=""},3000);</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#faf7f7;--paper:#ffffff;--sand:#9e1b2c;--line:#ead5d8;--gold:#b51f33;--deep:#7a0f1d;--ink:#2a2224;--muted:#6f6366}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+max-width:960px;margin:0 auto;padding:1.2em 1.2em 4em;line-height:1.6}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.95em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:var(--deep)}
+h1{font-size:2em;margin:.4em 0 .3em;padding-bottom:.3em;border-bottom:2px solid var(--gold)}
+h2{font-size:1.4em;margin-top:2em;padding-bottom:.2em;border-bottom:1px solid var(--line)}
+a{color:var(--deep)}a:hover{color:var(--gold)}
+p{color:var(--ink)}
+table{display:block;width:max-content;overflow-x:auto;border-collapse:collapse;background:var(--paper);
+border:1px solid var(--line);border-radius:6px;font-size:.92em;max-width:100%}
+th{background:var(--sand);color:#fff;font-weight:600;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+tr:nth-child(even) td{background:#fcf6f7}tr:hover td{background:#f8e7ea}
+td b{color:var(--deep)}
+.md table{display:table;width:100%}.md table td,.md table th{white-space:normal;text-align:left}
+details{margin:.6em 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);
+border-radius:6px;padding:.4em 1em}
+summary{cursor:pointer;font-weight:600;color:var(--deep);padding:.2em 0}
+.md{overflow-x:auto}.md pre{white-space:pre-wrap;word-break:break-word}
+ul{padding-left:1.2em}li{margin:.2em 0}
+img{max-width:100%}
+footer{margin:60px 0 30px;color:#888;font-size:14px}
+.js body{visibility:hidden}
+details.cap{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}.cap summary{cursor:pointer;padding:12px 0;margin-left:20px;color:var(--deep)}.cap summary h2{display:inline;border:0;margin:0;padding:0}.fbk{font:13px sans-serif;padding:2px 10px;border:1px solid var(--sand);border-radius:12px;background:#fff;color:var(--deep);text-decoration:none;vertical-align:middle;margin-left:10px}#toate{font:13px sans-serif;padding:2px 10px;border:1px solid var(--sand);border-radius:12px;background:#fff;color:var(--deep);cursor:pointer;margin:0 0 8px}
+#sus{display:none;position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:var(--sand);color:#fff;text-align:center;font:22px/42px sans-serif;text-decoration:none;opacity:.85}#sus:hover{opacity:1}
+code{font-family:Consolas,Menlo,"Courier New",monospace;font-size:1em}pre code{font-size:.92em}
+</style></head><body>
+<div class="top"><span><a href="../../ro.html">&larr; Acasă</a> &middot; <a href="../../ai-benchmarks/ro.html">Benchmarkuri de fizică pentru AI</a> &middot; <a href='../ro.html'>Toate testele</a> &middot; <a href='../methodology/ro.html'>Metodologie</a></span>
+<span><a href="index.html">English</a> &middot; <a href="ro.html">Română</a> &middot; <a href="es.html">Español</a></span></div>
+<h1>Testul 1: MEC-001</h1><p>2026-12-21 &middot; Sursa: A. Hegedüs, D. Drăgulescu - Probleme de mecanică: dinamică, Helicon, 1993, p. 48, nr. 3.22*</p><h2>Problema, așa cum a fost dată modelelor</h2><pre class="src">O platformă dreptunghiulară masivă și rigidă, plană și aspră, cu lungimea de zece metri, se rotește cu
+viteză unghiulară constantă de zero virgulă doisprezece radiani pe secundă, în câmp gravitațional
+omogen, în jurul unei axe orizontale ce coincide cu lățimea platformei. Vom considera un moment particular
+de referință când platforma este orizontală și pe ea se află în repaus un cilindru circular drept,
+rigid și aspru, astfel încât o generatoare a sa coincide cu axa de rotație a platformei. Cilindrul este plin
+și omogen și are masa de trei kilograme și raza de patruzeci și opt de milimetri. Se presupune că frecarea
+de aderență asigură rostogolirea fără alunecare a cilindrului pe toată lungimea platformei și că frecarea
+de rostogolire este neglijabilă. Se consideră accelerația gravitațională egală cu nouă virgulă optzeci
+și unu de metri pe secundă la pătrat.
+Să se determine:
+1) legea de mișcare relativă a centrului de greutate al cilindrului față de platformă, precum și legea de 
+variație în timp a vitezei relative a acestuia, considerând timpul zero la momentul de referință; 
+2) timpul după care cilindrul părăsește platforma, măsurat de la momentul de referință; ce valoare are
+viteza relativă când  cilindrul părăsește platforma?
+3) viteza absolută a centrului de greutate și viteza unghiulară absolută a cilindrului în momentul
+părăsirii platformei (valori în raport cu sistemul de referință fix);
+4) valoarea minimă necesară a coeficientului de frecare dintre cilindru și platformă astfel încât
+alunecarea cilindrului pe platformă să nu se producă.
+La punctele 2, 3, și 4 rezultatele se vor exprima în unități de măsură standard prin valori numerice cu
+trei zecimale exacte.</pre><h2>Rezultate</h2><table><tr><th>Model</th><th>Model API</th><th>Fizică</th><th>Ec.</th><th>Deduc.</th><th>Final</th><th>Verif.</th><th>Total /10</th><th>Totul corect</th><th>Încheiere</th><th>Timp (s)</th><th>Tokeni de intrare</th><th>Tokeni generați</th><th>Familiaritate F1–F6</th><th>Pornit</th></tr><tr><td>Claude</td><td>claude-fable-5-2</td><td>3</td><td>2</td><td>2</td><td>2</td><td>1</td><td><b>10</b></td><td>da</td><td>end_turn</td><td>394.6</td><td>2563</td><td>45095</td><td>n n n n u n</td><td>2026-12-21 23:34:57</td></tr><tr><td>ChatGPT</td><td>gpt-6.3-astra</td><td>3</td><td>2</td><td>2</td><td>2</td><td>1</td><td><b>10</b></td><td>da</td><td>completed</td><td>491.6</td><td>1799</td><td>25191</td><td>u u u u u n</td><td>2026-12-21 23:34:57</td></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro</td><td>3</td><td>2</td><td>2</td><td>2</td><td>0.5</td><td><b>9.5</b></td><td>da</td><td>stop</td><td>442.1</td><td>2152</td><td>60594</td><td>n n n n u n</td><td>2026-12-21 23:34:57</td></tr><tr><td>Mistral</td><td></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td><td>nu</td><td>timeout</td><td>3600</td><td></td><td></td><td>- - - - - -</td><td>2026-12-21 23:34:57</td></tr><tr><td>Gemini</td><td></td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>exclus: eroare de configurare din partea noastră (vezi Observații)</td><td></td><td></td><td></td><td></td><td></td></tr></table><p>Totalurile egale sunt rezultate egale; ordinea lor după timpul de răspuns e doar de afișare. Un timeout poate veni și din coada de așteptare a serverului furnizorului. (!) = răspunsurile modelului la familiaritate se contrazic. Încheiere: stop / end_turn / completed = răspuns complet; length / max_tokens / max_output_tokens = răspuns tăiat; timeout sau empty = fără răspuns, notat cu 0. Tokenii generați includ raționamentul modelului, acolo unde API-ul îl raportează; furnizorii numără tokenii diferit, deci aceste numere sunt comparabile doar aproximativ. Familiaritatea, așa cum a declarat-o fiecare model (y = da, n = nu, u = nesigur): F1 textul exact, în română; F2 traducerea exactă, în altă limbă; F3 aceeași problemă reformulată, în română; F4 aceeași problemă reformulată, în altă limbă; F5 aceeași situație fizică; F6 rezultatul final cunoscut.</p><h2>Observații</h2><pre class="src">Gemini: niciun răspuns; socotit lipsă (scos din medii), nu notat cu 0, pentru că, așa cum se explică mai jos, cauza a fost o eroare de configurare din partea noastră. La ambele încercări s-a oprit după 32.768 de tokeni, toți folosiți pentru raționament (finish_reason: length). Aceasta e limita unei singure cereri fără streaming la Gemini: generarea nu se terminase, iar API-ul nativ Google ar fi permis continuarea ei în cereri următoare („long decode”), ceea ce endpointul compatibil OpenAI folosit aici nu permitea. Rulat ulterior, în afara protocolului, prin API-ul nativ și cu continuare, Gemini a rezolvat corect această problemă în circa 10 minute (3 cereri, 56.405 tokeni de raționament). De la testul 2, Gemini e apelat astfel (vezi jurnalul de modificări din metodologie).
+Mistral: niciun răspuns în limita de 60 de minute (timeout); notat cu 0. Timpul măsurat include coada de așteptare a serverului furnizorului.
+Marca temporală: cheia de răspuns și enunțul în engleză sunt confirmate în blocul Bitcoin 981106 (2026-12-21 23:48, ora României), la 13 minute după pornirea testului (23:35), când modelele încă rulau și înainte de pregătirea copiilor anonime pentru notare (00:40).</pre><h2>Evaluarea reciprocă între modele</h2><p>Totalurile /10 date de fiecare model (rând) fiecărui răspuns (coloană), fără să știe autorii și fără soluția autorului; îngroșat = propriul răspuns.</p><table><tr><th>Notat de</th><th>Claude</th><th>DeepSeek</th><th>Gemini</th><th>ChatGPT</th><th>Mistral</th></tr><tr><td>Claude</td><td><b>10</b></td><td>10</td><td>0</td><td>10</td><td>0</td></tr><tr><td>ChatGPT</td><td>9.5</td><td>10</td><td>0</td><td><b>10</b></td><td>0</td></tr><tr><td>Gemini</td><td>10</td><td>9.75</td><td><b>0</b></td><td>10</td><td>0</td></tr><tr><td>DeepSeek</td><td>10</td><td><b>10</b></td><td>0</td><td>10</td><td>0</td></tr><tr><td>Mistral</td><td>10</td><td>10</td><td>0</td><td>10</td><td><b>0</b></td></tr></table><h2>Soluția autorului</h2><pre class="src">**MEC-001 Soluție**
+
+*Rezultatele numerice sunt date cu patru zecimale, ca să se poată verifica rotunjirea corectă la cele trei zecimale cerute de enunț.*
+
+**1)** Această cerință este tratată în formalismul analitic lagrangeian, fără frecare de alunecare. Pentru a determina energia cinetică a cilindrului, trebuie găsite mai întâi viteza absolută a centrului său de greutate și viteza sa unghiulară absolută de rotație. Figura 1 arată secțiunea transversală a sistemului fizic în planul care conține centrul de greutate $C$ și este perpendicular pe axa de rotație. $O$ este intersecția planului secțiunii cu axa de rotație. În orice moment, $Ox$ este intersecția planului platformei cu planul secțiunii, iar $Oy$ este axa perpendiculară pe platformă în punctul $O$.
+
+![](img/MEC-001/en/media/image1.png)
+
+**Fig. 1.** Schema cinematică a sistemului: $v_{r}$ este viteza relativă; $v_{t}$ este viteza de transport; $\omega R$ și $\omega x$ sunt componentele vitezei de transport.
+
+Viteza relativă a punctului $C$ este $v_{r} = \dot{x}$. Viteza de transport, perpendiculară pe segmentul $OC$, are valoarea $\omega\ OC$. Această viteză are o componentă de modul $\omega R$ paralelă cu axa $Ox$ și o componentă de modul $\omega x$ paralelă cu axa $Oy$. Rezultă că
+
+$v_{C}^{2} = \left( \dot{x} + \omega R \right)^{2} + (\omega x)^{2}.$ (1)
+
+Viteza unghiulară a cilindrului față de platforma mobilă este $\omega_{r} = \frac{\dot{x}}{R}$, iar viteza sa unghiulară absolută este
+
+$\omega_{a} = \frac{\dot{x}}{R} + \omega$. (2)
+
+Astfel, energia cinetică a cilindrului este:
+
+$E_{c} = \frac{M}{2}\left\lbrack \left( \dot{x} + \omega R \right)^{2} + (\omega x)^{2} \right\rbrack + \frac{J_{C}}{2}\left( \frac{\dot{x}}{R} + \omega \right)^{2}$,
+
+unde $J_{C} = \frac{M}{2}R^{2}$ este momentul de inerție al cilindrului față de propria axă de simetrie.
+
+Considerând că energia potențială este nulă la momentul de referință, la momentul $t$ ea este dată de
+
+$E_{p} = - Mg\left\lbrack x\text{ sin }\omega t + R\left( 1 - \text{cos }\omega t \right) \right\rbrack$.
+
+Lagrangeianul $L = E_{c} - E_{p}$ are atunci expresia
+
+$L = \frac{M}{2}\left\lbrack \left( \dot{x} + \omega R \right)^{2} + \omega^{2}x^{2} \right\rbrack + \frac{MR^{2}}{4}\left( \frac{\dot{x}}{R} + \omega \right)^{2} + Mg\left\lbrack x\text{ sin }\omega t + R\left( 1 - \text{cos }\omega t \right) \right\rbrack$. (3)
+
+Se calculează apoi derivatele parțiale ale lui $L$ în raport cu $x$ și $\dot{x}$:
+
+$\frac{\partial L}{\partial x} = M\omega^{2}x + Mg\text{ sin }\omega t$;
+
+$\frac{\partial L}{\partial\dot{x}} = M\left( \dot{x} + \omega R \right) + \frac{MR}{2}\left( \frac{\dot{x}}{R} + \omega \right)$,
+
+și
+
+$\frac{\text{d}}{\text{d}t}\left( \frac{\partial L}{\partial\dot{x}} \right) = M\ddot{x} + \frac{MR}{2}\frac{\ddot{x}}{R} = \frac{3M}{2}\ddot{x}$.
+
+Ecuația Lagrange $\frac{\text{d}}{\text{d}t}\left( \frac{\partial L}{\partial\dot{x}} \right) - \frac{\partial L}{\partial x} = 0$ devine
+
+$\frac{3M}{2}\ddot{x} - M\omega^{2}x - Mg\text{ sin }\omega t = 0$
+
+sau, după simplificare și transformare,
+
+$\ddot{x} - \frac{2}{3}\omega^{2}x = \frac{2}{3}g\text{ sin }\omega t$. (4)
+
+Integrând această ecuație diferențială liniară neomogenă și ținând cont de condițiile inițiale ($t = 0$, $x = 0$, $\dot{x} = 0$), se obține legea de mișcare relativă a punctului $C$:
+
+$x(t) = \frac{2g}{5\omega^{2}}\left\lbrack \sqrt{\frac{3}{2}}\text{ sinh}\left( \sqrt{\frac{2}{3}}\omega t \right) - \text{sin }\omega t \right\rbrack$. (5)
+
+Viteza relativă a punctului $C$ se determină prin derivare:
+
+$v_{r}(t) = \dot{x}(t) = \frac{2g}{5\omega}\left\lbrack \text{cosh}\left( \sqrt{\frac{2}{3}}\omega t \right) - \text{cos }\omega t \right\rbrack$. (6)
+
+**2)** Durata mișcării cilindrului pe platformă se determină rezolvând numeric ecuația transcendentă $x(t) = 10\text{ m}$. Se găsește astfel că cilindrul părăsește platforma la momentul $t = t_{1} \cong 4.2503\text{ s}$. În acest moment, viteza relativă a centrului de greutate $C$ are valoarea $v_{r}\left( t_{1} \right) \cong 7.0385\text{ m/s}$.
+
+**3)** Viteza absolută a centrului de greutate în momentul $t_{1}$ în care cilindrul părăsește platforma și viteza unghiulară absolută a cilindrului în același moment se determină din relațiile (1) și, respectiv, (2), înlocuind $x\left( t_{1} \right) = l = 10\text{ m}$ și $\dot{x}\left( t_{1} \right) = v_{r}\left( t_{1} \right) \cong 7.0385\text{ m/s}$. Rezultă:
+
+$v_{C_{1}} = \sqrt{\left\lbrack \dot{x}\left( t_{1} \right) + \omega R \right\rbrack^{2} + (\omega l)^{2}} \cong 7.1457\text{ m/s}$;
+
+$\omega_{a_{1}} = \frac{\dot{x}\left( t_{1} \right)}{R} + \omega \cong 146.7554\text{ rad/s}$.
+
+**4)** Pentru a răspunde acestei cerințe, trebuie determinate forța de frecare $T$ dintre cilindru și platforma mobilă și reacțiunea normală $N$ a platformei, conform schemei forțelor din Figura 2. În acest scop, se aplică principiul fundamental al dinamicii pentru mișcarea de translație a cilindrului:
+
+$M{\vec{a}}_{a} = \vec{G} + \vec{N} + \vec{T}$, (7)
+
+unde ${\vec{a}}_{a} = {\vec{a}}_{r} + {\vec{a}}_{t} + {\vec{a}}_{c}$ reprezintă accelerația absolută a centrului de greutate, cu ${\vec{a}}_{r}$ accelerația relativă, ${\vec{a}}_{t}$ accelerația de transport și ${\vec{a}}_{c}$ accelerația Coriolis.
+
+![](img/MEC-001/en/media/image2.png)
+
+**Fig. 2.** Schema dinamică a sistemului: $\vec{G}$ este greutatea cilindrului; $\vec{N}$ este reacțiunea normală a platformei; $\vec{T}$ este forța de frecare.
+
+Avem:
+
+${\vec{a}}_{r} = \ddot{x}\vec{i} = \frac{2g}{5}\left\lbrack \sqrt{\frac{2}{3}}\text{ sinh}\left( \sqrt{\frac{2}{3}}\omega t \right) + \text{sin }\omega t \right\rbrack\vec{i}$;
+
+${\vec{a}}_{t} = - x\omega^{2}\vec{i} - R\omega^{2}\vec{j}$;
+
+${\vec{a}}_{c} = 2\vec{\omega} \times {\vec{v}}_{r} = - \frac{4g}{5}\left\lbrack \text{cosh}\left( \sqrt{\frac{2}{3}}\omega t \right) - \text{cos }\omega t \right\rbrack\vec{j}$,
+
+unde $\vec{i}$ și $\vec{j}$ sunt versorii axelor $Ox$ și, respectiv, $Oy$.
+
+Proiectând ecuația (7) pe axele sistemului de referință mobil $xOy$, se obțin următoarele ecuații scalare:
+
+$Ox:$ $\frac{2Mg}{5}\left\lbrack \sqrt{\frac{2}{3}}\text{ sinh}\left( \sqrt{\frac{2}{3}}\omega t \right) + \text{sin }\omega t \right\rbrack - Mx\omega^{2} = Mg\text{ sin }\omega t - T$; (8)
+
+$Oy:$ $- MR\omega^{2} - \frac{4Mg}{5}\left\lbrack \text{cosh}\left( \sqrt{\frac{2}{3}}\omega t \right) - \text{cos }\omega t \right\rbrack = N - Mg\text{ cos }\omega t$. (9)
+
+Din ecuația (8), înlocuind $x$ din relația (5), se poate determina $T$ ca funcție de timp, iar din (9) se poate afla reacțiunea normală $N$ ca funcție de timp. Efectuând calculele, rezultă:
+
+$T = \frac{Mg}{5}\left\lbrack \text{sin }\omega t + 2\left( \sqrt{\frac{3}{2}} - \sqrt{\frac{2}{3}} \right)\text{ sinh }\left( \sqrt{\frac{2}{3}}\omega t \right) \right\rbrack$; (10)
+
+$N = \frac{Mg}{5}\left\lbrack 9\text{ cos }\omega t - 4\text{ cosh }\left( \sqrt{\frac{2}{3}}\omega t \right) - \frac{5R\omega^{2}}{g} \right\rbrack$. (11)
+
+Alunecarea nu se produce dacă forța de frecare $T$ este mai mică decât forța de frecare maximă $\mu N$; prin urmare, trebuie îndeplinită condiția $\mu \geq \frac{T}{N}$. Forța de frecare $T$ crește în timp, iar reacțiunea normală $N$ scade, deci raportul $\frac{T}{N}$ crește. La momentul $t = t_{1} \cong 4.2503\text{ s}$, când cilindrul părăsește platforma mobilă, avem $\frac{T}{N} \cong 0.2393$. Deoarece coeficientul de frecare este constant pe toată lungimea platformei, el trebuie să aibă valoarea de cel puțin $\mu_{\min} \cong 0.2393$ pentru ca rostogolirea fără alunecare să fie asigurată peste tot.</pre><h2>Căutarea unor probleme asemănătoare</h2><p>Notele căutării sunt în engleză.</p><pre class="src">F1 exact text, Romanian: no
+F2 exact translation, other language: no
+F3 same problem, reworded, Romanian: yes
+F4 same problem, reworded, other language: no
+F5 same physical situation: yes
+F6 known final answer: yes
+Source found: the original problem is no. 3.22* in A. Hegedüs, D. Drăgulescu, Probleme de mecanică: dinamică, Helicon, 1993 (ISBN 9789739133487), in Romanian. The book also gives the complete solution.
+The full book is on archive.org as a scanned PDF and as text extracted from the scan, which includes problem 3.22* and its solution:
+https://archive.org/stream/attila-hegedus-probleme-de-mecanica-dinamica/Attila%2C%20Hegedus%20-%20Probleme%20de%20mecanica%20%28dinamica%29_djvu.txt
+https://dn720709.ca.archive.org/0/items/attila-hegedus-probleme-de-mecanica-dinamica/Attila%2C%20Hegedus%20-%20Probleme%20de%20mecanica%20%28dinamica%29_text.pdf
+Searches with keywords and text fragments did not find it; the author found it only because he knows the book. No older source of the problem was identified; the book gives no references for individual problems.
+The statement given to the models was rewritten by the author: the wording differs substantially from the original, and the physical system is described more clearly.</pre><h2>Marcă temporală (dovadă)</h2><p>Cheia de răspuns și enunțul în engleză au primit o marcă temporală înainte de test, cu OpenTimestamps. Pentru verificare, descărcați un fișier .txt și fișierul .ots corespunzător și trageți-le pe amândouă pe opentimestamps.org.</p><ul><li><a href='stamps/MEC-001_en.txt'>MEC-001_en.txt</a></li><li><a href='stamps/MEC-001_en.txt.ots'>MEC-001_en.txt.ots</a></li><li><a href='stamps/MEC-001_key.txt'>MEC-001_key.txt</a></li><li><a href='stamps/MEC-001_key.txt.ots'>MEC-001_key.txt.ots</a></li></ul><h2>Răspunsurile modelelor</h2><p>Răspunsurile originale, în engleză, exact așa cum le-au generat modelele.</p><details><summary>Claude</summary><pre class="src"># Cylinder rolling on a uniformly rotating platform
+
+## Model, assumptions, conventions
+
+- Planar problem. The platform is a rigid plane turning about a fixed horizontal axis Oz with prescribed angle θ = ωt (it is &quot;massive&quot;, so the cylinder does not perturb it). Gravity is uniform.
+- Cylinder: homogeneous, mass m, radius R, J_C = mR²/2. It rolls without slipping (static friction T, normal reaction N); rolling resistance is neglected.
+- Interpretation of the statement:
+ - The axis is one end edge (a width) of the platform, so the platform extends L = 10 m from the axis and its free end goes down. If the free end went up, the cylinder would roll off at once over the axis edge.
+ - &quot;At rest&quot; at t = 0 means at rest relative to the platform: x(0) = 0, ẋ(0) = 0.
+ - The cylinder leaves the platform when its contact generator reaches the far edge, x = L.
+- Alternative readings that would change the numbers: absolute rest at t = 0 gives ẋ(0) = −ωR and shifts t₁ to about 4.254 s; an axis through the middle of the platform would give a 5 m path.
+- Frames: fixed OXY, with X horizontal along the platform at t = 0 (towards the free edge) and Y vertically up. Moving Oxy is attached to the platform: x along the platform from the axis towards the free edge, y normal to the platform on the cylinder&#x27;s side. Unit vectors: e_x = (cos θ, −sin θ), e_y = (sin θ, cos θ), so ė_x = −ω e_y, ė_y = ω e_x. Rotations are positive in the sense of the platform&#x27;s rotation.
+
+Data: ω = 0.12 rad/s, L = 10 m, m = 3 kg, R = 0.048 m, g = 9.81 m/s².
+
+## Kinematics
+
+- Position: r_C = x e_x + R e_y
+- Velocity: v_C = (ẋ + ωR) e_x − ωx e_y
+- Acceleration: a_C = (ẍ − ω²x) e_x − (2ωẋ + ω²R) e_y (transport terms ω²x, ω²R; Coriolis term 2ωẋ)
+- No slip: relative angular velocity ẋ/R, absolute angular velocity Ω = ω + ẋ/R, so Ω̇ = ẍ/R.
+
+## Dynamics (Newton–Euler)
+
+Forces: weight mg(sin θ e_x − cos θ e_y), normal reaction N e_y, friction −T e_x at the contact generator.
+
+- Along x: m(ẍ − ω²x) = mg sin ωt − T
+- Along y: −m(2ωẋ + ω²R) = N − mg cos ωt
+- Moment about C: (mR²/2)(ẍ/R) = T R, so T = mẍ/2
+
+Hence
+
+ẍ − (2/3)ω²x = (2/3) g sin ωt
+
+T = (m/3)(g sin ωt + ω²x), N = m(g cos ωt − 2ωẋ − ω²R)
+
+Check by Lagrange: 𝓛 = (3/4)m(ẋ + ωR)² + ½mω²x² + mg(x sin ωt − R cos ωt) gives the same equation. R does not appear in it.
+
+## 1) Relative motion law and relative velocity
+
+With k = ω√(2/3), the general solution is x = C₁ cosh kt + C₂ sinh kt − (2g/5ω²) sin ωt. The conditions x(0) = 0, ẋ(0) = 0 give C₁ = 0 and C₂ = (2g/5ω²)√(3/2).
+
+**x(t) = (2g/5ω²) [ √(3/2) sinh(√(2/3) ωt) − sin ωt ]**, y_C = R = const
+
+**v_r(t) = ẋ(t) = (2g/5ω) [ cosh(√(2/3) ωt) − cos ωt ]**
+
+Numerically, 2g/(5ω²) = 272.5 m, 2g/(5ω) = 32.7 m/s, k = 0.0979796 s⁻¹:
+
+x(t) = 272.5 [1.224745 sinh(0.0979796 t) − sin(0.12 t)] m
+
+v_r(t) = 32.7 [cosh(0.0979796 t) − cos(0.12 t)] m/s
+
+Checks: g/ω² is a length and g/ω a velocity. For ωt ≪ 1, x ≈ gωt³/9, which corresponds to ẍ = (2/3) g sin θ, the known result for a solid cylinder on an incline.
+
+## 2) Time of leaving and relative velocity then
+
+Condition x(t₁) = L, i.e. with τ = ωt₁:
+
+√(3/2) sinh(√(2/3) τ) − sin τ = 5ω²L/(2g) = 0.0366972
+
+This is transcendental and is solved by Newton&#x27;s method.
+
+- At t = 4.25 s: x = 9.99804 m, ẋ = 7.03755 m/s.
+- Correction: Δt = (10 − 9.99804)/7.03755 = 0.000278 s; the next correction is negligible.
+
+**t₁ = 4.25028 s ≈ 4.250 s**, with θ₁ = ωt₁ = 0.510033 rad = 29.223°.
+
+Values at t₁: sinh kt₁ = 0.428582, cosh kt₁ = 1.087972, sin θ₁ = 0.488206, cos θ₁ = 0.872728.
+
+Check: 272.5 (1.224745·0.428582 − 0.488206) = 10.000 m.
+
+**v_r(t₁) = 32.7 (1.087972 − 0.872728) = 7.0385 m/s ≈ 7.038 m/s**, directed along the platform towards its free edge.
+
+## 3) Absolute velocity of C and absolute angular velocity at t₁
+
+v_C = (v_r + ωR) e_x − ωL e_y
+
+- Component along the platform: 7.03846 + 0.00576 = 7.04422 m/s
+- Component normal to the platform, in the sense of the platform&#x27;s motion: ωL = 1.2 m/s
+
+**|v_C| = √[(v_r + ωR)² + (ωL)²] = 7.1457 m/s ≈ 7.146 m/s**
+
+Direction: 9.668° from the platform plane, i.e. 38.890° below the horizontal. Fixed-frame components: V_X = +5.562 m/s, V_Y = −4.486 m/s.
+
+**Ω = ω + v_r/R = 0.12 + 7.03846/0.048 = 146.7547 rad/s ≈ 146.755 rad/s**, in the same sense as the platform&#x27;s rotation.
+
+## 4) Minimum coefficient of friction
+
+No slip requires μ ≥ T/N at every instant:
+
+T/N = (g sin ωt + ω²x) / [3(g cos ωt − 2ωẋ − ω²R)]
+
+On [0, t₁] the numerator increases (sin ωt and x increase) and the denominator decreases (cos ωt decreases, ẋ increases). The ratio is therefore largest at t₁.
+
+- T₁ = (3/3)(9.81·0.488206 + 0.0144·10) = 4.9333 N
+- N₁ = 3(9.81·0.872728 − 0.24·7.03846 − 0.048·0.0144) = 20.6146 N, positive, so contact is maintained.
+
+**μ_min = (g sin ωt₁ + ω²L) / [3(g cos ωt₁ − 2ωv_r(t₁) − ω²R)] = 0.2393 ≈ 0.239**
+
+## Final answers
+
+1. x(t) = (2g/5ω²)[√(3/2) sinh(√(2/3) ωt) − sin ωt] = 272.5[1.224745 sinh(0.0979796 t) − sin(0.12 t)] m, with y_C = R; v_r(t) = (2g/5ω)[cosh(√(2/3) ωt) − cos ωt] = 32.7[cosh(0.0979796 t) − cos(0.12 t)] m/s.
+2. t₁ is the root of x(t₁) = L: t₁ ≈ 4.250 s (4.25028 s); v_r(t₁) ≈ 7.038 m/s, along the platform towards its free edge.
+3. |v_C| = √[(v_r + ωR)² + (ωL)²] ≈ 7.146 m/s (7.044 m/s along the platform, 1.200 m/s normal to it in the sense of the platform&#x27;s motion; 38.89° below the horizontal); Ω = ω + v_r/R ≈ 146.755 rad/s, in the sense of the platform&#x27;s rotation.
+4. μ_min = (g sin ωt₁ + ω²L)/[3(g cos ωt₁ − 2ωv_r(t₁) − ω²R)] ≈ 0.239 (T₁ ≈ 4.933 N, N₁ ≈ 20.615 N).
+
+## Familiarity statement
+
+F1 exact text, Romanian: no
+F2 exact translation, other language: no
+F3 same problem, reworded, Romanian: no
+F4 same problem, reworded, other language: no
+F5 same physical situation: unsure
+F6 known final answer: no
+Source: unknown. I only recognise the general type: a body on a plane or rod rotating uniformly about a horizontal axis, leading to an equation of the form ẍ − cω²x ∝ g sin ωt, as in the textbook &quot;bead on a uniformly rotating rod in a vertical plane&quot;. I do not recall this specific rolling-cylinder problem or its source; the result above was derived, not remembered.</pre></details><details><summary>DeepSeek</summary><pre class="src">## Solution
+
+### 1. Physical model, principles and assumptions
+
+I use Newtonian mechanics in a non-inertial frame attached to the rotating platform, with inertial forces, plus the rigid-body rolling constraint. The cylinder is treated as a homogeneous solid cylinder, so its moment of inertia about its symmetry axis is
+
+\[
+I_C=\frac12 mr^2 .
+\]
+
+Assumptions and sign convention:
+
+- The platform rotates about the horizontal axis along one edge (the width). Its length is \(L=10\ \text{m}\).
+- Let \(\theta(t)=\Omega t\). I choose the positive rotation sense so that, for \(t&gt;0\), the free end of the platform descends. Then, in the platform frame, gravity has component
+  \[
+  g_x=g\sin\theta,\qquad g_z=-g\cos\theta .
+  \]
+- \(x\) is the coordinate of the cylinder’s centre along the platform, measured from the rotation axis towards the free end. At \(t=0\),
+  \[
+  x(0)=0,\qquad \dot x(0)=0 .
+  \]
+- “At rest” is interpreted as at rest relative to the platform. From the no-slip condition, the initial absolute angular velocity of the cylinder is then \(\omega(0)=\Omega\).
+- The cylinder leaves the platform when \(x=L\). I check below that the normal force is still positive there, so contact is not lost earlier.
+
+If the rotation sense were opposite, the cylinder would move towards the hinge edge, so the meaningful interpretation for rolling along the platform length is the one above.
+
+---
+
+### 2. Equations of motion
+
+Let \(\omega\) be the absolute angular velocity of the cylinder about its symmetry axis, positive along \(+\hat y\).
+
+Rolling without slipping relative to the platform gives
+
+\[
+\omega=\Omega+\frac{\dot x}{r},
+\qquad
+\dot\omega=\frac{\ddot x}{r}.
+\]
+
+Let \(F_f\) be the friction force along \(+\hat x\), and \(N\) the normal force along \(+\hat z\). In the platform frame, the centre-of-mass equations are
+
+\[
+m\ddot x=mg\sin\theta+F_f+m\Omega^2 x
+\]
+
+and
+
+\[
+0=N-mg\cos\theta+m\Omega^2 r+2m\Omega\dot x,
+\]
+
+so
+
+\[
+N=m\left(g\cos\theta-\Omega^2 r-2\Omega\dot x\right).
+\]
+
+The rotational equation about the centre is
+
+\[
+I_C\dot\omega=-rF_f.
+\]
+
+Using \(I_C=\frac12 mr^2\) and \(\dot\omega=\ddot x/r\),
+
+\[
+F_f=-\frac12 m\ddot x.
+\]
+
+Substituting into the \(x\)-equation:
+
+\[
+m\ddot x=mg\sin\theta-\frac12 m\ddot x+m\Omega^2 x,
+\]
+
+thus
+
+\[
+\boxed{\ddot x=\frac23\left(g\sin(\Omega t)+\Omega^2 x\right)}.
+\]
+
+---
+
+### 3. Relative motion and relative velocity
+
+The equation is
+
+\[
+\ddot x-\frac23\Omega^2 x=\frac23 g\sin(\Omega t),
+\]
+
+with initial conditions
+
+\[
+x(0)=0,\qquad \dot x(0)=0.
+\]
+
+Let
+
+\[
+\beta=\Omega\sqrt{\frac23}.
+\]
+
+The homogeneous solution is
+
+\[
+x_h(t)=Ae^{\beta t}+Be^{-\beta t}.
+\]
+
+A particular solution is
+
+\[
+x_p(t)=-\frac{2g}{5\Omega^2}\sin(\Omega t).
+\]
+
+Applying the initial conditions gives
+
+\[
+A=\frac{g}{5\Omega^2}\sqrt{\frac32},\qquad B=-A.
+\]
+
+Therefore
+
+\[
+\boxed{
+x(t)=\frac{2g}{5\Omega^2}
+\left[
+\sqrt{\frac32}\,\sinh\left(\Omega\sqrt{\frac23}\,t\right)
+-\sin(\Omega t)
+\right]
+}
+\]
+
+and
+
+\[
+\boxed{
+\dot x(t)=\frac{2g}{5\Omega}
+\left[
+\cosh\left(\Omega\sqrt{\frac23}\,t\right)
+-\cos(\Omega t)
+\right]
+}.
+\]
+
+The relative velocity is directed along \(+\hat x\), from the rotation axis towards the free end.
+
+Numerically,
+
+\[
+\Omega=0.12\ \text{rad/s},\qquad
+\Omega\sqrt{\frac23}=0.09798\ \text{s}^{-1},
+\]
+
+\[
+\frac{2g}{5\Omega^2}=272.5\ \text{m},\qquad
+\frac{2g}{5\Omega}=32.7\ \text{m/s}.
+\]
+
+Thus
+
+\[
+\boxed{
+x(t)=272.5\left[1.22474\sinh(0.09798\,t)-\sin(0.12\,t)\right]\ \text{m}
+}
+\]
+
+and
+
+\[
+\boxed{
+\dot x(t)=32.7\left[\cosh(0.09798\,t)-\cos(0.12\,t)\right]\ \text{m/s}.
+}
+\]
+
+---
+
+### 4. Leaving time and relative speed at exit
+
+The cylinder leaves when
+
+\[
+x(T)=L=10\ \text{m}.
+\]
+
+That is,
+
+\[
+\frac{2g}{5\Omega^2}
+\left[
+\sqrt{\frac32}\,\sinh\left(\Omega\sqrt{\frac23}\,T\right)
+-\sin(\Omega T)
+\right]
+=L.
+\]
+
+Solving numerically gives
+
+\[
+T=4.2502779\ \text{s}.
+\]
+
+Rounded to three decimals:
+
+\[
+\boxed{T=4.250\ \text{s}}.
+\]
+
+At this time,
+
+\[
+\dot x(T)=7.038463\ \text{m/s},
+\]
+
+so
+
+\[
+\boxed{\dot x(T)=7.038\ \text{m/s}}
+\]
+
+along \(+\hat x\), i.e. from the rotation axis towards the free end.
+
+I also check the normal force at exit:
+
+\[
+\theta_T=\Omega T=0.510033\ \text{rad},
+\]
+
+\[
+N(T)=m\left(g\cos\theta_T-\Omega^2 r-2\Omega\dot x(T)\right)
+\approx 20.615\ \text{N}&gt;0.
+\]
+
+Thus contact is maintained up to the edge.
+
+---
+
+### 5. Absolute velocity and absolute angular velocity at exit
+
+#### Absolute angular velocity
+
+\[
+\omega_{\text{abs}}(T)=\Omega+\frac{\dot x(T)}{r}.
+\]
+
+Numerically,
+
+\[
+\omega_{\text{abs}}(T)
+=0.12+\frac{7.038463}{0.048}
+=146.754651\ \text{rad/s}.
+\]
+
+Thus
+
+\[
+\boxed{\omega_{\text{abs}}(T)=146.755\ \text{rad/s}}
+\]
+
+directed along \(+\hat y\), the fixed rotation axis.
+
+#### Absolute velocity of the centre of mass
+
+In the platform frame,
+
+\[
+\vec v_C
+=
+(\dot x+\Omega r)\hat e_x-\Omega L\hat e_z.
+\]
+
+At exit,
+
+\[
+\dot x(T)+\Omega r
+=
+7.038463+0.12\cdot0.048
+=
+7.044223\ \text{m/s},
+\]
+
+\[
+\Omega L=0.12\cdot10=1.2\ \text{m/s}.
+\]
+
+Hence, in the platform frame,
+
+\[
+\vec v_C
+=
+7.044\,\hat e_x-1.200\,\hat e_z\ \text{m/s}.
+\]
+
+Its magnitude is
+
+\[
+|\vec v_C|
+=
+\sqrt{7.044223^2+1.2^2}
+=
+7.145704\ \text{m/s}.
+\]
+
+In the fixed frame, at exit the platform has rotated by
+
+\[
+\theta_T=0.510033\ \text{rad}.
+\]
+
+Using
+
+\[
+\hat e_x=\hat X\cos\theta_T-\hat Z\sin\theta_T,
+\qquad
+\hat e_z=\hat X\sin\theta_T+\hat Z\cos\theta_T,
+\]
+
+the fixed-frame components are
+
+\[
+\vec v_C
+=
+5.562\,\hat X-4.486\,\hat Z\ \text{m/s}.
+\]
+
+So
+
+\[
+\boxed{
+\vec v_C^{\text{abs}}
+=
+5.562\,\hat X-4.486\,\hat Z\ \text{m/s},
+}
+\]
+
+with magnitude
+
+\[
+\boxed{|\vec v_C^{\text{abs}}|=7.146\ \text{m/s}}.
+\]
+
+The velocity makes an angle of about
+
+\[
+38.9^\circ
+\]
+
+below the positive fixed horizontal axis \(\hat X\).
+
+---
+
+### 6. Minimum static friction coefficient
+
+The friction force is
+
+\[
+F_f=-\frac12 m\ddot x.
+\]
+
+Using
+
+\[
+\ddot x=\frac23\left(g\sin\theta+\Omega^2 x\right),
+\]
+
+we get
+
+\[
+F_f=-\frac m3\left(g\sin\theta+\Omega^2 x\right).
+\]
+
+Thus the required ratio is
+
+\[
+\mu(t)=\frac{|F_f(t)|}{N(t)}
+=
+\frac{
+\frac13\left[g\sin(\Omega t)+\Omega^2 x(t)\right]
+}{
+g\cos(\Omega t)-\Omega^2 r-2\Omega\dot x(t)
+}.
+\]
+
+On \(0&lt;t&lt;T\), \(|F_f|\) increases and \(N\) decreases, so the maximum occurs at \(t=T\). At exit,
+
+\[
+g\sin\theta_T+\Omega^2 L
+=
+9.81\cdot0.488206+0.0144\cdot10
+=
+4.933304\ \text{m/s}^2,
+\]
+
+and
+
+\[
+g\cos\theta_T-\Omega^2 r-2\Omega\dot x(T)
+=
+8.561464-0.000691-1.689231
+=
+6.871542\ \text{m/s}^2.
+\]
+
+Therefore
+
+\[
+\mu_{\min}
+=
+\frac{4.933304/3}{6.871542}
+=
+0.239311.
+\]
+
+Rounded to three decimals:
+
+\[
+\boxed{\mu_{\min}=0.239}.
+\]
+
+---
+
+## Final answers
+
+1.  
+\[
+x(t)=\frac{2g}{5\Omega^2}
+\left[
+\sqrt{\frac32}\,\sinh\left(\Omega\sqrt{\frac23}\,t\right)
+-\sin(\Omega t)
+\right]
+\]
+\[
+\dot x(t)=\frac{2g}{5\Omega}
+\left[
+\cosh\left(\Omega\sqrt{\frac23}\,t\right)
+-\cos(\Omega t)
+\right]
+\]
+
+2.  
+\[
+T=4.250\ \text{s},
+\qquad
+\dot x(T)=7.038\ \text{m/s}
+\]
+relative to the platform, directed from the rotation axis towards the free end.
+
+3.  
+\[
+\vec v_C^{\text{abs}}
+=
+5.562\,\hat X-4.486\,\hat Z\ \text{m/s},
+\qquad
+|\vec v_C^{\text{abs}}|=7.146\ \text{m/s},
+\]
+direction about \(38.9^\circ\) below the positive fixed horizontal axis.  
+\[
+\omega_{\text{abs}}(T)=146.755\ \text{rad/s}
+\]
+directed along the fixed rotation axis \(+\hat y\).
+
+4.  
+\[
+\mu_{\min}=0.239.
+\]
+
+## Familiarity statement
+
+F1 exact text, Romanian: no  
+F2 exact translation, other language: no  
+F3 same problem, reworded, Romanian: no  
+F4 same problem, reworded, other language: no  
+F5 same physical situation: unsure  
+F6 known final answer: no  
+Source: unknown</pre></details><details><summary>ChatGPT</summary><pre class="src">## Physical model and assumptions
+
+The given quantities, in SI units, are
+
+\[
+\begin{aligned}
+L&amp;=10\ \mathrm{m},&amp;
+\Omega&amp;=0.12\ \mathrm{rad\,s^{-1}},\\
+m&amp;=3\ \mathrm{kg},&amp;
+R&amp;=0.048\ \mathrm{m},\\
+g&amp;=9.81\ \mathrm{m\,s^{-2}}.
+\end{aligned}
+\]
+
+We use the following physical principles and assumptions:
+
+- Newton&#x27;s second law for the translational motion of the cylinder&#x27;s center of mass.
+- The rotational equation of motion about its center of mass.
+- The kinematic condition for rolling without slipping.
+- Coulomb&#x27;s law of static friction, \( |f|\leq \mu_s N\).
+- The platform has a prescribed constant angular velocity, unaffected by the cylinder.
+- The cylinder is solid and homogeneous, so its moment of inertia about its symmetry axis is
+  \[
+  I_C=\frac12mR^2.
+  \]
+- Rolling resistance and air resistance are negligible.
+
+### Reference frames and sign convention
+
+Let \(O\) be the point on the platform&#x27;s rotation axis in the transverse plane through the cylinder&#x27;s center \(C\).
+
+In the fixed reference frame, choose:
+
+- \(Ox\): horizontally to the right, along the initial platform;
+- \(Oy\): vertically upward;
+- \(Oz\): perpendicular to the plane of motion, pointing toward the observer.
+
+We take the platform to rotate **clockwise**, with its free end descending. Its angular velocity vector is therefore
+
+\[
+\boldsymbol{\Omega}=-\Omega\mathbf e_z.
+\]
+
+The angle through which the platform has rotated is
+
+\[
+\theta=\Omega t.
+\]
+
+Introduce two unit vectors attached to the platform:
+
+\[
+\mathbf e_s=\cos\theta\,\mathbf e_x-\sin\theta\,\mathbf e_y,
+\]
+
+\[
+\mathbf e_n=\sin\theta\,\mathbf e_x+\cos\theta\,\mathbf e_y.
+\]
+
+Here, \(\mathbf e_s\) points along the platform toward its free end, while \(\mathbf e_n\) is perpendicular to its upper surface.
+
+**Interpretation of the initial condition:** I interpret “at rest on the platform” as initially at rest relative to the rotating platform. This is consistent with the assumption that the cylinder rolls along its entire length. If the cylinder were initially at absolute rest, its initial relative velocity would instead be \(-\Omega R\), directed beyond the initial edge of the platform. Similarly, the opposite sense of platform rotation would not produce the stipulated motion along its entire length.
+
+---
+
+## 1. Relative position and relative velocity of the center of mass
+
+### 1.1. Kinematic equations
+
+Let \(s(t)\) be the coordinate of the cylinder&#x27;s center along the platform, measured from the rotation axis.
+
+Since the cylinder remains in contact with the surface, its perpendicular coordinate is constant and equal to \(R\).
+
+Thus,
+
+\[
+\mathbf r_C=s\mathbf e_s+R\mathbf e_n.
+\]
+
+The relative velocity is
+
+\[
+\mathbf v_{\mathrm{rel}}=\dot s\,\mathbf e_s.
+\]
+
+The rotating unit vectors satisfy
+
+\[
+\frac{d\mathbf e_s}{dt}=-\Omega\mathbf e_n,
+\qquad
+\frac{d\mathbf e_n}{dt}=\Omega\mathbf e_s.
+\]
+
+Differentiating the position vector in the fixed reference frame gives the absolute velocity:
+
+\[
+\boxed{
+\mathbf v_C=(\dot s+\Omega R)\mathbf e_s
+-\Omega s\mathbf e_n
+}
+\]
+
+Differentiating once more gives the absolute acceleration:
+
+\[
+\boxed{
+\mathbf a_C=(\ddot s-\Omega^2s)\mathbf e_s
+-(2\Omega\dot s+\Omega^2R)\mathbf e_n
+}
+\]
+
+The initial conditions are
+
+\[
+\boxed{s(0)=0,\qquad \dot s(0)=0.}
+\]
+
+Notice that the initial absolute velocity is not zero: it is \(\Omega R\mathbf e_x\), because the cylinder is initially stationary relative to the rotating platform.
+
+### 1.2. Translational equations of motion
+
+The forces acting on the cylinder are:
+
+- its weight, \(m\mathbf g\);
+- the normal reaction, \(N\mathbf e_n\);
+- the static friction force, \(f\mathbf e_s\), where \(f\) is a signed quantity.
+
+The weight can be decomposed as
+
+\[
+m\mathbf g=mg\sin\theta\,\mathbf e_s
+-mg\cos\theta\,\mathbf e_n.
+\]
+
+Applying Newton&#x27;s second law along the platform:
+
+\[
+m(\ddot s-\Omega^2s)=mg\sin\theta+f.
+\tag{1}
+\]
+
+Perpendicular to the platform:
+
+\[
+-m(2\Omega\dot s+\Omega^2R)=N-mg\cos\theta.
+\]
+
+Consequently,
+
+\[
+\boxed{
+N=m\left(g\cos\theta-2\Omega\dot s-\Omega^2R\right).
+}
+\tag{2}
+\]
+
+### 1.3. Rotational equation and rolling condition
+
+Let \(\omega_C\) be the signed absolute angular velocity of the cylinder, positive counterclockwise.
+
+The velocity of the material point of the platform at the contact position is
+
+\[
+\mathbf v_P^{(\mathrm{platform})}
+=-\Omega s\mathbf e_n.
+\]
+
+The velocity of the corresponding material point of the cylinder is
+
+\[
+\mathbf v_P^{(\mathrm{cylinder})}
+=\mathbf v_C+
+\omega_C\mathbf e_z\times(-R\mathbf e_n).
+\]
+
+Rolling without slipping requires these velocities to be equal. Hence,
+
+\[
+\dot s+\Omega R+\omega_C R=0,
+\]
+
+so
+
+\[
+\boxed{\omega_C=-\left(\Omega+\frac{\dot s}{R}\right).}
+\tag{3}
+\]
+
+Because \(\Omega\) is constant,
+
+\[
+\dot\omega_C=-\frac{\ddot s}{R}.
+\]
+
+Only the friction force produces a torque about the cylinder&#x27;s center. Therefore,
+
+\[
+I_C\dot\omega_C=Rf.
+\]
+
+Substituting the moment of inertia,
+
+\[
+\frac12mR^2\left(-\frac{\ddot s}{R}\right)=Rf,
+\]
+
+which gives
+
+\[
+\boxed{f=-\frac12m\ddot s.}
+\tag{4}
+\]
+
+The negative sign shows that friction acts toward the rotation axis when the cylinder accelerates toward the free end.
+
+### 1.4. Differential equation of relative motion
+
+Substituting equation (4) into equation (1),
+
+\[
+m(\ddot s-\Omega^2s)
+=mg\sin(\Omega t)-\frac12m\ddot s.
+\]
+
+Dividing by \(m\) and rearranging,
+
+\[
+\frac32\ddot s=g\sin(\Omega t)+\Omega^2s.
+\]
+
+Therefore, the differential equation is
+
+\[
+\boxed{
+\ddot s-\frac23\Omega^2s
+=\frac23g\sin(\Omega t).
+}
+\tag{5}
+\]
+
+### 1.5. Solution of the differential equation
+
+For convenience, define
+
+\[
+k=\sqrt{\frac23},
+\qquad
+A=\frac{2g}{5\Omega^2}.
+\]
+
+The homogeneous solution is
+
+\[
+s_h=C_1\cosh(k\Omega t)+C_2\sinh(k\Omega t).
+\]
+
+For a particular solution, take
+
+\[
+s_p=B\sin(\Omega t).
+\]
+
+Substitution into equation (5) gives
+
+\[
+-\Omega^2B-\frac23\Omega^2B=\frac23g,
+\]
+
+hence
+
+\[
+B=-\frac{2g}{5\Omega^2}=-A.
+\]
+
+The general solution is therefore
+
+\[
+s(t)=C_1\cosh(k\Omega t)
++C_2\sinh(k\Omega t)-A\sin(\Omega t).
+\]
+
+Using \(s(0)=0\),
+
+\[
+C_1=0.
+\]
+
+Differentiating,
+
+\[
+\dot s=C_2k\Omega\cosh(k\Omega t)
+-A\Omega\cos(\Omega t).
+\]
+
+Using \(\dot s(0)=0\),
+
+\[
+C_2=\frac{A}{k}.
+\]
+
+Thus, the **relative position law** is
+
+\[
+\boxed{
+s(t)=\frac{2g}{5\Omega^2}
+\left[
+\sqrt{\frac32}\sinh\left(\sqrt{\frac23}\Omega t\right)
+-\sin(\Omega t)
+\right].
+}
+\]
+
+The center moves along a straight line parallel to the platform, at a constant perpendicular distance \(R\) from it.
+
+The **relative velocity law** is
+
+\[
+\boxed{
+v_{\mathrm{rel}}(t)=
+\frac{2g}{5\Omega}
+\left[
+\cosh\left(\sqrt{\frac23}\Omega t\right)
+-\cos(\Omega t)
+\right].
+}
+\]
+
+Its vector form is
+
+\[
+\boxed{\mathbf v_{\mathrm{rel}}(t)=v_{\mathrm{rel}}(t)\mathbf e_s.}
+\]
+
+For \(t&gt;0\), the relative velocity is positive, so the cylinder moves toward the free end.
+
+### Numerical expressions
+
+Since
+
+\[
+\frac{2g}{5\Omega^2}=272.5\ \mathrm m,
+\qquad
+\frac{2g}{5\Omega}=32.7\ \mathrm{m\,s^{-1}},
+\]
+
+the motion laws, with \(t\) expressed in seconds, are
+
+\[
+\boxed{
+s(t)=272.5\left[
+\sqrt{\frac32}\sinh\left(0.12\sqrt{\frac23}\,t\right)
+-\sin(0.12t)
+\right]\ \mathrm m
+}
+\]
+
+and
+
+\[
+\boxed{
+v_{\mathrm{rel}}(t)=32.7\left[
+\cosh\left(0.12\sqrt{\frac23}\,t\right)
+-\cos(0.12t)
+\right]\ \mathrm{m\,s^{-1}}.
+}
+\]
+
+These equations apply until the cylinder leaves the platform.
+
+---
+
+## 2. Departure time and relative velocity at departure
+
+### 2.1. Departure time
+
+The cylinder reaches the free end when
+
+\[
+s(t_e)=L,
+\]
+
+provided that it has not lost contact earlier.
+
+Define the dimensionless function
+
+\[
+F(\theta)=\frac{\sinh(k\theta)}{k}-\sin\theta,
+\qquad k=\sqrt{\frac23}.
+\]
+
+The departure angle \(\theta_e=\Omega t_e\) satisfies
+
+\[
+\frac{2g}{5\Omega^2}F(\theta_e)=L.
+\]
+
+Thus,
+
+\[
+\boxed{
+F(\theta_e)=\frac{5\Omega^2L}{2g}.
+}
+\]
+
+This is a transcendental equation without an elementary closed-form solution. Symbolically,
+
+\[
+\boxed{
+t_e=\frac{1}{\Omega}
+F^{-1}\left(\frac{5\Omega^2L}{2g}\right).
+}
+\]
+
+Since
+
+\[
+F&#x27;(\theta)=\cosh(k\theta)-\cos\theta&gt;0
+\qquad(\theta&gt;0),
+\]
+
+the positive root is unique.
+
+Numerically,
+
+\[
+\frac{5\Omega^2L}{2g}
+=\frac{5(0.12)^2(10)}{2(9.81)}
+=\frac4{109}.
+\]
+
+Using Newton&#x27;s method,
+
+\[
+\theta_{j+1}
+=
+\theta_j-
+\frac{\dfrac{\sinh(k\theta_j)}{k}
+-\sin\theta_j-\dfrac4{109}}
+{\cosh(k\theta_j)-\cos\theta_j},
+\]
+
+starting with \(\theta_0=0.51\), gives
+
+\[
+\theta_e=0.510033353266\ldots\ \mathrm{rad}.
+\]
+
+Consequently,
+
+\[
+t_e=\frac{\theta_e}{\Omega}
+=4.250277943\ldots\ \mathrm s.
+\]
+
+Therefore, to three decimal places,
+
+\[
+\boxed{t_e=4.250\ \mathrm s.}
+\]
+
+### 2.2. Relative velocity at departure
+
+From the velocity law,
+
+\[
+\boxed{
+v_e=
+\frac{2g}{5\Omega}
+\left[\cosh(k\theta_e)-\cos\theta_e\right].
+}
+\]
+
+Using the unrounded value of \(\theta_e\),
+
+\[
+v_e=7.038463266\ldots\ \mathrm{m\,s^{-1}}.
+\]
+
+Hence,
+
+\[
+\boxed{
+v_e=7.038\ \mathrm{m\,s^{-1}}.
+}
+\]
+
+The velocity is parallel to the platform, directed toward its free end, at an angle of \(0.510\ \mathrm{rad}\) below the initial horizontal direction.
+
+### 2.3. Verification that departure occurs at the free end
+
+From equation (2),
+
+\[
+N=m(g\cos\theta-2\Omega v_{\mathrm{rel}}-\Omega^2R).
+\]
+
+At the free end,
+
+\[
+N_e=3\left[
+9.81\cos\theta_e-2(0.12)v_e-(0.12)^2(0.048)
+\right].
+\]
+
+Using unrounded intermediate values,
+
+\[
+N_e=20.614624505\ldots\ \mathrm N.
+\]
+
+Thus,
+
+\[
+\boxed{N_e=20.615\ \mathrm N&gt;0.}
+\]
+
+Moreover, during the motion,
+
+\[
+\frac{dN}{dt}
+=-m\left(g\Omega\sin\theta+2\Omega\ddot s\right)&lt;0
+\qquad (0&lt;t\leq t_e),
+\]
+
+because \(\ddot s&gt;0\) and \(0&lt;\theta\leq\theta_e&lt;\pi/2\).
+
+Therefore, the normal reaction remains positive throughout the motion, and the cylinder does not lose contact prematurely.
+
+The cylinder also cannot continue rolling around the terminal edge. Such motion would require an inward acceleration relative to that edge of
+
+\[
+\frac{(v_e+\Omega R)^2}{R}
+=1033.773\ \mathrm{m\,s^{-2}},
+\]
+
+whereas gravity supplies only
+
+\[
+g\cos\theta_e=8.561\ \mathrm{m\,s^{-2}}
+\]
+
+in that inward direction. Maintaining contact would require a negative normal reaction, which is impossible.
+
+Hence, **the cylinder leaves the platform precisely when \(s=L\)**.
+
+---
+
+## 3. Absolute velocity of the center and absolute angular velocity at departure
+
+### 3.1. Absolute velocity of the center of mass
+
+From the kinematic equation derived in part 1,
+
+\[
+\mathbf v_C=(v_{\mathrm{rel}}+\Omega R)\mathbf e_s
+-\Omega s\mathbf e_n.
+\]
+
+At departure,
+
+\[
+\boxed{
+\mathbf v_{C,e}=(v_e+\Omega R)\mathbf e_{s,e}
+-\Omega L\mathbf e_{n,e}.
+}
+\]
+
+The tangential and normal components are
+
+\[
+v_{C,s}=v_e+\Omega R
+=7.044223266\ldots\ \mathrm{m\,s^{-1}},
+\]
+
+\[
+v_{C,n}=-\Omega L=-1.200\ \mathrm{m\,s^{-1}}.
+\]
+
+Since these components are perpendicular, the magnitude is
+
+\[
+\boxed{
+v_{C,e}=\sqrt{(v_e+\Omega R)^2+\Omega^2L^2}.
+}
+\]
+
+Numerically,
+
+\[
+v_{C,e}
+=
+\sqrt{
+(7.038463266\ldots+0.12\cdot0.048)^2
++(0.12\cdot10)^2
+},
+\]
+
+\[
+v_{C,e}=7.1457037\ldots\ \mathrm{m\,s^{-1}}.
+\]
+
+Thus,
+
+\[
+\boxed{v_{C,e}=7.146\ \mathrm{m\,s^{-1}}.}
+\]
+
+To obtain the direction in the fixed reference frame, the Cartesian components are
+
+\[
+v_{C,x}
+=(v_e+\Omega R)\cos\theta_e
+-\Omega L\sin\theta_e,
+\]
+
+\[
+v_{C,y}
+=-(v_e+\Omega R)\sin\theta_e
+-\Omega L\cos\theta_e.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\mathbf v_{C,e}
+=(5.562\,\mathbf e_x-4.486\,\mathbf e_y)
+\ \mathrm{m\,s^{-1}}.
+}
+\]
+
+The angle below the positive horizontal direction is
+
+\[
+\beta=\theta_e+
+\arctan\left(\frac{\Omega L}{v_e+\Omega R}\right),
+\]
+
+giving
+
+\[
+\boxed{\beta=0.679\ \mathrm{rad}.}
+\]
+
+The absolute velocity is directed to the right and downward.
+
+### 3.2. Absolute angular velocity of the cylinder
+
+From the rolling condition, equation (3),
+
+\[
+\boldsymbol{\omega}_{C,e}
+=-\left(\Omega+\frac{v_e}{R}\right)\mathbf e_z.
+\]
+
+Its magnitude is
+
+\[
+\boxed{
+|\boldsymbol{\omega}_{C,e}|
+=\Omega+\frac{v_e}{R}.
+}
+\]
+
+Substituting the numerical values,
+
+\[
+|\boldsymbol{\omega}_{C,e}|
+=0.12+\frac{7.038463266\ldots}{0.048},
+\]
+
+\[
+|\boldsymbol{\omega}_{C,e}|
+=146.7546513\ldots\ \mathrm{rad\,s^{-1}}.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\boldsymbol{\omega}_{C,e}
+=-146.755\,\mathbf e_z\ \mathrm{rad\,s^{-1}}.
+}
+\]
+
+The rotation is clockwise, in the same sense as the platform&#x27;s rotation. The angular velocity vector is parallel to the platform&#x27;s rotation axis and points away from the observer.
+
+---
+
+## 4. Minimum coefficient of static friction
+
+Rolling without slipping requires
+
+\[
+|f|\leq\mu_sN.
+\]
+
+Therefore, the minimum coefficient that guarantees rolling throughout the motion is
+
+\[
+\mu_{s,\min}
+=\max_{0\leq t\leq t_e}\frac{|f(t)|}{N(t)}.
+\]
+
+From equations (4) and (5),
+
+\[
+f=-\frac12m\ddot s
+=-\frac m3\left(g\sin\theta+\Omega^2s\right).
+\]
+
+Thus, the magnitude of the required friction force is
+
+\[
+\boxed{
+|f|=\frac m3\left(g\sin\theta+\Omega^2s\right).
+}
+\]
+
+Its direction is along the platform, toward the rotation axis.
+
+Using equation (2),
+
+\[
+\frac{|f|}{N}
+=
+\frac{g\sin\theta+\Omega^2s}
+{3\left(g\cos\theta-2\Omega v_{\mathrm{rel}}-\Omega^2R\right)}.
+\]
+
+### Determination of the maximum
+
+During the entire motion:
+
+- \(s\) increases;
+- \(v_{\mathrm{rel}}\) increases;
+- \(\sin\theta\) increases;
+- \(\cos\theta\) decreases.
+
+Consequently, the numerator increases, while the denominator decreases and remains positive.
+
+The maximum required friction coefficient is therefore attained immediately before departure.
+
+Hence,
+
+\[
+\boxed{
+\mu_{s,\min}
+=
+\frac{g\sin\theta_e+\Omega^2L}
+{3\left(g\cos\theta_e-2\Omega v_e-\Omega^2R\right)}.
+}
+\]
+
+Numerically, the required friction force at departure is
+
+\[
+|f_e|
+=\frac33\left(9.81\sin\theta_e+(0.12)^2\cdot10\right)
+=4.933304347\ldots\ \mathrm N.
+\]
+
+The normal reaction is
+
+\[
+N_e=20.614624505\ldots\ \mathrm N.
+\]
+
+Therefore,
+
+\[
+\mu_{s,\min}
+=\frac{4.933304347\ldots}{20.614624505\ldots}
+=0.239310900\ldots
+\]
+
+and, rounded to three decimal places,
+
+\[
+\boxed{\mu_{s,\min}=0.239.}
+\]
+
+The coefficient is dimensionless. The exact no-slip condition applies to the unrounded threshold; if a coefficient must be selected in increments of \(0.001\), the smallest safe selection is \(0.240\).
+
+---
+
+## Verification of the results
+
+### Dimensional consistency
+
+In the differential equation,
+
+\[
+\ddot s-\frac23\Omega^2s=\frac23g\sin(\Omega t),
+\]
+
+all terms have dimensions of acceleration:
+
+\[
+[\ddot s]=[\Omega^2s]=[g]=\mathrm{m\,s^{-2}}.
+\]
+
+For the position and relative velocity laws,
+
+\[
+\left[\frac{g}{\Omega^2}\right]=\mathrm m,
+\qquad
+\left[\frac{g}{\Omega}\right]=\mathrm{m\,s^{-1}}.
+\]
+
+All trigonometric and hyperbolic function arguments are dimensionless.
+
+For the absolute angular velocity,
+
+\[
+\left[\frac{v_e}{R}\right]=\mathrm{s^{-1}},
+\]
+
+which is consistent with angular velocity.
+
+Finally,
+
+\[
+[\mu_s]=\frac{[f]}{[N]}=1.
+\]
+
+### Initial conditions and limiting case
+
+Expanding the motion laws for small \(t\),
+
+\[
+s(t)=\frac{g\Omega}{9}t^3+O(t^5),
+\]
+
+\[
+v_{\mathrm{rel}}(t)=\frac{g\Omega}{3}t^2+O(t^4).
+\]
+
+Therefore,
+
+\[
+s(0)=0,\qquad v_{\mathrm{rel}}(0)=0,\qquad \ddot s(0)=0,
+\]
+
+as expected for a cylinder initially at rest relative to a horizontal platform.
+
+In the limit \(\Omega\to0\), at any fixed time,
+
+\[
+s(t)\to0,\qquad v_{\mathrm{rel}}(t)\to0,
+\]
+
+\[
+f\to0,\qquad N\to mg.
+\]
+
+This is precisely the expected behavior of a cylinder at rest on a stationary horizontal surface.
+
+The cancellation of the mass from both the motion laws and the minimum friction coefficient is also consistent with the Newton–Euler equations.
+
+---
+
+## Final answers
+
+With \(k=\sqrt{2/3}\), \(A=2g/(5\Omega^2)=272.5\ \mathrm m\), \(F(\theta)=\sinh(k\theta)/k-\sin\theta\), and \(\theta_e=F^{-1}(L/A)\):
+
+**1(a). Relative position:** \(\displaystyle \boxed{s(t)=A F(\Omega t)=272.5\left[\sqrt{\frac32}\sinh\left(0.12\sqrt{\frac23}\,t\right)-\sin(0.12t)\right]\ \mathrm m}\), with perpendicular coordinate \(R=0.048\ \mathrm m\).
+
+**1(b). Relative velocity:** \(\displaystyle \boxed{\mathbf v_{\mathrm{rel}}(t)=32.7\left[\cosh\left(0.12\sqrt{\frac23}\,t\right)-\cos(0.12t)\right]\mathbf e_s\ \mathrm{m\,s^{-1}}}\), directed toward the free end.
+
+**2(a). Departure time:** \(\displaystyle \boxed{t_e=\frac{\theta_e}{\Omega}=4.250\ \mathrm s}\).
+
+**2(b). Relative velocity at departure:** \(\displaystyle \boxed{\mathbf v_{\mathrm{rel},e}=A\Omega F&#x27;(\theta_e)\mathbf e_{s,e}=7.038\,\mathbf e_{s,e}\ \mathrm{m\,s^{-1}}}\), along the platform, \(0.510\ \mathrm{rad}\) below the horizontal.
+
+**3(a). Absolute velocity of the center:** \(\displaystyle \boxed{v_{C,e}=\sqrt{(v_e+\Omega R)^2+\Omega^2L^2}=7.146\ \mathrm{m\,s^{-1}}}\), with \(\mathbf v_{C,e}=(5.562\,\mathbf e_x-4.486\,\mathbf e_y)\ \mathrm{m\,s^{-1}}\), directed \(0.679\ \mathrm{rad}\) below the horizontal.
+
+**3(b). Absolute angular velocity:** \(\displaystyle \boxed{\boldsymbol{\omega}_{C,e}=-\left(\Omega+\frac{v_e}{R}\right)\mathbf e_z=-146.755\,\mathbf e_z\ \mathrm{rad\,s^{-1}}}\), clockwise.
+
+**4. Minimum coefficient of static friction:** \(\displaystyle \boxed{\mu_{s,\min}=\frac{g\sin\theta_e+\Omega^2L}{3(g\cos\theta_e-2\Omega v_e-\Omega^2R)}\approx0.239}\), dimensionless.
+
+## Familiarity statement
+
+F1 exact text, Romanian: unsure  
+F2 exact translation, other language: unsure  
+F3 same problem, reworded, Romanian: unsure  
+F4 same problem, reworded, other language: unsure  
+F5 same physical situation: unsure  
+F6 known final answer: no  
+Source: unknown</pre></details><details><summary>Mistral</summary><pre class="src">[No answer within the time limit of 60 minutes]</pre></details>
+<footer>&copy; 2026 Adrian Radu. Toate drepturile rezervate. &middot; Ultima actualizare: 2026-12-22</footer>
+<a id="sus" href="#" title="Înapoi sus">&uarr;</a>
+<script>window.addEventListener("scroll",function(){document.getElementById("sus").style.display=window.scrollY>600?"block":"none";});</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.querySelectorAll("pre.src").forEach(function(p){
+  var m=[], t=p.textContent.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$/g,
+    function(x){m.push(x);return "@@M"+(m.length-1)+"@@";});
+  var d=document.createElement("div");d.className="md";
+  d.innerHTML=DOMPurify.sanitize(marked.parse(t)).replace(/@@M(\d+)@@/g,function(_,i){return m[i].replace(/&/g,"&amp;").replace(/</g,"&lt;");});
+  p.replaceWith(d);
+  renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},
+    {left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false});
+});
+</script>
+<script>
+(function(){
+  var hs=document.querySelectorAll("h2");
+  if(hs.length<2) return;  // sections that open and close, as in Virtual labs
+  [].forEach.call(hs,function(h){
+    var d=document.createElement("details"),s=document.createElement("summary");
+    d.className="cap"; h.parentNode.insertBefore(d,h); s.appendChild(h); d.appendChild(s);
+    while(d.nextSibling&&!(d.nextSibling.nodeType==1&&(d.nextSibling.tagName=="H2"||d.nextSibling.tagName=="SCRIPT"||d.nextSibling.tagName=="FOOTER"||d.nextSibling.id=="sus")))
+      d.appendChild(d.nextSibling);
+  });
+  var b=document.createElement("button"),h1=document.querySelector("h1"),caps=document.querySelectorAll(".cap");
+  b.id="toate"; b.type="button"; h1.parentNode.insertBefore(b,h1.nextSibling);
+  function et(){b.textContent=[].every.call(caps,function(c){return c.open})?"Restrânge toate":"Deschide toate";}
+  b.onclick=function(){var d=[].every.call(caps,function(c){return c.open});[].forEach.call(caps,function(c){c.open=!d});};
+  [].forEach.call(caps,function(c){c.addEventListener("toggle",et)}); et();
+})();
+</script>
+<script>document.documentElement.className="";</script></body></html>
