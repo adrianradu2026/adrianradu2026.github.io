@@ -118,7 +118,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 {
-const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "oe": "o", "subj": "Feedback: moments of inertia", "nocyl": "no cylinders", "cyl": "cylinders", "nodata": "First record the signal (rotate and release) and wait for the recording to end.", "nint": "The number of periods must be a positive integer.", "need2": "Verifying the parallel-axis theorem needs at least two positions of the cylinders.", "fit": "From the line T² = f(r²)", "slope": "slope", "cat": "catalogue value", "bn": {"disc": "disc", "sph": "sphere", "cyl": "cylinder", "hol": "hollow cyl.", "ring": "ring", "cone": "cone", "plate": "plate", "rod": "rod"}};
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "oe": "o", "subj": "Feedback: moments of inertia", "nocyl": "no cylinders", "cyl": "cylinders", "nodata": "First record the signal (rotate and release) and wait for the recording to end.", "ncur": "Place the two cursors at different points of the signal.", "nint": "The number of periods must be a positive integer.", "need2": "Verifying the parallel-axis theorem needs at least two positions of the cylinders.", "fit": "From the line T² = f(r²)", "slope": "slope", "cat": "catalogue value", "bn": {"disc": "disc", "sph": "sphere", "cyl": "cylinder", "hol": "hollow cyl.", "ring": "ring", "cone": "cone", "plate": "plate", "rod": "rod"}};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
 const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
@@ -195,7 +195,7 @@ $('c2').onpointerdown=e=>{if(run||!data.length)return;const b=$('c2').getBoundin
 $('c2').onpointermove=e=>{if(!drag)return;const b=$('c2').getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-b.left-52)/(b.width-66)));if(drag===1)c1=Math.min(x,c2);else c2=Math.max(x,c1);drawSig();};
 $('c2').onpointerup=()=>{drag=null;};
 $('rec').onclick=()=>{const n=Math.round(+$('np').value);if(run||!data.length){$('msg').textContent=T.nodata;return;}if(!(n>=1)){$('msg').textContent=T.nint;return;}$('msg').textContent='';
-  const te=data[data.length-1][0],dt=Math.round((c2-c1)*te*1000)/1000,Tp=dt/n;rows.push({b:B.b,r:B.b==='rod'?+$('rp').value/100:0,dt,n,T:Tp,Ie:KCAT*Tp*Tp/(4*Math.PI**2),It:Ith()});table();};
+  const te=data[data.length-1][0],dt=Math.round((c2-c1)*te*1000)/1000,Tp=dt/n;if(!(dt>0)){$('msg').textContent=T.ncur;return;}rows.push({b:B.b,r:B.b==='rod'?+$('rp').value/100:0,dt,n,T:Tp,Ie:KCAT*Tp*Tp/(4*Math.PI**2),It:Ith()});table();};
 $('clr').onclick=()=>{rows=[];table();};
 setup();table();requestAnimationFrame(loop);
 

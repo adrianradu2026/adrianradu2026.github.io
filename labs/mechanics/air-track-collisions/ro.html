@@ -176,12 +176,13 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),X=q=>W*0.0
   for(let g=0;g<2;g++)for(const q of xs)if(q!==null&&Math.abs(q-XG[g])<DF/2000)blk[g]=true;
   xs.forEach((q,i)=>{if(q===null)return;const x0=X(q-LG/2),x1=X(q+LG/2),h=H*0.13;cx.fillStyle=i?'#9ec5e8':'#ff8ccf';cx.beginPath();cx.moveTo(x0,yt);cx.lineTo((x0+x1)/2,yt-h);cx.lineTo(x1,yt);cx.closePath();cx.fill();
     cx.fillStyle='#2a0920';cx.fillRect(X(q)-1.5,yt-h-H*0.17,3,H*0.17);cx.fillRect(X(q)-Math.max(2,X(DF/1000)-X(0))/2,yt-h-H*0.17,Math.max(4,X(DF/1000)-X(0)),H*0.06);
-    const a=i?c.a2:c.a1;cx.fillStyle='#ffd166';for(let k=0;k<a/50;k++){cx.fillRect(x0+4,yt-h*0.45+k*0,6,h*0.4);cx.fillRect(x1-10,yt-h*0.45,6,h*0.4);}
+    const a=i?c.a2:c.a1;cx.fillStyle='#ffd166';const bw=Math.max(2,Math.min(6,(x1-x0)/12));for(let k=0;k<a/50;k++){cx.fillRect(x0+4+k*(bw+1),yt-h*0.45,bw,h*0.4);cx.fillRect(x1-4-bw-k*(bw+1),yt-h*0.45,bw,h*0.4);}
     if(c.mo!=='lv'&&c.mo!=='x'){cx.fillStyle=c.bu==='e'?'#d8c8d2':c.bu==='r'?'#222':'#7dffb0';if(i===0)cx.fillRect(x1-2,yt-h*0.55,5,h*0.4);else cx.fillRect(x0-3,yt-h*0.55,5,h*0.4);}
     lab(cx,i?'2':'1',(x0+x1)/2,yt-h*0.25,'center','#2a0920');});
   XG.forEach((g,k)=>{const x=X(g),y0=yt-H*0.56;cx.strokeStyle='#d8c8d2';cx.lineWidth=3;cx.beginPath();cx.moveTo(x-12,yt);cx.lineTo(x-12,y0);cx.lineTo(x+12,y0);cx.lineTo(x+12,yt);cx.stroke();cx.lineWidth=1;
     cx.fillStyle=blk[k]?'#ff4fb0':'#5b2a46';cx.beginPath();cx.arc(x+12,yt-H*0.36,4,0,TAU);cx.fill();lab(cx,`${T.gate} ${k+1}`,x,y0-6);});
-  lab(cx,T['m_'+c.mo],W/2,H*0.1,'center','#ffd166');}
+  const m=T['m_'+c.mo],sp=[...m].map((ch,i)=>ch===' '?i:-1).filter(i=>i>=0).sort((p,q)=>Math.abs(p-m.length/2)-Math.abs(q-m.length/2))[0];cx.fillStyle='#ffd166';cx.font=F11;cx.textAlign='center';
+  [m.slice(0,sp),m.slice(sp+1)].forEach((s,j)=>cx.fillText(s,W/2,Math.max(10,H*0.1-6)+j*13,X(XG[1])-X(XG[0])-70));}
 function panel(){const v=CV.c1;if(!v)return;const{x:cx,W,H}=v,t=tnow(),E=run?run.ev.filter(q=>q.t+q.dt<=t):[];cx.clearRect(0,0,W,H);
   [0,1].forEach(g=>{const x=W*(0.02+g*0.33),w=W*0.31;cx.fillStyle='#120610';cx.fillRect(x,H*0.08,w,H*0.84);cx.strokeStyle='#7a2e62';cx.strokeRect(x,H*0.08,w,H*0.84);lab(cx,`${T.gate} ${g+1} — Δt`,x+8,H*0.2,'left');
     const L=E.filter(q=>q.g===g);cx.font='18px monospace';cx.textAlign='left';cx.fillStyle='#ff6b6b';for(let k=0;k<4;k++){const q=L[k];cx.fillText(`${k+1}: `+(q?(q.dt*1000).toFixed(2).replace('.',T.dec).padStart(7,' ')+' ms':'  ----.-- ms'.replace('.',T.dec)),x+12,H*(0.4+k*0.15));}});

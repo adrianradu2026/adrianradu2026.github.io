@@ -165,6 +165,7 @@ if($('snd'))$('snd').onchange=()=>{if($('snd').checked){try{actx=actx||new(windo
 
 const rnd=(a,b)=>a+(b-a)*Math.random(),SRC={cs:{g:0.0927,a:rnd(15,40),mu:{pb:1.24,fe:0.57}},co:{g:0.351,a:rnd(5,15),mu:{pb:0.66,fe:0.42}}},SHD={n:null,p1:['pb',1],p2:['pb',2],f2:['fe',2]},BG=0.10*rnd(0.9,1.1);   // dose-rate constant (µSv·m²/(h·MBq)), activity (MBq), attenuation coefficients (1/cm); shield material and thickness (cm); background (µSv/h)
 let rows=[],last=performance.now(),iC=BG,nz=0,fits={};
+let ls='cs';const src=()=>{const s=so();if(s!=='f')ls=s;return ls;};
 const so=()=>$('so').value,sh=()=>$('sh').value,rr=()=>+$('rr').value,key=()=>so()+'|'+sh(),
  Dt=(s,h,r)=>BG+(s==='f'?0:SRC[s].g*SRC[s].a/(r*r)*(SHD[h]?Math.exp(-SRC[s].mu[SHD[h][0]]*SHD[h][1]):1)),sgm=d=>Math.min(0.2,0.04/Math.sqrt(d))*($('tc').value==='s'?0.35:1),
  bgm=()=>{const P=rows.filter(q=>q.s==='f'&&q.ok);return P.length?P.reduce((a,q)=>a+q.D,0)/P.length:null;};
@@ -175,14 +176,14 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,s=so(),h=sh(),r=rr
   lab(cx,s==='f'?T.cls:T.cont,W*0.01,yb-H*0.2,'left');if(SHD[h]){const w=SHD[h][1]*W*0.012;cx.fillStyle=SHD[h][0]==='pb'?'#8a8f99':'#b07a5a';cx.fillRect(x0+W*0.012,yb-H*0.16,w,H*0.32);lab(cx,T.shd,x0+W*0.03,yb+H*0.2-4,'left','#c9d2da');}
   cx.fillStyle='#3a1230';cx.fillRect(xd,yb-H*0.07,W*0.07,H*0.14);cx.strokeStyle='#9ec5e8';cx.strokeRect(xd,yb-H*0.07,W*0.07,H*0.14);lab(cx,T.prb,xd+W*0.035,yb-H*0.11,'center','#9ec5e8');lab(cx,`r = ${dec(r,2)} m`,W*0.29,H-9,'center','#ffd166');
   const rg=+$('rg').value;gauge(cx,W*0.8,H*0.83,W*0.21,iC,rg,5,'µSv/h');lab(cx,T.met,W*0.8,H*0.96);}
-function plot(){const v=CV.c1;if(!v)return;fits={};const cx=v.x,b=bgm(),s=so()==='f'?'cs':so(),all=rows.filter(q=>q.s===s&&q.ok),{X,Y}=axes(v,0,Math.max(1,...all.map(q=>1/q.r**2))*1.1,0,Math.max(1,...all.map(q=>q.D))*1.12,'1/r² (m⁻²)','Ḋ − Ḋ_f (µSv/h)');const out=[];
+function plot(){const v=CV.c1;if(!v)return;fits={};const cx=v.x,b=bgm(),s=src(),all=rows.filter(q=>q.s===s&&q.ok),{X,Y}=axes(v,0,Math.max(1,...all.map(q=>1/q.r**2))*1.1,0,Math.max(1,...all.map(q=>q.D))*1.12,'1/r² (m⁻²)','Ḋ − Ḋ_f (µSv/h)');const out=[];
   if(b===null){$('fitr').innerHTML=all.length?T.nobg:'';return;}
   for(const[h,c]of[['n','#ff4fb0'],['p1','#9ec5e8'],['p2','#8de0a6'],['f2','#d98a5a']]){const Q=all.filter(q=>q.h===h);if(!Q.length)continue;const xs=Q.map(q=>1/q.r**2),ys=Q.map(q=>q.D-b);dots(cx,X,Y,xs,ys,c);if(new Set(Q.map(q=>q.r)).size>=4){const f=linfit(xs,ys);fits[h]=f;fitline(cx,X,Y,f,0,Math.max(...xs)*1.1,h===sh()?'#ffd166':'#7a5d70');if(h===sh()||h==='n')out.push(`${T.slope} (${T.shn[h]}) = <b>${dec(f.b,3)}${isFinite(f.sb)?' ± '+dec(f.sb,3):''}</b> µSv·m²/h`);}}
   $('fitr').innerHTML=out.length?out.join('<br>'):T.more;}
 function table(){$('tb').innerHTML=rows.map((q,i)=>`<tr><td>${i+1}</td><td>${T.sn[q.s]}</td><td>${q.s==='f'?'–':T.shn[q.h]}</td><td>${q.s==='f'?'–':dec(q.r,2)}</td><td>${dec(q.D,q.D<10?2:1)}</td><td ${okc(q.ok)}>${q.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((q,i)=>`${i+1}: ${q.s}, ${q.h}, r = ${q.r} m, D = ${q.D} uSv/h${q.ok?'':' (x)'}`).join('\n'));}
 $('rec').onclick=()=>{const d=num('dd'),rg=+$('rg').value,tr=Dt(so(),sh(),rr());if(!isFinite(d)||d<0||d>rg){$('msg').textContent=T.need;return;}if(tr>rg*1.02){$('msg').textContent=T.over;return;}const ok=near(d,tr,0.03*rg+2.5*sgm(tr)*tr);$('msg').textContent=ok?(tr<rg*0.09?T.small:''):T.badd;rows.push({s:so(),h:sh(),r:rr(),D:d,ok});table();$('dd').value='';};
 $('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
-$('chk').onclick=()=>{const a=num('aa'),hv=num('hv'),r1=num('r1'),s=so()==='f'?'cs':so(),f0=fits.n,fs=fits[sh()],out=[];
+$('chk').onclick=()=>{const a=num('aa'),hv=num('hv'),r1=num('r1'),s=src(),f0=fits.n,fs=fits[sh()],out=[];
   if(isFinite(a)){if(!f0||f0.b<=0)out.push(T.more);else{const own=f0.b/SRC[s].g,ok=near(a,own,0.02*own);out.push(`<span ${okc(ok)}>A: ${ok?T.okcalc+' ('+T.dev+' '+dec((own/SRC[s].a-1)*100,1)+' %)':T.bada}</span>`);}}
   if(isFinite(hv)){if(!f0||!fs||sh()==='n'||!(f0.b>fs.b&&fs.b>0))out.push(T.needs);else{const own=Math.LN2*SHD[sh()][1]*10/Math.log(f0.b/fs.b),ok=near(hv,own,0.03*own);out.push(`<span ${okc(ok)}>d½: ${ok?T.okcalc+' ('+T.tab+' '+dec(Math.LN2*10/SRC[s].mu[SHD[sh()][0]],1)+' mm)':T.badh}</span>`);}}
   if(isFinite(r1)){if(!f0||f0.b<=0)out.push(T.more);else{const own=Math.sqrt(f0.b),ok=near(r1,own,0.02*own);out.push(`<span ${okc(ok)}>r₁: ${ok?T.okcalc:T.badr}</span>`);}}

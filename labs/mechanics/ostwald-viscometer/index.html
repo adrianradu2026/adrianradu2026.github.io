@@ -114,7 +114,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 {
-const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Ostwald viscometer", "start": "Start", "stopw": "Stop", "areo": "hydrometer", "nom": "nominal constant", "bath": "Thermostatic bath", "lens": "Magnifier on the meniscus", "nort": "First measure a time: start the stopwatch at mark A and stop it at mark B.", "ref": "reference value", "needw": "also measure water in the same viscometer at the same temperature", "slope": "slope", "ln": {"w": "water", "et": "ethanol", "ac": "acetone", "ip": "isopropanol", "eg": "ethylene glycol", "gl": "glycerol 50%"}, "cn": {"c1": "no. 1", "c2": "no. 2"}};
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: Ostwald viscometer", "start": "Start", "stopw": "Stop", "areo": "hydrometer", "nom": "nominal constant", "bath": "Thermostatic bath", "lens": "Magnifier on the meniscus", "short": "The time is too short to be a flow time between the marks; measure again.", "nort": "First measure a time: start the stopwatch at mark A and stop it at mark B.", "ref": "reference value", "needw": "also measure water in the same viscometer at the same temperature", "slope": "slope", "ln": {"w": "water", "et": "ethanol", "ac": "acetone", "ip": "isopropanol", "eg": "ethylene glycol", "gl": "glycerol 50%"}, "cn": {"c1": "no. 1", "c2": "no. 2"}};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
 const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
@@ -192,7 +192,7 @@ function loop(t_){const D=Math.max(0,Math.min((t_-last)/1000,0.05))*+$('sp').val
 ['lq','cp'].forEach(id=>$(id).onchange=()=>{S=null;info();});$('tt').oninput=()=>{S=null;info();};
 $('fill').onclick=()=>{fill();sw={on:false,t0:0,t:0};$('ss').textContent=T.start;};
 $('ss').onclick=()=>{if(!sw.on){sw={on:true,t0:now_,t:0};$('ss').textContent=T.stopw;}else{sw.on=false;$('ss').textContent=T.start;}};
-$('rec').onclick=()=>{if(sw.on||sw.t<=0||!S){$('msg').textContent=T.nort;return;}$('msg').textContent='';rows.push({l:S.liq,T:S.T,c:S.cap,t:Math.round(sw.t*100)/100});sw.t=0;table();};
+$('rec').onclick=()=>{if(sw.on||sw.t<=0||!S){$('msg').textContent=T.nort;return;}if(sw.t<3){$('msg').textContent=T.short;return;}$('msg').textContent='';rows.push({l:S.liq,T:S.T,c:S.cap,t:Math.round(sw.t*100)/100});sw.t=0;table();};
 $('clr').onclick=()=>{rows=[];table();};
 info();table();requestAnimationFrame(loop);
 

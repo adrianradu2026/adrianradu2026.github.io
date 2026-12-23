@@ -178,6 +178,7 @@ function errbars(cx,X,Y,xs,ys,es,c){cx.strokeStyle=c||'#ff4fb0';xs.forEach((q,i)
 const rnd=(a,b)=>a+(b-a)*Math.random(),MR={na:{al:0.0840,fe:0.0840,cu:0.0836,pb:0.161},cs:{al:0.0747,fe:0.0735,cu:0.0727,pb:0.110},co:{al:0.0550,fe:0.0535,cu:0.0526,pb:0.0588}},   // mass attenuation coefficients (cm²/g) at 511, 662 and 1250 keV
  RHO={al:2.70,fe:7.87,cu:8.96,pb:11.35},TP={al:1.0,fe:0.5,cu:0.5,pb:0.2,un:0.4},COL={al:'#c9d2da',fe:'#9ec5e8',cu:'#d98a5a',pb:'#b8a9d9',un:'#d6c36a'},UN=['al','fe','cu','pb'][Math.floor(Math.random()*4)],N0={na:rnd(300,420),cs:rnd(380,520),co:rnd(250,350)},BG=2;
 let rows=[],last=performance.now(),fits={};
+let ls='cs';const src=()=>{const s=so();if(s!=='f')ls=s;return ls;};
 const so=()=>$('so').value,ma=()=>$('ma').value,ge=()=>$('ge').value,np=()=>+$('np').value,real=m=>m==='un'?UN:m,mu=(s,m)=>MR[s][real(m)]*RHO[real(m)],key=()=>so()+'|'+ge(),
  rate=(s,m,g,n)=>{if(s==='f')return BG;const a=mu(s,m)*n*TP[m];return BG+N0[s]*(g==='b'?2.2:1)*Math.exp(-a)*(g==='b'?1+0.55*a:1);},bgm=()=>{const P=rows.filter(q=>q.s==='f');return P.length?P.reduce((a,q)=>a+q.N,0)/P.reduce((a,q)=>a+q.t,0):0;};
 window.demo=()=>{rows=[{s:'f',m:'pb',g:'n',n:0,t:300,N:pois(BG*300)}];for(const m of['al','pb'])for(let n=0;n<=10;n+=2)rows.push({s:'cs',m,g:'n',n,t:100,N:pois(rate('cs',m,'n',n)*100)});$('so').value='cs';$('ma').value='pb';$('ge').value='n';$('np').value=4;cnt.N=rows[9].N;cnt.t=cnt.T=100;table();};
@@ -189,7 +190,7 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,s=so(),m=ma(),g=ge
   cx.fillStyle=COL[m];for(let k=0;k<n;k++)cx.fillRect(xa+k*4,yb-H*0.2,3,H*0.4);lab(cx,n?`${n} × ${dec(TP[m]*10,0)} mm = ${dec(n*TP[m],1)} cm`:T.nop,W*0.3,H-9,'center','#ffd166');
   cx.fillStyle='#3a1230';cx.fillRect(xd,yb-H*0.09,W*0.1,H*0.18);cx.strokeStyle='#9ec5e8';cx.strokeRect(xd,yb-H*0.09,W*0.035,H*0.18);cx.strokeRect(xd,yb-H*0.09,W*0.1,H*0.18);lab(cx,T.det,xd+W*0.05,yb-H*0.18,'center','#9ec5e8',W*0.25);
   scaler(cx,W*0.6,H*0.14,W*0.3,H*0.56);}
-function plot(){const v=CV.c1;if(!v)return;fits={};const cx=v.x,b=bgm(),s=so()==='f'?'cs':so(),all=rows.filter(q=>q.s===s&&q.g===ge()&&q.N/q.t>b),ly=q=>Math.log(q.N/q.t-b),{X,Y}=axes(v,0,Math.max(2,...all.map(q=>q.n*TP[q.m]))*1.08,Math.min(3,...all.map(ly))-0.3,Math.max(6,...all.map(ly))+0.3,'x (cm)','ln(n − n_f)');const out=[];
+function plot(){const v=CV.c1;if(!v)return;fits={};const cx=v.x,b=bgm(),s=src(),all=rows.filter(q=>q.s===s&&q.g===ge()&&q.N/q.t>b),ly=q=>Math.log(q.N/q.t-b),{X,Y}=axes(v,0,Math.max(2,...all.map(q=>q.n*TP[q.m]))*1.08,Math.min(3,...all.map(ly))-0.3,Math.max(6,...all.map(ly))+0.3,'x (cm)','ln(n − n_f)');const out=[];
   for(const m of['al','fe','cu','pb','un']){const Q=all.filter(q=>q.m===m);if(!Q.length)continue;const xs=Q.map(q=>q.n*TP[m]),ys=Q.map(ly);errbars(cx,X,Y,xs,ys,Q.map(q=>Math.sqrt(q.N)/q.t/(q.N/q.t-b)),COL[m]);dots(cx,X,Y,xs,ys,COL[m]);
     if(new Set(Q.map(q=>q.n)).size>=4){const f=linfit(xs,ys);fits[m]=f;fitline(cx,X,Y,f,0,Math.max(...xs)*1.08,m===ma()?'#ffd166':'#7a5d70');if(m===ma())out.push(`${T.slope} (${T.mn[m]}) = <b>${dec(f.b,3)}${isFinite(f.sb)?' ± '+dec(f.sb,3):''} cm⁻¹</b>`);}}
   $('fitr').innerHTML=out.length?out.join('<br>'):T.more;}
@@ -202,7 +203,7 @@ $('clr').onclick=()=>{
   $('go').disabled=false;
   $('msg').textContent='';
   rows=[];table();$('res').innerHTML='';};
-$('chk').onclick=()=>{const mr=num('mr'),hv=num('hv'),id=$('id').value,m=ma(),s=so()==='f'?'cs':so(),f=fits[m],out=[];if(!f){$('res').textContent=T.more;return;}const muo=-f.b;if(!(muo>0)){$('res').textContent="Panta dreptei trebuie să fie negativă. Verifică fondul și repetă măsurătorile.";return;}
+$('chk').onclick=()=>{const mr=num('mr'),hv=num('hv'),id=$('id').value,m=ma(),s=src(),f=fits[m],out=[];if(!f){$('res').textContent=T.more;return;}const muo=-f.b;if(!(muo>0)){$('res').textContent="Panta dreptei trebuie să fie negativă. Verifică fondul și repetă măsurătorile.";return;}
   if(isFinite(mr)){if(m==='un')out.push(T.unr);else{const own=muo/RHO[m],ok=near(mr,own,0.02*own);out.push(`<span ${okc(ok)}>μ/ρ: ${ok?T.okcalc+' ('+T.tab+' '+dec(MR[s][m],4)+' cm²/g)':T.badm}</span>`);}}
   if(isFinite(hv)){const own=Math.LN2/muo,ok=near(hv,own,0.02*own);out.push(`<span ${okc(ok)}>d½: ${ok?T.okcalc:T.badh}</span>`);}
   if(m==='un'&&id){const ok=id===UN;out.push(`<span ${okc(ok)}>${T.idl}: ${ok?T.okid:T.badid}</span>`);}

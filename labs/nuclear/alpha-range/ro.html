@@ -186,7 +186,7 @@ function spectrum(){const v=CV.c1;if(!v)return;const cx=v.x,c=cfg(),[a,b]=view(c
 const cpos=e=>{const v=CV.c1,bb=$('c1').getBoundingClientRect(),[a,b,mm]=v._v||[0,1023,{l:52,r:14}];return Math.max(a,Math.min(b,a+(e.clientX-bb.left-mm.l)/(v.W-mm.l-mm.r)*(b-a)));};
 $('c1').onpointerdown=e=>{const q=cpos(e);dragc=Math.abs(q-roi[0])<Math.abs(q-roi[1])?0:1;roi[dragc]=q;try{$('c1').setPointerCapture(e.pointerId);}catch(_){}spectrum();};
 $('c1').onpointermove=e=>{if(dragc>=0){roi[dragc]=cpos(e);spectrum();}};$('c1').onpointerup=$('c1').onpointercancel=()=>{dragc=-1;};
-function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['s_'+r.so]} · ${r.d} mm</td><td>${dec(r.p,r.p<100?1:0)}</td><td>${dec(r.c,1)}</td><td>${r.n}</td><td>${dec(r.t,0)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
+function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:normal">${T['s_'+r.so]} · ${r.d} mm</td><td>${dec(r.p,r.p<100?1:0)}</td><td>${dec(r.c,1)}</td><td>${r.n}</td><td>${dec(r.t,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
   mail(rows.map((r,i)=>`${i+1}: ${r.so} d=${r.d} mm p=${r.p} mbar centroid=${dec(r.c,1)} N=${r.n} t=${r.t} s ${r.ok?'ok':'x'}`).join('\n'));}
 function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x,g=$('gr').value,Q=rows.filter(r=>r.ok&&r.so===c.so&&r.d===c.d&&r.t>0&&(g!=='ch'||r.n>0)),xs=Q.map(r=>r.p),ys=Q.map(r=>g==='ch'?r.c:r.n/r.t).map(q=>isFinite(q)?q:0);
   const{X,Y}=axes(v,0,1050,0,Math.max(g==='ch'?900:1,...ys)*1.1,'p (mbar)',g==='ch'?T.cen:'N/t (s⁻¹)');dots(cx,X,Y,xs,ys);$('fitr').innerHTML=T['g_'+g];}

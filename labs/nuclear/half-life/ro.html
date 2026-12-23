@@ -206,12 +206,12 @@ function fits(){const P=pts(),r1=[num2('fa'),num2('fb')],r2=[num2('fc'),num2('fd
 const num2=id=>{const v=+$(id).value;return v;};
 function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,{L,f1,f2,peel}=fits(),tm=Math.max(60,...L.map(q=>q.x))*1.05,ys=L.map(q=>q.yy).concat(peel.map(q=>q.yy)),y0=ys.length?Math.min(...ys)-0.5:0,y1=ys.length?Math.max(...ys)+0.5:8;
   for(const id of['fa','fb','fc','fd'])$(id).max=Math.max(600,Math.ceil(tm));const{X,Y}=axes(v,0,tm,y0,y1,'t (s)','ln[(N − Nf)/Δt]');
-  const band=(a,b,col)=>{cx.fillStyle=col;cx.fillRect(X(Math.max(0,a)),Y(y1),X(Math.min(tm,b))-X(Math.max(0,a)),Y(y0)-Y(y1));};band(num2('fa'),num2('fb'),'rgba(255,209,102,.08)');if($('pl').checked)band(num2('fc'),num2('fd'),'rgba(158,197,232,.08)');
+  const band=(a,b,col)=>{if(!(b>a))return;cx.fillStyle=col;cx.fillRect(X(Math.max(0,a)),Y(y1),X(Math.min(tm,b))-X(Math.max(0,a)),Y(y0)-Y(y1));};band(num2('fa'),num2('fb'),'rgba(255,209,102,.08)');if($('pl').checked)band(num2('fc'),num2('fd'),'rgba(158,197,232,.08)');
   cx.strokeStyle='rgba(255,79,176,.6)';L.forEach(q=>{const e=Math.sqrt(q.vy);cx.beginPath();cx.moveTo(X(q.x),Y(q.yy-e));cx.lineTo(X(q.x),Y(q.yy+e));cx.stroke();});dots(cx,X,Y,L.map(q=>q.x),L.map(q=>q.yy));const pv=peel.filter(q=>Math.sqrt(q.vy)<0.7);dots(cx,X,Y,pv.map(q=>q.x),pv.map(q=>q.yy),'#9ec5e8');
   let s='';const b=bgrate();s+=b?`${T.bgr}: ${dec(b.r,3)} ± ${dec(b.s,3)} s⁻¹ (${b.n} ${T.intv})`:T.nobg;
   if(f1){fitline(cx,X,Y,{a:f1.a,b:f1.b},0,tm);s+=`<br>${T.fit1}: ${T.slope} = ${sig(f1.b,4)} ± ${sig(f1.sb,2)} s⁻¹`;}if(f2){fitline(cx,X,Y,{a:f2.a,b:f2.b},0,tm,'#8de0a6');s+=`<br>${T.fit2}: ${T.slope} = ${sig(f2.b,4)} ± ${sig(f2.sb,2)} s⁻¹`;}$('fitr').innerHTML=s;}
 function tbl(){const b=bgrate();$('tb').innerHTML=rows.slice(-200).map((r,i)=>`<tr><td>${rows.length>200?rows.length-200+i+1:i+1}</td><td>${r.bg?T.bgs:'#'+r.id}</td><td>${r.bg?'—':dec(r.t,1)}</td><td>${r.gt}</td><td>${r.N}</td><td>${r.bg||!b?'':dec(r.N-b.r*r.gt,1)}</td></tr>`).join('');const tw=$('tb').parentNode.parentNode;tw.scrollTop=tw.scrollHeight;gplot();
-  mail(`background intervals marked bg; t = middle of interval from the end of activation\n`+rows.map((r,i)=>`${i+1}: ${r.bg?'bg':'sample '+r.id}, t = ${r.bg?'-':r.t.toFixed(1)} s, gate = ${r.gt} s, N = ${r.N}`).join('\n'));}
+  mail(`intervalele de fond sunt marcate „fond”; t = mijlocul intervalului, măsurat de la sfârșitul iradierii\n`+rows.map((r,i)=>`${i+1}: ${r.bg?'fond':'proba '+r.id}, t = ${r.bg?'-':r.t.toFixed(1)} s, Δt = ${r.gt} s, N = ${r.N}`).join('\n'));}
 $('clr').onclick=()=>{if(running)$('go').click();rows=[];tbl();$('res').innerHTML='';};
 $('chk').onclick=()=>{const{f1,f2}=fits(),a=num('q1'),b=num('q2'),out=[];if(!f1||f1.b>=0){$('res').innerHTML=T.nof;return;}
   if(isFinite(a)){const t=LN2/(-f1.b),ok=near(a,t,0.01*t);out.push(`<span ${okc(ok)}>T½ (${T.fit1}): ${ok?T.okc:T.bt}</span>`);}

@@ -234,7 +234,7 @@ function resetCounter(){
   $('msg').textContent='';
 }
 ['fo','co'].forEach(id=>$(id).addEventListener('input',()=>{resetCounter();info();}));
-$('pt').addEventListener('input',()=>{run=false;info();});$('gr').onchange=gplot;['z0','tm'].forEach(i=>$(i).addEventListener('input',gplot));
+$('pt').addEventListener('input',()=>{resetCounter();info();});$('gr').onchange=gplot;['z0','tm'].forEach(i=>$(i).addEventListener('input',gplot));
 holdBtns([['tmm',-10],['tm1',-1],['tp1',1],['tpp',10]]);
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;const c=cfg();
   if(run){const ds=Math.min(dt*c.sp,c.pt-el),n=pois(rate(c,th)*ds);N+=n;el+=ds;click(n);if(el>=c.pt-1e-9){el=c.pt;run=false;}}

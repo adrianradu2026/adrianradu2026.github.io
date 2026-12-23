@@ -177,6 +177,7 @@ function errbars(cx,X,Y,xs,ys,es,c){cx.strokeStyle=c||'#ff4fb0';xs.forEach((q,i)
 
 const rnd=(a,b)=>a+(b-a)*Math.random(),ACT={s1:rnd(3,5)*1000,s2:rnd(6,9)*1000},EPS=0.90,TAU_=200e-6,BG=0.4;   // activities (Bq), detection efficiency for particles entering the window, dead time (s), background (1/s)
 let rows=[],GG={},last=performance.now(),lfit=null;
+let ls='s1';const src=()=>{const s=so();if(s!=='f')ls=s;return ls;};
 const so=()=>$('so').value,rd=()=>+$('rd').value,ds=()=>+$('ds').value,gk=()=>rd()+'|'+ds(),Gt=(r,d)=>(1-d/Math.sqrt(d*d+r*r))/2,
  obs=(s,r,d)=>{const n=BG+(s==='f'?0:ACT[s]*Gt(r,d)*EPS);return n/(1+n*TAU_);},bgm=()=>{const P=rows.filter(q=>q.s==='f');return P.length?P.reduce((a,q)=>a+q.N,0)/P.reduce((a,q)=>a+q.t,0):0;};
 window.demo=()=>{rows=[];GG={};rows.push({s:'f',r:10,d:50,t:300,N:pois(BG*300)});for(const[r,d]of[[10,30],[10,40],[10,50],[10,70],[10,100],[15,30],[15,50],[5,30]]){rows.push({s:'s1',r,d,t:100,N:pois(obs('s1',r,d)*100)});GG[r+'|'+d]=Gt(r,d);}$('so').value='s1';$('rd').value='10';$('ds').value=50;$('dt').checked=true;cnt.N=rows[3].N;cnt.t=cnt.T=100;table();};
@@ -189,7 +190,7 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,r=rd(),d=ds(),s=so
   cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(rx+6,ty+1);cx.lineTo(rx+6,sy);cx.stroke();lab(cx,`d = ${d} mm`,tx,H*0.97,'center','#ffd166');
   scaler(cx,W*0.56,H*0.18,W*0.38,H*0.46);lab(cx,`r = ${r} mm`,W*0.75,H*0.76,'center','#c9d2da');lab(cx,GG[gk()]?`G = ${sig(GG[gk()],3)}`:T.nog,W*0.75,H*0.9,'center',GG[gk()]?'#8de0a6':'#ff8a8a',W*0.44);}
 function pts(s){const measured=bgm(),dt=$('dt').checked,b=dt?measured/(1-measured*TAU_):measured,xs=[],ys=[],es=[];for(const q of rows.filter(q=>q.s===s&&GG[q.r+'|'+q.d])){let m=q.N/q.t,e=Math.sqrt(q.N)/q.t;if(dt){if(m*TAU_>=1||measured*TAU_>=1)continue;const c=1/(1-m*TAU_);e*=c*c;m*=c;}xs.push(GG[q.r+'|'+q.d]);ys.push(m-b);es.push(e);}return{xs,ys,es};}
-function plot(){const v=CV.c1;if(!v)return;lfit=null;const cx=v.x,s=so()==='f'?'s1':so(),p=pts(s),{X,Y}=axes(v,0,Math.max(0.02,...p.xs)*1.12,0,Math.max(20,...p.ys)*1.15,'G','n − n_f (s⁻¹)');errbars(cx,X,Y,p.xs,p.ys,p.es);dots(cx,X,Y,p.xs,p.ys);
+function plot(){const v=CV.c1;if(!v)return;lfit=null;const cx=v.x,s=src(),p=pts(s),{X,Y}=axes(v,0,Math.max(0.02,...p.xs)*1.12,0,Math.max(20,...p.ys)*1.15,'G','n − n_f (s⁻¹)');errbars(cx,X,Y,p.xs,p.ys,p.es);dots(cx,X,Y,p.xs,p.ys);
   if(new Set(p.xs.map(x=>x.toFixed(6))).size>=4){lfit=linfit(p.xs,p.ys);fitline(cx,X,Y,lfit,0,Math.max(...p.xs)*1.12);$('fitr').innerHTML=`${T.slope} = <b>${dec(lfit.b,0)}${isFinite(lfit.sb)?' ± '+dec(lfit.sb,0):''} s⁻¹</b>; ${T.icpt} = ${dec(lfit.a,2)} s⁻¹`;}else $('fitr').innerHTML=T.more;}
 function table(){const nm={f:T.bg,s1:'S1',s2:'S2'};$('tb').innerHTML=rows.map((q,i)=>`<tr><td>${i+1}</td><td>${nm[q.s]}</td><td>${q.s==='f'?'–':q.r}</td><td>${q.s==='f'?'–':q.d}</td><td>${q.t}</td><td>${q.N}</td><td>${q.s==='f'?'–':GG[q.r+'|'+q.d]?sig(GG[q.r+'|'+q.d],3):'?'}</td></tr>`).join('');plot();mail(rows.map((q,i)=>`${i+1}: ${q.s}, r = ${q.r} mm, d = ${q.d} mm, t = ${q.t} s, N = ${q.N}`).join('\n'));}
 $('go').onclick=()=>{const s=so(),r=rd(),d=ds();startCount(obs(s,r,d),(N,t)=>{rows.push({s,r,d,t,N});table();if(s!=='f'&&!GG[r+'|'+d])$('msg').textContent=T.askg;});};
@@ -201,7 +202,7 @@ $('clr').onclick=()=>{
   $('msg').textContent='';
   rows=[];GG={};table();$('res').innerHTML='';};
 $('setg').onclick=()=>{const g=num('gg'),tr=Gt(rd(),ds());if(!isFinite(g)){$('msg').textContent=T.needg;return;}if(near(g,tr,0.01*tr)){GG[gk()]=g;$('msg').innerHTML=`<span ${okc(true)}>${T.okg}</span>`;$('gg').value='';table();}else $('msg').innerHTML=`<span ${okc(false)}>${near(g,rd()**2/(4*ds()**2),0.01*tr)?T.apx:T.badg}</span>`;};
-$('chk').onclick=()=>{const a=num('aa');if(!lfit||lfit.b<=0){$('res').textContent=T.more;return;}if(!isFinite(a)){$('res').textContent=T.needr;return;}const s=so()==='f'?'s1':so(),own=lfit.b/EPS/1000,ok=near(a,own,0.02*own);$('res').innerHTML=`<span ${okc(ok)}>A: ${ok?T.okcalc+' ('+T.dev+' '+dec((own*1000/ACT[s]-1)*100,1)+' %)':T.bada}</span>`;};
+$('chk').onclick=()=>{const a=num('aa');if(!lfit||lfit.b<=0){$('res').textContent=T.more;return;}if(!isFinite(a)){$('res').textContent=T.needr;return;}const s=src(),own=lfit.b/EPS/1000,ok=near(a,own,0.02*own);$('res').innerHTML=`<span ${okc(ok)}>A: ${ok?T.okcalc+' ('+T.dev+' '+dec((own*1000/ACT[s]-1)*100,1)+' %)':T.bada}</span>`;};
 for(const id of['so','rd'])$(id).onchange=()=>{plot();$('res').innerHTML='';};$('dt').onchange=()=>{plot();$('res').innerHTML='';};$('ds').oninput=()=>{};
 function draw(){$('dv').textContent=`d = ${ds()} mm`;scene();}
 cnt.live=()=>obs(so(),rd(),ds());window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;tick(D);draw();requestAnimationFrame(loop);})(last);table();window._t={ACT,Gt,obs,cnt,get lfit(){return lfit}};
