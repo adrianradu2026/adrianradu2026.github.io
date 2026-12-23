@@ -160,7 +160,7 @@ function plot2(){const v=CV.c2;if(!v)return;const us=Object.keys(ics).map(Number
   if(us.length>=2){const f=origfit(us,ys);fitline(cx,X,Y,f,0,60);$('fitr').innerHTML+=`<br>${T.slope} → e/m = <b>${dec(8/(f.b*1e-6*RA*RA)/1e11,3)}</b>·10¹¹ C/kg`;}}
 function table(){$('tb').innerHTML=rows.filter(r=>r.U===U()).slice(-50).map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.i,2)}</td><td>${dec(r.a,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(Object.keys(ics).map(u=>`U = ${u} V: Ic = ${ics[u]} A`).join('\n')+'\n'+rows.map(r=>`${r.U} V: Is = ${r.i} A, Ia = ${r.a} mA`).join('\n'));}
 $('rec').onclick=()=>{const i=num('ii'),a=num('ai');if(!isFinite(i)||!isFinite(a)){$('msg').textContent=T.need;return;}$('msg').textContent='';rows.push({U:U(),i,a,ok:near(i,Is,0.04)&&near(a,aC,Math.max(0.03,aC*0.03))});table();};
-$('sic').onclick=()=>{const ic=num('ic');if(!(ic>0)){$('msg').textContent=T.needc;return;}const t=Bc()/(MU*NS);$('msg').textContent=Math.abs(ic/t-1)>0.05?T.badc:'';ics[U()]=ic;plot2();plot();};
+$('sic').onclick=()=>{const ic=num('ic');if(!(ic>0)){$('msg').textContent=T.needc;return;}const t=Bc()/(MU*NS);if(Math.abs(ic/t-1)>0.05){$('msg').textContent=T.badc;return;}$('msg').textContent='';ics[U()]=ic;plot2();plot();};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.U!==U());delete ics[U()];table();plot2();};$('is').oninput=()=>{Is=+$('is').value;meas();scene();};$('ic').oninput=plot;$('ua').onchange=()=>{meas();table();scene();};
 window.redraw=()=>{scene();plot();plot2();};setInterval(meas,400);meas();table();scene();plot2();
 

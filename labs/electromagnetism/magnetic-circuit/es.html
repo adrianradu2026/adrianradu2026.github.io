@@ -145,7 +145,7 @@ function origfit(xs,ys){let sxy=0,sxx=0;xs.forEach((q,i)=>{sxy+=q*ys[i];sxx+=q*q
 const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Math.abs(a-b)<=tol;
 function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
 
-const NM=2000*(1+0.02*gauss()),PX=6;                         // measuring coil: turns per metre (nominal 2000); the N-turn coil crosses the sheet at (∓PX, 0) cm
+const NM=2000*(1+0.02*Math.max(-2,Math.min(2,gauss()))),PX=6;                         // measuring coil: turns per metre (nominal 2000); the N-turn coil crosses the sheet at (∓PX, 0) cm
 const CT={a:k=>{const a=k*TAU/12;return[-6+5*Math.cos(a),5*Math.sin(a)];},d:k=>{const a=k*TAU/12,r=4.2+1.6*Math.sin(2*a)+0.8*Math.cos(3*a);return[-5.5+r*Math.cos(a),0.8+r*Math.sin(a)];},b:k=>{const a=k*TAU/12;return[11*Math.cos(a),6.2*Math.sin(a)];},c:k=>{const a=k*TAU/12;return[3.4*Math.cos(a),6.6+3.4*Math.sin(a)];}};
 let seg=0,im=0,rows={};
 const NI=()=>+$('nn').value*+$('ic').value,P=k=>CT[$('ct').value](((k%12)+12)%12);
@@ -161,9 +161,9 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H:Hh}=v,sc=Math.min(W/3
   lab(cx,T.sheet,X(-14)+6,Y(11.5)+14,'left','#7a2e62');}
 function meters(){const v=CV.c1;if(!v)return;const{x:cx,W,H:Hh}=v;cx.clearRect(0,0,W,Hh);gauge(cx,W*0.27,Hh*0.9,Hh*0.68,im,500,5,'mA',true);gauge(cx,W*0.75,Hh*0.9,Hh*0.68,dev(),30,3,'°',true);lab(cx,T.ma,W*0.27,Hh*0.99);lab(cx,T.ndl,W*0.75,Hh*0.99);}
 const key=()=>[$('ct').value,$('nn').value,$('ic').value,''].join('|');
-function table(){const k=key();let sum=0,n=0,h='';for(let j=0;j<12;j++){const r=rows[k+j];if(!r)continue;const s=segm(j),ht=2000*r.i/1000;sum+=ht*s.dl/100;n++;h+=`<tr><td>${j+1}</td><td>${dec(s.dl,2)}</td><td>${dec(r.i,0)}</td><td>${dec(ht,0)}</td><td>${dec(ht*s.dl/100,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`;}$('tb').innerHTML=h;
+function table(){const k=key();let sum=0,n=0,h='';for(let j=0;j<12;j++){const r=rows[k+j];if(!r)continue;const s=segm(j),ht=2000*r.i/1000;if(r.ok){sum+=ht*s.dl/100;n++;}h+=`<tr><td>${j+1}</td><td>${dec(s.dl,2)}</td><td>${dec(r.i,0)}</td><td>${dec(ht,0)}</td><td>${dec(ht*s.dl/100,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`;}$('tb').innerHTML=h;
   $('fitr').innerHTML=n?`Σ H<sub>t</sub>·Δl = <b>${dec(sum,1)}</b> A (${n}/12 ${T.segs})`+(n===12?`; N·I = ${NI()} A`:''):'';mail(Object.keys(rows).map(q=>`${q}: i = ${rows[q].i} mA`).join('\n'));scene();}
-$('rec').onclick=()=>{const i=num('ii');if(!isFinite(i)){$('msg').textContent=T.need;return;}const nulled=Math.abs(dev())<2.5;$('msg').textContent=nulled?'':T.notn;rows[key()+seg]={i,ok:nulled&&near(i,im,8)};seg=(seg+1)%12;$('sg').textContent=`${T.seg} ${seg+1}`;im=0;$('is').value=0;table();draw();};
+$('rec').onclick=()=>{const i=num('ii');if(!isFinite(i)){$('msg').textContent=T.need;return;}const nulled=Math.abs(dev())<2.5;$('msg').textContent=nulled?'':T.notn;const ok=nulled&&near(i,im,8);rows[key()+seg]={i,ok};if(ok)seg=(seg+1)%12;$('sg').textContent=`${T.seg} ${seg+1}`;im=0;$('is').value=0;table();draw();};
 $('clr').onclick=()=>{const k=key();for(const q in rows)if(q.startsWith(k))delete rows[q];table();};
 $('pv').onclick=()=>{seg=(seg+11)%12;$('sg').textContent=`${T.seg} ${seg+1}`;draw();};$('nx').onclick=()=>{seg=(seg+1)%12;$('sg').textContent=`${T.seg} ${seg+1}`;draw();};
 function draw(){scene();meters();}

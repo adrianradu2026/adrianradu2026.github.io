@@ -170,7 +170,7 @@ $('rec').onclick=()=>{const zi=num('zi'),b=num('bi');if(!isFinite(zi)||!isFinite
 $('clr').onclick=()=>{const k=key();rows=rows.filter(r=>r.k!==k);table();};
 function draw(){scene();ruler();}
 $('is').oninput=()=>{I=+$('is').value;meas();table();draw();};$('zs').oninput=()=>{z=Z0+(+$('zs').value);meas();table();draw();};$('b0').oninput=plot;['md','co'].forEach(i=>$(i).onchange=()=>{meas();table();draw();});holdBtns([['fm',-1],['fp',1]],d=>{const s=$('zs');s.stepUp(d);s.dispatchEvent(new Event('input',{bubbles:true}));});
-window.redraw=()=>{draw();plot();};let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){z=Math.max(Z0-16,Math.min(Z0+16,z+hold*0.5*D));$('zs').value=z-Z0;meas();draw();}requestAnimationFrame(loop);})(last);setInterval(meas,400);meas();table();draw();
+window.redraw=()=>{draw();plot();};let last=performance.now();(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){z=Math.max(Z0-16,Math.min(Z0+16,z+hold*0.5*D));$('zs').value=z-Z0;meas();table();draw();}requestAnimationFrame(loop);})(last);setInterval(meas,400);meas();table();draw();
 
 fit();
 }

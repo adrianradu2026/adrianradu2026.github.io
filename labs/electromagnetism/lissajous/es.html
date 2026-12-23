@@ -217,8 +217,8 @@ for(const k of['x','y']){const inv=()=>{M.last[k]=null;showLast();if(M.ch===k)me
 $('mc').onchange=$('mt').onchange=meterReset;
 $('md').onchange=()=>{mode=$('md').value;$('lab').style.display=mode==='lab'?'contents':'none';$('th').style.display=mode==='th'?'block':'none';};
 $('go').textContent=T.stop;$('go').onclick=()=>{run=!run;$('go').textContent=run?T.stop:T.go;};
-$('rec').onclick=()=>{const nx=Math.round(+$('nx').value),ny=Math.round(+$('ny').value),L=M.last;
-  if(!L.x||!L.y){$('msg').textContent=T.need;return;}if(!(nx>=1&&ny>=1)){$('msg').textContent=T.nint;return;}if(rows.length>=10){$('msg').textContent=T.full;return;}
+$('rec').onclick=()=>{const nx=+$('nx').value,ny=+$('ny').value,L=M.last;
+  if(!L.x||!L.y){$('msg').textContent=T.need;return;}if(!(Number.isInteger(nx)&&Number.isInteger(ny)&&nx>=1&&ny>=1)){$('msg').textContent=T.nint;return;}if(rows.length>=10){$('msg').textContent=T.full;return;}
   rows.push([L.x[0],L.y[0],nx,ny,L.x[1],L.y[1],L.x[2],L.y[2]]);$('msg').textContent='';table();};
 $('clr').onclick=()=>{rows=[];$('msg').textContent='';table();};
 size();dom('x');dom('y');meterReset();showLast();table();requestAnimationFrame(loop);

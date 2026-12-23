@@ -152,7 +152,7 @@ const RH={a:10,b:50,c:330},AR={'0.1':1.0,'0.3':0.33,'1':0.10,'3':0.033},VRG={'1'
 const cfg=()=>({s:$('src').value,cn:$('cn').value,rh:$('rh').value,x:+$('rx').value/1000,va:$('va').value,aa:$('aa').value});
 let st={k:false,p:0,fuse:true},rows=[],last=performance.now();
 function solve(c){const E=SE[c.s]-st.p,r=SR[c.s],RA=AR[c.aa],RV=1000*(+c.va),R=Math.max(0.05,RH[c.rh]*c.x)+0.02;
-  if(!st.k||!st.fuse){return{U:E*RV/(RV+r),I:0,It:E/(r+RV),R};}
+  if(!st.k||!st.fuse){return c.cn==='b'?{U:0,I:0,It:0,R}:{U:E*RV/(RV+r),I:0,It:E/(r+RV),R};}
   if(c.cn==='a'){const Rx=(RA+R)*RV/(RA+R+RV),It=E/(r+Rx),U=It*Rx;return{U,I:U/(RA+R),It,R};}
   const Rp=R*RV/(R+RV),It=E/(r+RA+Rp);return{U:It*Rp,I:It,It,R};}
 function stepSim(dt){const c=cfg(),s=solve(c),[_,__,kp,tau]=SRC[c.s];st.p+=(kp*s.It-st.p)*(1-Math.exp(-dt/tau));if(s.It>3&&st.fuse&&st.k){st.fuse=false;$('msg').textContent=T.fuseb;}}
@@ -199,7 +199,7 @@ $('chk').onclick=()=>{const c=cfg(),o=[],E=num('ce'),r=num('cr'),pm=num('cp'),ro
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const c=cfg();$('kb').textContent=st.k?T.kopen:T.kclose;$('hi').textContent=T['h_'+c.cn];scene();gplot();}
 $('kb').onclick=()=>{st.k=!st.k;info();};$('fb2').onclick=()=>{st.fuse=true;st.k=false;$('msg').textContent='';info();};
-['src','cn','rh','va','aa'].forEach(i=>{$(i).onchange=()=>{if(i==='src')st.p=0;info();};});$('rx').oninput=$('rx').onchange=scene;
+['src','cn','rh','va','aa'].forEach(i=>{$(i).onchange=()=>{if(i==='src')st.p=0;$('res').innerHTML='';$('msg').textContent='';info();};});$('rx').oninput=$('rx').onchange=scene;
 holdBtns([['rm',-1],['rp',1]],d=>{const s=$('rx');s.stepUp(d);s.dispatchEvent(new Event('input',{bubbles:true}));});
 function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(hold){$('rx').value=Math.max(0,Math.min(1000,+$('rx').value+hold*dt*60));}stepSim(dt);scene();requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();};

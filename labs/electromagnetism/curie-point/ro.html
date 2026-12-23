@@ -161,10 +161,10 @@ function plot(){const v=CV.c2;if(!v)return;const P=rows.filter(r=>r.f===fe()&&r.
   const tc=num('tc');if(isFinite(tc)){cx.strokeStyle='#ffd166';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(tc),Y(0));cx.lineTo(X(tc),Y(100));cx.stroke();cx.setLineDash([]);$('fitr').innerHTML=`T<sub>C</sub> = ${dec(tc,0)} °C = ${dec(tc+273.15,0)} K `+(P.length>=10?(Math.abs(tc-TC[fe()])<6?`<span style="color:#8de0a6">✓</span>`:`<span style="color:#ff8a8a">✗ ${T.re}</span>`):`(${T.more})`);}
   else $('fitr').innerHTML=`<span style="color:#ff4fb0">●</span> ${T.hl} <span style="color:#9ec5e8">●</span> ${T.cl}`;}
 function table(){$('tb').innerHTML=rows.filter(r=>r.f===fe()).slice(-60).map((r,i)=>`<tr><td>${i+1}</td><td>${r.h?'↑':'↓'}</td><td>${dec(r.T,0)}</td><td>${dec(r.u,0)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.f}, ${r.h?'heating':'cooling'}, t = ${r.T} C, u = ${r.u} mV`).join('\n'));}
-$('rec').onclick=()=>{const t=num('ti'),u=num('ui');if(!isFinite(t)||!isFinite(u)){$('msg').textContent=T.need;return;}$('msg').textContent='';rows.push({f:fe(),T:t,u,h:heat?1:0,ok:near(t,Tt,2.2)&&near(u,uC,3)});table();$('ti').value='';$('ui').value='';$('ti').focus();};
+const hist=[];$('rec').onclick=()=>{const t=num('ti'),u=num('ui');if(!isFinite(t)||!isFinite(u)){$('msg').textContent=T.need;return;}$('msg').textContent='';rows.push({f:fe(),T:t,u,h:heat?1:0,ok:hist.some(h=>near(t,h[1],2.2)&&near(u,h[2],3))});table();$('ti').value='';$('ui').value='';$('ti').focus();};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.f!==fe());table();};$('ht').onclick=()=>{heat=!heat;$('ht').textContent=heat?T.stop:T.start;};$('tc').oninput=plot;$('fe').onchange=()=>{Tt=T0;Tf=T0;heat=false;$('ht').textContent=T.start;table();};
 function draw(){uC=uf(Tf)*(1+0.004*gauss());scene();thermo();}
-window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05)*(+$('sp').value);last=now;for(let q=D;q>0;q-=0.5)stepT(Math.min(0.5,q));draw();requestAnimationFrame(loop);})(last);$('ht').textContent=T.start;table();
+window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05)*(+$('sp').value);last=now;for(let q=D;q>0;q-=0.5)stepT(Math.min(0.5,q));draw();hist.push([now,Tt,uC]);while(hist[0][0]<now-10000)hist.shift();requestAnimationFrame(loop);})(last);$('ht').textContent=T.start;table();
 
 fit();
 }

@@ -209,13 +209,13 @@ $('rec').onclick=()=>{const c=cfg(),s=live(),vals={U1:num('vu1'),I1:num('vi1'),P
   $('msg').textContent=bad.length?T.badr+bad.join(', '):'';rows.push(Object.assign({N1:c.N1,N2:c.N2,core:c.core,RL:c.RL,ok:!bad.length},vals));table();};
 $('clr').onclick=()=>{rows=[];table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const out=[],k=num('kk'),r=num('ri'),e=num('em');
-  if(isFinite(k)){const P=rows.filter(q=>q.ok&&!isFinite(q.RL)&&q.core==='c'&&q.U1>0);if(P.length<2)out.push(T.nok);else{const f=origfit(P.map(q=>q.N2/q.N1),P.map(q=>q.U2/q.U1)),ok=near(k,f.b,0.01*f.b);out.push(`<span ${okc(ok)}>k: ${ok?T.okcalc:T.badk}</span>`);}}
+  if(isFinite(k)){const P=rows.filter(q=>q.ok&&!isFinite(q.RL)&&q.core==='c'&&q.U1>0);if(new Set(P.map(q=>q.N2/q.N1)).size<2)out.push(T.nok);else{const f=origfit(P.map(q=>q.N2/q.N1),P.map(q=>q.U2/q.U1)),ok=near(k,f.b,0.01*f.b);out.push(`<span ${okc(ok)}>k: ${ok?T.okcalc:T.badk}</span>`);}}
   if(isFinite(r)){const c=lastcfg(),P=rows.filter(q=>q.ok&&isFinite(q.RL)&&q.N1===c.N1&&q.N2===c.N2&&q.core===c.core);if(P.length<3)out.push(T.nol);else{const f=linfit(P.map(q=>q.I2),P.map(q=>q.U2)),ok=near(r,-f.b,0.05*Math.abs(f.b)+0.01);out.push(`<span ${okc(ok)}>R<sub>i</sub>: ${ok?T.okcalc:T.badri}</span>`);}}
   if(isFinite(e)){const c=lastcfg(),P=rows.filter(q=>q.ok&&isFinite(q.RL)&&q.N1===c.N1&&q.N2===c.N2&&q.core===c.core&&q.P1>0);if(!P.length)out.push(T.nol);else{const m=Math.max(...P.map(q=>100*q.U2*q.I2/q.P1)),ok=near(e,m,1.5);out.push(`<span ${okc(ok)}>η: ${ok?T.okcalc:T.bade}</span>`);}}
   $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
-function info(){const o=!isFinite(cfg().RL);$('vi2').disabled=o;if(o)$('vi2').value='';$('u1v').textContent=dec(+$('u1').value,1)+' V';$('sw').textContent=on?T.swoff:T.swon;fuse();scene();panel();gplot();}
+function info(){const o=!isFinite(cfg().RL);$('vi2').disabled=o;if(o)$('vi2').value='';$('u1v').textContent=dec(+$('u1').value,1)+' V';fuse();$('sw').textContent=on?T.swoff:T.swon;scene();panel();gplot();}
 ['u1','n1','n2','core','rl','rv1','ra1','rw','rv2','ra2','gp'].forEach(i=>{$(i).oninput=$(i).onchange=info;});
-$('sw').onclick=()=>{if(blown){blown=0;}else on=!on;if(on)$('u1').value=Math.min(+$('u1').value,24);info();};
+$('sw').onclick=()=>{if(blown)blown=0;on=!on;if(on)$('u1').value=Math.min(+$('u1').value,24);info();};
 $('rst').onclick=()=>{blown=0;on=false;info();};
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(on&&!blown){ph+=dt;scene();if(Math.random()<0.25)panel();}requestAnimationFrame(loop);}
 window.redraw=()=>{scene();panel();gplot();};

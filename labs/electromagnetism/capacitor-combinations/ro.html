@@ -162,7 +162,7 @@ function table(){$('tb').innerHTML=rows.filter(r=>r.c===cf()).map((r,i)=>`<tr><t
 $('ch').onclick=()=>{q=CAP[cf()]*+$('uu').value;xp=0;scene();$('msg').textContent='';};
 $('ds').onclick=()=>{if(!q){$('msg').textContent=T.first;return;}xp=q/KQ*(1+0.01*gauss());q=0;t0=performance.now();};
 $('rec').onclick=()=>{const x=num('xi');if(!isFinite(x)||!xp){$('msg').textContent=T.need;return;}$('msg').textContent=xp>101?T.over:'';rows.push({c:cf(),U:+$('uu').value,x,t:xp,ok:near(x,xp,1.6)&&xp<=101});table();};
-$('clr').onclick=()=>{rows=rows.filter(r=>r.c!==cf());table();};$('cf').onchange=()=>{q=0;xp=0;table();scene();};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.c!==cf());table();};$('cf').onchange=()=>{q=0;xp=0;table();scene();};$('uu').onchange=()=>{q=0;xp=0;scene();};
 window.redraw=()=>{scene();plot();};(function loop(now){if(t0>=0){const t=(now-t0)/1000,tp=0.7;xn=xp*(t/tp)*Math.exp(1-t/tp);if(t>6){xn=0;t0=-1;}scene();}requestAnimationFrame(loop);})(0);table();scene();
 
 fit();

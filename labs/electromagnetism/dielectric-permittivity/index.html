@@ -190,7 +190,7 @@ function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),g=$('gr').value,cp=num
   if(g==='c1'){const xs=Q.map(r=>1/r.d),ys=Q.map(r=>r.C),{X,Y}=axes(v,0,Math.max(...xs)*1.08,0,Math.max(...ys)*1.1,'1/d (mm⁻¹)','C (pF)');dots(v.x,X,Y,xs,ys);const f=linfit(xs,ys);fitline(v.x,X,Y,f,0,Math.max(...xs)*1.08);$('fitr').innerHTML=`${T.slope}: ${sig(f.b,4)} pF·mm · ${T.icpt}: ${sig(f.a,4)} pF · r = ${dec(f.r,5)}`;}
   else{if(!isFinite(cp)){axes(v,0,1,0,1,'d (mm)','1/(C − C_p)');$('fitr').innerHTML=T.needcp;return;}const P=Q.filter(r=>r.C>cp),xs=P.map(r=>r.d),ys=P.map(r=>1000/(r.C-cp));if(P.length<2){axes(v,0,1,0,1,'d (mm)','1/(C − C_p)');return;}
     const{X,Y}=axes(v,0,Math.max(...xs)*1.08,Math.min(0,...ys),Math.max(...ys)*1.1,'d (mm)','1/(C − C_p) (nF⁻¹)');dots(v.x,X,Y,xs,ys);const f=linfit(xs,ys);fitline(v.x,X,Y,f,0,Math.max(...xs)*1.08);$('fitr').innerHTML=`${T.slope}: ${sig(f.b,4)} nF⁻¹/mm · ${T.icpt}: ${sig(f.a,4)} nF⁻¹`;}}
-$('rec').onclick=()=>{const c=cfg(),m=meas(c),C=num('vc'),bad=[];if(!isFinite(C)){$('msg').textContent=T.need;return;}if(!near(C,disp.C,Math.max(0.12,0.0006*disp.C)))bad.push('C');
+$('rec').onclick=()=>{const c=cfg(),m=meas(c),C=num('vc'),bad=[];if(!isFinite(C)){$('msg').textContent=T.need;return;}if(!near(C,m.C,Math.max(0.2,0.0006*m.C)))bad.push('C');
   rows.push({mo:c.mo,sm:c.sm,lq:c.lq,fi:c.fi,gd:c.gd,d:m.d,C,ok:!bad.length});$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
 $('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
 $('chk').onclick=()=>{const c=cfg(),o=[],e0=num('ce0'),er=num('cer'),el=num('cel');
@@ -200,7 +200,7 @@ $('chk').onclick=()=>{const c=cfg(),o=[],e0=num('ce0'),er=num('cer'),el=num('cel
   if(c.sm==='uk'&&$('id').value!=='-'){const ok=$('id').value===UK;o.push(`<span ${okc(ok)}>${T.ident}: ${ok?T.okid:T.badid}</span>`);}
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const c=cfg();$('wp').style.display=c.mo==='p'?'':'none';$('wl').style.display=c.mo==='l'?'':'none';$('wid').style.display=c.mo==='p'&&c.sm==='uk'?'':'none';$('hi').textContent=T['h_'+c.mo];nzT=0;scene();gplot();}
-['mo','sm','lq','fq','gd'].forEach(i=>{$(i).onchange=info;});$('dd').oninput=$('dd').onchange=()=>{nzT=0;scene();};$('gr').onchange=gplot;$('cp').addEventListener('input',gplot);
+['mo','sm','lq','fq','gd'].forEach(i=>{$(i).onchange=info;});$('dd').oninput=$('dd').onchange=()=>{nzT=0;scene();gplot();};$('gr').onchange=gplot;$('cp').addEventListener('input',gplot);
 holdBtns([['bm',-10],['fm',-1],['fp',1],['bp',10]],d=>{const s=$('dd');s.stepUp(d);s.dispatchEvent(new Event('input',{bubbles:true}));});
 let fineRemainder=0;function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(hold){fineRemainder+=hold*dt*20;const steps=Math.trunc(fineRemainder);if(steps){$('dd').stepUp(steps);fineRemainder-=steps;nzT=0;}}else fineRemainder=0;scene();requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();};
