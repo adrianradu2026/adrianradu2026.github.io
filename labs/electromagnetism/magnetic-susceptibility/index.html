@@ -194,7 +194,7 @@ const cfgs=r=>`${T['s_'+r.s]}${isRod(r.s)?'':` · ${dec(r.T-273.15,0)} °C`}`;
 function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${cfgs(r)}</td><td>${dec(r.B,1)}</td><td>${dec(r.m,4)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
   mail(rows.map((r,i)=>`${i+1}: ${r.s} T=${dec(r.T-273.15,1)} C B=${r.B} mT m=${r.m} g ${r.ok?'ok':'x'}`).join('\n'));}
 // slope of Δm (mg) versus B² (T²) for one sample and temperature (needs a point at B ≈ 0)
-function slope(Q){const z=Q.filter(r=>r.B<20);if(!z.length||Q.length<3)return null;const m0=z.reduce((a,r)=>a+r.m,0)/z.length,xs=Q.map(r=>(r.B/1000)**2),ys=Q.map(r=>(r.m-m0)*1000);return{f:origfit(xs,ys),xs,ys};}
+function slope(Q){const z=Q.filter(r=>r.B<20);if(!z.length||new Set(Q.filter(r=>r.B>=20).map(r=>Math.round(r.B/10))).size<2)return null;const m0=z.reduce((a,r)=>a+r.m,0)/z.length,xs=Q.map(r=>(r.B/1000)**2),ys=Q.map(r=>(r.m-m0)*1000);return{f:origfit(xs,ys),xs,ys};}
 function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x,g=$('gr').value;$('fitr').innerHTML='';const ok=rows.filter(r=>r.ok);
   if(g==='b'){const Q=ok.filter(r=>r.s===c.s&&(isRod(r.s)||Math.abs(r.T-c.T)<0.6)),S=slope(Q);if(!S){axes(v,0,1.6,-1,1,'B² (T²)','Δm (mg)');$('fitr').innerHTML=T.needb;return;}
     const{X,Y}=axes(v,0,Math.max(...S.xs)*1.1,Math.min(0,...S.ys)*1.15-0.2,Math.max(0,...S.ys)*1.15+0.2,'B² (T²)','Δm (mg)');dots(cx,X,Y,S.xs,S.ys);fitline(cx,X,Y,S.f,0,Math.max(...S.xs)*1.1);$('fitr').innerHTML=`${T.slope}: ${sig(S.f.b,4)} mg/T²`;}
@@ -211,7 +211,7 @@ $('chk').onclick=()=>{const c=cfg(),o=[],x=num('cx'),xm=num('cxm'),mu=num('cmu')
   if(id!=='-'){const ok=id===UX;o.push(`<span ${okc(ok)}>X: ${ok?T.okid:T.badid}</span>`);}
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const c=cfg();$('tw').style.display=isRod(c.s)?'none':'';$('lii').innerHTML=`${T.cur}: <b>${dec(c.I,2)} A</b>`;$('ltt').innerHTML=`${T.temp}: <b>${dec(c.T-273.15,0)} °C</b>`;$('hi').textContent=T['h_'+(isRod(c.s)?'r':c.s==='e'?'e':c.s==='w'?'w':'s')];scene();gplot();}
-['sm','tt','ii'].forEach(i=>$(i).addEventListener('input',info));$('sm').addEventListener('change',()=>{Tcur=cfg().T;});$('gr').onchange=gplot;
+['sm','tt','ii'].forEach(i=>$(i).addEventListener('input',info));$('sm').addEventListener('change',()=>{Tcur=cfg().T;});['sm','tt'].forEach(i=>$(i).addEventListener('input',()=>{$('res').innerHTML='';}));$('gr').onchange=gplot;
 function loop(now){const dt=(now-last)/1000;last=now;acc+=dt;if(acc>0.25){acc=0;readings();scene();}requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();};
 window._demo=()=>{$('sm').value='mn';$('tt').value='20';Tcur=293.15;for(const I of[0,1,1.5,2,2.5,3,3.5,4,4.5,5]){$('ii').value=I;const c=cfg();rows.push({s:'mn',T:293.15,B:Bof(I)*1000,m:mapp(c)*1000,ok:true});}$('ii').value='4';readings();tbl();info();};
