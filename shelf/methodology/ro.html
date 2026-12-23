@@ -259,7 +259,8 @@ document.querySelectorAll("pre.src").forEach(function(p){
 </script>
 <script>
 (function(){
-  var hs=document.querySelectorAll("h2");
+  var hs=document.querySelectorAll("body > h2");  // only the page's main sections, not headings inside answers
+  if(hs.length<2) hs=document.querySelectorAll("body > .md > h2");  // methodology page: the whole page is one text
   if(hs.length<2) return;  // sections that open and close, as in Virtual labs
   [].forEach.call(hs,function(h){
     var d=document.createElement("details"),s=document.createElement("summary");
