@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metoda tragerii: stări proprii ale ecuației Schrödinger</title>
-<meta name="description" content="Aplicație interactivă: metoda tragerii pentru probleme la limită. Funcția de undă integrată cu metoda Numerov din capătul stâng, ținta F(E) din capătul drept, bisecția și secanta pentru nivelele de energie din groapa infinită, oscilatorul armonic, groapa finită, groapa dublă și potențialul liniar.">
+<title>Metoda tragerii: probleme la limită</title>
+<meta name="description" content="Aplicație interactivă: metoda tragerii pentru probleme la limită. Funcția de undă integrată cu metoda Numerov din capătul stâng, ținta F(E) din capătul drept, bisecția și secanta pentru nivelurile de energie din groapa infinită, oscilatorul armonic, groapa finită, groapa dublă și potențialul liniar.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/shooting/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/shooting/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/shooting/es.html">
 <link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/shooting/">
 <link rel="canonical" href="https://adrianradu.com/numerical/shooting/ro.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Metoda tragerii: stări proprii ale ecuației Schrödinger">
-<meta property="og:description" content="Aplicație interactivă: metoda tragerii pentru probleme la limită. Funcția de undă integrată cu metoda Numerov din capătul stâng, ținta F(E) din capătul drept, bisecția și secanta pentru nivelele de energie din groapa infinită, oscilatorul armonic, groapa finită, groapa dublă și potențialul liniar.">
+<meta property="og:title" content="Metoda tragerii: probleme la limită">
+<meta property="og:description" content="Aplicație interactivă: metoda tragerii pentru probleme la limită. Funcția de undă integrată cu metoda Numerov din capătul stâng, ținta F(E) din capătul drept, bisecția și secanta pentru nivelurile de energie din groapa infinită, oscilatorul armonic, groapa finită, groapa dublă și potențialul liniar.">
 <meta property="og:url" content="https://adrianradu.com/numerical/shooting/ro.html">
 <meta property="og:image" content="https://adrianradu.com/numerical/shooting/og-ro.jpg">
 <meta property="og:locale" content="ro_RO">
@@ -60,12 +60,12 @@ details p{margin:6px 0 2px}
 .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
 <style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
-<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Metoda tragerii: stări proprii ale ecuației Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Metoda tragerii: probleme la limită</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
 </div>
-<p>O problemă la limită cere condiții la <span class="hl hw">ambele capete</span>, dar o integrare pas cu pas pornește dintr-unul singur. Metoda tragerii transformă problema într-un tir: pleci din stânga cu o energie de probă și vezi unde ajunge soluția în dreapta. Numai pentru anumite energii <span class="hl hc">ținta este atinsă</span>: acestea sunt <span class="hl hb">nivelele de energie</span>.</p></header>
+<p>O problemă la limită cere condiții la <span class="hl hw">ambele capete</span>, dar o integrare pas cu pas pornește dintr-unul singur. Metoda tragerii transformă problema într-un tir: pleci din stânga cu o energie de probă și vezi unde ajunge soluția în dreapta. Numai pentru anumite energii <span class="hl hc">ținta este atinsă</span>: acestea sunt <span class="hl hb">nivelurile de energie</span>.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Metoda tragerii — figura 1 din 3: potențialul, linia energiei de probă și funcția de undă integrată din stânga"></canvas></div>
@@ -73,22 +73,22 @@ details p{margin:6px 0 2px}
 <div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Metoda tragerii — figura 2 din 3: valoarea funcției în capătul drept în funcție de energie, cu zerourile marcate"></canvas></div>
 <div class="pc"><h3>Algoritmul</h3><ol id="pc"></ol><div id="now"></div></div>
 </div>
-<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Metoda tragerii — figura 3 din 3: convergența bisecției și a secantei și scara nivelelor găsite comparată cu valorile exacte"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Metoda tragerii — figura 3 din 3: convergența bisecției și a secantei și scara nivelurilor găsite comparată cu valorile exacte"></canvas></div>
 <div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Energia se schimbă cu cursorul sau trăgând cu mouse-ul ori cu degetul pe figura de sus. Unitățile sunt alese astfel încât ħ²/2m = 1, deci ecuația este −ψ″ + V(x)ψ = Eψ.</p>
 <h3>Scenariul 1. Ratarea țintei</h3><ol><li>Setările inițiale: oscilatorul armonic V = x², energia de probă E ≈ 1,6. Mișcă încet energia între 0,5 și 2.</li></ol>
 <p><b>Ce observi:</b> funcția pornește din stânga ca o exponențială care crește, se curbează în regiunea permisă clasic, unde V &lt; E, și apoi, în dreapta, fuge spre +∞ sau spre −∞. Sensul se schimbă exact la E = 1: acolo ținta F(E) trece prin zero, iar ψ coboară frumos spre zero în ambele părți. Pentru orice altă energie, soluția din stânga nu poate satisface condiția din dreapta; de aceea energiile permise sunt discrete.</p>
 <h3>Scenariul 2. Bisecție și secantă</h3><ol><li>Apasă „Caută nivelul cel mai apropiat” și privește figura din stânga jos.</li></ol>
 <p><b>Ce observi:</b> pornind de la un interval în care F(E) schimbă semnul, bisecția înjumătățește intervalul la fiecare pas: eroarea scade ca 2⁻ⁿ, o dreaptă în scară logaritmică, și are nevoie de circa 36 de iterații pentru 13 cifre. Metoda secantei, care păstrează un interval cu schimbare de semn, ajunge la aceeași precizie în 6 iterații. Fiecare iterație costă o integrare completă a ecuației.</p>
-<h3>Scenariul 3. Numărul de noduri</h3><ol><li>Caută pe rând nivelele n = 0, 1, 2, 3 și numără trecerile prin zero ale funcției.</li></ol>
-<p><b>Ce observi:</b> starea n are exact n noduri. Pe măsură ce E crește între două nivele, încă un nod intră dinspre dreapta. Această regulă (teorema de oscilație Sturm) permite să știi ce nivel ai găsit fără să le calculezi pe cele de dedesubt. Nivelele oscilatorului sunt 1, 3, 5, …, adică 2n + 1, în unitățile alese.</p>
+<h3>Scenariul 3. Numărul de noduri</h3><ol><li>Caută pe rând nivelurile n = 0, 1, 2, 3 și numără trecerile prin zero ale funcției.</li></ol>
+<p><b>Ce observi:</b> starea n are exact n noduri. Pe măsură ce E crește între două niveluri, încă un nod intră dinspre dreapta. Această regulă (teorema de oscilație Sturm) permite să știi ce nivel ai găsit fără să le calculezi pe cele de dedesubt. Nivelurile oscilatorului sunt 1, 3, 5, …, adică 2n + 1, în unitățile alese.</p>
 <h3>Scenariul 4. Precizia integrării</h3><ol><li>Pentru oscilator, caută nivelul n = 0 cu N = 100, 200 și 400 de pași și citește eroarea relativă.</li></ol>
 <p><b>Ce observi:</b> eroarea este 1,6·10⁻⁶, 1,0·10⁻⁷ și 6,3·10⁻⁹: la dublarea lui N scade de 16 ori, deoarece metoda Numerov are ordinul 4. Pentru groapa finită, unde potențialul are salturi, eroarea scade doar de 4 ori la dublarea lui N; aplicația pune în punctul saltului media celor două valori, altfel eroarea ar fi și mai mare.</p>
-<h3>Scenariul 5. Groapa finită</h3><ol><li>Alege groapa finită cu adâncimea 20 și caută nivelele.</li></ol>
+<h3>Scenariul 5. Groapa finită</h3><ol><li>Alege groapa finită cu adâncimea 20 și caută nivelurile.</li></ol>
 <p><b>Ce observi:</b> există doar trei stări legate, cu energiile 1,639, 6,442 și 13,892, aceleași cu soluțiile ecuațiilor transcendente q·tg(qa) = κ și −q·ctg(qa) = κ. Funcțiile pătrund puțin în pereți, cu atât mai mult cu cât energia este mai apropiată de vârful gropii. Deasupra lui V₀, ținta nu mai are zerouri izolate: spectrul devine continuu.</p>
-<h3>Scenariul 6. Groapa dublă</h3><ol><li>Alege groapa dublă și caută primele două nivele.</li></ol>
-<p><b>Ce observi:</b> primele două nivele, 4,579 și 5,504, sunt apropiate și ambele sub bariera de înălțime 8. Starea fundamentală este simetrică, iar următoarea antisimetrică. O particulă pornită într-o singură groapă este o combinație a celor două și trece prin tunelare dintr-o parte în alta cu perioada 2πħ/(E₁ − E₀), invers proporțională cu despicarea.</p>
-<h3>Scenariul 7. Potențialul liniar</h3><ol><li>Alege potențialul liniar cu perete și compară nivelele cu valorile exacte.</li></ol>
-<p><b>Ce observi:</b> nivelele 2,338, 4,088, 5,521, … sunt zerourile funcției Airy, cu semn schimbat. Distanța dintre nivele scade pe măsură ce energia crește, spre deosebire de oscilator. Este modelul unei mingi care sare cuantic pe o podea, sub gravitație.</p>
+<h3>Scenariul 6. Groapa dublă</h3><ol><li>Alege groapa dublă și caută primele două niveluri.</li></ol>
+<p><b>Ce observi:</b> primele două niveluri, 4,579 și 5,504, sunt apropiate și ambele sub bariera de înălțime 8. Starea fundamentală este simetrică, iar următoarea antisimetrică. O particulă pornită într-o singură groapă este o combinație a celor două și trece prin tunelare dintr-o parte în alta cu perioada 2πħ/(E₁ − E₀), invers proporțională cu despicarea.</p>
+<h3>Scenariul 7. Potențialul liniar</h3><ol><li>Alege potențialul liniar cu perete și compară nivelurile cu valorile exacte.</li></ol>
+<p><b>Ce observi:</b> nivelurile 2,338, 4,088, 5,521, … sunt zerourile funcției Airy, cu semn schimbat. Distanța dintre niveluri scade pe măsură ce energia crește, spre deosebire de oscilator. Este modelul unei mingi care sare cuantic pe o podea, sub gravitație.</p>
 
 </div>
 </div>
@@ -132,7 +132,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Metoda Numerov</summary><p>Pentru ecuații de forma ψ″ = f(x)ψ, formula Numerov folosește trei puncte și are eroarea locală O(h⁶), deci eroarea globală O(h⁴), cu o singură evaluare a lui f pe pas. A fost propusă de Boris Numerov pentru calcule de mecanică cerească și este o alegere standard pentru ecuația Schrödinger radială.</p></details>
 <details><summary>Ținta normată</summary><p>Pentru o energie care nu este nivel, ψ crește exponențial spre dreapta, iar ψ(b) poate ajunge la valori uriașe. Aplicația împarte ψ(b) la norma funcției, astfel încât F(E) rămâne de ordinul unității, dar își păstrează semnul și zerourile. Din același motiv, metoda secantei folosește varianta Illinois, care păstrează mereu un interval cu schimbare de semn.</p></details>
 <details><summary>Tragerea din ambele capete</summary><p>În regiunile interzise clasic, integrarea spre exterior amplifică orice eroare. De aceea, în practică se integrează din ambele capete spre un punct din interior și se compară derivatele logaritmice ψ′/ψ. Pentru potențialele din aplicație, tragerea dintr-un singur capăt este suficient de precisă.</p></details>
-<p>Simplificări: unitățile sunt alese astfel încât ħ²/2m = 1; capetele intervalului înlocuiesc infinitul pentru oscilator, groapa finită și groapa dublă; nivelele sunt căutate prin scanarea lui F(E) pe 600 de energii, urmată de bisecție.</p>
+<p>Simplificări: unitățile sunt alese astfel încât ħ²/2m = 1; capetele intervalului înlocuiesc infinitul pentru oscilator, groapa finită și groapa dublă; nivelurile sunt căutate prin scanarea lui F(E) pe 600 de energii, urmată de bisecție.</p>
 <p>Surse: B. V. Numerov, Astron. Nachr. 230, 359 (1927); D. R. Hartree, <i>The Calculation of Atomic Structures</i> (1957); J. Stoer, R. Bulirsch, <i>Introduction to Numerical Analysis</i>, cap. 7; S. E. Koonin, D. C. Meredith, <i>Computational Physics</i> (1990); D. J. Griffiths, <i>Introduction to Quantum Mechanics</i>, cap. 2; V. V. Nesvizhevsky et al., Nature 415, 297 (2002). Aplicații înrudite din această serie: <a href="../fem-eigen/ro.html" style="color:var(--sky)">probleme de valori proprii cu elemente finite</a>, <a href="../roots/ro.html" style="color:var(--sky)">ecuații neliniare</a>.</p>
 <section class="extra">
 <h2>Dincolo de simulator: tragerea în fizică</h2>
@@ -141,7 +141,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>Douglas Hartree a calculat, în anii 1920–1930, funcțiile de undă ale atomilor cu mai mulți electroni integrând de mână, apoi cu un analizor diferențial mecanic, ecuația radială pentru energii de probă, până când soluția se potrivea la ambele capete. Metoda autoconsistentă care îi poartă numele conținea, la fiecare iterație, astfel de trageri.</p>
 </details>
 <details><summary>Neutroni care sar pe o oglindă</summary>
-<p>În 2002, la Institutul Laue–Langevin din Grenoble, s-au observat nivelele cuantice ale neutronilor foarte lenți care cad și sar pe o oglindă orizontală. Potențialul este cel liniar din aplicație, iar înălțimile caracteristice ale stărilor, de ordinul a zece micrometri, corespund zerourilor funcției Airy.</p>
+<p>În 2002, la Institutul Laue–Langevin din Grenoble, s-au observat nivelurile cuantice ale neutronilor foarte lenți care cad și sar pe o oglindă orizontală. Potențialul este cel liniar din aplicație, iar înălțimile caracteristice ale stărilor, de ordinul a zece micrometri, corespund zerourilor funcției Airy.</p>
 </details>
 <details><summary>Tragerea propriu-zisă</summary>
 <p>Numele metodei vine din balistică: pentru a lovi o țintă aflată la o distanță dată, se ajustează unghiul de tragere până când traiectoria calculată ajunge în punctul dorit. Aceeași idee se folosește pentru traiectoriile sondelor spațiale, unde poziția de plecare și cea de sosire sunt fixate, iar viteza inițială este necunoscută.</p>
@@ -154,8 +154,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: metoda tragerii",
  "pc":["ψ(a) = 0, ψ(a + h) = o valoare mică","Numerov: ψₙ₊₁ = [2(1 + 5h²fₙ/12)ψₙ − (1 − h²fₙ₋₁/12)ψₙ₋₁] / (1 − h²fₙ₊₁/12),  f = V − E","ținta: F(E) = ψ(b)/‖ψ‖","caută E pentru care F(E) = 0: bisecție sau secantă"],
  "now":(e,f,n)=>`E = <b>${e}</b><br>F(E) = <b>${f}</b><br>noduri în ψ: <b>${n}</b>`,
- "f0":"Potențialul, energia de probă și funcția ψ trasă din stânga","drag":"trage linia energiei","f1":"Ținta F(E) = ψ(b)/‖ψ‖ în funcție de energie","f2a":"Convergența căutării: |E − Eₙ|","it":"iterația","bis":"bisecție","sec":"secantă (Illinois)","f2b":"Nivelele găsite","ex":"exact","nm":"numeric",
- "tb":["Energia de probă E","Ținta F(E)","Cel mai apropiat nivel numeric","Valoarea exactă","Eroarea relativă","Numărul de nivele sub Eₘₐₓ"],"none":"—","of":"din"};
+ "f0":"Potențialul, energia de probă și funcția ψ trasă din stânga","drag":"trage linia energiei","f1":"Ținta F(E) = ψ(b)/‖ψ‖ în funcție de energie","f2a":"Convergența căutării: |E − Eₙ|","it":"iterația","bis":"bisecție","sec":"secantă (Illinois)","f2b":"Nivelurile găsite","ex":"exact","nm":"numeric",
+ "tb":["Energia de probă E","Ținta F(E)","Cel mai apropiat nivel numeric","Valoarea exactă","Eroarea relativă","Numărul de niveluri sub Eₘₐₓ"],"none":"—","of":"din"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI;
 const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
 const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
@@ -190,7 +190,15 @@ function findLevel(){const H=hist();if(!H)return;P.E=H.E;P.hist=H;syncE();draw()
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0],p=pot();cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?54:36,B=H-28,eT=p.E[1]*1.08,X=x=>L+(R-L)*(x-p.a)/(p.b-p.a),Y=e=>B-(B-Tp)*e/eT;G0={L,R,Tp,B,Y,eT};
   cx.save();cx.beginPath();cx.rect(L,Tp-20,R-L,B-Tp+20);cx.clip();

@@ -18,7 +18,7 @@ const QUIZ=[
   e:"Los 4 triángulos son semejantes al original, así que los ángulos no cambian, y los lados se reducen a la mitad."},
  {q:"¿Qué cambia al renumerar los nodos (por ejemplo con Cuthill–McKee)?",o:["la posición de las entradas no nulas de la matriz, no la malla","la forma de los triángulos","el número de entradas no nulas"],a:0,
   e:"La matriz tiene las mismas entradas no nulas, reordenadas: el ancho de banda baja y la resolución es más rápida."},
- {q:"¿Qué triángulos perjudican más la precisión del gradiente en los elementos finitos?",o:["los que tienen un ángulo cercano a 180°","los equiláteros","los que tienen todos los ángulos de 60°"],a:0,
+ {q:"¿Qué triángulos perjudican más la precisión del gradiente en los elementos finitos?",o:["los que tienen un ángulo cercano a 180°","los equiláteros","los rectángulos isósceles"],a:0,
   e:"La condición del ángulo máximo (Babuška y Aziz, 1976): los ángulos cercanos a 180° estropean la aproximación del gradiente."},
  {q:"¿Qué relación hay entre el diagrama de Voronoi y la malla de Delaunay?",o:["los vértices de Voronoi son los circuncentros de los triángulos de Delaunay","son dos mallas sin relación","el diagrama de Voronoi tiene los mismos triángulos"],a:0,
   e:"Son duales: cada triángulo de Delaunay corresponde a un vértice de Voronoi, y cada arista de Delaunay a una arista de Voronoi perpendicular a ella."},

@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the eigenmodes of a membrane fixed at its edge, computed with 2D finite elements. Drums shaped like a circle, a square, a rectangle, a triangle, an L and a guitar, nodal lines, animated vibration, Weyl’s law and the states of a 2D quantum dot.">
 <meta property="og:url" content="https://adrianradu.com/numerical/membrane/">
 <meta property="og:image" content="https://adrianradu.com/numerical/membrane/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Vibration modes of membranes</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>A drum does not have whole-number harmonics like a string: its natural frequencies depend on the <span class="hl hw">shape of the membrane</span>. Finite elements compute them as eigenvalues of the problem <span class="hl hc">K u = λ M u</span> on a triangle mesh. The same numbers are also the <span class="hl hb">energy levels</span> of an electron confined in a quantum dot of the same shape.</p></header>
 <main>
@@ -86,7 +86,7 @@ details p{margin:6px 0 2px}
 <h3>Scenario 5. Weyl’s law</h3><ol><li>Look at the left figure: the pink steps count the modes with eigenvalue below λ. Change the shapes.</li></ol>
 <p><b>What you see:</b> the number of modes grows almost linearly with λ, along Weyl’s curve, N(λ) ≈ Aλ/4π − L√λ/4π, where A is the area and L the perimeter. For the circle, below λ₂₀ the curve predicts 22 modes, and the mesh finds 20. So the area and the perimeter of a drum can be deduced from its spectrum. The question “can one hear the shape of a drum?” received in 1992 the answer “not always”: there are different drums with exactly the same spectrum.</p>
 <h3>Scenario 6. The quantum dot</h3><ol><li>Tick “interpretation: quantum dot” and look at the E/E₁ column.</li></ol>
-<p><b>What you see:</b> for an electron confined in a region with impenetrable walls, the stationary Schrödinger equation has the same form: −Δψ = (2mE/ħ²)ψ, with ψ = 0 on the boundary. The eigenvalues become energies and the modes become wave functions; the colour shows the sign of ψ, and |ψ|² the probability density. The energies grow as λ, not as √λ: for the circle, E₂/E₁ ≈ 2.56.</p>
+<p><b>What you see:</b> for an electron confined in a region with impenetrable walls, the stationary Schrödinger equation has the same form: −Δψ = (2mE/ħ²)ψ, with ψ = 0 on the boundary. The eigenvalues become energies and the modes become wave functions; the colour shows the sign of ψ, and |ψ|² the probability density. The energies grow as λ, not as √λ: for the circle, E₂/E₁ ≈ 2.54 (2.56 with this mesh).</p>
 
 </div>
 </div>
@@ -131,10 +131,10 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <h2>Notes</h2>
 <details><summary>The membrane equation</summary><p>A membrane stretched with tension per unit length τ and surface density σ obeys the wave equation ∂²u/∂t² = c²Δu, with c² = τ/σ. An eigenmode has the form u = φ(x, y)·cos ωt, where −Δφ = λφ and ω = c√λ. With φ = 0 on the boundary (fixed membrane), the values λ are positive and form a sequence growing to infinity.</p></details>
 <details><summary>The discrete problem</summary><p>With linear elements on triangles, the weak form gives K U = λ M U, with the stiffness matrix K, as in the app on 2D assembly, and the consistent mass matrix M, with entries A/12·(2 on the diagonal, 1 elsewhere) for each triangle. The computed values are upper bounds of the exact ones, and the error falls as h² for smooth modes.</p></details>
-<details><summary>Subspace iteration</summary><p>20 modes are computed together. Starting from 30 random vectors, K Y = M X is solved repeatedly, with K factorized only once (banded Cholesky, after a Cuthill–McKee renumbering), then the problem is projected onto the subspace of the vectors Y and solved exactly (the Rayleigh–Ritz method). The iterations stop when the first 20 values no longer change. Each iteration reduces the components of the high modes by the factor λᵢ/λ₃₁.</p></details>
+<details><summary>Subspace iteration</summary><p>20 modes are computed together. Starting from 30 random vectors, K Y = M X is solved repeatedly, with K factorised only once (banded Cholesky, after a Cuthill–McKee renumbering), then the problem is projected onto the subspace of the vectors Y and solved exactly (the Rayleigh–Ritz method). The iterations stop when the first 20 values no longer change. Each iteration reduces the components of the high modes by the factor λᵢ/λ₃₁.</p></details>
 <details><summary>The exact values</summary><p>Circle of radius R: λ = (j/R)², where j are the zeros of the Bessel functions Jₘ. Square of side a: λ = (m² + n²)π²/a²; rectangle a × b: λ = π²(m²/a² + n²/b²). Equilateral triangle of side s: λ = 16π²(m² + mn + n²)/(9s²), with m, n ≥ 1 (Lamé). L-shape: the reference values computed by Fox, Henrici and Moler, with the first λ = 9.6397 for arms of width 1. For the guitar there is no formula.</p></details>
 <p>Simplifications: ideal membrane, without bending stiffness and without air; small amplitudes; linear elements; circular boundaries are approximated by polygons; for the quantum dot, constant effective mass and infinite walls.</p>
-<p>Sources: Lord Rayleigh, <i>The Theory of Sound</i>, vol. 1, ch. 9 (1877); E. F. F. Chladni, <i>Entdeckungen über die Theorie des Klanges</i> (1787); M. Kac, Amer. Math. Monthly 73, 1 (1966); C. Gordon, D. Webb and S. Wolpert, Bull. Amer. Math. Soc. 27, 134 (1992); L. Fox, P. Henrici and C. Moler, SIAM J. Numer. Anal. 4, 89 (1967); K.-J. Bathe, <i>Finite Element Procedures</i>, ch. 11. Related apps in this series: <a href="../fem-eigen/" style="color:var(--sky)">1D finite element eigenvalues</a>, <a href="../fem2d/" style="color:var(--sky)">shape functions and assembly in 2D</a>.</p>
+<p>Sources: Lord Rayleigh, <i>The Theory of Sound</i>, vol. 1, ch. 9 (1877); E. F. F. Chladni, <i>Entdeckungen über die Theorie des Klanges</i> (1787); M. Kac, Amer. Math. Monthly 73, 1 (1966); C. Gordon, D. Webb and S. Wolpert, Bull. Amer. Math. Soc. 27, 134 (1992); L. Fox, P. Henrici and C. Moler, SIAM J. Numer. Anal. 4, 89 (1967); K.-J. Bathe, <i>Finite Element Procedures</i>, ch. 11. Related apps in this series: <a href="../fem-eigen/index.html" style="color:var(--sky)">1D finite element eigenvalues</a>, <a href="../fem2d/index.html" style="color:var(--sky)">shape functions and assembly in 2D</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: drums, violins and electrons</h2>
 <p>Optional reading: from Chladni figures to the quantum dots in screens.</p>
@@ -229,7 +229,15 @@ function geig(A,B){const p=A.length,L=B.map(r=>r.slice());for(let j=0;j<p;j++){l
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'3/4':'2/1';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const ST=[[0,[95,215,255]],[.25,[70,95,225]],[.5,[34,18,66]],[.75,[230,70,150]],[1,[255,215,110]]];
 function cmap(t){t=Math.max(0,Math.min(1,t));let i=0;while(i<ST.length-2&&t>ST[i+1][0])i++;const[p,cp]=ST[i],[q,cq]=ST[i+1],u=(t-p)/(q-p);return cp.map((v,k)=>Math.round(v+(cq[k]-v)*u));}
 const LUT=[...Array(256)].map((_,i)=>cmap(i/255));
@@ -284,7 +292,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

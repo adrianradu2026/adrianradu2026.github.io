@@ -2,7 +2,7 @@
 const QUIZ=[
  {make(){const n=qr(1,6);return{q:`Calculate: in an infinite well of width 1, in units with ħ²/2m = 1, what is the energy of level n = ${n}?`,a:(n*Math.PI)**2,u:"",tol:0.01,
   e:`ψ = sin(nπx) satisfies −ψ″ = (nπ)² ψ, so E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
- {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calculate: for a uniform string with ${N} linear elements and consistent mass, the relative error of mode ${k} is approximately (kπh)²/12. What is it, in percent?`,a:100*t*t/12,u:"%",tol:0.02,
+ {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calculate: for a uniform string with ${N} linear elements and consistent mass, the relative error of mode ${k} is approximately (kπh)²/12. What is it, in per cent?`,a:100*t*t/12,u:"%",tol:0.02,
   e:`h = 1/${N}, kπh = ${qf(t)}, (kπh)²/12 = ${qf(t*t/12)}, that is ${qf(100*t*t/12)}%.`};}},
  {q:"Calculate: a string with 2 equal linear elements has a single interior node. With consistent mass, K = 4 and M = 1/3. What is λ₁ (exact: π² ≈ 9.87)?",a:12,u:"",tol:0.001,
   e:"λ = K/M = 4/(1/3) = 12, 22% above the exact value. With lumped mass, M = 1/2 and λ = 8, 19% below it."},
@@ -20,8 +20,8 @@ const QUIZ=[
   e:"The high modes do not have enough nodes per half-wave. With 40 linear elements only 4 modes have an error below 1%."},
  {q:"In the Schrödinger equation, which matrix does the potential V(x) enter?",o:["the matrix K, as ∫ V φᵢ φⱼ dx","the matrix M","neither; it is added to the eigenvalues"],a:0,
   e:"The term V ψ is on the left side of the equation, next to −ψ″, so it contributes to the “stiffness” matrix."},
- {q:"Why do the levels of the double well come in close pairs?",o:["tunnelling through the barrier splits the levels into symmetric and antisymmetric ones","discretization error","lumped mass"],a:0,
+ {q:"Why do the levels of the double well come in close pairs?",o:["tunnelling through the barrier splits the levels into symmetric and antisymmetric ones","discretisation error","lumped mass"],a:0,
   e:"Without tunnelling the two wells would have identical levels. Tunnelling couples them, and the levels split slightly, by 4.16 here."},
- {q:"How does the app find the reference values?",o:["it counts the zeros of the numerically integrated solution (Sturm's theorem) and bisects","it diagonalizes a very large matrix","it uses exact formulas for every problem"],a:0,
+ {q:"How does the app find the reference values?",o:["it counts the zeros of the numerically integrated solution (Sturm's theorem) and bisects","it diagonalises a very large matrix","it uses exact formulas for every problem"],a:0,
   e:"The number of zeros of the solution for a trial value λ equals the number of eigenvalues smaller than λ."}
 ];

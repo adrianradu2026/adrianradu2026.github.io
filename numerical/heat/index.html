@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the heat equation in a rod, solved with finite differences by the explicit, implicit and Crank–Nicolson schemes. The number r = DΔt/Δx², the stability condition r ≤ 1/2, the amplification factor, the space–time map and the order of convergence in time.">
 <meta property="og:url" content="https://adrianradu.com/numerical/heat/">
 <meta property="og:image" content="https://adrianradu.com/numerical/heat/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The heat equation: explicit and implicit schemes</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>Heat in a rod smooths out over time: peaks go down, dips fill in. On a grid of points the same thing is computed step by step. If the time step exceeds a limit tied to <span class="hl hw">the square of the space step</span>, the explicit scheme starts producing <span class="hl hc">saw-tooth oscillations</span> that grow exponentially. Implicit schemes <span class="hl hb">stay stable</span> with any step.</p></header>
 <main>
@@ -80,15 +80,15 @@ details p{margin:6px 0 2px}
 <h3>Scenario 2. Above the limit</h3><ol><li>Increase the step to Δt = 6·10⁻⁴, that is r = 0.54.</li></ol>
 <p><b>What you see:</b> after about 30 steps (t ≈ 0.02) a saw tooth appears: the values at neighbouring nodes alternate up and down, with an amplitude that grows at every step, reaching 5·10⁷ at t = 0.1. A checkerboard pattern appears on the map. In the bottom right figure, the factor G of the explicit scheme drops below −1 for the shortest waves: they change sign and grow at every step. The limit is r = 1/2, that is Δt ≤ Δx²/2D.</p>
 <h3>Scenario 3. The price of a fine grid</h3><ol><li>Return to r = 0.45 and increase the number of nodes to 59.</li></ol>
-<p><b>What you see:</b> at the same Δt, r grows 4 times and the scheme becomes unstable. To halve Δx, the time step must be cut 4 times, so the total number of operations grows 8 times. In three dimensions, halving the space step costs 32 times more. This is the stiffness of the discretized heat equation.</p>
+<p><b>What you see:</b> at the same Δt, r grows 4 times and the scheme becomes unstable. To halve Δx, the time step must be cut 4 times, so the total number of operations grows 8 times. In three dimensions, halving the space step costs 32 times more. This is the stiffness of the discretised heat equation.</p>
 <h3>Scenario 4. Crank–Nicolson with a large step</h3><ol><li>Choose Crank–Nicolson and Δt = 5·10⁻³ (r = 4.5), then the implicit scheme with the same step.</li></ol>
 <p><b>What you see:</b> both schemes stay stable, with a step 10 times larger than the limit of the explicit scheme. At t = 0.1 the deviation is 3·10⁻⁴ for Crank–Nicolson and 7·10⁻³ for the implicit scheme, which is only first order in time. Each step requires solving a tridiagonal system, at a cost proportional to the number of nodes.</p>
 <h3>Scenario 5. Crank–Nicolson oscillations</h3><ol><li>Choose the hot spot, Crank–Nicolson and Δt = 10⁻², then the implicit scheme.</li></ol>
 <p><b>What you see:</b> with Crank–Nicolson, the sharp peak is not smoothed but produces oscillations that persist: at t = 0.02 the deviation is 0.19. For short waves the factor G is close to −1, so they are not damped but change sign at every step. The implicit scheme, with G close to 0 for the same waves, damps them at once (deviation 0.03). The behaviour is that of the trapezoidal rule in the app on stiff equations.</p>
 <h3>Scenario 6. The order in time</h3><ol><li>Look at the bottom right figure, for any initial temperature.</li></ol>
-<p><b>What you see:</b> the error due to the time step alone decreases in proportion to Δt for the explicit and implicit schemes and in proportion to Δt² for Crank–Nicolson. The explicit curve stops abruptly at the line r = 1/2: beyond it, the error blows up. The error is computed against the exact solution of the system discretized only in space, so that the contribution of the time step is seen separately.</p>
+<p><b>What you see:</b> the error due to the time step alone decreases in proportion to Δt for the explicit and implicit schemes and in proportion to Δt² for Crank–Nicolson. The explicit curve stops abruptly at the line r = 1/2: beyond it, the error blows up. The error is computed against the exact solution of the system discretised only in space, so that the contribution of the time step is seen separately.</p>
 <h3>Scenario 7. Insulated ends</h3><ol><li>Choose “left half warm” and thermally insulated ends.</li></ol>
-<p><b>What you see:</b> heat no longer leaves the rod: the profile tends to the uniform temperature 0.5, and the total heat in the table stays 0.5000 with any stable scheme. The discretization conserves this quantity exactly, like the continuous equation.</p>
+<p><b>What you see:</b> heat no longer leaves the rod: the profile tends to the uniform temperature 0.5, and the total heat in the table stays 0.5000 with any stable scheme. The discretisation conserves this quantity exactly, like the continuous equation.</p>
 
 </div>
 </div>
@@ -96,7 +96,7 @@ details p{margin:6px 0 2px}
 <h2>The problem</h2>
 <div><label for="ic">Initial temperature</label><select id="ic"><option value="step" selected>warm zone in the middle</option><option value="sin">sin πx</option><option value="spot">hot spot</option><option value="half">left half warm</option></select></div>
 <div><label for="bc">Ends of the rod</label><select id="bc"><option value="d" selected>fixed temperature, u = 0</option><option value="n">insulated, ∂u/∂x = 0</option></select></div>
-<h2>Discretization</h2>
+<h2>Discretisation</h2>
 <div><label for="sc">Scheme</label><select id="sc"><option value="ex" selected>explicit (FTCS)</option><option value="cn">Crank–Nicolson</option><option value="im">implicit (BTCS)</option></select></div>
 <div><label for="N">Interior nodes N: <b id="Nv"></b></label><input id="N" type="range" min="9" max="99" step="2" value="29"></div>
 <div><label for="dt">Time step Δt: <b id="dtv"></b></label><input id="dt" type="range" min="-5" max="-1.5" step="0.01" value="-3.30103"></div>
@@ -132,12 +132,12 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </aside>
 <div class="notes">
 <h2>Notes</h2>
-<details><summary>The equation and its discretization</summary><p>The heat equation ∂u/∂t = D ∂²u/∂x² is discretized on a grid with steps Δx and Δt. The second derivative becomes (uⱼ₊₁ − 2uⱼ + uⱼ₋₁)/Δx², with an error O(Δx²). The schemes differ in when this difference is evaluated: at the old step (explicit), at the new step (implicit) or as their average (Crank–Nicolson). The dimensionless number r = DΔt/Δx² controls everything.</p></details>
+<details><summary>The equation and its discretisation</summary><p>The heat equation ∂u/∂t = D ∂²u/∂x² is discretised on a grid with steps Δx and Δt. The second derivative becomes (uⱼ₊₁ − 2uⱼ + uⱼ₋₁)/Δx², with an error O(Δx²). The schemes differ in when this difference is evaluated: at the old step (explicit), at the new step (implicit) or as their average (Crank–Nicolson). The dimensionless number r = DΔt/Δx² controls everything.</p></details>
 <details><summary>Von Neumann analysis</summary><p>A wave uⱼ = Gⁿ·e^(ikjΔx) is a solution of the scheme if G has a certain value, called the amplification factor. For the explicit scheme G = 1 − 4r sin²(kΔx/2); for the shortest wave, kΔx = π, G = 1 − 4r, and |G| ≤ 1 requires r ≤ 1/2. For the implicit scheme G = 1/(1 + 4r sin²(kΔx/2)), and for Crank–Nicolson G = (1 − 2r sin²)/(1 + 2r sin²); both have |G| ≤ 1 for any r. The exact solution damps the wave by the factor e^(−r(kΔx)²) per step.</p></details>
 <details><summary>The Thomas algorithm</summary><p>Implicit schemes require solving a system with a tridiagonal matrix at every step. Gaussian elimination without pivoting, adapted to this structure, needs about 8N operations, as little as an explicit step; for the diagonally dominant matrices here it is stable.</p></details>
 <details><summary>Boundary conditions</summary><p>For a fixed temperature, the end nodes stay at 0. For insulated ends, the zero derivative is imposed with a symmetric ghost node, uⱼ₋₁ = uⱼ₊₁, which gives a modified row of the matrix; with weight 1/2 for the end nodes, the sum Σuⱼ·Δx is conserved exactly.</p></details>
 <p>Simplifications: D = 1 and rod length 1; a single dimension; nodes lying exactly on a jump of the initial temperature receive the mean of the two values; the exact solution is the Fourier series with up to 300 terms.</p>
-<p>Sources: J. Fourier, <i>Théorie analytique de la chaleur</i> (1822); L. F. Richardson, Phil. Trans. R. Soc. A 210, 307 (1911); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); J. G. Charney, R. Fjørtoft, J. von Neumann, Tellus 2, 237 (1950); L. H. Thomas, <i>Elliptic Problems in Linear Difference Equations over a Network</i> (1949); R. D. Richtmyer, K. W. Morton, <i>Difference Methods for Initial-Value Problems</i> (1967); J. C. Strikwerda, <i>Finite Difference Schemes and Partial Differential Equations</i> (2004). Related apps in this series: <a href="../stiff/" style="color:var(--sky)">stability and stiff equations</a>.</p>
+<p>Sources: J. Fourier, <i>Théorie analytique de la chaleur</i> (1822); L. F. Richardson, Phil. Trans. R. Soc. A 210, 307 (1911); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); J. G. Charney, R. Fjørtoft, J. von Neumann, Tellus 2, 237 (1950); L. H. Thomas, <i>Elliptic Problems in Linear Difference Equations over a Network</i> (1949); R. D. Richtmyer, K. W. Morton, <i>Difference Methods for Initial-Value Problems</i> (1967); J. C. Strikwerda, <i>Finite Difference Schemes and Partial Differential Equations</i> (2004). Related apps in this series: <a href="../stiff/index.html" style="color:var(--sky)">stability and stiff equations</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: a scheme that blew up</h2>
 <p>Optional reading: from weather forecasting to the cooling of the Earth.</p>
@@ -195,7 +195,15 @@ let CONV=null;function conv(){if(CONV)return CONV;const N=P.N,h=1/(N+1),x=[...Ar
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=44,R=W-14,Tp=40,B=H-28,X=x=>L+(R-L)*x,lo=-.3,hi=1.3,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo),t=tN*dt();
   cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(const v of[0,.5,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,dec(v,1),L-6,Y(v)+4,'right');}
   cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=400;i++){const x=i/400,y=Y(exact(x,t));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
@@ -228,9 +236,9 @@ let lastTab=0;function table(){const x=grid(),t=tN*dt();let e=0,q=0;x.forEach((x
   const r=[[T.tb[0],sci(dx(),4)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(rr(),3)],[T.tb[3],dec(gm,4)],[T.tb[4],tN?sci(e,2):'—'],[T.tb[5],dec(q,4)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`ic ${P.ic}, bc ${P.bc}, scheme ${P.sc}, N ${P.N}, dt ${sci(dt(),3)}, r ${dec(rr(),3)}`)}`;}
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
-function ui(){$('Nv').textContent=P.N;$('dtv').textContent=sci(dt(),2)+'  (r = '+dec(rr(),3)+')';$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
-function frame(){if(P.play&&tN*dt()<TMAX){acc+=4e-4*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,2000));if(tN*dt()>=TMAX){P.play=false;ui();}}draw();requestAnimationFrame(frame);}
-const restart=()=>{reset();ui();lastTab=0;};
+let dirty=true;function ui(){dirty=true;lastTab=0;$('Nv').textContent=P.N;$('dtv').textContent=sci(dt(),2)+'  (r = '+dec(rr(),3)+')';$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){const run=P.play&&tN*dt()<TMAX;if(run){acc+=4e-4*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,2000));if(tN*dt()>=TMAX){P.play=false;fin=true;ui();}}if(run||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
+let fin=false;const restart=()=>{reset();if(fin){fin=false;P.play=true;}ui();lastTab=0;};
 $('ic').onchange=()=>{P.ic=$('ic').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('sc').onchange=()=>{P.sc=$('sc').value;restart();};
 $('N').oninput=()=>{P.N=+$('N').value;restart();};$('dt').oninput=()=>{P.ldt=+$('dt').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;};
 $('pp').onclick=()=>{if(tN*dt()>=TMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
@@ -241,7 +249,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

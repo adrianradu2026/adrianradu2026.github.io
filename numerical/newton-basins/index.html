@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: Newton’s method for polynomials in the complex plane. Every starting point coloured by the root it reaches: fractal boundaries, attracting cycles, step relaxation, trajectories and roots that can be dragged with the mouse.">
 <meta property="og:url" content="https://adrianradu.com/numerical/newton-basins/">
 <meta property="og:image" content="https://adrianradu.com/numerical/newton-basins/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Newton basins in the complex plane</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>Newton’s method also works with complex numbers. If each point of the plane is coloured by the <span class="hl hw">root</span> it reaches, regions called basins of attraction appear. For z² − 1, their boundary is a straight line. From degree 3 on, the boundaries become <span class="hl hc">fractals</span>: however much you zoom in, the colours mix again. And sometimes whole regions <span class="hl hb">reach no root at all</span>.</p></header>
 <main>
@@ -130,7 +130,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Attracting cycles</summary><p>For z³ − 2z + 2, N(0) = 1 and N(1) = 0, and the derivative of N∘N at 0 is zero: the cycle attracts the nearby points. There are polynomials for which regions of nonzero area converge to no root. For polynomials, it can be proved that a finite, well-chosen set of starting points finds all the roots (Hubbard, Schleicher and Sutherland, 2001).</p></details>
 <details><summary>Relaxation</summary><p>With the factor a, the iteration has the derivative N′(r) = 1 − a at a simple root: for a = 1 it is zero, so convergence is quadratic; for other values, convergence is linear with ratio |1 − a|, and for a ≥ 2 the roots stop attracting.</p></details>
 <p>Simplifications: the picture is computed at reduced resolution and scaled; a pixel without a root after N steps is coloured black, even if it would reach a root later; the moved roots are simple roots of a degree-4 polynomial.</p>
-<p>Sources: A. Cayley, Amer. J. Math. 2, 97 (1879); H.-O. Peitgen and P. H. Richter, <i>The Beauty of Fractals</i> (1986); J. H. Hubbard, D. Schleicher and S. Sutherland, Invent. Math. 146, 1 (2001); S. Smale, Bull. Amer. Math. Soc. 13, 87 (1985). Related apps in this series: <a href="../roots/" style="color:var(--sky)">roots of equations</a>.</p>
+<p>Sources: A. Cayley, Amer. J. Math. 2, 97 (1879); H.-O. Peitgen and P. H. Richter, <i>The Beauty of Fractals</i> (1986); J. H. Hubbard, D. Schleicher and S. Sutherland, Invent. Math. 146, 1 (2001); S. Smale, Bull. Amer. Math. Soc. 13, 87 (1985). Related apps in this series: <a href="../roots/index.html" style="color:var(--sky)">roots of equations</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: chaos in a simple formula</h2>
 <p>Optional reading: fractals, dynamical systems and calculations that need to know where they start.</p>
@@ -174,7 +174,15 @@ function polyText(){if(P.pre!=='free'&&!P.moved)return PRE[P.pre].t;// expand Π
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let G0=null,STAT=null,low=false;
 function draw0(){const{x:cx,W,H}=CV[0],r=devicePixelRatio||1,sc=low?.35:Math.min(r,1.5),pw=Math.round(W*sc),ph=Math.round(H*sc),h=P.w*H/W;
   const X=x=>(x-P.cx+P.w/2)/P.w*W,Y=y=>(P.cy+h/2-y)/h*H;G0={X,Y,W,H,h};
@@ -213,10 +221,10 @@ function draw(){draw0();draw1();draw2();panel();table();mail();$('av').textConte
 $('pre').onchange=()=>{P.pre=$('pre').value;R=PRE[P.pre].r.map(r=>r.slice());P.moved=false;P.cx=0;P.cy=0;P.w=4;P.orbit=null;draw();};
 $('a').oninput=()=>{P.a=+$('a').value;low=true;draw0();clearTimeout(tm);tm=setTimeout(()=>{low=false;draw();},250);};let tm=0;
 $('N').onchange=()=>{P.N=+$('N').value;draw();};$('N').oninput=()=>{$('Nv').textContent=$('N').value;};
-$('md').onchange=()=>{P.mode=$('md').value;};$('home').onclick=()=>{P.cx=0;P.cy=0;P.w=4;draw();};$('out').onclick=()=>{P.w*=2;draw();};
+$('md').onchange=()=>{P.mode=$('md').value;};$('home').onclick=()=>{P.cx=0;P.cy=0;P.w=4;draw();};$('out').onclick=()=>{if(P.w>=64)return;P.w*=2;draw();};
 {const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;return[P.cx-P.w/2+P.w*sx/G0.W,P.cy+G0.h/2-G0.h*sy/G0.H,sx,sy];};
  c.onpointerdown=e=>{if(!G0)return;const[x,y,sx,sy]=pos(e);
-   if(P.mode==='zoom'){P.cx=x;P.cy=y;P.w/=2;draw();return;}
+   if(P.mode==='zoom'){if(P.w<1e-11)return;P.cx=x;P.cy=y;P.w/=2;draw();return;}
    if(P.mode==='orbit'){P.orbit=[x,y];draw();return;}
    let b=-1,bd=16;R.forEach((q,k)=>{const d=Math.hypot(G0.X(q[0])-sx,G0.Y(q[1])-sy);if(d<bd){bd=d;b=k;}});if(b>=0){dr=b;c.setPointerCapture(e.pointerId);}};
  c.onpointermove=e=>{if(dr<0)return;const[x,y]=pos(e);R[dr]=[x,y];P.moved=true;low=true;draw0();};
@@ -228,7 +236,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -79,7 +79,7 @@ details p{margin:6px 0 2px}
 <p><b>Ce observi:</b> pendulul calculat cu Euler (roz) câștigă energie la fiecare pas: în mai puțin de jumătate de perioadă trece de separatoare (curba galbenă) și începe să se rotească peste punctul de sus. Runge–Kutta 2 (verde) câștigă și el energie, dar încet: +7,5 % după 20 de perioade. Celelalte trei rămân pe curba corectă, iar perioada lor este 1,3729·T₀, mai mare decât perioada oscilațiilor mici.</p>
 <h3>Scenariul 2. Energia pe termen lung</h3><ol><li>Lasă simularea să ruleze, cu viteza animației mărită, și urmărește figura din stânga.</li></ol>
 <p><b>Ce observi:</b> pentru Verlet (albastru deschis) și Euler–Cromer (portocaliu), eroarea energiei oscilează, dar nu crește: după 200 de perioade, maximul ei este 7,5·10⁻³ pentru Verlet și 8,6·10⁻² pentru Euler–Cromer. Runge–Kutta 4 este mult mai precisă pe termen scurt, dar pierde energie încet și sistematic: −2,8·10⁻⁴ după 20 de perioade și −2,8·10⁻³ după 200. Runge–Kutta 2 ajunge, după 200 de perioade, la o energie dublă. Metodele simplectice nu conservă exact energia, ci o energie ușor modificată, de aceea eroarea lor rămâne mărginită.</p>
-<h3>Scenariul 3. Ordinul metodelor</h3><ol><li>Privește figura din dreapta jos: eroarea lui θ la t = 10 (în unități 1/ω₀) pentru pași de la 0,002 la 0,5.</li></ol>
+<h3>Scenariul 3. Ordinul metodelor</h3><ol><li>Privește figura din dreapta jos: eroarea stării (θ, ω) la t = 10 (în unități 1/ω₀) pentru pași de la 0,002 la 0,5.</li></ol>
 <p><b>Ce observi:</b> în scară dublu logaritmică, dreptele au pantele 1 pentru Euler și Euler–Cromer, 2 pentru Verlet și Runge–Kutta 2 și 4 pentru Runge–Kutta 4. Micșorarea pasului de 10 ori reduce eroarea Euler de 10 ori, dar pe cea Runge–Kutta 4 de 10 000 de ori. Cu h = 0,2, eroarea este 4,2·10⁻⁵ pentru Runge–Kutta 4 și 8,9·10⁻³ pentru Verlet, deși Runge–Kutta 4 face de 4 ori mai multe evaluări ale forței pe pas.</p>
 <h3>Scenariul 4. Pas mare</h3><ol><li>Mărește pasul la h = 1 (doar circa 6 pași într-un interval T₀).</li></ol>
 <p><b>Ce observi:</b> Euler și Runge–Kutta 2 trec repede peste vârf. Runge–Kutta 4 nu explodează, dar pendulul se oprește treptat: după 20 de perioade a pierdut jumătate din energie, ca un pendul cu frecare care nu există în ecuație. Verlet rămâne pe o orbită închisă, ușor deformată, cu eroarea energiei mărginită la 20 %.</p>
@@ -163,7 +163,7 @@ const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],
   "r2":["k₁ = f(yₙ)","k₂ = f(yₙ + (h/2)·k₁)","yₙ₊₁ = yₙ + h·k₂","ordinul 2"],
   "r4":["k₁ = f(yₙ),  k₂ = f(yₙ + (h/2)k₁)","k₃ = f(yₙ + (h/2)k₂),  k₄ = f(yₙ + h·k₃)","yₙ₊₁ = yₙ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄)","ordinul 4; 4 evaluări pe pas"]},
  "now":(t,s)=>`t = <b>${t}</b>·T₀<br>pași efectuați: <b>${s}</b>`,
- "ph":"Spațiul fazelor (θ, ω)","sep":"separatoarea","en":"Eroarea relativă a energiei |ΔE/E₀|","tt":"t / T₀","cv":"Eroarea lui θ la t = 10 în funcție de pasul h","hh":"pasul h","pe":"Pendulele","ex":"soluția exactă",
+ "ph":"Spațiul fazelor (θ, ω)","sep":"separatoarea","en":"Eroarea relativă a energiei |ΔE/E₀|","tt":"t / T₀","cv":"Eroarea stării (θ, ω) la t = 10 în funcție de pasul h","hh":"pasul h","pe":"Pendulele","ex":"soluția exactă",
  "tb":["Timpul t / T₀","Energia inițială E₀ (mgL)","Perioada exactă T / T₀"],"de":"ΔE/E₀ — ","rot":"rotație (fără perioadă)","pl":["Pornește","Oprește"],"of":"din"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI,T0=TAU;
 const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
@@ -190,7 +190,15 @@ function conv(){if(CONV)return CONV;const s0=[P.th*Math.PI/180,P.w0],R=run('r4',
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const wrap=t=>{t=(t+Math.PI)%TAU;if(t<0)t+=TAU;return t-Math.PI;};
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?52:34,B=H-30,WM=3,X=t=>L+(R-L)*(t+Math.PI)/TAU,Y=w=>(Tp+B)/2-(B-Tp)/2*w/WM;
   cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
@@ -222,12 +230,12 @@ function table(){const E0=En(P.th*Math.PI/180,P.w0),pr=period(E0);const r=[[T.tb
 function mail(){const el=$('fbl');el.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`theta0 ${P.th}, omega0 ${P.w0}, h ${h()}, t ${dec(tN*h()/T0,2)}`)}`;}
 let lastTab=0;
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>250){table();mail();lastTab=now;}}
-function ui(){$('thv').textContent=P.th+'°';$('wv').textContent=dec(P.w0,2);$('hv').textContent=dec(h(),2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
-function frame(){if(P.play){acc+=.04*P.sp/h();const n=Math.floor(acc);acc-=n;if(n){advance(Math.min(n,400));}if(tN*h()/T0>400)P.play=false,ui();}draw();requestAnimationFrame(frame);}
+let dirty=true;function ui(){dirty=true;lastTab=0;$('thv').textContent=P.th+'°';$('wv').textContent=dec(P.w0,2);$('hv').textContent=dec(h(),2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){const run=P.play;if(run){acc+=.04*P.sp/h();const n=Math.floor(acc);acc-=n;if(n){advance(Math.min(n,400));}if(tN*h()/T0>400)P.play=false,ui();}if(run||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
 const restart=()=>{reset();ui();lastTab=0;draw();};
 $('th').oninput=()=>{P.th=+$('th').value;restart();};$('w0').oninput=()=>{P.w0=+$('w0').value;restart();};$('h').oninput=()=>{P.hi=+$('h').value;restart();};
-$('sp').oninput=()=>{P.sp=+$('sp').value;};$('hl').onchange=()=>{P.hl=$('hl').value;lastTab=0;};
-for(const m of MS)$('s_'+m).onchange=()=>{P.sh[m]=$('s_'+m).checked;lastTab=0;};
+$('sp').oninput=()=>{P.sp=+$('sp').value;};$('hl').onchange=()=>{P.hl=$('hl').value;lastTab=0;dirty=true;};
+for(const m of MS)$('s_'+m).onchange=()=>{P.sh[m]=$('s_'+m).checked;lastTab=0;dirty=true;};
 $('pp').onclick=()=>{P.play=!P.play;ui();};$('rs').onclick=restart;
 {const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
  b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}

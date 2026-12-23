@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the wave equation on a string, solved with the explicit leapfrog scheme and the implicit Newmark scheme. The Courant number, the Courant–Friedrichs–Lewy condition, domains of dependence, numerical dispersion of wave packets, fixed and absorbing ends.">
 <meta property="og:url" content="https://adrianradu.com/numerical/wave/">
 <meta property="og:image" content="https://adrianradu.com/numerical/wave/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The wave equation and the CFL condition</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>On a grid, information cannot travel further than the neighbouring node in one time step. If the real wave covers more than <span class="hl hw">one grid step</span> in that time, the explicit scheme has no way of knowing what happened and <span class="hl hc">blows up</span>. Even below this limit, short waves travel on the grid <span class="hl hb">more slowly than in reality</span>.</p></header>
 <main>
@@ -96,7 +96,7 @@ details p{margin:6px 0 2px}
 <h2>The problem</h2>
 <div><label for="ic">Initial displacement</label><select id="ic"><option value="gauss" selected>Gaussian pulse</option><option value="narrow">narrow pulse</option><option value="packet">wave packet (λ = 0.05)</option><option value="pluck">plucked string</option></select></div>
 <div><label for="bc">Ends</label><select id="bc"><option value="fix" selected>fixed, u = 0</option><option value="abs">absorbing</option></select></div>
-<h2>Discretization</h2>
+<h2>Discretisation</h2>
 <div><label for="sc">Scheme</label><select id="sc"><option value="lf" selected>explicit (leapfrog)</option><option value="nm">implicit (Newmark)</option></select></div>
 <div><label for="N">Number of intervals N: <b id="Nv"></b></label><input id="N" type="range" min="20" max="400" step="10" value="100"></div>
 <div><label for="C">Courant number C = cΔt/Δx: <b id="Cv"></b></label><input id="C" type="range" min="0.1" max="1.2" step="0.01" value="0.9"></div>
@@ -137,7 +137,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>The numerical dispersion relation</summary><p>For a wave e^(i(kx − ωt)), the leapfrog scheme gives sin(ωΔt/2) = C·sin(kΔx/2), instead of ω = ck. For C = 1 the relation is exact. For C &lt; 1 the phase velocity ω/k is smaller than c and decreases as kΔx grows; for C &gt; 1 and large kΔx, ω becomes complex and the wave grows exponentially. The average-acceleration Newmark scheme gives tan(ωΔt/2) = C·sin(kΔx/2), so ω is real for any C.</p></details>
 <details><summary>The discrete energy</summary><p>The leapfrog scheme exactly conserves a discrete energy that combines the squared velocities and the product of the strains at two consecutive steps. The table shows its ratio to the initial value: 1 for fixed ends, smaller for absorbing ends, where energy leaves the domain.</p></details>
 <p>Simplifications: c = 1 and string length 1; the string starts from rest; the absorbing ends use a first-order condition, exact only for C = 1; the exact solution is given by d’Alembert’s formula, with the odd extension for fixed ends.</p>
-<p>Sources: J. d’Alembert, Hist. Acad. Roy. Sci. Berlin 3, 214 (1747); R. Courant, K. Friedrichs, H. Lewy, Math. Ann. 100, 32 (1928); N. M. Newmark, J. Eng. Mech. Div. ASCE 85, 67 (1959); B. Engquist, A. Majda, Math. Comp. 31, 629 (1977); L. N. Trefethen, <i>Group velocity in finite difference schemes</i>, SIAM Review 24, 113 (1982); R. J. LeVeque, <i>Finite Difference Methods for Ordinary and Partial Differential Equations</i> (2007). Related apps in this series: <a href="../heat/" style="color:var(--sky)">the heat equation</a>, <a href="../membrane/" style="color:var(--sky)">membrane modes</a>.</p>
+<p>Sources: J. d’Alembert, Hist. Acad. Roy. Sci. Berlin 3, 214 (1747); R. Courant, K. Friedrichs, H. Lewy, Math. Ann. 100, 32 (1928); N. M. Newmark, J. Eng. Mech. Div. ASCE 85, 67 (1959); B. Engquist, A. Majda, Math. Comp. 31, 629 (1977); L. N. Trefethen, <i>Group velocity in finite difference schemes</i>, SIAM Review 24, 113 (1982); R. J. LeVeque, <i>Finite Difference Methods for Ordinary and Partial Differential Equations</i> (2007). Related apps in this series: <a href="../heat/index.html" style="color:var(--sky)">the heat equation</a>, <a href="../membrane/index.html" style="color:var(--sky)">membrane modes</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: where the CFL condition matters</h2>
 <p>Optional reading: earthquakes, meteorology and antennas.</p>
@@ -193,7 +193,15 @@ let CONV=null;function conv(){if(CONV)return CONV;const Cs=[...Array(23)].map((_
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const nar=W<560,L=40,R=W-14,Tp=46,B=H-28,X=x=>L+(R-L)*x,Y=v=>(Tp+B)/2-(B-Tp)/2*v/1.15,t=tN*dt();
   cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(const v of[-1,0,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L-6,Y(v)+4,'right');}
   cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=600;i++){const x=i/600,y=Y(exact(x,t));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
@@ -228,9 +236,9 @@ let lastTab=0;function table(){const t=tN*dt();let e=0;for(let j=0;j<U.length;j+
   const r=[[T.tb[0],sci(dx(),3)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(P.C,2)],[T.tb[3],sci(e,2)],[T.tb[4],dec(energy(UM,U,P.C)/E0,4)],[T.tb[5],P.ic==='packet'?dec(.05/dx(),1):'—']];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`ic ${P.ic}, bc ${P.bc}, scheme ${P.sc}, N ${P.N}, C ${P.C}`)}`;}
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
-function ui(){$('Nv').textContent=P.N;$('Cv').textContent=dec(P.C,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
-function frame(){if(P.play&&tN*dt()<TMAX){acc+=.006*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,3000));if(tN*dt()>=TMAX){P.play=false;ui();}}draw();requestAnimationFrame(frame);}
-const restart=()=>{reset();ui();lastTab=0;};
+let dirty=true;function ui(){dirty=true;lastTab=0;$('Nv').textContent=P.N;$('Cv').textContent=dec(P.C,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){const run=P.play&&tN*dt()<TMAX;if(run){acc+=.006*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,3000));if(tN*dt()>=TMAX){P.play=false;fin=true;ui();}}if(run||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
+let fin=false;const restart=()=>{reset();if(fin){fin=false;P.play=true;}ui();lastTab=0;};
 $('ic').onchange=()=>{P.ic=$('ic').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('sc').onchange=()=>{P.sc=$('sc').value;restart();};
 $('N').oninput=()=>{P.N=+$('N').value;restart();};$('C').oninput=()=>{P.C=+$('C').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;};
 $('pp').onclick=()=>{if(tN*dt()>=TMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
@@ -241,7 +249,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

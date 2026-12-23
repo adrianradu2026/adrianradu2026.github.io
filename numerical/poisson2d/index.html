@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: 2D finite elements for the Poisson equation on chosen or hand-drawn domains, with charges and electrodes. The potential map, equipotential lines and field, the error estimator on triangles and adaptive refinement compared with uniform refinement.">
 <meta property="og:url" content="https://adrianradu.com/numerical/poisson2d/">
 <meta property="og:image" content="https://adrianradu.com/numerical/poisson2d/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Poisson equation on a domain you draw</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>The Poisson equation describes the electric potential produced by <span class="hl hw">charges</span>, the temperature produced by heat sources or the deflection of a stretched membrane. Here you draw the domain, place charges and electrodes, and finite elements compute the potential. Then the mesh <span class="hl hc">refines itself</span> where an <span class="hl hb">error estimator</span> shows that the solution is still poorly approximated.</p></header>
 <main>
@@ -143,12 +143,12 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Solving the system</summary><p>The linear system is solved with the conjugate gradient method with diagonal (Jacobi) preconditioning. The matrix is sparse, symmetric and positive definite; the number of iterations grows roughly with the number of nodes per side and is shown in the table.</p></details>
 <details><summary>The error for the coaxial cable</summary><p>Between two coaxial cylinders with radii r₀ and R, at potentials 1 and 0, the exact solution is u = ln(R/r)/ln(R/r₀) and the field E = 1/(r·ln(R/r₀)). The energy error compares the approximate gradient with the exact one over the whole domain, relative to the size of the exact gradient.</p></details>
 <p>Simplifications: 2D domains with polygonal or circular boundaries; smoothed charges, not point charges; linear elements; the outer boundary always at potential 0; refinement stops at 3000 nodes; very flat triangles are not removed.</p>
-<p>Sources: I. Babuška and W. C. Rheinboldt, SIAM J. Numer. Anal. 15, 736 (1978); W. Dörfler, SIAM J. Numer. Anal. 33, 1106 (1996); R. Verfürth, <i>A Posteriori Error Estimation Techniques for Finite Element Methods</i> (2013); M. R. Hestenes and E. Stiefel, J. Res. Natl. Bur. Stand. 49, 409 (1952); P. P. Silvester and R. L. Ferrari, <i>Finite Elements for Electrical Engineers</i>, ch. 2–3; J. D. Jackson, <i>Classical Electrodynamics</i>, ch. 1–2. Related apps in this series: <a href="../fem2d/" style="color:var(--sky)">shape functions and assembly in 2D</a>, <a href="../mesh2d/" style="color:var(--sky)">triangle meshes</a>.</p>
+<p>Sources: I. Babuška and W. C. Rheinboldt, SIAM J. Numer. Anal. 15, 736 (1978); W. Dörfler, SIAM J. Numer. Anal. 33, 1106 (1996); R. Verfürth, <i>A Posteriori Error Estimation Techniques for Finite Element Methods</i> (2013); M. R. Hestenes and E. Stiefel, J. Res. Natl. Bur. Stand. 49, 409 (1952); P. P. Silvester and R. L. Ferrari, <i>Finite Elements for Electrical Engineers</i>, ch. 2–3; J. D. Jackson, <i>Classical Electrodynamics</i>, ch. 1–2. Related apps in this series: <a href="../fem2d/index.html" style="color:var(--sky)">shape functions and assembly in 2D</a>, <a href="../mesh2d/index.html" style="color:var(--sky)">triangle meshes</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: where corners matter</h2>
 <p>Optional reading: strong fields near tips and edges, and meshes that adapt by themselves.</p>
 <details><summary>The tip effect</summary>
-<p>The electric field is strongest near the edges and tips of conductors, as at the ends of the capacitor plates in this app. That is why lightning rods are pointed and high-voltage components have rounded edges: a field that is too strong ionizes the air and produces corona discharge. Insulator design uses exactly calculations like this one, on very fine meshes near edges.</p>
+<p>The electric field is strongest near the edges and tips of conductors, as at the ends of the capacitor plates in this app. That is why lightning rods are pointed and high-voltage components have rounded edges: a field that is too strong ionises the air and produces corona discharge. Insulator design uses exactly calculations like this one, on very fine meshes near edges.</p>
 </details>
 <details><summary>The same equation, other phenomena</summary>
 <p>The steady temperature in a heated plate, the pressure of groundwater around a well, the deflection of a loudspeaker membrane and the torsion of a bar all satisfy the Poisson equation. An adaptive mesh built for any of them shows where the physical quantity changes quickly: near sources, corners and edges.</p>
@@ -264,7 +264,15 @@ function locate(x,y){for(let e=0;e<tri.length;e++){const t=tri[e],[a,b,c]=t.map(
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const ST=[[0,[130,235,255]],[.25,[70,95,225]],[.5,[34,18,66]],[.75,[230,70,150]],[1,[255,215,110]]];
 function cmap(t,s=ST){t=Math.max(0,Math.min(1,t));let i=0;while(i<s.length-2&&t>s[i+1][0])i++;const[p,cp]=s[i],[q,cq]=s[i+1],u=(t-p)/(q-p);return `rgb(${cp.map((v,k)=>Math.round(v+(cq[k]-v)*u)).join(',')})`;}
 const SE=[[0,[40,20,90]],[.4,[110,60,200]],[.7,[255,111,181]],[1,[255,230,120]]];
@@ -307,7 +315,8 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
     for(let e=y0;e<=y1;e++){cx.beginPath();cx.moveTo(Lx,Y(10**e));cx.lineTo(Rx,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),Lx-6,Y(10**e)+4,'right');}
     for(let e=Math.floor(x0);e<=x1;e++)for(const m of[1,3])if(Math.log10(m*10**e)>=x0-1e-9&&Math.log10(m*10**e)<=x1+1e-9)lab(cx,String(m*10**e),X(m*10**e),B+16,'center');lab(cx,T.nn,Rx,B+32,'right');
     // slope −1/2 reference (energy error ∝ N^(−1/2) for smooth problems)
-    const r0=pts2[0];cx.strokeStyle='rgba(255,255,255,.35)';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(X(r0.n),Y(r0[key]));cx.lineTo(X(r0.n*100),Y(r0[key]/10));cx.stroke();cx.setLineDash([]);lab(cx,'N^(−1/2)',X(r0.n*10)+4,Y(r0[key]/Math.sqrt(10))-6,'left','rgba(255,255,255,.55)');
+    const r0=pts2[0];cx.strokeStyle='rgba(255,255,255,.35)';cx.setLineDash([4,3]);cx.save();cx.beginPath();cx.rect(Lx,Tp,Rx-Lx,B-Tp);cx.clip();cx.beginPath();cx.moveTo(X(r0.n),Y(r0[key]));cx.lineTo(X(r0.n*100),Y(r0[key]/10));cx.stroke();cx.restore();cx.setLineDash([]);
+    {const nl=Math.min(r0.n*2.5,10**x1/2),vl=r0[key]/Math.sqrt(nl/r0.n);lab(cx,'N^(−1/2)',X(nl)+4,Math.max(Tp+12,Math.min(B-6,Y(vl)-6)),'left','rgba(255,255,255,.55)');}
     let prev=null;pts2.forEach(r=>{const col=r.k==='u'?'#5ff5f0':r.k==='a'?'#ff6fb5':'#fff';if(prev){cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.moveTo(X(prev.n),Y(prev[key]));cx.lineTo(X(r.n),Y(r[key]));cx.stroke();}prev=r;cx.fillStyle=col;cx.beginPath();cx.arc(X(r.n),Y(r[key]),3.5,0,TAU);cx.fill();});
     lab(cx,'● '+T.ad,Rx,Tp+4,'right','#ff6fb5');lab(cx,'● '+T.un,Rx,Tp+20,'right','#5ff5f0');lab(cx,key==='err'?T.er:T.es,Lx+4,Tp+4,'left','#fff');}
   // profile along y = yp
@@ -327,7 +336,7 @@ function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${enc
 function draw(){draw0();draw1();draw2();panel();table();mail();$('hv').textContent=dec(P.h,3);$('ypv').textContent=dec(P.yp,2);}
 // ---- controls
 function restart(){$('stt').textContent='';initMesh();draw();}
-$('pre').onchange=()=>{P.pre=$('pre').value;D=PRE[P.pre]();$('fu').checked=!!D.f;draft=null;restart();};
+$('pre').onchange=()=>{P.pre=$('pre').value;D=PRE[P.pre]();$('fu').checked=!!D.f;draft=null;if(P.mode==='draw'){P.mode='qp';$('md').value='qp';}restart();};
 $('h').oninput=()=>{P.h=+$('h').value;restart();};$('fu').onchange=()=>{D.f=$('fu').checked?1:0;restart();};
 $('ad').onclick=()=>{const nt=tri.length,m=mark.size;adapt();if(last&&last.k==='a'){last.m=m;last.nt=nt;draw();}};
 $('un').onclick=uniform;$('rs').onclick=restart;
@@ -340,7 +349,7 @@ $('yp').oninput=()=>{P.yp=+$('yp').value;draw();};
 function closeDraft(){if(!draft||draft.length<3)return;let A=0;draft.forEach((q,i)=>{const r=draft[(i+1)%draft.length];A+=q[0]*r[1]-r[0]*q[1];});if(A<0)draft.reverse();
   D={o:PG(draft.slice(),0),h:[],q:D.q.filter(([x,y])=>inPoly(draft,x,y)),f:D.f};P.pre='drawn';draft=null;P.mode='qp';$('md').value='qp';restart();}
 {const c=$('c0');c.onpointerdown=e=>{if(!G0)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left-G0.ox)/G0.S,y=(G0.oy-(e.clientY-r.top))/G0.S;
-  if(P.mode==='draw'){if(x<0||x>1||y<0||y>1)return;if(draft.length>=3&&Math.hypot(x-draft[0][0],y-draft[0][1])<.03)return closeDraft();draft.push([x,y]);draw();return;}
+  if(P.mode==='draw'){if(!draft)draft=[];if(x<0||x>1||y<0||y>1)return;if(draft.length>=3&&Math.hypot(x-draft[0][0],y-draft[0][1])<.03)return closeDraft();draft.push([x,y]);draw();return;}
   if(P.mode==='del'){let b=-1,bd=.04;D.q.forEach(([a,bb],i)=>{const d=Math.hypot(a-x,bb-y);if(d<bd){bd=d;b=i;}});if(b>=0){D.q.splice(b,1);restart();}return;}
   if(!inside(x,y)||dB(x,y)<.02)return;D.q.push([x,y,P.mode==='qp'?1:-1]);restart();};}
 {const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
@@ -350,7 +359,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

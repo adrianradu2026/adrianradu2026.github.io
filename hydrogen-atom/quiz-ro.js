@@ -1,6 +1,6 @@
 // Întrebările quizului pentru aplicația despre atomul de hidrogen (română).
 const QUIZ=[
- {q:"De ce se înghesuie liniile unei serii spre o limită?",o:["nivelele superioare se apropie unele de altele spre energia zero","atomul se ionizează","fotonii au aceeași frecvență"],a:0,e:"E_n ∝ −1/n²: diferențele dintre nivelele înalte devin tot mai mici."},
+ {q:"De ce se înghesuie liniile unei serii spre o limită?",o:["nivelurile superioare se apropie unele de altele spre energia zero","atomul se ionizează","fotonii au aceeași frecvență"],a:0,e:"E_n ∝ −1/n²: diferențele dintre nivelurile înalte devin tot mai mici."},
  {q:"Câte suprafețe nodale are în total un orbital cu numărul cuantic principal n?",o:["n − 1","n","n²"],a:0,e:"n − l − 1 noduri radiale plus l unghiulare."},
  {q:"Prezice, apoi verifică: linia Hα a deuteriului, față de cea a hidrogenului, are lungimea de undă…",o:["puțin mai mică","puțin mai mare","de două ori mai mică"],a:0,e:"Masa redusă mai mare mărește constanta Rydberg cu 0,027 %."},
  {q:"Prezice, apoi verifică: pentru He⁺, energia de ionizare față de hidrogen este…",o:["de 4 ori mai mare","de 2 ori mai mare","aceeași"],a:0,e:"E ∝ Z², iar Z = 2."},

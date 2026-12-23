@@ -1,6 +1,6 @@
 // Întrebările quizului pentru aplicația despre sisteme liniare (română).
 const QUIZ=[
- {make(){const a=qr(2,9),b=qr(1,5),c=qr(1,5),d=qr(2,9);return{q:`Calculează determinantul matricei [[${a}, ${b}], [${c}, ${d}]].`,a:a*d-b*c,u:"",tol:0.001,e:`${a}·${d} − ${b}·${c} = ${a*d-b*c}.`};}},
+ {make(){const a=qr(2,9),b=qr(1,5),c=qr(1,5),d=qr(2,9);return{q:`Calculează determinantul matricei [[${a}, ${b}], [${c}, ${d}]].`,a:a*d-b*c,u:"",abs:0.01,e:`${a}·${d} − ${b}·${c} = ${a*d-b*c}.`};}},
  {make(){const n=qr(10,100,10);return{q:`Calculează aproximativ numărul de operații 2n³/3 pentru eliminarea Gauss a unui sistem cu n = ${n} necunoscute.`,a:2*n**3/3,u:"",tol:0.01,e:`2·${n}³/3 ≈ ${qf(2*n**3/3)}.`};}},
  {make(){const a=qr(2,9),b=qr(1,9);return{q:`Calculează multiplicatorul m = a₂₁/a₁₁ dacă a₁₁ = ${a} și a₂₁ = ${b}.`,a:b/a,u:"",tol:0.001,e:`m = ${b}/${a} ≈ ${qf(b/a)}.`};}},
  {make(){const k=qr(3,12);return{q:`Calculează: numărul de condiționare al unei matrice este 10^${k}. Câte cifre zecimale corecte rămân aproximativ în soluție, în dublă precizie (circa 16 cifre)?`,a:16-k,u:"",tol:0.001,e:`Se pierd circa log₁₀ κ = ${k} cifre: rămân ${16-k}.`};}},

@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: linear finite elements on triangles for the Poisson equation. Shape functions as pyramids, the local matrix of a triangle, step-by-step assembly of the sparse stiffness matrix, boundary conditions, the solution as a surface and the convergence of the error.">
 <meta property="og:url" content="https://adrianradu.com/numerical/fem2d/">
 <meta property="og:image" content="https://adrianradu.com/numerical/fem2d/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Shape functions and assembly in 2D</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>In two dimensions, the shape function of a node is a <span class="hl hw">pyramid</span>: value 1 at the node, 0 at all the others, flat on each triangle. Each triangle contributes a <span class="hl hc">3×3 matrix</span>, and the large matrix of the problem is added up from these pieces, triangle by triangle. Here you solve the Poisson equation −Δu = f and see how a simple mesh becomes a <span class="hl hb">sparse matrix</span> and then a surface.</p></header>
 <main>
@@ -82,7 +82,7 @@ details p{margin:6px 0 2px}
 <h3>Scenario 3. Assembly step by step</h3><ol><li>Initial settings. Press <b>Assemble step by step</b> and follow the yellow triangle and the 9 cells it touches in the matrix.</li><li>After the assembly, choose the matrix colours “by sign and value”.</li></ol>
 <p><b>What you see:</b> each triangle adds 9 numbers to the matrix, in the rows and columns of its three nodes. An interior node receives diagonal contributions from 6 triangles, which add up to 4; its horizontal and vertical neighbours receive −1, and the diagonal ones 0. This is exactly the 5-point finite difference scheme for the Laplacian: on a regular mesh, the two methods give the same matrix. The sum of each row is 0, because a constant function has zero gradient.</p>
 <h3>Scenario 4. An almost empty matrix</h3><ol><li>Initial settings (N = 4), then N = 8 and N = 16. Read the row “Nonzero entries in K”.</li></ol>
-<p><b>What you see:</b> with N = 4, the matrix has 105 nonzero entries out of 625 (16.8 %); with N = 16, 1377 out of 83 521 (1.6 %). With all diagonals the same, each row has at most 7 nonzero entries, however large the mesh. Finite element programs store only these entries and use sparse solvers: otherwise, a mesh with a million nodes would need a matrix with 10¹² numbers.</p>
+<p><b>What you see:</b> with N = 4, the matrix has 105 nonzero entries out of 625 (16.8 %); with N = 16, 1377 out of 83 521 (1.6 %). On this regular mesh each row has at most 5 nonzero entries (a node has 6 neighbours, but the entries of the two diagonal ones are zero), and at most 7 once the mesh is distorted, however large the mesh. Finite element programs store only these entries and use sparse solvers: otherwise, a mesh with a million nodes would need a matrix with 10¹² numbers.</p>
 <h3>Scenario 5. Convergence</h3><ol><li>Source sin πx · sin πy, top figure on “error”. Look at the convergence plot for the three kinds of diagonals.</li></ol>
 <p><b>What you see:</b> each time the mesh size is halved, the L² error drops about 4 times (0.160 → 0.042 → 0.011 → 0.0027 with all diagonals the same) and the energy error about 2 times: h² and h, as in 1D. The criss-cross mesh has twice as many triangles and an error about 3.5 times smaller at the same N. The error is not equally large everywhere: the error surface has a regular pattern, related to the orientation of the diagonals.</p>
 <h3>Scenario 6. Obtuse angles</h3><ol><li>N = 8, source sin πx · sin πy. Press <b>Distort the mesh</b> and read the row “Positive entries off the diagonal”.</li><li>Choose the “mesh” view and drag a few nodes until some triangles become very flat.</li></ol>
@@ -98,7 +98,7 @@ details p{margin:6px 0 2px}
 <button id="all"></button>
 <h2>The problem</h2>
 <div class="row"><div><label for="dm">Domain</label><select id="dm"><option value="sq" selected>square</option><option value="L">L-shape</option></select></div>
-<div><label for="pb">Source f</label><select id="pb"><option value="sin" selected>sin πx · sin πy</option><option value="poly">polynomial</option><option value="one">constant, f = 1</option><option value="gauss">localized (Gaussian)</option></select></div></div>
+<div><label for="pb">Source f</label><select id="pb"><option value="sin" selected>sin πx · sin πy</option><option value="poly">polynomial</option><option value="one">constant, f = 1</option><option value="gauss">localised (Gaussian)</option></select></div></div>
 <h2>The mesh</h2>
 <div><label for="N">Elements per side N: <b id="Nv"></b></label><input id="N" type="range" min="2" max="16" step="1" value="4"></div>
 <div><label for="dg">Diagonals</label><select id="dg"><option value="r" selected>all the same</option><option value="a">alternating</option><option value="x">criss-cross (4 triangles)</option></select></div>
@@ -137,10 +137,10 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <h2>Notes</h2>
 <details><summary>Linear shape functions</summary><p>On a triangle with vertices (xᵢ, yᵢ), the shape function of vertex i is φᵢ = (aᵢ + bᵢx + cᵢy)/(2A), where A is the area, bᵢ = yⱼ − yₖ and cᵢ = xₖ − xⱼ, with (i, j, k) in cyclic order. Its gradient is constant, (bᵢ, cᵢ)/(2A), perpendicular to the opposite edge and of magnitude 1/hᵢ, where hᵢ is the height from vertex i. On the whole mesh, φᵢ is the pyramid formed by the planes of the triangles around the node.</p></details>
 <details><summary>The local matrix</summary><p>For −Δu = f, the weak form is ∫ ∇u·∇v = ∫ f v. With u = Σ Uⱼ φⱼ and v = φᵢ, the entry of the local matrix is Kᵢⱼ = A ∇φᵢ·∇φⱼ = (bᵢbⱼ + cᵢcⱼ)/(4A). The off-diagonal entries are −½·cot θ, where θ is the angle opposite the shared edge, and each row sums to 0. The source vector is computed here with the edge-midpoint rule, exact for polynomials of degree 2.</p></details>
-<details><summary>Boundary conditions and solution</summary><p>The value u = 0 on the boundary is imposed by removing the rows and columns of the boundary nodes. The remaining matrix is symmetric and positive definite, and the system is solved with a banded Cholesky factorization, with the nodes numbered row by row: the bandwidth is about N, so the cost grows as N⁴, not as N⁶.</p></details>
+<details><summary>Boundary conditions and solution</summary><p>The value u = 0 on the boundary is imposed by removing the rows and columns of the boundary nodes. The remaining matrix is symmetric and positive definite, and the system is solved with a banded Cholesky factorisation, with the nodes numbered row by row: the bandwidth is about N, so the cost grows as N⁴, not as N⁶.</p></details>
 <details><summary>The errors</summary><p>The L² error compares u_h with the exact solution over the whole domain; the energy error compares the gradients. Both are computed here with a 7-point integration rule on each triangle and are relative to the size of the exact solution. For linear elements, theory gives an error proportional to h in energy and to h² in L², if the solution is smooth and the angles of the triangles do not degenerate.</p></details>
 <p>Simplifications: the unit square or an L-shaped domain; structured meshes, possibly distorted; linear elements only; the condition u = 0 on the whole boundary; the displayed matrix contains all nodes, with the boundary nodes darkened after the condition is imposed.</p>
-<p>Sources: R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); M. J. Turner, R. W. Clough, H. C. Martin and L. J. Topp, J. Aeronaut. Sci. 23, 805 (1956); O. C. Zienkiewicz, R. L. Taylor and J. Z. Zhu, <i>The Finite Element Method: Its Basis and Fundamentals</i>, ch. 3–6; G. Strang and G. Fix, <i>An Analysis of the Finite Element Method</i>, ch. 1–3; C. Johnson, <i>Numerical Solution of Partial Differential Equations by the Finite Element Method</i>, ch. 4. Related apps in this series: <a href="../fem1d/" style="color:var(--sky)">1D finite elements</a>, <a href="../mesh2d/" style="color:var(--sky)">triangle meshes</a>.</p>
+<p>Sources: R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); M. J. Turner, R. W. Clough, H. C. Martin and L. J. Topp, J. Aeronaut. Sci. 23, 805 (1956); O. C. Zienkiewicz, R. L. Taylor and J. Z. Zhu, <i>The Finite Element Method: Its Basis and Fundamentals</i>, ch. 3–6; G. Strang and G. Fix, <i>An Analysis of the Finite Element Method</i>, ch. 1–3; C. Johnson, <i>Numerical Solution of Partial Differential Equations by the Finite Element Method</i>, ch. 4. Related apps in this series: <a href="../fem1d/index.html" style="color:var(--sky)">1D finite elements</a>, <a href="../mesh2d/index.html" style="color:var(--sky)">triangle meshes</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: triangles that hold structures up</h2>
 <p>Optional reading: where the triangles of the finite element method come from and where they are used today.</p>
@@ -229,7 +229,15 @@ function compute(){M=mesh(P.N,P.diag,P.dom,P.pert);U=solve(M);if(P.sel<0||P.sel>
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const STOPS=[[0,[60,40,170]],[0.25,[95,140,245]],[0.5,[95,245,240]],[0.75,[255,209,102]],[1,[255,80,140]]];
 function cmap(t,a=1){t=Math.max(0,Math.min(1,t));let i=0;while(i<STOPS.length-2&&t>STOPS[i+1][0])i++;const[p,cp]=STOPS[i],[q,cq]=STOPS[i+1],u=(t-p)/(q-p);return `rgba(${cp.map((v,k)=>Math.round(v+(cq[k]-v)*u)).join(',')},${a})`;}
 let G0=null;const shade=(c,f)=>{const m=c.match(/[\d.]+/g).map(Number);return `rgba(${Math.round(m[0]*f)},${Math.round(m[1]*f)},${Math.round(m[2]*f)},.95)`;};
@@ -268,7 +276,8 @@ function draw1(){const{x:cx,W,H}=CV[1],n=M.pts.length,{K,own}=R;cx.clearRect(0,0
   if(bcd){cx.fillStyle='rgba(28,14,56,.72)';M.bnd.forEach((b,i)=>{if(!b)return;cx.fillRect(ox,oy+i*cs,S,cs);cx.fillRect(ox+i*cs,oy,cs,S);});}
   const cur=st>0&&st<=NT()?M.tri[st-1]:null;if(cur){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;for(const a of cur)for(const b of cur)cx.strokeRect(ox+b*cs,oy+a*cs,cs,cs);}
   if(n<=25&&cs>18){cx.textAlign='center';cx.font='10px sans-serif';cx.fillStyle='#fff';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(Math.abs(K[i][j])>1e-12)cx.fillText(dec(K[i][j],2),ox+(j+.5)*cs,oy+(i+.5)*cs+3);}
-  const ly=oy+S+18;if(P.color==='el')lab(cx,T.pof,W/2,ly,'center','#ff3b5c');else{lab(cx,'■ '+T.pos,W/2-110,ly,'left','#ff6fb5');lab(cx,'■ '+T.neg,W/2-20,ly,'left','#5ff5f0');lab(cx,'■ '+T.pof,W/2+60,ly,'left','#ff3b5c');}}
+  const ly=oy+S+18;if(P.color==='el')lab(cx,T.pof,W/2,ly,'center','#ff3b5c');else{cx.font=F12;const it=[['■ '+T.pos,'#ff6fb5'],['■ '+T.neg,'#5ff5f0'],['■ '+T.pof,'#ff3b5c']],ws=it.map(v=>cx.measureText(v[0]).width),tw=ws[0]+ws[1]+ws[2]+28;
+    if(tw<=W-8){let x=(W-tw)/2;it.forEach((v,i)=>{lab(cx,v[0],x,ly,'left',v[1]);x+=ws[i]+14;});}else{const x=(W-ws[0]-ws[1]-14)/2;lab(cx,it[0][0],x,ly,'left',it[0][1]);lab(cx,it[1][0],x+ws[0]+14,ly,'left',it[1][1]);lab(cx,it[2][0],W/2,ly+15,'center',it[2][1]);}}}
 function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
   // left: the current (or a chosen) element with the gradients of its three shape functions
   let e=st>0&&st<=NT()?st-1:M.tri.findIndex(t=>t.includes(P.sel));if(e<0)e=0;const t=M.tri[e],{A,g,K}=elem(M.pts,t),q=t.map(k=>M.pts[k]);
@@ -324,7 +333,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

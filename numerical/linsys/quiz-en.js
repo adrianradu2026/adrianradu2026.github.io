@@ -1,6 +1,6 @@
 // Quiz questions for the linear systems app (English).
 const QUIZ=[
- {make(){const a=qr(2,9),b=qr(1,5),c=qr(1,5),d=qr(2,9);return{q:`Calculate the determinant of the matrix [[${a}, ${b}], [${c}, ${d}]].`,a:a*d-b*c,u:"",tol:0.001,e:`${a}·${d} − ${b}·${c} = ${a*d-b*c}.`};}},
+ {make(){const a=qr(2,9),b=qr(1,5),c=qr(1,5),d=qr(2,9);return{q:`Calculate the determinant of the matrix [[${a}, ${b}], [${c}, ${d}]].`,a:a*d-b*c,u:"",abs:0.01,e:`${a}·${d} − ${b}·${c} = ${a*d-b*c}.`};}},
  {make(){const n=qr(10,100,10);return{q:`Calculate approximately the operation count 2n³/3 for Gaussian elimination of a system with n = ${n} unknowns.`,a:2*n**3/3,u:"",tol:0.01,e:`2·${n}³/3 ≈ ${qf(2*n**3/3)}.`};}},
  {make(){const a=qr(2,9),b=qr(1,9);return{q:`Calculate the multiplier m = a₂₁/a₁₁ if a₁₁ = ${a} and a₂₁ = ${b}.`,a:b/a,u:"",tol:0.001,e:`m = ${b}/${a} ≈ ${qf(b/a)}.`};}},
  {make(){const k=qr(3,12);return{q:`Calculate: the condition number of a matrix is 10^${k}. About how many correct decimal digits remain in the solution, in double precision (about 16 digits)?`,a:16-k,u:"",tol:0.001,e:`About log₁₀ κ = ${k} digits are lost: ${16-k} remain.`};}},

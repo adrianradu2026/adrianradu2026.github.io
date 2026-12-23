@@ -20,8 +20,8 @@ const QUIZ=[
   e:"Modurile înalte nu au destule noduri pe semiundă. Cu 40 de elemente liniare, doar 4 moduri au eroare sub 1 %."},
  {q:"În ecuația Schrödinger, în ce matrice intră potențialul V(x)?",o:["în matricea K, ca ∫ V φᵢ φⱼ dx","în matricea M","în niciuna, se adaugă la valorile proprii"],a:0,
   e:"Termenul V ψ stă în stânga ecuației, alături de −ψ″, deci contribuie la matricea „de rigiditate”."},
- {q:"De ce nivelele groapei duble vin în perechi apropiate?",o:["din efectul tunel prin barieră, care despică nivelele în simetrice și antisimetrice","din eroarea de discretizare","din masa concentrată"],a:0,
-  e:"Fără tunelare, cele două gropi ar avea nivele identice. Tunelarea le cuplează, iar nivelele se despică puțin, cu 4,16 aici."},
+ {q:"De ce nivelurile groapei duble vin în perechi apropiate?",o:["din efectul tunel prin barieră, care despică nivelurile în simetrice și antisimetrice","din eroarea de discretizare","din masa concentrată"],a:0,
+  e:"Fără tunelare, cele două gropi ar avea niveluri identice. Tunelarea le cuplează, iar nivelurile se despică puțin, cu 4,16 aici."},
  {q:"Cum găsește aplicația valorile de referință?",o:["numără zerourile soluției integrate numeric (teorema lui Sturm) și înjumătățește intervalul","diagonalizează o matrice foarte mare","folosește formule exacte pentru toate problemele"],a:0,
   e:"Numărul de zerouri ale soluției pentru o valoare de probă λ este egal cu numărul de valori proprii mai mici decât λ."}
 ];

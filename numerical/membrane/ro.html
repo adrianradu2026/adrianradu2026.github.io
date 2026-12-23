@@ -65,7 +65,7 @@ details p{margin:6px 0 2px}
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
 </div>
-<p>O tobă nu are armonici întregi ca o coardă: frecvențele ei proprii depind de <span class="hl hw">forma membranei</span>. Elementul finit le calculează ca valori proprii ale problemei <span class="hl hc">K u = λ M u</span> pe o rețea de triunghiuri. Aceleași numere sunt și <span class="hl hb">nivelele de energie</span> ale unui electron închis într-un punct cuantic cu aceeași formă.</p></header>
+<p>O tobă nu are armonici întregi ca o coardă: frecvențele ei proprii depind de <span class="hl hw">forma membranei</span>. Elementul finit le calculează ca valori proprii ale problemei <span class="hl hc">K u = λ M u</span> pe o rețea de triunghiuri. Aceleași numere sunt și <span class="hl hb">nivelurile de energie</span> ale unui electron închis într-un punct cuantic cu aceeași formă.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Modurile membranelor — figura 1 din 3: modul ales, colorat după deplasare, cu liniile nodale, sau membrana vibrând în perspectivă"></canvas></div>
@@ -86,7 +86,7 @@ details p{margin:6px 0 2px}
 <h3>Scenariul 5. Legea lui Weyl</h3><ol><li>Privește figura din stânga: treptele roz numără modurile cu valoarea proprie sub λ. Schimbă formele.</li></ol>
 <p><b>Ce observi:</b> numărul de moduri crește aproape liniar cu λ, după curba lui Weyl, N(λ) ≈ Aλ/4π − L√λ/4π, unde A este aria și L perimetrul. Pentru cerc, sub λ₂₀ curba prezice 22 de moduri, iar rețeaua găsește 20. Din spectrul unei tobe se pot deduce deci aria și perimetrul ei. Întrebarea „se poate auzi forma unei tobe?” a primit în 1992 răspunsul „nu întotdeauna”: există tobe diferite cu exact același spectru.</p>
 <h3>Scenariul 6. Punctul cuantic</h3><ol><li>Bifează „interpretare: punct cuantic” și privește coloana E/E₁.</li></ol>
-<p><b>Ce observi:</b> pentru un electron închis într-o regiune cu pereți impenetrabili, ecuația Schrödinger staționară are aceeași formă: −Δψ = (2mE/ħ²)ψ, cu ψ = 0 pe margine. Valorile proprii devin energii, iar modurile devin funcții de undă; culoarea arată semnul lui ψ, iar |ψ|² densitatea de probabilitate. Energiile cresc ca λ, nu ca √λ: pentru cerc, E₂/E₁ ≈ 2,56.</p>
+<p><b>Ce observi:</b> pentru un electron închis într-o regiune cu pereți impenetrabili, ecuația Schrödinger staționară are aceeași formă: −Δψ = (2mE/ħ²)ψ, cu ψ = 0 pe margine. Valorile proprii devin energii, iar modurile devin funcții de undă; culoarea arată semnul lui ψ, iar |ψ|² densitatea de probabilitate. Energiile cresc ca λ, nu ca √λ: pentru cerc, E₂/E₁ ≈ 2,54 (2,56 cu această rețea).</p>
 
 </div>
 </div>
@@ -145,7 +145,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>În 1966, Mark Kac a întrebat dacă spectrul unei tobe îi determină forma. Legea lui Weyl arată că spectrul dă aria și perimetrul. În 1992, Gordon, Webb și Wolpert au construit două tobe poligonale diferite, cu exact aceleași frecvențe proprii: forma nu se poate auzi întotdeauna. Calculele cu element finit au confirmat numeric că cele două spectre coincid.</p>
 </details>
 <details><summary>Puncte cuantice</summary>
-<p>Un punct cuantic este o regiune de semiconductor de câțiva nanometri în care electronii sunt închiși ca într-o „tobă” cuantică. Nivelele lor de energie depind de mărime și formă, iar culoarea luminii emise se alege prin dimensiune: punctele mai mici emit spre albastru. Nivelele sunt calculate cu element finit, ca aici, dar cu mase efective și potențiale diferite în fiecare material.</p>
+<p>Un punct cuantic este o regiune de semiconductor de câțiva nanometri în care electronii sunt închiși ca într-o „tobă” cuantică. Nivelurile lor de energie depind de mărime și formă, iar culoarea luminii emise se alege prin dimensiune: punctele mai mici emit spre albastru. Nivelurile sunt calculate cu element finit, ca aici, dar cu mase efective și potențiale diferite în fiecare material.</p>
 </details>
 </section>
 
@@ -229,7 +229,15 @@ function geig(A,B){const p=A.length,L=B.map(r=>r.slice());for(let j=0;j<p;j++){l
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'3/4':'2/1';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const ST=[[0,[95,215,255]],[.25,[70,95,225]],[.5,[34,18,66]],[.75,[230,70,150]],[1,[255,215,110]]];
 function cmap(t){t=Math.max(0,Math.min(1,t));let i=0;while(i<ST.length-2&&t>ST[i+1][0])i++;const[p,cp]=ST[i],[q,cq]=ST[i+1],u=(t-p)/(q-p);return cp.map((v,k)=>Math.round(v+(cq[k]-v)*u));}
 const LUT=[...Array(256)].map((_,i)=>cmap(i/255));

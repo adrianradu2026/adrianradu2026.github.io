@@ -82,7 +82,7 @@ details p{margin:6px 0 2px}
 <h3>Scenariul 3. Simplă precizie</h3><ol><li>Alege „simplă (32 de biți)” și refă scenariul 1.</li></ol>
 <p><b>Ce observi:</b> cu circa 7 cifre zecimale, pasul optim crește la h ≈ 2,5·10⁻⁴ pentru diferența înainte (eroare 8·10⁻⁶) și la h ≈ 4·10⁻³ pentru cea centrală (eroare 1,5·10⁻⁷). La h = 10⁻¹², x + h este rotunjit la x, diferența este exact zero, iar derivata calculată este 0. Plăcile grafice și unele rețele neuronale lucrează în simplă precizie sau mai puțin: acolo pasul trebuie ales cu grijă.</p>
 <h3>Scenariul 4. Derivata a doua</h3><ol><li>Revino la dublă precizie și privește graficul din dreapta jos.</li></ol>
-<p><b>Ce observi:</b> pentru derivata a doua, rotunjirea crește ca 1/h², nu ca 1/h. Pasul optim urcă la h ≈ 6·10⁻⁵, iar cea mai bună eroare este doar 10⁻⁹. Sub h ≈ 10⁻⁸, rezultatul este pur zgomot. De aceea, în ecuațiile cu derivata a doua, rețelele de diferențe finite nu se fac niciodată atât de fine încât rotunjirea să conteze.</p>
+<p><b>Ce observi:</b> pentru derivata a doua, rotunjirea crește ca 1/h², nu ca 1/h. Pasul optim urcă la h ≈ 10⁻⁴, iar cea mai bună eroare este doar 10⁻⁹. Sub h ≈ 10⁻⁸, rezultatul este pur zgomot. De aceea, în ecuațiile cu derivata a doua, rețelele de diferențe finite nu se fac niciodată atât de fine încât rotunjirea să conteze.</p>
 <h3>Scenariul 5. Funcții diferite</h3><ol><li>Încearcă eˣ, 1/(1 + 25x²) și √x, și mută punctul x, inclusiv spre 0 pentru √x.</li></ol>
 <p><b>Ce observi:</b> forma în V se păstrează, dar poziția minimului se schimbă: pasul optim depinde de raportul dintre valoarea funcției și derivatele ei superioare. Pentru √x lângă 0, derivatele superioare devin foarte mari, iar trunchierea domină până la pași mici. Pasul optim estimat din tabel urmează aceste schimbări.</p>
 
@@ -131,13 +131,13 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Rotunjirea</summary><p>Un număr în dublă precizie are 53 de biți de mantisă: eroarea relativă a unei valori calculate este de ordinul ε = 2⁻⁵³ ≈ 1,1·10⁻¹⁶. Diferența f(x + h) − f(x) are o eroare absolută de ordinul ε|f|, iar după împărțirea la h eroarea derivatei devine ε|f|/h. Pentru derivata a doua, împărțirea la h² dă o eroare de ordinul 4ε|f|/h².</p></details>
 <details><summary>Pasul optim</summary><p>Minimizând suma celor două erori se obține h ≈ 2√(ε|f/f″|) pentru diferența înainte, cu eroarea de ordinul √ε (circa 8 cifre corecte), și h ≈ (3ε|f/f‴|)^(1/3) pentru cea centrală, cu eroarea de ordinul ε^(2/3) (circa 10–11 cifre). Pentru derivata a doua centrală, h ≈ ε^(1/4) și eroarea de ordinul √ε. În practică, |f/f″| nu se cunoaște, iar pasul se alege ca rădăcină pătrată sau cubică din ε, înmulțită cu scara lui x.</p></details>
 <details><summary>Simplă precizie</summary><p>Aici, simpla precizie este simulată rotunjind la 32 de biți fiecare rezultat intermediar (Math.fround). Unitatea de rotunjire este 2⁻²⁴ ≈ 6·10⁻⁸, adică circa 7 cifre zecimale.</p></details>
-<p>Simplificări: funcțiile sunt calculate cu bibliotecile matematice ale browserului, a căror eroare este de cel mult câteva unități de rotunjire; punctele în care o funcție nu este derivabilă nu sunt tratate separat.</p>
+<p>Simplificări: funcțiile sunt calculate cu bibliotecile matematice ale browserului, a căror eroare este de cel mult câteva unități de rotunjire; punctele în care o funcție nu este derivabilă nu sunt tratate separat. Pentru √x, o formulă care are nevoie de un punct cu x &lt; 0 nu are valoare acolo și este afișată ca „—”.</p>
 <p>Surse: N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, cap. 1–2 (2002); D. Goldberg, ACM Comput. Surv. 23, 5 (1991); W. H. Press și alții, <i>Numerical Recipes</i>, cap. 5.7; IEEE 754-2019, <i>Standard for Floating-Point Arithmetic</i>. Aplicații înrudite în această serie: <a href="../fem1d/ro.html" style="color:var(--sky)">elementul finit 1D</a>.</p>
 <section class="extra">
 <h2>Dincolo de simulator: când rotunjirea contează</h2>
 <p>Lectură facultativă: erori numerice care au avut urmări reale și metode care le ocolesc.</p>
 <details><summary>Racheta Patriot, 1991</summary>
-<p>În timpul războiului din Golf, un sistem antirachetă Patriot număra timpul în zecimi de secundă, iar 0,1 nu se poate scrie exact în binar. Eroarea de rotunjire a unei zecimi era mică, dar după circa 100 de ore de funcționare s-a acumulat la o treime de secundă. Ținta a fost localizată greșit, iar interceptarea a eșuat. Raportul oficial al Congresului american a descris exact acest mecanism.</p>
+<p>În timpul războiului din Golf, un sistem antirachetă Patriot număra timpul în zecimi de secundă, iar 0,1 nu se poate scrie exact în binar. Eroarea de rotunjire a unei zecimi era mică, dar după circa 100 de ore de funcționare s-a acumulat la o treime de secundă. Ținta a fost localizată greșit, iar interceptarea a eșuat. Raportul prezentat Congresului american de General Accounting Office (1992) a descris exact acest mecanism.</p>
 </details>
 <details><summary>Derivata fără scădere</summary>
 <p>Pentru funcții analitice, derivata se poate calcula cu un pas imaginar: f′(x) ≈ Im f(x + ih)/h. Nu există nicio scădere, deci nu există anulare, iar pasul poate fi 10⁻²⁰⁰ fără pierdere de cifre. Diferențierea automată merge și mai departe: aplică regulile derivării operație cu operație și dă derivata exactă până la rotunjire; așa se antrenează rețelele neuronale.</p>
@@ -167,6 +167,7 @@ const FN={sin:{f:Math.sin,d:[Math.cos,x=>-Math.sin(x),x=>-Math.cos(x),Math.sin],
  sqrt:{f:Math.sqrt,d:[x=>.5/Math.sqrt(x),x=>-.25*x**-1.5,x=>.375*x**-2.5,x=>-.9375*x**-3.5],r:[0,2],x0:.5,t:'√x'}};
 // third derivative of the Runge function, written out
 FN.run.d[2]=x=>{const u=1+25*x*x;return 15000*x*(1-25*x*x)/u**4;};FN.run.d[3]=x=>{const u=1+25*x*x;return 15000*(1-250*x*x+625*x**4)/u**5;};
+if(T.fnm)for(const k in T.fnm)FN[k].t=T.fnm[k];
 const P={fn:'sin',x0:1,lh:-1,prec:'d',show:{fw:true,cd:true,r5:true}};
 const R=v=>P.prec==='s'?Math.fround(v):v,EPS=()=>P.prec==='s'?2**-24:2**-53;
 function ev(x){return R(FN[P.fn].f(R(x)));}
@@ -176,7 +177,15 @@ function diff(h,x=P.x0){h=R(h);x=R(x);const f=k=>ev(R(x+k*h));
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const COL={fw:'#ff6fb5',cd:'#5ff5f0',r5:'#8be36b',d2:'#ffd166'};let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn],[a,b]=F.r;cx.clearRect(0,0,W,H);let ys=[];for(let i=0;i<=200;i++)ys.push(F.f(a+(b-a)*i/200));
   let lo=Math.min(...ys),hi=Math.max(...ys);const pd=.12*(hi-lo);lo-=pd;hi+=pd;const L=50,Rr=W-16,Tp=30,B=H-36,X=x=>L+(Rr-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);G0={X,Y,L,Rr,a,b};
@@ -212,7 +221,7 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
   for(let d=0;d<=16;d+=4)lab(cx,String(d),L+(Rr-L)*d/17,50+3*(bh+18)+4,'center');lab(cx,T.dg,Rr,50+3*(bh+18)+20,'right');
   const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.d2,ox+14,oy+20,'left','#c9a7ff',F14);errPlot(cx,ox,oy,w,hh,true);}
 function digits(a,b){if(a===0||b===0||Math.sign(a)!==Math.sign(b))return 0;const sa=Math.abs(a).toExponential(16),sb=Math.abs(b).toExponential(16);if(sa.split('e')[1]!==sb.split('e')[1])return 0;const da=sa.split('e')[0].replace('.',''),db=sb.split('e')[0].replace('.','');let k=0;while(k<da.length&&da[k]===db[k])k++;return k;}
-function fmt(v){const s=v.toPrecision(P.prec==='s'?9:17);return T.dec===','?s.replace('.',','):s;}
+function fmt(v){if(!isFinite(v))return '—';const s=v.toPrecision(P.prec==='s'?9:17);return T.dec===','?s.replace('.',','):s;}
 function panel(){$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${(i===0&&P.show.fw)||(i===1&&P.show.cd)||(i===2&&P.show.r5)?'':''}">${t}</li>`).join('');
   const h=R(10**P.lh),a=ev(P.x0+h),b=ev(P.x0),k=Math.min(digits(a,b),P.prec==='s'?9:17),sa=fmt(a),sb=fmt(b);
   const mark=s=>{let n=0,o='',lead=true;for(const ch of s){if(/[1-9]/.test(ch))lead=false;if(/\d/.test(ch)&&!lead&&n<k){o+=`<b style="color:#ff6fb5">${ch}</b>`;n++;}else o+=ch;}return o;};

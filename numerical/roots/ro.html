@@ -65,7 +65,7 @@ details p{margin:6px 0 2px}
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
 </div>
-<p>Multe probleme de fizică se termină cu o ecuație care nu se poate rezolva cu o formulă: ecuația lui Kepler, nivelele dintr-o groapă de potențial finită, echilibrul unui sistem neliniar. Metodele numerice pornesc de la o <span class="hl hw">estimare</span> și o îmbunătățesc pas cu pas. Unele sunt <span class="hl hc">sigure, dar lente</span>; altele sunt <span class="hl hb">foarte rapide</span>, dar pot rata rădăcina.</p></header>
+<p>Multe probleme de fizică se termină cu o ecuație care nu se poate rezolva cu o formulă: ecuația lui Kepler, nivelurile dintr-o groapă de potențial finită, echilibrul unui sistem neliniar. Metodele numerice pornesc de la o <span class="hl hw">estimare</span> și o îmbunătățesc pas cu pas. Unele sunt <span class="hl hc">sigure, dar lente</span>; altele sunt <span class="hl hb">foarte rapide</span>, dar pot rata rădăcina.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Rădăcini — figura 1 din 3: graficul funcției, punctele de start care se pot trage și construcția metodei alese: intervale, coarde sau tangente"></canvas></div>
@@ -79,10 +79,10 @@ details p{margin:6px 0 2px}
 <p><b>Ce observi:</b> Newton a folosit chiar această ecuație ca exemplu, publicat de John Wallis în 1685. Fiecare tangentă taie axa mai aproape de rădăcina 2,0945514815. Erorile sunt 0,91; 0,27; 0,033; 5,8·10⁻⁴; 1,9·10⁻⁷; 2·10⁻¹⁴: numărul de cifre corecte se dublează la fiecare pas. Aceasta este convergența pătratică, iar tabelul arată ordinul estimat 2,00.</p>
 <h3>Scenariul 2. Cursa celor cinci metode</h3><ol><li>Privește graficul erorii pentru aceeași ecuație: toate cele cinci metode pornesc din punctele lor de start.</li><li>Schimbă metoda în listă și urmărește construcția fiecăreia pe figura de sus.</li></ol>
 <p><b>Ce observi:</b> până la eroarea 10⁻¹², înjumătățirea are nevoie de 38 de iterații, coarda de 28, punctul fix de 14, secanta de 6 și Newton de 5. Înjumătățirea câștigă exact un bit la fiecare pas (o linie dreaptă pe scara logaritmică); secanta are ordinul 1,618 (raportul de aur) și nu cere derivata; Newton are ordinul 2, dar evaluează la fiecare pas și f, și f′.</p>
-<h3>Scenariul 3. Când Newton o ia razna</h3><ol><li>Alege f(x) = arctan x și metoda Newton. Trage punctul x₀ între 1,3 și 1,5.</li><li>Alege apoi ∛x.</li></ol>
+<h3>Scenariul 3. Când Newton o ia razna</h3><ol><li>Alege f(x) = arctg x și metoda Newton. Trage punctul x₀ între 1,3 și 1,5.</li><li>Alege apoi ∛x.</li></ol>
 <p><b>Ce observi:</b> din x₀ = 1,3 Newton converge la 0, dar din x₀ = 1,4 iterațiile sar de o parte și de alta a rădăcinii, tot mai departe: 1,40; −1,41; 1,45; −1,55; 1,85. Pragul este x₀ ≈ 1,392, unde iterațiile ar oscila la nesfârșit între ±1,392. Pentru ∛x, fiecare pas dublează distanța: 0,5; −1; 2; −4. Înjumătățirea găsește rădăcina în ambele cazuri. De aceea programele practice combină o metodă sigură cu una rapidă.</p>
 <h3>Scenariul 4. Coarda care se blochează</h3><ol><li>Alege ecuația gropii finite și metoda coardei (regula falsi). Apasă <b>Pas</b> de mai multe ori.</li></ol>
-<p><b>Ce observi:</b> capătul drept, b = 1,5, nu se mișcă deloc: funcția este convexă pe interval, iar fiecare coardă taie axa de aceeași parte a rădăcinii. Rădăcina 1,2524 este atinsă abia după 82 de iterații, mai multe decât la înjumătățire. Ecuația vine din mecanica cuantică: cu z = ka/2, rădăcinile ei dau nivelele pare ale unei gropi finite cu z₀ = 4.</p>
+<p><b>Ce observi:</b> capătul drept, b = 1,5, nu se mișcă deloc: funcția este convexă pe interval, iar fiecare coardă taie axa de aceeași parte a rădăcinii. Rădăcina 1,2524 este atinsă abia după 82 de iterații, mai multe decât la înjumătățire. Ecuația vine din mecanica cuantică: cu z = ka/2, rădăcinile ei dau nivelurile pare ale unei gropi finite cu z₀ = 4.</p>
 <h3>Scenariul 5. Punctul fix și panta lui g</h3><ol><li>Revino la x³ − 2x − 5 și alege metoda punctului fix. Mișcă factorul α între 0,5 și 2,4 și privește diagrama în pânză de păianjen.</li></ol>
 <p><b>Ce observi:</b> iterația x = g(x) converge doar dacă |g′(x*)| &lt; 1. Pentru α = 1, g′(x*) = 0,11 și sunt suficiente 14 pași; pentru α = 0,5, g′ = 0,55 și convergența este mai lentă, în „scară”; pentru α = 1,5, g′ = −0,34 și pânza se rotește în spirală spre rădăcină. Pentru α = 2,4, |g′| = 1,14 &gt; 1, iar iterațiile nu mai ajung la rădăcină. Newton este un punct fix cu g′(x*) = 0, de aceea converge atât de repede.</p>
 <h3>Scenariul 6. Bazinele lui Newton</h3><ol><li>Privește figura din dreapta jos pentru x³ − 2x − 5, apoi pentru cos x − x și ecuația lui Kepler.</li></ol>
@@ -92,7 +92,7 @@ details p{margin:6px 0 2px}
 </div>
 <aside>
 <h2>Ecuația</h2>
-<div><label for="fn">f(x)</label><select id="fn"><option value="wal" selected>x³ − 2x − 5</option><option value="cos">cos x − x</option><option value="kep">Kepler: E − 0,8·sin E − 1</option><option value="well">groapă finită: tan z − √(16/z² − 1)</option><option value="atan">arctan x</option><option value="cub">∛x</option></select></div>
+<div><label for="fn">f(x)</label><select id="fn"><option value="wal" selected>x³ − 2x − 5</option><option value="cos">cos x − x</option><option value="kep">Kepler: E − 0,8·sin E − 1</option><option value="well">groapă finită: tg z − √(16/z² − 1)</option><option value="atan">arctg x</option><option value="cub">∛x</option></select></div>
 <div><label for="m">Metoda</label><select id="m"><option value="bis">înjumătățire</option><option value="rf">coardă (regula falsi)</option><option value="nw" selected>Newton</option><option value="sec">secantă</option><option value="fp">punct fix: x = x − α·f(x)</option></select></div>
 <div class="row"><button id="stp"></button><button id="rs"></button></div>
 <div><label for="al">Factorul α al punctului fix (× valoarea implicită): <b id="alv"></b></label><input id="al" type="range" min="0.1" max="2.5" step="0.01" value="1"></div>
@@ -148,7 +148,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </div>
 </main>
 <script>
-const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: rădăcinile ecuațiilor neliniare",
+const T={"fnm":{"well":"tg z − √(16/z² − 1)","atan":"arctg x"},"nobr":"Intervalul [a, b] nu încadrează o rădăcină: mută a sau b până când f își schimbă semnul între ele.","dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: rădăcinile ecuațiilor neliniare",
  "M":{"bis":"înjumătățire","rf":"coardă (regula falsi)","nw":"Newton","sec":"secantă","fp":"punct fix"},
  "PC":{"bis":["c = (a + b)/2","dacă f(a)·f(c) < 0: b = c","altfel: a = c","repetă până când b − a < toleranța"],
   "rf":["c = b − f(b)·(b − a)/(f(b) − f(a))","dacă f(a)·f(c) < 0: b = c","altfel: a = c","repetă până când |f(c)| < toleranța"],
@@ -164,10 +164,11 @@ const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶�
 const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
 const FN={wal:{f:x=>x**3-2*x-5,d:x=>3*x*x-2,r:[-3,3.5],a:1,b:3,x0:3,x1:2.5,al:.08,t:'x³ − 2x − 5'},
  cos:{f:x=>Math.cos(x)-x,d:x=>-Math.sin(x)-1,r:[-1.5,2.5],a:0,b:1.5,x0:2,x1:1.5,al:-.5,t:'cos x − x'},
- kep:{f:x=>x-.8*Math.sin(x)-1,d:x=>1-.8*Math.cos(x),r:[-1,4],a:0,b:3,x0:0,x1:.5,al:.9,t:'E − 0,8·sin E − 1'},
+ kep:{f:x=>x-.8*Math.sin(x)-1,d:x=>1-.8*Math.cos(x),r:[-1,4],a:0,b:3,x0:0,x1:.5,al:.9,t:'E − 0'+T.dec+'8·sin E − 1'},
  well:{f:x=>Math.tan(x)-Math.sqrt(Math.max(0,16/(x*x)-1)),d:x=>1/Math.cos(x)**2+16/(x**3*Math.sqrt(Math.max(1e-12,16/(x*x)-1))),r:[.2,1.55],a:.3,b:1.5,x0:1.5,x1:1.4,al:.08,t:'tan z − √(16/z² − 1)'},
  atan:{f:Math.atan,d:x=>1/(1+x*x),r:[-3,3],a:-2,b:2.5,x0:1.5,x1:2.5,al:1,t:'arctan x'},
  cub:{f:x=>Math.cbrt(x),d:x=>1/(3*Math.cbrt(x*x)+1e-300),r:[-2,2],a:-1,b:1.7,x0:.5,x1:1,al:1,t:'∛x'}};
+if(T.fnm)for(const k in T.fnm)FN[k].t=T.fnm[k];
 const P={fn:'wal',m:'nw',st:0};let S={};
 // all roots in the displayed range, by sign changes and bisection
 function roots(){const F=FN[P.fn],[a,b]=F.r,o=[];let xp=a,fp=F.f(a);for(let i=1;i<=2000;i++){const x=a+(b-a)*i/2000,fx=F.f(x);if(fp*fx<=0&&isFinite(fp)&&isFinite(fx)&&Math.abs(fp-fx)<50){let l=xp,r=x;for(let k=0;k<80;k++){const c=(l+r)/2;(F.f(l)*F.f(c)<=0)?r=c:l=c;}const c=(l+r)/2;if(!o.some(q=>Math.abs(q-c)<1e-9))o.push(c);}xp=x;fp=fx;}return o;}
@@ -184,7 +185,15 @@ function reset(){const F=FN[P.fn];S={a:F.a,b:F.b,x0:F.x0,x1:F.x1,alk:+$('al').va
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const COL={bis:'#ffd166',rf:'#ff9f5a',nw:'#ff6fb5',sec:'#5ff5f0',fp:'#8be36b'};let G0=null;
 function axes(cx,W,H,F){const[a,b]=F.r;let ys=[];for(let i=0;i<=400;i++){const v=F.f(a+(b-a)*i/400);if(isFinite(v))ys.push(v);}ys.sort((p,q)=>p-q);let lo=Math.min(0,ys[Math.floor(ys.length*.02)]),hi=Math.max(0,ys[Math.floor(ys.length*.98)]);const pd=.1*(hi-lo);lo-=pd;hi+=pd;
   const L=46,R=W-14,Tp=30,B=H-34,X=x=>L+(R-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
@@ -222,7 +231,7 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
     const j=k<50?Rt.findIndex(r=>Math.abs(r-x)<1e-6):-1;const hgt=(hh-90)*Math.max(.15,1-k/30);cx.fillStyle=j<0?'#3a2860':PAL[j%5];cx.fillRect(L2+i,oy+hh-40-hgt,1,hgt);}
   for(let k=Math.ceil(a);k<=b;k++)lab(cx,String(k),L2+(R2-L2)*(k-a)/(b-a),oy+hh-24,'center');Rt.forEach((r,j)=>lab(cx,'▲',L2+(R2-L2)*(r-a)/(b-a),oy+hh-8,'center',PAL[j%5]));lab(cx,'▬ '+T.nr,R2,oy+38,'right','#8a76b8');lab(cx,T.hgt,R2,oy+54,'right','#dccdf7');}
 function panel(){const m=P.m,r=run(m),R=roots();$('pc').innerHTML=T.PC[m].map(t=>`<li>${t}</li>`).join('');const xs=m==='sec'?r.x:r.x,n=P.st===0?xs.length:Math.min(P.st+(m==='nw'||m==='fp'?1:m==='sec'?2:0),xs.length),xr=near(R,xs[xs.length-1]||0);
-  if(r.bad){$('now').innerHTML='f(a)·f(b) > 0';return;}const rows=xs.slice(0,n).slice(-8);const k0=n-rows.length;
+  if(r.bad){$('now').innerHTML='<b style="color:#ffd166">f(a)·f(b) > 0</b><br>'+T.nobr;return;}const rows=xs.slice(0,n).slice(-8);const k0=n-rows.length;
   $('now').innerHTML='<table class="mx" style="display:table;width:100%"><tr>'+T.hd.map(h=>`<td style="color:#c9a7ff">${h}</td>`).join('')+'</tr>'+rows.map((x,i)=>`<tr><td>${k0+i}</td><td>${x.toPrecision(13).replace('.',T.dec)}</td><td>${sci(FN[P.fn].f(x))}</td><td>${sci(Math.abs(x-xr))}</td></tr>`).join('')+'</table>';}
 function table(){const R=roots(),m=P.m,F=FN[P.fn];const cnt=mm=>{const r=run(mm,200),xs=r.x,xr=near(R,xs[xs.length-1]);const k=xs.findIndex(x=>Math.abs(x-xr)<1e-12);return k<0?'—':String(mm==='sec'?k-1:k);};
   const r=run(m),xs=r.x,xr=near(R,xs[xs.length-1]),e=xs.map(x=>Math.abs(x-xr)).filter(v=>v>1e-14&&v<.5);let ord='—';if(e.length>=3){const k=e.length-1;ord=dec(Math.log(e[k]/e[k-1])/Math.log(e[k-1]/e[k-2]),2);}

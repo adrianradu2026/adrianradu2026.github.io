@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the numerical derivative with forward, central and 5-point finite differences. Truncation error falls with the step, rounding error grows: the V-shaped error plot, the optimal step, cancellation of digits in subtraction, single and double precision.">
 <meta property="og:url" content="https://adrianradu.com/numerical/deriv/">
 <meta property="og:image" content="https://adrianradu.com/numerical/deriv/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The numerical derivative and the step h</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>The derivative of a function can be approximated with a <span class="hl hw">finite difference</span>: a chord instead of the tangent. Intuition says “make h as small as possible”. But the computer keeps only about 16 digits, and at very small steps the two values being subtracted become almost equal: the <span class="hl hc">rounding error</span> grows. Between it and the <span class="hl hb">truncation error</span> there is an optimal step.</p></header>
 <main>
@@ -82,7 +82,7 @@ details p{margin:6px 0 2px}
 <h3>Scenario 3. Single precision</h3><ol><li>Choose “single (32 bits)” and repeat scenario 1.</li></ol>
 <p><b>What you see:</b> with about 7 decimal digits, the optimal step grows to h ≈ 2.5·10⁻⁴ for the forward difference (error 8·10⁻⁶) and to h ≈ 4·10⁻³ for the central one (error 1.5·10⁻⁷). At h = 10⁻¹², x + h is rounded to x, the difference is exactly zero, and the computed derivative is 0. Graphics cards and some neural networks work in single precision or less: there the step must be chosen with care.</p>
 <h3>Scenario 4. The second derivative</h3><ol><li>Return to double precision and look at the bottom-right plot.</li></ol>
-<p><b>What you see:</b> for the second derivative, rounding grows as 1/h², not as 1/h. The optimal step rises to h ≈ 6·10⁻⁵, and the best error is only 10⁻⁹. Below h ≈ 10⁻⁸, the result is pure noise. That is why, in equations with second derivatives, finite difference grids are never made so fine that rounding matters.</p>
+<p><b>What you see:</b> for the second derivative, rounding grows as 1/h², not as 1/h. The optimal step rises to h ≈ 10⁻⁴, and the best error is only 10⁻⁹. Below h ≈ 10⁻⁸, the result is pure noise. That is why, in equations with second derivatives, finite difference grids are never made so fine that rounding matters.</p>
 <h3>Scenario 5. Different functions</h3><ol><li>Try eˣ, 1/(1 + 25x²) and √x, and move the point x, including towards 0 for √x.</li></ol>
 <p><b>What you see:</b> the V shape remains, but the position of the minimum changes: the optimal step depends on the ratio between the value of the function and its higher derivatives. For √x near 0, the higher derivatives become very large, and truncation dominates down to small steps. The estimated optimal step in the table follows these changes.</p>
 
@@ -129,15 +129,15 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <h2>Notes</h2>
 <details><summary>Truncation</summary><p>From the Taylor expansion, f(x + h) = f(x) + h f′(x) + h²/2 f″(x) + …, so the forward difference has the error h/2·f″(x) + …, of first order. The central difference cancels the even terms and has the error h²/6·f‴(x) + …. The 5-point formula also cancels the h² term and has an error of order h⁴.</p></details>
 <details><summary>Rounding</summary><p>A double-precision number has a 53-bit mantissa: the relative error of a computed value is of order ε = 2⁻⁵³ ≈ 1.1·10⁻¹⁶. The difference f(x + h) − f(x) has an absolute error of order ε|f|, and after division by h the error of the derivative becomes ε|f|/h. For the second derivative, division by h² gives an error of order 4ε|f|/h².</p></details>
-<details><summary>The optimal step</summary><p>Minimizing the sum of the two errors gives h ≈ 2√(ε|f/f″|) for the forward difference, with an error of order √ε (about 8 correct digits), and h ≈ (3ε|f/f‴|)^(1/3) for the central one, with an error of order ε^(2/3) (about 10–11 digits). For the central second derivative, h ≈ ε^(1/4) and the error is of order √ε. In practice |f/f″| is not known, and the step is taken as the square or cube root of ε, times the scale of x.</p></details>
+<details><summary>The optimal step</summary><p>Minimising the sum of the two errors gives h ≈ 2√(ε|f/f″|) for the forward difference, with an error of order √ε (about 8 correct digits), and h ≈ (3ε|f/f‴|)^(1/3) for the central one, with an error of order ε^(2/3) (about 10–11 digits). For the central second derivative, h ≈ ε^(1/4) and the error is of order √ε. In practice |f/f″| is not known, and the step is taken as the square or cube root of ε, times the scale of x.</p></details>
 <details><summary>Single precision</summary><p>Here, single precision is simulated by rounding every intermediate result to 32 bits (Math.fround). The unit roundoff is 2⁻²⁴ ≈ 6·10⁻⁸, about 7 decimal digits.</p></details>
-<p>Simplifications: the functions are computed with the browser’s math library, whose error is at most a few units of roundoff; points where a function is not differentiable are not treated separately.</p>
-<p>Sources: N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, ch. 1–2 (2002); D. Goldberg, ACM Comput. Surv. 23, 5 (1991); W. H. Press et al., <i>Numerical Recipes</i>, ch. 5.7; IEEE 754-2019, <i>Standard for Floating-Point Arithmetic</i>. Related apps in this series: <a href="../fem1d/" style="color:var(--sky)">1D finite elements</a>.</p>
+<p>Simplifications: the functions are computed with the browser’s maths library, whose error is at most a few units of roundoff; points where a function is not differentiable are not treated separately. For √x, a formula that needs a point with x &lt; 0 has no value there and is shown as “—”.</p>
+<p>Sources: N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, ch. 1–2 (2002); D. Goldberg, ACM Comput. Surv. 23, 5 (1991); W. H. Press et al., <i>Numerical Recipes</i>, ch. 5.7; IEEE 754-2019, <i>Standard for Floating-Point Arithmetic</i>. Related apps in this series: <a href="../fem1d/index.html" style="color:var(--sky)">1D finite elements</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: when rounding matters</h2>
 <p>Optional reading: numerical errors with real consequences and methods that avoid them.</p>
 <details><summary>The Patriot missile, 1991</summary>
-<p>During the Gulf War, a Patriot anti-missile system counted time in tenths of a second, and 0.1 cannot be written exactly in binary. The rounding error of one tenth was small, but after about 100 hours of operation it had accumulated to a third of a second. The target was located wrongly and the interception failed. The official report of the US Congress described exactly this mechanism.</p>
+<p>During the Gulf War, a Patriot anti-missile system counted time in tenths of a second, and 0.1 cannot be written exactly in binary. The rounding error of one tenth was small, but after about 100 hours of operation it had accumulated to a third of a second. The target was located wrongly and the interception failed. The report of the US General Accounting Office to Congress (1992) described exactly this mechanism.</p>
 </details>
 <details><summary>A derivative without subtraction</summary>
 <p>For analytic functions, the derivative can be computed with an imaginary step: f′(x) ≈ Im f(x + ih)/h. There is no subtraction, hence no cancellation, and the step can be 10⁻²⁰⁰ without losing digits. Automatic differentiation goes further: it applies the rules of differentiation operation by operation and gives the derivative exactly up to rounding; this is how neural networks are trained.</p>
@@ -167,6 +167,7 @@ const FN={sin:{f:Math.sin,d:[Math.cos,x=>-Math.sin(x),x=>-Math.cos(x),Math.sin],
  sqrt:{f:Math.sqrt,d:[x=>.5/Math.sqrt(x),x=>-.25*x**-1.5,x=>.375*x**-2.5,x=>-.9375*x**-3.5],r:[0,2],x0:.5,t:'√x'}};
 // third derivative of the Runge function, written out
 FN.run.d[2]=x=>{const u=1+25*x*x;return 15000*x*(1-25*x*x)/u**4;};FN.run.d[3]=x=>{const u=1+25*x*x;return 15000*(1-250*x*x+625*x**4)/u**5;};
+if(T.fnm)for(const k in T.fnm)FN[k].t=T.fnm[k];
 const P={fn:'sin',x0:1,lh:-1,prec:'d',show:{fw:true,cd:true,r5:true}};
 const R=v=>P.prec==='s'?Math.fround(v):v,EPS=()=>P.prec==='s'?2**-24:2**-53;
 function ev(x){return R(FN[P.fn].f(R(x)));}
@@ -176,7 +177,15 @@ function diff(h,x=P.x0){h=R(h);x=R(x);const f=k=>ev(R(x+k*h));
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const COL={fw:'#ff6fb5',cd:'#5ff5f0',r5:'#8be36b',d2:'#ffd166'};let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn],[a,b]=F.r;cx.clearRect(0,0,W,H);let ys=[];for(let i=0;i<=200;i++)ys.push(F.f(a+(b-a)*i/200));
   let lo=Math.min(...ys),hi=Math.max(...ys);const pd=.12*(hi-lo);lo-=pd;hi+=pd;const L=50,Rr=W-16,Tp=30,B=H-36,X=x=>L+(Rr-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);G0={X,Y,L,Rr,a,b};
@@ -212,7 +221,7 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
   for(let d=0;d<=16;d+=4)lab(cx,String(d),L+(Rr-L)*d/17,50+3*(bh+18)+4,'center');lab(cx,T.dg,Rr,50+3*(bh+18)+20,'right');
   const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.d2,ox+14,oy+20,'left','#c9a7ff',F14);errPlot(cx,ox,oy,w,hh,true);}
 function digits(a,b){if(a===0||b===0||Math.sign(a)!==Math.sign(b))return 0;const sa=Math.abs(a).toExponential(16),sb=Math.abs(b).toExponential(16);if(sa.split('e')[1]!==sb.split('e')[1])return 0;const da=sa.split('e')[0].replace('.',''),db=sb.split('e')[0].replace('.','');let k=0;while(k<da.length&&da[k]===db[k])k++;return k;}
-function fmt(v){const s=v.toPrecision(P.prec==='s'?9:17);return T.dec===','?s.replace('.',','):s;}
+function fmt(v){if(!isFinite(v))return '—';const s=v.toPrecision(P.prec==='s'?9:17);return T.dec===','?s.replace('.',','):s;}
 function panel(){$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${(i===0&&P.show.fw)||(i===1&&P.show.cd)||(i===2&&P.show.r5)?'':''}">${t}</li>`).join('');
   const h=R(10**P.lh),a=ev(P.x0+h),b=ev(P.x0),k=Math.min(digits(a,b),P.prec==='s'?9:17),sa=fmt(a),sb=fmt(b);
   const mark=s=>{let n=0,o='',lead=true;for(const ch of s){if(/[1-9]/.test(ch))lead=false;if(/\d/.test(ch)&&!lead&&n<k){o+=`<b style="color:#ff6fb5">${ch}</b>`;n++;}else o+=ch;}return o;};
@@ -235,7 +244,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

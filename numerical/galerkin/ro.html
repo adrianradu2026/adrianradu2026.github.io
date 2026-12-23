@@ -83,12 +83,12 @@ details p{margin:6px 0 2px}
 <p><b>Ce observi:</b> energia J crește în orice direcție în care te îndepărtezi de minim; curbele de nivel sunt elipse. Barele cresc și ele: în orice alt punct decât minimul, ecuațiile Galerkin nu mai sunt satisfăcute. Cele două drepte punctate sunt ecuațiile ∂J/∂c₁ = 0 și ∂J/∂c₂ = 0, adică primele două ecuații Galerkin, iar ele se intersectează exact în minim. Pentru această problemă, metoda Galerkin și minimizarea energiei (metoda Ritz) sunt același lucru.</p>
 <h3>Scenariul 4. Patru metode, patru răspunsuri</h3><ol><li>„Două moduri sinusoidale”, 3 polinoame. Treci prin cele patru metode și citește în tabel eroarea în norma energiei.</li><li>Repetă cu sarcina pe jumătatea dreaptă și 8 polinoame.</li></ol>
 <p><b>Ce observi:</b> fiecare metodă alege alte funcții test, deci alt răspuns: eroarea în norma energiei este 1,4 pentru Galerkin, 2,0 pentru cele mai mici pătrate, 2,9 pentru subdomenii și 6,5 pentru colocare. Galerkin are mereu cea mai mică eroare în această normă, pentru că dă cea mai bună aproximare posibilă în norma energiei. Cu sarcina discontinuă, colocarea, care „vede” sarcina numai în câteva puncte, rămâne în urmă: 0,39 față de 0,0079 pentru Galerkin, cu 8 polinoame.</p>
-<h3>Scenariul 5. Funcții care nu au derivată a doua</h3><ol><li>„Două moduri sinusoidale”, „căciule (element finit)”, 5 funcții.</li><li>Încearcă să schimbi metoda.</li></ol>
+<h3>Scenariul 5. Funcții care nu au derivată a doua</h3><ol><li>„Două moduri sinusoidale”, „căciuli (element finit)”, 5 funcții.</li><li>Încearcă să schimbi metoda.</li></ol>
 <p><b>Ce observi:</b> derivata a doua a unei linii frânte este zero pe porțiuni și infinită în noduri: în banda reziduului apar săgeți, impulsuri concentrate în noduri. Reziduul nu este o funcție, deci colocarea, subdomeniile și cele mai mici pătrate nu se pot folosi. Formularea slabă cere numai derivata întâi și funcționează: aceasta este metoda elementului finit. Valorile din noduri ies exact 1; 0,866; 0,5; 0,866; 1, adică valorile soluției exacte, ca în aplicația despre elementul finit 1D.</p>
 <h3>Scenariul 6. Baza potrivită</h3><ol><li>„Două moduri sinusoidale”, „sinusuri”, 1, 2 și apoi 3 funcții.</li><li>Compară cu polinoamele și căciulile în graficul convergenței.</li></ol>
 <p><b>Ce observi:</b> soluția exactă, sin πx + 0,5 sin 3πx, este o combinație a primelor trei sinusuri: cu 3 funcții eroarea scade dintr-odată la nivelul rotunjirii, iar c₂ = 0, c₃ = 0,5. Polinoamele au nevoie de multe funcții, iar căciulile scad încet. O bază „potrivită” cu soluția face metoda foarte precisă, dar asemenea baze există doar pentru geometrii simple.</p>
-<h3>Scenariul 7. Matrice pline, diagonale și rare</h3><ol><li>Sarcina constantă, „polinoame”, 2, 4, 6, 8 funcții. Privește matricea, harta energiei și numărul de condiționare.</li><li>Comută pe „sinusuri”, apoi pe „căciule”.</li></ol>
-<p><b>Ce observi:</b> pentru polinoame, matricea este plină, iar numărul de condiționare crește foarte repede: 11 pentru 2 funcții, 3,4·10³ pentru 4, 1,0·10⁹ pentru 8. Polinoamele xⁱ(1 − x) seamănă tot mai mult între ele, iar în harta energiei cele două drepte devin aproape paralele, așa că minimul este greu de localizat. De aceea eroarea crește ușor la 7–8 polinoame în loc să scadă. Pentru sinusuri, matricea este diagonală și dreptele sunt perpendiculare (condiționare 64 pentru 8 funcții). Pentru căciule, matricea este rară, tridiagonală, iar condiționarea crește moderat (103 pentru 15 funcții).</p>
+<h3>Scenariul 7. Matrice pline, diagonale și rare</h3><ol><li>Sarcina constantă, „polinoame”, 2, 4, 6, 8 funcții. Privește matricea, harta energiei și numărul de condiționare.</li><li>Comută pe „sinusuri”, apoi pe „căciuli”.</li></ol>
+<p><b>Ce observi:</b> pentru polinoame, matricea este plină, iar numărul de condiționare crește foarte repede: 11 pentru 2 funcții, 3,4·10³ pentru 4, 1,0·10⁹ pentru 8. Polinoamele xⁱ(1 − x) seamănă tot mai mult între ele, iar în harta energiei cele două drepte devin aproape paralele, așa că minimul este greu de localizat. De aceea eroarea crește ușor la 7–8 polinoame în loc să scadă. Pentru sinusuri, matricea este diagonală și dreptele sunt perpendiculare (condiționare 64 pentru 8 funcții). Pentru căciuli, matricea este rară, tridiagonală, iar condiționarea crește moderat (103 pentru 15 funcții).</p>
 <h3>Scenariul 8. Convergența</h3><ol><li>Pentru fiecare sarcină, privește graficul erorii în norma energiei pentru cele trei baze.</li></ol>
 <p><b>Ce observi:</b> pentru o soluție netedă, polinoamele și sinusurile converg foarte repede: eroarea scade aproape exponențial cu numărul de funcții (convergență „spectrală”). Căciulile converg mai încet, proporțional cu 1/n, dar uniform, iar matricea lor rămâne rară. Pentru sarcina discontinuă, avantajul bazelor globale dispare: toate converg lent.</p>
 </div>
@@ -97,7 +97,7 @@ details p{margin:6px 0 2px}
 <h2>Problema</h2>
 <div><label for="f">Ecuația −u″ = f, cu u(0) = u(1) = 0; sarcina f(x)</label><select id="f"><option value="const" selected>constantă, f = 2</option><option value="lin">liniară, f = 6x</option><option value="modes">două moduri sinusoidale</option><option value="step">numai pe jumătatea dreaptă</option></select></div>
 <h2>Aproximarea</h2>
-<div><label for="b">Funcțiile de bază φᵢ</label><select id="b"><option value="p" selected>polinoame xⁱ(1 − x)</option><option value="s">sinusuri sin(iπx)</option><option value="h">căciule (element finit)</option></select></div>
+<div><label for="b">Funcțiile de bază φᵢ</label><select id="b"><option value="p" selected>polinoame xⁱ(1 − x)</option><option value="s">sinusuri sin(iπx)</option><option value="h">căciuli (element finit)</option></select></div>
 <div><label for="n">Numărul de funcții: <b id="nv"></b></label><input id="n" type="range" min="1" max="8" step="1" value="2"></div>
 <div><label for="m">Metoda (funcțiile test)</label><select id="m"><option value="gal" selected>Galerkin</option><option value="col">colocare</option><option value="sub">subdomenii</option><option value="ls">cele mai mici pătrate</option></select></div>
 <label class="ck"><input type="checkbox" id="sb" checked>arată funcțiile de bază cᵢ φᵢ</label>
@@ -157,7 +157,7 @@ const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],
  "x":"x","ex":"soluția exactă","ap":"soluția aproximativă","bas":"funcțiile de bază","res":"reziduul R(x) = f + u″","resh":"u″ este o sumă de impulsuri în noduri: reziduul nu este o funcție","test":"funcția test",
  "pts":"punctele de colocare","sub":"subintervalele","land":"Energia J(c₁, c₂)","land1":"Energia J(c₁)","c1":"c₁","c2":"c₂","eq":["∂J/∂c₁ = 0","∂J/∂c₂ = 0"],"you":"punctul tău","min":"minimul (Galerkin)",
  "M":{"gal":"Galerkin","col":"colocare","sub":"subdomenii","ls":"cele mai mici pătrate"},
- "wr":"Reziduurile ponderate ale metodei alese","wri":"i (funcția test)","conv":"Eroarea în norma energiei (Galerkin)","xn":"n (necunoscute)","p":"polinoame","s":"sinusuri","h":"căciule (element finit)","cur":"alegerea ta",
+ "wr":"Reziduurile ponderate ale metodei alese","wri":"i (funcția test)","conv":"Eroarea în norma energiei (Galerkin)","xn":"n (necunoscute)","p":"polinoame","s":"sinusuri","h":"căciuli (element finit)","cur":"alegerea ta",
  "MX":"Matricea sistemului","cf":"Coeficienții cᵢ","drag":"Coeficienții c₁ și c₂ sunt mutați de tine; ceilalți au valorile soluției.",
  "how":{"gal":"Funcțiile test sunt chiar funcțiile de bază: ∫ R φᵢ dx = 0 pentru fiecare i. Echivalent: ∫ u′ φᵢ′ dx = ∫ f φᵢ dx (formularea slabă).","col":"Reziduul este impus să fie zero în n puncte xₖ: R(xₖ) = 0.","sub":"Integrala reziduului este impusă să fie zero pe fiecare din n subintervale egale.","ls":"Coeficienții minimizează ∫ R² dx; funcțiile test sunt ∂R/∂cᵢ = φᵢ″."},
  "hatonly":"Funcțiile căciulă nu au derivată a doua: reziduul R nu există ca funcție, deci colocarea, subdomeniile și cele mai mici pătrate nu se pot aplica. Rămâne formularea slabă (Galerkin).",
@@ -220,7 +220,15 @@ function compute(){if(P.b==='h'&&P.m!=='gal')P.m='gal';const B=basis(P.b,P.n),S=
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2,3]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
@@ -228,7 +236,7 @@ function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.st
   for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
   for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
   if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L+4,Tp+12,'left');}
-function legend(cx,items,x,y){cx.font=F12;for(const[t,c]of items){lab(cx,t,x,y,'right',c);x-=cx.measureText(t).width+14;}}
+function legend(cx,items,x,y){const xr=x;for(const[t,c]of items){cx.font=F12;const w=cx.measureText(t).width;if(x-w<4&&x<xr){x=xr;y+=15;}lab(cx,t,x,y,'right',c);x-=w+14;}}
 // ---- figure 1: solution, basis functions, residual and test function
 function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,Rr=W-14,Tp=26,Bm=H*0.6,r0=H*0.68,r1=H-34;
   let mx=0;for(let i=0;i<=300;i++){mx=Math.max(mx,Math.abs(ue(i/300)),Math.abs(uh(B,c,i/300)));}let lo=0;if($('sb').checked)for(let i=0;i<B.n;i++)for(let k=0;k<=100;k++){const v=c[i]*B.v(i,k/100);mx=Math.max(mx,v);lo=Math.min(lo,v);}for(let k=0;k<=100;k++)lo=Math.min(lo,uh(B,c,k/100));mx*=1.12;lo*=1.12;
@@ -280,7 +288,7 @@ function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W
   ln(a,b,'#5ff5f0');ln(b,d,'#8be36b');
   frame(cx,L,Rr,Tp,Bm,ticks(o[0]-s1,o[0]+s1,4),ticks(o[1]-s2,o[1]+s2,4),X,Y,T.c1,T.c2,v=>fm(v),v=>fm(v));
   lab(cx,T.land,L,18,'left','#c9a7ff',F14);
-  const seen=[[X(o[0]),Y(o[1])]];for(const[m,v]of others){const x=X(v[0]),y=Y(v[1]);if(x<L||x>Rr||y<Tp||y>Bm)continue;if(seen.some(([a,b])=>Math.hypot(a-x,b-y)<10))continue;seen.push([x,y]);cx.fillStyle='#fff';cx.beginPath();cx.rect(x-4,y-4,8,8);cx.fill();lab(cx,T.M[m],x+7,y-6,x>Rr-90?'right':'left','#fff');}
+  const seen=[[X(o[0]),Y(o[1])]],used=[];for(const[m,v]of others){const x=X(v[0]),y=Y(v[1]);if(x<L||x>Rr||y<Tp||y>Bm)continue;if(seen.some(([a,b])=>Math.hypot(a-x,b-y)<10))continue;seen.push([x,y]);cx.fillStyle='#fff';cx.beginPath();cx.rect(x-4,y-4,8,8);cx.fill();let ly=y-6;if(used.some(([a,b])=>Math.abs(a-x)<90&&Math.abs(b-ly)<12))ly=y+16;used.push([x,ly]);lab(cx,T.M[m],x+7,ly,x>Rr-90?'right':'left','#fff');}
   cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(o[0]),Y(o[1]),6,0,TAU);cx.fill();
   cx.fillStyle='#ff6fb5';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(X(c[0]),Y(c[1]),7,0,TAU);cx.fill();cx.stroke();
   legend(cx,[[T.eq[1],'#8be36b'],[T.eq[0],'#5ff5f0'],[T.min,'#ffd166'],[T.you,'#ff6fb5']],Rr,H-8);
@@ -335,7 +343,7 @@ window._t={P,get R(){return R;},get CONV(){return CONV;},draw,basis,systems,gaus
 exact();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
 </script>
 
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T01:00"></span></div>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

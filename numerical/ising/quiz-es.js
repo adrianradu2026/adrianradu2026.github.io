@@ -1,6 +1,6 @@
 // Preguntas del cuestionario de la aplicación sobre el algoritmo de Metropolis y el modelo de Ising (español).
 const QUIZ=[
- {make(){const s=qr(0,4)*2-4,h=qr(-5,5)/10;const v=2*(s+h);return{q:`Un espín sᵢ = +1 tiene la suma de vecinos Σsⱼ = ${s} y el campo h = ${qf(h)}. Calcula ΔE = 2sᵢ(J·Σsⱼ + h) para invertirlo, con J = 1.`,a:v,u:"",tol:0.001,e:`ΔE = 2·(${s} + ${qf(h)}) = ${qf(v)}.`};}},
+ {make(){const s=qr(0,4)*2-4,h=qr(-5,5)/10;const v=2*(s+h);return{q:`Un espín sᵢ = +1 tiene la suma de vecinos Σsⱼ = ${s} y el campo h = ${qf(h)}. Calcula ΔE = 2sᵢ(J·Σsⱼ + h) para invertirlo, con J = 1.`,a:Math.round((v)*1e9)/1e9,u:"",abs:0.002,e:`ΔE = 2·(${s} + ${qf(h)}) = ${qf(v)}.`};}},
  {make(){const d=[4,8][qr(0,1)],t=qr(15,40)/10;const v=Math.exp(-d/t);return{q:`Calcula la probabilidad de aceptación de Metropolis e^(−ΔE/T) para ΔE = ${d} y T = ${qf(t)}.`,a:v,u:"",tol:0.002,e:`e^(−${d}/${qf(t)}) = ${qf(v)}.`};}},
  {q:"Calcula la temperatura crítica Tc = 2/ln(1 + √2) del modelo de Ising en la red cuadrada (J = k_B = 1).",a:2.2692,u:"",tol:0.001,e:"Tc ≈ 2,269."},
  {make(){const t=qr(10,22)/10;const v=Math.pow(1-Math.pow(Math.sinh(2/t),-4),1/8);return{q:`Calcula la imanación espontánea exacta m = [1 − senh⁻⁴(2/T)]^(1/8) para T = ${qf(t)}.`,a:v,u:"",tol:0.002,e:`m = ${qf(v)}.`};}},

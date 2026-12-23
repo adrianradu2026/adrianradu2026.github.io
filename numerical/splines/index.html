@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: curves through data and among data. The natural cubic spline, polylines, polynomial least-squares fitting with coefficient uncertainties, residuals, cross-validation and overfitting, on physics data: free fall, Hooke’s law, cooling.">
 <meta property="og:url" content="https://adrianradu.com/numerical/splines/">
 <meta property="og:image" content="https://adrianradu.com/numerical/splines/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Splines and least squares</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>Experimental data can be treated in two ways. A <span class="hl hw">spline</span> passes exactly through every point, with pieces of cubic polynomials joined smoothly, like a flexible ruler. The method of <span class="hl hc">least squares</span> does not pass through the points but among them, and extracts the sought physical quantity from the noise. Choosing the degree is a problem in itself: too high a degree <span class="hl hb">learns the noise</span>.</p></header>
 <main>
@@ -129,11 +129,11 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <h2>Notes</h2>
 <details><summary>The cubic spline</summary><p>On each interval [xᵢ, xᵢ₊₁], the spline is a cubic polynomial. The continuity conditions for the value, the slope and the second derivative at the nodes, plus M₀ = Mₙ = 0 (natural spline), give a tridiagonal system for the curvatures Mᵢ, solved in O(n) operations. The name comes from the flexible rulers used in shipbuilding, held by weights at the desired points.</p></details>
-<details><summary>Least squares</summary><p>The coefficients c are sought that minimize Σ(yᵢ − p(xᵢ))². The minimum condition gives the normal equations AᵀA c = Aᵀy, where Aᵢⱼ = xᵢʲ. For stability, the app uses the QR factorization of A, on abscissae scaled to [−1, 1]; the normal equations would square the condition number.</p></details>
+<details><summary>Least squares</summary><p>The coefficients c are sought that minimise Σ(yᵢ − p(xᵢ))². The minimum condition gives the normal equations AᵀA c = Aᵀy, where Aᵢⱼ = xᵢʲ. For stability, the app uses the QR factorisation of A, on abscissae scaled to [−1, 1]; the normal equations would square the condition number.</p></details>
 <details><summary>The uncertainties</summary><p>If the noise is independent and has the same variance, the variance is estimated from the residuals: σ² = Σrᵢ²/(n − m − 1). The covariance matrix of the coefficients is σ²(AᵀA)⁻¹, and the square roots of its diagonal entries are the displayed uncertainties. The physical quantity (g or k) is obtained from the appropriate coefficient, with the same relative uncertainty.</p></details>
 <details><summary>Cross-validation</summary><p>For each point k, the polynomial is fitted to the other n − 1 points, and the error at xₖ is measured. The mean square of these errors estimates how well the model predicts new data. Unlike the error on the data, which always decreases with the degree, the validation error has a minimum: the right degree.</p></details>
 <p>Simplifications: the data are generated with fixed, reproducible Gaussian noise; all points have the same weight; the spline is natural (zero curvature at the ends); the degree of the fit cannot exceed n − 1.</p>
-<p>Sources: A.-M. Legendre, <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> (1805); C. F. Gauss, <i>Theoria Motus</i> (1809); I. J. Schoenberg, Q. Appl. Math. 4, 45 (1946); C. de Boor, <i>A Practical Guide to Splines</i> (1978); J. R. Taylor, <i>An Introduction to Error Analysis</i>, ch. 8; M. Stone, J. R. Stat. Soc. B 36, 111 (1974). Related apps in this series: <a href="../lagrange/" style="color:var(--sky)">Lagrange interpolation</a>.</p>
+<p>Sources: A.-M. Legendre, <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> (1805); C. F. Gauss, <i>Theoria Motus</i> (1809); I. J. Schoenberg, Q. Appl. Math. 4, 45 (1946); C. de Boor, <i>A Practical Guide to Splines</i> (1978); J. R. Taylor, <i>An Introduction to Error Analysis</i>, ch. 8; M. Stone, J. R. Stat. Soc. B 36, 111 (1974). Related apps in this series: <a href="../lagrange/index.html" style="color:var(--sky)">Lagrange interpolation</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: from ships to fonts</h2>
 <p>Optional reading: where splines and fits are used.</p>
@@ -144,7 +144,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>The method of least squares was published by Legendre in 1805, for the orbits of comets. Gauss claimed he had been using it since 1795 and linked it to the normal distribution of errors. The priority dispute became famous, but the method became the basic tool of every laboratory.</p>
 </details>
 <details><summary>Overfitting in machine learning</summary>
-<p>The same problem as with the degree of the polynomial appears in neural networks, which have millions of parameters: a model that is too flexible memorizes the training data and fails on new data. The remedies are the same in spirit: separate validation data, cross-validation and penalties on complexity.</p>
+<p>The same problem as with the degree of the polynomial appears in neural networks, which have millions of parameters: a model that is too flexible memorises the training data and fails on new data. The remedies are the same in spirit: separate validation data, cross-validation and penalties on complexity.</p>
 </details>
 </section>
 
@@ -152,7 +152,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: splines and least squares",
- "pc":["cubic spline: a cubic polynomial on each interval","value, slope and curvature continuous at the nodes","curvatures Mᵢ: a tridiagonal system, M₀ = Mₙ = 0","least squares: minimize Σ (yᵢ − p(xᵢ))²","normal equations: AᵀA c = Aᵀ y (solved by QR)"],
+ "pc":["cubic spline: a cubic polynomial on each interval","value, slope and curvature continuous at the nodes","curvatures Mᵢ: a tridiagonal system, M₀ = Mₙ = 0","least squares: minimise Σ (yᵢ − p(xᵢ))²","normal equations: AᵀA c = Aᵀ y (solved by QR)"],
  "sp":"natural cubic spline","li":"polyline","ls":(m)=>`least squares, degree ${m}`,"cv":"Fit and cross-validation","tr":"RMS on the data","lo":"leave-one-out RMS","deg":"degree m",
  "d2":"Second derivative of the spline (curvature)","rs":"Residuals yᵢ − p(xᵢ)","par":"Fitted coefficients (± uncertainty):",
  "X":{"fall":["t (s)","s (m)"],"spring":["x (cm)","F (N)"],"cool":["t (min)","T (°C)"],"runge":["x","y"],"free":["x","y"]},
@@ -198,7 +198,15 @@ function loo(m){const n=D.x.length;if(n-1<=m)return NaN;let s=0;for(let k=0;k<n;
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function ticks(lo,hi){const s=10**Math.floor(Math.log10((hi-lo)/4)),st=[1,2,5,10].map(k=>k*s).find(v=>(hi-lo)/v<=6);const o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)o.push(+v.toFixed(10));return o;}
 let G0=null;const order=()=>{const id=D.x.map((_,i)=>i).sort((a,b)=>D.x[a]-D.x[b]);return[id.map(i=>D.x[i]),id.map(i=>D.y[i])];};
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const[[x0,x1],[y0,y1]]=D.r,L=56,R=W-16,Tp=30,B=H-40,X=x=>L+(R-L)*(x-x0)/(x1-x0),Y=y=>B-(B-Tp)*(y-y0)/(y1-y0);G0={X,Y,L,R,Tp,B,x0,x1,y0,y1};
@@ -247,7 +255,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

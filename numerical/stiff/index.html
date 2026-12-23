@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stability and stiff equations</title>
-<meta name="description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretized heat equation and the cost of explicit versus implicit methods.">
+<meta name="description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretised heat equation and the cost of explicit versus implicit methods.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/stiff/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/stiff/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/stiff/es.html">
@@ -10,10 +10,10 @@
 <link rel="canonical" href="https://adrianradu.com/numerical/stiff/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stability and stiff equations">
-<meta property="og:description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretized heat equation and the cost of explicit versus implicit methods.">
+<meta property="og:description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretised heat equation and the cost of explicit versus implicit methods.">
 <meta property="og:url" content="https://adrianradu.com/numerical/stiff/">
 <meta property="og:image" content="https://adrianradu.com/numerical/stiff/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Stability and stiff equations</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>An equation is <span class="hl hw">stiff</span> when it contains processes with very different speeds: a component that dies out almost instantly and a slow one, which is the one we care about. Explicit methods are forced to use a step suited to <span class="hl hc">the fastest process</span>, even after it has disappeared. Implicit methods escape this constraint, at the price of a <span class="hl hb">system to solve</span> at every step.</p></header>
 <main>
@@ -76,7 +76,7 @@ details p{margin:6px 0 2px}
 <div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Stability and stiff equations — figure 3 of 3: the amplification factor on the negative real axis and the number of steps needed versus stiffness"></canvas></div>
 <div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The points hλ in the top figure can be dragged with the mouse or a finger: a point moves along its ray, and the step h changes accordingly. A triangle at the left edge marks a point outside the figure.</p>
 <h3>Scenario 1. The step that leaves the region</h3><ol><li>Initial settings: y = e⁻ᵗ + e⁻⁵⁰ᵗ, the explicit Euler method, h = 0.05. Look at the top figure, then at the solution.</li></ol>
-<p><b>What you see:</b> the point hλ = −2.5 of the fast component lies outside the stability disk of the Euler method (centre −1, radius 1), so |R| = 1.5. The component e⁻⁵⁰ᵗ, which in reality disappears within a few hundredths of a second, is amplified 1.5 times at every step: at t = 5 the error is 4·10¹⁷. Drag the pink point to the right, into the disk: for h = 0.039 the method becomes stable and the error drops to 1.5·10⁻³.</p>
+<p><b>What you see:</b> the point hλ = −2.5 of the fast component lies outside the stability disc of the Euler method (centre −1, radius 1), so |R| = 1.5. The component e⁻⁵⁰ᵗ, which in reality disappears within a few hundredths of a second, is amplified 1.5 times at every step: at t = 5 the error is 4·10¹⁷. Drag the pink point to the right, into the disc: for h = 0.039 the method becomes stable and the error drops to 1.5·10⁻³.</p>
 <h3>Scenario 2. The same problem, other methods</h3><ol><li>Keep h = 0.05 and change the method.</li></ol>
 <p><b>What you see:</b> Runge–Kutta 2 has almost the same region on the real axis and blows up the same way. Runge–Kutta 4 has its region up to −2.785, so −2.5 is inside, and the error is 1.8·10⁻⁹. For the implicit methods the stability region contains the whole left half-plane: implicit Euler gives an error of 8.7·10⁻⁴ and the trapezoidal rule 7.0·10⁻⁶, with any step.</p>
 <h3>Scenario 3. The price of stiffness</h3><ol><li>Look at the bottom right figure and increase the ratio k.</li></ol>
@@ -84,9 +84,9 @@ details p{margin:6px 0 2px}
 <h3>Scenario 4. Trapezoids and spurious oscillations</h3><ol><li>Set k = 1000, the trapezoidal method and h = 0.1.</li></ol>
 <p><b>What you see:</b> the method is stable, but the numerical solution jumps at every step between positive and negative values: 2; −0.06; 1.74; −0.15; … For hλ = −100 the factor is R = −0.96, close to −1, so the fast component is not damped but changes sign at every step. Implicit Euler, with R = 1/101, damps it at once. That is why, for very stiff problems, methods with R(−∞) = 0, called L-stable, are preferred.</p>
 <h3>Scenario 5. The oscillator</h3><ol><li>Choose the undamped oscillator, with h = 0.1, and compare the methods.</li></ol>
-<p><b>What you see:</b> the eigenvalues ±i lie on the imaginary axis. The disk of explicit Euler touches this axis only at the origin, so the amplitude grows with any step: 2.7 times by t = 20. Implicit Euler reduces it to 0.37, although the equation has no friction. The trapezoidal rule keeps the amplitude exactly, since |R(iy)| = 1 for any y; Runge–Kutta 4 keeps it almost exactly, but becomes unstable for h &gt; 2.83.</p>
+<p><b>What you see:</b> the eigenvalues ±i lie on the imaginary axis. The disc of explicit Euler touches this axis only at the origin, so the amplitude grows with any step: 2.7 times by t = 20. Implicit Euler reduces it to 0.37, although the equation has no friction. The trapezoidal rule keeps the amplitude exactly, since |R(iy)| = 1 for any y; Runge–Kutta 4 keeps it almost exactly, but becomes unstable for h &gt; 2.83.</p>
 <h3>Scenario 6. The heat equation</h3><ol><li>Choose the heat equation, then the steps 0.010 and 0.011, with explicit Euler.</li></ol>
-<p><b>What you see:</b> discretization with 21 nodes gives eigenvalues from −1 to −195, a ratio of 195; with more nodes the ratio grows as the square of their number. Explicit Euler is stable for h ≤ 0.0102 (error 9.5·10⁻⁴) and blows up for h = 0.011 (error 7·10¹³). With the trapezoidal rule, the step h = 0.1 gives an error of 1.6·10⁻⁴. This is the Crank–Nicolson scheme for the heat equation.</p>
+<p><b>What you see:</b> discretisation with 21 nodes gives eigenvalues from −1 to −195, a ratio of 195; with more nodes the ratio grows as the square of their number. Explicit Euler is stable for h ≤ 0.0102 (error 9.5·10⁻⁴) and blows up for h = 0.011 (error 7·10¹³). With the trapezoidal rule, the step h = 0.1 gives an error of 1.6·10⁻⁴. This is the Crank–Nicolson scheme for the heat equation.</p>
 
 </div>
 </div>
@@ -127,11 +127,11 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <h2>Notes</h2>
 <details><summary>The test equation and the amplification factor</summary><p>For the equation y′ = λy, with complex λ, any linear one-step method produces yₙ₊₁ = R(hλ)·yₙ, where R is a rational function (a polynomial for explicit methods). The exact solution is multiplied at every step by e^(hλ), and R(z) approximates eᶻ for small z. The stability region is the set of points z for which |R(z)| ≤ 1.</p></details>
-<details><summary>Linear systems</summary><p>For y′ = Ay with a diagonalizable A, the solution splits along the eigenvectors, and each component evolves as in the test equation, with its own eigenvalue. The method is stable only if all points hλ are inside the region, including that of the fastest component. The app computes the numerical solutions exactly this way, for each mode separately.</p></details>
+<details><summary>Linear systems</summary><p>For y′ = Ay with a diagonalisable A, the solution splits along the eigenvectors, and each component evolves as in the test equation, with its own eigenvalue. The method is stable only if all points hλ are inside the region, including that of the fastest component. The app computes the numerical solutions exactly this way, for each mode separately.</p></details>
 <details><summary>A-stability and L-stability</summary><p>A method is A-stable if its region contains the whole left half-plane; then the step is not limited by stability for any dissipative problem. No explicit method is A-stable, since a polynomial cannot stay bounded on the whole half-plane. Implicit Euler and the trapezoidal rule are A-stable; only implicit Euler also has R(z) → 0 for z → −∞ (L-stability).</p></details>
 <details><summary>The cost of implicit methods</summary><p>An implicit step requires solving a system (I − hA)yₙ₊₁ = yₙ, linear or, for nonlinear equations, solved by Newton’s method. For large sparse systems this cost is small compared with the saving in steps. In practice, stiff problems are solved with BDF (Gear) methods and implicit Runge–Kutta methods, with adaptive steps.</p></details>
 <p>Simplifications: the problems are linear and are solved exactly in the coordinates of the eigenmodes; the step is constant; for the heat equation the temperature of the middle node is shown, with the eigenvalues scaled so that the slowest is about −1.</p>
-<p>Sources: C. F. Curtiss, J. O. Hirschfelder, Proc. Natl. Acad. Sci. USA 38, 235 (1952); G. Dahlquist, BIT 3, 27 (1963); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); C. W. Gear, <i>Numerical Initial Value Problems in Ordinary Differential Equations</i> (1971); E. Hairer, G. Wanner, <i>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems</i> (1996). Related apps in this series: <a href="../ode/" style="color:var(--sky)">Euler, Runge–Kutta and Verlet</a>.</p>
+<p>Sources: C. F. Curtiss, J. O. Hirschfelder, Proc. Natl. Acad. Sci. USA 38, 235 (1952); G. Dahlquist, BIT 3, 27 (1963); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); C. W. Gear, <i>Numerical Initial Value Problems in Ordinary Differential Equations</i> (1971); E. Hairer, G. Wanner, <i>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems</i> (1996). Related apps in this series: <a href="../ode/index.html" style="color:var(--sky)">Euler, Runge–Kutta and Verlet</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: where stiff equations appear</h2>
 <p>Optional reading: chemistry, circuits and the atmosphere.</p>
@@ -185,7 +185,15 @@ let COST=null;function costs(){if(COST)return COST;const ks=[...Array(9)].map((_
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=40,R0=W-14,Tp=38,B=H-28,xr=[-6,3],yr0=(B-Tp)/(R0-L)*(xr[1]-xr[0])/2,X=v=>L+(R0-L)*(v-xr[0])/(xr[1]-xr[0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/yr0;G0={X,Y,L,R0,Tp,B,xr,yr0};
   const st=3;for(let px=L;px<R0;px+=st)for(let py=Tp;py<B;py+=st){const z=C(xr[0]+(px+st/2-L)/(R0-L)*(xr[1]-xr[0]),((Tp+B)/2-(py+st/2))/((B-Tp)/2)*yr0),a=ab(R(P.m,z));if(a<=1){cx.fillStyle=`rgba(95,245,240,${.12+.3*(1-a)})`;cx.fillRect(px,py,st,st);}}
@@ -234,7 +242,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

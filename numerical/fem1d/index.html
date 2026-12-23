@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the finite element method in one dimension, step by step. Shape functions, the stiffness matrix of each element, assembly of the global matrix, boundary conditions and the solution, on a mesh whose nodes you can drag with the mouse; linear and quadratic elements, errors and convergence.">
 <meta property="og:url" content="https://adrianradu.com/numerical/fem1d/">
 <meta property="og:image" content="https://adrianradu.com/numerical/fem1d/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>1D finite elements: shape functions and assembly</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>The finite element method cuts the domain into small pieces and looks for the solution as a sum of simple <span class="hl hw">shape functions</span>, one for each node. Each element contributes a small matrix to a large system of equations through <span class="hl hc">assembly</span>, and after the <span class="hl hb">boundary conditions</span> the system gives the values at the nodes. Here you can follow every operation and move the nodes with the mouse.</p></header>
 <main>
@@ -99,7 +99,7 @@ details p{margin:6px 0 2px}
 <div><label for="mat">Coefficient k(x)</label><select id="mat"><option value="one" selected>constant</option><option value="two">two materials</option><option value="lin">linear increase</option></select></div></div>
 <div><label for="bc">Right end</label><select id="bc"><option value="d0" selected>prescribed value: u = 0</option><option value="n0">free or insulated: k u′ = 0</option></select></div>
 <p class="cap" id="hi"></p>
-<h2>The discretization</h2>
+<h2>The discretisation</h2>
 <div><label for="ne">Number of elements: <b id="nev"></b></label><input id="ne" type="range" min="1" max="40" step="1" value="4"></div>
 <div class="row"><div><label for="ord">Elements</label><select id="ord"><option value="1" selected>linear (2 nodes)</option><option value="2">quadratic (3 nodes)</option></select></div>
 <div><label for="hs">Shape functions</label><select id="hs"><option value="none">hidden</option><option value="phi" selected>φᵢ</option><option value="uphi">Uᵢ φᵢ</option></select></div></div>
@@ -156,7 +156,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p><b>Boeing, the 1950s.</b> Independently, structural engineers were looking for a method for aircraft wings of complicated shape. In the summers of 1952 and 1953, M. J. Turner, head of the structural dynamics group at Boeing, invited Ray Clough (Berkeley) and Harold Martin (University of Washington) to work on this problem. Their 1956 paper, also signed by L. J. Topp, described the direct stiffness method and a triangular element.</p>
 </details>
 <details><summary>The name and the first successes</summary>
-<p>Ray Clough introduced the name “finite element method” in a paper presented in 1960. In 1962 he analysed the Norfork Dam in Arkansas, about 76 m high, in which a vertical crack had appeared during construction, in 1942. The calculation, with about 200 triangular elements, explained the position and size of the crack. In the following years O. C. Zienkiewicz and many others extended the method from structures to heat, fluids and electromagnetic fields.</p>
+<p>Ray Clough introduced the name “finite element method” in a paper presented in 1960. In 1962 he analysed the Norfork Dam in Arkansas, about 70 m high, in which vertical cracks had been noticed during construction. The calculation, with triangular elements, showed where the stresses concentrate around such a crack and that they are not excessive. In the following years O. C. Zienkiewicz and many others extended the method from structures to heat, fluids and electromagnetic fields.</p>
 </details>
 <details><summary>The finite element today</summary>
 <p>The method has become the basic tool of engineering simulation: the strength of bridges and buildings, the deformation of car bodies in crash tests, the cooling of electronic circuits, the fields in motors and antennas, the mechanics of bones and implants. In semiconductor physics the same method solves the Schrödinger equation in quantum dots and wires of realistic shape. The principle is the one in this app: simple functions on small elements, local matrices, assembly, boundary conditions and one large, sparse system of equations.</p>
@@ -175,7 +175,7 @@ const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com
  "pc":["for each element e:","  h ← x(e+1) − x(e)","  Kₑ ← ∫ k φᵢ′ φⱼ′ dx   (Gauss)","  Fₑ ← ∫ f φᵢ dx   (Gauss)","  add Kₑ into K and Fₑ into F","boundary conditions","solve K · U = F","u_h(x) = Σ Uᵢ φᵢ(x)"],
  "idle":"Press <b>Step</b> to follow the calculation from the beginning, one operation at a time. Until then, the figures show the final result.",
  "nloc":(e,a,b,h,km)=>`Element <b>${e}</b>: from x = ${a} to x = ${b}, h = <b>${h}</b>; mean k on the element ≈ ${km}.`,
- "nadd":(e,ids)=>`Kₑ and Fₑ of element <b>${e}</b> are added into the rows and columns of nodes ${ids}. Cells shared with the neighboring element add up their contributions.`,
+ "nadd":(e,ids)=>`Kₑ and Fₑ of element <b>${e}</b> are added into the rows and columns of nodes ${ids}. Cells shared with the neighbouring element add up their contributions.`,
  "nbc":{"d0":"The end nodes have the prescribed value u = 0: their rows are replaced by the equation Uᵢ = 0. Without this step K is singular: shifting the whole solution costs nothing.","n0":"The left end has u = 0 prescribed (its row is replaced). The right end has k u′ = 0: a natural condition, already contained in the weak form, so nothing is imposed."},
  "nsol":n=>`Gaussian elimination for <b>${n}</b> equations. The result: the nodal values U.`,
  "nsum":"The approximate solution is the sum of the shape functions, each multiplied by its nodal value: uₕ(x) = Σ Uᵢ φᵢ(x).",
@@ -242,7 +242,15 @@ function compute(){const X=P.X,o=P.ord,ne=X.length-1;steps();const sol=solve(X,o
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
@@ -256,7 +264,7 @@ function draw0(){const{x:cx,W,H}=CV[0],{X,o,ne,xn,U}=R,pb=T.PB[P.pb],k=KS[P.mat]
   const L=54,Rr=W-14,Tp=26,B=H*0.66,b0=H*0.76,b1=H-34;let mx=0;for(let i=0;i<=200;i++)mx=Math.max(mx,ue(i/200));U.forEach(v=>mx=Math.max(mx,v));mx=mx*1.12||1;
   const Xs=v=>L+(Rr-L)*v,Y=v=>B-(B-Tp)*v/mx;G0={L,Rr,B,Xs};
   // material regions
-  if(P.mat==='two'){cx.fillStyle='rgba(95,245,240,.08)';cx.fillRect(Xs(XI),Tp,Rr-Xs(XI),B-Tp);lab(cx,'k = 1',Xs(0.25),Tp+12,'center');lab(cx,'k = '+dec(K2,1),Xs(0.75),Tp+12,'center','#5ff5f0');}
+  if(P.mat==='two'){cx.fillStyle='rgba(95,245,240,.08)';cx.fillRect(Xs(XI),Tp,Rr-Xs(XI),B-Tp);lab(cx,'k = 1',Xs(0.25),Tp+27,'center');lab(cx,'k = '+dec(K2,1),Xs(0.75),Tp+27,'center','#5ff5f0');}
   else if(P.mat==='lin'){const g=cx.createLinearGradient(L,0,Rr,0);g.addColorStop(0,'rgba(95,245,240,0)');g.addColorStop(1,'rgba(95,245,240,.16)');cx.fillStyle=g;cx.fillRect(L,Tp,Rr-L,B-Tp);lab(cx,'k = 1 + 3x',Xs(0.5),Tp+12,'center','#5ff5f0');}
   frame(cx,L,Rr,Tp,B,[],ticks(0,mx,4),Xs,Y,'',pb[0],v=>'',v=>dec(v,mx<0.5?2:1));
   const cur=R.cur,ce=cur&&(cur[0]==='loc'||cur[0]==='add')?cur[1]:-1;
@@ -287,7 +295,7 @@ function draw0(){const{x:cx,W,H}=CV[0],{X,o,ne,xn,U}=R,pb=T.PB[P.pb],k=KS[P.mat]
   for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),Xs(v),b1+15,'center');lab(cx,T.x,Rr,b1-6,'right');lab(cx,T.load,L+4,b0-4,'left','#ffd166');
   // legend
   const lg=[[T.ex,'#fff'],[T.fem,PAL[0]]].concat(mode==='phi'?[[T.phi,'#e6d6ff']]:mode==='uphi'?[[T.uphi,'#c9a7ff']]:[],R.solved&&$('er').checked?[[T.err,'#ff6fb5']]:[]);
-  let lx=Rr;cx.font=F12;for(const[t,c]of lg){lab(cx,t,lx,14,'right',c);lx-=cx.measureText(t).width+14;}}
+  let lx=Rr,ly=14;for(const[t,c]of lg){cx.font=F12;const w=cx.measureText(t).width;if(lx-w<4&&lx<Rr){lx=Rr;ly+=14;}lab(cx,t,lx,ly,'right',c);lx-=w+14;}}
 // ---- figure 2: the matrix K, the unknowns U and the load vector F
 function draw1(){const{x:cx,W,H}=CV[1],{n,K,F,o,ne}=R;cx.clearRect(0,0,W,H);
   const cs=Math.min((W-24)/(n+3.4),(H-58)/n),x0=(W-cs*(n+3.4))/2,y0=40,xu=x0+cs*(n+0.7),xf=x0+cs*(n+2.4),mode=$('mc').value;
@@ -333,7 +341,7 @@ function draw2(){const{x:cx,W,H}=CV[2],{X,o,ne,U}=R,k=KS[P.mat],pb=T.PB[P.pb],sg
   // reference slopes h² and h³ through the first points
   for(const[oo,pw]of[[1,2],[2,3]]){const p=CONV[oo][2];if(p[1]>1e-12){line(cx,[[Xs(3),Y(p[1])],[Xs(40),Y(p[1]*(3/40)**pw)]],'rgba(255,255,255,.35)',1,[3,3]);lab(cx,pw===2?'∝ h²':'∝ h³',Xs(40)-2,Y(p[1]*(3/40)**pw)-6,'right','rgba(255,255,255,.6)');}}
   if(R.ne<=40){cx.fillStyle='#ffd166';cx.strokeStyle='#1c0e38';cx.lineWidth=2;const x=Xs(R.ne),y=Y(Math.max(R.err.eu,FL));cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?3.5:8;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}cx.closePath();cx.fill();cx.stroke();}
-  let lx=Rr;cx.font=F12;for(const[t,c]of[[T.cur,'#ffd166'],[T.p2,'#5ff5f0'],[T.p1,'#ff6fb5']]){lab(cx,t,lx,oy+36,'right',c);lx-=cx.measureText(t).width+12;}}
+  let lx=Rr;for(const[t,c]of[[T.cur,'#ffd166'],[T.p2,'#5ff5f0'],[T.p1,'#ff6fb5']]){cx.font=F12;const w=cx.measureText(t).width;lab(cx,t,lx,oy+36,'right',c);lx-=w+12;}}
 // ---- the panel with the pseudo-code and the numbers of the current operation
 const mat=A=>`<table class="mx">${A.map(r=>`<tr>${r.map(v=>`<td>${fm(v)}</td>`).join('')}</tr>`).join('')}</table>`;
 function panel(){const cur=R.cur,on={loc:[1,2,3],add:[4],bc:[5],solve:[6],sum:[7]}[cur?cur[0]:'']||[];
@@ -381,8 +389,8 @@ window._t={P,solve,errors,exact,conv,get CONV(){return CONV;},get R(){return R;}
 exact();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
 </script>
 
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-22T23:30"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

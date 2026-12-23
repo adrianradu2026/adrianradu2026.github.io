@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: numerical methods for nonlinear equations f(x) = 0. Bisection, regula falsi, Newton, the secant method and fixed-point iteration, drawn step by step, with draggable starting points, the order of convergence, the cobweb diagram and the Newton basins on the real line.">
 <meta property="og:url" content="https://adrianradu.com/numerical/roots/">
 <meta property="og:image" content="https://adrianradu.com/numerical/roots/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Roots: bisection, false position, Newton, secant, fixed point</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>Many physics problems end with an equation that cannot be solved with a formula: Kepler’s equation, the levels of a finite potential well, the equilibrium of a nonlinear system. Numerical methods start from an <span class="hl hw">estimate</span> and improve it step by step. Some are <span class="hl hc">safe but slow</span>; others are <span class="hl hb">very fast</span> but may miss the root.</p></header>
 <main>
@@ -130,7 +130,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>The secant and the fixed point</summary><p>The secant replaces the derivative with the slope of the chord through the last two points; its order is (1 + √5)/2 ≈ 1.618, but each step needs only one evaluation of f. The fixed-point iteration xₖ₊₁ = g(xₖ) converges linearly, with ratio |g′(x*)|, if this is smaller than 1. Here g(x) = x − α·f(x), and the factor α changes the slope of g at the root.</p></details>
 <details><summary>The order of convergence</summary><p>If eₖ₊₁ ≈ C·eₖᵖ, the order p is estimated from three consecutive errors: p ≈ ln(eₖ₊₁/eₖ)/ln(eₖ/eₖ₋₁). The table uses the last errors larger than rounding. For fair comparisons the cost of a step also matters: a Newton iteration needs f and f′, a secant iteration only f.</p></details>
 <p>Simplifications: a single real equation in one unknown; the reference roots are computed by bisection down to machine precision; the iterations stop after 50 steps or when the values exceed 10⁸.</p>
-<p>Sources: J. Wallis, <i>A Treatise of Algebra</i> (1685); J. Raphson, <i>Analysis Aequationum Universalis</i> (1690); A. Quarteroni, R. Sacco and F. Saleri, <i>Numerical Mathematics</i>, ch. 6; R. L. Burden and J. D. Faires, <i>Numerical Analysis</i>, ch. 2; R. P. Brent, <i>Algorithms for Minimization without Derivatives</i>, ch. 4 (1973). Related apps in this series: <a href="../deriv/" style="color:var(--sky)">the numerical derivative</a>.</p>
+<p>Sources: J. Wallis, <i>A Treatise of Algebra</i> (1685); J. Raphson, <i>Analysis Aequationum Universalis</i> (1690); A. Quarteroni, R. Sacco and F. Saleri, <i>Numerical Mathematics</i>, ch. 6; R. L. Burden and J. D. Faires, <i>Numerical Analysis</i>, ch. 2; R. P. Brent, <i>Algorithms for Minimization without Derivatives</i>, ch. 4 (1973). Related apps in this series: <a href="../deriv/index.html" style="color:var(--sky)">the numerical derivative</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: equations without a formula</h2>
 <p>Optional reading: from planetary orbits to pocket calculators.</p>
@@ -148,7 +148,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </div>
 </main>
 <script>
-const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: roots of nonlinear equations",
+const T={"nobr":"The interval [a, b] does not bracket a root: move a or b until f changes sign between them.","dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: roots of nonlinear equations",
  "M":{"bis":"bisection","rf":"false position (regula falsi)","nw":"Newton","sec":"secant","fp":"fixed point"},
  "PC":{"bis":["c = (a + b)/2","if f(a)·f(c) < 0: b = c","else: a = c","repeat until b − a < tolerance"],
   "rf":["c = b − f(b)·(b − a)/(f(b) − f(a))","if f(a)·f(c) < 0: b = c","else: a = c","repeat until |f(c)| < tolerance"],
@@ -164,10 +164,11 @@ const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶�
 const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
 const FN={wal:{f:x=>x**3-2*x-5,d:x=>3*x*x-2,r:[-3,3.5],a:1,b:3,x0:3,x1:2.5,al:.08,t:'x³ − 2x − 5'},
  cos:{f:x=>Math.cos(x)-x,d:x=>-Math.sin(x)-1,r:[-1.5,2.5],a:0,b:1.5,x0:2,x1:1.5,al:-.5,t:'cos x − x'},
- kep:{f:x=>x-.8*Math.sin(x)-1,d:x=>1-.8*Math.cos(x),r:[-1,4],a:0,b:3,x0:0,x1:.5,al:.9,t:'E − 0,8·sin E − 1'},
+ kep:{f:x=>x-.8*Math.sin(x)-1,d:x=>1-.8*Math.cos(x),r:[-1,4],a:0,b:3,x0:0,x1:.5,al:.9,t:'E − 0'+T.dec+'8·sin E − 1'},
  well:{f:x=>Math.tan(x)-Math.sqrt(Math.max(0,16/(x*x)-1)),d:x=>1/Math.cos(x)**2+16/(x**3*Math.sqrt(Math.max(1e-12,16/(x*x)-1))),r:[.2,1.55],a:.3,b:1.5,x0:1.5,x1:1.4,al:.08,t:'tan z − √(16/z² − 1)'},
  atan:{f:Math.atan,d:x=>1/(1+x*x),r:[-3,3],a:-2,b:2.5,x0:1.5,x1:2.5,al:1,t:'arctan x'},
  cub:{f:x=>Math.cbrt(x),d:x=>1/(3*Math.cbrt(x*x)+1e-300),r:[-2,2],a:-1,b:1.7,x0:.5,x1:1,al:1,t:'∛x'}};
+if(T.fnm)for(const k in T.fnm)FN[k].t=T.fnm[k];
 const P={fn:'wal',m:'nw',st:0};let S={};
 // all roots in the displayed range, by sign changes and bisection
 function roots(){const F=FN[P.fn],[a,b]=F.r,o=[];let xp=a,fp=F.f(a);for(let i=1;i<=2000;i++){const x=a+(b-a)*i/2000,fx=F.f(x);if(fp*fx<=0&&isFinite(fp)&&isFinite(fx)&&Math.abs(fp-fx)<50){let l=xp,r=x;for(let k=0;k<80;k++){const c=(l+r)/2;(F.f(l)*F.f(c)<=0)?r=c:l=c;}const c=(l+r)/2;if(!o.some(q=>Math.abs(q-c)<1e-9))o.push(c);}xp=x;fp=fx;}return o;}
@@ -184,7 +185,15 @@ function reset(){const F=FN[P.fn];S={a:F.a,b:F.b,x0:F.x0,x1:F.x1,alk:+$('al').va
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const COL={bis:'#ffd166',rf:'#ff9f5a',nw:'#ff6fb5',sec:'#5ff5f0',fp:'#8be36b'};let G0=null;
 function axes(cx,W,H,F){const[a,b]=F.r;let ys=[];for(let i=0;i<=400;i++){const v=F.f(a+(b-a)*i/400);if(isFinite(v))ys.push(v);}ys.sort((p,q)=>p-q);let lo=Math.min(0,ys[Math.floor(ys.length*.02)]),hi=Math.max(0,ys[Math.floor(ys.length*.98)]);const pd=.1*(hi-lo);lo-=pd;hi+=pd;
   const L=46,R=W-14,Tp=30,B=H-34,X=x=>L+(R-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
@@ -222,7 +231,7 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
     const j=k<50?Rt.findIndex(r=>Math.abs(r-x)<1e-6):-1;const hgt=(hh-90)*Math.max(.15,1-k/30);cx.fillStyle=j<0?'#3a2860':PAL[j%5];cx.fillRect(L2+i,oy+hh-40-hgt,1,hgt);}
   for(let k=Math.ceil(a);k<=b;k++)lab(cx,String(k),L2+(R2-L2)*(k-a)/(b-a),oy+hh-24,'center');Rt.forEach((r,j)=>lab(cx,'▲',L2+(R2-L2)*(r-a)/(b-a),oy+hh-8,'center',PAL[j%5]));lab(cx,'▬ '+T.nr,R2,oy+38,'right','#8a76b8');lab(cx,T.hgt,R2,oy+54,'right','#dccdf7');}
 function panel(){const m=P.m,r=run(m),R=roots();$('pc').innerHTML=T.PC[m].map(t=>`<li>${t}</li>`).join('');const xs=m==='sec'?r.x:r.x,n=P.st===0?xs.length:Math.min(P.st+(m==='nw'||m==='fp'?1:m==='sec'?2:0),xs.length),xr=near(R,xs[xs.length-1]||0);
-  if(r.bad){$('now').innerHTML='f(a)·f(b) > 0';return;}const rows=xs.slice(0,n).slice(-8);const k0=n-rows.length;
+  if(r.bad){$('now').innerHTML='<b style="color:#ffd166">f(a)·f(b) > 0</b><br>'+T.nobr;return;}const rows=xs.slice(0,n).slice(-8);const k0=n-rows.length;
   $('now').innerHTML='<table class="mx" style="display:table;width:100%"><tr>'+T.hd.map(h=>`<td style="color:#c9a7ff">${h}</td>`).join('')+'</tr>'+rows.map((x,i)=>`<tr><td>${k0+i}</td><td>${x.toPrecision(13).replace('.',T.dec)}</td><td>${sci(FN[P.fn].f(x))}</td><td>${sci(Math.abs(x-xr))}</td></tr>`).join('')+'</table>';}
 function table(){const R=roots(),m=P.m,F=FN[P.fn];const cnt=mm=>{const r=run(mm,200),xs=r.x,xr=near(R,xs[xs.length-1]);const k=xs.findIndex(x=>Math.abs(x-xr)<1e-12);return k<0?'—':String(mm==='sec'?k-1:k);};
   const r=run(m),xs=r.x,xr=near(R,xs[xs.length-1]),e=xs.map(x=>Math.abs(x-xr)).filter(v=>v>1e-14&&v<.5);let ord='—';if(e.length>=3){const k=e.length-1;ord=dec(Math.log(e[k]/e[k-1])/Math.log(e[k-1]/e[k-2]),2);}
@@ -245,7 +254,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -1,7 +1,7 @@
 // Preguntas del cuestionario de la aplicación sobre valores propios con elementos finitos (español).
 const QUIZ=[
  {make(){const n=qr(1,6);return{q:`Calcula: en un pozo infinito de anchura 1, en unidades con ħ²/2m = 1, ¿cuánto vale la energía del nivel n = ${n}?`,a:(n*Math.PI)**2,u:"",tol:0.01,
-  e:`ψ = sin(nπx) cumple −ψ″ = (nπ)² ψ, así que E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
+  e:`ψ = sen(nπx) cumple −ψ″ = (nπ)² ψ, así que E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
  {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calcula: para una cuerda uniforme con ${N} elementos lineales y masa consistente, el error relativo del modo ${k} es aproximadamente (kπh)²/12. ¿Cuánto vale, en porcentaje?`,a:100*t*t/12,u:"%",tol:0.02,
   e:`h = 1/${N}, kπh = ${qf(t)}, (kπh)²/12 = ${qf(t*t/12)}, es decir ${qf(100*t*t/12)} %.`};}},
  {q:"Calcula: una cuerda con 2 elementos lineales iguales tiene un solo nodo interior. Con masa consistente, K = 4 y M = 1/3. ¿Cuánto vale λ₁ (exacto: π² ≈ 9,87)?",a:12,u:"",tol:0.001,

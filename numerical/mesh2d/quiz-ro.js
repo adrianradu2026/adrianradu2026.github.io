@@ -19,7 +19,7 @@ const QUIZ=[
   e:"Cele 4 triunghiuri sunt asemenea cu cel inițial, deci unghiurile rămân aceleași, iar laturile se înjumătățesc."},
  {q:"Ce schimbă renumerotarea nodurilor (de exemplu Cuthill–McKee)?",o:["poziția elementelor nenule în matrice, nu rețeaua","forma triunghiurilor","numărul de elemente nenule"],a:0,
   e:"Matricea are aceleași elemente nenule, rearanjate: lățimea de bandă scade, iar rezolvarea devine mai rapidă."},
- {q:"Care triunghiuri sunt cele mai periculoase pentru precizia gradientului în elementul finit?",o:["cele cu un unghi apropiat de 180°","cele echilaterale","cele cu toate unghiurile de 60°"],a:0,
+ {q:"Care triunghiuri sunt cele mai periculoase pentru precizia gradientului în elementul finit?",o:["cele cu un unghi apropiat de 180°","cele echilaterale","cele dreptunghice isoscele"],a:0,
   e:"Condiția unghiului maxim (Babuška și Aziz, 1976): unghiurile apropiate de 180° strică aproximarea gradientului."},
  {q:"Ce legătură are diagrama Voronoi cu rețeaua Delaunay?",o:["vârfurile Voronoi sunt centrele cercurilor circumscrise ale triunghiurilor Delaunay","sunt două rețele fără legătură","diagrama Voronoi are aceleași triunghiuri"],a:0,
   e:"Cele două sunt duale: fiecare triunghi Delaunay corespunde unui vârf Voronoi, iar fiecare latură Delaunay unei laturi Voronoi perpendiculare pe ea."},

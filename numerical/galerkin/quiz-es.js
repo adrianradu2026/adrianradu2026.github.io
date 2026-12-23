@@ -2,7 +2,7 @@
 const QUIZ=[
  {make(){const f=qr(1,9);return{q:`Calcula: para −u″ = ${f} en [0, 1], con u(0) = u(1) = 0, se usa una sola función de base, φ = x(1 − x). ¿Cuánto vale el coeficiente de Galerkin c?`,a:f/2,u:"",tol:0.01,
   e:`A = ∫ φ′² dx = ∫ (1 − 2x)² dx = 1/3 y b = ∫ f φ dx = ${f}/6, así que c = b/A = ${f}/2. La solución exacta es (${f}/2)·x(1 − x), así que la aproximación es exacta.`};}},
- {make(){const f=qr(1,9);return{q:`Calcula: para −u″ = ${f} en [0, 1], con una sola función de base φ = sin πx, ¿cuánto vale el coeficiente de Galerkin c? (Pista: ∫ sin πx dx = 2/π, ∫ π² cos² πx dx = π²/2.)`,a:4*f/Math.PI**3,u:"",tol:0.01,
+ {make(){const f=qr(1,9);return{q:`Calcula: para −u″ = ${f} en [0, 1], con una sola función de base φ = sen πx, ¿cuánto vale el coeficiente de Galerkin c? (Pista: ∫ sen πx dx = 2/π, ∫ π² cos² πx dx = π²/2.)`,a:4*f/Math.PI**3,u:"",tol:0.01,
   e:`c = ∫ f φ dx / ∫ φ′² dx = (${f}·2/π)/(π²/2) = 4·${f}/π³ ≈ ${qf(4*f/Math.PI**3)}.`};}},
  {make(){const n=qr(3,15);return{q:`Calcula: con ${n} funciones sombrero en nodos equiespaciados en (0, 1), ¿cuánto vale la entrada diagonal de la matriz de Galerkin Aᵢᵢ = ∫ φᵢ′² dx?`,a:2*(n+1),u:"",tol:0.01,
   e:`h = 1/${n+1}; φᵢ′ = ±1/h en dos elementos de longitud h, así que Aᵢᵢ = 2·h·(1/h²) = 2/h = ${2*(n+1)}.`};}},
@@ -16,7 +16,7 @@ const QUIZ=[
   e:"La solución de Galerkin es la proyección ortogonal de la solución exacta sobre el espacio de aproximaciones en el producto escalar de la energía y, por tanto, la mejor aproximación en esa norma."},
  {q:"¿Por qué las funciones sombrero, lineales a trozos, pueden usarse en el método de Galerkin pero no en la colocación?",o:["la formulación débil solo necesita la primera derivada","los sombreros son ortogonales","la colocación necesita funciones periódicas"],a:0,
   e:"Tras integrar por partes solo aparecen u′ y φᵢ′. La segunda derivada de una línea quebrada no es una función, así que el residuo fuerte no existe."},
- {q:"¿Por qué la matriz de Galerkin para la base sin(iπx) es diagonal?",o:["porque las derivadas cos(iπx) son ortogonales en [0, 1]","porque los senos se anulan en los extremos","porque la matriz siempre es diagonal"],a:0,
+ {q:"¿Por qué la matriz de Galerkin para la base sen(iπx) es diagonal?",o:["porque las derivadas cos(iπx) son ortogonales en [0, 1]","porque los senos se anulan en los extremos","porque la matriz siempre es diagonal"],a:0,
   e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx es cero para i ≠ j. Los senos son las funciones propias de −d²/dx² en este intervalo."},
  {q:"¿Qué problema aparece con los polinomios xⁱ(1 − x) cuando aumenta su número?",o:["la matriz se vuelve muy mal condicionada","la matriz se vuelve diagonal","el residuo se vuelve infinito"],a:0,
   e:"Los polinomios de grado alto se parecen cada vez más entre sí; el número de condición llega a unos 10⁹ con 8 funciones y los errores de redondeo se vuelven importantes."},

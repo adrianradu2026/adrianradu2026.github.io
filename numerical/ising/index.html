@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Metropolis algorithm: the Ising model</title>
-<meta name="description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetization compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
+<meta name="description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetisation compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/ising/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/ising/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/ising/es.html">
@@ -10,10 +10,10 @@
 <link rel="canonical" href="https://adrianradu.com/numerical/ising/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Metropolis algorithm: the Ising model">
-<meta property="og:description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetization compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
+<meta property="og:description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetisation compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
 <meta property="og:url" content="https://adrianradu.com/numerical/ising/">
 <meta property="og:image" content="https://adrianradu.com/numerical/ising/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,32 +63,32 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Metropolis algorithm: the Ising model</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
-<p>Each arrow of a lattice of spins wants to be parallel to its neighbours, but thermal agitation flips it at random now and then. At high temperature <span class="hl hw">disorder dominates</span>; below a precise critical temperature <span class="hl hc">ever larger domains</span> appear, and the lattice magnetizes by itself. The Metropolis algorithm reaches equilibrium <span class="hl hb">only through local, random flips</span>.</p></header>
+<p>Each arrow of a lattice of spins wants to be parallel to its neighbours, but thermal agitation flips it at random now and then. At high temperature <span class="hl hw">disorder dominates</span>; below a precise critical temperature <span class="hl hc">ever larger domains</span> appear, and the lattice magnetises by itself. The Metropolis algorithm reaches equilibrium <span class="hl hb">only through local, random flips</span>.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="The Ising model — figure 1 of 3: the lattice of spins, coloured by orientation"></canvas></div>
 <div class="duo">
-<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The Ising model — figure 2 of 3: the magnetization and the energy per spin versus the number of Monte Carlo steps"></canvas></div>
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The Ising model — figure 2 of 3: the magnetisation and the energy per spin versus the number of Monte Carlo steps"></canvas></div>
 <div class="pc"><h3>The algorithm</h3><ol id="pc"></ol><div id="now"></div></div>
 </div>
-<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The Ising model — figure 3 of 3: the mean magnetization and the specific heat versus temperature, compared with the exact solution"></canvas></div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The Ising model — figure 3 of 3: the mean magnetisation and the specific heat versus temperature, compared with the exact solution"></canvas></div>
 <div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. Temperature and field can be changed during the simulation; the averages in the table then restart from zero. Changing the lattice size or the initial state restarts the simulation. The curves in the bottom figure are computed once, for a 32 × 32 lattice.</p>
 <h3>Scenario 1. A sudden quench</h3><ol><li>Initial settings: a 100 × 100 lattice started disordered, T = 2.0 (0.88·T<sub>c</sub>), zero field, the Metropolis algorithm.</li></ol>
-<p><b>What you see:</b> within a few steps orange and blue patches form, domains with parallel spins. Then the small domains disappear, the large ones grow and the boundaries straighten. The energy falls quickly, but the mean magnetization stays small: after 500 steps |m| is only about 0.14, although at equilibrium, according to Onsager’s solution, it should be 0.911. Domains of opposite sign eat each other up very slowly.</p>
+<p><b>What you see:</b> within a few steps orange and blue patches form, domains with parallel spins. Then the small domains disappear, the large ones grow and the boundaries straighten. The energy falls quickly, but the mean magnetisation stays small: after 500 steps |m| is only about 0.14, although at equilibrium, according to Onsager’s solution, it should be 0.911. Domains of opposite sign eat each other up very slowly.</p>
 <h3>Scenario 2. Same T, different history</h3><ol><li>Choose the ordered initial state, at the same temperature.</li></ol>
-<p><b>What you see:</b> on the orange background small blue islands appear and vanish. The mean magnetization is 0.915, very close to the exact value 0.911. The system is the same, but the path to equilibrium differs enormously: starting ordered, equilibrium is reached almost at once; starting disordered, thousands of steps are needed. Monte Carlo simulations must be checked with several initial states.</p>
+<p><b>What you see:</b> on the orange background small blue islands appear and vanish. The mean magnetisation is 0.915, very close to the exact value 0.911. The system is the same, but the path to equilibrium differs enormously: starting ordered, equilibrium is reached almost at once; starting disordered, thousands of steps are needed. Monte Carlo simulations must be checked with several initial states.</p>
 <h3>Scenario 3. Above the critical temperature</h3><ol><li>Set T = 3.5.</li></ol>
-<p><b>What you see:</b> the lattice looks like fine noise, with small groups that appear and vanish. The magnetization fluctuates around zero (⟨|m|⟩ ≈ 0.02), and the acceptance rate of flips is 55 %. Thermal agitation beats the interaction between neighbours.</p>
+<p><b>What you see:</b> the lattice looks like fine noise, with small groups that appear and vanish. The magnetisation fluctuates around zero (⟨|m|⟩ ≈ 0.02), and the acceptance rate of flips is 55 %. Thermal agitation beats the interaction between neighbours.</p>
 <h3>Scenario 4. At the critical temperature</h3><ol><li>Set T = 2.27, then switch to the Wolff algorithm.</li></ol>
 <p><b>What you see:</b> domains of all sizes appear, nested inside each other, and the picture looks the same at every scale. With Metropolis the configuration changes very slowly: this is critical slowing down. The Wolff algorithm flips whole clusters at once, on average about 3300 spins (a third of the lattice), and produces independent configurations much faster.</p>
 <h3>Scenario 5. Low temperature</h3><ol><li>Set T = 1.5, with the ordered initial state.</li></ol>
-<p><b>What you see:</b> almost nothing moves: only 1.3 % of the attempts are accepted. The mean magnetization, 0.987, coincides with the exact value 0.986. At low temperatures the Metropolis algorithm wastes time proposing moves that are almost always rejected.</p>
+<p><b>What you see:</b> almost nothing moves: only 1.3 % of the attempts are accepted. The mean magnetisation, 0.987, coincides with the exact value 0.986. At low temperatures the Metropolis algorithm wastes time proposing moves that are almost always rejected.</p>
 <h3>Scenario 6. External field and hysteresis</h3><ol><li>With T = 1.5 and the ordered state, set the field to h = −0.3, then h = −1.</li></ol>
-<p><b>What you see:</b> although the field now favours down spins, the lattice stays magnetized up for a long time: only after about 280 steps does a large enough blue nucleus appear, which then grows and takes over everything. With h = −1 the reversal takes about 12 steps. The up state was metastable; this is the origin of the hysteresis of real magnets. Above T<sub>c</sub> the field induces only a partial magnetization: at T = 3 and h = 0.3, m ≈ 0.66.</p>
+<p><b>What you see:</b> although the field now favours down spins, the lattice stays magnetised up for a long time: only after about 280 steps does a large enough blue nucleus appear, which then grows and takes over everything. With h = −1 the reversal takes about 12 steps. The up state was metastable; this is the origin of the hysteresis of real magnets. Above T<sub>c</sub> the field induces only a partial magnetisation: at T = 3 and h = 0.3, m ≈ 0.66.</p>
 <h3>Scenario 7. The phase transition</h3><ol><li>Look at the bottom figures, computed for a 32 × 32 lattice.</li></ol>
-<p><b>What you see:</b> below T<sub>c</sub> the simulated magnetization follows Onsager’s exact curve (0.909 against 0.911 at T = 2). At T<sub>c</sub> = 2.269 the exact curve drops vertically to zero, but the finite lattice has a rounded transition and a tail above T<sub>c</sub>. The specific heat has a sharp peak near T<sub>c</sub>; for an infinite lattice it would diverge logarithmically.</p>
+<p><b>What you see:</b> below T<sub>c</sub> the simulated magnetisation follows Onsager’s exact curve (0.909 against 0.911 at T = 2). At T<sub>c</sub> = 2.269 the exact curve drops vertically to zero, but the finite lattice has a rounded transition and a tail above T<sub>c</sub>. The specific heat has a sharp peak near T<sub>c</sub>; for an infinite lattice it would diverge logarithmically.</p>
 
 </div>
 </div>
@@ -133,10 +133,10 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <h2>Notes</h2>
 <details><summary>The Ising model</summary><p>Each node of the lattice has a spin sᵢ = ±1. The energy is E = −J Σ sᵢsⱼ − h Σ sᵢ, the first sum running over pairs of neighbours. The app uses J = 1 and k<sub>B</sub> = 1, so temperature is measured in units of J/k<sub>B</sub>, and the lattice has periodic boundaries. Wilhelm Lenz proposed the model in 1920, and Ernst Ising solved it in 1925 for a chain, where there is no phase transition.</p></details>
 <details><summary>The Metropolis algorithm</summary><p>To compute averages with the Boltzmann weight e^(−E/T), one does not generate independent configurations but a Markov chain in which each step proposes a small change. The acceptance rule min(1, e^(−ΔE/T)) ensures that, after enough steps, configurations appear exactly with the Boltzmann probability (detailed balance). The first configurations, still influenced by the initial state, are not used in averages.</p></details>
-<details><summary>Onsager’s exact solution</summary><p>In 1944 Lars Onsager solved the two-dimensional model exactly for h = 0. The critical temperature is T<sub>c</sub> = 2/ln(1 + √2) ≈ 2.269, and the spontaneous magnetization, computed by C. N. Yang in 1952, is m = [1 − sinh⁻⁴(2/T)]^(1/8) below T<sub>c</sub>. The exponent 1/8 shows how abruptly the magnetization vanishes near T<sub>c</sub>.</p></details>
+<details><summary>Onsager’s exact solution</summary><p>In 1944 Lars Onsager solved the two-dimensional model exactly for h = 0. The critical temperature is T<sub>c</sub> = 2/ln(1 + √2) ≈ 2.269, and the spontaneous magnetisation, computed by C. N. Yang in 1952, is m = [1 − sinh⁻⁴(2/T)]^(1/8) below T<sub>c</sub>. The exponent 1/8 shows how abruptly the magnetisation vanishes near T<sub>c</sub>.</p></details>
 <details><summary>The Wolff algorithm</summary><p>Near T<sub>c</sub> the domains are very large, and single flips change them only with great difficulty. The Wolff algorithm builds a cluster starting from one spin, adding parallel neighbours with probability 1 − e^(−2J/T), and flips it as a whole. The rule respects detailed balance, so the move is always accepted.</p></details>
-<p>Simplifications: a square lattice with periodic boundaries; the mean magnetization in the table uses the last 200 steps, without checking whether equilibrium has been reached; the curves in the bottom figures use 100 equilibration steps and 600 measurements with the Wolff algorithm.</p>
-<p>Sources: E. Ising, Z. Phys. 31, 253 (1925); L. Onsager, Phys. Rev. 65, 117 (1944); C. N. Yang, Phys. Rev. 85, 808 (1952); N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E. Teller, J. Chem. Phys. 21, 1087 (1953); U. Wolff, Phys. Rev. Lett. 62, 361 (1989); M. E. J. Newman, G. T. Barkema, <i>Monte Carlo Methods in Statistical Physics</i> (1999). Related apps in this series: <a href="../montecarlo/" style="color:var(--sky)">the Monte Carlo method</a>, <a href="../randomwalk/" style="color:var(--sky)">random walks</a>.</p>
+<p>Simplifications: a square lattice with periodic boundaries; the mean magnetisation in the table uses the last 200 steps, without checking whether equilibrium has been reached; the curves in the bottom figures use 100 equilibration steps and 600 measurements with the Wolff algorithm.</p>
+<p>Sources: E. Ising, Z. Phys. 31, 253 (1925); L. Onsager, Phys. Rev. 65, 117 (1944); C. N. Yang, Phys. Rev. 85, 808 (1952); N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E. Teller, J. Chem. Phys. 21, 1087 (1953); U. Wolff, Phys. Rev. Lett. 62, 361 (1989); M. E. J. Newman, G. T. Barkema, <i>Monte Carlo Methods in Statistical Physics</i> (1999). Related apps in this series: <a href="../montecarlo/index.html" style="color:var(--sky)">the Monte Carlo method</a>, <a href="../randomwalk/index.html" style="color:var(--sky)">random walks</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: an algorithm with five authors</h2>
 <p>Optional reading: Los Alamos, magnets and neural networks.</p>
@@ -144,7 +144,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>The algorithm was published in 1953 by Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller, for a liquid of hard discs, on the MANIAC computer at Los Alamos. Later accounts indicate that most of the practical work and programming was done by the Rosenbluths, although the algorithm bears Metropolis’s name.</p>
 </details>
 <details><summary>The same model, other systems</summary>
-<p>In other words, the Ising model also describes a lattice gas (site occupied or empty), an ordered binary alloy (an atom of one kind or the other) or a population of opinions. Near the critical point all these systems share the same critical exponents: this is universality, explained by Kenneth Wilson’s renormalization group, Nobel Prize 1982.</p>
+<p>With other names for the two states, the Ising model also describes a lattice gas (site occupied or empty), an ordered binary alloy (an atom of one kind or the other) or a population of opinions. Near the critical point all these systems share the same critical exponents: this is universality, explained by Kenneth Wilson’s renormalisation group, Nobel Prize 1982.</p>
 </details>
 <details><summary>Hopfield networks and Boltzmann machines</summary>
 <p>In 1982 John Hopfield showed that a network of binary neurons with symmetric interactions is an Ising-type model whose energy minima can store patterns. Geoffrey Hinton’s Boltzmann machines added temperature and Monte Carlo sampling. For these ideas Hopfield and Hinton received the Nobel Prize in Physics in 2024.</p>
@@ -159,8 +159,8 @@ const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com
  "PC":{"met":["pick a spin sᵢ at random","ΔE = 2sᵢ(J·Σ neighbours + h)","accept the flip if ΔE ≤ 0 or if u < e^(−ΔE/T)","one “Monte Carlo step” = L² attempts"],
   "wolff":["pick a seed spin","add parallel neighbours with probability p = 1 − e^(−2J/T)","flip the whole cluster (always accepted)","valid for h = 0"]},
  "now":(t,m,e)=>`T = <b>${t}</b><br>m = <b>${m}</b><br>e = <b>${e}</b>`,
- "f0":"Lattice of spins","sw":"Monte Carlo steps","f1":"Magnetization m and energy e per spin in time","mm":"m","ee":"e","f2a":"Mean magnetization |m| versus T (L = 32)","ons":"Onsager (L → ∞)","f2b":"Specific heat per spin versus T (L = 32)","calc":"computing …",
- "tb":["Temperature T / Tc","Mean magnetization ⟨|m|⟩ (last 200 steps)","Exact Onsager value (infinite lattice)","Mean energy per spin ⟨e⟩","Acceptance rate / mean cluster size","Monte Carlo steps done"],"pl":["Start","Stop"],"of":"of"};
+ "f0":"Lattice of spins","sw":"Monte Carlo steps","f1":"Magnetisation m and energy e per spin in time","mm":"m","ee":"e","f2a":"Mean magnetisation |m| versus T (L = 32)","ons":"Onsager (L → ∞)","f2b":"Specific heat per spin versus T (L = 32)","calc":"computing …",
+ "tb":["Temperature T / Tc","Mean magnetisation ⟨|m|⟩ (last 200 steps)","Exact Onsager value (infinite lattice)","Mean energy per spin ⟨e⟩","Acceptance rate / mean cluster size","Monte Carlo steps done"],"pl":["Start","Stop"],"of":"of"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI;
 const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
@@ -187,7 +187,15 @@ let SC=null;function scanStep(){if(!SC)SC={Ts:[...Array(22)].map((_,i)=>1+i*.1),
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let OC=null;function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sz=Math.min(W-28,H-44),x0=(W-sz)/2,y0=34;if(!OC||OC.width!==L){OC=document.createElement('canvas');OC.width=L;OC.height=L;}
   const oc=OC.getContext('2d'),img=oc.createImageData(L,L);for(let i=0;i<L*L;i++){const up=S[i]>0;img.data[4*i]=up?255:40;img.data[4*i+1]=up?159:150;img.data[4*i+2]=up?90:200;img.data[4*i+3]=255;}oc.putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(OC,x0,y0,sz,sz);
   cx.strokeStyle='rgba(201,167,255,.5)';cx.strokeRect(x0,y0,sz,sz);lab(cx,T.f0+`  ${L} × ${L}`,14,20,'left','#c9a7ff',F14);lab(cx,nsw+' '+T.sw,W-14,20,'right','#ffd166');}
@@ -211,8 +219,8 @@ let lastTab=0;function table(){const ar=P.alg==='wolff'&&P.h===0?(ccnt?dec(csum/
   const r=[[T.tb[0],dec(P.T/TC,3)],[T.tb[1],dec(avgAbsM(),3)],[T.tb[2],P.h===0?dec(onsager(P.T),3):'—'],[T.tb[3],dec(avgE(),3)],[T.tb[4],ar],[T.tb[5],String(nsw)]];
   $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`L ${L}, T ${P.T}, h ${P.h}, alg ${P.alg}, sweeps ${nsw}`)}`;}
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>250){table();lastTab=now;}}
-function ui(){$('Lv').textContent=P.L;$('Tv').textContent=dec(P.T,2)+'  (T/Tc = '+dec(P.T/TC,2)+')';$('hv').textContent=dec(P.h,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('spv').textContent=P.sp;$('hw').style.opacity=P.alg==='wolff'?.4:1;$('h').disabled=P.alg==='wolff';}
-function frame(){if(P.play)advance(P.sp);if(SC&&SC.i<SC.Ts.length)scanStep();draw();requestAnimationFrame(frame);}
+let dirty=true;function ui(){dirty=true;lastTab=0;$('Lv').textContent=P.L;$('Tv').textContent=dec(P.T,2)+'  (T/Tc = '+dec(P.T/TC,2)+')';$('hv').textContent=dec(P.h,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('spv').textContent=P.sp;$('hw').style.opacity=P.alg==='wolff'?.4:1;$('h').disabled=P.alg==='wolff';}
+function frame(){const sc=SC&&SC.i<SC.Ts.length;if(P.play)advance(P.sp);if(sc)scanStep();if(P.play||sc||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
 const resetStats=()=>{HM=[];HE=[];acc=0;tries=0;csum=0;ccnt=0;record();};
 $('L').onchange=()=>{P.L=+$('L').value;reset();ui();};$('L').oninput=()=>{$('Lv').textContent=$('L').value;};
 $('T').oninput=()=>{P.T=+$('T').value;resetStats();ui();};$('h').oninput=()=>{P.h=+$('h').value;resetStats();ui();};
@@ -225,7 +233,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -82,10 +82,10 @@ details p{margin:6px 0 2px}
 <h3>Escenario 3. El ensamblaje paso a paso</h3><ol><li>Ajustes iniciales. Pulsa <b>Ensamblar paso a paso</b> y sigue el triángulo amarillo y las 9 casillas que toca en la matriz.</li><li>Tras el ensamblaje, elige los colores de la matriz «según signo y valor».</li></ol>
 <p><b>Qué observas:</b> cada triángulo añade 9 números a la matriz, en las filas y columnas de sus tres nodos. Un nodo interior recibe en la diagonal aportaciones de 6 triángulos, que suman 4; sus vecinos horizontales y verticales reciben −1, y los diagonales 0. Es exactamente el esquema de 5 puntos de las diferencias finitas para el laplaciano: en una malla regular, los dos métodos dan la misma matriz. La suma de cada fila es 0, porque una función constante tiene gradiente nulo.</p>
 <h3>Escenario 4. Una matriz casi vacía</h3><ol><li>Ajustes iniciales (N = 4), después N = 8 y N = 16. Lee la fila «Entradas no nulas de K».</li></ol>
-<p><b>Qué observas:</b> con N = 4, la matriz tiene 105 entradas no nulas de 625 (16,8 %); con N = 16, 1377 de 83 521 (1,6 %). Con las diagonales todas iguales, cada fila tiene como mucho 7 entradas no nulas, por grande que sea la malla. Los programas de elementos finitos guardan solo estas entradas y usan métodos para matrices dispersas: de lo contrario, una malla con un millón de nodos necesitaría una matriz de 10¹² números.</p>
-<h3>Escenario 5. La convergencia</h3><ol><li>Fuente sin πx · sin πy, figura superior en «error». Mira la gráfica de convergencia para los tres tipos de diagonales.</li></ol>
+<p><b>Qué observas:</b> con N = 4, la matriz tiene 105 entradas no nulas de 625 (16,8 %); con N = 16, 1377 de 83 521 (1,6 %). En esta malla regular, cada fila tiene como mucho 5 entradas no nulas (un nodo tiene 6 vecinos, pero las entradas de los dos vecinos en diagonal son nulas) y como mucho 7 cuando la malla se deforma, por grande que sea la malla. Los programas de elementos finitos guardan solo estas entradas y usan métodos para matrices dispersas: de lo contrario, una malla con un millón de nodos necesitaría una matriz de 10¹² números.</p>
+<h3>Escenario 5. La convergencia</h3><ol><li>Fuente sen πx · sen πy, figura superior en «error». Mira la gráfica de convergencia para los tres tipos de diagonales.</li></ol>
 <p><b>Qué observas:</b> cada vez que el tamaño de la malla se divide por dos, el error L² baja unas 4 veces (0,160 → 0,042 → 0,011 → 0,0027 con las diagonales todas iguales) y el error en energía unas 2 veces: h² y h, como en 1D. La malla en cruz tiene el doble de triángulos y un error unas 3,5 veces menor con el mismo N. El error no es igual de grande en todas partes: la superficie del error tiene un dibujo regular, ligado a la orientación de las diagonales.</p>
-<h3>Escenario 6. Ángulos obtusos</h3><ol><li>N = 8, fuente sin πx · sin πy. Pulsa <b>Deformar la malla</b> y lee la fila «Entradas positivas fuera de la diagonal».</li><li>Elige la vista «la malla» y arrastra algunos nodos hasta que algunos triángulos queden muy aplastados.</li></ol>
+<h3>Escenario 6. Ángulos obtusos</h3><ol><li>N = 8, fuente sen πx · sen πy. Pulsa <b>Deformar la malla</b> y lee la fila «Entradas positivas fuera de la diagonal».</li><li>Elige la vista «la malla» y arrastra algunos nodos hasta que algunos triángulos queden muy aplastados.</li></ol>
 <p><b>Qué observas:</b> en la malla regular no hay entradas positivas fuera de la diagonal. Tras la deformación aparecen 64, coloreadas de rojo en la matriz: aparecen cuando la suma de los dos ángulos opuestos a una arista supera 180°, es decir, exactamente cuando la malla deja de ser de Delaunay. El error L² crece solo un poco (de 0,042 a 0,049), pero una matriz con entradas positivas puede dar soluciones con oscilaciones sin sentido físico en otros problemas.</p>
 <h3>Escenario 7. La esquina entrante</h3><ol><li>Dominio en forma de L, fuente constante, N = 8. Figura superior en «solución u».</li><li>Aumenta N hasta 16.</li></ol>
 <p><b>Qué observas:</b> la solución es una «joroba» aplastada hacia la esquina entrante, donde su gradiente se hace infinito. En el dominio en L no se conoce una solución exacta sencilla, así que el error no se puede calcular. En esas esquinas, las mallas uniformes convergen más despacio que h², y los programas reales las refinan localmente.</p>
@@ -98,7 +98,7 @@ details p{margin:6px 0 2px}
 <button id="all"></button>
 <h2>El problema</h2>
 <div class="row"><div><label for="dm">Dominio</label><select id="dm"><option value="sq" selected>cuadrado</option><option value="L">forma de L</option></select></div>
-<div><label for="pb">Fuente f</label><select id="pb"><option value="sin" selected>sin πx · sin πy</option><option value="poly">polinómica</option><option value="one">constante, f = 1</option><option value="gauss">localizada (gaussiana)</option></select></div></div>
+<div><label for="pb">Fuente f</label><select id="pb"><option value="sin" selected>sen πx · sen πy</option><option value="poly">polinómica</option><option value="one">constante, f = 1</option><option value="gauss">localizada (gaussiana)</option></select></div></div>
 <h2>La malla</h2>
 <div><label for="N">Elementos por lado N: <b id="Nv"></b></label><input id="N" type="range" min="2" max="16" step="1" value="4"></div>
 <div><label for="dg">Diagonales</label><select id="dg"><option value="r" selected>todas iguales</option><option value="a">alternas</option><option value="x">en cruz (4 triángulos)</option></select></div>
@@ -167,7 +167,7 @@ const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"c
  "sol":(nf)=>`Se resuelve el sistema con ${nf} incógnitas (Cholesky en banda). La solución es una superficie formada por placas triangulares planas.`,
  "V":{"mesh":"la malla","shape":"función de forma φ","sol":"solución u","err":"error u − u_exacta"},
  "mx":"Matriz de rigidez K (todos los nodos)","pos":"positivo","neg":"negativo","zero":"cero","pof":"positivo fuera de la diagonal",
- "loc":"Elemento actual: gradientes de las funciones de forma","cv":"Convergencia del error","Lh":"error L²","Eh":"error en energía","noex":"Para este problema no se conoce una solución exacta.",
+ "loc":"Elemento actual: gradientes de las funciones φ","cv":"Convergencia del error","Lh":"error L²","Eh":"error en energía","noex":"Para este problema no se conoce una solución exacta.",
  "N":"elementos por lado N","sel":i=>`nodo elegido: ${i}`,"drag":"Los nodos interiores se pueden arrastrar con el ratón en la vista «la malla».",
  "tb":["Nodos (total; incógnitas)","Triángulos","Entradas no nulas de K (del total)","Suma de una fila de K","Entradas positivas fuera de la diagonal","Valor máximo de u_h","Error máximo en los nodos","Error L² (relativo)"],"of":"de"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI,PI=Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff'];
@@ -229,7 +229,15 @@ function compute(){M=mesh(P.N,P.diag,P.dom,P.pert);U=solve(M);if(P.sel<0||P.sel>
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const STOPS=[[0,[60,40,170]],[0.25,[95,140,245]],[0.5,[95,245,240]],[0.75,[255,209,102]],[1,[255,80,140]]];
 function cmap(t,a=1){t=Math.max(0,Math.min(1,t));let i=0;while(i<STOPS.length-2&&t>STOPS[i+1][0])i++;const[p,cp]=STOPS[i],[q,cq]=STOPS[i+1],u=(t-p)/(q-p);return `rgba(${cp.map((v,k)=>Math.round(v+(cq[k]-v)*u)).join(',')},${a})`;}
 let G0=null;const shade=(c,f)=>{const m=c.match(/[\d.]+/g).map(Number);return `rgba(${Math.round(m[0]*f)},${Math.round(m[1]*f)},${Math.round(m[2]*f)},.95)`;};
@@ -268,7 +276,8 @@ function draw1(){const{x:cx,W,H}=CV[1],n=M.pts.length,{K,own}=R;cx.clearRect(0,0
   if(bcd){cx.fillStyle='rgba(28,14,56,.72)';M.bnd.forEach((b,i)=>{if(!b)return;cx.fillRect(ox,oy+i*cs,S,cs);cx.fillRect(ox+i*cs,oy,cs,S);});}
   const cur=st>0&&st<=NT()?M.tri[st-1]:null;if(cur){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;for(const a of cur)for(const b of cur)cx.strokeRect(ox+b*cs,oy+a*cs,cs,cs);}
   if(n<=25&&cs>18){cx.textAlign='center';cx.font='10px sans-serif';cx.fillStyle='#fff';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(Math.abs(K[i][j])>1e-12)cx.fillText(dec(K[i][j],2),ox+(j+.5)*cs,oy+(i+.5)*cs+3);}
-  const ly=oy+S+18;if(P.color==='el')lab(cx,T.pof,W/2,ly,'center','#ff3b5c');else{lab(cx,'■ '+T.pos,W/2-110,ly,'left','#ff6fb5');lab(cx,'■ '+T.neg,W/2-20,ly,'left','#5ff5f0');lab(cx,'■ '+T.pof,W/2+60,ly,'left','#ff3b5c');}}
+  const ly=oy+S+18;if(P.color==='el')lab(cx,T.pof,W/2,ly,'center','#ff3b5c');else{cx.font=F12;const it=[['■ '+T.pos,'#ff6fb5'],['■ '+T.neg,'#5ff5f0'],['■ '+T.pof,'#ff3b5c']],ws=it.map(v=>cx.measureText(v[0]).width),tw=ws[0]+ws[1]+ws[2]+28;
+    if(tw<=W-8){let x=(W-tw)/2;it.forEach((v,i)=>{lab(cx,v[0],x,ly,'left',v[1]);x+=ws[i]+14;});}else{const x=(W-ws[0]-ws[1]-14)/2;lab(cx,it[0][0],x,ly,'left',it[0][1]);lab(cx,it[1][0],x+ws[0]+14,ly,'left',it[1][1]);lab(cx,it[2][0],W/2,ly+15,'center',it[2][1]);}}}
 function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
   // left: the current (or a chosen) element with the gradients of its three shape functions
   let e=st>0&&st<=NT()?st-1:M.tri.findIndex(t=>t.includes(P.sel));if(e<0)e=0;const t=M.tri[e],{A,g,K}=elem(M.pts,t),q=t.map(k=>M.pts[k]);

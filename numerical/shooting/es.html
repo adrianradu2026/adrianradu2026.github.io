@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El método de disparo: estados propios de la ecuación de Schrödinger</title>
+<title>El método de disparo: problemas de contorno</title>
 <meta name="description" content="Aplicación interactiva: el método de disparo para problemas de contorno. La función de onda integrada con el método de Numerov desde el extremo izquierdo, el objetivo F(E) en el extremo derecho, la bisección y la secante para los niveles de energía del pozo infinito, el oscilador armónico, el pozo finito, el pozo doble y el potencial lineal.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/shooting/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/shooting/ro.html">
@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/shooting/">
 <link rel="canonical" href="https://adrianradu.com/numerical/shooting/es.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="El método de disparo: estados propios de la ecuación de Schrödinger">
+<meta property="og:title" content="El método de disparo: problemas de contorno">
 <meta property="og:description" content="Aplicación interactiva: el método de disparo para problemas de contorno. La función de onda integrada con el método de Numerov desde el extremo izquierdo, el objetivo F(E) en el extremo derecho, la bisección y la secante para los niveles de energía del pozo infinito, el oscilador armónico, el pozo finito, el pozo doble y el potencial lineal.">
 <meta property="og:url" content="https://adrianradu.com/numerical/shooting/es.html">
 <meta property="og:image" content="https://adrianradu.com/numerical/shooting/og-es.jpg">
@@ -60,7 +60,7 @@ details p{margin:6px 0 2px}
 .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
 <style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
-<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El método de disparo: estados propios de la ecuación de Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El método de disparo: problemas de contorno</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
 <div id="termsText" hidden>
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
 <p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
@@ -84,7 +84,7 @@ details p{margin:6px 0 2px}
 <h3>Escenario 4. La precisión de la integración</h3><ol><li>Para el oscilador, busca el nivel n = 0 con N = 100, 200 y 400 pasos y lee el error relativo.</li></ol>
 <p><b>Qué observas:</b> el error es 1,6·10⁻⁶, 1,0·10⁻⁷ y 6,3·10⁻⁹: al duplicar N baja 16 veces, porque el método de Numerov tiene orden 4. Para el pozo finito, donde el potencial tiene saltos, el error solo baja 4 veces al duplicar N; la aplicación pone en el punto del salto la media de los dos valores; si no, el error sería aún mayor.</p>
 <h3>Escenario 5. El pozo finito</h3><ol><li>Elige el pozo finito de profundidad 20 y busca los niveles.</li></ol>
-<p><b>Qué observas:</b> solo hay tres estados ligados, con energías 1,639, 6,442 y 13,892, las mismas que las soluciones de las ecuaciones trascendentes q·tg(qa) = κ y −q·cotg(qa) = κ. Las funciones penetran un poco en las paredes, tanto más cuanto más cerca está la energía del borde del pozo. Por encima de V₀, el objetivo ya no tiene ceros aislados: el espectro se vuelve continuo.</p>
+<p><b>Qué observas:</b> solo hay tres estados ligados, con energías 1,639, 6,442 y 13,892, las mismas que las soluciones de las ecuaciones trascendentes q·tan(qa) = κ y −q·cot(qa) = κ. Las funciones penetran un poco en las paredes, tanto más cuanto más cerca está la energía del borde del pozo. Por encima de V₀, el objetivo ya no tiene ceros aislados: el espectro se vuelve continuo.</p>
 <h3>Escenario 6. El pozo doble</h3><ol><li>Elige el pozo doble y busca los dos primeros niveles.</li></ol>
 <p><b>Qué observas:</b> los dos primeros niveles, 4,579 y 5,504, están próximos y ambos por debajo de la barrera de altura 8. El estado fundamental es simétrico, y el siguiente, antisimétrico. Una partícula que parte de un solo pozo es una combinación de ambos y pasa por efecto túnel de un lado a otro con periodo 2πħ/(E₁ − E₀), inversamente proporcional al desdoblamiento.</p>
 <h3>Escenario 7. El potencial lineal</h3><ol><li>Elige el potencial lineal con pared y compara los niveles con los valores exactos.</li></ol>
@@ -190,7 +190,15 @@ function findLevel(){const H=hist();if(!H)return;P.E=H.E;P.hist=H;syncE();draw()
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0],p=pot();cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?54:36,B=H-28,eT=p.E[1]*1.08,X=x=>L+(R-L)*(x-p.a)/(p.b-p.a),Y=e=>B-(B-Tp)*e/eT;G0={L,R,Tp,B,Y,eT};
   cx.save();cx.beginPath();cx.rect(L,Tp-20,R-L,B-Tp+20);cx.clip();

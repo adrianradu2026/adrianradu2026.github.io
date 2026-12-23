@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The shooting method: eigenstates of the Schrödinger equation</title>
-<meta name="description" content="Interactive app: the shooting method for boundary value problems. The wavefunction integrated with the Numerov method from the left end, the target F(E) at the right end, bisection and the secant method for the energy levels of the infinite well, the harmonic oscillator, the finite well, the double well and the linear potential.">
+<title>The shooting method: boundary value problems</title>
+<meta name="description" content="Interactive app: the shooting method for boundary value problems. The wave function integrated with the Numerov method from the left end, the target F(E) at the right end, bisection and the secant method for the energy levels of the infinite well, the harmonic oscillator, the finite well, the double well and the linear potential.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/shooting/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/shooting/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/shooting/es.html">
 <link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/shooting/">
 <link rel="canonical" href="https://adrianradu.com/numerical/shooting/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The shooting method: eigenstates of the Schrödinger equation">
-<meta property="og:description" content="Interactive app: the shooting method for boundary value problems. The wavefunction integrated with the Numerov method from the left end, the target F(E) at the right end, bisection and the secant method for the energy levels of the infinite well, the harmonic oscillator, the finite well, the double well and the linear potential.">
+<meta property="og:title" content="The shooting method: boundary value problems">
+<meta property="og:description" content="Interactive app: the shooting method for boundary value problems. The wave function integrated with the Numerov method from the left end, the target F(E) at the right end, bisection and the secant method for the energy levels of the infinite well, the harmonic oscillator, the finite well, the double well and the linear potential.">
 <meta property="og:url" content="https://adrianradu.com/numerical/shooting/">
 <meta property="og:image" content="https://adrianradu.com/numerical/shooting/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -60,15 +60,15 @@ details p{margin:6px 0 2px}
 .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
 <style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
-<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The shooting method: eigenstates of the Schrödinger equation</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The shooting method: boundary value problems</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>A boundary value problem imposes conditions at <span class="hl hw">both ends</span>, but a step-by-step integration starts from only one. The shooting method turns the problem into target practice: you start from the left with a trial energy and see where the solution lands on the right. Only for certain energies <span class="hl hc">is the target hit</span>: these are <span class="hl hb">the energy levels</span>.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="The shooting method — figure 1 of 3: the potential, the trial energy line and the wavefunction integrated from the left"></canvas></div>
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="The shooting method — figure 1 of 3: the potential, the trial energy line and the wave function integrated from the left"></canvas></div>
 <div class="duo">
 <div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The shooting method — figure 2 of 3: the value of the function at the right end versus energy, with the zeros marked"></canvas></div>
 <div class="pc"><h3>The algorithm</h3><ol id="pc"></ol><div id="now"></div></div>
@@ -76,7 +76,7 @@ details p{margin:6px 0 2px}
 <div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The shooting method — figure 3 of 3: the convergence of bisection and of the secant method, and the ladder of levels found compared with the exact values"></canvas></div>
 <div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The energy is changed with the slider or by dragging with the mouse or a finger on the top figure. Units are chosen so that ħ²/2m = 1, so the equation is −ψ″ + V(x)ψ = Eψ.</p>
 <h3>Scenario 1. Missing the target</h3><ol><li>Initial settings: the harmonic oscillator V = x², trial energy E ≈ 1.6. Slowly move the energy between 0.5 and 2.</li></ol>
-<p><b>What you see:</b> the function starts on the left as a growing exponential, bends in the classically allowed region, where V &lt; E, and then, on the right, runs off to +∞ or to −∞. The direction switches exactly at E = 1: there the target F(E) crosses zero, and ψ falls smoothly toward zero on both sides. For any other energy, the solution from the left cannot satisfy the condition on the right; that is why the allowed energies are discrete.</p>
+<p><b>What you see:</b> the function starts on the left as a growing exponential, bends in the classically allowed region, where V &lt; E, and then, on the right, runs off to +∞ or to −∞. The direction switches exactly at E = 1: there the target F(E) crosses zero, and ψ falls smoothly towards zero on both sides. For any other energy, the solution from the left cannot satisfy the condition on the right; that is why the allowed energies are discrete.</p>
 <h3>Scenario 2. Bisection and secant</h3><ol><li>Press “Find the nearest level” and look at the bottom left figure.</li></ol>
 <p><b>What you see:</b> starting from an interval in which F(E) changes sign, bisection halves the interval at every step: the error falls like 2⁻ⁿ, a straight line on a logarithmic scale, and needs about 36 iterations for 13 digits. The secant method, which keeps a sign-changing interval, reaches the same accuracy in 6 iterations. Each iteration costs a complete integration of the equation.</p>
 <h3>Scenario 3. The number of nodes</h3><ol><li>Find in turn the levels n = 0, 1, 2, 3 and count the zero crossings of the function.</li></ol>
@@ -130,15 +130,15 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <h2>Notes</h2>
 <details><summary>The boundary value problem</summary><p>The equation −ψ″ + V(x)ψ = Eψ on the interval [a, b], with ψ(a) = ψ(b) = 0, has nonzero solutions only for certain values of E. For potentials that grow at infinity, the interval is chosen large enough for the functions to be practically zero at the ends. With ψ(a) = 0 and an arbitrary slope, the solution is determined up to a factor, and its value at b depends only on E: F(E) = ψ(b).</p></details>
 <details><summary>The Numerov method</summary><p>For equations of the form ψ″ = f(x)ψ, the Numerov formula uses three points and has a local error O(h⁶), hence a global error O(h⁴), with a single evaluation of f per step. It was proposed by Boris Numerov for celestial mechanics computations and is a standard choice for the radial Schrödinger equation.</p></details>
-<details><summary>The normalized target</summary><p>For an energy that is not a level, ψ grows exponentially to the right, and ψ(b) can reach huge values. The app divides ψ(b) by the norm of the function, so that F(E) stays of order one while keeping its sign and its zeros. For the same reason, the secant method uses the Illinois variant, which always keeps a sign-changing interval.</p></details>
-<details><summary>Shooting from both ends</summary><p>In classically forbidden regions, integrating outward amplifies any error. That is why, in practice, one integrates from both ends toward an interior point and compares the logarithmic derivatives ψ′/ψ. For the potentials in the app, shooting from a single end is accurate enough.</p></details>
+<details><summary>The normalised target</summary><p>For an energy that is not a level, ψ grows exponentially to the right, and ψ(b) can reach huge values. The app divides ψ(b) by the norm of the function, so that F(E) stays of order one while keeping its sign and its zeros. For the same reason, the secant method uses the Illinois variant, which always keeps a sign-changing interval.</p></details>
+<details><summary>Shooting from both ends</summary><p>In classically forbidden regions, integrating outward amplifies any error. That is why, in practice, one integrates from both ends towards an interior point and compares the logarithmic derivatives ψ′/ψ. For the potentials in the app, shooting from a single end is accurate enough.</p></details>
 <p>Simplifications: units are chosen so that ħ²/2m = 1; the ends of the interval stand in for infinity for the oscillator, the finite well and the double well; levels are found by scanning F(E) at 600 energies, followed by bisection.</p>
-<p>Sources: B. V. Numerov, Astron. Nachr. 230, 359 (1927); D. R. Hartree, <i>The Calculation of Atomic Structures</i> (1957); J. Stoer, R. Bulirsch, <i>Introduction to Numerical Analysis</i>, ch. 7; S. E. Koonin, D. C. Meredith, <i>Computational Physics</i> (1990); D. J. Griffiths, <i>Introduction to Quantum Mechanics</i>, ch. 2; V. V. Nesvizhevsky et al., Nature 415, 297 (2002). Related apps in this series: <a href="../fem-eigen/" style="color:var(--sky)">eigenvalue problems with finite elements</a>, <a href="../roots/" style="color:var(--sky)">nonlinear equations</a>.</p>
+<p>Sources: B. V. Numerov, Astron. Nachr. 230, 359 (1927); D. R. Hartree, <i>The Calculation of Atomic Structures</i> (1957); J. Stoer, R. Bulirsch, <i>Introduction to Numerical Analysis</i>, ch. 7; S. E. Koonin, D. C. Meredith, <i>Computational Physics</i> (1990); D. J. Griffiths, <i>Introduction to Quantum Mechanics</i>, ch. 2; V. V. Nesvizhevsky et al., Nature 415, 297 (2002). Related apps in this series: <a href="../fem-eigen/index.html" style="color:var(--sky)">eigenvalue problems with finite elements</a>, <a href="../roots/index.html" style="color:var(--sky)">nonlinear equations</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: shooting in physics</h2>
 <p>Optional reading: atoms, neutrons and trajectories.</p>
 <details><summary>The structure of atoms</summary>
-<p>In the 1920s and 1930s, Douglas Hartree computed the wavefunctions of many-electron atoms by integrating the radial equation for trial energies, by hand and later with a mechanical differential analyser, until the solution matched at both ends. The self-consistent method that bears his name contained such shots at every iteration.</p>
+<p>In the 1920s and 1930s, Douglas Hartree computed the wave functions of many-electron atoms by integrating the radial equation for trial energies, by hand and later with a mechanical differential analyser, until the solution matched at both ends. The self-consistent method that bears his name contained such shots at every iteration.</p>
 </details>
 <details><summary>Neutrons bouncing on a mirror</summary>
 <p>In 2002, at the Institut Laue–Langevin in Grenoble, the quantum levels of very slow neutrons falling and bouncing on a horizontal mirror were observed. The potential is the linear one in the app, and the characteristic heights of the states, of the order of ten micrometres, correspond to the zeros of the Airy function.</p>
@@ -190,7 +190,15 @@ function findLevel(){const H=hist();if(!H)return;P.E=H.E;P.hist=H;syncE();draw()
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 let G0=null;
 function draw0(){const{x:cx,W,H}=CV[0],p=pot();cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?54:36,B=H-28,eT=p.E[1]*1.08,X=x=>L+(R-L)*(x-p.a)/(p.b-p.a),Y=e=>B-(B-Tp)*e/eT;G0={L,R,Tp,B,Y,eT};
   cx.save();cx.beginPath();cx.rect(L,Tp-20,R-L,B-Tp+20);cx.clip();
@@ -237,7 +245,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

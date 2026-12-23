@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Valori proprii: coarda vibrantă și ecuația Schrödinger</title>
-<meta name="description" content="Aplicație interactivă: modurile proprii ale unei coarde și nivelele de energie din ecuația Schrödinger 1D, calculate cu elementul finit. Matricea de rigiditate și matricea de masă, masă consistentă sau concentrată, elemente liniare și pătratice, spectrul rețelei și convergența valorilor proprii.">
+<title>Probleme de valori proprii: coarda vibrantă și ecuația Schrödinger</title>
+<meta name="description" content="Aplicație interactivă: modurile proprii ale unei coarde și nivelurile de energie din ecuația Schrödinger 1D, calculate cu elementul finit. Matricea de rigiditate și matricea de masă, masă consistentă sau concentrată, elemente liniare și pătratice, spectrul rețelei și convergența valorilor proprii.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/fem-eigen/">
 <link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/fem-eigen/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/fem-eigen/es.html">
 <link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/fem-eigen/">
 <link rel="canonical" href="https://adrianradu.com/numerical/fem-eigen/ro.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Valori proprii: coarda vibrantă și ecuația Schrödinger">
-<meta property="og:description" content="Aplicație interactivă: modurile proprii ale unei coarde și nivelele de energie din ecuația Schrödinger 1D, calculate cu elementul finit. Matricea de rigiditate și matricea de masă, masă consistentă sau concentrată, elemente liniare și pătratice, spectrul rețelei și convergența valorilor proprii.">
+<meta property="og:title" content="Probleme de valori proprii: coarda vibrantă și ecuația Schrödinger">
+<meta property="og:description" content="Aplicație interactivă: modurile proprii ale unei coarde și nivelurile de energie din ecuația Schrödinger 1D, calculate cu elementul finit. Matricea de rigiditate și matricea de masă, masă consistentă sau concentrată, elemente liniare și pătratice, spectrul rețelei și convergența valorilor proprii.">
 <meta property="og:url" content="https://adrianradu.com/numerical/fem-eigen/ro.html">
 <meta property="og:image" content="https://adrianradu.com/numerical/fem-eigen/og-ro.jpg">
 <meta property="og:locale" content="ro_RO">
@@ -60,21 +60,21 @@ details p{margin:6px 0 2px}
 .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
 </head><body>
-<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Valori proprii: coarda vibrantă și ecuația Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Probleme de valori proprii: coarda vibrantă și ecuația Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
 </div>
-<p>Frecvențele unei coarde și nivelele de energie ale unei particule într-o groapă de potențial sunt <span class="hl hw">valori proprii</span>: numere λ pentru care ecuația are soluții nenule. Elementul finit le transformă într-o problemă cu două matrice, <span class="hl hc">K u = λ M u</span>: rigiditatea și <span class="hl hb">masa</span>. Aici poți vedea ce moduri reproduce bine o rețea dată, care nu, și cum schimbă rezultatul felul în care este „distribuită” masa pe noduri.</p></header>
+<p>Frecvențele unei coarde și nivelurile de energie ale unei particule într-o groapă de potențial sunt <span class="hl hw">valori proprii</span>: numere λ pentru care ecuația are soluții nenule. Elementul finit le transformă într-o problemă cu două matrice, <span class="hl hc">K u = λ M u</span>: rigiditatea și <span class="hl hb">masa</span>. Aici poți vedea ce moduri reproduce bine o rețea dată, care nu, și cum schimbă rezultatul felul în care este „distribuită” masa pe noduri.</p></header>
 <main>
 <div class="figs">
-<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Valori proprii — figura 1 din 3: modul ales, exact și calculat cu element finit, pe fondul potențialului sau al densității, rețeaua cu nodurile care pot fi trase cu mouse-ul și, în dreapta, scara nivelelor exacte și calculate"></canvas></div>
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Valori proprii — figura 1 din 3: modul ales, exact și calculat cu element finit, pe fondul potențialului sau al densității, rețeaua cu nodurile care pot fi trase cu mouse-ul și, în dreapta, scara nivelurilor exacte și calculate"></canvas></div>
 <div class="duo">
 <div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Valori proprii — figura 2 din 3: raportul dintre valoarea calculată și cea exactă pentru toate modurile rețelei, cu masă consistentă și cu masă concentrată"></canvas></div>
 <div class="pc"><h3>Modurile (click pentru a alege)</h3><table id="ml"></table></div>
 </div>
 <div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Valori proprii — figura 3 din 3: matricele de rigiditate și de masă colorate după valoare, și eroarea relativă a primelor trei valori proprii în funcție de numărul de elemente"></canvas></div>
-<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Un mod se alege cu un click pe scara nivelelor din dreapta figurii de sus sau pe un rând al tabelului modurilor. Nodurile interioare ale rețelei (cercurile albe de sub figură) se pot trage cu mouse-ul sau cu degetul.</p>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Un mod se alege cu un click pe scara nivelurilor din dreapta figurii de sus sau pe un rând al tabelului modurilor. Nodurile interioare ale rețelei (cercurile albe de sub figură) se pot trage cu mouse-ul sau cu degetul.</p>
 <h3>Scenariul 1. Moduri bune și moduri slabe</h3><ol><li>Setările inițiale: coardă uniformă, 8 elemente liniare, masă consistentă. Alege pe rând modurile 1, 2, 4 și 7.</li><li>Mărește numărul de elemente la 40 și citește rândul „Moduri cu eroare sub 1 %”.</li></ol>
 <p><b>Ce observi:</b> modul 1 are o eroare de 1,3 %, modul 4 de 22 %, ultimele moduri de peste 40 %. Linia frântă poate urmări o sinusoidă doar dacă are destule noduri pe fiecare semiundă. Pentru o eroare sub 1 %, elementele liniare au nevoie de aproximativ 9 elemente pe semiundă. Chiar și cu 40 de elemente, doar 4 din cele 39 de moduri ale rețelei sunt sub 1 %. O rețea are tot atâtea moduri câte necunoscute, dar numai primele dintre ele reprezintă fizica.</p>
 <h3>Scenariul 2. Masa consistentă și masa concentrată</h3><ol><li>Coarda uniformă, 8 elemente liniare. Notează valorile primului mod, apoi comută pe „masă concentrată”.</li><li>Privește graficul spectrului rețelei.</li></ol>
@@ -83,12 +83,12 @@ details p{margin:6px 0 2px}
 <p><b>Ce observi:</b> cu 15 necunoscute, eroarea primului mod scade la 3,3·10⁻⁵, iar 4 moduri sunt sub 1 %. Eroarea scade ca h⁴, față de h² la elementele liniare: valorile proprii converg de două ori mai repede decât soluția însăși. Spectrul rețelei are acum două ramuri, una pentru fiecare tip de nod: capăt de element și mijloc de element. Modurile cele mai înalte pot avea erori de peste 60 %.</p>
 <h3>Scenariul 4. O coardă neuniformă</h3><ol><li>„Coardă cu o porțiune grea”: între x = 0,4 și x = 0,6, densitatea este de 9 ori mai mare. Pornește animația și alege modurile 1, 2 și 3.</li><li>Mărește numărul de elemente de la 8 la 20.</li></ol>
 <p><b>Ce observi:</b> primul mod are ω² = 2,27, de patru ori mai puțin decât la coarda uniformă, iar porțiunea grea se mișcă aproape ca un corp rigid. În modul al doilea, porțiunea grea stă aproape pe loc: nodul de vibrație cade pe ea. Cu 8 elemente, modul al doilea are o eroare de 20 %, cu 20 de elemente 2,8 %. Toate erorile rămân pozitive, cu masa consistentă, pentru că integralele sunt calculate exact pe fiecare bucată a elementelor.</p>
-<h3>Scenariul 5. Groapa de potențial finită</h3><ol><li>„Groapă de potențial finită”: lărgime 0,4, adâncime 400, în mijlocul cutiei. Privește scara nivelelor și zona colorată a potențialului.</li><li>Alege nivelele 1–4, cu 32 de elemente liniare.</li></ol>
-<p><b>Ce observi:</b> trei nivele (39,2; 153,1; 323,7) sunt sub marginea gropii și au funcțiile de undă concentrate în ea, cu cozi exponențiale în afară. Al patrulea nivel (465) este deasupra gropii: funcția lui umple toată cutia. Ecuația Schrödinger, scrisă ca −ψ″ + Vψ = Eψ, are aceeași structură ca ecuația coardei. Potențialul intră numai în matricea K, ca un termen ∫ V φᵢ φⱼ dx.</p>
-<h3>Scenariul 6. Oscilatorul armonic</h3><ol><li>„Oscilator armonic”, 16 elemente liniare, apoi pătratice. Compară nivelele cu valorile 60, 180, 300, … ale oscilatorului pe axa infinită.</li></ol>
-<p><b>Ce observi:</b> primele nivele sunt practic 60, 180, 300, distanțate egal. Nivelele mai înalte se abat (542 în loc de 540, 668 în loc de 660): funcțiile lor ajung până la pereții cutiei, iar cutia nu mai este „infinită” pentru ele. Elementele pătratice reproduc primele nivele mult mai bine cu același număr de necunoscute.</p>
-<h3>Scenariul 7. Groapa dublă și efectul tunel</h3><ol><li>„Groapă dublă”: două gropi separate de o barieră. Privește primele două nivele și funcțiile lor.</li><li>Compară 40 de elemente liniare cu 32 de elemente pătratice.</li></ol>
-<p><b>Ce observi:</b> nivelele vin în perechi: 228,34 și 232,50. Prima funcție este simetrică, a doua antisimetrică; despicarea lor, 4,16, vine din efectul tunel prin barieră. Cu 40 de elemente liniare, fiecare nivel are o eroare de circa 2 unități, mai mică decât despicarea, dar de același ordin. Totuși despicarea calculată (4,18) iese bine, pentru că erorile celor două nivele sunt aproape egale. Cu 32 de elemente pătratice, despicarea este 4,166.</p>
+<h3>Scenariul 5. Groapa de potențial finită</h3><ol><li>„Groapă de potențial finită”: lărgime 0,4, adâncime 400, în mijlocul cutiei. Privește scara nivelurilor și zona colorată a potențialului.</li><li>Alege nivelurile 1–4, cu 32 de elemente liniare.</li></ol>
+<p><b>Ce observi:</b> trei niveluri (39,2; 153,1; 323,7) sunt sub marginea gropii și au funcțiile de undă concentrate în ea, cu cozi exponențiale în afară. Al patrulea nivel (465) este deasupra gropii: funcția lui umple toată cutia. Ecuația Schrödinger, scrisă ca −ψ″ + Vψ = Eψ, are aceeași structură ca ecuația coardei. Potențialul intră numai în matricea K, ca un termen ∫ V φᵢ φⱼ dx.</p>
+<h3>Scenariul 6. Oscilatorul armonic</h3><ol><li>„Oscilator armonic”, 16 elemente liniare, apoi pătratice. Compară nivelurile cu valorile 60, 180, 300, … ale oscilatorului pe axa infinită.</li></ol>
+<p><b>Ce observi:</b> primele niveluri sunt practic 60, 180, 300, distanțate egal. Nivelurile mai înalte se abat (542 în loc de 540, 668 în loc de 660): funcțiile lor ajung până la pereții cutiei, iar cutia nu mai este „infinită” pentru ele. Elementele pătratice reproduc primele niveluri mult mai bine cu același număr de necunoscute.</p>
+<h3>Scenariul 7. Groapa dublă și efectul tunel</h3><ol><li>„Groapă dublă”: două gropi separate de o barieră. Privește primele două niveluri și funcțiile lor.</li><li>Compară 40 de elemente liniare cu 32 de elemente pătratice.</li></ol>
+<p><b>Ce observi:</b> nivelurile vin în perechi: 228,34 și 232,50. Prima funcție este simetrică, a doua antisimetrică; despicarea lor, 4,16, vine din efectul tunel prin barieră. Cu 40 de elemente liniare, fiecare nivel are o eroare de circa 2 unități, mai mică decât despicarea, dar de același ordin. Totuși despicarea calculată (4,18) iese bine, pentru că erorile celor două niveluri sunt aproape egale. Cu 32 de elemente pătratice, despicarea este 4,166.</p>
 <h3>Scenariul 8. Unde trebuie noduri</h3><ol><li>„Groapă de potențial finită”, 12 elemente liniare. Notează eroarea primului nivel.</li><li>Trage nodurile spre marginile gropii, x = 0,3 și x = 0,7, lăsând mai puține noduri lângă pereții cutiei.</li><li>Strânge apoi toate nodurile în interiorul gropii.</li></ol>
 <p><b>Ce observi:</b> la marginile gropii, curbura funcției de undă se schimbă brusc: în groapă funcția oscilează, în afară scade exponențial. Cu nodurile strânse acolo (de exemplu la 0,2; 0,25; 0,3; 0,35; …; 0,65; 0,7; 0,75; 0,8), eroarea primului nivel scade de la 5,5 % la aproximativ 3,5 %, cu același număr de elemente. Dacă însă muți toate nodurile în interiorul gropii, eroarea crește la circa 10 %: și cozile exponențiale din afară trebuie rezolvate. Rețelele adaptive pun rezoluția acolo unde soluția se schimbă cel mai mult.</p>
 </div>
@@ -142,15 +142,15 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <p>Surse: Lord Rayleigh, <i>The Theory of Sound</i> (1877); W. Ritz, Ann. Phys. 333, 737 (1909); R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); G. Strang și G. Fix, <i>An Analysis of the Finite Element Method</i>, cap. 6; K.-J. Bathe, <i>Finite Element Procedures</i>, cap. 10–11; T. J. R. Hughes, <i>The Finite Element Method</i>, cap. 7–9. Aplicații înrudite în această serie: <a href="../fem1d/ro.html" style="color:var(--sky)">elementul finit 1D</a>, <a href="../galerkin/ro.html" style="color:var(--sky)">metoda Galerkin</a>.</p>
 <section class="extra">
 <h2>Dincolo de simulator: moduri proprii</h2>
-<p>Lectură facultativă: de la figurile lui Chladni la analiza modală a structurilor și la nivelele de energie din semiconductoare.</p>
+<p>Lectură facultativă: de la figurile lui Chladni la analiza modală a structurilor și la nivelurile de energie din semiconductoare.</p>
 <details><summary>Figurile lui Chladni și metoda lui Ritz</summary>
 <p>La sfârșitul secolului al XVIII-lea, E. F. F. Chladni presăra nisip pe plăci metalice și le făcea să vibreze cu un arcuș: nisipul se aduna pe liniile nodale, desenând figuri care îi poartă numele. Pentru placa pătrată cu marginile libere nu există o formulă exactă. În 1909, Walther Ritz a calculat aceste figuri și frecvențele lor cu metoda care îi poartă numele, minimizând energia printre combinații de funcții alese. Rayleigh folosise idei asemănătoare în <i>The Theory of Sound</i>, de aceea metoda este numită adesea Rayleigh–Ritz.</p>
 </details>
 <details><summary>Analiza modală în inginerie</summary>
 <p>Înainte de a fi construite, podurile, clădirile înalte, aripile de avion sau carcasele de motoare sunt analizate prin calculul modurilor lor proprii cu elementul finit: frecvențele trebuie să fie departe de cele ale vântului, ale traficului, ale cutremurelor sau ale motoarelor. Matricele au milioane de necunoscute, dar se calculează doar primele zeci sau sute de moduri, exact cele pe care o rețea le reprezintă bine.</p>
 </details>
-<details><summary>Nivelele de energie în nanostructuri</summary>
-<p>În puncte cuantice, fire cuantice și gropi de potențial din semiconductoare, nivelele electronilor și ale golurilor se calculează rezolvând ecuația Schrödinger cu elementul finit, pe geometrii realiste și cu mase efective diferite în fiecare material. Matricea de masă de aici devine o matrice de „suprapunere”, iar potențialul intră în matricea K, ca în această aplicație.</p>
+<details><summary>Nivelurile de energie în nanostructuri</summary>
+<p>În puncte cuantice, fire cuantice și gropi de potențial din semiconductoare, nivelurile electronilor și ale golurilor se calculează rezolvând ecuația Schrödinger cu elementul finit, pe geometrii realiste și cu mase efective diferite în fiecare material. Matricea de masă de aici devine o matrice de „suprapunere”, iar potențialul intră în matricea K, ca în această aplicație.</p>
 </details>
 
 </div>
@@ -158,8 +158,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <script>
 const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: valori proprii cu element finit",
  "PB":{"string":["Coardă uniformă","λ = ω²","deplasarea"],"heavy":["Coardă cu o porțiune grea","λ = ω²","deplasarea"],"box":["Groapă infinită","E","ψ"],"well":["Groapă finită","E","ψ"],"osc":["Oscilator armonic","E","ψ"],"dbl":["Groapă dublă","E","ψ"]},
- "hint":{"string":"Coardă fixată la capete, cu tensiunea și densitatea 1: −u″ = λu, cu ω = √λ.","heavy":"Între x = 0,4 și x = 0,6 densitatea este de 9 ori mai mare: −u″ = λρ(x)u.","box":"Particulă între doi pereți impenetrabili: −ψ″ = Eψ (unități cu ħ²/2m = 1 și lărgimea cutiei 1).","well":"Groapă de lărgime 0,4 și adâncime 400 în mijlocul cutiei: −ψ″ + V(x)ψ = Eψ.","osc":"V(x) = 3600 (x − 0,5)²: nivelele exacte pe axa infinită ar fi 60(2n + 1).","dbl":"Două gropi separate de o barieră de înălțime 600: nivelele apar în perechi apropiate."},
- "mode":"modul","ex":"exact","fem":"element finit","lad":"Nivelele","V":"V(x)","rho":"ρ(x)","sp":"Spectrul rețelei: λₕ / λ pentru toate modurile","spx":"k / numărul de necunoscute","cons":"masă consistentă","lump":"masă concentrată",
+ "hint":{"string":"Coardă fixată la capete, cu tensiunea și densitatea 1: −u″ = λu, cu ω = √λ.","heavy":"Între x = 0,4 și x = 0,6 densitatea este de 9 ori mai mare: −u″ = λρ(x)u.","box":"Particulă între doi pereți impenetrabili: −ψ″ = Eψ (unități cu ħ²/2m = 1 și lărgimea cutiei 1).","well":"Groapă de lărgime 0,4 și adâncime 400 în mijlocul cutiei: −ψ″ + V(x)ψ = Eψ.","osc":"V(x) = 3600 (x − 0,5)²: nivelurile exacte pe axa infinită ar fi 60(2n + 1).","dbl":"Două gropi separate de o barieră de înălțime 600: nivelurile apar în perechi apropiate."},
+ "mode":"modul","ex":"exact","fem":"element finit","lad":"Nivelurile","V":"V(x)","rho":"ρ(x)","sp":"Spectrul rețelei: λₕ / λ pentru toate modurile","spx":"k / numărul de necunoscute","cons":"masă consistentă","lump":"masă concentrată",
  "KM":["K (rigiditate)","M (masă)"],"conv":"Eroarea relativă a primelor trei valori","xn":"numărul de elemente N","you":"rețeaua ta",
  "th":["k","exact","element finit","eroare"],"x":"x",
  "tb":["Elemente; necunoscute","Modul ales: valoarea exactă","Modul ales: element finit","Eroarea relativă a modului ales","Moduri cu eroare sub 1 %","Frecvența unghiulară ω = √λ (exactă; element finit)"],"of":"din"};
@@ -226,7 +226,15 @@ function compute(){const X=P.X,o=P.ord,m=mats(X,o,P.mass),g=geig(m.K,m.M),other=
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
@@ -234,7 +242,7 @@ function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.st
   for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
   for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
   if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L+4,Tp+12,'left');}
-function legend(cx,items,x,y){cx.font=F12;for(const[t,c]of items){lab(cx,t,x,y,'right',c);x-=cx.measureText(t).width+14;}}
+function legend(cx,items,x,y){const xr=x;for(const[t,c]of items){cx.font=F12;const w=cx.measureText(t).width;if(x-w<4&&x<xr){x=xr;y+=15;}lab(cx,t,x,y,'right',c);x-=w+14;}}
 // ---- figure 1: the chosen mode (left) and the ladder of levels (right)
 let G0=null,tt=0;
 function draw0(){const{x:cx,W,H}=CV[0],{X,o,xn,U,RV,g,rf}=R,pb=T.PB[P.pb],q=QM(P.pb),vert=W<600;cx.clearRect(0,0,W,H);
@@ -294,7 +302,7 @@ function mail(s){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${en
 function draw(){compute();draw0();draw1();draw2();panel();table();$('nev').textContent=P.X.length-1;$('hi').textContent=T.hint[P.pb];$('an').disabled=QM(P.pb);
   mail(`problem ${P.pb}, order ${P.ord}, mass ${P.mass}, mode ${P.k+1}, nodes ${P.X.map(v=>v.toFixed(3)).join(' ')}`);}
 // ---- controls
-$('pb').onchange=()=>{P.pb=$('pb').value;P.k=0;CK='';draw();};$('ord').onchange=()=>{P.ord=+$('ord').value;draw();};$('ms').onchange=()=>{P.mass=$('ms').value;draw();};
+$('pb').onchange=()=>{P.pb=$('pb').value;P.k=0;CK='';draw();$('an').onchange();};$('ord').onchange=()=>{P.ord=+$('ord').value;draw();};$('ms').onchange=()=>{P.mass=$('ms').value;draw();};
 $('ne').oninput=()=>{P.X=uni(+$('ne').value);draw();};$('uni').onclick=()=>{P.X=uni(P.X.length-1);draw();};
 $('ref').onclick=()=>{if(P.X.length-1>20)return;const X=[];for(let i=0;i<P.X.length-1;i++)X.push(P.X[i],(P.X[i]+P.X[i+1])/2);X.push(1);P.X=X;$('ne').value=P.X.length-1;draw();};
 let raf=0,t0=0;$('an').onchange=()=>{P.anim=$('an').checked;if(P.anim&&!raf){t0=performance.now();const f=t=>{tt=(t-t0)/1000*TAU*0.6*Math.sqrt(R.g.val[P.k]/R.g.val[0]);draw0();raf=P.anim&&!QM(P.pb)?requestAnimationFrame(f):0;if(!raf){tt=0;draw0();}};raf=requestAnimationFrame(f);}};
@@ -308,7 +316,7 @@ window._t={P,get R(){return R;},get CONV(){return CONV;},ref,draw,mats,geig,uni}
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
 </script>
 
-<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T02:00"></span></div>
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

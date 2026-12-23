@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the nonlinear pendulum integrated simultaneously with the Euler, Euler–Cromer, Verlet, Runge–Kutta 2 and 4 methods. Phase-space trajectories, the energy error in time, the order of convergence, symplectic methods and the exact period from the elliptic integral.">
 <meta property="og:url" content="https://adrianradu.com/numerical/ode/">
 <meta property="og:image" content="https://adrianradu.com/numerical/ode/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Euler, Runge–Kutta and Verlet: the nonlinear pendulum</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>Five identical pendulums start from the same position, but each is computed with a different numerical method. With the same time step, one <span class="hl hw">gains energy</span> until it swings over the top, another <span class="hl hc">loses it very slowly</span>, and others <span class="hl hb">keep the energy</span> however long the simulation runs.</p></header>
 <main>
@@ -79,7 +79,7 @@ details p{margin:6px 0 2px}
 <p><b>What you see:</b> the pendulum computed with Euler (pink) gains energy at every step: in less than half a period it crosses the separatrix (yellow curve) and starts rotating over the top. Runge–Kutta 2 (green) also gains energy, but slowly: +7.5 % after 20 periods. The other three stay on the correct curve, and their period is 1.3729·T₀, longer than the period of small oscillations.</p>
 <h3>Scenario 2. Energy over long times</h3><ol><li>Let the simulation run, with a higher animation speed, and watch the left figure.</li></ol>
 <p><b>What you see:</b> for Verlet (light blue) and Euler–Cromer (orange) the energy error oscillates but does not grow: after 200 periods its maximum is 7.5·10⁻³ for Verlet and 8.6·10⁻² for Euler–Cromer. Runge–Kutta 4 is much more accurate in the short run, but loses energy slowly and steadily: −2.8·10⁻⁴ after 20 periods and −2.8·10⁻³ after 200. Runge–Kutta 2 reaches twice the energy after 200 periods. Symplectic methods do not conserve the energy exactly, but a slightly modified energy, so their error stays bounded.</p>
-<h3>Scenario 3. The order of the methods</h3><ol><li>Look at the bottom right figure: the error of θ at t = 10 (in units of 1/ω₀) for steps from 0.002 to 0.5.</li></ol>
+<h3>Scenario 3. The order of the methods</h3><ol><li>Look at the bottom right figure: the error of the state (θ, ω) at t = 10 (in units of 1/ω₀) for steps from 0.002 to 0.5.</li></ol>
 <p><b>What you see:</b> on a log–log scale, the lines have slopes 1 for Euler and Euler–Cromer, 2 for Verlet and Runge–Kutta 2, and 4 for Runge–Kutta 4. Making the step 10 times smaller reduces the Euler error 10 times, but the Runge–Kutta 4 error 10 000 times. With h = 0.2 the error is 4.2·10⁻⁵ for Runge–Kutta 4 and 8.9·10⁻³ for Verlet, although Runge–Kutta 4 evaluates the force 4 times more per step.</p>
 <h3>Scenario 4. A large step</h3><ol><li>Increase the step to h = 1 (only about 6 steps per interval T₀).</li></ol>
 <p><b>What you see:</b> Euler and Runge–Kutta 2 quickly go over the top. Runge–Kutta 4 does not blow up, but the pendulum gradually stops: after 20 periods it has lost half its energy, like a pendulum with friction that does not exist in the equation. Verlet stays on a closed, slightly deformed orbit, with the energy error bounded at 20 %.</p>
@@ -137,12 +137,12 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Symplectic methods</summary><p>Euler–Cromer and Verlet update position and velocity alternately, each time using the newest value. The map of one step preserves area in phase space, like the exact evolution. As a consequence, the method exactly conserves a modified energy that differs from the true one by a term proportional to hᵖ, so the energy error stays bounded over very long times.</p></details>
 <details><summary>Order and cost</summary><p>The global error of a method of order p is proportional to hᵖ. Runge–Kutta 4 evaluates the force 4 times per step, Verlet once (the value at the end of a step is reused at the next one). For high required accuracy, high order wins; for very long simulations of conservative systems, for example in molecular dynamics, Verlet is preferred.</p></details>
 <p>Simplifications: no friction; the step is constant; the force is computed exactly; when the step is small, the animation shows only part of the steps.</p>
-<p>Sources: L. Euler, <i>Institutiones calculi integralis</i> (1768); C. Runge, Math. Ann. 46, 167 (1895); W. Kutta, Z. Math. Phys. 46, 435 (1901); L. Verlet, Phys. Rev. 159, 98 (1967); A. Cromer, Am. J. Phys. 49, 455 (1981); E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i> (2006); J. C. Butcher, <i>Numerical Methods for Ordinary Differential Equations</i> (2016). Related apps in this series: <a href="../quadrature/" style="color:var(--sky)">numerical integration</a>, <a href="../gauss/" style="color:var(--sky)">Gaussian quadrature</a>.</p>
+<p>Sources: L. Euler, <i>Institutiones calculi integralis</i> (1768); C. Runge, Math. Ann. 46, 167 (1895); W. Kutta, Z. Math. Phys. 46, 435 (1901); L. Verlet, Phys. Rev. 159, 98 (1967); A. Cromer, Am. J. Phys. 49, 455 (1981); E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i> (2006); J. C. Butcher, <i>Numerical Methods for Ordinary Differential Equations</i> (2016). Related apps in this series: <a href="../quadrature/index.html" style="color:var(--sky)">numerical integration</a>, <a href="../gauss/index.html" style="color:var(--sky)">Gaussian quadrature</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: where energy conservation matters</h2>
 <p>Optional reading: planets, molecules and a student’s observation.</p>
 <details><summary>The solar system over billions of years</summary>
-<p>Computations of the long-term stability of the solar system, such as those of Jacques Laskar, integrate the orbits over billions of years. Symplectic methods are used there: a method that lost or gained a little energy on each orbit would make the planets fall toward the Sun or escape, for purely numerical reasons.</p>
+<p>Computations of the long-term stability of the solar system, such as those of Jacques Laskar, integrate the orbits over billions of years. Symplectic methods are used there: a method that lost or gained a little energy on each orbit would make the planets fall towards the Sun or escape, for purely numerical reasons.</p>
 </details>
 <details><summary>Molecular dynamics</summary>
 <p>Loup Verlet used the method in 1967 to simulate liquid argon with 864 atoms. His algorithm, with a single force evaluation per step and an energy that stays stable over millions of steps, is still the basis of molecular dynamics programs for proteins and materials.</p>
@@ -163,7 +163,7 @@ const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com
   "r2":["k₁ = f(yₙ)","k₂ = f(yₙ + (h/2)·k₁)","yₙ₊₁ = yₙ + h·k₂","order 2"],
   "r4":["k₁ = f(yₙ),  k₂ = f(yₙ + (h/2)k₁)","k₃ = f(yₙ + (h/2)k₂),  k₄ = f(yₙ + h·k₃)","yₙ₊₁ = yₙ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄)","order 4; 4 evaluations per step"]},
  "now":(t,s)=>`t = <b>${t}</b>·T₀<br>steps done: <b>${s}</b>`,
- "ph":"Phase space (θ, ω)","sep":"separatrix","en":"Relative energy error |ΔE/E₀|","tt":"t / T₀","cv":"Error of θ at t = 10 versus the step h","hh":"step h","pe":"The pendulums","ex":"exact solution",
+ "ph":"Phase space (θ, ω)","sep":"separatrix","en":"Relative energy error |ΔE/E₀|","tt":"t / T₀","cv":"Error of the state (θ, ω) at t = 10 versus the step h","hh":"step h","pe":"The pendulums","ex":"exact solution",
  "tb":["Time t / T₀","Initial energy E₀ (mgL)","Exact period T / T₀"],"de":"ΔE/E₀ — ","rot":"rotation (no period)","pl":["Start","Stop"],"of":"of"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI,T0=TAU;
 const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
@@ -190,7 +190,15 @@ function conv(){if(CONV)return CONV;const s0=[P.th*Math.PI/180,P.w0],R=run('r4',
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const wrap=t=>{t=(t+Math.PI)%TAU;if(t<0)t+=TAU;return t-Math.PI;};
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?52:34,B=H-30,WM=3,X=t=>L+(R-L)*(t+Math.PI)/TAU,Y=w=>(Tp+B)/2-(B-Tp)/2*w/WM;
   cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
@@ -222,12 +230,12 @@ function table(){const E0=En(P.th*Math.PI/180,P.w0),pr=period(E0);const r=[[T.tb
 function mail(){const el=$('fbl');el.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`theta0 ${P.th}, omega0 ${P.w0}, h ${h()}, t ${dec(tN*h()/T0,2)}`)}`;}
 let lastTab=0;
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>250){table();mail();lastTab=now;}}
-function ui(){$('thv').textContent=P.th+'°';$('wv').textContent=dec(P.w0,2);$('hv').textContent=dec(h(),2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
-function frame(){if(P.play){acc+=.04*P.sp/h();const n=Math.floor(acc);acc-=n;if(n){advance(Math.min(n,400));}if(tN*h()/T0>400)P.play=false,ui();}draw();requestAnimationFrame(frame);}
+let dirty=true;function ui(){dirty=true;lastTab=0;$('thv').textContent=P.th+'°';$('wv').textContent=dec(P.w0,2);$('hv').textContent=dec(h(),2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){const run=P.play;if(run){acc+=.04*P.sp/h();const n=Math.floor(acc);acc-=n;if(n){advance(Math.min(n,400));}if(tN*h()/T0>400)P.play=false,ui();}if(run||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
 const restart=()=>{reset();ui();lastTab=0;draw();};
 $('th').oninput=()=>{P.th=+$('th').value;restart();};$('w0').oninput=()=>{P.w0=+$('w0').value;restart();};$('h').oninput=()=>{P.hi=+$('h').value;restart();};
-$('sp').oninput=()=>{P.sp=+$('sp').value;};$('hl').onchange=()=>{P.hl=$('hl').value;lastTab=0;};
-for(const m of MS)$('s_'+m).onchange=()=>{P.sh[m]=$('s_'+m).checked;lastTab=0;};
+$('sp').oninput=()=>{P.sp=+$('sp').value;};$('hl').onchange=()=>{P.hl=$('hl').value;lastTab=0;dirty=true;};
+for(const m of MS)$('s_'+m).onchange=()=>{P.sh[m]=$('s_'+m).checked;lastTab=0;dirty=true;};
 $('pp').onclick=()=>{P.play=!P.play;ui();};$('rs').onclick=restart;
 {const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
  b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
@@ -236,7 +244,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

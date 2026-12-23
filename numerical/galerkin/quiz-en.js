@@ -23,5 +23,5 @@ const QUIZ=[
  {q:"Predict, then check: the exact solution is a combination of the chosen basis functions. What do the four methods give?",o:["they all give the exact solution","only Galerkin gives the exact solution","none gives it exactly"],a:0,
   e:"If the exact solution lies in the space of approximations, its residual is zero, so it satisfies the conditions of every method."},
  {q:"Which test functions does the least-squares method use?",o:["∂R/∂cᵢ, that is φᵢ″ for this equation","the basis functions φᵢ","impulses at points"],a:0,
-  e:"Minimizing ∫ R² dx gives the conditions ∫ R ∂R/∂cᵢ dx = 0."}
+  e:"Minimising ∫ R² dx gives the conditions ∫ R ∂R/∂cᵢ dx = 0."}
 ];

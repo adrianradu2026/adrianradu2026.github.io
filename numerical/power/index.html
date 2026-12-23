@@ -13,7 +13,7 @@
 <meta property="og:description" content="Interactive app: the power method, inverse iteration, shifts and Rayleigh quotient iteration for eigenvalues and eigenvectors. A vector that turns towards the dominant eigendirection at each multiplication by the matrix, the convergence rate |λ₂/λ₁|, Gershgorin discs and the fundamental mode of a chain of masses.">
 <meta property="og:url" content="https://adrianradu.com/numerical/power/">
 <meta property="og:image" content="https://adrianradu.com/numerical/power/og.jpg">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ details p{margin:6px 0 2px}
 <header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Eigenvalues and eigenvectors: the power method</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
 <div id="termsText" hidden>
 <p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
-<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorised copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
 <p>A matrix turns the unit circle into an ellipse. The directions that are only stretched, without turning, are the <span class="hl hw">eigenvectors</span>. If you multiply an arbitrary vector by the matrix many times, it turns towards the direction with the largest <span class="hl hc">eigenvalue</span>: this is the power method. By inverting or shifting the matrix you can reach any other eigenvalue, <span class="hl hb">sometimes in just a few steps</span>.</p></header>
 <main>
@@ -128,12 +128,12 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </aside>
 <div class="notes">
 <h2>Notes</h2>
-<details><summary>The power method</summary><p>A starting vector can be written as v = Σ cᵢ uᵢ in the basis of eigenvectors. After k multiplications, Aᵏv = Σ cᵢ λᵢᵏ uᵢ = λ₁ᵏ (c₁u₁ + c₂(λ₂/λ₁)ᵏu₂ + …): if |λ₁| &gt; |λ₂|, all terms except the first decrease as |λ₂/λ₁|ᵏ. The vector is normalized at each step so that it does not grow without bound. The method fails only if c₁ = 0, which rounding almost always breaks.</p></details>
+<details><summary>The power method</summary><p>A starting vector can be written as v = Σ cᵢ uᵢ in the basis of eigenvectors. After k multiplications, Aᵏv = Σ cᵢ λᵢᵏ uᵢ = λ₁ᵏ (c₁u₁ + c₂(λ₂/λ₁)ᵏu₂ + …): if |λ₁| &gt; |λ₂|, all terms except the first decrease as |λ₂/λ₁|ᵏ. The vector is normalised at each step so that it does not grow without bound. The method fails only if c₁ = 0, which rounding almost always breaks.</p></details>
 <details><summary>The Rayleigh quotient</summary><p>The estimate λ ≈ vᵀAv/vᵀv is exact for an eigenvector. For symmetric matrices, its error is of the order of the square of the error of the vector, so the eigenvalue converges twice as fast (in digits) as the vector.</p></details>
-<details><summary>Inverse and shift</summary><p>The matrix (A − σI)⁻¹ has the eigenvalues 1/(λᵢ − σ), and the largest of them corresponds to the λᵢ closest to σ. In practice the inverse is not computed: at each step a linear system is solved, with the matrix factorized only once. The convergence ratio is |λ − σ|/|λ′ − σ|, where λ′ is the next eigenvalue in closeness to σ.</p></details>
+<details><summary>Inverse and shift</summary><p>The matrix (A − σI)⁻¹ has the eigenvalues 1/(λᵢ − σ), and the largest of them corresponds to the λᵢ closest to σ. In practice the inverse is not computed: at each step a linear system is solved, with the matrix factorised only once. The convergence ratio is |λ − σ|/|λ′ − σ|, where λ′ is the next eigenvalue in closeness to σ.</p></details>
 <details><summary>Gershgorin discs</summary><p>Every eigenvalue of a matrix lies in at least one disc with centre aᵢᵢ and radius Σⱼ≠ᵢ |aᵢⱼ| (Gershgorin, 1931). For a diagonally dominant matrix, the discs do not contain the origin, so the matrix is invertible.</p></details>
-<p>Simplifications: a 2×2 matrix for visualization and a chain of 6 equal masses; the exact eigenvalues are computed with the quadratic formula; the iterations stop after 60 steps.</p>
-<p>Sources: R. von Mises and H. Pollaczek-Geiringer, Z. Angew. Math. Mech. 9, 58 (1929); S. A. Gershgorin, Izv. Akad. Nauk SSSR 6, 749 (1931); B. N. Parlett, <i>The Symmetric Eigenvalue Problem</i>, ch. 4; L. N. Trefethen and D. Bau, <i>Numerical Linear Algebra</i>, ch. 27. Related apps in this series: <a href="../linsys/" style="color:var(--sky)">linear systems</a>, <a href="../membrane/" style="color:var(--sky)">membrane modes</a>.</p>
+<p>Simplifications: a 2×2 matrix for visualisation and a chain of 6 equal masses; the exact eigenvalues are computed with the quadratic formula; the iterations stop after 60 steps.</p>
+<p>Sources: R. von Mises and H. Pollaczek-Geiringer, Z. Angew. Math. Mech. 9, 58 (1929); S. A. Gershgorin, Izv. Akad. Nauk SSSR 6, 749 (1931); B. N. Parlett, <i>The Symmetric Eigenvalue Problem</i>, ch. 4; L. N. Trefethen and D. Bau, <i>Numerical Linear Algebra</i>, ch. 27. Related apps in this series: <a href="../linsys/index.html" style="color:var(--sky)">linear systems</a>, <a href="../membrane/index.html" style="color:var(--sky)">membrane modes</a>.</p>
 <section class="extra">
 <h2>Beyond the simulator: the eigenvalue that built a search engine</h2>
 <p>Optional reading: from web pages to quantum mechanics.</p>
@@ -153,8 +153,8 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <script>
 const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: the power method",
  "M":{"pw":"power method","inv":"inverse iteration","sh":"inverse with shift σ","rq":"Rayleigh quotient"},
- "PC":{"pw":["v ← starting vector, normalized","repeat:","  w = A v","  λ ≈ vᵀ w   (Rayleigh quotient)","  v ← w / ‖w‖"],"inv":["v ← starting vector, normalized","repeat:","  solve A w = v","  λ ≈ 1 / (vᵀ w)","  v ← w / ‖w‖"],
-  "sh":["v ← starting vector, normalized","repeat:","  solve (A − σI) w = v","  λ ≈ σ + 1 / (vᵀ w)","  v ← w / ‖w‖"],"rq":["v ← starting vector, normalized; σ = vᵀ A v","repeat:","  solve (A − σI) w = v","  v ← w / ‖w‖","  σ ← vᵀ A v"]},
+ "PC":{"pw":["v ← starting vector, normalised","repeat:","  w = A v","  λ ≈ vᵀ w   (Rayleigh quotient)","  v ← w / ‖w‖"],"inv":["v ← starting vector, normalised","repeat:","  solve A w = v","  λ ≈ 1 / (vᵀ w)","  v ← w / ‖w‖"],
+  "sh":["v ← starting vector, normalised","repeat:","  solve (A − σI) w = v","  λ ≈ σ + 1 / (vᵀ w)","  v ← w / ‖w‖"],"rq":["v ← starting vector, normalised; σ = vᵀ A v","repeat:","  solve (A − σI) w = v","  v ← w / ‖w‖","  σ ← vᵀ A v"]},
  "img":"the unit circle and its image under A","ev":"eigenvectors","it":"iteration","er":"Angle between vₖ and the sought eigenvector","hd":["k","vₖ","λₖ"],
  "ch":"6 coupled masses: the fundamental mode","gd":"Gershgorin discs","step":"▶ Step","reset":"↺ From the start","cplx":"complex eigenvalues: the vector keeps turning and never settles",
  "tb":["Eigenvalues λ₁; λ₂","Ratio |λ₂/λ₁|","Iterations to 10⁻¹⁰ (power; inverse; shift; Rayleigh)","Estimated value after the iterations shown","Is the matrix symmetric?","Chain: fundamental ω² (computed; exact)"],"of":"of","y":"yes","n":"no"};
@@ -184,7 +184,15 @@ function chain(K=40){const n=6;let v=[1,.3,-.5,.8,.2,-.4];const o=[v.slice()];fo
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
 const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
-function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+// text label kept inside the canvas: a label too long for the canvas gets a smaller font, a partly clipped one is moved back in,
+// and a label that would land on a heading already drawn on the same line goes one line lower (narrow screens)
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.fillStyle=col;t=String(t);const c=cx.canvas,W=c.clientWidth,H=c.clientHeight;let w=cx.measureText(t).width;
+  if(w>W-8&&w>0){cx.font=f.replace(/([\d.]+)px/,(m,p)=>(p*(W-8)/w).toFixed(1)+'px');w=cx.measureText(t).width;}
+  let x0=al==='center'?x-w/2:al==='right'?x-w:x;const fs=+(/([\d.]+)px/.exec(cx.font)||[0,12])[1];
+  if(x0+w>0&&x0<W&&y>0&&y<H+fs){x0=Math.max(3,Math.min(W-3-w,x0));y=Math.max(fs,Math.min(H-2,y));
+    let L=c._lb;if(!L){L=c._lb=[];queueMicrotask(()=>{c._lb=null;});}const hd=/^(600|700|bold)/.test(f),yr=y;if(L.some(b=>b.t===t&&b.yr===yr&&Math.abs(b.x0-x0)<.5))L.length=0;   // the same label again: a new drawing pass
+    for(let k=0;k<3&&L.some(b=>(hd||b.hd)&&Math.abs(b.y-y)<11&&Math.min(b.x1,x0+w)-Math.max(b.x0,x0)>4);k++)y+=15;L.push({x0,x1:x0+w,y,hd,t,yr});}
+  cx.textAlign='left';cx.fillText(t,x0,y);cx.textAlign=al;}
 const COL={pw:'#ff6fb5',inv:'#5ff5f0',sh:'#ffd166',rq:'#8be36b'};let G0=null;
 function arrow(cx,x0,y0,x1,y1,col,w=2){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();const a=Math.atan2(y1-y0,x1-x0);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));cx.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));cx.closePath();cx.fill();}
 function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const E=eig2(),sm=Math.max(1,...P.a.flat().map(Math.abs))*1.6,S=Math.min(W,H)/(2*sm+.4),ox=W/2,oy=H/2,X=x=>ox+S*x,Y=y=>oy-S*y;G0={X,Y,S,ox,oy};
@@ -235,7 +243,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit(
 </script>
 
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
-<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
 <script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
