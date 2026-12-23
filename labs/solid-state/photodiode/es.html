@@ -165,7 +165,7 @@ function table(){$('tb').innerHTML=rows.filter(r=>r.d===$('pd').value&&r.k===md(
 function setM(){const r=md()==='r';$('rw').style.display=r?'':'none';$('iw').style.display=r?'':'none';$('vh').textContent=r?'I_R (µA)':'U_oc (mV)';table();}
 $('rec').onclick=()=>{draw();const r=md()==='r',E=num('ei'),i=num('ii'),rg=+$('rg').value;if(!isFinite(E)||(r&&!isFinite(i))){$('msg').textContent=T.need;return;}const oke=(on()?E>0:E===0)&&near(E,Ex(),0.02*Ex()+0.5);let ok=oke,tag='E';
   if(r){const tr=irev();if(tr>rg*1.02){$('msg').textContent=T.over;return;}const oki=i>=0&&near(i,tr,rg*0.025);ok=oke&&oki;if(!oki)tag='I';$('msg').textContent=!oki?T.badi:!oke?T.bade:(Ur()<1?T.lowu:'');}else $('msg').textContent=oke?'':T.bade;
-  rows=rows.filter(q=>!(q.d===$('pd').value&&q.k===md()&&q.r===rr()&&(q.E===0)===(E===0)&&(!r||q.bias===Ur())));rows.push({d:$('pd').value,k:md(),bias:r?Ur():null,r:rr(),E,v:r?i:+uC.toFixed(1),ok,tag});table();$('ii').value='';};
+  rows=rows.filter(q=>!(q.d===$('pd').value&&q.k===md()&&q.r===rr()&&(q.E===0)===(E===0)&&(!r||q.bias===Ur())&&(ok||!q.ok)));rows.push({d:$('pd').value,k:md(),bias:r?Ur():null,r:rr(),E,v:r?i:+uC.toFixed(1),ok,tag});table();$('ii').value='';};
 $('clr').onclick=()=>{rows=rows.filter(r=>!(r.d===$('pd').value&&r.k===md()));table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const s=num('ss'),n=num('nn'),out=[];if(isFinite(s)){if(!fS)out.push(T.more);else{const ok=near(s,fS.b,0.02*fS.b);out.push(`<span ${okc(ok)}>S: ${ok?T.okcalc:T.bads}</span>`);}}
   if(isFinite(n)){if(!fN)out.push(T.more);else{const q=fN.b/UT,ok=near(n,q,0.02*q);out.push(`<span ${okc(ok)}>n: ${ok?T.okcalc:T.badn}</span>`);}}$('res').innerHTML=out.length?out.join('<br>'):T.needr;};

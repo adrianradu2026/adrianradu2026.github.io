@@ -187,7 +187,7 @@ function gplot(){const v=CV.c3;if(!v)return;const c=cfg(),cx=v.x,g=$('gr').value
   else if(g==='ln'){const xs=Q.map(r=>r.U),ys=Q.map(r=>Math.log10(r.I)),x0=Math.min(0.5,...xs),x1=Math.max(3.5,...xs),{X,Y}=axes(v,Math.floor(x0*2)/2,Math.ceil(x1*2)/2,-5,2,'U (V)','lg I (mA)');dots(cx,X,Y,xs,ys);$('fitr').innerHTML=T.lnh;}
   else{const xs=Q.map(r=>r.U),ys=Q.map(r=>r.I),im=num('im'),x0=xs.length?Math.min(...xs):0,x1=xs.length?Math.max(...xs):3,{X,Y}=axes(v,Math.floor(x0*5)/5,Math.ceil(x1*5+0.01)/5,0,Math.max(1,...ys)*1.1,'U (V)','I (mA)');dots(cx,X,Y,xs,ys);
     const S=Q.filter(r=>r.I>=(isFinite(im)?im:0));if(new Set(S.map(r=>r.U)).size>=3&&new Set(S.map(r=>r.I)).size>=2){const q=linfit(S.map(r=>r.U),S.map(r=>r.I));fitline(cx,X,Y,q,-q.a/q.b,x1+0.1);$('fitr').innerHTML=`I = ${dec(q.b,1)}·(U − ${dec(-q.a/q.b,3)}) (mA, V) · ${S.length} ${T.pts}`;}else $('fitr').innerHTML=T.need3;}}
-$('rec').onclick=()=>{const c=cfg(),u=num('vu'),i=num('vi');if(!isFinite(u)||!isFinite(i)){$('msg').textContent=T.need;return;}const ok=near(u,dU,0.0025)&&near(i,dI*1000,Math.max(3e-5,0.006*dI*1000));rows.push({ld:c.ld,U:u,I:i,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+$('rec').onclick=()=>{const c=cfg(),u=num('vu'),i=num('vi');if(!isFinite(u)||!isFinite(i)){$('msg').textContent=T.need;return;}const ok=u>=0&&i>=0&&near(u,dU,0.0025)&&near(i,dI*1000,Math.max(3e-5,0.006*dI*1000));rows.push({ld:c.ld,U:u,I:i,ok});$('msg').textContent=ok?'':T.badr;tbl();};
 $('clr').onclick=()=>{rows=[];hp=[];tbl();$('res').innerHTML='';};
 $('add').onclick=()=>{const c=cfg(),l=num('pl'),u=num('pu');if(!isFinite(l)||!(u>0&&u<=5)){$('msg').textContent=T.needa;return;}const ok=near(l,LD[c.ld].l,0.02*LD[c.ld].l);hp=hp.filter(r=>r.ld!==c.ld);hp.push({ld:c.ld,l,U:u,ok});$('msg').textContent=ok?'':T.badl;tbl();};
 $('chk').onclick=()=>{const o=[],h=num('rh'),lx=num('rl');
@@ -200,7 +200,7 @@ const bump=d=>{const e=$('us');e.value=Math.max(0,Math.min(5,+e.value+d)).toFixe
 $('u1m').onclick=()=>bump(-0.001);$('u1p').onclick=()=>bump(0.001);$('u2m').onclick=()=>bump(-0.02);$('u2p').onclick=()=>bump(0.02);
 holdBtns([['tmm',-12],['tm',-1],['tp',1],['tpp',12]]);
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;acc+=dt;if(hold){th=Math.max(-40,Math.min(40,th+hold*dt*0.25));}
-  if(acc>0.3){acc=0;const c=cfg();dU=st.U+0.0005*gauss();dI=Math.max(0,st.I*(1+0.002*gauss())+1e-8*gauss());dD=det(c)*(1+0.01*gauss())+2+1.5*gauss();setup();}spm();requestAnimationFrame(loop);}
+  if(acc>0.3){acc=0;const c=cfg();dU=Math.max(0,st.U+0.0005*gauss());dI=Math.max(0,st.I*(1+0.002*gauss())+1e-8*gauss());dD=det(c)*(1+0.01*gauss())+2+1.5*gauss();setup();}spm();requestAnimationFrame(loop);}
 window.redraw=()=>{setup();spm();gplot();};
 window._demo=()=>{$('ld').value='gn';$('us').value='4.2';info();th=TH0+Math.asin(LD.gn.l/DG)*180/Math.PI+0.08;for(const k of['ir','rd','am','gn','bl','uv']){const L=LD[k];hp.push({ld:k,l:L.l,U:Uled(L,0.01)-0.01*L.r-0.1,ok:true});}for(let u=2.2;u<=4.6;u+=0.2){const s=solve(LD.gn,u,100);rows.push({ld:'gn',U:s.U,I:s.I*1000,ok:true});}$('gr').value='hf';tbl();};
 window._t={LD,TH0,DG,Uled,solve,spec,det,set:a=>{th=a;},get:()=>({th,dD,dU,dI}),hp:()=>hp,rows:()=>rows};

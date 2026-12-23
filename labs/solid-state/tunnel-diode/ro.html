@@ -145,7 +145,7 @@ const okc=ok=>`style="color:${ok?'#8de0a6':'#ff8a8a'}"`,near=(a,b,tol)=>Number.i
 function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=al||'center';cx.fillText(t,x,y);}
 
 const rnd=(a,b)=>a+(b-a)*Math.random(),mk=(up,ip,be,B,um)=>({al:1/up,C:ip*Math.E/up,be,B,um}),TD={ge:mk(0.065*rnd(0.95,1.05),10*rnd(0.95,1.05),22,2.5e-4,0.55),gaas:mk(0.12*rnd(0.95,1.05),10*rnd(0.95,1.05),14,1e-4,0.8),un:mk(rnd(0.07,0.11),rnd(4,12),18,2e-4,0.65)};   // i = C·U·exp(−αU) + B·(exp(βU) − 1), in mA and V
-let rows=[],last=performance.now(),iC=0,uC=0,nz=0,pu=0,mdl=null;
+let rows=[],last=performance.now(),iC=0,uC=0,nz=0,pu=0,mdl=null,hv=0;
 const td=()=>TD[$('td').value],Rs=()=>+$('rs').value,Us=()=>+$('us').value,I=(u,d)=>{d=d||td();return d.C*u*Math.exp(-d.al*u)+d.B*(Math.exp(d.be*u)-1);};
 // operating point: intersection of the diode characteristic with the load line of the source; with a large series resistance there are several, and the circuit stays on the branch it is on until it disappears
 function op(){
@@ -184,7 +184,7 @@ function plot(){const v=CV.c1;if(!v)return;const cx=v.x,d=td(),P=rows.filter(r=>
   if(mdl&&mdl.d===$('td').value){cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();for(let u=0;u<=d.um;u+=0.004){const i=I(u,mdl);u?cx.lineTo(X(u*1000),Y(Math.min(i,40))):cx.moveTo(X(0),Y(0));}cx.stroke();}
   for(const[r,c]of[[2,'#ff4fb0'],[50,'#9ec5e8']]){const Q=P.filter(q=>q.r===r);dots(cx,X,Y,Q.map(q=>q.u),Q.map(q=>q.i),c);}cx.strokeStyle='#8de0a6';cx.beginPath();cx.arc(X(uC*1000),Y(iC),6,0,TAU);cx.stroke();}
 function table(){$('tb').innerHTML=rows.filter(r=>r.d===$('td').value).sort((a,b)=>a.u-b.u).map((r,i)=>`<tr><td>${i+1}</td><td>${r.r}</td><td>${r.u}</td><td>${dec(r.i,2)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.d}, Rs = ${r.r}, U = ${r.u} mV, I = ${r.i} mA${r.ok?'':' (x)'}`).join('\n'));}
-$('rec').onclick=()=>{draw();const i=num('ii'),rg=+$('rg').value,tr=I(pu);if(!isFinite(i)){$('msg').textContent=T.need;return;}if(tr>rg*1.02){$('msg').textContent=T.over;return;}const ok=near(i,tr,rg*0.025);$('msg').textContent=ok?'':T.badi;rows.push({d:$('td').value,r:Rs(),u:Math.round(pu*1000),i,ok});table();$('ii').value='';};
+$('rec').onclick=()=>{draw();const i=num('ii'),rg=+$('rg').value,tr=I(pu);if(!isFinite(i)){$('msg').textContent=T.need;return;}if(tr>rg*1.02){$('msg').textContent=T.over;return;}const ok=i>=0&&near(i,tr,rg*0.025);$('msg').textContent=ok?'':T.badi;rows.push({d:$('td').value,r:Rs(),u:Math.round(pu*1000),i,ok});table();$('ii').value='';};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.d!==$('td').value);mdl=null;table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const up=num('up'),ip=num('ip'),uv=num('uv'),iv=num('iv'),al=num('al'),cc=num('cc'),e=ext(),P=rows.filter(r=>r.d===$('td').value&&r.ok),out=[];if(P.length<8){$('res').textContent=T.more;return;}
   const o1=near(up,e.up*1000,0.1*e.up*1000),o2=near(ip,e.ip,0.03*e.ip),o3=near(uv,e.uv*1000,0.1*e.uv*1000),o4=near(iv,e.iv,0.08*e.iv+0.03);
@@ -195,7 +195,7 @@ $('chk').onclick=()=>{const up=num('up'),ip=num('ip'),uv=num('uv'),iv=num('iv'),
   $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
 $('td').onchange=()=>{pu=0;table();$('res').innerHTML='';};$('rs').onchange=()=>{};holdBtns([['bm',-0.08],['fm',-0.006],['fp',0.006],['bp',0.08]]);
 function draw(){nz=0.9*nz+0.1*gauss();op();uC=pu;iC=I(pu)*(1+0.003*nz);scene();}
-window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('us');s.value=Math.max(0,Math.min(1.5,+s.value+hold*D));}draw();plot();requestAnimationFrame(loop);})(last);table();window._t={ext,I,op};
+window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('us');if(Math.abs(hv-s.value)>0.001)hv=+s.value;hv=Math.max(0,Math.min(1.5,hv+hold*D));s.value=hv;}draw();plot();requestAnimationFrame(loop);})(last);table();window._t={ext,I,op};
 
 fit();
 }
