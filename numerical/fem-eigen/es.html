@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valores propios: la cuerda vibrante y la ecuación de Schrödinger</title>
+<meta name="description" content="Aplicación interactiva: los modos propios de una cuerda y los niveles de energía de la ecuación de Schrödinger 1D, calculados con elementos finitos. Las matrices de rigidez y de masa, masa consistente o concentrada, elementos lineales y cuadráticos, el espectro de la malla y la convergencia de los valores propios.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/fem-eigen/">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/fem-eigen/es.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/fem-eigen/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/fem-eigen/">
+<link rel="canonical" href="https://adrianradu.com/numerical/fem-eigen/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valores propios: la cuerda vibrante y la ecuación de Schrödinger">
+<meta property="og:description" content="Aplicación interactiva: los modos propios de una cuerda y los niveles de energía de la ecuación de Schrödinger 1D, calculados con elementos finitos. Las matrices de rigidez y de masa, masa consistente o concentrada, elementos lineales y cuadráticos, el espectro de la malla y la convergencia de los valores propios.">
+<meta property="og:url" content="https://adrianradu.com/numerical/fem-eigen/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/fem-eigen/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+</head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Valores propios: la cuerda vibrante y la ecuación de Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Las frecuencias de una cuerda y los niveles de energía de una partícula en un pozo de potencial son <span class="hl hw">valores propios</span>: números λ para los que la ecuación tiene soluciones no nulas. Los elementos finitos los convierten en un problema con dos matrices, <span class="hl hc">K u = λ M u</span>: la rigidez y la <span class="hl hb">masa</span>. Aquí puedes ver qué modos reproduce bien una malla dada, cuáles no, y cómo cambia el resultado según cómo se «reparta» la masa entre los nodos.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Valores propios — figura 1 de 3: el modo elegido, exacto y calculado con elementos finitos, sobre el fondo del potencial o de la densidad, la malla con nodos que pueden arrastrarse con el ratón y, a la derecha, la escala de niveles exactos y calculados"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Valores propios — figura 2 de 3: el cociente entre el valor calculado y el exacto para todos los modos de la malla, con masa consistente y con masa concentrada"></canvas></div>
+<div class="pc"><h3>Los modos (clic para elegir)</h3><table id="ml"></table></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Valores propios — figura 3 de 3: las matrices de rigidez y de masa coloreadas según el valor, y el error relativo de los tres primeros valores propios en función del número de elementos"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Un modo se elige con un clic en la escala de niveles a la derecha de la figura superior o en una fila de la tabla de modos. Los nodos interiores de la malla (los círculos blancos bajo la figura) pueden arrastrarse con el ratón o con el dedo.</p>
+<h3>Escenario 1. Modos buenos y modos pobres</h3><ol><li>Ajustes iniciales: cuerda uniforme, 8 elementos lineales, masa consistente. Elige sucesivamente los modos 1, 2, 4 y 7.</li><li>Aumenta el número de elementos a 40 y lee la fila «Modos con error menor del 1 %».</li></ol>
+<p><b>Qué observas:</b> el modo 1 tiene un error del 1,3 %, el modo 4 del 22 % y los últimos modos de más del 40 %. Una línea quebrada solo puede seguir una sinusoide si tiene suficientes nodos en cada semionda. Para un error menor del 1 %, los elementos lineales necesitan unos 9 elementos por semionda. Incluso con 40 elementos, solo 4 de los 39 modos de la malla están por debajo del 1 %. Una malla tiene tantos modos como incógnitas, pero solo los primeros representan la física.</p>
+<h3>Escenario 2. Masa consistente y masa concentrada</h3><ol><li>Cuerda uniforme, 8 elementos lineales. Anota los valores del primer modo y cambia a «concentrada».</li><li>Mira la gráfica del espectro de la malla.</li></ol>
+<p><b>Qué observas:</b> con masa consistente, todos los valores propios salen demasiado grandes (+1,29 % en el primer modo); con masa concentrada, todos salen demasiado pequeños (−1,28 %). La media de ambos tiene un error de solo 6,5·10⁻⁵. En la gráfica del espectro, la curva rosa sube hasta cerca de 1,4 y la turquesa baja hasta cerca de 0,5. La masa concentrada hace diagonal la matriz M, lo que simplifica mucho el cálculo en el tiempo; por eso se usa mucho en dinámica de estructuras.</p>
+<h3>Escenario 3. Elementos cuadráticos</h3><ol><li>Cuerda uniforme, 8 elementos cuadráticos, masa consistente.</li><li>Mira la gráfica de convergencia y la del espectro.</li></ol>
+<p><b>Qué observas:</b> con 15 incógnitas, el error del primer modo baja a 3,3·10⁻⁵ y 4 modos están por debajo del 1 %. El error disminuye como h⁴, frente a h² con elementos lineales: los valores propios convergen el doble de rápido que la propia solución. El espectro de la malla tiene ahora dos ramas, una por cada tipo de nodo, extremo y centro de elemento. Los modos más altos pueden tener errores de más del 60 %.</p>
+<h3>Escenario 4. Una cuerda no uniforme</h3><ol><li>«Cuerda con un tramo pesado»: entre x = 0,4 y x = 0,6 la densidad es 9 veces mayor. Pon en marcha la animación y elige los modos 1, 2 y 3.</li><li>Aumenta el número de elementos de 8 a 20.</li></ol>
+<p><b>Qué observas:</b> el primer modo tiene ω² = 2,27, cuatro veces menos que la cuerda uniforme, y el tramo pesado se mueve casi como un cuerpo rígido. En el segundo modo, el tramo pesado queda casi quieto: el nodo de vibración cae sobre él. Con 8 elementos, el segundo modo tiene un error del 20 %; con 20 elementos, del 2,8 %. Con masa consistente todos los errores siguen siendo positivos, porque las integrales se calculan exactamente en cada trozo de los elementos.</p>
+<h3>Escenario 5. El pozo de potencial finito</h3><ol><li>«Pozo de potencial finito»: anchura 0,4, profundidad 400, en el centro de la caja. Mira la escala de niveles y la zona coloreada del potencial.</li><li>Elige los niveles 1–4, con 32 elementos lineales.</li></ol>
+<p><b>Qué observas:</b> tres niveles (39,2; 153,1; 323,7) quedan por debajo del borde del pozo y tienen sus funciones de onda concentradas en él, con colas exponenciales fuera. El cuarto nivel (465) está por encima del pozo: su función de onda llena toda la caja. La ecuación de Schrödinger, escrita como −ψ″ + Vψ = Eψ, tiene la misma estructura que la ecuación de la cuerda. El potencial solo entra en la matriz K, como un término ∫ V φᵢ φⱼ dx.</p>
+<h3>Escenario 6. El oscilador armónico</h3><ol><li>«Oscilador armónico», 16 elementos lineales y después cuadráticos. Compara los niveles con los valores 60, 180, 300, … del oscilador en la recta infinita.</li></ol>
+<p><b>Qué observas:</b> los primeros niveles son prácticamente 60, 180, 300, igualmente espaciados. Los niveles más altos se desvían (542 en lugar de 540, 668 en lugar de 660): sus funciones de onda llegan a las paredes de la caja, que ya no es «infinita» para ellos. Los elementos cuadráticos reproducen los primeros niveles mucho mejor con el mismo número de incógnitas.</p>
+<h3>Escenario 7. El pozo doble y el efecto túnel</h3><ol><li>«Pozo doble»: dos pozos separados por una barrera. Mira los dos primeros niveles y sus funciones de onda.</li><li>Compara 40 elementos lineales con 32 elementos cuadráticos.</li></ol>
+<p><b>Qué observas:</b> los niveles aparecen en parejas: 228,34 y 232,50. La primera función de onda es simétrica y la segunda antisimétrica; su separación, 4,16, se debe al efecto túnel a través de la barrera. Con 40 elementos lineales, cada nivel tiene un error de unas 2 unidades, menor que la separación pero del mismo orden. Aun así, la separación calculada (4,18) sale bien, porque los errores de los dos niveles son casi iguales. Con 32 elementos cuadráticos, la separación es 4,166.</p>
+<h3>Escenario 8. Dónde hacen falta nodos</h3><ol><li>«Pozo de potencial finito», 12 elementos lineales. Anota el error del primer nivel.</li><li>Arrastra los nodos hacia los bordes del pozo, x = 0,3 y x = 0,7, dejando menos nodos junto a las paredes de la caja.</li><li>Después agrupa todos los nodos dentro del pozo.</li></ol>
+<p><b>Qué observas:</b> en los bordes del pozo, la curvatura de la función de onda cambia bruscamente: dentro oscila y fuera decae exponencialmente. Con los nodos agrupados allí (por ejemplo en 0,2; 0,25; 0,3; 0,35; …; 0,65; 0,7; 0,75; 0,8), el error del primer nivel baja del 5,5 % a cerca del 3,5 % con el mismo número de elementos. Pero si mueves todos los nodos dentro del pozo, el error sube a cerca del 10 %: también hay que resolver las colas exponenciales de fuera. Las mallas adaptativas ponen la resolución donde la solución cambia más.</p>
+</div>
+</div>
+<aside>
+<h2>El problema</h2>
+<div><label for="pb">El sistema</label><select id="pb"><option value="string" selected>cuerda uniforme</option><option value="heavy">cuerda con un tramo pesado</option><option value="box">pozo de potencial infinito</option><option value="well">pozo de potencial finito</option><option value="osc">oscilador armónico</option><option value="dbl">pozo doble</option></select></div>
+<p class="cap" id="hi"></p>
+<h2>La discretización</h2>
+<div><label for="ne">Número de elementos: <b id="nev"></b></label><input id="ne" type="range" min="2" max="40" step="1" value="8"></div>
+<div class="row"><div><label for="ord">Elementos</label><select id="ord"><option value="1" selected>lineales</option><option value="2">cuadráticos</option></select></div>
+<div><label for="ms">Matriz de masa</label><select id="ms"><option value="c" selected>consistente</option><option value="l">concentrada</option></select></div></div>
+<div class="row"><button id="uni">Malla uniforme</button><button id="ref">Divide cada elemento</button></div>
+<label class="ck"><input type="checkbox" id="an">la cuerda vibra (animación)</label>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>El modelo: el problema de valores propios −u″ + V(x) u = λ ρ(x) u en [0, 1], con u = 0 en los extremos. Para una cuerda con tensión 1 y densidad ρ, λ = ω² es el cuadrado de la frecuencia angular de un modo de vibración. Para una partícula entre dos paredes impenetrables, en unidades con ħ²/2m = 1 y anchura de la caja 1, λ = E es la energía de un nivel y V es el potencial.</p>
+<details><summary>Dos matrices</summary><p>La formulación débil es ∫ u′v′ dx + ∫ V u v dx = λ ∫ ρ u v dx para toda función de prueba v. Con u = Σ Uⱼ φⱼ y v = φᵢ se obtiene el problema generalizado K U = λ M U, con la matriz de rigidez Kᵢⱼ = ∫ (φᵢ′φⱼ′ + V φᵢφⱼ) dx y la matriz de masa Mᵢⱼ = ∫ ρ φᵢ φⱼ dx. Para un elemento lineal con ρ constante, la matriz de masa es (ρh/6)·[2 1; 1 2]. Las integrales se calculan por trozos, cortando los elementos donde V o ρ dan un salto.</p></details>
+<details><summary>Masa consistente y masa concentrada</summary><p>La matriz de masa obtenida de las integrales se llama consistente. Con ella el método es un método de Rayleigh–Ritz, y el principio de mínimo de los valores propios garantiza que cada valor calculado es mayor o igual que el exacto, siempre que las integrales sean exactas. La masa concentrada suma cada fila de la matriz en la diagonal, es decir, coloca la masa en los nodos. Para la cuerda uniforme con elementos lineales, los valores tienen fórmulas exactas: λ = (6/h²)(1 − cos θ)/(2 + cos θ) con masa consistente y λ = (2/h²)(1 − cos θ) con masa concentrada, donde θ = kπh. Para los modos bajos, los errores son aproximadamente +(kπh)²/12 y −(kπh)²/12: iguales y de signo opuesto.</p></details>
+<details><summary>Cuántos modos son fiables</summary><p>Del error relativo (kπh)²/12 se deduce que una precisión del 1 % exige kπh ≤ 0,35, es decir, unos 9 elementos lineales por semionda del modo. Una malla con n incógnitas tiene n modos, pero solo los primeros son precisos. Los modos altos de la malla son artefactos de la discretización: en los cálculos dinámicos suelen amortiguarse artificialmente.</p></details>
+<details><summary>La convergencia de los valores propios</summary><p>El error de un valor propio es del orden del cuadrado del error de la función propia en la norma de la energía: proporcional a h² con elementos lineales y a h⁴ con cuadráticos. Los valores propios son más precisos que las funciones propias de las que proceden, porque su expresión (el cociente de Rayleigh) es estacionaria alrededor del modo exacto.</p></details>
+<details><summary>Cómo se resuelve K U = λ M U</summary><p>La matriz de masa se factoriza por Cholesky, M = L Lᵀ, y el problema se convierte en uno ordinario y simétrico: (L⁻¹ K L⁻ᵀ) y = λ y. Aquí se diagonaliza mediante rotaciones de Jacobi, adecuadas para matrices pequeñas. Los programas reales usan algoritmos que calculan solo los primeros valores propios de matrices dispersas muy grandes, por ejemplo el método de Lanczos con un desplazamiento hacia los valores buscados.</p></details>
+<details><summary>Los valores de referencia</summary><p>Los valores «exactos» se calculan integrando numéricamente la ecuación con el método de Numerov en 20 000 pasos, de izquierda a derecha, para un valor de prueba de λ. El número de ceros de la solución indica cuántos valores propios hay por debajo del valor de prueba (teorema de oscilación de Sturm), y cada valor propio se encuentra por bisección. La precisión es del orden de 10⁻⁸, muy superior a la de las mallas de la aplicación.</p></details>
+<p>Simplificaciones: una sola dimensión; cuerda con tensión constante y amplitudes pequeñas; partícula entre paredes infinitas, con el potencial dado; unidades reducidas; u = 0 en ambos extremos. La animación muestra un solo modo, con la amplitud normalizada.</p>
+<p>Fuentes: Lord Rayleigh, <i>The Theory of Sound</i> (1877); W. Ritz, Ann. Phys. 333, 737 (1909); R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); G. Strang y G. Fix, <i>An Analysis of the Finite Element Method</i>, cap. 6; K.-J. Bathe, <i>Finite Element Procedures</i>, cap. 10–11; T. J. R. Hughes, <i>The Finite Element Method</i>, cap. 7–9. Aplicaciones relacionadas de esta serie: <a href="../fem1d/es.html" style="color:var(--sky)">elementos finitos 1D</a>, <a href="../galerkin/es.html" style="color:var(--sky)">el método de Galerkin</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: modos propios</h2>
+<p>Lectura opcional: de las figuras de Chladni al análisis modal de estructuras y a los niveles de energía de los semiconductores.</p>
+<details><summary>Las figuras de Chladni y el método de Ritz</summary>
+<p>A finales del siglo XVIII, E. F. F. Chladni espolvoreaba arena sobre placas metálicas y las hacía vibrar con un arco de violín: la arena se acumulaba en las líneas nodales y dibujaba las figuras que llevan su nombre. Para la placa cuadrada con bordes libres no existe una fórmula exacta. En 1909, Walther Ritz calculó estas figuras y sus frecuencias con el método que lleva su nombre, minimizando la energía entre combinaciones de funciones elegidas. Rayleigh había usado ideas parecidas en <i>The Theory of Sound</i>; por eso el método suele llamarse de Rayleigh–Ritz.</p>
+</details>
+<details><summary>El análisis modal en ingeniería</summary>
+<p>Antes de construirse, los puentes, los edificios altos, las alas de avión o las carcasas de motores se analizan calculando sus modos propios con elementos finitos: las frecuencias deben estar lejos de las del viento, el tráfico, los terremotos o los motores. Las matrices tienen millones de incógnitas, pero solo se calculan las primeras decenas o cientos de modos, justo los que una malla representa bien.</p>
+</details>
+<details><summary>Niveles de energía en nanoestructuras</summary>
+<p>En puntos cuánticos, hilos cuánticos y pozos cuánticos de semiconductores, los niveles de electrones y huecos se calculan resolviendo la ecuación de Schrödinger con elementos finitos, en geometrías realistas y con masas efectivas distintas en cada material. La matriz de masa de aquí se convierte en una matriz de «solapamiento», y el potencial entra en la matriz K, como en esta aplicación.</p>
+</details>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: valores propios con elementos finitos",
+ "PB":{"string":["Cuerda uniforme","λ = ω²","desplazamiento"],"heavy":["Cuerda con un tramo pesado","λ = ω²","desplazamiento"],"box":["Pozo infinito","E","ψ"],"well":["Pozo finito","E","ψ"],"osc":["Oscilador armónico","E","ψ"],"dbl":["Pozo doble","E","ψ"]},
+ "hint":{"string":"Cuerda fija en los extremos, con tensión y densidad 1: −u″ = λu, con ω = √λ.","heavy":"Entre x = 0,4 y x = 0,6 la densidad es 9 veces mayor: −u″ = λρ(x)u.","box":"Partícula entre dos paredes impenetrables: −ψ″ = Eψ (unidades con ħ²/2m = 1 y anchura de la caja 1).","well":"Pozo de anchura 0,4 y profundidad 400 en el centro de la caja: −ψ″ + V(x)ψ = Eψ.","osc":"V(x) = 3600 (x − 0,5)²: en la recta infinita los niveles exactos serían 60(2n + 1).","dbl":"Dos pozos separados por una barrera de altura 600: los niveles aparecen en parejas próximas."},
+ "mode":"modo","ex":"exacto","fem":"elementos finitos","lad":"Niveles","V":"V(x)","rho":"ρ(x)","sp":"Espectro de la malla: λₕ / λ para todos los modos","spx":"k / número de incógnitas","cons":"masa consistente","lump":"masa concentrada",
+ "KM":["K (rigidez)","M (masa)"],"conv":"Error relativo de los tres primeros valores","xn":"número de elementos N","you":"tu malla",
+ "th":["k","exacto","elementos finitos","error"],"x":"x",
+ "tb":["Elementos; incógnitas","Modo elegido: valor exacto","Modo elegido: elementos finitos","Error relativo del modo elegido","Modos con error menor del 1 %","Frecuencia angular ω = √λ (exacta; elementos finitos)"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PI=Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff'];
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sci=x=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a<1e-13)return '0';if(a>=0.01&&a<1e5)return dec(x,a>=100?1:a>=10?2:a>=1?3:4);const e=Math.floor(Math.log10(a));return dec(x/10**e,1)+'·10'+String(e).split('').map(c=>SUP[c]).join('');};
+const fm=v=>{const a=Math.abs(v);return a<5e-13?'0':a>=1000?dec(v,0):a>=100?dec(v,1):a>=10?dec(v,2):dec(v,3);};
+// ---- the problems: −u″ + V(x) u = λ ρ(x) u on [0, 1], u(0) = u(1) = 0
+const PR={string:{V:x=>0,r:x=>1},heavy:{V:x=>0,r:x=>x>0.4&&x<0.6?9:1,br:[0.4,0.6]},box:{V:x=>0,r:x=>1},well:{V:x=>Math.abs(x-0.5)<0.2?0:400,r:x=>1,br:[0.3,0.7]},
+  osc:{V:x=>3600*(x-0.5)**2,r:x=>1},dbl:{V:x=>600*(((x-0.5)/0.2)**2-1)**2,r:x=>1}};
+const QM=p=>!(p==='string'||p==='heavy');
+const P={pb:'string',ord:1,mass:'c',X:[...Array(9)].map((_,i)=>i/8),k:0,anim:false};
+// ---- reference: Numerov integration and bisection on the number of zeros (Sturm oscillation)
+const NR=20000;let REF={};
+function shoot(E,keep){const{V,r}=PR[P.pb],h=1/NR,g=x=>V(x)-E*r(x);let u0=0,u1=1e-6,g0=g(0),g1=g(h),z=0,out=keep?new Float64Array(NR+1):null;if(out){out[1]=u1;}
+  for(let i=1;i<NR;i++){const x=(i+1)*h,g2=g(x),u2=(2*u1*(1+5*h*h*g1/12)-u0*(1-h*h*g0/12))/(1-h*h*g2/12);if(u2*u1<0||(u2===0))z++;u0=u1;u1=u2;g0=g1;g1=g2;if(out)out[i+1]=u2;
+    if(!out&&Math.abs(u1)>1e250){u0/=1e250;u1/=1e250;}}return keep?out:{z,end:u1};}
+function count(E){const s=shoot(E);return s.z;}   // number of eigenvalues below E
+function eigRef(n){let lo=0,hi=50;while(count(hi)<n)hi*=2;let a=lo,b=hi;const out=[];
+  for(let k=0;k<n;k++){a=k?out[k-1]:lo;b=hi;for(let it=0;it<64;it++){const m=(a+b)/2;if(count(m)>k)b=m;else a=m;}out.push((a+b)/2);}return out;}
+function ref(n){const key=P.pb;if(!REF[key]||REF[key].length<n)REF[key]=eigRef(n);return REF[key];}
+function refVec(k){const E=ref(k+1)[k],u=shoot(E,true),{r}=PR[P.pb];let s=0;for(let i=0;i<=NR;i++)s+=u[i]*u[i]*r(i/NR)/NR;const c=1/Math.sqrt(s);for(let i=0;i<=NR;i++)u[i]*=c;return u;}
+// ---- finite elements
+const g4=[[-0.8611363115940526,0.3478548451374538],[-0.3399810435848563,0.6521451548625461],[0.3399810435848563,0.6521451548625461],[0.8611363115940526,0.3478548451374538]];
+const shp=(o,s)=>o===1?[[(1-s)/2,(1+s)/2],[-.5,.5]]:[[s*(s-1)/2,1-s*s,s*(s+1)/2],[s-.5,-2*s,s+.5]];
+const dofs=(o,e)=>o===1?[e,e+1]:[2*e,2*e+1,2*e+2];
+function mats(X,o,mass){const ne=X.length-1,n=o*ne+1,K=[...Array(n)].map(()=>new Float64Array(n)),M=[...Array(n)].map(()=>new Float64Array(n)),{V,r}=PR[P.pb];
+  // each element is cut at the jumps of V or ρ, and every piece gets 3 sub-cells × 4 Gauss points: the integrals are exact or nearly so
+  const BR=PR[P.pb].br||[];
+  for(let e=0;e<ne;e++){const a=X[e],b=X[e+1],h=b-a,d=dofs(o,e),cut=[-1,...BR.filter(x=>x>a&&x<b).map(x=>2*(x-a)/h-1),1];
+    for(let p=0;p<cut.length-1;p++){const s0=cut[p],s1=cut[p+1];for(let q=0;q<3;q++)for(const[s,w]of g4){
+      const ds=(s1-s0)/3,sc=s0+(q+.5)*ds+s*ds/2,x=(a+b)/2+sc*h/2,ww=w*ds/2,[N,dN]=shp(o,sc),vv=V(x),rr=r(x);
+      d.forEach((I,i)=>d.forEach((J,j)=>{K[I][J]+=ww*(dN[i]*dN[j]*2/h+vv*N[i]*N[j]*h/2);M[I][J]+=ww*rr*N[i]*N[j]*h/2;}));}}}
+  if(mass==='l')for(let i=0;i<n;i++){let s=0;for(let j=0;j<n;j++){s+=M[i][j];M[i][j]=0;}M[i][i]=s;}
+  // u = 0 at both ends: keep the interior unknowns
+  const id=[...Array(n-2)].map((_,i)=>i+1);return{K:id.map(i=>id.map(j=>K[i][j])),M:id.map(i=>id.map(j=>M[i][j])),n:n-2,Kf:K,Mf:M};}
+function jacobi(A){const n=A.length,M=A.map(r=>Float64Array.from(r)),Vv=[...Array(n)].map((_,i)=>{const r=new Float64Array(n);r[i]=1;return r;});
+  for(let sw=0;sw<100;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=M[p][q]**2;if(off<1e-22*n)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){const apq=M[p][q];if(Math.abs(apq)<1e-300)continue;const th=(M[q][q]-M[p][p])/(2*apq),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const a=M[k][p],b=M[k][q];M[k][p]=c*a-s*b;M[k][q]=s*a+c*b;}for(let k=0;k<n;k++){const a=M[p][k],b=M[q][k];M[p][k]=c*a-s*b;M[q][k]=s*a+c*b;}
+      for(let k=0;k<n;k++){const a=Vv[k][p],b=Vv[k][q];Vv[k][p]=c*a-s*b;Vv[k][q]=s*a+c*b;}}}
+  const ord=[...Array(n)].map((_,i)=>i).sort((i,j)=>M[i][i]-M[j][j]);return{val:ord.map(i=>M[i][i]),vec:ord.map(i=>Vv.map(r=>r[i]))};}
+// generalized problem K u = λ M u through the Cholesky factor of M
+function geig(K,M){const n=K.length;if(!n)return{val:[],vec:[]};const L=[...Array(n)].map(()=>new Float64Array(n));
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=M[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i===j?Math.sqrt(s):s/L[j][j];}
+  const Y=[...Array(n)].map(()=>new Float64Array(n));for(let c=0;c<n;c++)for(let i=0;i<n;i++){let s=K[i][c];for(let k=0;k<i;k++)s-=L[i][k]*Y[k][c];Y[i][c]=s/L[i][i];}   // Y = L⁻¹K
+  const C=[...Array(n)].map(()=>new Float64Array(n));for(let r=0;r<n;r++)for(let i=0;i<n;i++){let s=Y[r][i];for(let k=0;k<i;k++)s-=L[i][k]*C[r][k];C[r][i]=s/L[i][i];}   // C = Y L⁻ᵀ
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){const m=(C[i][j]+C[j][i])/2;C[i][j]=C[j][i]=m;}
+  const{val,vec}=jacobi(C),out=vec.map(y=>{const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k][i]*x[k];x[i]=s/L[i][i];}return x;});return{val,vec:out};}
+function nodes(X,o){const xn=[];for(let e=0;e<X.length-1;e++){xn.push(X[e]);if(o===2)xn.push((X[e]+X[e+1])/2);}xn.push(1);return xn;}
+const uni=N=>[...Array(N+1)].map((_,i)=>i/N);
+// convergence of the first three eigenvalues on uniform meshes (cached per problem, order and mass)
+let CONV=null,CK='';const NS=[2,3,4,6,8,12,16,24,32,40];
+function conv(){const key=P.pb+P.ord+P.mass;if(key===CK)return;CK=key;const r=ref(3);CONV=[[],[],[]];
+  for(const N of NS){const m=mats(uni(N),P.ord,P.mass);if(m.n<1)continue;const v=geig(m.K,m.M).val;for(let k=0;k<3;k++)if(k<v.length)CONV[k].push([N,Math.abs(v[k]-r[k])/r[k]]);}}
+let R=null;
+function compute(){const X=P.X,o=P.ord,m=mats(X,o,P.mass),g=geig(m.K,m.M),other=mats(X,o,P.mass==='c'?'l':'c'),g2=geig(other.K,other.M),rf=ref(Math.max(m.n,10));
+  P.k=Math.min(P.k,Math.max(0,m.n-1));const xn=nodes(X,o);let U=null;
+  if(m.n){const v=g.vec[P.k],Mf=m.M;let s=0;for(let i=0;i<m.n;i++)for(let j=0;j<m.n;j++)s+=v[i]*Mf[i][j]*v[j];U=[0,...Array.from(v).map(x=>x/Math.sqrt(s)),0];}
+  const RV=refVec(P.k);if(U){let ia=0;for(let i=1;i<U.length;i++)if(Math.abs(U[i])>Math.abs(U[ia]))ia=i;const ex=RV[Math.round(xn[ia]*NR)];if(ex*U[ia]<0)U=U.map(x=>-x);}
+  R={X,o,m,g,g2,rf,xn,U,RV,n:m.n,good:g.val.filter((v,k)=>Math.abs(v-rf[k])/rf[k]<0.01).length};}
+// ---- drawing helpers
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
+function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;
+  for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
+  for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
+  if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L+4,Tp+12,'left');}
+function legend(cx,items,x,y){cx.font=F12;for(const[t,c]of items){lab(cx,t,x,y,'right',c);x-=cx.measureText(t).width+14;}}
+// ---- figure 1: the chosen mode (left) and the ladder of levels (right)
+let G0=null,tt=0;
+function draw0(){const{x:cx,W,H}=CV[0],{X,o,xn,U,RV,g,rf}=R,pb=T.PB[P.pb],q=QM(P.pb),vert=W<600;cx.clearRect(0,0,W,H);
+  const lw=vert?0:Math.min(190,W*0.22),L=50,Rr=W-lw-16,Tp=28,B=H-58,mid=(Tp+B)/2;
+  // background: potential or density
+  const{V,r}=PR[P.pb];let vm=0;for(let i=0;i<=400;i++)vm=Math.max(vm,q?V(i/400):r(i/400));if(q)vm=Math.min(vm,2*R.rf[Math.min(7,R.rf.length-1)]);const Xs=v=>L+(Rr-L)*v;
+  if(vm>0&&(q?vm>0:vm>1)){cx.fillStyle=q?'rgba(255,209,102,.13)':'rgba(95,245,240,.13)';cx.beginPath();cx.moveTo(Xs(0),B);for(let i=0;i<=400;i++){const v=q?Math.min(V(i/400),vm):r(i/400)-1;cx.lineTo(Xs(i/400),B-(B-Tp)*0.85*v/(q?vm:vm-1));}cx.lineTo(Xs(1),B);cx.fill();
+    lab(cx,q?T.V:T.rho,Rr-4,Tp+12,'right',q?'#ffd166':'#5ff5f0');}
+  // the mode: amplitude scaled to the plot; the string oscillates when animated
+  const ph=P.anim&&!q?Math.cos(tt):1;let am=1e-12;for(let i=0;i<=NR;i+=50)am=Math.max(am,Math.abs(RV[i]));if(U)U.forEach(v=>am=Math.max(am,Math.abs(v)));const Y=v=>mid-(B-Tp)*0.42*v*ph/am;
+  line(cx,[[L,mid],[Rr,mid]],'rgba(255,255,255,.35)',1);
+  const ex=[];for(let i=0;i<=NR;i+=40)ex.push([Xs(i/NR),Y(RV[i])]);line(cx,ex,'#fff',1.6,[6,4]);
+  if(U)for(let e=0;e<X.length-1;e++){const d=dofs(o,e),p=[];for(let j=0;j<=24;j++){const s=-1+2*j/24,[N]=shp(o,s);p.push([Xs((X[e]+X[e+1])/2+s*(X[e+1]-X[e])/2),Y(d.reduce((t,I,i)=>t+U[I]*N[i],0))]);}line(cx,p,PAL[e%6],3);}
+  if(U)xn.forEach((x,i)=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(Xs(x),Y(U[i]),o===2&&i%2?2.5:3.5,0,TAU);cx.fill();});
+  // mesh with draggable vertices
+  for(let e=0;e<X.length-1;e++){cx.fillStyle=PAL[e%6];cx.fillRect(Xs(X[e])+1,B+12,Xs(X[e+1])-Xs(X[e])-2,5);}
+  X.forEach((x,i)=>{cx.fillStyle='#fff';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(Xs(x),B+14,i===0||i===X.length-1?5:7,0,TAU);cx.fill();cx.stroke();});
+  for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),Xs(v),B+36,'center');
+  lab(cx,vert?`${T.mode} ${P.k+1}: ${fm(rf[P.k])} / ${fm(g.val[P.k])}`:`${T.mode} ${P.k+1}: ${pb[1]} = ${fm(rf[P.k])} (${T.ex}); ${fm(g.val[P.k])} (${T.fem})`,vert?12:L,16,'left','#c9a7ff',F14);
+  G0={L,Rr,B:B+14,Xs};
+  // the ladder of levels: exact (white) and finite element (pink), at most 12 levels
+  if(vert){G0.lad=null;return;}
+  const lx0=W-lw,lx1=W-12,nl=Math.min(8,R.n),top=Math.max(rf[nl-1],g.val[nl-1])*1.05,ly=v=>B-(B-Tp)*v/top;lab(cx,T.lad,lx0,16,'left','#c9a7ff',F14);
+  if(q){cx.fillStyle='rgba(255,209,102,.10)';const vv=Math.min(vm,top);cx.fillRect(lx0,ly(vv),lx1-lx0,B-ly(vv));}
+  for(let k=0;k<nl;k++){const on=k===P.k;line(cx,[[lx0,ly(rf[k])],[lx0+(lx1-lx0)*0.45,ly(rf[k])]],'#fff',on?2.5:1.2);line(cx,[[lx0+(lx1-lx0)*0.55,ly(g.val[k])],[lx1,ly(g.val[k])]],on?'#ffd166':'#ff6fb5',on?2.5:1.5);
+    line(cx,[[lx0+(lx1-lx0)*0.45,ly(rf[k])],[lx0+(lx1-lx0)*0.55,ly(g.val[k])]],'rgba(255,255,255,.3)',1);}
+  lab(cx,T.ex,lx0,B+16,'left','#fff');lab(cx,T.fem,lx1,B+16,'right','#ff6fb5');G0.lad={lx0,lx1,ly,nl};}
+// ---- figure 2: the spectrum of the mesh, λₕ/λ for all modes, for both mass matrices
+function draw1(){const{x:cx,W,H}=CV[1],{g,g2,rf,n}=R;cx.clearRect(0,0,W,H);const L=50,Rr=W-12,Tp=48,B=H-46;
+  const cons=P.mass==='c'?g:g2,lump=P.mass==='c'?g2:g,pc=cons.val.map((v,k)=>[(k+1)/n,v/rf[k]]),pl=lump.val.map((v,k)=>[(k+1)/n,v/rf[k]]);
+  let lo=1,hi=1;pc.concat(pl).forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});lo=Math.max(0,lo-0.05);hi+=0.05;
+  const X=v=>L+(Rr-L)*v,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo);lab(cx,T.sp,L,16,'left','#c9a7ff',F14);
+  frame(cx,L,Rr,Tp,B,[0,.25,.5,.75,1],ticks(lo,hi,5),X,Y,T.spx,'',v=>dec(v,2),v=>dec(v,2));line(cx,[[L,Y(1)],[Rr,Y(1)]],'#fff',1.4,[6,4]);
+  for(const[p,col]of[[pc,'#ff6fb5'],[pl,'#5ff5f0']]){line(cx,p.map(([a,b])=>[X(a),Y(b)]),col,1.6);p.forEach(([a,b],k)=>{cx.fillStyle=k===P.k?'#ffd166':col;cx.beginPath();cx.arc(X(a),Y(b),k===P.k?5:2.8,0,TAU);cx.fill();});}
+  legend(cx,[[T.lump,'#5ff5f0'],[T.cons,'#ff6fb5']],Rr,34);}
+// ---- figure 3: the matrices K and M (left), convergence (right)
+function draw2(){const{x:cx,W,H}=CV[2],{m}=R,vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  const n=m.Kf.length,cs=Math.min((w-60)/(2*n),(hh-60)/n),gap=20,x0=(w-2*cs*n-gap)/2,y0=34;
+  [[m.Kf,T.KM[0]],[m.Mf,T.KM[1]]].forEach(([A,t],q)=>{const ox=x0+q*(cs*n+gap);let am=1e-300;A.forEach(r=>r.forEach(v=>am=Math.max(am,Math.abs(v))));lab(cx,t,ox+cs*n/2,y0-10,'center','#c9a7ff',F14);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=A[i][j],a=Math.abs(v)/am;cx.fillStyle='rgba(201,167,255,.05)';cx.fillRect(ox+j*cs,y0+i*cs,cs-(cs>4?1:0),cs-(cs>4?1:0));
+      if(a>1e-12){cx.fillStyle=v>0?rgba('#ff6fb5',0.2+0.8*Math.pow(a,.4)):rgba('#5ff5f0',0.2+0.8*Math.pow(a,.4));cx.fillRect(ox+j*cs,y0+i*cs,cs-(cs>4?1:0),cs-(cs>4?1:0));}}});
+  conv();const ox=vert?0:w,oy=vert?hh:0,L=ox+52,Rr=ox+w-12,Tp=oy+48,B=oy+hh-42;
+  const all=[].concat(...CONV.map(c=>c.map(p=>Math.max(p[1],1e-14))));let y0l=Math.floor(Math.log10(Math.min(...all))),y1=Math.ceil(Math.log10(Math.max(...all))+.05);if(y1-y0l<2)y0l=y1-2;
+  const X=v=>L+(Rr-L)*Math.log10(v/2)/Math.log10(20),Y=v=>B-(B-Tp)*(Math.log10(Math.max(v,1e-14))-y0l)/(y1-y0l),yt=[];for(let e=y0l;e<=y1;e+=Math.max(1,Math.round((y1-y0l)/5)))yt.push(10**e);
+  lab(cx,T.conv,L,oy+16,'left','#c9a7ff',F14);frame(cx,L,Rr,Tp,B,[2,4,10,20,40],yt,X,Y,T.xn,'',v=>String(v),v=>'10'+String(Math.round(Math.log10(v))).split('').map(c=>SUP[c]).join(''));
+  CONV.forEach((c,k)=>{line(cx,c.map(p=>[X(p[0]),Y(p[1])]),PAL[k],2);c.forEach(p=>{cx.fillStyle=PAL[k];cx.beginPath();cx.arc(X(p[0]),Y(p[1]),2.8,0,TAU);cx.fill();});});
+  const pw=2*P.ord,p0=CONV[0][2];if(p0)line(cx,[[X(p0[0]),Y(p0[1])],[X(40),Y(p0[1]*(p0[0]/40)**pw)]],'rgba(255,255,255,.4)',1,[3,3]),lab(cx,'∝ h'+(pw===2?'²':'⁴'),X(40)-2,Y(p0[1]*(p0[0]/40)**pw)-6,'right','rgba(255,255,255,.6)');
+  const ne=R.X.length-1;if(R.n>=1&&ne<=40){const e=Math.abs(R.g.val[0]-R.rf[0])/R.rf[0],x=X(ne),y=Y(e);cx.fillStyle='#ffd166';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,r=i%2?3.5:8;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}cx.closePath();cx.fill();cx.stroke();}
+  legend(cx,[[T.you,'#ffd166'],['λ₃',PAL[2]],['λ₂',PAL[1]],['λ₁',PAL[0]]],Rr,oy+36);}
+// ---- the table of modes in the side panel, and the main table
+function panel(){const{g,rf,n}=R,nl=Math.min(n,12);let h=`<tr>${T.th.map(t=>`<th>${t}</th>`).join('')}</tr>`;
+  for(let k=0;k<nl;k++){const e=(g.val[k]-rf[k])/rf[k];h+=`<tr data-k="${k}" class="${k===P.k?'on':''}"><td>${k+1}</td><td>${fm(rf[k])}</td><td>${fm(g.val[k])}</td><td style="color:${Math.abs(e)<0.01?'#8be36b':'#ff9f5a'}">${e>0?'+':''}${dec(100*e,Math.abs(e)<0.001?4:2)} %</td></tr>`;}
+  $('ml').innerHTML=h;$('ml').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>{P.k=+tr.dataset.k;draw();});}
+function table(){const{g,rf,n,X,good}=R,k=P.k,pb=T.PB[P.pb],r=[[T.tb[0],`${X.length-1}; ${n}`],[T.tb[1],`${pb[1]} = ${fm(rf[k])}`],[T.tb[2],`${pb[1]} = ${fm(g.val[k])}`],[T.tb[3],sci((g.val[k]-rf[k])/rf[k])],[T.tb[4],`${good} ${T.of} ${n}`]];
+  if(!QM(P.pb))r.push([T.tb[5],`${fm(Math.sqrt(rf[k]))}; ${fm(Math.sqrt(g.val[k]))}`]);$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(s){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+s)}`;}
+function draw(){compute();draw0();draw1();draw2();panel();table();$('nev').textContent=P.X.length-1;$('hi').textContent=T.hint[P.pb];$('an').disabled=QM(P.pb);
+  mail(`problem ${P.pb}, order ${P.ord}, mass ${P.mass}, mode ${P.k+1}, nodes ${P.X.map(v=>v.toFixed(3)).join(' ')}`);}
+// ---- controls
+$('pb').onchange=()=>{P.pb=$('pb').value;P.k=0;CK='';draw();};$('ord').onchange=()=>{P.ord=+$('ord').value;draw();};$('ms').onchange=()=>{P.mass=$('ms').value;draw();};
+$('ne').oninput=()=>{P.X=uni(+$('ne').value);draw();};$('uni').onclick=()=>{P.X=uni(P.X.length-1);draw();};
+$('ref').onclick=()=>{if(P.X.length-1>20)return;const X=[];for(let i=0;i<P.X.length-1;i++)X.push(P.X[i],(P.X[i]+P.X[i+1])/2);X.push(1);P.X=X;$('ne').value=P.X.length-1;draw();};
+let raf=0,t0=0;$('an').onchange=()=>{P.anim=$('an').checked;if(P.anim&&!raf){t0=performance.now();const f=t=>{tt=(t-t0)/1000*TAU*0.6*Math.sqrt(R.g.val[P.k]/R.g.val[0]);draw0();raf=P.anim&&!QM(P.pb)?requestAnimationFrame(f):0;if(!raf){tt=0;draw0();}};raf=requestAnimationFrame(f);}};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.onpointerdown=e=>{if(!G0)return;const[x,y]=pos(e);if(G0.lad&&x>=G0.lad.lx0){let b=0,bd=1e9;for(let k=0;k<G0.lad.nl;k++){const d=Math.abs(G0.lad.ly(R.rf[k])-y);if(d<bd){bd=d;b=k;}}P.k=b;draw();return;}
+   if(Math.abs(y-G0.B)>22)return;let b=-1,bd=18;for(let i=1;i<P.X.length-1;i++){const d=Math.abs(G0.Xs(P.X[i])-x);if(d<bd){bd=d;b=i;}}if(b<0)return;dr=b;c.setPointerCapture(e.pointerId);e.preventDefault();};
+ c.onpointermove=e=>{if(dr<0)return;const[x]=pos(e);P.X[dr]=Math.min(P.X[dr+1]-0.004,Math.max(P.X[dr-1]+0.004,(x-G0.L)/(G0.Rr-G0.L)));draw();};c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get R(){return R;},get CONV(){return CONV;},ref,draw,mats,geig,uni};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T02:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

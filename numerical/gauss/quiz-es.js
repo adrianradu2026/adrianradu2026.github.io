@@ -1,0 +1,11 @@
+// Preguntas del cuestionario de la aplicación sobre la cuadratura de Gauss (español).
+const QUIZ=[
+ {make(){const n=qr(2,12);return{q:`¿Cuál es el grado de exactitud de la regla de Gauss–Legendre con ${n} nodos?`,a:2*n-1,u:"",tol:0.001,e:`El grado es 2n − 1 = ${2*n-1}.`};}},
+ {make(){const d=qr(3,21);const n=Math.ceil((d+1)/2);return{q:`¿Cuántos nodos de Gauss–Legendre se necesitan, como mínimo, para integrar exactamente un polinomio de grado ${d}?`,a:n,u:"",tol:0.001,e:`Hace falta 2n − 1 ≥ ${d}, así que n = ${n}.`};}},
+ {make(){const c=qr(1,9);const v=c*(5/9*Math.exp(-Math.sqrt(.6))+8/9+5/9*Math.exp(Math.sqrt(.6)));return{q:`Calcula la aproximación de Gauss con 3 nodos de la integral de ${c}·eˣ en [−1, 1] (nodos 0, ±√(3/5); pesos 8/9, 5/9).`,a:v,u:"",tol:0.001,e:`${c}·[8/9 + 5/9·(e^(−0,7746) + e^(0,7746))] = ${qf(v)}.`};}},
+ {make(){const a=qr(1,5);const v=2*a*a/3;return{q:`La regla de Gauss con 2 nodos, ±1/√3, tiene pesos 1. Calcula la aproximación de la integral de ${a}²x² en [−1, 1].`,a:v,u:"",tol:0.001,e:`${a*a}·(1/3 + 1/3) = ${qf(v)}, igual al valor exacto, ya que el grado 2 ≤ 3.`};}},
+ {q:"¿Cuánto vale la suma de los pesos de cualquier regla exacta para las constantes, en el intervalo [−1, 1]?",a:2,u:"",tol:0.001,e:"La integral de 1 en [−1, 1] es 2, así que Σ wᵢ = 2."},
+ {q:"¿Por qué los nodos de Gauss son las raíces del polinomio de Legendre Pₙ?",o:["Pₙ es ortogonal a todos los polinomios de grado menor, y el término q·Pₙ se anula en los nodos","porque las raíces de Pₙ son equiespaciadas","porque Pₙ tiene coeficientes enteros"],a:0,e:"El resto de la división entre Pₙ se integra exactamente por interpolación, y el cociente no contribuye."},
+ {q:"¿Por qué no se usan reglas de Newton–Cotes con muchos nodos?",o:["aparecen pesos negativos y la suma de |wᵢ| crece, amplificando los errores","porque los nodos no incluyen los extremos","porque el grado de exactitud baja"],a:0,e:"Desde 9 nodos aparecen pesos negativos; la regla se vuelve inestable."},
+ {q:"¿Para qué tipo de funciones casi desaparece la ventaja de la cuadratura de Gauss?",o:["para funciones no suaves, como |x|","para polinomios de grado alto","para funciones exponenciales"],a:0,e:"El error depende de la derivada de orden 2n, que no existe para |x|."},
+];

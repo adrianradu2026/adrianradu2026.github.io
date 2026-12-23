@@ -1,0 +1,27 @@
+// Quiz questions for the finite element eigenvalue app (English).
+const QUIZ=[
+ {make(){const n=qr(1,6);return{q:`Calculate: in an infinite well of width 1, in units with ħ²/2m = 1, what is the energy of level n = ${n}?`,a:(n*Math.PI)**2,u:"",tol:0.01,
+  e:`ψ = sin(nπx) satisfies −ψ″ = (nπ)² ψ, so E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
+ {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calculate: for a uniform string with ${N} linear elements and consistent mass, the relative error of mode ${k} is approximately (kπh)²/12. What is it, in percent?`,a:100*t*t/12,u:"%",tol:0.02,
+  e:`h = 1/${N}, kπh = ${qf(t)}, (kπh)²/12 = ${qf(t*t/12)}, that is ${qf(100*t*t/12)}%.`};}},
+ {q:"Calculate: a string with 2 equal linear elements has a single interior node. With consistent mass, K = 4 and M = 1/3. What is λ₁ (exact: π² ≈ 9.87)?",a:12,u:"",tol:0.001,
+  e:"λ = K/M = 4/(1/3) = 12, 22% above the exact value. With lumped mass, M = 1/2 and λ = 8, 19% below it."},
+ {make(){const Lm=qr(5,12)/10,Tn=qr(50,200),mu=qr(2,9)/1000;const f=Math.sqrt(Tn/mu)/(2*Lm);return{q:`Calculate: the fundamental frequency of a string of length ${qf(Lm)} m, stretched with ${Tn} N, with linear density ${qf(mu)} kg/m.`,a:f,u:"Hz",tol:0.01,
+  e:`f₁ = (1/2L)·√(T/μ) = √(${Tn}/${qf(mu)})/(2·${qf(Lm)}) ≈ ${qf(f)} Hz.`};}},
+ {q:"With consistent mass and exactly computed integrals, the computed eigenvalues are:",o:["greater than or equal to the exact ones","less than or equal to the exact ones","sometimes larger, sometimes smaller"],a:0,
+  e:"The method is of Rayleigh–Ritz type: the minimum principle for eigenvalues gives upper bounds."},
+ {q:"What does lumped mass do?",o:["puts the mass at the nodes, and the matrix M becomes diagonal","increases the total mass","removes the stiffness matrix"],a:0,
+  e:"Each row of the consistent matrix is added onto the diagonal. The total mass stays the same, and for the uniform string the eigenvalues come out below the exact ones."},
+ {q:"About how many linear elements per half-wave are needed for a 1% error in an eigenvalue?",o:["about 9","about 2","about 100"],a:0,
+  e:"From (kπh)²/12 = 0.01 it follows that kπh ≈ 0.35, that is, about 9 elements over the length 1/k of a half-wave."},
+ {q:"How does the error of an eigenvalue decrease with quadratic elements?",o:["as h⁴","as h²","as h"],a:0,
+  e:"The eigenvalue error is of the order of the square of the error in the energy norm, which is h² for quadratic elements."},
+ {q:"A mesh has 39 unknowns. How many of its modes are accurate?",o:["only the first few","all 39","half, exactly 19"],a:0,
+  e:"The high modes do not have enough nodes per half-wave. With 40 linear elements only 4 modes have an error below 1%."},
+ {q:"In the Schrödinger equation, which matrix does the potential V(x) enter?",o:["the matrix K, as ∫ V φᵢ φⱼ dx","the matrix M","neither; it is added to the eigenvalues"],a:0,
+  e:"The term V ψ is on the left side of the equation, next to −ψ″, so it contributes to the “stiffness” matrix."},
+ {q:"Why do the levels of the double well come in close pairs?",o:["tunnelling through the barrier splits the levels into symmetric and antisymmetric ones","discretization error","lumped mass"],a:0,
+  e:"Without tunnelling the two wells would have identical levels. Tunnelling couples them, and the levels split slightly, by 4.16 here."},
+ {q:"How does the app find the reference values?",o:["it counts the zeros of the numerically integrated solution (Sturm's theorem) and bisects","it diagonalizes a very large matrix","it uses exact formulas for every problem"],a:0,
+  e:"The number of zeros of the solution for a trial value λ equals the number of eigenvalues smaller than λ."}
+];

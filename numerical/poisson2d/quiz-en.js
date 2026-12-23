@@ -1,0 +1,14 @@
+// Quiz questions for the 2D Poisson equation app (English).
+const QUIZ=[
+ {make(){const r0=qr(1,4),R=qr(6,15),r=qr(r0+1,R-1);const u=Math.log(R/r)/Math.log(R/r0);return{q:`Calculate: in a coaxial cable, the inner conductor (radius ${r0} mm) is at 1 V and the outer one (radius ${R} mm) at 0 V. What is the potential at radius ${r} mm?`,a:u,u:"V",tol:0.01,
+  e:`u = ln(R/r)/ln(R/r₀) = ln(${R}/${r})/ln(${R}/${r0}) ≈ ${qf(u)} V.`};}},
+ {make(){const r0=qr(1,4),R=qr(6,15),V=qr(1,20)*10,r=qr(r0,R);const E=V/(r*1e-3*Math.log(R/r0));return{q:`Calculate the electric field strength in the same kind of cable, with r₀ = ${r0} mm, R = ${R} mm and voltage ${V} V, at radius r = ${r} mm.`,a:E,u:"V/m",tol:0.01,
+  e:`E = V/(r·ln(R/r₀)) = ${V}/(${qf(r*1e-3)} m · ln(${R}/${r0})) ≈ ${qf(E)} V/m.`};}},
+ {make(){const N=qr(200,800,50),k=qr(2,4);return{q:`Calculate: a 2D mesh has ${N} nodes. About how many nodes does it have after ${k} uniform refinements, if each refinement multiplies the number of nodes by 4?`,a:N*4**k,u:"",tol:0.01,e:`${N}·4^${k} = ${N*4**k}.`};}},
+ {make(){const a=qr(2,9);return{q:`Calculate: the error estimator falls as N^(−1/2), where N is the number of nodes. By what factor must N grow for the estimator to drop ${a} times?`,a:a*a,u:"",tol:0.01,e:`N^(−1/2) drops ${a} times when N grows ${a}² = ${a*a} times.`};}},
+ {q:"What does the error estimator used in the app measure?",o:["the jumps of the normal derivative of the approximate solution between triangles, plus the residual of the equation inside each triangle","the difference from the exact solution","the number of nodes in each triangle"],a:0,e:"It is an a posteriori estimator: it uses only the computed solution, not the exact one."},
+ {q:"Where do the nodes gather during adaptive refinement of the capacitor?",o:["at the ends and corners of the plates, where the field is strongest","in the middle between the plates","evenly, over the whole domain"],a:0,e:"There the solution changes fastest and the jumps of the gradient are largest."},
+ {q:"What does Dörfler’s marking criterion, used here, say?",o:["mark the largest η_T until they hold a fixed fraction of the total η²","mark all triangles","mark the triangles with the largest area"],a:0,e:"Here the fraction is 1/2: few triangles if the error is concentrated, many if it is spread out."},
+ {q:"Why does adaptive refinement gain little for the L-shape with a uniform source?",o:["because the error is spread over the whole domain, not just at the corner","because the L-shape has no corners","because the source is zero"],a:0,e:"The gain is large when the error is concentrated, for example near a charge or at the edges of electrodes."},
+ {q:"Which equation does the app solve?",o:["−Δu = f, with u fixed on the boundaries","the wave equation","the time-dependent Schrödinger equation"],a:0,e:"It is the Poisson equation; without charges, the Laplace equation."},
+];

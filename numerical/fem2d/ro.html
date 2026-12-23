@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funcții de formă și asamblare în 2D</title>
+<meta name="description" content="Aplicație interactivă: elementul finit liniar pe triunghiuri pentru ecuația Poisson. Funcțiile de formă ca piramide, matricea locală a unui triunghi, asamblarea matricei de rigiditate rare pas cu pas, condițiile la limită, soluția ca suprafață și convergența erorii.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/fem2d/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/fem2d/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/fem2d/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/fem2d/">
+<link rel="canonical" href="https://adrianradu.com/numerical/fem2d/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Funcții de formă și asamblare în 2D">
+<meta property="og:description" content="Aplicație interactivă: elementul finit liniar pe triunghiuri pentru ecuația Poisson. Funcțiile de formă ca piramide, matricea locală a unui triunghi, asamblarea matricei de rigiditate rare pas cu pas, condițiile la limită, soluția ca suprafață și convergența erorii.">
+<meta property="og:url" content="https://adrianradu.com/numerical/fem2d/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/fem2d/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/10}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Funcții de formă și asamblare în 2D</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>În două dimensiuni, funcția de formă a unui nod este o <span class="hl hw">piramidă</span>: valoarea 1 în nod, 0 în toate celelalte, plană pe fiecare triunghi. Fiecare triunghi contribuie cu o <span class="hl hc">matrice 3×3</span>, iar matricea mare a problemei se adună din aceste bucăți, triunghi cu triunghi. Aici rezolvi ecuația Poisson −Δu = f și vezi cum o rețea simplă devine o <span class="hl hb">matrice rară</span> și apoi o suprafață.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Funcții de formă și asamblare în 2D — figura 1 din 3: rețeaua de triunghiuri, funcția de formă a nodului ales ca piramidă, soluția sau eroarea ca suprafață în perspectivă"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Funcții de formă și asamblare în 2D — figura 2 din 3: matricea de rigiditate a tuturor nodurilor, colorată după triunghiul care a contribuit sau după semn, cu nodurile de pe margine eliminate"></canvas></div>
+<div class="pc"><h3>Asamblarea</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Funcții de formă și asamblare în 2D — figura 3 din 3: triunghiul curent cu gradienții celor trei funcții de formă și convergența erorii în funcție de numărul de elemente"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Un click pe un nod interior îl alege; în vederea „rețeaua”, nodurile interioare se pot și trage cu mouse-ul sau cu degetul.</p>
+<h3>Scenariul 1. Piramida unui nod</h3><ol><li>Setările inițiale: N = 4, diagonalele toate la fel, figura de sus arată funcția de formă a nodului ales.</li><li>Fă click pe alte noduri interioare. Schimbă apoi diagonalele în „alternate” și în „în cruce”.</li></ol>
+<p><b>Ce observi:</b> funcția de formă are valoarea 1 în nodul ales și 0 în toate celelalte noduri; pe fiecare triunghi este un plan. Ea este nenulă doar pe triunghiurile care au acel nod ca vârf: 6 triunghiuri când diagonalele sunt toate la fel, 4 sau 8 când alternează. Două funcții de formă se „văd” una pe alta, adică dau un element nenul în matrice, doar dacă nodurile lor sunt unite printr-o latură.</p>
+<h3>Scenariul 2. Matricea unui triunghi</h3><ol><li>Setările inițiale. Apasă <b>Element următor</b> și citește matricea locală din panoul de sub pseudocod.</li><li>Mută N la 8 și la 16 și citește din nou primul element.</li></ol>
+<p><b>Ce observi:</b> pentru triunghiul dreptunghic isoscel, matricea locală are elementele 1 și ½ pe diagonală și −½, −½, 0 în afara ei; elementul 0 corespunde laturii opuse unghiului drept. Numerele nu depind de mărimea triunghiului: în 2D, matricea de rigiditate a ecuației Laplace depinde doar de unghiuri. Fiecare element din afara diagonalei este −½·cot θ, unde θ este unghiul opus laturii. Gradienții din figura de jos sunt perpendiculari pe laturile opuse.</p>
+<h3>Scenariul 3. Asamblarea pas cu pas</h3><ol><li>Setările inițiale. Apasă <b>Asamblează pas cu pas</b> și urmărește triunghiul galben și cele 9 căsuțe pe care le atinge în matrice.</li><li>După asamblare, alege culoarea matricei „după semn și valoare”.</li></ol>
+<p><b>Ce observi:</b> fiecare triunghi adaugă 9 numere în matrice, pe rândurile și coloanele celor trei noduri ale lui. Un nod interior primește pe diagonală contribuții de la 6 triunghiuri, care se adună la 4; vecinii de pe orizontală și verticală primesc −1, iar cei de pe diagonală 0. Este exact schema cu 5 puncte a diferențelor finite pentru laplacian: pe o rețea regulată, cele două metode dau aceeași matrice. Suma fiecărui rând este 0, pentru că o funcție constantă are gradient nul.</p>
+<h3>Scenariul 4. O matrice aproape goală</h3><ol><li>Setările inițiale (N = 4), apoi N = 8 și N = 16. Citește rândul „Elemente nenule în K”.</li></ol>
+<p><b>Ce observi:</b> cu N = 4, matricea are 105 elemente nenule din 625 (16,8 %); cu N = 16, 1377 din 83 521 (1,6 %). Cu diagonalele toate la fel, fiecare rând are cel mult 7 elemente nenule, oricât de mare ar fi rețeaua. Programele de element finit păstrează doar aceste elemente și folosesc rezolvitori pentru matrice rare: altfel, o rețea cu un milion de noduri ar cere o matrice cu 10¹² numere.</p>
+<h3>Scenariul 5. Convergența</h3><ol><li>Sursa sin πx · sin πy, figura de sus pe „eroarea”. Privește graficul convergenței pentru cele trei feluri de diagonale.</li></ol>
+<p><b>Ce observi:</b> la fiecare înjumătățire a pasului, eroarea L² scade de circa 4 ori (0,160 → 0,042 → 0,011 → 0,0027 pentru diagonalele toate la fel), iar eroarea în energie de circa 2 ori: h² și h, ca în 1D. Rețeaua în cruce are de 2 ori mai multe triunghiuri și eroarea de circa 3,5 ori mai mică la același N. Eroarea nu este peste tot la fel de mare: suprafața erorii are un model regulat, legat de orientarea diagonalelor.</p>
+<h3>Scenariul 6. Unghiuri obtuze</h3><ol><li>N = 8, sursa sin πx · sin πy. Apasă <b>Deformează rețeaua</b> și citește rândul „Elemente pozitive în afara diagonalei”.</li><li>Alege vederea „rețeaua” și trage câteva noduri până când unele triunghiuri devin foarte turtite.</li></ol>
+<p><b>Ce observi:</b> pe rețeaua regulată nu există elemente pozitive în afara diagonalei. După deformare apar 64, colorate în roșu în matrice: ele apar când suma celor două unghiuri opuse unei laturi depășește 180°, adică exact când rețeaua încetează să fie Delaunay. Eroarea L² crește doar puțin (de la 0,042 la 0,049), dar o matrice cu elemente pozitive poate da soluții cu oscilații nefizice în alte probleme.</p>
+<h3>Scenariul 7. Colțul intrând</h3><ol><li>Domeniul în formă de L, sursa constantă, N = 8. Figura de sus pe „soluția u”.</li><li>Mărește N până la 16.</li></ol>
+<p><b>Ce observi:</b> soluția este o „cocoașă” turtită spre colțul intrând, unde gradientul ei devine infinit. Pe domeniul în L nu se cunoaște o soluție exactă simplă, de aceea eroarea nu se poate calcula. În astfel de colțuri, rețelele uniforme converg mai încet decât h², iar programele reale le rafinează local.</p>
+
+</div>
+</div>
+<aside>
+<h2>Asamblarea pas cu pas</h2>
+<div class="row"><button id="stp"></button><button id="run"></button></div>
+<button id="all"></button>
+<h2>Problema</h2>
+<div class="row"><div><label for="dm">Domeniul</label><select id="dm"><option value="sq" selected>pătrat</option><option value="L">formă de L</option></select></div>
+<div><label for="pb">Sursa f</label><select id="pb"><option value="sin" selected>sin πx · sin πy</option><option value="poly">polinomială</option><option value="one">constantă, f = 1</option><option value="gauss">localizată (gaussiană)</option></select></div></div>
+<h2>Rețeaua</h2>
+<div><label for="N">Elemente pe latură N: <b id="Nv"></b></label><input id="N" type="range" min="2" max="16" step="1" value="4"></div>
+<div><label for="dg">Diagonalele</label><select id="dg"><option value="r" selected>toate la fel</option><option value="a">alternate</option><option value="x">în cruce (4 triunghiuri)</option></select></div>
+<div class="row"><button id="jg">Deformează rețeaua</button><button id="rp">Rețea regulată</button></div>
+<h2>Afișarea</h2>
+<div class="row"><div><label for="vw">Figura de sus</label><select id="vw"><option value="mesh">rețeaua</option><option value="shape" selected>funcția de formă φ</option><option value="sol">soluția u</option><option value="err">eroarea</option></select></div>
+<div><label for="cl">Culoarea matricei</label><select id="cl"><option value="el" selected>după triunghi</option><option value="val">după semn și valoare</option></select></div></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Funcțiile de formă liniare</summary><p>Pe un triunghi cu vârfurile (xᵢ, yᵢ), funcția de formă a vârfului i este φᵢ = (aᵢ + bᵢx + cᵢy)/(2A), unde A este aria, bᵢ = yⱼ − yₖ și cᵢ = xₖ − xⱼ, cu (i, j, k) în ordine circulară. Gradientul ei este constant, (bᵢ, cᵢ)/(2A), perpendicular pe latura opusă și cu mărimea 1/hᵢ, unde hᵢ este înălțimea din vârful i. Pe întreaga rețea, φᵢ este piramida formată din planele triunghiurilor din jurul nodului.</p></details>
+<details><summary>Matricea locală</summary><p>Pentru −Δu = f, forma slabă este ∫ ∇u·∇v = ∫ f v. Cu u = Σ Uⱼ φⱼ și v = φᵢ, elementul matricei locale este Kᵢⱼ = A ∇φᵢ·∇φⱼ = (bᵢbⱼ + cᵢcⱼ)/(4A). Elementele din afara diagonalei sunt −½·cot θ, unde θ este unghiul opus laturii comune, iar fiecare rând are suma 0. Vectorul sursei se calculează aici cu regula mijloacelor laturilor, exactă pentru polinoame de gradul 2.</p></details>
+<details><summary>Condițiile la limită și rezolvarea</summary><p>Valoarea u = 0 pe margine este impusă eliminând rândurile și coloanele nodurilor de margine. Matricea rămasă este simetrică și pozitiv definită, iar sistemul este rezolvat cu descompunerea Cholesky în bandă, cu nodurile numerotate pe rânduri: lățimea de bandă este aproximativ N, deci costul crește ca N⁴, nu ca N⁶.</p></details>
+<details><summary>Erorile</summary><p>Eroarea L² compară u_h cu soluția exactă în tot domeniul; eroarea în energie compară gradienții. Ambele sunt calculate aici cu o regulă de integrare cu 7 puncte pe fiecare triunghi și sunt relative la mărimea soluției exacte. Pentru elementele liniare, teoria dă eroare proporțională cu h în energie și cu h² în L², dacă soluția este netedă și unghiurile triunghiurilor nu degenerează.</p></details>
+<p>Simplificări: domeniul pătrat de latură 1 sau în formă de L; rețele structurate, eventual deformate; doar elemente liniare; condiția u = 0 pe toată marginea; matricea afișată conține toate nodurile, cu nodurile de margine întunecate după impunerea condiției.</p>
+<p>Surse: R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); M. J. Turner, R. W. Clough, H. C. Martin și L. J. Topp, J. Aeronaut. Sci. 23, 805 (1956); O. C. Zienkiewicz, R. L. Taylor și J. Z. Zhu, <i>The Finite Element Method: Its Basis and Fundamentals</i>, cap. 3–6; G. Strang și G. Fix, <i>An Analysis of the Finite Element Method</i>, cap. 1–3; C. Johnson, <i>Numerical Solution of Partial Differential Equations by the Finite Element Method</i>, cap. 4. Aplicații înrudite în această serie: <a href="../fem1d/ro.html" style="color:var(--sky)">elementul finit 1D</a>, <a href="../mesh2d/ro.html" style="color:var(--sky)">rețele de triunghiuri</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: triunghiuri care țin în picioare structuri</h2>
+<p>Lectură facultativă: de unde vin triunghiurile elementului finit și unde se folosesc azi.</p>
+<details><summary>Courant, 1943, și inginerii aeronautici, 1956</summary>
+<p>În 1943, Richard Courant a rezolvat o problemă de torsiune cu funcții liniare pe porțiuni pe triunghiuri, exact funcțiile din această aplicație, dar ideea a rămas aproape neobservată. Peste un deceniu, la Boeing, M. J. Turner, R. W. Clough și colegii lor calculau aripi de avion împărțite în triunghiuri și au publicat metoda în 1956. Numele de „element finit” a fost dat de Clough în 1960.</p>
+</details>
+<details><summary>De la triunghiuri la tetraedre</summary>
+<p>În trei dimensiuni, triunghiurile devin tetraedre, iar piramidele devin funcții liniare pe tetraedre. Matricea locală are 4×4 elemente, dar asamblarea este aceeași. Simulările de rezistență pentru piese mecanice, de câmp electromagnetic pentru motoare și antene sau de transfer termic pentru procesoare folosesc milioane de astfel de elemente.</p>
+</details>
+<details><summary>Elemente de ordin mai mare</summary>
+<p>Pe fiecare triunghi se pot folosi și polinoame de gradul 2 sau 3, cu noduri suplimentare pe laturi și în interior. Eroarea scade mai repede cu h, iar suprafețele curbe se pot aproxima cu laturi curbe. Pentru soluții netede, un element pătratic face adesea treaba multor elemente liniare.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: funcții de formă și asamblare în 2D",
+ "step":"▶ Element următor","run":"▶▶ Asamblează pas cu pas","pause":"■ Oprește","all":"Arată rezultatul final",
+ "pc":["K = 0, F = 0 (toate nodurile)","pentru fiecare triunghi e cu nodurile i, j, k:","  aria A și gradienții ∇φ (constanți pe triunghi)","  Kₑ[a][b] = A·∇φₐ·∇φ_b,  Fₑ[a] ≈ ∫ f φₐ","  adună Kₑ în K și Fₑ în F (rândurile i, j, k)","impune u = 0 pe margine: elimină rândurile","rezolvă K U = F"],
+ "idle":"Apasă <b>Element următor</b> ca să urmărești asamblarea, triunghi cu triunghi. Până atunci se vede rezultatul final.",
+ "el":(e,n,ijk,A)=>`Triunghiul <b>${e}</b> din ${n}, cu nodurile <b>${ijk}</b>, aria A = ${A}. Matricea lui locală:`,
+ "bc":(nb,nf)=>`Cele <b>${nb}</b> noduri de pe margine au u = 0: rândurile și coloanele lor sunt eliminate. Rămân <b>${nf}</b> necunoscute.`,
+ "sol":(nf)=>`Sistemul cu ${nf} necunoscute este rezolvat (Cholesky, în bandă). Soluția este o suprafață formată din plăci triunghiulare plane.`,
+ "V":{"mesh":"rețeaua","shape":"funcția de formă φ","sol":"soluția u","err":"eroarea u − u_exact"},
+ "mx":"Matricea de rigiditate K (toate nodurile)","pos":"pozitiv","neg":"negativ","zero":"zero","pof":"pozitiv în afara diagonalei",
+ "loc":"Elementul curent: gradienții funcțiilor de formă","cv":"Convergența erorii","Lh":"eroarea L²","Eh":"eroarea în energie","noex":"Pentru această problemă nu există o soluție exactă cunoscută.",
+ "N":"elemente pe latură N","sel":i=>`nodul ales: ${i}`,"drag":"Nodurile interioare se pot trage cu mouse-ul în vederea „rețeaua”.",
+ "tb":["Noduri (total; necunoscute)","Triunghiuri","Elemente nenule în K (din total)","Suma elementelor unui rând al lui K","Elemente pozitive în afara diagonalei","Valoarea maximă a lui u_h","Eroarea maximă la noduri","Eroarea L² (relativă)"],"of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PI=Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff'];
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sci=x=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,e>=1?2:4):dec(m,2)+'·10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);};
+// ---- problems: source f and, where known, the exact solution (on the unit square, u = 0 on the boundary)
+const PB={sin:{f:(x,y)=>2*PI*PI*Math.sin(PI*x)*Math.sin(PI*y),u:(x,y)=>Math.sin(PI*x)*Math.sin(PI*y),ux:(x,y)=>PI*Math.cos(PI*x)*Math.sin(PI*y),uy:(x,y)=>PI*Math.sin(PI*x)*Math.cos(PI*y)},
+  poly:{f:(x,y)=>32*(x*(1-x)+y*(1-y)),u:(x,y)=>16*x*(1-x)*y*(1-y),ux:(x,y)=>16*(1-2*x)*y*(1-y),uy:(x,y)=>16*x*(1-x)*(1-2*y)},
+  one:{f:()=>1},gauss:{f:(x,y)=>40*Math.exp(-((x-.3)**2+(y-.35)**2)/0.006)}};
+const P={N:4,diag:'r',dom:'sq',pb:'sin',view:'shape',sel:-1,pert:{},color:'el'};
+// ---- mesh: structured N×N squares, each split into two triangles (or four, criss-cross)
+function mesh(N,diag,dom,pert){const pts=[],id={},tri=[],inL=(i,j)=>dom!=='L'||!(i>N/2&&j>N/2);
+  const add=(x,y,k)=>{if(id[k]===undefined){id[k]=pts.length;pts.push([x,y]);}return id[k];};
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const cornerOK=dom!=='L'||!(i>N/2&&j>N/2)||false;if(dom==='L'&&i>N/2&&j>N/2)continue;add(i/N,j/N,i+','+j);}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(dom==='L'&&i>=N/2&&j>=N/2)continue;const a=id[i+','+j],b=id[(i+1)+','+j],c=id[(i+1)+','+(j+1)],d=id[i+','+(j+1)];
+    if(diag==='x'){const m=add((i+.5)/N,(j+.5)/N,'m'+i+','+j);tri.push([a,b,m],[b,c,m],[c,d,m],[d,a,m]);}
+    else if(diag==='r'||(diag==='a'&&(i+j)%2===0))tri.push([a,b,c],[a,c,d]);else tri.push([a,b,d],[b,c,d]);}
+  // boundary nodes: on the outer square sides or on the re-entrant sides of the L
+  const bnd=pts.map(([x,y])=>{const e=1e-9;return x<e||y<e||x>1-e||y>1-e||(dom==='L'&&((Math.abs(x-.5)<e&&y>=.5-e)||(Math.abs(y-.5)<e&&x>=.5-e)));});
+  Object.entries(pert).forEach(([k,v])=>{const i=+k;if(i<pts.length&&!bnd[i])pts[i]=v.slice();});
+  return{pts,tri,bnd};}
+// ---- element matrices for linear triangles
+function elem(p,t){const[a,b,c]=t.map(k=>p[k]),A2=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]),A=Math.abs(A2)/2;
+  const bx=[b[1]-c[1],c[1]-a[1],a[1]-b[1]],cy=[c[0]-b[0],a[0]-c[0],b[0]-a[0]],g=[0,1,2].map(i=>[bx[i]/A2,cy[i]/A2]);   // ∇φ_i = (b_i, c_i)/(2A)
+  const K=[0,1,2].map(i=>[0,1,2].map(j=>A*(g[i][0]*g[j][0]+g[i][1]*g[j][1])));return{A,g,K};}
+function load(p,t,f,A){const[a,b,c]=t.map(k=>p[k]),m=[[(a[0]+b[0])/2,(a[1]+b[1])/2],[(b[0]+c[0])/2,(b[1]+c[1])/2],[(c[0]+a[0])/2,(c[1]+a[1])/2]],fm=m.map(q=>f(q[0],q[1]));
+  // edge-midpoint rule: φ is 1/2 at the two midpoints of its edges, 0 at the third
+  return[(fm[0]+fm[2])/2,(fm[0]+fm[1])/2,(fm[1]+fm[2])/2].map(v=>v*A/3);}
+// ---- banded Cholesky solve for the free nodes
+function solve(M){const{pts,tri,bnd}=M,n=pts.length,free=[],map=Array(n).fill(-1);for(let i=0;i<n;i++)if(!bnd[i]){map[i]=free.length;free.push(i);}
+  const m=free.length,f=PB[P.pb].f;let bw=0;const ent=[];const F=new Float64Array(m);
+  for(const t of tri){const{A,K}=elem(pts,t),Fe=load(pts,t,f,A);for(let a=0;a<3;a++){const I=map[t[a]];if(I<0)continue;F[I]+=Fe[a];for(let b=0;b<3;b++){const J=map[t[b]];if(J<0)continue;ent.push([I,J,K[a][b]]);bw=Math.max(bw,Math.abs(I-J));}}}
+  const W=bw+1,L=new Float64Array(m*W);for(const[I,J,v]of ent)if(J<=I)L[I*W+(I-J)]+=v;   // lower band: L[i][i-j]
+  for(let i=0;i<m;i++){for(let j=Math.max(0,i-bw);j<=i;j++){let s=L[i*W+(i-j)];for(let k=Math.max(0,i-bw,j-bw);k<j;k++)s-=L[i*W+(i-k)]*L[j*W+(j-k)];
+    if(i===j){if(s<=0)return null;L[i*W]=Math.sqrt(s);}else L[i*W+(i-j)]=s/L[j*W];}}
+  const y=new Float64Array(m);for(let i=0;i<m;i++){let s=F[i];for(let k=Math.max(0,i-bw);k<i;k++)s-=L[i*W+(i-k)]*y[k];y[i]=s/L[i*W];}
+  const x=new Float64Array(m);for(let i=m-1;i>=0;i--){let s=y[i];for(let k=i+1;k<=Math.min(m-1,i+bw);k++)s-=L[k*W+(k-i)]*x[k];x[i]=s/L[i*W];}
+  const U=new Float64Array(n);free.forEach((g,k)=>U[g]=x[k]);return U;}
+// ---- errors against the exact solution: L² and energy, with a 7-point rule on each triangle
+const Q7=[[1/3,1/3,.225],[.0597158717,.4701420641,.1323941527],[.4701420641,.0597158717,.1323941527],[.4701420641,.4701420641,.1323941527],[.7974269853,.1012865073,.1259391805],[.1012865073,.7974269853,.1259391805],[.1012865073,.1012865073,.1259391805]];
+function errors(M,U){const e=PB[P.pb];if(!e.u||P.dom!=='sq')return null;let l2=0,n2=0,h1=0,hn=0,mx=0;
+  M.pts.forEach((q,i)=>mx=Math.max(mx,Math.abs(U[i]-e.u(q[0],q[1]))));
+  for(const t of M.tri){const{A,g}=elem(M.pts,t),[a,b,c]=t.map(k=>M.pts[k]),gx=g.reduce((s,v,k)=>s+v[0]*U[t[k]],0),gy=g.reduce((s,v,k)=>s+v[1]*U[t[k]],0);
+    for(const[l1,l2w,w]of Q7){const l0=1-l1-l2w,x=l0*a[0]+l1*b[0]+l2w*c[0],y=l0*a[1]+l1*b[1]+l2w*c[1],uh=l0*U[t[0]]+l1*U[t[1]]+l2w*U[t[2]],ue=e.u(x,y);
+      l2+=w*A*(uh-ue)**2;n2+=w*A*ue*ue;h1+=w*A*((gx-e.ux(x,y))**2+(gy-e.uy(x,y))**2);hn+=w*A*(e.ux(x,y)**2+e.uy(x,y)**2);}}
+  return{l2:Math.sqrt(l2/n2),h1:Math.sqrt(h1/hn),mx};}
+const CVC={};function conv(){const key=P.pb+P.diag+P.dom;if(CVC[key]!==undefined)return CVC[key];if(!PB[P.pb].u||P.dom!=='sq')return CVC[key]=null;
+  const r=[2,4,8,16,32].map(N=>{const M=mesh(N,P.diag,P.dom,{}),U=solve(M),e=errors(M,U);return[N,e.l2,e.h1];});return CVC[key]=r;}
+// ---- state
+let st=0,M=null,U=null,R=null;const NT=()=>M.tri.length,NST=()=>NT()+2;
+function compute(){M=mesh(P.N,P.diag,P.dom,P.pert);U=solve(M);if(P.sel<0||P.sel>=M.pts.length||M.bnd[P.sel]){let b=-1,bd=9;M.pts.forEach((q,i)=>{if(M.bnd[i])return;const d=Math.hypot(q[0]-.4,q[1]-.45);if(d<bd){bd=d;b=i;}});P.sel=b;}
+  const n=M.pts.length,K=Array.from({length:n},()=>new Float64Array(n)),own=Array.from({length:n},()=>new Int32Array(n).fill(-1)),ne=st>0?Math.min(st,NT()):NT();
+  for(let e=0;e<ne;e++){const t=M.tri[e],{K:Ke}=elem(M.pts,t);for(let a=0;a<3;a++)for(let b=0;b<3;b++){K[t[a]][t[b]]+=Ke[a][b];own[t[a]][t[b]]=e;}}
+  let nz=0,pos=0;const Kf=Array.from({length:n},()=>new Float64Array(n));for(const t of M.tri){const{K:Ke}=elem(M.pts,t);for(let a=0;a<3;a++)for(let b=0;b<3;b++)Kf[t[a]][t[b]]+=Ke[a][b];}
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(Math.abs(Kf[i][j])>1e-12){nz++;if(i!==j&&Kf[i][j]>1e-12)pos++;}
+  let rs=0;for(let i=0;i<n;i++)rs=Math.max(rs,Math.abs(Kf[i].reduce((s,v)=>s+v,0)));
+  R={K,own,ne,nz,pos,rs,err:U?errors(M,U):null};}
+// ---- drawing helpers
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const STOPS=[[0,[60,40,170]],[0.25,[95,140,245]],[0.5,[95,245,240]],[0.75,[255,209,102]],[1,[255,80,140]]];
+function cmap(t,a=1){t=Math.max(0,Math.min(1,t));let i=0;while(i<STOPS.length-2&&t>STOPS[i+1][0])i++;const[p,cp]=STOPS[i],[q,cq]=STOPS[i+1],u=(t-p)/(q-p);return `rgba(${cp.map((v,k)=>Math.round(v+(cq[k]-v)*u)).join(',')},${a})`;}
+let G0=null;const shade=(c,f)=>{const m=c.match(/[\d.]+/g).map(Number);return `rgba(${Math.round(m[0]*f)},${Math.round(m[1]*f)},${Math.round(m[2]*f)},.95)`;};
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const n=M.pts.length,v=P.view,flat=v==='mesh';
+  // values shown as heights
+  let Z=new Float64Array(n),zs=1;if(v==='shape'&&P.sel>=0)Z[P.sel]=1;
+  if(v==='sol'&&U){Z=U;zs=Math.max(1e-12,...Array.from(U).map(Math.abs));}
+  if(v==='err'&&U&&PB[P.pb].u&&P.dom==='sq'){Z=U.map((u,i)=>u-PB[P.pb].u(...M.pts[i]));zs=Math.max(1e-15,...Array.from(Z).map(Math.abs));}
+  let X,Y,S,ox,oy;const c30=Math.cos(PI/6),s30=.5,hz=.42;
+  if(flat){S=Math.min(W-40,H-40);ox=(W-S)/2;oy=(H+S)/2;X=(x,y)=>ox+S*x;Y=(x,y)=>oy-S*y;}
+  else{const neg=v==='err'||(v==='sol'&&Math.min(...Array.from(Z))<-1e-9*zs);S=Math.min((W-30)/(2*c30),(H-50)/(1+hz*(neg?2:1)));ox=W/2;oy=H-16-S*hz*(neg?1:0);X=(x,y)=>ox+S*(x-y)*c30;Y=(x,y,z=0)=>oy-S*(x+y)*s30-S*hz*z;}
+  G0={flat,X,Y,S,ox,oy,c30,s30};
+  const dot=i=>{const p=M.pts[i],z=flat?0:Z[i]/zs,sx=X(p[0],p[1]),sy=flat?Y(p[0],p[1]):Y(p[0],p[1],z);cx.fillStyle=i===P.sel?'#ffd166':M.bnd[i]?'#ffffff':'#c9a7ff';cx.beginPath();cx.arc(sx,sy,i===P.sel?5.5:M.pts.length>150?1.8:3,0,TAU);cx.fill();
+    if(flat&&M.pts.length<=30)lab(cx,String(i),sx+5,sy-5,'left','rgba(255,255,255,.75)');};
+  const order=M.tri.map((t,e)=>[e,t.reduce((s,k)=>s+M.pts[k][0]+M.pts[k][1],0)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
+  const cur=st>0&&st<=NT()?st-1:-1;
+  for(const e of order){const t=M.tri[e],q=t.map(k=>M.pts[k]),z=t.map(k=>Z[k]/zs);cx.beginPath();q.forEach((p,k)=>{const sx=X(p[0],p[1]),sy=flat?Y(p[0],p[1]):Y(p[0],p[1],z[k]);k?cx.lineTo(sx,sy):cx.moveTo(sx,sy);});cx.closePath();
+    let fill;if(flat)fill=e<R.ne||st===0?'rgba(201,167,255,.10)':'rgba(201,167,255,.03)';
+    else{const zm=(z[0]+z[1]+z[2])/3,P3=q.map((p,k)=>[p[0],p[1],hz*z[k]]),ux=P3[1][0]-P3[0][0],uy=P3[1][1]-P3[0][1],uz=P3[1][2]-P3[0][2],vx=P3[2][0]-P3[0][0],vy=P3[2][1]-P3[0][1],vz=P3[2][2]-P3[0][2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nn=Math.hypot(nx,ny,nz)||1;if(nz<0){nx=-nx;ny=-ny;nz=-nz;}const lit=.62+.38*Math.max(0,(-.35*nx-.45*ny+.82*nz)/nn);   // light from the back left, above
+      fill=shade(cmap(v==='shape'?zm:.5+.5*zm),lit);}
+    if(flat&&P.sel>=0&&t.includes(P.sel)&&st===0)fill='rgba(255,209,102,.22)';
+    if(e===cur)fill='rgba(255,209,102,.75)';cx.fillStyle=fill;cx.fill();cx.strokeStyle=flat?'rgba(201,167,255,.7)':'rgba(28,14,56,.75)';cx.lineWidth=1;cx.stroke();
+    if(!flat)t.forEach(k=>dot(k));}
+  if(flat)M.pts.forEach((p,i)=>dot(i));if(!flat&&P.sel>=0)dot(P.sel);
+  lab(cx,T.V[v]+(v==='shape'&&P.sel>=0?` (${T.sel(P.sel)})`:''),14,22,'left','#ffd166',F14);
+  if(v==='err'&&!(PB[P.pb].u&&P.dom==='sq'))lab(cx,T.noex,W/2,H/2,'center','#fff',F14);
+  if(v!=='mesh'&&v!=='shape'){const lw=Math.min(140,W*.3),lx=W-lw-14,ly=14,g=cx.createLinearGradient(lx,0,lx+lw,0);STOPS.forEach(([t])=>g.addColorStop(t,cmap(t)));cx.fillStyle=g;cx.fillRect(lx,ly,lw,8);
+    lab(cx,sci(-zs),lx,ly+22,'left');lab(cx,sci(zs),lx+lw,ly+22,'right');}}
+function draw1(){const{x:cx,W,H}=CV[1],n=M.pts.length,{K,own}=R;cx.clearRect(0,0,W,H);lab(cx,T.mx,W/2,18,'center','#c9a7ff',F14);
+  const S=Math.min(W,H)-64,ox=(W-S)/2,oy=32,cs=S/n;let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(K[i][i]));mx=mx||1;
+  const bcd=st===0||st>NT();cx.fillStyle='rgba(201,167,255,.05)';cx.fillRect(ox,oy,S,S);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=K[i][j];if(Math.abs(v)<1e-12)continue;let col;
+    if(P.color==='el'){const e=own[i][j];col=PAL[e%6];}else col=i===j?`rgba(255,111,181,${.35+.65*Math.abs(v)/mx})`:v<0?`rgba(95,245,240,${.3+.7*Math.min(1,Math.abs(v)/mx*2)})`:'#ff3b5c';
+    if(P.color==='el'&&i!==j&&v>1e-12)col='#ff3b5c';cx.fillStyle=col;cx.fillRect(ox+j*cs,oy+i*cs,Math.max(1,cs-(cs>4?1:0)),Math.max(1,cs-(cs>4?1:0)));}
+  if(bcd){cx.fillStyle='rgba(28,14,56,.72)';M.bnd.forEach((b,i)=>{if(!b)return;cx.fillRect(ox,oy+i*cs,S,cs);cx.fillRect(ox+i*cs,oy,cs,S);});}
+  const cur=st>0&&st<=NT()?M.tri[st-1]:null;if(cur){cx.strokeStyle='#ffd166';cx.lineWidth=1.5;for(const a of cur)for(const b of cur)cx.strokeRect(ox+b*cs,oy+a*cs,cs,cs);}
+  if(n<=25&&cs>18){cx.textAlign='center';cx.font='10px sans-serif';cx.fillStyle='#fff';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(Math.abs(K[i][j])>1e-12)cx.fillText(dec(K[i][j],2),ox+(j+.5)*cs,oy+(i+.5)*cs+3);}
+  const ly=oy+S+18;if(P.color==='el')lab(cx,T.pof,W/2,ly,'center','#ff3b5c');else{lab(cx,'■ '+T.pos,W/2-110,ly,'left','#ff6fb5');lab(cx,'■ '+T.neg,W/2-20,ly,'left','#5ff5f0');lab(cx,'■ '+T.pof,W/2+60,ly,'left','#ff3b5c');}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  // left: the current (or a chosen) element with the gradients of its three shape functions
+  let e=st>0&&st<=NT()?st-1:M.tri.findIndex(t=>t.includes(P.sel));if(e<0)e=0;const t=M.tri[e],{A,g,K}=elem(M.pts,t),q=t.map(k=>M.pts[k]);
+  lab(cx,T.loc,14,20,'left','#c9a7ff',F14);const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),cxm=(Math.min(...xs)+Math.max(...xs))/2,cym=(Math.min(...ys)+Math.max(...ys))/2,sp=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+  const S=Math.min(w-60,hh-80)/sp*0.75,X=x=>w/2+(x-cxm)*S,Y=y=>hh/2+14-(y-cym)*S;
+  cx.beginPath();q.forEach((p,k)=>k?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.closePath();cx.fillStyle='rgba(255,209,102,.15)';cx.fill();cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.stroke();
+  const gm=Math.max(...g.map(v=>Math.hypot(v[0],v[1]))),L=sp*S*0.45/gm;
+  q.forEach((p,k)=>{const col=PAL[k*2%6],ex=X(p[0]),ey=Y(p[1]);cx.fillStyle=col;cx.beginPath();cx.arc(ex,ey,5,0,TAU);cx.fill();lab(cx,'φ'+'₀₁₂'[k]+' ('+t[k]+')',ex+(ex<w/2?-8:8),ey+(ey<hh/2?-8:16),ex<w/2?'right':'left',col);
+    // gradient arrow from the centroid, perpendicular to the opposite edge
+    const gx=(q[0][0]+q[1][0]+q[2][0])/3,gy=(q[0][1]+q[1][1]+q[2][1])/3,sx=X(gx),sy=Y(gy),dx=g[k][0]*L,dy=-g[k][1]*L;cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+dx,sy+dy);cx.stroke();
+    const a=Math.atan2(dy,dx);cx.beginPath();cx.moveTo(sx+dx,sy+dy);cx.lineTo(sx+dx-8*Math.cos(a-.4),sy+dy-8*Math.sin(a-.4));cx.lineTo(sx+dx-8*Math.cos(a+.4),sy+dy-8*Math.sin(a+.4));cx.closePath();cx.fillStyle=col;cx.fill();});
+  lab(cx,`A = ${sci(A)}   K₀₁ = ${dec(K[0][1],3)}   K₁₂ = ${dec(K[1][2],3)}   K₂₀ = ${dec(K[2][0],3)}`,w/2,hh-12,'center','#fff');
+  // right: convergence of the L² and energy errors
+  const ox=vert?0:w,oy=vert?hh:0,c=conv();lab(cx,T.cv,ox+14,oy+20,'left','#c9a7ff',F14);if(!c){lab(cx,T.noex,ox+w/2,oy+hh/2,'center','#fff');return;}
+  const Lx=ox+56,Rx=ox+w-16,Tp=oy+40,B=oy+hh-44,lx=v=>Lx+(Rx-Lx)*(Math.log2(v)-1)/4;const all=c.flatMap(r=>[r[1],r[2]]),ymn=Math.floor(Math.log10(Math.min(...all))),ymx=Math.ceil(Math.log10(Math.max(...all))),ly=v=>B-(B-Tp)*(Math.log10(v)-ymn)/(ymx-ymn);
+  cx.strokeStyle='rgba(201,167,255,.2)';cx.lineWidth=1;for(let e=ymn;e<=ymx;e++){cx.beginPath();cx.moveTo(Lx,ly(10**e));cx.lineTo(Rx,ly(10**e));cx.stroke();lab(cx,'10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),Lx-6,ly(10**e)+4,'right');}
+  c.forEach(r=>lab(cx,String(r[0]),lx(r[0]),B+16,'center'));lab(cx,T.N,Rx,B+32,'right');
+  [[1,'#ff6fb5',T.Lh],[2,'#5ff5f0',T.Eh]].forEach(([k,col,nm],ii)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();c.forEach((r,i)=>i?cx.lineTo(lx(r[0]),ly(r[k])):cx.moveTo(lx(r[0]),ly(r[k])));cx.stroke();
+    c.forEach(r=>{cx.fillStyle=col;cx.beginPath();cx.arc(lx(r[0]),ly(r[k]),3.5,0,TAU);cx.fill();});lab(cx,'● '+nm,Rx-4,Tp+6+16*ii,'right',col);});
+  const mark=c.findIndex(r=>r[0]===P.N);if(mark>=0){cx.strokeStyle='rgba(255,209,102,.6)';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(lx(P.N),Tp);cx.lineTo(lx(P.N),B);cx.stroke();cx.setLineDash([]);}
+  lab(cx,'h²',lx(32)+2,ly(c[4][1])+16,'left','#ff6fb5');lab(cx,'h',lx(32)+2,ly(c[4][2])-6,'left','#5ff5f0');}
+function mxTable(K){return '<table class="mx">'+K.map(r=>'<tr>'+r.map(v=>`<td>${dec(v,3)}</td>`).join('')+'</tr>').join('')+'</table>';}
+function panel(){const nt=NT(),on=st===0?[]:st<=nt?[1,2,3,4]:st===nt+1?[5]:[6];$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${on.includes(i)?'on':''}">${t}</li>`).join('');
+  let h=T.idle;const nb=M.bnd.filter(b=>b).length,nf=M.pts.length-nb;
+  if(st>0&&st<=nt){const t=M.tri[st-1],{A,K}=elem(M.pts,t);h=T.el(st,nt,t.join(', '),sci(A))+'<br>'+mxTable(K);}else if(st===nt+1)h=T.bc(nb,nf);else if(st===nt+2)h=T.sol(nf);$('now').innerHTML=h;}
+function table(){const n=M.pts.length,nb=M.bnd.filter(b=>b).length,e=R.err,um=U?Math.max(...Array.from(U)):NaN;
+  const r=[[T.tb[0],`${n}; ${n-nb}`],[T.tb[1],String(M.tri.length)],[T.tb[2],`${R.nz} ${T.of} ${n*n} (${dec(100*R.nz/(n*n),1)} %)`],[T.tb[3],sci(R.rs)],[T.tb[4],String(R.pos)],[T.tb[5],dec(um,4)],
+    [T.tb[6],e?sci(e.mx):'—'],[T.tb[7],e?sci(e.l2):'—']];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`N ${P.N}, diagonals ${P.diag}, domain ${P.dom}, problem ${P.pb}, view ${P.view}, moved nodes ${Object.keys(P.pert).length}, step ${st}`)}`;}
+function draw(){compute();draw0();draw1();draw2();panel();table();mail();$('Nv').textContent=P.N;}
+// ---- controls
+let tm=0;const stop=()=>{if(tm)clearInterval(tm);tm=0;$('run').textContent=T.run;};
+const reset=()=>{stop();st=0;draw();};
+$('N').oninput=()=>{P.N=+$('N').value;if(P.dom==='L'&&P.N%2){P.N++;$('N').value=P.N;}P.pert={};P.sel=-1;reset();};
+$('dg').onchange=()=>{P.diag=$('dg').value;P.pert={};P.sel=-1;reset();};$('dm').onchange=()=>{P.dom=$('dm').value;if(P.dom==='L'&&P.N%2){P.N++;$('N').value=P.N;}P.pert={};P.sel=-1;reset();};
+$('pb').onchange=()=>{P.pb=$('pb').value;reset();};$('vw').onchange=()=>{P.view=$('vw').value;draw();};$('cl').onchange=()=>{P.color=$('cl').value;draw();};
+$('jg').onclick=()=>{const m=mesh(P.N,P.diag,P.dom,{}),h=1/P.N;let s=7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647-.5;};P.pert={};m.pts.forEach((q,i)=>{if(!m.bnd[i])P.pert[i]=[q[0]+0.6*h*r(),q[1]+0.6*h*r()];});reset();};
+$('rp').onclick=()=>{P.pert={};reset();};
+$('stp').onclick=()=>{stop();st=st>=NST()?1:st+1;draw();};
+$('run').onclick=()=>{if(tm)return stop();if(st>=NST())st=0;$('run').textContent=T.pause;tm=setInterval(()=>{st++;draw();if(st>=NST())stop();},Math.max(60,Math.min(700,14000/NST())));};
+$('all').onclick=()=>{stop();st=0;draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ const inv=(sx,sy)=>G0.flat?[(sx-G0.ox)/G0.S,(G0.oy-sy)/G0.S]:(()=>{const a=(sx-G0.ox)/(G0.S*G0.c30),b=(G0.oy-sy)/(G0.S*G0.s30);return[(a+b)/2,(b-a)/2];})();
+ c.onpointerdown=e=>{if(!G0)return;const[sx,sy]=pos(e);let b=-1,bd=14;M.pts.forEach((q,i)=>{const z=P.view==='shape'&&i===P.sel?1:0,X=G0.X(q[0],q[1]),Y=G0.flat?G0.Y(q[0],q[1]):G0.Y(q[0],q[1],P.view==='shape'?z:0),d=Math.hypot(X-sx,Y-sy);if(d<bd){bd=d;b=i;}});
+   if(b<0||M.bnd[b])return;P.sel=b;if(P.view==='mesh'||P.view==='shape'){dr=b;c.setPointerCapture(e.pointerId);e.preventDefault();}stop();st=0;draw();};
+ c.onpointermove=e=>{if(dr<0||P.view!=='mesh')return;const[sx,sy]=pos(e),[x,y]=inv(sx,sy);if(x>0.005&&x<.995&&y>.005&&y<.995&&!(P.dom==='L'&&x>.5&&y>.5)){P.pert[dr]=[x,y];draw();}};
+ c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('run').textContent=T.run;$('all').textContent=T.all;
+window._t={P,get M(){return M;},get U(){return U;},get R(){return R;},draw,conv,mesh,solve,errors,get st(){return st;},set st(v){st=v;}};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

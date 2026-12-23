@@ -1,0 +1,14 @@
+// Întrebările quizului pentru aplicația despre funcții de formă și asamblare în 2D (română).
+const QUIZ=[
+ {make(){const a=qr(2,9),b=qr(2,9);return{q:`Calculează aria unui triunghi cu vârfurile (0, 0), (${a}, 0) și (0, ${b}).`,a:a*b/2,u:"",tol:0.001,e:`A = ${a}·${b}/2 = ${qf(a*b/2)}.`};}},
+ {make(){const d=qr(20,80,5),th=d*Math.PI/180;return{q:`Calculează: într-un triunghi, unghiul opus unei laturi este ${d}°. Cât este contribuția acestui triunghi la elementul din afara diagonalei al matricei Laplace pentru latura respectivă (−½·cot θ)?`,a:-0.5/Math.tan(th),u:"",tol:0.01,
+  e:`−½·cot ${d}° ≈ ${qf(-0.5/Math.tan(th))}. Pentru unghiuri sub 90° contribuția este negativă, pentru unghiuri obtuze pozitivă.`};}},
+ {make(){const N=qr(4,40);return{q:`Calculează: o rețea pătrată cu ${N} elemente pe latură, fiecare pătrat împărțit în 2 triunghiuri. Câte necunoscute (noduri interioare) are problema cu u = 0 pe margine?`,a:(N-1)**2,u:"",tol:0.001,e:`Nodurile interioare formează o grilă (N − 1)×(N − 1) = ${(N-1)**2}.`};}},
+ {make(){const N=qr(4,40);return{q:`Calculează numărul de triunghiuri al aceleiași rețele pătrate, cu ${N} elemente pe latură.`,a:2*N*N,u:"",tol:0.001,e:`N² pătrate, câte 2 triunghiuri: 2·${N}² = ${2*N*N}.`};}},
+ {q:"Calculează elementul de pe diagonala matricei pentru un nod interior al unei rețele regulate cu diagonalele toate la fel.",a:4,u:"",tol:0.001,e:"Cele 6 triunghiuri din jurul nodului dau împreună 4, ca în schema cu 5 puncte a diferențelor finite."},
+ {q:"Ce formă are funcția de formă liniară a unui nod într-o rețea de triunghiuri?",o:["o piramidă cu vârful în nod, plană pe fiecare triunghi","o gaussiană centrată în nod","un plan pe tot domeniul"],a:0,e:"Are valoarea 1 în nod, 0 în celelalte noduri și este liniară pe fiecare triunghi din jurul nodului."},
+ {q:"Cât este suma elementelor unui rând al matricei de rigiditate, înainte de impunerea condițiilor la limită?",o:["0","1","numărul de vecini ai nodului"],a:0,e:"O funcție constantă, suma tuturor funcțiilor de formă, are gradient nul, deci K înmulțită cu vectorul de 1 dă 0."},
+ {q:"Când apare un element pozitiv în afara diagonalei matricei Laplace?",o:["când suma unghiurilor opuse laturii depășește 180°","când triunghiurile sunt echilaterale","când rețeaua are prea multe noduri"],a:0,e:"Elementul este −½(cot α + cot β), pozitiv exact când α + β > 180°: rețeaua nu mai este Delaunay."},
+ {q:"De câte ori scade eroarea L² când pasul h se înjumătățește, pentru elemente liniare și o soluție netedă?",o:["de circa 4 ori","de circa 2 ori","de circa 8 ori"],a:0,e:"Eroarea L² este proporțională cu h², iar eroarea în energie cu h."},
+ {q:"De ce depinde matricea locală a ecuației Laplace pentru un triunghi liniar în 2D?",o:["doar de unghiurile triunghiului","doar de aria lui","de poziția lui în domeniu"],a:0,e:"Elementele sunt −½·cot θ în afara diagonalei; mărimea triunghiului se simplifică."},
+];

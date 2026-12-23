@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formularea slabă și metoda Galerkin</title>
+<meta name="description" content="Aplicație interactivă: metodele reziduurilor ponderate pentru o ecuație diferențială. Reziduul colorat, funcțiile test, metodele Galerkin, colocare, subdomenii și cele mai mici pătrate, cu baze de polinoame, sinusuri sau funcții căciulă, și harta energiei în care soluția Galerkin este minimul.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/galerkin/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/galerkin/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/galerkin/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/galerkin/">
+<link rel="canonical" href="https://adrianradu.com/numerical/galerkin/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formularea slabă și metoda Galerkin">
+<meta property="og:description" content="Aplicație interactivă: metodele reziduurilor ponderate pentru o ecuație diferențială. Reziduul colorat, funcțiile test, metodele Galerkin, colocare, subdomenii și cele mai mici pătrate, cu baze de polinoame, sinusuri sau funcții căciulă, și harta energiei în care soluția Galerkin este minimul.">
+<meta property="og:url" content="https://adrianradu.com/numerical/galerkin/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/galerkin/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#c3{width:100%;max-width:240px;aspect-ratio:1/1;display:block;margin:0 auto}#how{line-height:1.5}#cf{font:13px/1.55 ui-monospace,Consolas,monospace}</style>
+</head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Formularea slabă și metoda Galerkin</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>O ecuație diferențială nu poate fi rezolvată exact cu un număr finit de funcții. Metodele numerice caută atunci soluția ca o <span class="hl hw">combinație de funcții de bază</span> și cer ca <span class="hl hc">reziduul</span>, ceea ce lipsește pentru ca ecuația să fie satisfăcută, să fie „cât mai mic”. Fiecare metodă înțelege altfel acest „cât mai mic”, prin alte <span class="hl hb">funcții test</span>. Metoda Galerkin alege chiar funcțiile de bază și ajunge, pentru problemele de echilibru, exact în minimul energiei.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Metoda Galerkin — figura 1 din 3: soluția exactă și soluția aproximativă, funcțiile de bază înmulțite cu coeficienții lor și, dedesubt, reziduul colorat după semn, cu funcția test a ecuației alese"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Metoda Galerkin — figura 2 din 3: harta energiei în planul primilor doi coeficienți, cu minimul, cele două ecuații Galerkin ca drepte, soluțiile celorlalte metode și punctul care poate fi tras cu mouse-ul"></canvas></div>
+<div class="pc"><h3 id="mxh">Matricea sistemului</h3><canvas id="c3" role="img" aria-label="Matricea sistemului metodei alese, colorată după valoare"></canvas><div id="how"></div><div id="cf"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Metoda Galerkin — figura 3 din 3: reziduurile ponderate ale metodei alese, câte o bară pentru fiecare funcție test, și eroarea în norma energiei în funcție de numărul de necunoscute pentru cele trei baze"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. În harta energiei poți trage cu mouse-ul sau cu degetul punctul roz; o bară din graficul reziduurilor ponderate se alege cu un click.</p>
+<h3>Scenariul 1. Când aproximarea este exactă</h3><ol><li>Setările inițiale: sarcina constantă f = 2, două polinoame, metoda Galerkin.</li><li>Schimbă metoda pe colocare, subdomenii și cele mai mici pătrate.</li><li>Alege sarcina liniară f = 6x, cu 1 și apoi cu 2 polinoame.</li></ol>
+<p><b>Ce observi:</b> soluția exactă, u = x(1 − x), este chiar prima funcție de bază, deci c₁ = 1, c₂ = 0, iar reziduul este zero peste tot. Toate cele patru metode dau același rezultat: în harta energiei, punctele lor coincid cu minimul. Pentru f = 6x, soluția exactă x − x³ = x(1 − x)(1 + x) are nevoie de două polinoame. Cu un singur polinom aproximarea nu mai este exactă; cu două, toate metodele o regăsesc exact.</p>
+<h3>Scenariul 2. Reziduul și funcțiile test</h3><ol><li>Sarcina constantă, „sinusuri”, 3 funcții, metoda Galerkin. Privește banda reziduului și graficul reziduurilor ponderate.</li><li>Dă click pe fiecare bară: funcția test corespunzătoare apare punctată în banda reziduului.</li></ol>
+<p><b>Ce observi:</b> o sumă de sinusuri nu poate reproduce exact parabola, deci reziduul nu este zero: are zone pozitive (roz) și negative (turcoaz). Metoda Galerkin nu-l anulează, ci cere ca el să fie „ortogonal” pe fiecare funcție de bază: integrala produsului dintre reziduu și fiecare funcție test este zero, iar toate barele sunt la zero. Coeficientul c₂ iese exact zero: sin 2πx este antisimetrică față de mijloc, iar problema este simetrică.</p>
+<h3>Scenariul 3. Minimul energiei</h3><ol><li>Sarcina numai pe jumătatea dreaptă, 3 polinoame, Galerkin. În harta energiei, trage punctul roz departe de minim, apoi aproape de el.</li><li>Urmărește barele reziduurilor ponderate și rândul „J(c) − J(Galerkin)” din tabel.</li></ol>
+<p><b>Ce observi:</b> energia J crește în orice direcție în care te îndepărtezi de minim; curbele de nivel sunt elipse. Barele cresc și ele: în orice alt punct decât minimul, ecuațiile Galerkin nu mai sunt satisfăcute. Cele două drepte punctate sunt ecuațiile ∂J/∂c₁ = 0 și ∂J/∂c₂ = 0, adică primele două ecuații Galerkin, iar ele se intersectează exact în minim. Pentru această problemă, metoda Galerkin și minimizarea energiei (metoda Ritz) sunt același lucru.</p>
+<h3>Scenariul 4. Patru metode, patru răspunsuri</h3><ol><li>„Două moduri sinusoidale”, 3 polinoame. Treci prin cele patru metode și citește în tabel eroarea în norma energiei.</li><li>Repetă cu sarcina pe jumătatea dreaptă și 8 polinoame.</li></ol>
+<p><b>Ce observi:</b> fiecare metodă alege alte funcții test, deci alt răspuns: eroarea în norma energiei este 1,4 pentru Galerkin, 2,0 pentru cele mai mici pătrate, 2,9 pentru subdomenii și 6,5 pentru colocare. Galerkin are mereu cea mai mică eroare în această normă, pentru că dă cea mai bună aproximare posibilă în norma energiei. Cu sarcina discontinuă, colocarea, care „vede” sarcina numai în câteva puncte, rămâne în urmă: 0,39 față de 0,0079 pentru Galerkin, cu 8 polinoame.</p>
+<h3>Scenariul 5. Funcții care nu au derivată a doua</h3><ol><li>„Două moduri sinusoidale”, „căciule (element finit)”, 5 funcții.</li><li>Încearcă să schimbi metoda.</li></ol>
+<p><b>Ce observi:</b> derivata a doua a unei linii frânte este zero pe porțiuni și infinită în noduri: în banda reziduului apar săgeți, impulsuri concentrate în noduri. Reziduul nu este o funcție, deci colocarea, subdomeniile și cele mai mici pătrate nu se pot folosi. Formularea slabă cere numai derivata întâi și funcționează: aceasta este metoda elementului finit. Valorile din noduri ies exact 1; 0,866; 0,5; 0,866; 1, adică valorile soluției exacte, ca în aplicația despre elementul finit 1D.</p>
+<h3>Scenariul 6. Baza potrivită</h3><ol><li>„Două moduri sinusoidale”, „sinusuri”, 1, 2 și apoi 3 funcții.</li><li>Compară cu polinoamele și căciulile în graficul convergenței.</li></ol>
+<p><b>Ce observi:</b> soluția exactă, sin πx + 0,5 sin 3πx, este o combinație a primelor trei sinusuri: cu 3 funcții eroarea scade dintr-odată la nivelul rotunjirii, iar c₂ = 0, c₃ = 0,5. Polinoamele au nevoie de multe funcții, iar căciulile scad încet. O bază „potrivită” cu soluția face metoda foarte precisă, dar asemenea baze există doar pentru geometrii simple.</p>
+<h3>Scenariul 7. Matrice pline, diagonale și rare</h3><ol><li>Sarcina constantă, „polinoame”, 2, 4, 6, 8 funcții. Privește matricea, harta energiei și numărul de condiționare.</li><li>Comută pe „sinusuri”, apoi pe „căciule”.</li></ol>
+<p><b>Ce observi:</b> pentru polinoame, matricea este plină, iar numărul de condiționare crește foarte repede: 11 pentru 2 funcții, 3,4·10³ pentru 4, 1,0·10⁹ pentru 8. Polinoamele xⁱ(1 − x) seamănă tot mai mult între ele, iar în harta energiei cele două drepte devin aproape paralele, așa că minimul este greu de localizat. De aceea eroarea crește ușor la 7–8 polinoame în loc să scadă. Pentru sinusuri, matricea este diagonală și dreptele sunt perpendiculare (condiționare 64 pentru 8 funcții). Pentru căciule, matricea este rară, tridiagonală, iar condiționarea crește moderat (103 pentru 15 funcții).</p>
+<h3>Scenariul 8. Convergența</h3><ol><li>Pentru fiecare sarcină, privește graficul erorii în norma energiei pentru cele trei baze.</li></ol>
+<p><b>Ce observi:</b> pentru o soluție netedă, polinoamele și sinusurile converg foarte repede: eroarea scade aproape exponențial cu numărul de funcții (convergență „spectrală”). Căciulile converg mai încet, proporțional cu 1/n, dar uniform, iar matricea lor rămâne rară. Pentru sarcina discontinuă, avantajul bazelor globale dispare: toate converg lent.</p>
+</div>
+</div>
+<aside>
+<h2>Problema</h2>
+<div><label for="f">Ecuația −u″ = f, cu u(0) = u(1) = 0; sarcina f(x)</label><select id="f"><option value="const" selected>constantă, f = 2</option><option value="lin">liniară, f = 6x</option><option value="modes">două moduri sinusoidale</option><option value="step">numai pe jumătatea dreaptă</option></select></div>
+<h2>Aproximarea</h2>
+<div><label for="b">Funcțiile de bază φᵢ</label><select id="b"><option value="p" selected>polinoame xⁱ(1 − x)</option><option value="s">sinusuri sin(iπx)</option><option value="h">căciule (element finit)</option></select></div>
+<div><label for="n">Numărul de funcții: <b id="nv"></b></label><input id="n" type="range" min="1" max="8" step="1" value="2"></div>
+<div><label for="m">Metoda (funcțiile test)</label><select id="m"><option value="gal" selected>Galerkin</option><option value="col">colocare</option><option value="sub">subdomenii</option><option value="ls">cele mai mici pătrate</option></select></div>
+<label class="ck"><input type="checkbox" id="sb" checked>arată funcțiile de bază cᵢ φᵢ</label>
+<button id="back">Revino la soluția metodei</button>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<p>Modelul: ecuația −u″ = f pe [0, 1], cu u(0) = u(1) = 0, aceeași ca la o bară încălzită, o bară trasă sau o coardă încărcată, cu k = 1. Soluția aproximativă este uₙ = Σ cᵢ φᵢ, unde funcțiile de bază φᵢ se anulează la capete. Problema devine găsirea a n numere cᵢ.</p>
+<details><summary>Reziduul și reziduurile ponderate</summary><p>Introdusă în ecuație, aproximarea lasă un rest, reziduul R(x) = f + uₙ″. El ar fi zero peste tot numai pentru soluția exactă. Cu n necunoscute se pot impune doar n condiții, de forma ∫ R wᵢ dx = 0, cu n funcții test wᵢ. Alegerea lor definește metoda. La colocare, funcțiile test sunt impulsuri în n puncte: reziduul este zero în acele puncte. La subdomenii, ele sunt 1 pe câte un subinterval și 0 în rest: media reziduului pe fiecare subinterval este zero. La cele mai mici pătrate, wᵢ = ∂R/∂cᵢ, ceea ce minimizează ∫ R² dx. La metoda Galerkin, wᵢ = φᵢ: funcțiile test sunt chiar funcțiile de bază. Denumirea comună, metodele reziduurilor ponderate, a fost sistematizată mai târziu, de exemplu în cartea lui B. A. Finlayson (1972).</p></details>
+<details><summary>Formularea slabă</summary><p>La metoda Galerkin, integrala ∫ R φᵢ dx se poate integra prin părți: ∫ uₙ′ φᵢ′ dx = ∫ f φᵢ dx, pentru că φᵢ se anulează la capete. Ecuația nu mai conține derivata a doua: este suficient ca funcțiile de bază să aibă derivata întâi. Funcțiile căciulă, liniare pe porțiuni, devin astfel permise, iar metoda Galerkin cu asemenea funcții este metoda elementului finit. Sistemul este A c = b, cu Aᵢⱼ = ∫ φᵢ′ φⱼ′ dx și bᵢ = ∫ f φᵢ dx.</p></details>
+<details><summary>Energia și metoda Ritz</summary><p>Soluția exactă minimizează energia J(u) = ½ ∫ u′² dx − ∫ f u dx printre toate funcțiile care se anulează la capete. Metoda Ritz caută minimul lui J numai printre combinațiile Σ cᵢ φᵢ: J devine o funcție pătratică de coeficienți, J(c) = ½ cᵀA c − bᵀc. Condițiile de minim, ∂J/∂cᵢ = 0, sunt exact ecuațiile Galerkin. Diferența de energie față de minim este J(c) − J(c*) = ½ (c − c*)ᵀ A (c − c*), de aceea curbele de nivel sunt elipse, cu axele date de vectorii proprii ai matricei A. În hartă, celelalte coeficiente sunt ținute la valorile soluției; punctele celorlalte metode sunt arătate prin primele lor două coeficiente.</p></details>
+<details><summary>De ce Galerkin este cea mai bună în norma energiei</summary><p>Norma energiei măsoară eroarea prin derivată: ‖e‖² = ∫ e′² dx. Scăzând ecuațiile Galerkin din formularea slabă a soluției exacte rezultă ∫ (u − uₙ)′ φᵢ′ dx = 0 pentru orice i: eroarea este „ortogonală”, în acest produs scalar, pe toate funcțiile de bază. Atunci uₙ este proiecția ortogonală a soluției exacte pe spațiul generat de baze, deci cea mai apropiată funcție din acest spațiu în norma energiei. Celelalte metode pot da o eroare maximă mai mică pe alocuri, dar nu o eroare mai mică în această normă.</p></details>
+<details><summary>Alegerea funcțiilor de bază</summary><p>Polinoamele xⁱ(1 − x) sunt simple, dar seamănă tot mai mult între ele când i crește: matricea A este plină și din ce în ce mai prost condiționată, iar erorile de rotunjire ajung să conteze. Sinusurile sin(iπx) sunt funcțiile proprii ale operatorului −d²/dx² pe acest interval: matricea este diagonală, iar fiecare coeficient se calculează separat. Asemenea baze ortogonale există doar pentru geometrii simple. Funcțiile căciulă sunt locale: fiecare se suprapune numai cu vecinele ei, iar matricea este rară. Precizia crește mai încet, dar ele se pot construi pe orice geometrie. De aceea au câștigat în inginerie.</p></details>
+<p>Simplificări: o singură ecuație, într-o dimensiune, cu coeficient constant și condiții u = 0 la capete; integralele sunt calculate cu cuadratură Gauss pe intervale fine; punctele de colocare sunt echidistante; soluția exactă este calculată prin integrarea numerică a ecuației pe o rețea fină.</p>
+<p>Surse: W. Ritz, J. reine angew. Math. 135, 1 (1909); B. G. Galerkin, Vestnik Inzhenerov i Tekhnikov 19, 897 (1915); R. Courant, Bull. Amer. Math. Soc. 49, 1 (1943); B. A. Finlayson, <i>The Method of Weighted Residuals and Variational Principles</i> (1972); G. Strang și G. Fix, <i>An Analysis of the Finite Element Method</i>; O. C. Zienkiewicz, R. L. Taylor și J. Z. Zhu, <i>The Finite Element Method: Its Basis and Fundamentals</i>. Aplicație înrudită în această serie: <a href="../fem1d/ro.html" style="color:var(--sky)">elementul finit 1D</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: metoda Galerkin</h2>
+<p>Lectură facultativă: cine a inventat aceste metode și unde sunt folosite azi.</p>
+<details><summary>Ritz, Bubnov și Galerkin</summary>
+<p><b>Ritz.</b> Fizicianul elvețian Walther Ritz (1878–1909) a publicat în 1909 metoda de a minimiza energia printre combinații de funcții alese, aplicând-o la vibrațiile plăcilor. A murit în același an, la 31 de ani.</p>
+<p><b>Bubnov și Galerkin.</b> În Rusia, inginerul naval I. G. Bubnov a publicat în 1913 o notă cu o idee foarte apropiată. B. G. Galerkin, inginer de structuri, a prezentat metoda în 1915, în articolul „Bare și plăci”, aplicând-o la echilibrul elastic al barelor și plăcilor. Spre deosebire de metoda Ritz, metoda lui nu are nevoie de o energie: se aplică direct ecuației. De aceea, în literatura rusă metoda este numită adesea Bubnov–Galerkin.</p>
+</details>
+<details><summary>Galerkin în prognoza vremii și în chimia cuantică</summary>
+<p><b>Vremea pe sferă.</b> Modelul global de prognoză al Centrului European pentru Prognoze Meteorologice pe Termen Mediu (ECMWF) reprezintă câmpurile atmosferice ca sume de armonice sferice, adică o bază globală de tipul sinusurilor din această aplicație, pe sferă. Metoda transformării spectrale este folosită operațional acolo din 1983.</p>
+<p><b>Orbitali.</b> În chimia cuantică, orbitalii moleculari sunt căutați ca sume de funcții de bază centrate pe atomi, iar coeficienții rezultă din minimizarea energiei: aceeași idee Ritz–Galerkin, aplicată ecuației Schrödinger. Programele de chimie cuantică dau „bazele” ca seturi standard de funcții, iar calitatea rezultatelor depinde direct de alegerea lor.</p>
+</details>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: metoda Galerkin",
+ "x":"x","ex":"soluția exactă","ap":"soluția aproximativă","bas":"funcțiile de bază","res":"reziduul R(x) = f + u″","resh":"u″ este o sumă de impulsuri în noduri: reziduul nu este o funcție","test":"funcția test",
+ "pts":"punctele de colocare","sub":"subintervalele","land":"Energia J(c₁, c₂)","land1":"Energia J(c₁)","c1":"c₁","c2":"c₂","eq":["∂J/∂c₁ = 0","∂J/∂c₂ = 0"],"you":"punctul tău","min":"minimul (Galerkin)",
+ "M":{"gal":"Galerkin","col":"colocare","sub":"subdomenii","ls":"cele mai mici pătrate"},
+ "wr":"Reziduurile ponderate ale metodei alese","wri":"i (funcția test)","conv":"Eroarea în norma energiei (Galerkin)","xn":"n (necunoscute)","p":"polinoame","s":"sinusuri","h":"căciule (element finit)","cur":"alegerea ta",
+ "MX":"Matricea sistemului","cf":"Coeficienții cᵢ","drag":"Coeficienții c₁ și c₂ sunt mutați de tine; ceilalți au valorile soluției.",
+ "how":{"gal":"Funcțiile test sunt chiar funcțiile de bază: ∫ R φᵢ dx = 0 pentru fiecare i. Echivalent: ∫ u′ φᵢ′ dx = ∫ f φᵢ dx (formularea slabă).","col":"Reziduul este impus să fie zero în n puncte xₖ: R(xₖ) = 0.","sub":"Integrala reziduului este impusă să fie zero pe fiecare din n subintervale egale.","ls":"Coeficienții minimizează ∫ R² dx; funcțiile test sunt ∂R/∂cᵢ = φᵢ″."},
+ "hatonly":"Funcțiile căciulă nu au derivată a doua: reziduul R nu există ca funcție, deci colocarea, subdomeniile și cele mai mici pătrate nu se pot aplica. Rămâne formularea slabă (Galerkin).",
+ "tb":["Necunoscute n","Eroarea maximă","Eroarea în norma energiei","J(c) − J(Galerkin) pentru punctul curent","Cel mai mare reziduu ponderat al metodei","Numărul de condiționare al matricei Galerkin","Elemente nenule în matricea Galerkin"],"of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff','#e08bff','#ffffff'],PI=Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sci=x=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a<1e-13)return '0';if(a>=0.01&&a<1e4)return dec(x,a>=100?0:a>=10?1:a>=1?3:4);const e=Math.floor(Math.log10(a));return dec(x/10**e,1)+'·10'+String(e).split('').map(c=>SUP[c]).join('');};
+const fm=v=>{const a=Math.abs(v);return a<5e-13?'0':a>=100?dec(v,0):a>=10?dec(v,1):a>=1?dec(v,2):dec(v,3);};
+// ---- the problem −u″ = f on [0,1], u(0) = u(1) = 0
+const FS={const:x=>2,lin:x=>6*x,modes:x=>PI*PI*(Math.sin(PI*x)+4.5*Math.sin(3*PI*x)),step:x=>x>0.5?2:0};
+const P={f:'const',b:'p',n:2,m:'gal',sel:0,drag:null};
+let EX=null;
+function exact(){const M=8000,f=FS[P.f],G=new Float64Array(M+1),H=new Float64Array(M+1),d=1/M;
+  for(let i=1;i<=M;i++){const a=(i-1)*d,b=i*d,m=a+d/2;G[i]=G[i-1]+d*(f(a+1e-12)+4*f(m)+f(b-1e-12))/6;const gm=G[i-1]+d/2*(f(a+1e-12)+4*f(a+d/4)+f(m))/6;H[i]=H[i-1]+d*(G[i-1]+4*gm+G[i])/6;}
+  const q0=H[M],u=new Float64Array(M+1),q=new Float64Array(M+1);for(let i=0;i<=M;i++){u[i]=q0*i*d-H[i];q[i]=q0-G[i];}EX={M,u,q,f};}
+const her=(A,x,sl)=>{const M=EX.M,t=Math.min(Math.max(x,0),1)*M,i=Math.min(M-1,Math.floor(t)),r=t-i,d=1/M,a=i*d,b=a+d,m0=sl(a+1e-12,i),m1=sl(b-1e-12,i+1),r2=r*r,r3=r2*r;
+  return(2*r3-3*r2+1)*A[i]+(r3-2*r2+r)*d*m0+(-2*r3+3*r2)*A[i+1]+(r3-r2)*d*m1;};
+const ue=x=>her(EX.u,x,(y,i)=>EX.q[i]),qe=x=>her(EX.q,x,y=>-EX.f(y));
+// ---- quadrature: 4-point Gauss on pieces between break points (x = 1/2 and the hat nodes), each split in m parts
+const GQ=[[-0.8611363115940526,0.3478548451374538],[-0.3399810435848563,0.6521451548625461],[0.3399810435848563,0.6521451548625461],[0.8611363115940526,0.3478548451374538]];
+function qpts(br,m){const X=[],W=[];for(let k=0;k<br.length-1;k++){const a=br[k],b=br[k+1],h=(b-a)/m;if(h<=0)continue;for(let j=0;j<m;j++){const c=a+(j+.5)*h;for(const[s,w]of GQ){X.push(c+s*h/2);W.push(w*h/2);}}}return{X,W};}
+// ---- the bases: values, first and second derivatives (null where the second derivative does not exist)
+function basis(b,n){const h=1/(n+1),nodes=[...Array(n)].map((_,i)=>(i+1)*h);
+  if(b==='p')return{n,v:(i,x)=>x**(i+1)*(1-x),d1:(i,x)=>(i+1)*x**i-(i+2)*x**(i+1),d2:(i,x)=>(i+1)*i*(i?x**(i-1):0)-(i+2)*(i+1)*x**i,br:[0,.5,1]};
+  if(b==='s')return{n,v:(i,x)=>Math.sin((i+1)*PI*x),d1:(i,x)=>(i+1)*PI*Math.cos((i+1)*PI*x),d2:(i,x)=>-(((i+1)*PI)**2)*Math.sin((i+1)*PI*x),br:[0,.5,1]};
+  const br=[0,1,.5,...nodes].sort((a,c)=>a-c).filter((v,k,a)=>!k||v-a[k-1]>1e-12);
+  return{n,h,nodes,v:(i,x)=>Math.max(0,1-Math.abs(x-nodes[i])/h),d1:(i,x)=>Math.abs(x-nodes[i])>=h?0:(x<nodes[i]?1/h:-1/h),d2:null,br};}
+// ---- linear algebra
+function gauss(A,b){const n=b.length,M=A.map(r=>r.slice()),y=b.slice();for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];[y[c],y[p]]=[y[p],y[c]];
+  for(let r=c+1;r<n;r++){const f=M[r][c]/M[c][c];for(let j=c;j<n;j++)M[r][j]-=f*M[c][j];y[r]-=f*y[c];}}const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=y[r];for(let j=r+1;j<n;j++)s-=M[r][j]*x[j];x[r]=s/M[r][r];}return x;}
+function eigs(A){const n=A.length,M=A.map(r=>r.slice());for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=M[p][q]**2;if(off<1e-30)break;
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(M[p][q])<1e-300)continue;const th=(M[q][q]-M[p][p])/(2*M[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+    for(let k=0;k<n;k++){const a=M[k][p],b=M[k][q];M[k][p]=c*a-s*b;M[k][q]=s*a+c*b;}for(let k=0;k<n;k++){const a=M[p][k],b=M[q][k];M[p][k]=c*a-s*b;M[q][k]=s*a+c*b;}}}return M.map((r,i)=>r[i]);}
+// ---- the four methods of weighted residuals: matrix, right-hand side and test functions
+function systems(B){const f=FS[P.f],{X,W}=qpts(B.br,B.d2?48:Math.max(4,Math.ceil(96/(B.n+1)))),n=B.n,S={};
+  const A=[...Array(n)].map(()=>Array(n).fill(0)),b=Array(n).fill(0);
+  for(let q=0;q<X.length;q++){const x=X[q],w=W[q],fx=f(x),d=[];for(let i=0;i<n;i++)d.push(B.d1(i,x));for(let i=0;i<n;i++){b[i]+=w*fx*B.v(i,x);for(let j=0;j<n;j++)A[i][j]+=w*d[i]*d[j];}}
+  S.gal={A,b};if(!B.d2)return S;
+  const xc=[...Array(n)].map((_,k)=>(k+1)/(n+1));S.col={A:xc.map(x=>[...Array(n)].map((_,j)=>-B.d2(j,x))),b:xc.map(x=>f(x)),xc};
+  const sb=[...Array(n)].map((_,k)=>[k/n,(k+1)/n]),Fi=(a,c)=>{let s=0;const Q=qpts([a,.5,c].filter(v=>v>=a&&v<=c).sort((u,v)=>u-v),16);for(let q=0;q<Q.X.length;q++)s+=Q.W[q]*f(Q.X[q]);return s;};
+  S.sub={A:sb.map(([a,c])=>[...Array(n)].map((_,j)=>B.d1(j,a)-B.d1(j,c))),b:sb.map(([a,c])=>Fi(a,c)),sb};
+  const L=[...Array(n)].map(()=>Array(n).fill(0)),r=Array(n).fill(0);for(let q=0;q<X.length;q++){const x=X[q],w=W[q],d=[];for(let i=0;i<n;i++)d.push(B.d2(i,x));for(let i=0;i<n;i++){r[i]-=w*f(x)*d[i];for(let j=0;j<n;j++)L[i][j]+=w*d[i]*d[j];}}
+  S.ls={A:L,b:r};return S;}
+// u_h, its derivatives and the residual for coefficients c
+const uh=(B,c,x)=>c.reduce((s,ci,i)=>s+ci*B.v(i,x),0),duh=(B,c,x)=>c.reduce((s,ci,i)=>s+ci*B.d1(i,x),0),res=(B,c,x)=>FS[P.f](x)+c.reduce((s,ci,i)=>s+ci*B.d2(i,x),0);
+function errs(B,c){const{X,W}=qpts(B.br,B.d2?48:Math.max(4,Math.ceil(96/(B.n+1))));let e2=0,em=0;for(let q=0;q<X.length;q++){const x=X[q];e2+=W[q]*(qe(x)-duh(B,c,x))**2;}
+  for(let i=0;i<=600;i++){const x=i/600;em=Math.max(em,Math.abs(ue(x)-uh(B,c,x)));}return{en:Math.sqrt(e2),em};}
+// weighted residuals of a method for coefficients c (its own equations: A c − b)
+const wres=(S,m,c)=>S[m].A.map((r,i)=>r.reduce((s,a,j)=>s+a*c[j],0)-S[m].b[i]);
+// ---- state
+let R=null,CONV=null,CK='';
+function conv(){const key=P.f;if(key===CK)return;CK=key;CONV={};for(const b of['p','s','h']){CONV[b]=[];for(let n=1;n<=(b==='h'?15:8);n++){const B=basis(b,n),S=systems(B),c=gauss(S.gal.A,S.gal.b);CONV[b].push([n,errs(B,c).en]);}}}
+function compute(){if(P.b==='h'&&P.m!=='gal')P.m='gal';const B=basis(P.b,P.n),S=systems(B),C={};for(const m in S)C[m]=gauss(S[m].A,S[m].b);
+  const cg=C.gal,c0=C[P.m].slice();let c=c0;if(P.drag&&P.n>=1){c=c0.slice();c[0]=P.drag[0];if(P.n>1)c[1]=P.drag[1];}
+  const A=S.gal.A,J=v=>0.5*v.reduce((s,vi,i)=>s+vi*A[i].reduce((t,a,j)=>t+a*v[j],0),0)-v.reduce((s,vi,i)=>s+vi*S.gal.b[i],0),ev=eigs(A).map(Math.abs);
+  let nz=0;A.forEach(r=>r.forEach(v=>{if(Math.abs(v)>1e-12*Math.abs(A[0][0]))nz++;}));
+  R={B,S,C,c,cg,J,dJ:J(c)-J(cg),cond:Math.max(...ev)/Math.min(...ev),nz,wr:wres(S,P.m,c),err:errs(B,c)};}
+// ---- drawing helpers
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2,3]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function line(cx,p,col,w=1.5,dash=[]){cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.setLineDash([]);}
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(10));return o;};
+function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;
+  for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
+  for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
+  if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L+4,Tp+12,'left');}
+function legend(cx,items,x,y){cx.font=F12;for(const[t,c]of items){lab(cx,t,x,y,'right',c);x-=cx.measureText(t).width+14;}}
+// ---- figure 1: solution, basis functions, residual and test function
+function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,Rr=W-14,Tp=26,Bm=H*0.6,r0=H*0.68,r1=H-34;
+  let mx=0;for(let i=0;i<=300;i++){mx=Math.max(mx,Math.abs(ue(i/300)),Math.abs(uh(B,c,i/300)));}let lo=0;if($('sb').checked)for(let i=0;i<B.n;i++)for(let k=0;k<=100;k++){const v=c[i]*B.v(i,k/100);mx=Math.max(mx,v);lo=Math.min(lo,v);}for(let k=0;k<=100;k++)lo=Math.min(lo,uh(B,c,k/100));mx*=1.12;lo*=1.12;
+  const X=v=>L+(Rr-L)*v,Y=v=>Bm-(Bm-Tp)*(v-lo)/(mx-lo);frame(cx,L,Rr,Tp,Bm,[],ticks(lo,mx,4),X,Y,'','u',v=>'',v=>dec(v,2));line(cx,[[L,Y(0)],[Rr,Y(0)]],'rgba(255,255,255,.4)',1);
+  // basis functions, scaled by their coefficients
+  cx.save();cx.beginPath();cx.rect(L,Tp-6,Rr-L,Bm-Tp+12);cx.clip();
+  if($('sb').checked)for(let i=0;i<B.n;i++){const p=[];for(let k=0;k<=300;k++){const x=k/300;p.push([X(x),Y(c[i]*B.v(i,x))]);}line(cx,p,rgba(PAL[i%8],.75),1.2);}
+  const ex=[],ap=[];for(let k=0;k<=400;k++){const x=k/400;ex.push([X(x),Y(ue(x))]);ap.push([X(x),Y(uh(B,c,x))]);}line(cx,ex,'#fff',1.6,[6,4]);line(cx,ap,'#ff6fb5',3);
+  if(B.nodes)B.nodes.forEach(x=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(X(x),Y(uh(B,c,x)),3.5,0,TAU);cx.fill();});cx.restore();
+  legend(cx,[[T.ex,'#fff'],[T.ap,'#ff6fb5']].concat($('sb').checked?[['cᵢ φᵢ','#c9a7ff']]:[]),Rr,14);
+  // residual band
+  lab(cx,B.d2?T.res:T.resh,L+4,r0-6,'left','#ffd166');cx.save();cx.beginPath();cx.rect(L-2,r0-2,Rr-L+4,r1-r0+4);cx.clip();line(cx,[[X(0),(r0+r1)/2],[X(1),(r0+r1)/2]],'rgba(201,167,255,.5)',1);
+  if(B.d2){let rm=1e-12;const rv=[];for(let k=0;k<=600;k++){const v=res(B,c,k/600);rv.push(v);rm=Math.max(rm,Math.abs(v));}const RY=v=>(r0+r1)/2-(r1-r0)/2*v/rm;
+    for(let k=0;k<600;k++){const v=(rv[k]+rv[k+1])/2;cx.fillStyle=v>0?'rgba(255,111,181,.55)':'rgba(95,245,240,.55)';const y=RY(v);cx.fillRect(X(k/600),Math.min(y,(r0+r1)/2),X(1/600)-X(0)+.5,Math.abs(y-(r0+r1)/2));}
+    cx.restore();lab(cx,'max |R| = '+sci(rm),Rr,r0-6,'right','#ffd166');cx.save();cx.beginPath();cx.rect(L-2,r0-2,Rr-L+4,r1-r0+4);cx.clip();
+    // test function of the selected equation
+    const i=Math.min(P.sel,B.n-1),m=P.m;
+    if(m==='gal'||m==='ls'){const g=x=>m==='gal'?B.v(i,x):B.d2(i,x);let gm=1e-12;for(let k=0;k<=300;k++)gm=Math.max(gm,Math.abs(g(k/300)));const p=[];for(let k=0;k<=300;k++)p.push([X(k/300),(r0+r1)/2-(r1-r0)/2*g(k/300)/gm]);line(cx,p,'#ffd166',2,[4,3]);}
+    else if(m==='col')R.S.col.xc.forEach((x,k)=>{line(cx,[[X(x),r0],[X(x),r1]],k===i?'#ffd166':'rgba(255,209,102,.45)',k===i?2.5:1.2);});
+    else R.S.sub.sb.forEach(([a,b],k)=>{cx.strokeStyle=k===i?'#ffd166':'rgba(255,209,102,.45)';cx.lineWidth=k===i?2.5:1.2;cx.strokeRect(X(a)+2,r0+2,X(b)-X(a)-4,r1-r0-4);});}
+  else{let fm_=1e-12;for(let k=0;k<=300;k++)fm_=Math.max(fm_,FS[P.f](k/300));const jm=Math.max(...B.nodes.map(x=>Math.abs(duh(B,c,x+1e-9)-duh(B,c,x-1e-9))),1e-12);
+    cx.fillStyle='rgba(255,111,181,.45)';cx.beginPath();cx.moveTo(X(0),(r0+r1)/2);for(let k=0;k<=300;k++)cx.lineTo(X(k/300),(r0+r1)/2-(r1-r0)/2*0.5*FS[P.f](k/300)/fm_);cx.lineTo(X(1),(r0+r1)/2);cx.fill();
+    B.nodes.forEach(x=>{const j=duh(B,c,x+1e-9)-duh(B,c,x-1e-9),y=(r0+r1)/2-(r1-r0)/2*0.95*j/jm;line(cx,[[X(x),(r0+r1)/2],[X(x),y]],'#5ff5f0',2.5);cx.fillStyle='#5ff5f0';cx.beginPath();cx.moveTo(X(x),y);cx.lineTo(X(x)-4,y+(j<0?-7:7));cx.lineTo(X(x)+4,y+(j<0?-7:7));cx.fill();});
+    // the test function (hat) of the selected node
+    const i=Math.min(P.sel,B.n-1),p=[];for(let k=0;k<=300;k++)p.push([X(k/300),(r0+r1)/2-(r1-r0)/2*B.v(i,k/300)]);line(cx,p,'#ffd166',2,[4,3]);}
+  cx.restore();for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),X(v),r1+15,'center');lab(cx,T.x,Rr,r1-6,'right');}
+// ---- figure 2: the energy landscape in the plane of c₁ and c₂
+let G1=null;
+function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W,H);const L=50,Rr=W-12,Tp=30,Bm=H-58;
+  if(B.n===1){const a=A[0][0],c0=cg[0],s=Math.max(Math.abs(c0),1e-3)*1.6,X=v=>L+(Rr-L)*(v-(c0-s))/(2*s),Jv=v=>0.5*a*(v-c0)**2,jm=Jv(c0+s),Y=v=>Bm-(Bm-Tp)*v/jm;
+    lab(cx,T.land1,L,18,'left','#c9a7ff',F14);frame(cx,L,Rr,Tp,Bm,ticks(c0-s,c0+s,4),[],X,Y,T.c1,'',v=>fm(v));
+    const p=[];for(let k=0;k<=200;k++){const v=c0-s+2*s*k/200;p.push([X(v),Y(Jv(v))]);}line(cx,p,'#c9a7ff',2.5);
+    cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(c0),Y(0),6,0,TAU);cx.fill();cx.fillStyle='#ff6fb5';cx.beginPath();cx.arc(X(c[0]),Y(Jv(c[0])),6,0,TAU);cx.fill();
+    G1={one:true,X,Xi:x=>c0-s+2*s*(x-L)/(Rr-L),L,Rr,Tp,Bm};return;}
+  const a=A[0][0],b=A[0][1],d=A[1][1],o=[cg[0],cg[1]],others=Object.keys(R.C).filter(m=>m!=='gal').map(m=>[m,R.C[m]]);
+  let s1=1.8/Math.sqrt(a),s2=1.8/Math.sqrt(d);const sc=Math.sqrt(Math.max(1e-12,-R.J(cg)));s1*=sc;s2*=sc;
+  for(const[,v]of others){s1=Math.max(s1,Math.min(Math.abs(v[0]-o[0])*1.25,6*s1));s2=Math.max(s2,Math.min(Math.abs(v[1]-o[1])*1.25,6*s2));}
+  if(P.drag){s1=Math.max(s1,Math.abs(c[0]-o[0])*1.1);s2=Math.max(s2,Math.abs(c[1]-o[1])*1.1);}
+  const X=v=>L+(Rr-L)*(v-o[0]+s1)/(2*s1),Y=v=>Bm-(Bm-Tp)*(v-o[1]+s2)/(2*s2),Xi=x=>o[0]-s1+2*s1*(x-L)/(Rr-L),Yi=y=>o[1]-s2+2*s2*(Bm-y)/(Bm-Tp),dJ=(u,v)=>0.5*(a*u*u+2*b*u*v+d*v*v);
+  // colour map of J − J_min (logarithmic), then contour lines
+  const r=devicePixelRatio||1,w=Math.round((Rr-L)*r),h=Math.round((Bm-Tp)*r),img=cx.createImageData(w,h),top=dJ(s1,s2)+dJ(s1,-s2);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=-s1+2*s1*i/w,v=s2-2*s2*j/h,t=Math.min(1,Math.log1p(40*dJ(u,v)/top)/Math.log1p(40)),k=4*(j*w+i);
+    img.data[k]=Math.round(40+215*t*t);img.data[k+1]=Math.round(18+190*t*t*t);img.data[k+2]=Math.round(90+80*(1-t)*t+60*(1-t));img.data[k+3]=255;}
+  cx.putImageData(img,L*r,Tp*r);cx.setTransform(r,0,0,r,0,0);
+  for(const lv of[.01,.03,.1,.25,.5]){const q=lv*top,p=[];for(let k=0;k<=120;k++){const th=TAU*k/120,cu=Math.cos(th),sv=Math.sin(th),rr=Math.sqrt(2*q/(a*cu*cu+2*b*cu*sv+d*sv*sv));p.push([X(o[0]+rr*cu),Y(o[1]+rr*sv)]);}line(cx,p,'rgba(255,255,255,.35)',1);}
+  // the two Galerkin equations as straight lines through the minimum
+  const ln=(p,q,col,t)=>{const pts=[];for(const u of[-s1*3,s1*3]){if(Math.abs(q)>1e-14*Math.abs(p))pts.push([X(o[0]+u),Y(o[1]-p*u/q)]);else pts.push([X(o[0]),Y(o[1]+(u>0?3:-3)*s2)]);}
+    cx.save();cx.beginPath();cx.rect(L,Tp,Rr-L,Bm-Tp);cx.clip();line(cx,pts,col,1.8,[7,4]);cx.restore();};
+  ln(a,b,'#5ff5f0');ln(b,d,'#8be36b');
+  frame(cx,L,Rr,Tp,Bm,ticks(o[0]-s1,o[0]+s1,4),ticks(o[1]-s2,o[1]+s2,4),X,Y,T.c1,T.c2,v=>fm(v),v=>fm(v));
+  lab(cx,T.land,L,18,'left','#c9a7ff',F14);
+  const seen=[[X(o[0]),Y(o[1])]];for(const[m,v]of others){const x=X(v[0]),y=Y(v[1]);if(x<L||x>Rr||y<Tp||y>Bm)continue;if(seen.some(([a,b])=>Math.hypot(a-x,b-y)<10))continue;seen.push([x,y]);cx.fillStyle='#fff';cx.beginPath();cx.rect(x-4,y-4,8,8);cx.fill();lab(cx,T.M[m],x+7,y-6,x>Rr-90?'right':'left','#fff');}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(o[0]),Y(o[1]),6,0,TAU);cx.fill();
+  cx.fillStyle='#ff6fb5';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(X(c[0]),Y(c[1]),7,0,TAU);cx.fill();cx.stroke();
+  legend(cx,[[T.eq[1],'#8be36b'],[T.eq[0],'#5ff5f0'],[T.min,'#ffd166'],[T.you,'#ff6fb5']],Rr,H-8);
+  G1={X,Y,Xi,Yi,L,Rr,Tp,Bm};}
+// ---- figure 3: weighted residuals (left) and convergence (right)
+function draw2(){const{x:cx,W,H}=CV[2],{B,wr}=R,vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  let L=52,Rr=w-12,Tp=40,Bm=hh-42;const n=B.n,mx=Math.max(1e-9,...wr.map(Math.abs),...R.S[P.m].b.map(Math.abs))*1.1,bw=(Rr-L)/n,Y=v=>(Tp+Bm)/2-(Bm-Tp)/2*v/mx;
+  lab(cx,T.wr,L,16,'left','#c9a7ff',F14);lab(cx,T.M[P.m],L,32,'left','#ffd166');
+  frame(cx,L,Rr,Tp,Bm,[],[-mx/1.1,0,mx/1.1],v=>0,Y,'','',v=>'',v=>sci(v));
+  for(let i=0;i<n;i++){const x=L+i*bw,y=Y(wr[i]);cx.fillStyle=i===Math.min(P.sel,n-1)?'#ffd166':PAL[i%8];cx.fillRect(x+bw*0.15,Math.min(y,Y(0)),bw*0.7,Math.max(2,Math.abs(y-Y(0))));
+    if(n<=10)lab(cx,String(i+1),x+bw/2,Bm+15,'center');}
+  lab(cx,T.wri,Rr,Bm+30,'right');G2={L,Rr,Tp,Bm,bw,n,vert,hh};
+  // convergence of the energy error with n, for the three bases
+  conv();const ox=vert?0:w,oy=vert?hh:0;L=ox+52;Rr=ox+w-12;Tp=oy+48;Bm=oy+hh-42;
+  const all=[].concat(...['p','s','h'].map(b=>CONV[b].map(p=>Math.max(p[1],1e-14))));all.push(Math.max(R.err.en,1e-14));let y0=Math.floor(Math.log10(Math.min(...all))),y1=Math.ceil(Math.log10(Math.max(...all))+.05);if(y1-y0<2)y0=y1-2;
+  const X=v=>L+(Rr-L)*(v-1)/14,Yl=v=>Bm-(Bm-Tp)*(Math.log10(Math.max(v,1e-14))-y0)/(y1-y0),yt=[];for(let e=y0;e<=y1;e+=Math.max(1,Math.round((y1-y0)/5)))yt.push(10**e);
+  lab(cx,T.conv,L,oy+16,'left','#c9a7ff',F14);frame(cx,L,Rr,Tp,Bm,[1,3,5,7,9,11,13,15],yt,X,Yl,T.xn,'',v=>String(v),v=>'10'+String(Math.round(Math.log10(v))).split('').map(c=>SUP[c]).join(''));
+  for(const[b,col]of[['p','#ff6fb5'],['s','#5ff5f0'],['h','#8be36b']]){line(cx,CONV[b].map(p=>[X(p[0]),Yl(p[1])]),col,2);CONV[b].forEach(p=>{cx.fillStyle=col;cx.beginPath();cx.arc(X(p[0]),Yl(p[1]),2.8,0,TAU);cx.fill();});}
+  const x=X(B.n),y=Yl(R.err.en);cx.fillStyle='#ffd166';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,r=i%2?3.5:8;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}cx.closePath();cx.fill();cx.stroke();
+  legend(cx,[[T.cur,'#ffd166'],[T.h,'#8be36b'],[T.s,'#5ff5f0'],[T.p,'#ff6fb5']],Rr,oy+36);}
+let G2=null;
+// ---- the side panel: method, matrix, coefficients
+function panel(){const{S,c,B}=R,A=S[P.m].A,n=B.n,cx=CV[3].x,W=CV[3].W,H=CV[3].H;$('how').textContent=P.b==='h'?T.hatonly:T.how[P.m];
+  cx.clearRect(0,0,W,H);const cs=Math.min((W-8)/n,(H-8)/n),x0=(W-cs*n)/2,y0=(H-cs*n)/2;let am=1e-300;A.forEach(r=>r.forEach(v=>am=Math.max(am,Math.abs(v))));
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=A[i][j],t=Math.abs(v)/am,x=x0+j*cs,y=y0+i*cs;cx.fillStyle='rgba(201,167,255,.06)';cx.fillRect(x+.5,y+.5,cs-1,cs-1);
+    if(t>1e-12){cx.fillStyle=v>0?rgba('#ff6fb5',0.15+0.85*Math.pow(t,0.35)):rgba('#5ff5f0',0.15+0.85*Math.pow(t,0.35));cx.fillRect(x+.5,y+.5,cs-1,cs-1);}
+    if(cs>=34)lab(cx,fm(v),x+cs/2,y+cs/2+4,'center','#1c0e38',`600 ${Math.min(12,cs*0.27)}px sans-serif`);}
+  $('cf').innerHTML=c.map((v,i)=>`<span style="color:${PAL[i%8]}">c${String(i+1).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')} = ${sci(v)}</span>`).join('<br>')+(P.drag?`<br><i>${T.drag}</i>`:'');}
+function table(){const{B,err,dJ,wr,cond,nz}=R,r=[[T.tb[0],String(B.n)],[T.tb[1],sci(err.em)],[T.tb[2],sci(err.en)],[T.tb[3],sci(Math.max(0,dJ))],[T.tb[4],sci(Math.max(...wr.map(Math.abs)))],[T.tb[5],sci(cond)],[T.tb[6],`${nz} ${T.of} ${B.n*B.n}`]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(s){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+s)}`;}
+function draw(){compute();draw0();draw1();draw2();panel();table();$('nv').textContent=P.n;
+  for(const o of $('m').options)o.disabled=P.b==='h'&&o.value!=='gal';$('m').value=P.m;
+  mail(`load ${P.f}, basis ${P.b}, n ${P.n}, method ${P.m}${P.drag?', dragged c1 c2 '+P.drag.map(v=>v.toPrecision(4)).join(' '):''}`);}
+// ---- controls
+const nmax=()=>P.b==='h'?15:8;
+$('f').onchange=()=>{P.f=$('f').value;P.drag=null;exact();CK='';draw();};
+$('b').onchange=()=>{P.b=$('b').value;P.drag=null;$('n').max=nmax();P.n=Math.min(P.n,nmax());$('n').value=P.n;draw();};
+$('n').oninput=()=>{P.n=+$('n').value;P.drag=null;P.sel=Math.min(P.sel,P.n-1);draw();};
+$('m').onchange=()=>{P.m=$('m').value;P.drag=null;draw();};$('sb').onchange=draw;
+$('back').onclick=()=>{P.drag=null;draw();};
+// dragging the point in the energy plane
+{const c=$('c1');let on=false;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ const set=e=>{const[x,y]=pos(e);if(!G1)return;if(G1.one)P.drag=[G1.Xi(Math.min(G1.Rr,Math.max(G1.L,x))),0];else P.drag=[G1.Xi(Math.min(G1.Rr,Math.max(G1.L,x))),G1.Yi(Math.min(G1.Bm,Math.max(G1.Tp,y)))];draw();};
+ c.onpointerdown=e=>{if(!G1)return;const[x,y]=pos(e);if(x<G1.L||x>G1.Rr||y<G1.Tp||y>G1.Bm)return;on=true;c.setPointerCapture(e.pointerId);e.preventDefault();set(e);};
+ c.onpointermove=e=>{if(on)set(e);};c.onpointerup=c.onpointercancel=()=>{on=false;};}
+// choosing the test function by clicking its bar
+$('c2').onclick=e=>{if(!G2)return;const r=$('c2').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(y>G2.hh&&G2.vert)return;const i=Math.floor((x-G2.L)/G2.bw);if(i>=0&&i<G2.n){P.sel=i;draw();}};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get R(){return R;},get CONV(){return CONV;},draw,basis,systems,gauss,errs,exact};
+exact();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T01:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

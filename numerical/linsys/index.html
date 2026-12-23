@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaussian elimination and iterative methods</title>
+<meta name="description" content="Interactive app: solving systems of linear equations. Gaussian elimination step by step, with and without pivoting, the condition number and the Hilbert matrix; the Jacobi, Gauss–Seidel and SOR methods as paths between two lines, the spectral radius and the optimal relaxation parameter.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/linsys/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/linsys/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/linsys/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/linsys/">
+<link rel="canonical" href="https://adrianradu.com/numerical/linsys/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gaussian elimination and iterative methods">
+<meta property="og:description" content="Interactive app: solving systems of linear equations. Gaussian elimination step by step, with and without pivoting, the condition number and the Hilbert matrix; the Jacobi, Gauss–Seidel and SOR methods as paths between two lines, the spectral radius and the optimal relaxation parameter.">
+<meta property="og:url" content="https://adrianradu.com/numerical/linsys/">
+<meta property="og:image" content="https://adrianradu.com/numerical/linsys/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Gaussian elimination and iterative methods</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Almost every numerical calculation in physics ends with a system <span class="hl hw">A x = b</span>. Gaussian elimination solves it exactly, in a fixed number of steps, but the choice of <span class="hl hc">pivot</span> can ruin or save the result. Iterative methods start from an estimate and correct it equation by equation: for a 2×2 system, each iteration is a <span class="hl hb">step between two lines</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Linear systems — figure 1 of 3: the two lines of the 2×2 system, the solution and the path of the chosen iterative method, starting from a draggable point"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Linear systems — figure 2 of 3: the augmented matrix coloured by value during Gaussian elimination, with the current pivot"></canvas></div>
+<div class="pc"><h3>Gaussian elimination</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Linear systems — figure 3 of 3: the error of the iterations for the 2×2 system and for a 1D Poisson system with 30 unknowns"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The starting point of the iterations is dragged with the mouse or a finger on the top figure. The exact solution of the 2×2 system is always (1, 0.5), and that of the elimination systems has all components equal to 1.</p>
+<h3>Scenario 1. Paths between two lines</h3><ol><li>Initial settings: 3x + y = 3.5 and x + 2y = 2, solution (1, 0.5), Gauss–Seidel method. Drag the starting point to different places.</li><li>Then choose Jacobi.</li></ol>
+<p><b>What you see:</b> Gauss–Seidel solves the first equation for x, then the second for y, using the new value of x: the path is a staircase with horizontal steps to the orange line and vertical steps to the blue one. Jacobi uses the old values in both equations, so it takes diagonal steps and needs 22 iterations to reach an error of 10⁻⁸, against 11 for Gauss–Seidel. The spectral radius of Gauss–Seidel (0.167) is exactly the square of the Jacobi one (0.408).</p>
+<h3>Scenario 2. The equations swapped</h3><ol><li>Press <b>Swap the equations</b>.</li></ol>
+<p><b>What you see:</b> the system has the same solution, but now the first equation is solved for x from the coefficient 1, and the second for y from the coefficient 1: the matrix is no longer diagonally dominant. The spectral radius becomes 2.45 for Jacobi and 6 for Gauss–Seidel, and the path runs off to infinity in a few steps. The order of the equations does not matter for Gaussian elimination, but it is essential for iterative methods.</p>
+<h3>Scenario 3. Relaxation</h3><ol><li>Return to the original order, choose SOR and move ω from 0.5 to 1.9. Look at the bottom-right plot.</li></ol>
+<p><b>What you see:</b> for the 1D Poisson system with 30 unknowns, Gauss–Seidel needs 1790 iterations for an error of 10⁻⁸, and Jacobi almost twice as many. With ω = 1.5, 585 are enough, with ω = 1.8 only 147, and with the optimal value ω = 2/(1 + sin(π/31)) ≈ 1.816, 108 iterations. Above the optimum, the number grows again: 174 for ω = 1.9 and 345 for ω = 1.95. For this system, the choice of ω makes the calculation 16 times faster.</p>
+<h3>Scenario 4. Gaussian elimination step by step</h3><ol><li>The random 4×4 matrix. Press <b>Elimination step</b> 4 times and watch the colours.</li></ol>
+<p><b>What you see:</b> at each step, the column below the yellow pivot becomes zero, and the other numbers of the rows change. After 3 steps the matrix is triangular, and back substitution gives the solution (1, 1, 1, 1) with an error of order 10⁻¹⁶. For an n×n matrix, elimination needs about 2n³/3 operations: for n = 1000, almost a billion.</p>
+<h3>Scenario 5. The tiny pivot</h3><ol><li>Choose the 3×3 matrix with a 10⁻¹⁵ pivot and untick “partial pivoting”. Press <b>Elimination step</b> to the end.</li><li>Tick pivoting again.</li></ol>
+<p><b>What you see:</b> without pivoting, the first multiplier is 10¹⁵, and rows 2 and 3 become huge numbers in which the original information is lost through rounding: the first component of the solution comes out as 0.888 instead of 1, an error of 11 %. With pivoting, the rows are swapped so that the pivot is the largest entry in its column, the multipliers do not exceed 1, and the solution is exact. The matrix itself is well conditioned (κ = 10): the culprit is the algorithm, not the problem.</p>
+<h3>Scenario 6. The Hilbert matrix</h3><ol><li>Choose the 6×6 Hilbert matrix, with pivoting.</li></ol>
+<p><b>What you see:</b> even with pivoting, the error of the solution is 5·10⁻¹⁰, so about 6 of the 16 digits are lost. The condition number is 2.9·10⁷: the rule of thumb says that about log₁₀ κ digits are lost. Here the culprit is the problem, not the algorithm: the matrix is nearly singular, and a small change of b changes the solution a lot.</p>
+
+</div>
+</div>
+<aside>
+<h2>The 2×2 system</h2>
+<div class="row"><div><label for="a11">a<sub>11</sub>: <b id="a11v"></b></label><input id="a11" type="range" min="-4" max="4" step="0.1" value="3"></div><div><label for="a12">a<sub>12</sub>: <b id="a12v"></b></label><input id="a12" type="range" min="-4" max="4" step="0.1" value="1"></div></div>
+<div class="row"><div><label for="a21">a<sub>21</sub>: <b id="a21v"></b></label><input id="a21" type="range" min="-4" max="4" step="0.1" value="1"></div><div><label for="a22">a<sub>22</sub>: <b id="a22v"></b></label><input id="a22" type="range" min="-4" max="4" step="0.1" value="2"></div></div>
+<button id="sw">Swap the equations</button>
+<div class="row"><div><label for="m">Iterative method</label><select id="m"><option value="jac">Jacobi</option><option value="gs" selected>Gauss–Seidel</option><option value="sor">SOR</option></select></div>
+<div><label for="w">ω: <b id="wv"></b></label><input id="w" type="range" min="0.1" max="1.99" step="0.01" value="1.2"></div></div>
+<h2>Gaussian elimination</h2>
+<div><label for="pre">Matrix</label><select id="pre"><option value="rnd" selected>4×4 with random numbers</option><option value="small">3×3 with a 10⁻¹⁵ pivot</option><option value="hilb">Hilbert 6×6</option><option value="tri">tridiagonal 5×5</option></select></div>
+<label class="ck"><input type="checkbox" id="pv" checked>partial pivoting</label>
+<div class="row"><button id="es">Elimination step</button><button id="e0">From the start</button></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>Elimination and pivoting</summary><p>Elimination turns A x = b into a triangular system by subtracting from each row a multiple of the pivot row; then the unknowns are found from the last to the first. Without pivoting, a small pivot gives large multipliers, which amplify rounding errors. Partial pivoting chooses in each column the entry largest in absolute value; in practice, this makes the algorithm stable for almost all matrices met.</p></details>
+<details><summary>Conditioning</summary><p>The condition number κ(A) = ‖A‖·‖A⁻¹‖ measures how much a relative error in the data is amplified in the solution. With double-precision arithmetic (ε ≈ 10⁻¹⁶), the relative error of the solution is of order κ·ε. Hilbert matrices, with entries 1/(i + j − 1), are the classic example of ill-conditioned matrices: κ grows roughly as 34ⁿ.</p></details>
+<details><summary>Iterative methods</summary><p>Jacobi computes each unknown from its own equation with the old values of the others; Gauss–Seidel uses the new values at once; SOR mixes the old and the new value with the factor ω. The error is multiplied at each iteration, asymptotically, by the spectral radius ρ of the iteration matrix: the method converges for every start if and only if ρ &lt; 1. For diagonally dominant matrices, Jacobi and Gauss–Seidel always converge.</p></details>
+<details><summary>The optimal parameter</summary><p>For the tridiagonal system (−1, 2, −1) with n unknowns, the Jacobi spectral radius is cos(π/(n + 1)), and the Gauss–Seidel one is its square. David Young showed in 1950 that the optimal relaxation factor is ω = 2/(1 + √(1 − ρ_J²)), for which the SOR spectral radius drops to ω − 1. For n = 30, ρ goes from 0.990 to 0.816.</p></details>
+<p>Simplifications: the 2×2 system always has the solution (1, 0.5); the right-hand sides of the elimination systems are chosen so that the exact solution consists of ones; the condition number is computed in the 1-norm, with the explicit inverse.</p>
+<p>Sources: C. F. Gauss, <i>Theoria Motus Corporum Coelestium</i> (1809); C. G. J. Jacobi, Astron. Nachr. 22, 297 (1845); P. L. Seidel, Abh. Bayer. Akad. Wiss. 11, 81 (1874); D. M. Young, PhD thesis, Harvard (1950); G. H. Golub and C. F. Van Loan, <i>Matrix Computations</i>, ch. 3 and 11; N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, ch. 9. Related apps in this series: <a href="../fem2d/" style="color:var(--sky)">shape functions and assembly in 2D</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: systems with millions of equations</h2>
+<p>Optional reading: from the orbits of asteroids to supercomputers.</p>
+<details><summary>Gauss and the asteroid Ceres</summary>
+<p>In 1801, the asteroid Ceres was observed for a few weeks, then lost in the glare of the Sun. Gauss computed the orbit from the few observations, using the method of least squares, which leads to a linear system; Ceres was found again exactly where he predicted. In his 1809 book he describes the elimination procedure that bears his name today, although the method was known in China almost two millennia earlier.</p>
+</details>
+<details><summary>The supercomputer ranking</summary>
+<p>The TOP500 list of the world’s most powerful computers ranks machines by how fast they solve a dense linear system by Gaussian elimination with pivoting (the LINPACK benchmark). The fastest machines solve systems with millions of unknowns, at more than 10¹⁸ operations per second.</p>
+</details>
+<details><summary>Today’s methods</summary>
+<p>For the sparse matrices of finite elements or finite differences, direct elimination can be too expensive, and Jacobi and Gauss–Seidel too slow. Conjugate gradient and GMRES methods with preconditioners are used, together with multigrid methods, which rely precisely on the fact that Gauss–Seidel quickly smooths the rapidly varying components of the error.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: Gaussian elimination and iterative methods",
+ "M":{"jac":"Jacobi","gs":"Gauss–Seidel","sor":"SOR"},"eq":"equation","st":"start","sol":"solution",
+ "pc":["for each column k:","  choose the pivot (with pivoting: the largest |aᵢₖ|, i ≥ k)","  swap the rows, if needed","  for each row i > k: mᵢ = aᵢₖ/aₖₖ","    row i ← row i − mᵢ·row k","back substitution: xₙ, xₙ₋₁, …, x₁"],
+ "el":"Gaussian elimination: the augmented matrix [A | b]","now0":"Press <b>Elimination step</b> to zero, one by one, the entries below the diagonal.","nowK":(k,p,m)=>`Column <b>${k}</b>: the pivot is <b>${p}</b>. Multipliers: ${m}.`,"nowE":(e)=>`The matrix is triangular; back substitution gives the solution. Largest error against the exact solution: <b>${e}</b>.`,
+ "it":"iteration","res":"Error of the iterations for the 2×2 system","p1":"1D Poisson, n = 30: error versus iteration","om":"ω (SOR)",
+ "tb":["Determinant of A (2×2)","Diagonally dominant?","Spectral radius: Jacobi; Gauss–Seidel","Iterations to 10⁻⁸ (Jacobi; GS; SOR)","Condition number (elimination)","Error of the solution by elimination"],"of":"of","y":"yes","n":"no"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+// ---- the 2×2 system, with exact solution (1, 0.5)
+const XS=[1,.5];const P={a:[[3,1],[1,2]],m:'gs',w:1.2,s0:[-1.2,2],pre:'rnd',piv:true,st:0};
+const bvec=A=>A.map(r=>r[0]*XS[0]+r[1]*XS[1]);
+function iter2(m,n=60){const A=P.a,b=bvec(A),o=[P.s0.slice()];let[x,y]=P.s0;for(let k=0;k<n;k++){let nx,ny;
+  if(m==='jac'){nx=(b[0]-A[0][1]*y)/A[0][0];ny=(b[1]-A[1][0]*x)/A[1][1];}else{const w=m==='sor'?P.w:1;nx=(1-w)*x+w*(b[0]-A[0][1]*y)/A[0][0];o.push([nx,y]);ny=(1-w)*y+w*(b[1]-A[1][0]*nx)/A[1][1];}
+  x=nx;y=ny;o.push([x,y]);if(!isFinite(x)||Math.abs(x)>1e6)break;}return o;}
+// ---- matrices for Gaussian elimination
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
+const MATS={rnd:()=>{const r=rnd(11);return[...Array(4)].map(()=>[...Array(4)].map(()=>Math.round((r()*10-5)*10)/10));},
+ small:()=>[[1e-15,1,1],[1,1,2],[2,1,1]],hilb:()=>[...Array(6)].map((_,i)=>[...Array(6)].map((_,j)=>1/(i+j+1))),
+ tri:()=>[...Array(5)].map((_,i)=>[...Array(5)].map((_,j)=>i===j?2:Math.abs(i-j)===1?-1:0))};
+function elim(A0,piv,stop){const n=A0.length,xe=A0.map((_,i)=>1+i%2*0),A=A0.map((r,i)=>[...r,r.reduce((s,v,j)=>s+v*1,0)]),hist=[];let k=0;
+  for(;k<n-1&&k<stop;k++){let p=k;if(piv){for(let i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;}if(p!==k)[A[k],A[p]]=[A[p],A[k]];
+    const ms=[];for(let i=k+1;i<n;i++){const m=A[i][k]/A[k][k];ms.push(m);for(let j=k;j<=n;j++)A[i][j]-=m*A[k][j];}hist.push({k,p,piv:A[k][k],ms});}
+  let x=null;if(k>=n-1){x=Array(n);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i];}}return{A,hist,x,done:k>=n-1};}
+function cond(A){// 1-norm condition number with an explicit inverse (small matrices)
+  const n=A.length,M=A.map((r,i)=>[...r,...[...Array(n)].map((_,j)=>i===j?1:0)]);for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(M[i][k])>Math.abs(M[p][k]))p=i;[M[k],M[p]]=[M[p],M[k]];const d=M[k][k];for(let j=0;j<2*n;j++)M[k][j]/=d;for(let i=0;i<n;i++)if(i!==k){const m=M[i][k];for(let j=0;j<2*n;j++)M[i][j]-=m*M[k][j];}}
+  const n1=B=>Math.max(...[...Array(n)].map((_,j)=>B.reduce((s,r)=>s+Math.abs(r[j]),0)));return n1(A)*n1(M.map(r=>r.slice(n)));}
+// ---- 1D Poisson test (tridiagonal 2, −1), exact solution known; error versus iteration
+function poisson(m,w,K=400){const n=30,h=1/(n+1),xe=[...Array(n)].map((_,i)=>Math.sin(Math.PI*(i+1)*h)),b=xe.map((v,i)=>2*v-(i?xe[i-1]:0)-(i<n-1?xe[i+1]:0));let x=Array(n).fill(0);const e=[];
+  for(let k=0;k<K;k++){if(m==='jac'){const y=x.map((_,i)=>(b[i]+(i?x[i-1]:0)+(i<n-1?x[i+1]:0))/2);x=y;}else{const ww=m==='sor'?w:1;for(let i=0;i<n;i++)x[i]=(1-ww)*x[i]+ww*(b[i]+(i?x[i-1]:0)+(i<n-1?x[i+1]:0))/2;}
+    e.push(Math.max(...x.map((v,i)=>Math.abs(v-xe[i]))));}return e;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={jac:'#ffd166',gs:'#ff6fb5',sor:'#5ff5f0'};let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sp=3.2,ar=W/H,xr=[XS[0]-sp*ar/1.5,XS[0]+sp*ar/1.5],yr=[XS[1]-sp/1.5,XS[1]+sp/1.5];
+  const X=x=>W*(x-xr[0])/(xr[1]-xr[0]),Y=y=>H*(yr[1]-y)/(yr[1]-yr[0]);G0={X,Y,xr,yr,W,H};
+  cx.strokeStyle='rgba(201,167,255,.15)';cx.lineWidth=1;for(let k=Math.ceil(xr[0]);k<=xr[1];k++){cx.beginPath();cx.moveTo(X(k),0);cx.lineTo(X(k),H);cx.stroke();lab(cx,String(k),X(k)+3,H-6,'left','rgba(220,205,247,.7)');}
+  for(let k=Math.ceil(yr[0]);k<=yr[1];k++){cx.beginPath();cx.moveTo(0,Y(k));cx.lineTo(W,Y(k));cx.stroke();lab(cx,String(k),4,Y(k)-3,'left','rgba(220,205,247,.7)');}
+  cx.strokeStyle='rgba(255,255,255,.4)';cx.beginPath();cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.stroke();
+  const A=P.a,b=bvec(A);A.forEach((r,i)=>{const col=i?'#9ec5ff':'#ff9f5a';cx.strokeStyle=col;cx.lineWidth=2.5;cx.beginPath();
+    if(Math.abs(r[1])>Math.abs(r[0])){cx.moveTo(X(xr[0]),Y((b[i]-r[0]*xr[0])/r[1]));cx.lineTo(X(xr[1]),Y((b[i]-r[0]*xr[1])/r[1]));}else{cx.moveTo(X((b[i]-r[1]*yr[0])/r[0]),Y(yr[0]));cx.lineTo(X((b[i]-r[1]*yr[1])/r[0]),Y(yr[1]));}cx.stroke();
+    lab(cx,`${T.eq} ${i+1}: ${dec(r[0],1)}x ${r[1]<0?'−':'+'} ${dec(Math.abs(r[1]),1)}y = ${dec(b[i],2)}`,14,22+18*i,'left',col,F14);});
+  const pth=iter2(P.m,40);cx.strokeStyle=COL[P.m];cx.lineWidth=1.6;cx.beginPath();pth.forEach((p,k)=>{const sx=X(Math.max(-1e4,Math.min(1e4,p[0]))),sy=Y(Math.max(-1e4,Math.min(1e4,p[1])));k?cx.lineTo(sx,sy):cx.moveTo(sx,sy);});cx.stroke();
+  pth.slice(0,40).forEach((p,k)=>{cx.fillStyle=COL[P.m];cx.beginPath();cx.arc(X(p[0]),Y(p[1]),k?2.5:0,0,TAU);cx.fill();});
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(P.s0[0]),Y(P.s0[1]),7,0,TAU);cx.fill();lab(cx,T.st,X(P.s0[0])+10,Y(P.s0[1])-8,'left','#fff');
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(X(XS[0]),Y(XS[1]),6,0,TAU);cx.stroke();lab(cx,T.M[P.m]+(P.m==='sor'?` (ω = ${dec(P.w,2)})`:''),W-14,22,'right',COL[P.m],F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.el,W/2,20,'center','#c9a7ff',F14);const A0=MATS[P.pre](),n=A0.length,E=elim(A0,P.piv,P.st),A=E.A;
+  const S=Math.min(W-30,H-50),cs=S/(n+1.3),ox=(W-cs*(n+1.3))/2,oy=34;let mx=0;A0.forEach(r=>r.forEach(v=>mx=Math.max(mx,Math.abs(v))));
+  const cur=E.hist.length?E.hist[E.hist.length-1]:null;
+  for(let i=0;i<n;i++)for(let j=0;j<=n;j++){const v=A[i][j],x=ox+cs*(j+(j===n?.3:0)),y=oy+cs*i,t=Math.min(1,Math.abs(v)/mx);const z=Math.abs(v)<1e-12*mx;
+    cx.fillStyle=z?'rgba(201,167,255,.06)':v>0?`rgba(255,111,181,${.15+.75*Math.sqrt(t)})`:`rgba(95,245,240,${.15+.75*Math.sqrt(t)})`;cx.fillRect(x+1,y+1,cs-2,cs-2);
+    if(cur&&i===cur.k&&j===cur.k){cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.strokeRect(x+2,y+2,cs-4,cs-4);}
+    if(cs>34){cx.font=(cs>60?13:10)+'px sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(z?'0':Math.abs(v)<1e-3||Math.abs(v)>=1e4?sci(v,1):dec(v,2),x+cs/2,y+cs/2+4);}}
+  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1;cx.beginPath();cx.moveTo(ox+cs*n+cs*.15,oy);cx.lineTo(ox+cs*n+cs*.15,oy+cs*n);cx.stroke();
+  if(E.x){const e=Math.max(...E.x.map(v=>Math.abs(v-1)));lab(cx,'x = ('+E.x.map(v=>Math.abs(v-1)<1e-6?dec(v,4):sci(v,3)).join('; ')+')',W/2,oy+cs*n+20,'center','#ffd166');}}
+function errPlot(cx,ox,oy,W,H,sets,title,N){lab(cx,title,ox+14,oy+20,'left','#c9a7ff',F14);const L=ox+48,R=ox+W-14,Tp=oy+36,B=oy+H-40,X=k=>L+(R-L)*k/N,Y=e=>B-(B-Tp)*(Math.max(-12,Math.min(2,Math.log10(Math.max(e,1e-30))))+12)/14;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-12;e<=2;e+=2){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  for(let k=0;k<=N;k+=N/4)lab(cx,String(k),X(k),B+16,'center');lab(cx,T.it,R,B+30,'right');
+  sets.forEach(([e,col,name],i)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();e.slice(0,N+1).forEach((v,k)=>{k?cx.lineTo(X(k),Y(v)):cx.moveTo(X(k),Y(v));});cx.stroke();lab(cx,'— '+name,R,Tp+4+15*i,'right',col);});}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  const err=m=>{const p=iter2(m,80);const o=[];for(let k=0;k<p.length;k+=(m==='jac'?1:2))o.push(Math.hypot(p[k][0]-XS[0],p[k][1]-XS[1]));return o;};
+  errPlot(cx,0,0,w,hh,['jac','gs','sor'].map(m=>[err(m),COL[m],T.M[m]+(m==='sor'?` ω=${dec(P.w,2)}`:'')]),T.res,40);
+  const wo=2/(1+Math.sin(Math.PI/31));errPlot(cx,vert?0:w,vert?hh:0,w,hh,[[poisson('jac'),COL.jac,'Jacobi'],[poisson('gs'),COL.gs,'Gauss–Seidel'],[poisson('sor',P.w),COL.sor,`SOR ω=${dec(P.w,2)}`],[poisson('sor',wo),'#8be36b',`SOR ω=${dec(wo,3)}`]],T.p1,400);}
+function panel(){const A0=MATS[P.pre](),E=elim(A0,P.piv,P.st),n=A0.length;const on=P.st===0?[]:E.done&&P.st>=n?[5]:[0,1,2,3,4];$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${on.includes(i)?'on':''}">${t}</li>`).join('');
+  if(P.st===0)$('now').innerHTML=T.now0;else if(E.done&&P.st>=n)$('now').innerHTML=T.nowE(sci(Math.max(...E.x.map(v=>Math.abs(v-1)))));else{const h=E.hist[E.hist.length-1];$('now').innerHTML=T.nowK(h.k+1,sci(h.piv,3),h.ms.map(m=>sci(m,2)).join('; '));}}
+function table(){const A=P.a,dt=A[0][0]*A[1][1]-A[0][1]*A[1][0],dd=Math.abs(A[0][0])>Math.abs(A[0][1])&&Math.abs(A[1][1])>Math.abs(A[1][0]),rj=Math.sqrt(Math.abs(A[0][1]*A[1][0]/(A[0][0]*A[1][1])));
+  const cnt=m=>{const p=iter2(m,500);for(let k=0;k<p.length;k++)if(Math.hypot(p[k][0]-XS[0],p[k][1]-XS[1])<1e-8)return String(m==='jac'?k:Math.ceil(k/2));return '—';};
+  const A0=MATS[P.pre](),E=elim(A0,P.piv,99);
+  const r=[[T.tb[0],dec(dt,3)],[T.tb[1],dd?T.y:T.n],[T.tb[2],`${dec(rj,3)}; ${dec(rj*rj,3)}`],[T.tb[3],`${cnt('jac')}; ${cnt('gs')}; ${cnt('sor')}`],[T.tb[4],sci(cond(A0))],[T.tb[5],sci(Math.max(...E.x.map(v=>Math.abs(v-1))))]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`A ${JSON.stringify(P.a)}, method ${P.m}, omega ${P.w}, start ${P.s0.map(v=>v.toFixed(2))}, matrix ${P.pre}, pivoting ${P.piv}, step ${P.st}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();['a11','a12','a21','a22'].forEach((k,i)=>$(k+'v').textContent=dec(P.a[i>>1][i&1],1));$('wv').textContent=dec(P.w,2);}
+// ---- controls
+['a11','a12','a21','a22'].forEach((k,i)=>{$(k).oninput=()=>{P.a[i>>1][i&1]=+$(k).value;draw();};});
+$('sw').onclick=()=>{P.a=[P.a[1],P.a[0]];['a11','a12','a21','a22'].forEach((k,i)=>$(k).value=P.a[i>>1][i&1]);draw();};
+$('m').onchange=()=>{P.m=$('m').value;draw();};$('w').oninput=()=>{P.w=+$('w').value;draw();};
+$('pre').onchange=()=>{P.pre=$('pre').value;P.st=0;draw();};$('pv').onchange=()=>{P.piv=$('pv').checked;P.st=0;draw();};
+$('es').onclick=()=>{const n=MATS[P.pre]().length;P.st=P.st>=n?1:P.st+1;draw();};$('e0').onclick=()=>{P.st=0;draw();};
+{const c=$('c0');let dr=false;const mv=e=>{const r=c.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;P.s0=[G0.xr[0]+(G0.xr[1]-G0.xr[0])*sx/G0.W,G0.yr[1]-(G0.yr[1]-G0.yr[0])*sy/G0.H];draw();};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);mv(e);};c.onpointermove=e=>{if(dr)mv(e);};c.onpointerup=c.onpointercancel=()=>{dr=false;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,iter2,elim,MATS,cond,poisson,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random walks and diffusion</title>
+<meta name="description" content="Interactive app: hundreds of particles taking random steps in the plane. The Gaussian distribution of positions and the central limit theorem, the mean squared displacement proportional to time, the diffusion coefficient, Lévy flights, reflecting walls and Pólya’s theorem on returning to the origin.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/randomwalk/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/randomwalk/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/randomwalk/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/randomwalk/">
+<link rel="canonical" href="https://adrianradu.com/numerical/randomwalk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Random walks and diffusion">
+<meta property="og:description" content="Interactive app: hundreds of particles taking random steps in the plane. The Gaussian distribution of positions and the central limit theorem, the mean squared displacement proportional to time, the diffusion coefficient, Lévy flights, reflecting walls and Pólya’s theorem on returning to the origin.">
+<meta property="og:url" content="https://adrianradu.com/numerical/randomwalk/">
+<meta property="og:image" content="https://adrianradu.com/numerical/randomwalk/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Random walks and diffusion</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Each particle takes random steps, with no memory of its path so far. The path of a single one is unpredictable, but <span class="hl hw">the cloud of particles</span> behaves very regularly: it spreads like a <span class="hl hc">Gaussian bell</span>, and its radius grows like <span class="hl hb">the square root of time</span>. This is how diffusion emerges from microscopic chaos.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Random walks — figure 1 of 3: the positions of all particles, three coloured paths and the circle with radius equal to the root mean squared displacement"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Random walks — figure 2 of 3: the histogram of the x coordinate compared with the Gaussian curve"></canvas></div>
+<div class="pc"><h3>The step rule</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Random walks — figure 3 of 3: the mean squared displacement versus the number of steps, and the fraction of walks that returned to the origin in one, two and three dimensions"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. All particles start at the origin; the simulation stops after 5000 steps. The “New series” button restarts with other random numbers. The curves for returning to the origin are computed once, with 2000 lattice walks.</p>
+<h3>Scenario 1. The spreading cloud</h3><ol><li>Initial settings: 1000 particles on a square lattice, no boundary. Watch the cloud and the three paths.</li></ol>
+<p><b>What you see:</b> the coloured paths tangle, return to places already visited and have no preferred direction. The cloud stays centred at the origin and widens, but ever more slowly: the dotted circle, of radius √⟨r²⟩, grows like √n. After 1000 steps ⟨r²⟩ is about 976, very close to the theoretical value n; a particle has travelled 1000 units of path, but has moved away on average by only about 31.</p>
+<h3>Scenario 2. Gauss’s bell</h3><ol><li>Look at the histogram of the x coordinate after a few hundred steps.</li></ol>
+<p><b>What you see:</b> although each step in x is −1, 0 or +1, the sum of many independent steps has the Gaussian distribution with variance n/2, the white curve. This is the central limit theorem. The excess kurtosis in the table, which measures the deviation from the Gaussian shape, stays close to zero (about −0.1, within the statistical fluctuations).</p>
+<h3>Scenario 3. Other steps, the same diffusion</h3><ol><li>Choose in turn random directions of length 1 and Gaussian steps.</li></ol>
+<p><b>What you see:</b> the paths look different, but the cloud behaves the same: ⟨r²⟩ ≈ n, diffusion coefficient D ≈ 0.25 and the same Gaussian. On a large scale only the mean square of a step matters, not its details. That is why the diffusion equation describes equally well the molecules of a gas, the electrons in a metal or the particles in Brown’s experiment.</p>
+<h3>Scenario 4. Lévy flights</h3><ol><li>Choose the Lévy flights.</li></ol>
+<p><b>What you see:</b> most steps are short, but every now and then a very long jump appears that dominates everything. ⟨r²⟩ reaches about 4700 after 100 steps and 1.8·10⁵ after 1000, and the computed “diffusion coefficient” keeps growing: the variance of a step is infinite, so the central limit theorem no longer applies. The distribution has long tails, and the excess kurtosis exceeds 100.</p>
+<h3>Scenario 5. The closed box</h3><ol><li>Choose the box with reflecting walls and let the simulation run for a few thousand steps.</li></ol>
+<p><b>What you see:</b> at first the cloud grows as in free space, then it reaches the walls. ⟨r²⟩ stops at about 2L²/3 ≈ 1070 (yellow line), the value for particles distributed uniformly in the box, and the histogram becomes flat, with an excess kurtosis close to −1.2. The final state is equilibrium: uniform concentration, maximum entropy.</p>
+<h3>Scenario 6. Going home</h3><ol><li>Look at the bottom right figure and the last row of the table.</li></ol>
+<p><b>What you see:</b> on a line, almost all walks return to the origin (98 % within 2000 steps). In the plane they all return too, but very slowly: 69 % within 2000 steps. In space, only 34 % ever return, however long they walk. This is Pólya’s theorem: a random walk surely returns home in one or two dimensions, but not in three.</p>
+
+</div>
+</div>
+<aside>
+<h2>The walk</h2>
+<div><label for="st">Step type</label><select id="st"><option value="lat" selected>on a lattice (4 directions)</option><option value="cont">random direction, length 1</option><option value="gau">Gaussian steps</option><option value="levy">Lévy flights</option></select></div>
+<div><label for="bc">Boundary</label><select id="bc"><option value="none" selected>no boundary</option><option value="box">box with reflecting walls</option></select></div>
+<div><label for="M">Number of particles: <b id="Mv"></b></label><input id="M" type="range" min="100" max="5000" step="100" value="1000"></div>
+<h2>Animation</h2>
+<div class="row"><button id="pp"></button><button id="rs">New series</button></div>
+<div><label for="sp">Steps per frame: <b id="spv"></b></label><input id="sp" type="range" min="1" max="20" step="1" value="2"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The mean squared displacement</summary><p>If the steps s₁, …, sₙ are independent with zero mean, r = s₁ + … + sₙ has ⟨r²⟩ = Σ⟨sᵢ²⟩ = n⟨s²⟩, since the cross terms average to zero. For steps of length 1, ⟨r²⟩ = n. Comparing with ⟨r²⟩ = 2dDt, in d = 2 dimensions and with one step per unit of time, gives D = 1/4.</p></details>
+<details><summary>From steps to the diffusion equation</summary><p>The probability P(x, t) of finding the particle at a point satisfies a recurrence: a fraction comes from each neighbour. For small and frequent steps, the recurrence becomes the equation ∂P/∂t = D∇²P, the same as the heat equation. Its solution for a particle started at the origin is the Gaussian with variance 2Dt on each axis.</p></details>
+<details><summary>Lévy flights</summary><p>The step lengths follow the Pareto distribution, with P(ℓ &gt; L) = L^(−α) and α = 1.5. The mean length is finite but the mean square is not, so the sum of the steps does not tend to a Gaussian but to a stable Lévy distribution with long tails. In the app, steps are capped at 10⁴ to remain displayable.</p></details>
+<details><summary>Pólya’s theorem</summary><p>George Pólya proved in 1921 that a random walk on the lattice ℤᵈ surely returns to the origin for d = 1 and d = 2, but with a probability smaller than 1 for d ≥ 3; for the cubic lattice it is about 0.3405. For d = 2 the convergence to 1 is logarithmic, hence very slow.</p></details>
+<p>Simplifications: the particles do not interact and may occupy the same place; the walls reflect specularly; the curves for returning to the origin use 2000 walks and stop at 2000 steps, so they slightly underestimate the limiting values.</p>
+<p>Sources: R. Brown, Phil. Mag. 4, 161 (1828); K. Pearson, Nature 72, 294 (1905); A. Einstein, Ann. Phys. 17, 549 (1905); M. von Smoluchowski, Ann. Phys. 21, 756 (1906); J. Perrin, Ann. Chim. Phys. 18, 5 (1909); G. Pólya, Math. Ann. 84, 149 (1921); P. Lévy, <i>Théorie de l’addition des variables aléatoires</i> (1937); H. C. Berg, <i>Random Walks in Biology</i> (1993). Related apps in this series: <a href="../heat/" style="color:var(--sky)">the heat equation</a>, <a href="../montecarlo/" style="color:var(--sky)">the Monte Carlo method</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: from pollen to atoms</h2>
+<p>Optional reading: how the random walk proved that atoms exist.</p>
+<details><summary>Brownian motion and Avogadro’s number</summary>
+<p>In 1827 the botanist Robert Brown observed under the microscope small particles from pollen moving incessantly and irregularly. In 1905 Einstein showed that the motion is due to collisions with water molecules and linked the diffusion coefficient to Avogadro’s number. Jean Perrin’s measurements of 1908–1909 confirmed the relation and convinced the scientific community that atoms exist; Perrin received the Nobel Prize in 1926.</p>
+</details>
+<details><summary>“The problem of the random walk”</summary>
+<p>The phrase “random walk” appears in a letter by Karl Pearson published in Nature in 1905, asking how far a man gets who takes steps of equal length in random directions. Lord Rayleigh replied that he had solved the problem in 1880, for the sum of sound vibrations with random phases.</p>
+</details>
+<details><summary>Bacteria and albatrosses</summary>
+<p>The bacterium E. coli swims in a straight line, then tumbles and sets off in another direction: a random walk that it lengthens when it senses food. It was proposed that some foraging animals, such as albatrosses, follow Lévy flights; later studies showed that the original data had been misinterpreted, and the subject remains debated.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: random walks and diffusion",
+ "PC":{"lat":["at each step, one of 4 directions (N, S, E, W)","step length 1","⟨r²⟩ = n, so D = 1/4"],"cont":["at each step, a uniform angle in [0, 2π)","step length 1","⟨r²⟩ = n, so D = 1/4"],
+  "gau":["Gaussian steps on each axis, σ = 1/√2","root mean square length 1","⟨r²⟩ = n, so D = 1/4"],"levy":["uniform direction, length ℓ with P(ℓ > L) = L^(−1.5)","finite mean length, infinite variance","no diffusion coefficient: Lévy flights"]},
+ "now":(n,r)=>`step <b>${n}</b><br>⟨r²⟩ = <b>${r}</b>`,
+ "f0":"The particles and three paths","f1":"Distribution of x and the Gaussian curve","f2a":"Mean squared displacement ⟨r²⟩ versus n","th":"theory ⟨r²⟩ = n","f2b":"Return to the origin on a lattice (1D, 2D, 3D)","nn":"number of steps n",
+ "tb":["Number of particles","Number of steps n","Measured ⟨r²⟩","Diffusion coefficient D = ⟨r²⟩/(4n)","Excess kurtosis of x (0 for a Gaussian)","Particles that returned to the origin at least once"],"pl":["Start","Stop"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+const P={M:1000,st:'lat',bc:'none',sp:2,play:true,seed:1,L:40};
+let R,X,Y,n,RET,TR,R2;// TR: trails, R2: history of <r²>
+const gauss=()=>{let u=0,v=0;while(u===0)u=R();v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
+function reset(){R=rng(P.seed*977+5);X=new Float64Array(P.M);Y=new Float64Array(P.M);RET=new Uint8Array(P.M);n=0;TR=[[[0,0]],[[0,0]],[[0,0]]];R2=[[0,0]];}
+function stepOne(i){let dx,dy;if(P.st==='lat'){const k=Math.floor(R()*4);dx=k===0?1:k===1?-1:0;dy=k===2?1:k===3?-1:0;}else if(P.st==='cont'){const a=TAU*R();dx=Math.cos(a);dy=Math.sin(a);}
+  else if(P.st==='gau'){dx=gauss()/Math.SQRT2;dy=gauss()/Math.SQRT2;}else{const a=TAU*R(),l=Math.min(1e4,Math.pow(1-R(),-1/1.5));dx=l*Math.cos(a)*.6;dy=l*Math.sin(a)*.6;}
+  let x=X[i]+dx,y=Y[i]+dy;if(P.bc==='box'){const L=P.L;for(let k=0;k<4;k++){if(x>L)x=2*L-x;if(x<-L)x=-2*L-x;if(y>L)y=2*L-y;if(y<-L)y=-2*L-y;}}X[i]=x;Y[i]=y;if(P.st==='lat'&&x===0&&y===0)RET[i]=1;}
+function advance(k){for(let s=0;s<k;s++){for(let i=0;i<P.M;i++)stepOne(i);n++;for(let j=0;j<3;j++)if(TR[j].length<4000)TR[j].push([X[j],Y[j]]);let r2=0;for(let i=0;i<P.M;i++)r2+=X[i]*X[i]+Y[i]*Y[i];R2.push([n,r2/P.M]);}if(n>=5000){P.play=false;ui();}}
+// Polya: return fraction vs steps in d = 1, 2, 3 (lattice), computed once
+let POL=null;function polya(){if(POL)return POL;const g=rng(4242),W=2000,S=2000,out={};for(const d of[1,2,3]){const pos=new Int32Array(W*d),ret=new Uint8Array(W),fr=[];let c=0;
+  for(let s=1;s<=S;s++){for(let w=0;w<W;w++){const ax=Math.floor(g()*d),sg=g()<.5?-1:1;pos[w*d+ax]+=sg;if(!ret[w]){let z=true;for(let k=0;k<d;k++)if(pos[w*d+k]!==0){z=false;break;}if(z){ret[w]=1;c++;}}}if((s&(s-1))===0||s%50===0)fr.push([s,c/W]);}out[d]=fr;}POL=out;return POL;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const TC=['#ff6fb5','#ffd166','#8be36b'];
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sz=Math.min(W-28,H-44),cx0=W/2,cy0=34+sz/2,r2=R2[R2.length-1][1],ext=P.bc==='box'?P.L*1.05:Math.max(12,3.2*Math.sqrt(Math.max(r2,1)/2)),k=sz/2/ext,X0=x=>cx0+k*x,Y0=y=>cy0-k*y;
+  cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(cx0-sz/2,cy0-sz/2,sz,sz);if(P.bc==='box'){cx.strokeStyle='#dccdf7';cx.lineWidth=2;cx.strokeRect(X0(-P.L),Y0(P.L),2*P.L*k,2*P.L*k);}
+  cx.save();cx.beginPath();cx.rect(cx0-sz/2,cy0-sz/2,sz,sz);cx.clip();cx.fillStyle='rgba(95,245,240,.6)';const d=Math.max(1.5,Math.min(3,sz/250));for(let i=0;i<P.M;i++)cx.fillRect(X0(X[i])-d/2,Y0(Y[i])-d/2,d,d);
+  TR.forEach((t,j)=>{cx.strokeStyle=TC[j];cx.lineWidth=1.3;cx.beginPath();t.forEach(([x,y],i)=>{i?cx.lineTo(X0(x),Y0(y)):cx.moveTo(X0(x),Y0(y));});cx.stroke();const[x,y]=t[t.length-1];cx.fillStyle=TC[j];cx.beginPath();cx.arc(X0(x),Y0(y),4,0,TAU);cx.fill();});
+  if(P.st!=='levy'){cx.strokeStyle='#fff';cx.setLineDash([6,4]);cx.lineWidth=1.5;cx.beginPath();cx.arc(X0(0),Y0(0),k*Math.sqrt(r2),0,TAU);cx.stroke();cx.setLineDash([]);}cx.restore();
+  lab(cx,T.f0,14,20,'left','#c9a7ff',F14);lab(cx,'n = '+n,W-14,20,'right','#ffd166',F14);lab(cx,'± '+dec(ext,0),cx0+sz/2-6,cy0-sz/2+14,'right');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff','600 13px "Hanken Grotesk",system-ui,sans-serif');const L=36,R=W-12,Tp=34,B=H-34,s2=Math.max(n/2,.5),lat=P.st==='lat';let ext=P.bc==='box'?P.L:Math.max(6,4*Math.sqrt(s2)),bw=2*ext/41;if(lat){bw=Math.max(1,Math.ceil(2*ext/41));ext=bw*Math.ceil((ext+.5)/bw)-.5+(bw%2?0:.5);}const nb=Math.round(2*ext/bw),hist=new Array(nb).fill(0);
+  for(let i=0;i<P.M;i++){const b=Math.floor((X[i]+ext)/bw);if(b>=0&&b<nb)hist[b]++;}const dens=hist.map(c=>c/(P.M*bw)),g=x=>Math.exp(-x*x/(2*s2))/Math.sqrt(TAU*s2),ym=Math.max(g(0),...dens)*1.15,Xx=x=>L+(R-L)*(x+ext)/(2*ext),Yy=v=>B-(B-Tp)*v/ym;
+  cx.fillStyle='rgba(95,245,240,.45)';dens.forEach((v,b)=>{cx.fillRect(Xx(-ext+b*bw)+1,Yy(v),(R-L)/nb-2,B-Yy(v));});
+  if(P.st!=='levy'&&P.bc==='none'){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=200;i++){const x=-ext+2*ext*i/200;i?cx.lineTo(Xx(x),Yy(g(x))):cx.moveTo(Xx(x),Yy(g(x)));}cx.stroke();}
+  cx.strokeStyle='rgba(201,167,255,.4)';cx.beginPath();cx.moveTo(L,B);cx.lineTo(R,B);cx.stroke();lab(cx,dec(-ext,0),L,B+16,'center');lab(cx,'0',Xx(0),B+16,'center');lab(cx,dec(ext,0),R,B+16,'center');lab(cx,'x',R,B+28,'right');}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.f2a,14,20,'left','#c9a7ff',vert?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':'600 13px "Hanken Grotesk",system-ui,sans-serif');const L=46,R=w-14,Tp=40,B=hh-34,nm=Math.max(10,n),X=v=>L+(R-L)*Math.log10(Math.max(v,1))/Math.log10(nm),ys=R2.slice(1).map(a=>a[1]),ymax=Math.max(nm*1.3,...ys),Y=v=>B-(B-Tp)*Math.log10(Math.max(v,.5)/.5)/Math.log10(ymax/.5);
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=0;10**e<=ymax;e++){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let e=0;10**e<=nm;e++)lab(cx,'10'+sup(e),X(10**e),B+16,'center');lab(cx,'n',R,B+30,'right');
+  cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(1),Y(1));cx.lineTo(X(nm),Y(nm));cx.stroke();cx.setLineDash([]);if(P.bc==='box'){const sat=2*P.L*P.L/3;cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(L,Y(sat));cx.lineTo(R,Y(sat));cx.stroke();cx.setLineDash([]);}
+  cx.strokeStyle='#5ff5f0';cx.lineWidth=2;cx.beginPath();R2.slice(1).forEach(([k,v],i)=>{i?cx.lineTo(X(k),Y(v)):cx.moveTo(X(k),Y(v));});cx.stroke();cx.fillStyle='#fff';cx.fillRect(L+6,Tp+4,12,2);lab(cx,T.th,L+22,Tp+9,'left','#fff');
+  const ox=vert?0:w,oy=vert?hh:0,Po=polya();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',vert?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':'600 13px "Hanken Grotesk",system-ui,sans-serif');const L2=ox+46,R2x=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=s=>L2+(R2x-L2)*Math.log10(s)/Math.log10(2000),Y2=f=>B2-(B2-T2)*f;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const f of[0,.25,.5,.75,1]){cx.beginPath();cx.moveTo(L2,Y2(f));cx.lineTo(R2x,Y2(f));cx.stroke();lab(cx,dec(f,2),L2-6,Y2(f)+4,'right');}for(const s of[1,10,100,1000])lab(cx,String(s),X2(s),B2+16,'center');lab(cx,T.nn,R2x,B2+30,'right');
+  cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(L2,Y2(.3405));cx.lineTo(R2x,Y2(.3405));cx.stroke();cx.setLineDash([]);lab(cx,'0,3405'.replace(',',T.dec),R2x-4,Y2(.3405)-5,'right','#ffd166');
+  [['#ff9f5a',1],['#8be36b',2],['#5ff5f0',3]].forEach(([col,d],i)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();Po[d].forEach(([s,f],j)=>{j?cx.lineTo(X2(s),Y2(f)):cx.moveTo(X2(s),Y2(f));});cx.stroke();cx.fillStyle=col;cx.fillRect(L2+6,T2+4+14*i,12,3);lab(cx,'d = '+d,L2+22,T2+9+14*i,'left',col);});}
+function stats(){let s2=0,s4=0,r2=0,rt=0;for(let i=0;i<P.M;i++){const x=X[i];s2+=x*x;s4+=x*x*x*x;r2+=x*x+Y[i]*Y[i];rt+=RET[i];}s2/=P.M;s4/=P.M;r2/=P.M;return{r2,kurt:s2>0?s4/(s2*s2)-3:NaN,ret:rt/P.M};}
+function panel(s){$('pc').innerHTML=T.PC[P.st].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(n,dec(s.r2,1));}
+let lastTab=0;function table(s=stats()){const r=[[T.tb[0],String(P.M)],[T.tb[1],String(n)],[T.tb[2],dec(s.r2,1)],[T.tb[3],n?dec(s.r2/(4*n),4):'—'],[T.tb[4],dec(s.kurt,3)],[T.tb[5],P.st==='lat'?dec(100*s.ret,1)+' %':'—']];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`walkers ${P.M}, step ${P.st}, boundary ${P.bc}, n ${n}`)}`;}
+function draw(){const s=stats();draw0();draw1();draw2();panel(s);const now=performance.now();if(now-lastTab>200){table(s);lastTab=now;}}
+function ui(){$('Mv').textContent=P.M;$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('spv').textContent=P.sp;}
+function frame(){if(P.play)advance(P.sp);draw();requestAnimationFrame(frame);}
+const restart=()=>{reset();P.play=true;ui();lastTab=0;};
+$('st').onchange=()=>{P.st=$('st').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('M').oninput=()=>{P.M=+$('M').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;ui();};
+$('pp').onclick=()=>{if(n>=5000)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{P.seed++;restart();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,advance,reset,restart,stats,polya,get n(){return n;},draw,table};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

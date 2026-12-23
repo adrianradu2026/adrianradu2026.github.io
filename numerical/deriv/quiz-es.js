@@ -1,0 +1,12 @@
+// Preguntas del cuestionario de la aplicación sobre la derivada numérica (español).
+const QUIZ=[
+ {make(){const x=qr(1,9)/10,h=qr(1,5)/100;const d=(Math.exp(x+h)-Math.exp(x))/h;return{q:`Calcula la diferencia hacia adelante (f(x+h) − f(x))/h para f = eˣ, x = ${qf(x)}, h = ${qf(h)}.`,a:d,u:"",tol:0.005,e:`(e^${qf(x+h)} − e^${qf(x)})/${qf(h)} ≈ ${qf(d)}; el valor exacto es e^${qf(x)} ≈ ${qf(Math.exp(x))}.`};}},
+ {make(){const x=qr(1,9)/10,h=qr(1,5)/100;const d=(Math.sin(x+h)-Math.sin(x-h))/(2*h);return{q:`Calcula la diferencia centrada (f(x+h) − f(x−h))/(2h) para f = sin x, x = ${qf(x)} rad, h = ${qf(h)}.`,a:d,u:"",tol:0.001,e:`(sin ${qf(x+h)} − sin ${qf(x-h)})/${qf(2*h)} ≈ ${qf(d)}; cos ${qf(x)} ≈ ${qf(Math.cos(x))}.`};}},
+ {make(){const k=qr(2,10);return{q:`Calcula: el error de la diferencia centrada es proporcional a h². ¿Cuántas veces baja cuando el paso se reduce ${k} veces (mientras el redondeo no importe)?`,a:k*k,u:"",tol:0.001,e:`(${k})² = ${k*k}.`};}},
+ {make(){const p=qr(1,2)===1?16:7;const e=p===16?1.1e-16:6e-8;const h=2*Math.sqrt(e);return{q:`Calcula el paso óptimo aproximado h ≈ 2√ε para la diferencia hacia adelante, con ε = ${p===16?'1,1·10⁻¹⁶':'6·10⁻⁸'} (y |f/f″| ≈ 1).`,a:h,u:"",tol:0.03,e:`2√ε ≈ ${qf(h)}.`};}},
+ {q:"¿Por qué crece el error de la derivada numérica con pasos muy pequeños?",o:["por el redondeo: f(x+h) y f(x) son casi iguales y sus cifras comunes se cancelan al restar","porque el error de truncamiento crece cuando h disminuye","porque la función deja de ser derivable"],a:0,e:"El error de redondeo de la diferencia, del orden de ε|f|, se divide entre h."},
+ {q:"¿Qué esquema tiene el mayor paso óptimo en doble precisión?",o:["la fórmula de 5 puntos","la diferencia hacia adelante","todos tienen el mismo paso óptimo"],a:0,e:"Un esquema más preciso alcanza antes el nivel del redondeo, así que su mínimo aparece con un paso mayor."},
+ {q:"¿Cómo crece el error de redondeo de la segunda derivada con el paso h?",o:["como 1/h²","como 1/h","como h²"],a:0,e:"La diferencia f(x+h) − 2f(x) + f(x−h) tiene un error del orden de ε|f| y se divide entre h²."},
+ {q:"¿Cuántas cifras decimales correctas tiene aproximadamente un número en precisión simple (32 bits)?",o:["unas 7","unas 16","unas 3"],a:0,e:"La mantisa tiene 24 bits: 2⁻²⁴ ≈ 6·10⁻⁸."},
+ {q:"¿De qué orden es el error de truncamiento de la diferencia centrada?",o:["h²","h","h⁴"],a:0,e:"En el desarrollo de Taylor, los términos pares se cancelan; el primer término que queda es h²/6·f‴(x)."},
+];

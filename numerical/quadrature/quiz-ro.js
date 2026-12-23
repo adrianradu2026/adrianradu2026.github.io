@@ -1,0 +1,11 @@
+// Întrebările quizului pentru aplicația despre integrarea numerică (română).
+const QUIZ=[
+ {make(){const a=qr(1,4);const v=3*a**3/8;return{q:`Calculează aproximarea cu regula trapezelor, cu N = 2 intervale, a integralei lui x² pe [0, ${a}].`,a:v,u:"",tol:0.001,e:`h = ${qf(a/2)}; I ≈ h·(0/2 + (${qf(a/2)})² + ${a}²/2) = 3·${a}³/8 = ${qf(v)}.`};}},
+ {make(){const a=qr(1,4);const v=a**4/4;return{q:`Calculează aproximarea cu regula lui Simpson, cu N = 2 intervale, a integralei lui x³ pe [0, ${a}].`,a:v,u:"",tol:0.001,e:`I ≈ h/3·(f₀ + 4f₁ + f₂) = ${qf(a/6)}·(0 + 4·${qf((a/2)**3)} + ${a**3}) = ${qf(v)}; Simpson este exactă pentru polinoame de grad 3.`};}},
+ {make(){const k=qr(2,4),E=qr(2,9);const v=E/k/k;return{q:`Regula trapezelor dă eroarea ${E}·10⁻⁴ cu N intervale. Calculează eroarea (în unități de 10⁻⁴) cu ${k}N intervale.`,a:v,u:"",tol:0.002,e:`Eroarea scade ca h², deci de ${k}² = ${k*k} ori: ${qf(v)}·10⁻⁴.`};}},
+ {make(){const a=qr(10,40)/10,b=a+qr(1,9)/100;const v=b+(b-a)/3;return{q:`Regula trapezelor dă T(h) = ${qf(a)} și T(h/2) = ${qf(b)}. Calculează valoarea extrapolată Richardson (4T(h/2) − T(h))/3.`,a:v,u:"",tol:0.0005,e:`(4·${qf(b)} − ${qf(a)})/3 = ${qf(v)}.`};}},
+ {make(){const N=qr(4,40);return{q:`Câte evaluări ale funcției necesită regula trapezelor cu N = ${N} intervale?`,a:N+1,u:"",tol:0.001,e:`Funcția se evaluează în cele ${N+1} noduri x₀, …, x_N.`};}},
+ {q:"De ce regula lui Simpson are ordinul 4, deși folosește parabole?",o:["prin simetrie, integrează exact și polinoamele de grad 3","pentru că folosește de patru ori mai multe puncte","pentru că eroarea de rotunjire este mai mică"],a:0,e:"Termenul de grad 3 este impar față de mijlocul perechii de intervale și se anulează."},
+ {q:"Ce regulă este cea mai precisă pentru o funcție netedă și periodică integrată pe o perioadă întreagă?",o:["regula trapezelor","regula lui Simpson","dreptunghiurile la stânga"],a:0,e:"Toți termenii din formula Euler–Maclaurin se anulează, iar convergența devine exponențială."},
+ {q:"De ce nu ajută extrapolarea Romberg pentru √x pe [0, 1]?",o:["eroarea nu se dezvoltă după puteri pare ale lui h, deoarece derivata este infinită în 0","pentru că √x nu este integrabilă","pentru că rotunjirea domină"],a:0,e:"Extrapolarea presupune T(h) = I + c₁h² + c₂h⁴ + …, ceea ce cere derivate mărginite."},
+];

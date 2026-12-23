@@ -1,0 +1,12 @@
+// Quiz questions for the numerical derivative app (English).
+const QUIZ=[
+ {make(){const x=qr(1,9)/10,h=qr(1,5)/100;const d=(Math.exp(x+h)-Math.exp(x))/h;return{q:`Calculate the forward difference (f(x+h) − f(x))/h for f = eˣ, x = ${qf(x)}, h = ${qf(h)}.`,a:d,u:"",tol:0.005,e:`(e^${qf(x+h)} − e^${qf(x)})/${qf(h)} ≈ ${qf(d)}; the exact value is e^${qf(x)} ≈ ${qf(Math.exp(x))}.`};}},
+ {make(){const x=qr(1,9)/10,h=qr(1,5)/100;const d=(Math.sin(x+h)-Math.sin(x-h))/(2*h);return{q:`Calculate the central difference (f(x+h) − f(x−h))/(2h) for f = sin x, x = ${qf(x)} rad, h = ${qf(h)}.`,a:d,u:"",tol:0.001,e:`(sin ${qf(x+h)} − sin ${qf(x-h)})/${qf(2*h)} ≈ ${qf(d)}; cos ${qf(x)} ≈ ${qf(Math.cos(x))}.`};}},
+ {make(){const k=qr(2,10);return{q:`Calculate: the error of the central difference is proportional to h². By what factor does it drop when the step is reduced ${k} times (as long as rounding does not matter)?`,a:k*k,u:"",tol:0.001,e:`(${k})² = ${k*k}.`};}},
+ {make(){const p=qr(1,2)===1?16:7;const e=p===16?1.1e-16:6e-8;const h=2*Math.sqrt(e);return{q:`Calculate the approximate optimal step h ≈ 2√ε for the forward difference, with ε = ${p===16?'1.1·10⁻¹⁶':'6·10⁻⁸'} (and |f/f″| ≈ 1).`,a:h,u:"",tol:0.03,e:`2√ε ≈ ${qf(h)}.`};}},
+ {q:"Why does the error of the numerical derivative grow at very small steps?",o:["because of rounding: f(x+h) and f(x) are almost equal and their shared digits cancel in the subtraction","because the truncation error grows as h decreases","because the function is no longer differentiable"],a:0,e:"The rounding error of the difference, of order ε|f|, is divided by h."},
+ {q:"Which scheme has the largest optimal step in double precision?",o:["the 5-point formula","the forward difference","they all have the same optimal step"],a:0,e:"A more accurate scheme reaches the rounding level sooner, so its minimum occurs at a larger step."},
+ {q:"How does the rounding error of the second derivative grow with the step h?",o:["as 1/h²","as 1/h","as h²"],a:0,e:"The difference f(x+h) − 2f(x) + f(x−h) has an error of order ε|f| and is divided by h²."},
+ {q:"About how many correct decimal digits does a single-precision (32-bit) number have?",o:["about 7","about 16","about 3"],a:0,e:"The mantissa has 24 bits: 2⁻²⁴ ≈ 6·10⁻⁸."},
+ {q:"What is the order of the truncation error of the central difference?",o:["h²","h","h⁴"],a:0,e:"In the Taylor expansion, the even terms cancel; the first remaining term is h²/6·f‴(x)."},
+];

@@ -1,0 +1,27 @@
+// Preguntas del cuestionario de la aplicación sobre el método de Galerkin (español).
+const QUIZ=[
+ {make(){const f=qr(1,9);return{q:`Calcula: para −u″ = ${f} en [0, 1], con u(0) = u(1) = 0, se usa una sola función de base, φ = x(1 − x). ¿Cuánto vale el coeficiente de Galerkin c?`,a:f/2,u:"",tol:0.01,
+  e:`A = ∫ φ′² dx = ∫ (1 − 2x)² dx = 1/3 y b = ∫ f φ dx = ${f}/6, así que c = b/A = ${f}/2. La solución exacta es (${f}/2)·x(1 − x), así que la aproximación es exacta.`};}},
+ {make(){const f=qr(1,9);return{q:`Calcula: para −u″ = ${f} en [0, 1], con una sola función de base φ = sin πx, ¿cuánto vale el coeficiente de Galerkin c? (Pista: ∫ sin πx dx = 2/π, ∫ π² cos² πx dx = π²/2.)`,a:4*f/Math.PI**3,u:"",tol:0.01,
+  e:`c = ∫ f φ dx / ∫ φ′² dx = (${f}·2/π)/(π²/2) = 4·${f}/π³ ≈ ${qf(4*f/Math.PI**3)}.`};}},
+ {make(){const n=qr(3,15);return{q:`Calcula: con ${n} funciones sombrero en nodos equiespaciados en (0, 1), ¿cuánto vale la entrada diagonal de la matriz de Galerkin Aᵢᵢ = ∫ φᵢ′² dx?`,a:2*(n+1),u:"",tol:0.01,
+  e:`h = 1/${n+1}; φᵢ′ = ±1/h en dos elementos de longitud h, así que Aᵢᵢ = 2·h·(1/h²) = 2/h = ${2*(n+1)}.`};}},
+ {make(){const a1=qr(1,9),a2=qr(1,9),d1=qr(1,5)/10,d2=qr(1,5)/10;return{q:`Calcula: la matriz de Galerkin para dos funciones es diagonal, con A₁₁ = ${a1} y A₂₂ = ${a2}. ¿Cuánto aumenta la energía J si desplazas los coeficientes desde el mínimo en Δc₁ = ${qf(d1)} y Δc₂ = ${qf(d2)}?`,a:0.5*(a1*d1*d1+a2*d2*d2),u:"",tol:0.01,
+  e:`J(c) − J(c*) = ½ Δcᵀ A Δc = ½(${a1}·${qf(d1)}² + ${a2}·${qf(d2)}²) = ${qf(0.5*(a1*d1*d1+a2*d2*d2))}.`};}},
+ {q:"¿Qué exige el método de Galerkin al residuo R?",o:["que la integral de R por cada función de base sea cero","que R sea cero en n puntos","que R sea cero en todas partes"],a:0,
+  e:"Las funciones de prueba son las propias funciones de base: ∫ R φᵢ dx = 0. El residuo no desaparece, sino que se vuelve «ortogonal» al espacio de aproximaciones."},
+ {q:"¿Qué exige el método de colocación?",o:["que el residuo se anule en n puntos elegidos","que la integral del residuo al cuadrado sea mínima","que la energía sea mínima"],a:0,
+  e:"Las funciones de prueba son impulsos concentrados en los puntos de colocación, así que la condición es R(xₖ) = 0."},
+ {q:"Para −u″ = f, ¿qué método da el menor error en la norma de la energía?",o:["Galerkin","la colocación","los subdominios"],a:0,
+  e:"La solución de Galerkin es la proyección ortogonal de la solución exacta sobre el espacio de aproximaciones en el producto escalar de la energía y, por tanto, la mejor aproximación en esa norma."},
+ {q:"¿Por qué las funciones sombrero, lineales a trozos, pueden usarse en el método de Galerkin pero no en la colocación?",o:["la formulación débil solo necesita la primera derivada","los sombreros son ortogonales","la colocación necesita funciones periódicas"],a:0,
+  e:"Tras integrar por partes solo aparecen u′ y φᵢ′. La segunda derivada de una línea quebrada no es una función, así que el residuo fuerte no existe."},
+ {q:"¿Por qué la matriz de Galerkin para la base sin(iπx) es diagonal?",o:["porque las derivadas cos(iπx) son ortogonales en [0, 1]","porque los senos se anulan en los extremos","porque la matriz siempre es diagonal"],a:0,
+  e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx es cero para i ≠ j. Los senos son las funciones propias de −d²/dx² en este intervalo."},
+ {q:"¿Qué problema aparece con los polinomios xⁱ(1 − x) cuando aumenta su número?",o:["la matriz se vuelve muy mal condicionada","la matriz se vuelve diagonal","el residuo se vuelve infinito"],a:0,
+  e:"Los polinomios de grado alto se parecen cada vez más entre sí; el número de condición llega a unos 10⁹ con 8 funciones y los errores de redondeo se vuelven importantes."},
+ {q:"Predice y luego comprueba: la solución exacta es una combinación de las funciones de base elegidas. ¿Qué dan los cuatro métodos?",o:["todos dan la solución exacta","solo Galerkin da la solución exacta","ninguno la da exactamente"],a:0,
+  e:"Si la solución exacta está en el espacio de aproximaciones, su residuo es cero, así que cumple las condiciones de cualquier método."},
+ {q:"¿Qué funciones de prueba usa el método de mínimos cuadrados?",o:["∂R/∂cᵢ, es decir φᵢ″ en esta ecuación","las funciones de base φᵢ","impulsos en puntos"],a:0,
+  e:"Minimizar ∫ R² dx da las condiciones ∫ R ∂R/∂cᵢ dx = 0."}
+];

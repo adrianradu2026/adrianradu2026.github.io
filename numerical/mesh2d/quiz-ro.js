@@ -1,0 +1,26 @@
+// Întrebările quizului pentru aplicația despre rețele de triunghiuri (română).
+const de=n=>(n%100===0||n%100>=20)?'de ':'';
+const QUIZ=[
+ {make(){const V=qr(40,400),Vb=qr(Math.round(3*Math.sqrt(V)),Math.round(4*Math.sqrt(V)));return{q:`Calculează: o rețea de triunghiuri fără găuri are ${V} ${de(V)}noduri, dintre care ${Vb} pe margine. Câte triunghiuri are?`,a:2*V-Vb-2,u:"",tol:0.001,
+  e:`T = 2V − V<sub>m</sub> − 2 = 2·${V} − ${Vb} − 2 = ${2*V-Vb-2}.`};}},
+ {make(){const V=qr(40,400),Vb=qr(Math.round(3*Math.sqrt(V)),Math.round(4*Math.sqrt(V))),T=2*V-Vb-2;return{q:`Calculează: o rețea de triunghiuri fără găuri are ${V} ${de(V)}noduri și ${T} ${de(T)}triunghiuri. Câte laturi are?`,a:V+T-1,u:"",tol:0.001,
+  e:`Din V − L + T = 1: L = V + T − 1 = ${V} + ${T} − 1 = ${V+T-1}.`};}},
+ {q:"Calculează calitatea q = 4√3·A/(a² + b² + c²) pentru un triunghi dreptunghic isoscel cu catetele de 1.",a:Math.sqrt(3)/2,u:"",tol:0.01,
+  e:"A = 1/2, iar a² + b² + c² = 1 + 1 + 2 = 4, deci q = 4√3·(1/2)/4 = √3/2 ≈ 0,866."},
+ {make(){const m=qr(2,9);return{q:`Calculează: în algoritmul Bowyer–Watson, cavitatea unui punct nou este formată din ${m} triunghiuri. Câte triunghiuri noi apar?`,a:m+2,u:"",tol:0.001,
+  e:`Cavitatea este un poligon cu ${m+2} laturi, fiecare unită cu punctul nou: apar ${m+2} triunghiuri, cu 2 mai multe decât cele șterse.`};}},
+ {make(){const a=qr(3,9),b=qr(3,9);const c=Math.sqrt(a*a+b*b);return{q:`Calculează raza cercului circumscris unui triunghi dreptunghic cu catetele ${a} cm și ${b} cm.`,a:c/2,u:"cm",tol:0.01,
+  e:`La un triunghi dreptunghic, centrul cercului circumscris este mijlocul ipotenuzei: R = √(${a}² + ${b}²)/2 ≈ ${qf(c/2)} cm.`};}},
+ {q:"Ce proprietate definește triangularea Delaunay?",o:["cercul circumscris al fiecărui triunghi nu conține alt nod","toate triunghiurile au aceeași arie","toate unghiurile sunt mai mici de 90°"],a:0,
+  e:"Este condiția cercului gol. Ea nu garantează unghiuri ascuțite sau arii egale, dar maximizează unghiul minim pentru nodurile date."},
+ {q:"Pentru două triunghiuri cu o latură comună, condiția Delaunay locală cere ca suma unghiurilor opuse laturii să fie:",o:["cel mult 180°","cel puțin 180°","exact 90°"],a:0,
+  e:"Dacă suma depășește 180°, fiecare vârf opus este în cercul celuilalt triunghi, iar latura trebuie basculată."},
+ {q:"Ce face împărțirea fiecărui triunghi în 4, prin mijloacele laturilor?",o:["păstrează forma triunghiurilor și înjumătățește pasul","îmbunătățește unghiul minim","reduce numărul de noduri"],a:0,
+  e:"Cele 4 triunghiuri sunt asemenea cu cel inițial, deci unghiurile rămân aceleași, iar laturile se înjumătățesc."},
+ {q:"Ce schimbă renumerotarea nodurilor (de exemplu Cuthill–McKee)?",o:["poziția elementelor nenule în matrice, nu rețeaua","forma triunghiurilor","numărul de elemente nenule"],a:0,
+  e:"Matricea are aceleași elemente nenule, rearanjate: lățimea de bandă scade, iar rezolvarea devine mai rapidă."},
+ {q:"Care triunghiuri sunt cele mai periculoase pentru precizia gradientului în elementul finit?",o:["cele cu un unghi apropiat de 180°","cele echilaterale","cele cu toate unghiurile de 60°"],a:0,
+  e:"Condiția unghiului maxim (Babuška și Aziz, 1976): unghiurile apropiate de 180° strică aproximarea gradientului."},
+ {q:"Ce legătură are diagrama Voronoi cu rețeaua Delaunay?",o:["vârfurile Voronoi sunt centrele cercurilor circumscrise ale triunghiurilor Delaunay","sunt două rețele fără legătură","diagrama Voronoi are aceleași triunghiuri"],a:0,
+  e:"Cele două sunt duale: fiecare triunghi Delaunay corespunde unui vârf Voronoi, iar fiecare latură Delaunay unei laturi Voronoi perpendiculare pe ea."},
+];

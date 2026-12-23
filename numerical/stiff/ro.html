@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stabilitate și ecuații rigide</title>
+<meta name="description" content="Aplicație interactivă: regiunile de stabilitate ale metodelor Euler explicită și implicită, Runge–Kutta 2 și 4 și trapezelor în planul complex hλ. Ecuații rigide cu două constante de timp, oscilatori, ecuația căldurii discretizată și costul metodelor explicite față de cele implicite.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/stiff/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/stiff/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/stiff/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/stiff/">
+<link rel="canonical" href="https://adrianradu.com/numerical/stiff/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stabilitate și ecuații rigide">
+<meta property="og:description" content="Aplicație interactivă: regiunile de stabilitate ale metodelor Euler explicită și implicită, Runge–Kutta 2 și 4 și trapezelor în planul complex hλ. Ecuații rigide cu două constante de timp, oscilatori, ecuația căldurii discretizată și costul metodelor explicite față de cele implicite.">
+<meta property="og:url" content="https://adrianradu.com/numerical/stiff/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/stiff/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Stabilitate și ecuații rigide</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>O ecuație este <span class="hl hw">rigidă</span> când conține procese cu viteze foarte diferite: o componentă care moare aproape instantaneu și una lentă, care ne interesează. Metodele explicite sunt obligate să folosească un pas pe măsura <span class="hl hc">celui mai rapid proces</span>, chiar și după ce acesta a dispărut. Metodele implicite scapă de această constrângere, cu prețul unui <span class="hl hb">sistem de rezolvat</span> la fiecare pas.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Stabilitate și ecuații rigide — figura 1 din 3: planul complex z = hλ, regiunea de stabilitate a metodei alese și punctele hλ ale problemei"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Stabilitate și ecuații rigide — figura 2 din 3: soluția exactă și soluția numerică în funcție de timp"></canvas></div>
+<div class="pc"><h3>Ecuația-test</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Stabilitate și ecuații rigide — figura 3 din 3: factorul de amplificare pe axa reală negativă și numărul de pași necesar în funcție de rigiditate"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Punctele hλ din figura de sus se pot trage cu mouse-ul sau cu degetul: un punct se mișcă de-a lungul razei sale, iar pasul h se schimbă corespunzător. Un triunghi la marginea din stânga arată un punct aflat în afara figurii.</p>
+<h3>Scenariul 1. Pasul care iese din regiune</h3><ol><li>Setările inițiale: y = e⁻ᵗ + e⁻⁵⁰ᵗ, metoda Euler explicită, h = 0,05. Privește figura de sus și apoi soluția.</li></ol>
+<p><b>Ce observi:</b> punctul hλ = −2,5 al componentei rapide este în afara discului de stabilitate al metodei Euler (centrul −1, raza 1), deci |R| = 1,5. Componenta e⁻⁵⁰ᵗ, care în realitate dispare după câteva sutimi de secundă, este amplificată de 1,5 ori la fiecare pas: la t = 5 eroarea este 4·10¹⁷. Trage punctul roz spre dreapta, în disc: pentru h = 0,039 metoda devine stabilă, iar eroarea scade la 1,5·10⁻³.</p>
+<h3>Scenariul 2. Aceeași problemă, alte metode</h3><ol><li>Păstrează h = 0,05 și schimbă metoda.</li></ol>
+<p><b>Ce observi:</b> Runge–Kutta 2 are aproape aceeași regiune pe axa reală și explodează la fel. Runge–Kutta 4 are regiunea până la −2,785, deci −2,5 este în interior, iar eroarea este 1,8·10⁻⁹. Pentru metodele implicite, regiunea de stabilitate conține tot semiplanul stâng: Euler implicită dă eroarea 8,7·10⁻⁴, iar trapezele 7,0·10⁻⁶, cu orice pas.</p>
+<h3>Scenariul 3. Prețul rigidității</h3><ol><li>Privește figura din dreapta jos și mărește raportul k.</li></ol>
+<p><b>Ce observi:</b> pentru o eroare de 10⁻³ după ce componenta rapidă s-a stins, metodele explicite au nevoie de un număr de pași proporțional cu k: pentru k = 10 000, Euler explicită face circa 25 000 de pași și Runge–Kutta 4 circa 18 000. Euler implicită se oprește la circa 920 de pași, oricare ar fi k, iar trapezele au nevoie de 656, un număr care crește doar încet cu k. La metodele explicite, componenta lentă ar permite pași mari; doar stabilitatea îi impune pe cei mici.</p>
+<h3>Scenariul 4. Trapezele și oscilațiile parazite</h3><ol><li>Pune k = 1000, metoda trapezelor și h = 0,1.</li></ol>
+<p><b>Ce observi:</b> metoda este stabilă, dar soluția numerică sare la fiecare pas între valori pozitive și negative: 2; −0,06; 1,74; −0,15; … Pentru hλ = −100, factorul R = −0,96, aproape de −1, deci componenta rapidă nu este stinsă, ci schimbă semnul la fiecare pas. Euler implicită, cu R = 1/101, o stinge imediat. De aceea, pentru probleme foarte rigide se preferă metode cu R(−∞) = 0, numite L-stabile.</p>
+<h3>Scenariul 5. Oscilatorul</h3><ol><li>Alege oscilatorul fără amortizare, cu h = 0,1, și compară metodele.</li></ol>
+<p><b>Ce observi:</b> valorile proprii ±i sunt pe axa imaginară. Discul metodei Euler explicite nu atinge această axă decât în origine, așa că amplitudinea crește cu orice pas: de 2,7 ori până la t = 20. Euler implicită o reduce la 0,37, deși ecuația nu are frecare. Trapezele păstrează exact amplitudinea, deoarece |R(iy)| = 1 pentru orice y; Runge–Kutta 4 o păstrează aproape exact, dar pentru h &gt; 2,83 devine instabilă.</p>
+<h3>Scenariul 6. Ecuația căldurii</h3><ol><li>Alege ecuația căldurii și apoi pasul 0,010 și 0,011, cu Euler explicită.</li></ol>
+<p><b>Ce observi:</b> discretizarea în 21 de noduri dă valori proprii de la −1 la −195, raport 195; cu mai multe noduri, raportul crește ca pătratul numărului lor. Euler explicită este stabilă pentru h ≤ 0,0102 (eroare 9,5·10⁻⁴) și explodează pentru h = 0,011 (eroare 7·10¹³). Cu trapezele, pasul h = 0,1 dă eroarea 1,6·10⁻⁴. Aceasta este schema Crank–Nicolson pentru ecuația căldurii.</p>
+
+</div>
+</div>
+<aside>
+<h2>Problema</h2>
+<div><label for="pr">Ecuația</label><select id="pr"><option value="two" selected>două constante de timp: e⁻ᵗ + e⁻ᵏᵗ</option><option value="osc">oscilator fără amortizare</option><option value="dmp">oscilator amortizat</option><option value="heat">ecuația căldurii, 21 de noduri</option></select></div>
+<div id="kw"><label for="k">Raportul de rigiditate k: <b id="kv"></b></label><input id="k" type="range" min="0" max="4" step="0.05" value="1.7"></div>
+<h2>Metoda</h2>
+<div><label for="m">Metoda numerică</label><select id="m"><option value="ee" selected>Euler explicită</option><option value="rk2">Runge–Kutta 2</option><option value="rk4">Runge–Kutta 4</option><option value="ie">Euler implicită</option><option value="cn">trapeze (Crank–Nicolson)</option></select></div>
+<div><label for="h">Pasul h: <b id="hv"></b></label><input id="h" type="range" min="-3" max="0.3" step="0.01" value="-1.30103"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Ecuația-test și factorul de amplificare</summary><p>Pentru ecuația y′ = λy, cu λ complex, orice metodă cu un pas, liniară, produce yₙ₊₁ = R(hλ)·yₙ, unde R este o funcție rațională (un polinom pentru metodele explicite). Soluția exactă se înmulțește la fiecare pas cu e^(hλ), iar R(z) aproximează eᶻ pentru z mic. Regiunea de stabilitate este mulțimea punctelor z pentru care |R(z)| ≤ 1.</p></details>
+<details><summary>Sisteme liniare</summary><p>Pentru y′ = Ay, cu A diagonalizabilă, soluția se descompune după vectorii proprii, iar fiecare componentă evoluează ca în ecuația-test, cu valoarea proprie ei. Metoda este stabilă doar dacă toate punctele hλ sunt în regiune, inclusiv cel al componentei celei mai rapide. Aplicația calculează exact în acest fel soluțiile numerice, pentru fiecare mod separat.</p></details>
+<details><summary>A-stabilitate și L-stabilitate</summary><p>O metodă este A-stabilă dacă regiunea ei conține tot semiplanul stâng; atunci pasul nu este limitat de stabilitate pentru nicio problemă disipativă. Nicio metodă explicită nu este A-stabilă, deoarece un polinom nu poate rămâne mărginit pe tot semiplanul. Euler implicită și trapezele sunt A-stabile; doar Euler implicită are și R(z) → 0 pentru z → −∞ (L-stabilitate).</p></details>
+<details><summary>Costul metodelor implicite</summary><p>Un pas implicit cere rezolvarea unui sistem (I − hA)yₙ₊₁ = yₙ, liniar sau, pentru ecuații neliniare, rezolvat prin metoda lui Newton. Pentru sisteme mari și rare, acest cost este mic față de câștigul de pași. În practică, pentru probleme rigide se folosesc metodele BDF (Gear) și metode Runge–Kutta implicite, cu pas adaptiv.</p></details>
+<p>Simplificări: problemele sunt liniare și se rezolvă exact în coordonatele modurilor proprii; pasul este constant; pentru ecuația căldurii se afișează temperatura nodului din mijloc, cu valorile proprii scalate astfel încât cea mai lentă să fie aproximativ −1.</p>
+<p>Surse: C. F. Curtiss, J. O. Hirschfelder, Proc. Natl. Acad. Sci. USA 38, 235 (1952); G. Dahlquist, BIT 3, 27 (1963); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); C. W. Gear, <i>Numerical Initial Value Problems in Ordinary Differential Equations</i> (1971); E. Hairer, G. Wanner, <i>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems</i> (1996). Aplicații înrudite din această serie: <a href="../ode/ro.html" style="color:var(--sky)">Euler, Runge–Kutta și Verlet</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: unde apar ecuațiile rigide</h2>
+<p>Lectură opțională: chimie, circuite și atmosferă.</p>
+<details><summary>Cinetica chimică</summary>
+<p>Numele de „ecuații rigide” vine dintr-un articol din 1952 al lui Curtiss și Hirschfelder despre cinetica chimică. Într-o flacără sau în atmosferă, unele reacții se echilibrează în microsecunde, iar altele evoluează în ore sau ani; raportul constantelor de timp poate depăși 10¹⁰. O metodă explicită ar avea nevoie de miliarde de pași pentru o singură oră simulată.</p>
+</details>
+<details><summary>Simularea circuitelor</summary>
+<p>Programele de tip SPICE, folosite pentru proiectarea circuitelor electronice, integrează ecuații în care apar constante de timp RC de la picosecunde la secunde. Ele folosesc metode implicite, de obicei trapezele sau formule BDF, și rezolvă la fiecare pas un sistem neliniar prin metoda lui Newton.</p>
+</details>
+<details><summary>Teorema lui Dahlquist</summary>
+<p>În 1963, Germund Dahlquist a arătat că o metodă cu mai mulți pași, liniară și A-stabilă, nu poate avea ordinul mai mare decât 2, iar dintre ele regula trapezelor are cea mai mică constantă a erorii. Rezultatul, numit „a doua barieră Dahlquist”, explică de ce metodele pentru probleme rigide sunt un compromis între ordin și stabilitate.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: stabilitate și ecuații rigide",
+ "M":{"ee":"Euler explicită","rk2":"Runge–Kutta 2","rk4":"Runge–Kutta 4","ie":"Euler implicită","cn":"trapeze (Crank–Nicolson)"},
+ "R":{"ee":"R(z) = 1 + z","rk2":"R(z) = 1 + z + z²/2","rk4":"R(z) = 1 + z + z²/2 + z³/6 + z⁴/24","ie":"R(z) = 1/(1 − z)","cn":"R(z) = (1 + z/2)/(1 − z/2)"},
+ "U":{"ee":"yₙ₊₁ = yₙ + h·f(yₙ)","rk2":"yₙ₊₁ = yₙ + h·f(yₙ + (h/2)·f(yₙ))","rk4":"patru evaluări ale lui f, combinate","ie":"yₙ₊₁ = yₙ + h·f(yₙ₊₁)  (un sistem de rezolvat)","cn":"yₙ₊₁ = yₙ + (h/2)·[f(yₙ) + f(yₙ₊₁)]"},
+ "pc0":"ecuația-test y′ = λy, z = hλ","pc1":"un pas: yₙ₊₁ = R(z)·yₙ","pc2":"stabil dacă |R(hλ)| ≤ 1 pentru fiecare λ",
+ "now":(z,r)=>`cel mai mare |hλ| = <b>${z}</b><br>|R(hλ)| = <b>${r}</b>`,
+ "pl":"Planul complex z = hλ și regiunea de stabilitate","st":"stabil","un":"instabil","sol":"Soluția exactă și cea numerică","ex":"exactă","tt":"t","bl":"explodează: |y| ≈ ",
+ "am":"Factorul de amplificare R(z) pe axa reală negativă","co":"Pași pentru eroarea 10⁻³ (t ≥ 1) față de k","kk":"raportul de rigiditate k",
+ "tb":["Valorile proprii λ","Pasul h","Cel mai mare |R(hλ)|","Pasul maxim stabil","Numărul de pași până la t final","Eroarea la t final"],"inf":"oricât de mare","of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+// complex helpers
+const C=(re,im=0)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),dv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);},ab=a=>Math.hypot(a.re,a.im),sc=(a,s)=>C(a.re*s,a.im*s);
+function R(m,z){const one=C(1);if(m==='ee')return add(one,z);if(m==='ie')return dv(one,add(one,sc(z,-1)));if(m==='cn')return dv(add(one,sc(z,.5)),add(one,sc(z,-.5)));
+  const z2=mul(z,z);if(m==='rk2')return add(add(one,z),sc(z2,.5));const z3=mul(z2,z),z4=mul(z3,z);return add(add(add(add(one,z),sc(z2,1/2)),sc(z3,1/6)),sc(z4,1/24));}
+const MS=['ee','rk2','rk4','ie','cn'],COL={ee:'#ff6fb5',rk2:'#8be36b',rk4:'#c9a7ff',ie:'#5ff5f0',cn:'#ff9f5a'};
+// problems as modal sums: y(t) = Σ b_j e^{λ_j t}  (complex pairs give real outputs)
+function problem(id,k){if(id==='two')return{L:[C(-1),C(-k)],B:[C(1),C(1)],tf:5};
+  if(id==='osc')return{L:[C(0,1),C(0,-1)],B:[C(.5),C(.5)],tf:20};
+  if(id==='dmp')return{L:[C(-.15,2),C(-.15,-2)],B:[C(.5),C(.5)],tf:20};
+  const N=21,dx=1/(N+1),L=[],B=[];for(let j=1;j<=N;j++){const lam=-4/(dx*dx)*Math.sin(j*Math.PI*dx/2)**2/(Math.PI*Math.PI);let b=0;for(let i=1;i<=N;i++)b+=Math.sin(j*Math.PI*i*dx);b*=2*dx*Math.sin(j*Math.PI*(N+1)/2*dx);L.push(C(lam));B.push(C(b));}return{L,B,tf:3};}
+const P={pr:'two',k:50,lh:Math.log10(.05),m:'ee'};
+const h=()=>10**P.lh;
+const exact=(pr,t)=>pr.L.reduce((s,l,j)=>s+mul(pr.B[j],C(Math.exp(l.re*t)*Math.cos(l.im*t),Math.exp(l.re*t)*Math.sin(l.im*t))).re,0);
+function numeric(pr,m,hh,N){const R0=pr.L.map(l=>R(m,sc(l,hh)));let c=pr.B.map(b=>C(b.re,b.im));const y=[c.reduce((s,v)=>s+v.re,0)];for(let n=1;n<=N;n++){c=c.map((v,j)=>mul(v,R0[j]));y.push(c.reduce((s,v)=>s+v.re,0));}return y;}
+function maxStable(pr,m){const ok=hh=>pr.L.every(l=>ab(R(m,sc(l,hh)))<=1+1e-14);if(ok(1e4))return Infinity;// largest h such that every smaller step is stable
+  let a=0;const lm=Math.max(...pr.L.map(ab));for(let s=1;s<=4000;s++){const hh=s*(4/lm)/4000;if(!ok(hh))return a;a=hh;}return a;}
+function errFor(pr,m,N){const hh=pr.tf/N,y=numeric(pr,m,hh,N);let e=0;for(let n=0;n<=N;n++)if(n*hh>=1-1e-12)e=Math.max(e,Math.abs(y[n]-exact(pr,n*hh)));return e;}
+function cost(pr,m,tol=1e-3){const bad=N=>!(errFor(pr,m,N)<=tol);let N=1;while(bad(N)&&N<4e6)N*=2;if(N===1)return 1;let lo=N/2,hi=N;while(hi-lo>Math.max(1,lo*.01)){const md=Math.round((lo+hi)/2);bad(md)?lo=md:hi=md;}return hi;}
+let COST=null;function costs(){if(COST)return COST;const ks=[...Array(9)].map((_,i)=>10**(i*.5));COST={ks,n:{}};for(const m of MS)COST.n[m]=ks.map(k=>cost(problem('two',k),m));return COST;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=40,R0=W-14,Tp=38,B=H-28,xr=[-6,3],yr0=(B-Tp)/(R0-L)*(xr[1]-xr[0])/2,X=v=>L+(R0-L)*(v-xr[0])/(xr[1]-xr[0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/yr0;G0={X,Y,L,R0,Tp,B,xr,yr0};
+  const st=3;for(let px=L;px<R0;px+=st)for(let py=Tp;py<B;py+=st){const z=C(xr[0]+(px+st/2-L)/(R0-L)*(xr[1]-xr[0]),((Tp+B)/2-(py+st/2))/((B-Tp)/2)*yr0),a=ab(R(P.m,z));if(a<=1){cx.fillStyle=`rgba(95,245,240,${.12+.3*(1-a)})`;cx.fillRect(px,py,st,st);}}
+  cx.strokeStyle='rgba(201,167,255,.45)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R0,Y(0));cx.moveTo(X(0),Tp);cx.lineTo(X(0),B);cx.stroke();cx.strokeRect(L,Tp,R0-L,B-Tp);
+  for(let v=-6;v<=3;v++)if(v)lab(cx,String(v).replace('-','−'),X(v),Y(0)+14,'center');for(const v of[-2,2])if(Math.abs(v)<yr0)lab(cx,String(v).replace('-','−')+'i',X(0)-4,Y(v)+4,'right');lab(cx,'Re z',R0-4,Y(0)-6,'right');lab(cx,'Im z',X(0)+6,Tp+12);
+  const pr=problem(P.pr,P.k);for(const l of pr.L){const z=sc(l,h()),ok=ab(R(P.m,z))<=1+1e-12,col=ok?'#8be36b':'#ff6fb5';let x=X(z.re),y=Y(z.im),out=false;if(x<L+6){out=true;x=L+6;}if(y<Tp+6)y=Tp+6;if(y>B-6)y=B-6;
+    cx.fillStyle=col;cx.beginPath();if(out){cx.moveTo(x-5,y);cx.lineTo(x+5,y-6);cx.lineTo(x+5,y+6);cx.closePath();}else cx.arc(x,y,6,0,TAU);cx.fill();cx.strokeStyle='#1a0f33';cx.lineWidth=1.5;cx.stroke();}
+  const zm=pr.L.map(l=>sc(l,h())).reduce((a,b)=>ab(b)>ab(a)?b:a);if(X(zm.re)<L+6)lab(cx,'hλ = '+dec(zm.re,1),L+16,Y(zm.im)-10,'left','#ffd166');
+  lab(cx,T.pl,14,22,'left','#c9a7ff',F14);lab(cx,T.M[P.m],R0,22,'right',COL[P.m],F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.sol,W/2,20,'center','#c9a7ff',F14);const pr=problem(P.pr,P.k),N=Math.min(20000,Math.max(1,Math.round(pr.tf/h()))),hh=pr.tf/N,y=numeric(pr,P.m,hh,N);
+  const ex=[...Array(401)].map((_,i)=>exact(pr,pr.tf*i/400));let lo=Math.min(...ex),hi=Math.max(...ex);const pd=.25*(hi-lo||1);lo-=pd;hi+=pd;
+  const L=40,R0=W-12,Tp=50,B=H-34,X=t=>L+(R0-L)*t/pr.tf,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R0,Y(0));cx.stroke();
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();ex.forEach((v,i)=>{const t=pr.tf*i/400;i?cx.lineTo(X(t),Y(v)):cx.moveTo(X(t),Y(v));});cx.stroke();
+  cx.save();cx.beginPath();cx.rect(L,Tp,R0-L,B-Tp);cx.clip();cx.strokeStyle=COL[P.m];cx.lineWidth=1.6;cx.beginPath();y.forEach((v,n)=>{const yy=Y(Math.max(lo-50*(hi-lo),Math.min(hi+50*(hi-lo),v)));n?cx.lineTo(X(n*hh),yy):cx.moveTo(X(0),yy);});cx.stroke();
+  if(N<=80){cx.fillStyle=COL[P.m];y.forEach((v,n)=>{cx.beginPath();cx.arc(X(n*hh),Y(v),3,0,TAU);cx.fill();});}cx.restore();
+  lab(cx,'0',L,B+16,'center');lab(cx,dec(pr.tf,0),R0,B+16,'right');lab(cx,T.tt,(L+R0)/2,B+16,'center');const big=Math.max(...y.map(Math.abs));if(!isFinite(big)||big>10*Math.max(Math.abs(lo),Math.abs(hi)))lab(cx,T.bl+sci(big,1),R0,Tp-10,'right','#ff6fb5');
+  cx.fillStyle='#fff';cx.fillRect(L,Tp-15,14,3);lab(cx,T.ex,L+18,Tp-10);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.am,14,20,'left','#c9a7ff',F14);const L=40,R0=w-14,Tp=40,B=hh-30,X=v=>L+(R0-L)*(v+8)/8,Y=v=>B-(B-Tp)*(v+1.2)/3.4;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const v of[-1,0,1,2]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R0,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L-6,Y(v)+4,'right');}
+  cx.fillStyle='rgba(95,245,240,.08)';cx.fillRect(L,Y(1),R0-L,Y(-1)-Y(1));for(const v of[-8,-6,-4,-2,0])lab(cx,String(v).replace('-','−'),X(v),B+16,'center');lab(cx,'z = hλ',R0,B+28,'right');
+  for(const m of MS){cx.save();cx.beginPath();cx.rect(L,Tp,R0-L,B-Tp);cx.clip();cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.3;cx.beginPath();for(let i=0;i<=300;i++){const x=-8+8*i/300,v=R(m,C(x)).re;i?cx.lineTo(X(x),Y(v)):cx.moveTo(X(x),Y(v));}cx.stroke();cx.restore();}
+  MS.forEach((m,i)=>{const lx=L+6+((i%3)*(R0-L-10)/3),ly=Tp+10+14*Math.floor(i/3);cx.fillStyle=COL[m];cx.fillRect(lx,ly-4,10,3);lab(cx,T.M[m].replace(' (Crank–Nicolson)',''),lx+13,ly,'left',COL[m],'11px "Hanken Grotesk",system-ui,sans-serif');});
+  const ox=vert?0:w,oy=vert?hh:0,Cs=costs();lab(cx,T.co,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=k=>L2+(R2-L2)*Math.log10(k)/4,Y2=n=>B2-(B2-T2)*Math.log10(n)/6;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=0;e<=6;e+=2){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(let e=0;e<=4;e++)lab(cx,'10'+sup(e),X2(10**e),B2+16,'center');lab(cx,T.kk,R2,B2+30,'right');
+  for(const m of MS){cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.3;cx.beginPath();Cs.ks.forEach((k,i)=>{const y=Y2(Cs.n[m][i]);i?cx.lineTo(X2(k),y):cx.moveTo(X2(k),y);});cx.stroke();}
+  if(P.pr==='two'){cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(P.k),T2);cx.lineTo(X2(P.k),B2);cx.stroke();cx.setLineDash([]);}}
+function stats(){const pr=problem(P.pr,P.k),zs=pr.L.map(l=>sc(l,h())),rm=Math.max(...zs.map(z=>ab(R(P.m,z)))),zm=zs.reduce((a,b)=>ab(b)>ab(a)?b:a),N=Math.max(1,Math.round(pr.tf/h())),y=numeric(pr,P.m,pr.tf/N,N);return{pr,rm,zm,N,err:Math.abs(y[N]-exact(pr,pr.tf)),hs:maxStable(pr,P.m)};}
+const zs=z=>(Math.abs(z.im)<1e-12?dec(z.re,3):dec(z.re,3)+(z.im<0?' − ':' + ')+dec(Math.abs(z.im),3)+'i').replace(/^-/,'−');
+function panel(s){$('pc').innerHTML=[T.pc0,T.pc1,T.R[P.m],T.U[P.m],T.pc2].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(sci(ab(s.zm),3),sci(s.rm,3))+`<br><b style="color:${s.rm<=1+1e-12?'#8be36b':'#ff6fb5'}">${s.rm<=1+1e-12?T.st:T.un}</b>`;}
+function table(s){const lam=P.pr==='heat'?`${dec(s.pr.L[0].re,3)} … ${dec(s.pr.L[s.pr.L.length-1].re,1)}`.replace(/-/g,'−'):s.pr.L.map(zs).join(';  ');
+  const r=[[T.tb[0],lam],[T.tb[1],sci(h(),3)],[T.tb[2],sci(s.rm,3)],[T.tb[3],isFinite(s.hs)?sci(s.hs,3):T.inf],[T.tb[4],String(s.N)],[T.tb[5],sci(s.err,2)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`problem ${P.pr}, k ${P.k}, h ${sci(h(),3)}, method ${P.m}`)}`;}
+function draw(){const s=stats();draw0();draw1();draw2();panel(s);table(s);mail();$('hv').textContent=sci(h(),3);$('kv').textContent=Math.round(P.k);$('kw').style.opacity=P.pr==='two'?1:.4;$('k').disabled=P.pr!=='two';}
+$('pr').onchange=()=>{P.pr=$('pr').value;draw();};$('m').onchange=()=>{P.m=$('m').value;draw();};$('h').oninput=()=>{P.lh=+$('h').value;draw();};$('k').oninput=()=>{P.k=Math.round(10**+$('k').value);draw();};
+// drag an eigenvalue point: changes h along its ray
+{const c=$('c0');let drag=null;const px=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.addEventListener('pointerdown',e=>{if(!G0)return;const[mx,my]=px(e),pr=problem(P.pr,P.k);let best=null,bd=20;for(const l of pr.L){const z=sc(l,h());const x=Math.max(G0.L+6,G0.X(z.re)),y=Math.min(G0.B-6,Math.max(G0.Tp+6,G0.Y(z.im))),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=l;}}if(!best)return;drag=best;c.setPointerCapture(e.pointerId);e.preventDefault();});
+ c.addEventListener('pointermove',e=>{if(!drag)return;const[mx,my]=px(e),zx=G0.xr[0]+(mx-G0.L)/(G0.R0-G0.L)*(G0.xr[1]-G0.xr[0]),zy=((G0.Tp+G0.B)/2-my)/((G0.B-G0.Tp)/2)*G0.yr0,l=drag,proj=(zx*l.re+zy*l.im)/(l.re*l.re+l.im*l.im);
+  if(proj>0){P.lh=Math.max(-3,Math.min(Math.log10(2),Math.log10(proj)));$('h').value=P.lh;draw();}});
+ const up=()=>{drag=null;};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.style.touchAction='none';}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,R,C,problem,numeric,exact,maxStable,cost,costs,stats,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

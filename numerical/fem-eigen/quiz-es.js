@@ -1,0 +1,27 @@
+// Preguntas del cuestionario de la aplicación sobre valores propios con elementos finitos (español).
+const QUIZ=[
+ {make(){const n=qr(1,6);return{q:`Calcula: en un pozo infinito de anchura 1, en unidades con ħ²/2m = 1, ¿cuánto vale la energía del nivel n = ${n}?`,a:(n*Math.PI)**2,u:"",tol:0.01,
+  e:`ψ = sin(nπx) cumple −ψ″ = (nπ)² ψ, así que E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
+ {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calcula: para una cuerda uniforme con ${N} elementos lineales y masa consistente, el error relativo del modo ${k} es aproximadamente (kπh)²/12. ¿Cuánto vale, en porcentaje?`,a:100*t*t/12,u:"%",tol:0.02,
+  e:`h = 1/${N}, kπh = ${qf(t)}, (kπh)²/12 = ${qf(t*t/12)}, es decir ${qf(100*t*t/12)} %.`};}},
+ {q:"Calcula: una cuerda con 2 elementos lineales iguales tiene un solo nodo interior. Con masa consistente, K = 4 y M = 1/3. ¿Cuánto vale λ₁ (exacto: π² ≈ 9,87)?",a:12,u:"",tol:0.001,
+  e:"λ = K/M = 4/(1/3) = 12, un 22 % por encima del valor exacto. Con masa concentrada, M = 1/2 y λ = 8, un 19 % por debajo."},
+ {make(){const Lm=qr(5,12)/10,Tn=qr(50,200),mu=qr(2,9)/1000;const f=Math.sqrt(Tn/mu)/(2*Lm);return{q:`Calcula: la frecuencia fundamental de una cuerda de longitud ${qf(Lm)} m, tensada con ${Tn} N, con densidad lineal ${qf(mu)} kg/m.`,a:f,u:"Hz",tol:0.01,
+  e:`f₁ = (1/2L)·√(T/μ) = √(${Tn}/${qf(mu)})/(2·${qf(Lm)}) ≈ ${qf(f)} Hz.`};}},
+ {q:"Con masa consistente e integrales exactas, los valores propios calculados son:",o:["mayores o iguales que los exactos","menores o iguales que los exactos","unas veces mayores y otras menores"],a:0,
+  e:"El método es de tipo Rayleigh–Ritz: el principio de mínimo de los valores propios da cotas superiores."},
+ {q:"¿Qué hace la masa concentrada?",o:["coloca la masa en los nodos y la matriz M se vuelve diagonal","aumenta la masa total","elimina la matriz de rigidez"],a:0,
+  e:"Cada fila de la matriz consistente se suma en la diagonal. La masa total no cambia y, para la cuerda uniforme, los valores propios salen por debajo de los exactos."},
+ {q:"¿Aproximadamente cuántos elementos lineales por semionda hacen falta para un error del 1 % en un valor propio?",o:["unos 9","unos 2","unos 100"],a:0,
+  e:"De (kπh)²/12 = 0,01 se deduce kπh ≈ 0,35, es decir, unos 9 elementos en la longitud 1/k de una semionda."},
+ {q:"¿Cómo disminuye el error de un valor propio con elementos cuadráticos?",o:["como h⁴","como h²","como h"],a:0,
+  e:"El error del valor propio es del orden del cuadrado del error en la norma de la energía, que es h² con elementos cuadráticos."},
+ {q:"Una malla tiene 39 incógnitas. ¿Cuántos de sus modos son precisos?",o:["solo los primeros","los 39","la mitad, exactamente 19"],a:0,
+  e:"Los modos altos no tienen suficientes nodos por semionda. Con 40 elementos lineales, solo 4 modos tienen un error menor del 1 %."},
+ {q:"En la ecuación de Schrödinger, ¿en qué matriz entra el potencial V(x)?",o:["en la matriz K, como ∫ V φᵢ φⱼ dx","en la matriz M","en ninguna; se suma a los valores propios"],a:0,
+  e:"El término V ψ está a la izquierda de la ecuación, junto a −ψ″, así que contribuye a la matriz «de rigidez»."},
+ {q:"¿Por qué los niveles del pozo doble aparecen en parejas próximas?",o:["el efecto túnel a través de la barrera desdobla los niveles en simétricos y antisimétricos","por el error de discretización","por la masa concentrada"],a:0,
+  e:"Sin efecto túnel, los dos pozos tendrían niveles idénticos. El efecto túnel los acopla y los niveles se separan un poco, 4,16 aquí."},
+ {q:"¿Cómo obtiene la aplicación los valores de referencia?",o:["cuenta los ceros de la solución integrada numéricamente (teorema de Sturm) y aplica bisección","diagonaliza una matriz muy grande","usa fórmulas exactas para todos los problemas"],a:0,
+  e:"El número de ceros de la solución para un valor de prueba λ es igual al número de valores propios menores que λ."}
+];

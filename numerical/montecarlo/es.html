@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El método de Monte Carlo: estimar π e integrar</title>
+<meta name="description" content="Aplicación interactiva: la estimación de π con puntos aleatorios, la integración de Monte Carlo por el valor medio, el error que disminuye como 1/√N, las secuencias cuasialeatorias de Halton y la ventaja del método en muchas dimensiones, ilustrada con el volumen de una esfera.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/montecarlo/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/montecarlo/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/montecarlo/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/montecarlo/">
+<link rel="canonical" href="https://adrianradu.com/numerical/montecarlo/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El método de Monte Carlo: estimar π e integrar">
+<meta property="og:description" content="Aplicación interactiva: la estimación de π con puntos aleatorios, la integración de Monte Carlo por el valor medio, el error que disminuye como 1/√N, las secuencias cuasialeatorias de Halton y la ventaja del método en muchas dimensiones, ilustrada con el volumen de una esfera.">
+<meta property="og:url" content="https://adrianradu.com/numerical/montecarlo/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/montecarlo/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El método de Monte Carlo: estimar π e integrar</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Lanzas puntos al azar en un cuadrado y cuentas cuántos caen dentro del cuarto de círculo: la proporción da <span class="hl hw">el área del círculo, y por tanto π</span>. El método sirve para cualquier integral, pero converge despacio: una cifra exacta más exige <span class="hl hc">100 veces más puntos</span>. La ventaja aparece en muchas dimensiones, donde las mallas regulares <span class="hl hb">dejan de ser útiles</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El método de Monte Carlo — figura 1 de 3: los puntos aleatorios del cuadrado, coloreados según su posición respecto al cuarto de círculo, o los valores de la función en puntos aleatorios"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El método de Monte Carlo — figura 2 de 3: la estimación frente al número de puntos, con la banda de una desviación típica"></canvas></div>
+<div class="pc"><h3>El algoritmo</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="El método de Monte Carlo — figura 3 de 3: el error para 16 series aleatorias y una serie de Halton, y el error del volumen de una esfera frente a la dimensión"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. El botón «Serie nueva» reinicia con otros números aleatorios; la simulación se detiene en un millón de puntos. La figura de abajo a la derecha y las series de abajo a la izquierda se calculan una sola vez, con independencia de la simulación actual.</p>
+<h3>Escenario 1. Una lluvia de puntos</h3><ol><li>Ajustes iniciales: puntos pseudoaleatorios en el cuadrado unidad, 200 por fotograma. Observa la estimación de la izquierda.</li></ol>
+<p><b>Qué observas:</b> al principio la estimación salta mucho: tras 1000 puntos puede ser 3,12 o 3,17. La banda amarilla, de una desviación típica, se estrecha despacio, y la estimación suele quedarse dentro de ella. Tras un millón de puntos, el error es del orden de 2·10⁻³: apenas tres cifras correctas.</p>
+<h3>Escenario 2. La ley 1/√N</h3><ol><li>Mira la figura de abajo a la izquierda.</li></ol>
+<p><b>Qué observas:</b> las 16 series independientes son muy ruidosas, pero todas siguen la misma recta: el error disminuye como σ/√N. Para una cifra más, el número de puntos debe multiplicarse por 100. Para 6 cifras correctas harían falta unos 10¹⁰ puntos, mientras que la regla de Simpson llega con unas decenas de evaluaciones.</p>
+<h3>Escenario 3. El valor medio</h3><ol><li>Elige la estimación mediante la integral ∫₀¹ 4/(1 + x²) dx.</li></ol>
+<p><b>Qué observas:</b> ahora cada punto aporta el valor de la función, no solo «sí» o «no». La desviación típica de un intento baja de 1,64 a 0,64, así que para la misma precisión se necesitan 6,5 veces menos puntos. La reducción de la varianza, eligiendo qué se promedia, es la principal vía para acelerar el método de Monte Carlo.</p>
+<h3>Escenario 4. Puntos cuasialeatorios</h3><ol><li>Elige los puntos de Halton, primero para el cuarto de círculo y después para el valor medio.</li></ol>
+<p><b>Qué observas:</b> los puntos cubren el cuadrado de forma uniforme, sin huecos ni aglomeraciones. Tras un millón de puntos, el error para π es 2·10⁻⁵, 100 veces menor que con puntos pseudoaleatorios. La curva naranja de abajo a la izquierda baja más deprisa que 1/√N. Para funciones suaves, los métodos cuasi-Monte Carlo se acercan a un error proporcional a 1/N; el error típico de la tabla, sin embargo, ya no tiene sentido, porque los puntos no son independientes.</p>
+<h3>Escenario 5. Muchas dimensiones</h3><ol><li>Mira la figura de abajo a la derecha: el volumen de la esfera de radio 1 en d dimensiones, con 10⁵ puntos.</li></ol>
+<p><b>Qué observas:</b> en 2 y 3 dimensiones, la malla regular es más precisa que los puntos aleatorios. A partir de 5 dimensiones, a la malla solo le quedan unos pocos puntos por eje (3 para d = 10), y su error llega a decenas de por ciento. El error de Monte Carlo depende de la dimensión solo a través de la fracción de volumen que ocupa la esfera, no del número de ejes. Por eso las integrales de la física estadística, con cientos de variables, se calculan con Monte Carlo.</p>
+
+</div>
+</div>
+<aside>
+<h2>El problema</h2>
+<div><label for="mode">Qué se estima</label><select id="mode"><option value="pi" selected>π a partir del cuarto de círculo</option><option value="mean">π = ∫₀¹ 4/(1 + x²) dx</option></select></div>
+<div><label for="smp">Los puntos</label><select id="smp"><option value="rnd" selected>pseudoaleatorios</option><option value="hal">cuasialeatorios (Halton)</option></select></div>
+<h2>Animación</h2>
+<div class="row"><button id="pp"></button><button id="rs">Serie nueva</button></div>
+<div><label for="sp">Puntos por fotograma: <b id="spv"></b></label><input id="sp" type="range" min="0" max="4" step="0.05" value="2.3"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>La estimación y su error</summary><p>Si X₁, …, X_N son valores independientes de una magnitud aleatoria con media μ y desviación típica σ, su media tiene la misma media μ y desviación típica σ/√N. Para el cuarto de círculo, cada punto da 4 con probabilidad p = π/4 y 0 en otro caso, así que σ = 4√(p(1 − p)) ≈ 1,64. Para el valor medio, σ es la desviación típica de f(x) = 4/(1 + x²) en [0, 1], es decir, √(4 + 2π − π²) ≈ 0,64.</p></details>
+<details><summary>El generador de números</summary><p>Un ordenador no produce números verdaderamente aleatorios, sino secuencias deterministas que superan las pruebas estadísticas. La aplicación usa un generador sencillo de 32 bits con semilla fija, de modo que cada serie se puede reproducir. Para cálculos serios se usan generadores de periodo muy largo, como el Mersenne Twister.</p></details>
+<details><summary>Las secuencias de Halton</summary><p>La coordenada x del punto i es el número que se obtiene escribiendo i en base 2 y reflejando sus cifras tras la coma; la coordenada y hace lo mismo en base 3. Los puntos llenan el cuadrado de la forma más uniforme posible para cualquier N. La desigualdad de Koksma–Hlawka acota el error por la variación de la función por la discrepancia de los puntos, que disminuye casi como 1/N.</p></details>
+<details><summary>La maldición de la dimensión</summary><p>Una malla con m puntos por eje tiene mᵈ puntos en d dimensiones, y el error de una regla de orden p disminuye como m⁻ᵖ = N^(−p/d). Para d grande, el exponente tiende a cero. El error de Monte Carlo, σ/√N, no depende explícitamente de d, aunque σ pueda crecer con la dimensión.</p></details>
+<p>Simplificaciones: una sola serie de números pseudoaleatorios por simulación; el volumen de la esfera se estima por la fracción de puntos del cubo [−1, 1]ᵈ que quedan dentro de ella, y la malla usa los centros de las celdas.</p>
+<p>Fuentes: G.-L. Leclerc de Buffon, <i>Essai d’arithmétique morale</i> (1777); N. Metropolis, S. Ulam, J. Am. Stat. Assoc. 44, 335 (1949); J. H. Halton, Numer. Math. 2, 84 (1960); M. Matsumoto, T. Nishimura, ACM Trans. Model. Comput. Simul. 8, 3 (1998); M. H. Kalos, P. A. Whitlock, <i>Monte Carlo Methods</i> (2008); H. Niederreiter, <i>Random Number Generation and Quasi-Monte Carlo Methods</i> (1992). Aplicaciones relacionadas en esta serie: <a href="../quadrature/es.html" style="color:var(--sky)">la integración numérica</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: un solitario y los neutrones</h2>
+<p>Lectura opcional: de la aguja de Buffon a Los Álamos.</p>
+<details><summary>La aguja de Buffon</summary>
+<p>En 1777, el conde de Buffon calculó la probabilidad de que una aguja lanzada sobre un suelo de tablas paralelas caiga sobre una junta; depende de π. En el siglo XIX, varios experimentadores lanzaron agujas miles de veces para estimar π: los primeros «cálculos de Monte Carlo» hechos físicamente.</p>
+</details>
+<details><summary>El solitario de Ulam</summary>
+<p>En 1946, convaleciente de una enfermedad, Stanisław Ulam se preguntó cuál era la probabilidad de ganar un solitario. Se dio cuenta de que era más sencillo jugar muchas partidas y contar los éxitos que hacer un cálculo combinatorio. En Los Álamos, la idea se aplicó, junto con John von Neumann, a la difusión de neutrones, y Nicholas Metropolis propuso el nombre de «Monte Carlo», por el casino de Mónaco.</p>
+</details>
+<details><summary>La física de partículas y las imágenes sintéticas</summary>
+<p>Los detectores de los aceleradores se diseñan e interpretan con simulaciones de Monte Carlo del paso de las partículas por la materia, y las películas de animación calculan la iluminación de cada píxel como una integral sobre todos los caminos posibles de la luz, estimada con rayos aleatorios. El ruido granulado de una imagen generada con demasiados pocos rayos es precisamente el error σ/√N.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: el método de Monte Carlo",
+ "PC":{"pi":["elige un punto (x, y) uniforme en el cuadrado unidad","está en el cuarto de círculo si x² + y² ≤ 1","π ≈ 4 · (puntos dentro)/N","error típico: 4√(p(1 − p)/N)"],
+  "mean":["elige x uniforme en [0, 1]","calcula f(x) = 4/(1 + x²)","π = ∫₀¹ f dx ≈ la media de los valores f(xᵢ)","error típico: σ_f/√N"]},
+ "now":(n,e,s)=>`N = <b>${n}</b><br>estimación: <b>${e}</b><br>± <b>${s}</b> (una desviación típica)`,
+ "f0p":"Puntos aleatorios en el cuadrado","f0m":"Valores de la función en puntos aleatorios","f1":"Estimación frente a N","band":"± 1 desviación típica","f2a":"Error frente a N: 16 series aleatorias y Halton","rnd":"aleatorio","hal":"Halton","f2b":"Volumen de la esfera en d dimensiones, 10⁵ puntos","se":"error típico","mc":"Monte Carlo","grid":"malla regular","dd":"dimensión d",
+ "tb":["Número de puntos N","Estimación de π","Error real","Error típico estimado σ/√N","Desviación típica σ de un intento","Puntos necesarios para 6 cifras (estimación)"],"pl":["Iniciar","Detener"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const big=n=>T.dec===','?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function vdc(i,b){let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;}
+const P={mode:'pi',smp:'rnd',sp:200,play:true,seed:1,NMAX:1e6};
+let R,cnt,sum,sum2,pts,hist;// hist: [N, est, se]
+function sample(i){if(P.smp==='hal')return[vdc(i+1,2),vdc(i+1,3)];return[R(),R()];}
+function f(x){return 4/(1+x*x);}
+function reset(){R=rng(P.seed*7919+13);cnt=0;sum=0;sum2=0;pts=[];hist=[];}
+function add(n){for(let k=0;k<n&&cnt<P.NMAX;k++){const[x,y]=sample(cnt);let v;if(P.mode==='pi')v=(x*x+y*y<=1)?4:0;else v=f(x);sum+=v;sum2+=v*v;cnt++;if(pts.length<6000)pts.push([x,y,v]);
+  if(cnt>=10&&(Number.isInteger(Math.log2(cnt))||cnt%Math.max(1,Math.floor(cnt/60))===0)){const m=sum/cnt,s=Math.sqrt(Math.max(0,sum2/cnt-m*m));hist.push([cnt,m,s/Math.sqrt(cnt)]);}}if(cnt>=P.NMAX){P.play=false;ui();}}
+// error curves over many runs (precomputed per mode)
+let RUNS=null;function runs(){if(RUNS&&RUNS.k===P.mode)return RUNS;const Ns=[...Array(26)].map((_,i)=>Math.round(10**(1+i*.16)));RUNS={k:P.mode,Ns,r:[],h:[]};
+  const est=(gen,mode)=>{let s=0,j=0;const out=[];for(let i=0;i<Ns[Ns.length-1];i++){const[x,y]=gen(i);s+=mode==='pi'?((x*x+y*y<=1)?4:0):f(x);if(i+1===Ns[j]){out.push(Math.abs(s/(i+1)-Math.PI));j++;}}return out;};
+  for(let r=0;r<16;r++){const g=rng(1000+r*31);RUNS.r.push(est(()=>[g(),g()],P.mode));}RUNS.h=est(i=>[vdc(i+1,2),vdc(i+1,3)],P.mode);return RUNS;}
+// d-ball volume: Monte Carlo vs regular grid, N = 1e5
+let DB=null;function dball(){if(DB)return DB;const N=1e5,g=rng(777),out={mc:[],gr:[]};const lg=x=>{// log Gamma for half-integers
+  let s=0;if(Number.isInteger(x)){for(let k=2;k<x;k++)s+=Math.log(k);return s;}let y=.5*Math.log(Math.PI);for(let k=.5;k<x-.5+1e-9;k+=1)y+=Math.log(k);return y;};
+  for(let d=2;d<=10;d++){const V=Math.exp(d/2*Math.log(Math.PI)-lg(d/2+1)),frac=V/2**d;let c=0;for(let i=0;i<N;i++){let r=0;for(let k=0;k<d;k++){const u=2*g()-1;r+=u*u;}if(r<=1)c++;}out.mc.push(Math.abs(c/N-frac)/frac);(out.se=out.se||[]).push(Math.sqrt((1-frac)/(frac*N)));
+   const m=Math.max(1,Math.floor(Math.pow(N,1/d)+1e-9)),tot=m**d;let cg=0;const idx=new Array(d).fill(0);for(let i=0;i<tot;i++){let r=0;for(let k=0;k<d;k++){const u=-1+(2*idx[k]+1)/m;r+=u*u;}if(r<=1)cg++;for(let k=0;k<d;k++){idx[k]++;if(idx[k]<m)break;idx[k]=0;}}out.gr.push(Math.abs(cg/tot-frac)/frac);}DB=out;return DB;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sz=Math.min(W-60,H-54),x0=(W-sz)/2,y0=34,X=x=>x0+sz*x,Y=y=>y0+sz*(1-y);
+  cx.strokeStyle='rgba(201,167,255,.5)';cx.strokeRect(x0,y0,sz,sz);const r=Math.max(1.2,Math.min(3,sz/220));
+  if(P.mode==='pi'){cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.arc(X(0),Y(0),sz,-Math.PI/2,0);cx.stroke();for(const[x,y,v]of pts){cx.fillStyle=v?'rgba(95,245,240,.75)':'rgba(255,111,181,.75)';cx.fillRect(X(x)-r/2,Y(y)-r/2,r,r);}}
+  else{const Yf=v=>y0+sz*(1-v/4.2);cx.strokeStyle='rgba(95,245,240,.22)';cx.lineWidth=1;const nn=Math.min(pts.length,400);for(let i=0;i<nn;i++){const[x,,v]=pts[i];cx.beginPath();cx.moveTo(X(x),Yf(0));cx.lineTo(X(x),Yf(v));cx.stroke();}
+   cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=200;i++){const x=i/200;i?cx.lineTo(X(x),Yf(f(x))):cx.moveTo(X(x),Yf(f(x)));}cx.stroke();
+   if(cnt){const m=sum/cnt;cx.strokeStyle='#ffd166';cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(X(0),Yf(m));cx.lineTo(X(1),Yf(m));cx.stroke();cx.setLineDash([]);lab(cx,'⟨f⟩ = '+dec(m,4),X(1)-4,Yf(m)-6,'right','#ffd166');}
+   for(const v of[0,2,4])lab(cx,String(v),x0-6,Yf(v)+4,'right');lab(cx,'f(x) = 4/(1 + x²)',X(.5),Yf(4.15),'center');}
+  lab(cx,'0',X(0),Y(0)+16,'center');lab(cx,'1',X(1),Y(0)+16,'center');lab(cx,P.mode==='pi'?T.f0p:T.f0m,14,20,'left','#c9a7ff',F14);lab(cx,'N = '+big(cnt),W-14,20,'right','#ffd166',F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=46,R=W-12,Tp=34,B=H-34,lN=Math.max(2,Math.log10(Math.max(cnt,10))),X=n=>L+(R-L)*Math.log10(Math.max(n,1))/lN,dv=P.mode==='pi'?.6:.25,Y=v=>(Tp+B)/2-(B-Tp)/2*(v-Math.PI)/dv;
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();cx.fillStyle='rgba(255,209,102,.15)';cx.beginPath();hist.forEach(([n,m,s],i)=>{i?cx.lineTo(X(n),Y(Math.PI+s)):cx.moveTo(X(n),Y(Math.PI+s));});for(let i=hist.length-1;i>=0;i--){const[n,,s]=hist[i];cx.lineTo(X(n),Y(Math.PI-s));}cx.closePath();cx.fill();
+  cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(L,Y(Math.PI));cx.lineTo(R,Y(Math.PI));cx.stroke();cx.setLineDash([]);cx.strokeStyle='#5ff5f0';cx.lineWidth=1.8;cx.beginPath();hist.forEach(([n,m],i)=>{i?cx.lineTo(X(n),Y(m)):cx.moveTo(X(n),Y(m));});cx.stroke();cx.restore();
+  for(const v of[Math.PI-dv/1.5,Math.PI,Math.PI+dv/1.5])lab(cx,dec(v,v===Math.PI?4:2),L-6,Y(v)+4,'right');lab(cx,'π',R-4,Y(Math.PI)-6,'right','#fff');for(let e=0;e<=lN;e++)lab(cx,'10'+sup(e),X(10**e),B+16,'center');
+  cx.fillStyle='rgba(255,209,102,.4)';cx.fillRect(L+4,Tp+4,12,8);lab(cx,T.band,L+20,Tp+12);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const Rn=runs();
+  lab(cx,T.f2a,14,20,'left','#c9a7ff',vert?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':'600 13px "Hanken Grotesk",system-ui,sans-serif');const L=46,R=w-14,Tp=40,B=hh-34,X=n=>L+(R-L)*(Math.log10(n)-1)/4,Y=e=>B-(B-Tp)*(Math.max(-6,Math.min(1,Math.log10(Math.max(e,1e-12))))+6)/7;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-6;e<=0;e+=2){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let e=1;e<=5;e++)lab(cx,'10'+sup(e),X(10**e),B+16,'center');lab(cx,'N',R,B+30,'right');
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();cx.strokeStyle='rgba(95,245,240,.28)';cx.lineWidth=1;for(const r of Rn.r){cx.beginPath();Rn.Ns.forEach((n,i)=>{i?cx.lineTo(X(n),Y(r[i])):cx.moveTo(X(n),Y(r[i]));});cx.stroke();}
+  const sg=P.mode==='pi'?1.642:.6425;cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(10),Y(sg/Math.sqrt(10)));cx.lineTo(X(1e5),Y(sg/Math.sqrt(1e5)));cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#ff9f5a';cx.lineWidth=2;cx.beginPath();Rn.Ns.forEach((n,i)=>{i?cx.lineTo(X(n),Y(Rn.h[i])):cx.moveTo(X(n),Y(Rn.h[i]));});cx.stroke();cx.restore();
+  cx.fillStyle='#5ff5f0';cx.fillRect(R-150,Tp+4,12,3);lab(cx,T.rnd,R-134,Tp+9,'left','#5ff5f0');cx.fillStyle='#ff9f5a';cx.fillRect(R-150,Tp+18,12,3);lab(cx,T.hal,R-134,Tp+23,'left','#ff9f5a');cx.fillStyle='#fff';cx.fillRect(R-150,Tp+32,12,2);lab(cx,'σ/√N',R-134,Tp+37,'left','#fff');
+  const ox=vert?0:w,oy=vert?hh:0,D=dball();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',vert?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':'600 13px "Hanken Grotesk",system-ui,sans-serif');const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=d=>L2+(R2-L2)*(d-2)/8,Y2=e=>B2-(B2-T2)*(Math.max(-5,Math.min(1,Math.log10(Math.max(e,1e-9))))+5)/6;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-5;e<=0;e++){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(let d=2;d<=10;d++)lab(cx,String(d),X2(d),B2+16,'center');lab(cx,T.dd,R2,B2+30,'right');
+  for(const[k,col]of[['mc','#5ff5f0'],['gr','#ff6fb5']]){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=2;cx.beginPath();D[k].forEach((e,i)=>{i?cx.lineTo(X2(i+2),Y2(e)):cx.moveTo(X2(i+2),Y2(e));});cx.stroke();D[k].forEach((e,i)=>{cx.beginPath();cx.arc(X2(i+2),Y2(e),3,0,TAU);cx.fill();});}
+  cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.lineWidth=1.4;cx.beginPath();D.se.forEach((e,i)=>{i?cx.lineTo(X2(i+2),Y2(e)):cx.moveTo(X2(i+2),Y2(e));});cx.stroke();cx.setLineDash([]);cx.fillStyle='#fff';cx.fillRect(L2+6,T2+32,12,2);lab(cx,T.mc+': '+T.se,L2+22,T2+37,'left','#fff');
+  cx.fillStyle='#5ff5f0';cx.fillRect(L2+6,T2+4,12,3);lab(cx,T.mc,L2+22,T2+9,'left','#5ff5f0');cx.fillStyle='#ff6fb5';cx.fillRect(L2+6,T2+18,12,3);lab(cx,T.grid,L2+22,T2+23,'left','#ff6fb5');}
+function stats(){const m=cnt?sum/cnt:NaN,s=cnt?Math.sqrt(Math.max(0,sum2/cnt-m*m)):NaN;return{m,s,se:s/Math.sqrt(cnt)};}
+function panel(st){$('pc').innerHTML=T.PC[P.mode].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(big(cnt),dec(st.m,5),sci(st.se,2));}
+let lastTab=0;function table(st=stats()){const need=Math.ceil((st.s/(0.5e-5*Math.PI))**2);const r=[[T.tb[0],big(cnt)],[T.tb[1],dec(st.m,6)],[T.tb[2],sci(Math.abs(st.m-Math.PI),2)],[T.tb[3],sci(st.se,2)],[T.tb[4],dec(st.s,4)],[T.tb[5],isFinite(need)?sci(need,1):'—']];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`mode ${P.mode}, sampler ${P.smp}, N ${cnt}, estimate ${st.m}`)}`;}
+function draw(){const st=stats();draw0();draw1();draw2();panel(st);const now=performance.now();if(now-lastTab>200){table(st);lastTab=now;}}
+function ui(){$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('spv').textContent=big(P.sp);}
+function frame(){if(P.play)add(P.sp);draw();requestAnimationFrame(frame);}
+const restart=()=>{reset();P.play=true;ui();lastTab=0;};
+$('mode').onchange=()=>{P.mode=$('mode').value;restart();};$('smp').onchange=()=>{P.smp=$('smp').value;restart();};$('sp').oninput=()=>{P.sp=Math.round(10**+$('sp').value);ui();};
+$('pp').onclick=()=>{if(cnt>=P.NMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{P.seed++;restart();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,add,reset,restart,stats,runs,dball,get cnt(){return cnt;},draw,table};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

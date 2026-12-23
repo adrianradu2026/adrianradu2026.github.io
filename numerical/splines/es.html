@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splines y mínimos cuadrados</title>
+<meta name="description" content="Aplicación interactiva: curvas por los datos y entre los datos. El spline cúbico natural, las poligonales, el ajuste polinómico por mínimos cuadrados con las incertidumbres de los coeficientes, los residuos, la validación cruzada y el sobreajuste, con datos de física: caída libre, ley de Hooke, enfriamiento.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/splines/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/splines/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/splines/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/splines/">
+<link rel="canonical" href="https://adrianradu.com/numerical/splines/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Splines y mínimos cuadrados">
+<meta property="og:description" content="Aplicación interactiva: curvas por los datos y entre los datos. El spline cúbico natural, las poligonales, el ajuste polinómico por mínimos cuadrados con las incertidumbres de los coeficientes, los residuos, la validación cruzada y el sobreajuste, con datos de física: caída libre, ley de Hooke, enfriamiento.">
+<meta property="og:url" content="https://adrianradu.com/numerical/splines/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/splines/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Splines y mínimos cuadrados</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Los datos experimentales se pueden tratar de dos maneras. Un <span class="hl hw">spline</span> pasa exactamente por cada punto, con trozos de polinomios de grado 3 unidos de forma suave, como una regla flexible. El método de los <span class="hl hc">mínimos cuadrados</span> no pasa por los puntos, sino entre ellos, y extrae del ruido la magnitud física buscada. Elegir el grado es un problema en sí mismo: un grado demasiado alto <span class="hl hb">aprende el ruido</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Splines y mínimos cuadrados — figura 1 de 3: los puntos de datos que se arrastran, el spline cúbico, la poligonal y el polinomio ajustado con sus residuos"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Splines y mínimos cuadrados — figura 2 de 3: el error en los datos y el error de validación cruzada frente al grado del polinomio"></canvas></div>
+<div class="pc"><h3>Los métodos</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Splines y mínimos cuadrados — figura 3 de 3: la segunda derivada del spline y los residuos del ajuste"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Lo que hace el ratón en la figura superior se elige en la lista «Clic en la figura»: mover, añadir o borrar puntos.</p>
+<h3>Escenario 1. La aceleración de la gravedad a partir de los datos</h3><ol><li>Ajustes iniciales: 15 medidas de la distancia recorrida en caída libre, con un ruido de alrededor de 1 cm, y el polinomio de grado 2 ajustado. Lee los coeficientes bajo el algoritmo y la fila «Magnitud física deducida».</li></ol>
+<p><b>Qué observas:</b> el polinomio s = c₀ + c₁t + c₂t² pasa entre los puntos, no por ellos, y los residuos de abajo a la derecha están dispersos sin un patrón. De c₂ = g/2 se obtiene g = 9,85 ± 0,24 m/s², de acuerdo con el valor 9,81 dentro de la incertidumbre. La incertidumbre procede de la dispersión de los puntos y de su número; con 4 veces más puntos, bajaría unas 2 veces.</p>
+<h3>Escenario 2. Demasiados grados</h3><ol><li>Aumenta el grado de 2 a 10 y mira la figura de la izquierda.</li></ol>
+<p><b>Qué observas:</b> el error en los datos (amarillo) siempre baja: 0,0112 con grado 2 y 0,0096 con grado 10. El error de validación cruzada (rosa), calculado dejando fuera un punto cada vez y prediciéndolo a partir de los demás, tiene su mínimo en el grado 2 (0,013) y sube a 0,51 con grado 10. Un polinomio de grado alto aprende el ruido y predice mal puntos nuevos: es el sobreajuste. La validación cruzada elige automáticamente el grado correcto.</p>
+<h3>Escenario 3. El spline y el ruido</h3><ol><li>Con los mismos datos, mira el spline rosa y su segunda derivada, abajo a la izquierda.</li></ol>
+<p><b>Qué observas:</b> el spline pasa exactamente por cada punto, así que también sigue el ruido. La segunda derivada, que debería ser constante (g ≈ 9,8 m/s²), salta entre valores positivos y negativos. Para datos con ruido, la interpolación no es adecuada; las derivadas se obtienen de un ajuste.</p>
+<h3>Escenario 4. La ley de Hooke</h3><ol><li>Elige el conjunto «muelle: F(x)».</li></ol>
+<p><b>Qué observas:</b> la recta ajustada da la constante elástica k = 42,2 ± 2,3 N/m (el valor usado para generar los datos es 42 N/m), y la ordenada en el origen es compatible con cero. La validación cruzada elige el grado 1. Con grado 8, el error de validación llega a 34 N: el polinomio oscila de forma salvaje entre los puntos.</p>
+<h3>Escenario 5. Spline frente a polinomio</h3><ol><li>Elige «función de Runge, 11 puntos», con el spline y el polinomio de grado 10 visibles.</li></ol>
+<p><b>Qué observas:</b> el polinomio de grado 10 pasa por todos los puntos, pero oscila en los extremos (el fenómeno de Runge, error 1,9). El spline cúbico pasa por los mismos puntos y se aparta de la función como mucho 0,022. Cada trozo del spline depende solo de unos pocos puntos vecinos, así que un problema local sigue siendo local.</p>
+<h3>Escenario 6. Una regla flexible</h3><ol><li>Elige «puntos libres» y arrastra un punto muy hacia arriba. Compara el spline con la poligonal.</li></ol>
+<p><b>Qué observas:</b> el spline se dobla con suavidad, como una regla fina sujeta con clavos, y el efecto de mover un punto se apaga rápidamente con la distancia. De todas las curvas de clase C² por los mismos puntos, el spline natural tiene la menor energía de flexión ∫ s″² dx, el valor que muestra la tabla.</p>
+
+</div>
+</div>
+<aside>
+<h2>Los datos</h2>
+<div><label for="pre">Conjunto de datos</label><select id="pre"><option value="fall" selected>caída libre: s(t)</option><option value="spring">muelle: F(x)</option><option value="cool">enfriamiento: T(t)</option><option value="runge">función de Runge, 11 puntos</option><option value="free">puntos libres</option></select></div>
+<div><label for="md">Clic en la figura</label><select id="md"><option value="move" selected>mover un punto</option><option value="add">añadir un punto</option><option value="del">borrar un punto</option></select></div>
+<h2>Las curvas</h2>
+<label class="ck"><input type="checkbox" id="s_sp" checked>spline cúbico natural</label>
+<label class="ck"><input type="checkbox" id="s_li">poligonal</label>
+<label class="ck"><input type="checkbox" id="s_ls" checked>mínimos cuadrados</label>
+<div><label for="m">Grado del polinomio m: <b id="mv"></b></label><input id="m" type="range" min="0" max="10" step="1" value="2"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>El spline cúbico</summary><p>En cada intervalo [xᵢ, xᵢ₊₁], el spline es un polinomio de grado 3. Las condiciones de continuidad del valor, la pendiente y la segunda derivada en los nodos, más M₀ = Mₙ = 0 (spline natural), dan un sistema tridiagonal para las curvaturas Mᵢ, resuelto en O(n) operaciones. El nombre viene de las reglas flexibles usadas en la construcción naval, sujetas con pesos en los puntos deseados.</p></details>
+<details><summary>Los mínimos cuadrados</summary><p>Se buscan los coeficientes c que minimizan Σ(yᵢ − p(xᵢ))². La condición de mínimo da las ecuaciones normales AᵀA c = Aᵀy, donde Aᵢⱼ = xᵢʲ. Para que sea estable, la aplicación usa la factorización QR de A, con abscisas escaladas a [−1, 1]; las ecuaciones normales elevarían al cuadrado el número de condición.</p></details>
+<details><summary>Las incertidumbres</summary><p>Si el ruido es independiente y tiene la misma varianza, esta se estima a partir de los residuos: σ² = Σrᵢ²/(n − m − 1). La matriz de covarianza de los coeficientes es σ²(AᵀA)⁻¹, y las raíces de sus elementos diagonales son las incertidumbres mostradas. La magnitud física (g o k) se obtiene del coeficiente adecuado, con la misma incertidumbre relativa.</p></details>
+<details><summary>La validación cruzada</summary><p>Para cada punto k, el polinomio se ajusta a los otros n − 1 puntos y se mide el error en xₖ. La media de los cuadrados de estos errores estima lo bien que el modelo predice datos nuevos. A diferencia del error en los datos, que siempre baja con el grado, el error de validación tiene un mínimo: el grado adecuado.</p></details>
+<p>Simplificaciones: los datos se generan con un ruido gaussiano fijo y reproducible; todos los puntos tienen el mismo peso; el spline es natural (curvatura nula en los extremos); el grado del ajuste no puede superar n − 1.</p>
+<p>Fuentes: A.-M. Legendre, <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> (1805); C. F. Gauss, <i>Theoria Motus</i> (1809); I. J. Schoenberg, Q. Appl. Math. 4, 45 (1946); C. de Boor, <i>A Practical Guide to Splines</i> (1978); J. R. Taylor, <i>An Introduction to Error Analysis</i>, cap. 8; M. Stone, J. R. Stat. Soc. B 36, 111 (1974). Aplicaciones relacionadas en esta serie: <a href="../lagrange/es.html" style="color:var(--sky)">la interpolación de Lagrange</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: de los barcos a las tipografías</h2>
+<p>Lectura opcional: dónde se usan los splines y los ajustes.</p>
+<details><summary>Las reglas de los barcos y las carrocerías</summary>
+<p>En los astilleros, las líneas del casco se trazaban con reglas finas de madera sujetas con pesos de plomo llamados «patos». En los años sesenta, los ingenieros de Citroën y Renault, Paul de Casteljau y Pierre Bézier, convirtieron esta idea en curvas matemáticas para diseñar carrocerías; las curvas de Bézier y los splines son hoy la base de los programas de diseño y de las tipografías de pantalla.</p>
+</details>
+<details><summary>Legendre y Gauss</summary>
+<p>El método de los mínimos cuadrados lo publicó Legendre en 1805, para las órbitas de los cometas. Gauss afirmó que lo usaba desde 1795 y lo relacionó con la distribución normal de los errores. La disputa de prioridad se hizo famosa, pero el método se convirtió en la herramienta básica de todo laboratorio.</p>
+</details>
+<details><summary>El sobreajuste en el aprendizaje automático</summary>
+<p>El mismo problema que con el grado del polinomio aparece en las redes neuronales, que tienen millones de parámetros: un modelo demasiado flexible memoriza los datos de entrenamiento y falla con datos nuevos. Los remedios son los mismos en esencia: datos de validación separados, validación cruzada y penalización de la complejidad.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: splines y mínimos cuadrados",
+ "pc":["spline cúbico: un polinomio de grado 3 en cada intervalo","valor, pendiente y curvatura continuos en los nodos","curvaturas Mᵢ: sistema tridiagonal, M₀ = Mₙ = 0","mínimos cuadrados: minimiza Σ (yᵢ − p(xᵢ))²","ecuaciones normales: AᵀA c = Aᵀ y (resueltas por QR)"],
+ "sp":"spline cúbico natural","li":"poligonal","ls":(m)=>`mínimos cuadrados, grado ${m}`,"cv":"Ajuste y validación cruzada","tr":"RMS en los datos","lo":"RMS «dejando uno fuera»","deg":"grado m",
+ "d2":"Segunda derivada del spline (curvatura)","rs":"Residuos yᵢ − p(xᵢ)","par":"Coeficientes ajustados (± incertidumbre):",
+ "X":{"fall":["t (s)","s (m)"],"spring":["x (cm)","F (N)"],"cool":["t (min)","T (°C)"],"runge":["x","y"],"free":["x","y"]},
+ "tb":["Número de puntos","RMS de los residuos (mínimos cuadrados)","Coeficiente de determinación R²","Grado con el menor error de validación","Magnitud física deducida","Energía de flexión ∫ s″² dx"],"of":"de","gq":"g = 2c₂","kq":"k = c₁","tq":"—"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+// deterministic pseudo-random noise (Gaussian via Box–Muller)
+function gauss(s){let a=s;const u=()=>{a=(a*16807)%2147483647;return a/2147483647;};return()=>Math.sqrt(-2*Math.log(u()))*Math.cos(TAU*u());}
+const PRE={fall:()=>{const g=gauss(6),x=[...Array(15)].map((_,i)=>.04+.04*i);return{x,y:x.map(t=>4.905*t*t+.01*g()),m:2,r:[[0,.65],[-.1,1.9]]};},
+ spring:()=>{const g=gauss(6),x=[...Array(10)].map((_,i)=>1+i);return{x,y:x.map(v=>.42*v+.15*g()),m:1,r:[[0,11],[-.5,5.5]]};},
+ cool:()=>{const g=gauss(5),x=[...Array(14)].map((_,i)=>2*i);return{x,y:x.map(t=>22+58*Math.exp(-t/9)+.8*g()),m:3,r:[[-1,28],[10,90]]};},
+ runge:()=>{const x=[...Array(11)].map((_,i)=>-1+.2*i);return{x,y:x.map(v=>1/(1+25*v*v)),m:10,r:[[-1.05,1.05],[-.6,1.6]]};},
+ free:()=>({x:[.1,.25,.4,.55,.7,.85],y:[.3,.7,.4,.8,.5,.6],m:2,r:[[0,1],[-.2,1.2]]})};
+const P={pre:'fall',show:{sp:true,li:false,ls:true},m:2};let D=PRE.fall();
+// ---- natural cubic spline: second derivatives M from a tridiagonal system
+function spline(x,y){const n=x.length-1,h=[...Array(n)].map((_,i)=>x[i+1]-x[i]),M=Array(n+1).fill(0);if(n<2)return M;
+  const a=[],b=[],c=[],d=[];for(let i=1;i<n;i++){a.push(h[i-1]);b.push(2*(h[i-1]+h[i]));c.push(h[i]);d.push(6*((y[i+1]-y[i])/h[i]-(y[i]-y[i-1])/h[i-1]));}
+  for(let i=1;i<b.length;i++){const m=a[i]/b[i-1];b[i]-=m*c[i-1];d[i]-=m*d[i-1];}const s=Array(b.length);s[b.length-1]=d[b.length-1]/b[b.length-1];for(let i=b.length-2;i>=0;i--)s[i]=(d[i]-c[i]*s[i+1])/b[i];
+  for(let i=1;i<n;i++)M[i]=s[i-1];return M;}
+function sev(x,y,M,t){let i=0;while(i<x.length-2&&t>x[i+1])i++;const h=x[i+1]-x[i],A=(x[i+1]-t)/h,B=(t-x[i])/h;return A*y[i]+B*y[i+1]+((A**3-A)*M[i]+(B**3-B)*M[i+1])*h*h/6;}
+function sd2(x,M,t){let i=0;while(i<x.length-2&&t>x[i+1])i++;const h=x[i+1]-x[i];return((x[i+1]-t)*M[i]+(t-x[i])*M[i+1])/h;}
+// ---- least squares by Householder QR on scaled abscissae
+function lsq(x,y,m){const n=x.length;m=Math.min(m,n-1);const x0=(Math.min(...x)+Math.max(...x))/2,sc=(Math.max(...x)-Math.min(...x))/2||1,u=x.map(v=>(v-x0)/sc);
+  const A=u.map(v=>[...Array(m+1)].map((_,j)=>v**j)),b=y.slice(),R=A.map(r=>r.slice());for(let k=0;k<=m;k++){let s=0;for(let i=k;i<n;i++)s+=R[i][k]**2;s=Math.sqrt(s);if(s===0)continue;const al=R[k][k]>0?-s:s,v=Array(n).fill(0);v[k]=R[k][k]-al;for(let i=k+1;i<n;i++)v[i]=R[i][k];
+    const vv=v.reduce((t,q)=>t+q*q,0);if(vv===0)continue;for(let j=k;j<=m;j++){let t=0;for(let i=k;i<n;i++)t+=v[i]*R[i][j];t*=2/vv;for(let i=k;i<n;i++)R[i][j]-=t*v[i];}let t=0;for(let i=k;i<n;i++)t+=v[i]*b[i];t*=2/vv;for(let i=k;i<n;i++)b[i]-=t*v[i];}
+  const c=Array(m+1);for(let i=m;i>=0;i--){let s=b[i];for(let j=i+1;j<=m;j++)s-=R[i][j]*c[j];c[i]=s/R[i][i];}
+  const f=t=>{const v=(t-x0)/sc;let s=0;for(let j=m;j>=0;j--)s=s*v+c[j];return s;};const res=x.map((v,i)=>y[i]-f(v)),rss=res.reduce((s,r)=>s+r*r,0);
+  // coefficients in the original variable x (for the physical interpretation), from the scaled ones
+  const cx=Array(m+1).fill(0);for(let j=0;j<=m;j++){// expand c_j ((x − x0)/sc)^j
+    for(let k=0;k<=j;k++){const bin=fact(j)/(fact(k)*fact(j-k));cx[k]+=c[j]*bin*(-x0)**(j-k)/sc**j;}}
+  // covariance of the scaled coefficients: σ² (RᵀR)⁻¹
+  const dof=Math.max(1,n-m-1),s2=rss/dof,Ri=[...Array(m+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>0));for(let j=0;j<=m;j++){Ri[j][j]=1/R[j][j];for(let i=j-1;i>=0;i--){let s=0;for(let k=i+1;k<=j;k++)s+=R[i][k]*Ri[k][j];Ri[i][j]=-s/R[i][i];}}
+  const cov=(i,j)=>{let s=0;for(let k=0;k<=m;k++)s+=Ri[i][k]*Ri[j][k];return s*s2;};
+  // uncertainties of the original-variable coefficients via the linear map c → cx
+  const Jm=[...Array(m+1)].map(()=>Array(m+1).fill(0));for(let j=0;j<=m;j++)for(let k=0;k<=j;k++)Jm[k][j]+=fact(j)/(fact(k)*fact(j-k))*(-x0)**(j-k)/sc**j;
+  const ux=Jm.map(row=>{let s=0;for(let i=0;i<=m;i++)for(let j=0;j<=m;j++)s+=row[i]*row[j]*cov(i,j);return Math.sqrt(Math.max(0,s));});
+  return{f,res,rss,cx,ux,m};}
+function fact(n){let f=1;for(let i=2;i<=n;i++)f*=i;return f;}
+function loo(m){const n=D.x.length;if(n-1<=m)return NaN;let s=0;for(let k=0;k<n;k++){const x=D.x.filter((_,i)=>i!==k),y=D.y.filter((_,i)=>i!==k),F=lsq(x,y,m);s+=(D.y[k]-F.f(D.x[k]))**2;}return Math.sqrt(s/n);}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function ticks(lo,hi){const s=10**Math.floor(Math.log10((hi-lo)/4)),st=[1,2,5,10].map(k=>k*s).find(v=>(hi-lo)/v<=6);const o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)o.push(+v.toFixed(10));return o;}
+let G0=null;const order=()=>{const id=D.x.map((_,i)=>i).sort((a,b)=>D.x[a]-D.x[b]);return[id.map(i=>D.x[i]),id.map(i=>D.y[i])];};
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const[[x0,x1],[y0,y1]]=D.r,L=56,R=W-16,Tp=30,B=H-40,X=x=>L+(R-L)*(x-x0)/(x1-x0),Y=y=>B-(B-Tp)*(y-y0)/(y1-y0);G0={X,Y,L,R,Tp,B,x0,x1,y0,y1};
+  cx.strokeStyle='rgba(201,167,255,.15)';cx.lineWidth=1;ticks(x0,x1).forEach(v=>{cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,dec(v,Math.max(0,-Math.floor(Math.log10(Math.abs(x1-x0)/5)))),X(v),B+16,'center');});
+  ticks(y0,y1).forEach(v=>{cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,dec(v,Math.max(0,-Math.floor(Math.log10(Math.abs(y1-y0)/5)))),L-6,Y(v)+4,'right');});
+  const ax=T.X[P.pre];lab(cx,ax[0],R,B+32,'right');lab(cx,ax[1],L-6,Tp-10,'right');
+  const[xs,ys]=order();cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  if(P.show.ls&&xs.length>=2){const F=lsq(xs,ys,P.m);cx.strokeStyle='rgba(255,209,102,.5)';cx.lineWidth=1.2;xs.forEach((x,i)=>{cx.beginPath();cx.moveTo(X(x),Y(ys[i]));cx.lineTo(X(x),Y(F.f(x)));cx.stroke();});
+    cx.strokeStyle='#ffd166';cx.lineWidth=2.4;cx.beginPath();for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400;i?cx.lineTo(X(x),Y(F.f(x))):cx.moveTo(X(x),Y(F.f(x)));}cx.stroke();}
+  if(P.show.li){cx.strokeStyle='#8be36b';cx.lineWidth=1.5;cx.beginPath();xs.forEach((x,i)=>i?cx.lineTo(X(x),Y(ys[i])):cx.moveTo(X(x),Y(ys[i])));cx.stroke();}
+  if(P.show.sp&&xs.length>=3){const M=spline(xs,ys);cx.strokeStyle='#ff6fb5';cx.lineWidth=2.4;cx.beginPath();for(let i=0;i<=400;i++){const x=xs[0]+(xs[xs.length-1]-xs[0])*i/400;i?cx.lineTo(X(x),Y(sev(xs,ys,M,x))):cx.moveTo(X(x),Y(sev(xs,ys,M,x)));}cx.stroke();}
+  cx.restore();D.x.forEach((x,i)=>{cx.fillStyle='#5ff5f0';cx.strokeStyle='#1c0e38';cx.lineWidth=1.5;cx.beginPath();cx.arc(X(x),Y(D.y[i]),5.5,0,TAU);cx.fill();cx.stroke();});
+  let k=0;const lg=(t,c)=>{lab(cx,'— '+t,R,Tp+4+15*k,'right',c);k++;};if(P.show.sp)lg(T.sp,'#ff6fb5');if(P.show.li)lg(T.li,'#8be36b');if(P.show.ls)lg(T.ls(Math.min(P.m,D.x.length-1)),'#ffd166');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.cv,W/2,20,'center','#c9a7ff',F14);const[xs,ys]=order(),N=Math.min(10,xs.length-1),tr=[],lv=[];for(let m=0;m<=N;m++){tr.push(Math.sqrt(lsq(xs,ys,m).rss/xs.length));lv.push(loo(m));}
+  const all=[...tr,...lv].filter(v=>isFinite(v)&&v>0),lo=Math.floor(Math.log10(Math.min(...all)))-.2,hi=Math.ceil(Math.log10(Math.max(...all))),L=48,R=W-14,Tp=36,B=H-40,X=m=>L+(R-L)*m/Math.max(1,N),Y=v=>B-(B-Tp)*(Math.log10(Math.max(v,1e-30))-lo)/(hi-lo);
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=Math.ceil(lo);e<=hi;e++){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let m=0;m<=N;m++)lab(cx,String(m),X(m),B+16,'center');lab(cx,T.deg,R,B+30,'right');
+  [[tr,'#ffd166',T.tr],[lv,'#ff6fb5',T.lo]].forEach(([v,col,nm],i)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();let on=false;v.forEach((e,m)=>{if(!isFinite(e)||e<=0){on=false;return;}on?cx.lineTo(X(m),Y(e)):cx.moveTo(X(m),Y(e));on=true;});cx.stroke();v.forEach((e,m)=>{if(isFinite(e)&&e>0){cx.fillStyle=col;cx.beginPath();cx.arc(X(m),Y(e),3.5,0,TAU);cx.fill();}});lab(cx,'— '+nm,R,Tp+4+15*i,'right',col);});
+  const mm=Math.min(P.m,N);cx.strokeStyle='rgba(255,255,255,.5)';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(X(mm),Tp);cx.lineTo(X(mm),B);cx.stroke();cx.setLineDash([]);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const[xs,ys]=order();
+  lab(cx,T.d2,14,20,'left','#c9a7ff',F14);if(xs.length>=3){const M=spline(xs,ys),mx=Math.max(1e-12,...M.map(Math.abs)),L=44,R=w-14,Tp=36,B=hh-30,X=x=>L+(R-L)*(x-xs[0])/(xs[xs.length-1]-xs[0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/mx;
+    cx.strokeStyle='rgba(201,167,255,.3)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();cx.strokeStyle='#ff6fb5';cx.lineWidth=2;cx.beginPath();xs.forEach((x,i)=>i?cx.lineTo(X(x),Y(M[i])):cx.moveTo(X(x),Y(M[i])));cx.stroke();xs.forEach((x,i)=>{cx.fillStyle='#ff6fb5';cx.beginPath();cx.arc(X(x),Y(M[i]),3.5,0,TAU);cx.fill();});lab(cx,sci(mx),L-6,Y(mx)+4,'right');lab(cx,'0',L-6,Y(0)+4,'right');}
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.rs,ox+14,oy+20,'left','#c9a7ff',F14);if(xs.length>=2){const F=lsq(xs,ys,P.m),mr=Math.max(1e-12,...F.res.map(Math.abs)),L=ox+52,R=ox+w-14,Tp=oy+36,B=oy+hh-30,X=x=>L+(R-L)*(x-D.r[0][0])/(D.r[0][1]-D.r[0][0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/(mr*1.1);
+    cx.strokeStyle='rgba(201,167,255,.3)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();xs.forEach((x,i)=>{cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(x),Y(0));cx.lineTo(X(x),Y(F.res[i]));cx.stroke();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(x),Y(F.res[i]),3.5,0,TAU);cx.fill();});lab(cx,sci(mr),L-6,Y(mr)+4,'right');lab(cx,'0',L-6,Y(0)+4,'right');}}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');const[xs,ys]=order();if(xs.length<2){$('now').innerHTML='';return;}const F=lsq(xs,ys,P.m);
+  $('now').innerHTML=T.par+'<br>'+F.cx.map((c,j)=>`c<sub>${j}</sub> = ${sci(c,4)} ± ${sci(F.ux[j],2)}`).join('<br>');}
+function table(){const[xs,ys]=order(),F=lsq(xs,ys,P.m),ym=ys.reduce((s,v)=>s+v,0)/ys.length,tss=ys.reduce((s,v)=>s+(v-ym)**2,0),N=Math.min(10,xs.length-2);let bm=0,bv=1e300;for(let m=0;m<=N;m++){const v=loo(m);if(v<bv){bv=v;bm=m;}}
+  let phys='—';if(P.pre==='fall'&&F.m>=2)phys=`g = ${dec(2*F.cx[2],3)} ± ${dec(2*F.ux[2],3)} m/s²`;if(P.pre==='spring'&&F.m>=1)phys=`k = ${dec(F.cx[1]*100,2)} ± ${dec(F.ux[1]*100,2)} N/m`;
+  let be='—';if(xs.length>=3){const M=spline(xs,ys);be=0;for(let i=0;i<xs.length-1;i++){const h=xs[i+1]-xs[i];be+=h*(M[i]**2+M[i]*M[i+1]+M[i+1]**2)/3;}be=sci(be,3);}
+  const r=[[T.tb[0],String(xs.length)],[T.tb[1],sci(Math.sqrt(F.rss/xs.length),3)],[T.tb[2],tss>0?dec(1-F.rss/tss,6):'—'],[T.tb[3],String(bm)],[T.tb[4],phys],[T.tb[5],be]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`data ${P.pre}, points ${D.x.length}, degree ${P.m}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('mv').textContent=P.m;}
+// ---- controls
+$('pre').onchange=()=>{P.pre=$('pre').value;D=PRE[P.pre]();P.m=D.m;$('m').value=P.m;draw();};$('m').oninput=()=>{P.m=+$('m').value;draw();};
+['sp','li','ls'].forEach(k=>{$('s_'+k).onchange=()=>{P.show[k]=$('s_'+k).checked;draw();};});
+$('md').onchange=()=>{};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};const inv=(sx,sy)=>[G0.x0+(G0.x1-G0.x0)*(sx-G0.L)/(G0.R-G0.L),G0.y0+(G0.y1-G0.y0)*(G0.B-sy)/(G0.B-G0.Tp)];
+ c.onpointerdown=e=>{const[sx,sy]=pos(e);let b=-1,bd=16;D.x.forEach((x,i)=>{const d=Math.hypot(G0.X(x)-sx,G0.Y(D.y[i])-sy);if(d<bd){bd=d;b=i;}});const md=$('md').value;
+   if(md==='del'){if(b>=0&&D.x.length>3){D.x.splice(b,1);D.y.splice(b,1);draw();}return;}
+   if(md==='add'&&b<0){const[x,y]=inv(sx,sy);if(D.x.every(v=>Math.abs(v-x)>1e-3*(G0.x1-G0.x0))){D.x.push(x);D.y.push(y);draw();}return;}
+   if(b>=0){dr=b;c.setPointerCapture(e.pointerId);}};
+ c.onpointermove=e=>{if(dr<0)return;const[sx,sy]=pos(e),[x,y]=inv(sx,sy);if(D.x.every((v,i)=>i===dr||Math.abs(v-x)>1e-3*(G0.x1-G0.x0))){D.x[dr]=Math.max(G0.x0,Math.min(G0.x1,x));}D.y[dr]=y;draw();};c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get D(){return D;},set D(v){D=v;},lsq,loo,spline,sev,PRE,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

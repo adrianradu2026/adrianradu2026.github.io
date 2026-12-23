@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roots: bisection, false position, Newton, secant, fixed point</title>
+<meta name="description" content="Interactive app: numerical methods for nonlinear equations f(x) = 0. Bisection, regula falsi, Newton, the secant method and fixed-point iteration, drawn step by step, with draggable starting points, the order of convergence, the cobweb diagram and the Newton basins on the real line.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/roots/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/roots/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/roots/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/roots/">
+<link rel="canonical" href="https://adrianradu.com/numerical/roots/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roots: bisection, false position, Newton, secant, fixed point">
+<meta property="og:description" content="Interactive app: numerical methods for nonlinear equations f(x) = 0. Bisection, regula falsi, Newton, the secant method and fixed-point iteration, drawn step by step, with draggable starting points, the order of convergence, the cobweb diagram and the Newton basins on the real line.">
+<meta property="og:url" content="https://adrianradu.com/numerical/roots/">
+<meta property="og:image" content="https://adrianradu.com/numerical/roots/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Roots: bisection, false position, Newton, secant, fixed point</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Many physics problems end with an equation that cannot be solved with a formula: Kepler’s equation, the levels of a finite potential well, the equilibrium of a nonlinear system. Numerical methods start from an <span class="hl hw">estimate</span> and improve it step by step. Some are <span class="hl hc">safe but slow</span>; others are <span class="hl hb">very fast</span> but may miss the root.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Roots — figure 1 of 3: the graph of the function, the draggable starting points and the construction of the chosen method: intervals, chords or tangents"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Roots — figure 2 of 3: the error at each iteration, on a logarithmic scale, for all five methods"></canvas></div>
+<div class="pc"><h3>The algorithm</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Roots — figure 3 of 3: the cobweb diagram of the fixed-point iteration and the root that Newton’s method reaches from each starting point"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The starting points (a and b, or x₀ and x₁) are dragged with the mouse or a finger on the top figure; the Step button shows the iterations one by one.</p>
+<h3>Scenario 1. Newton’s example</h3><ol><li>Initial settings: f(x) = x³ − 2x − 5, Newton’s method, x₀ = 3. Press <b>Step</b> a few times and read the table below the algorithm.</li></ol>
+<p><b>What you see:</b> Newton used this very equation as an example, published by John Wallis in 1685. Each tangent meets the axis closer to the root 2.0945514815. The errors are 0.91, 0.27, 0.033, 5.8·10⁻⁴, 1.9·10⁻⁷, 2·10⁻¹⁴: the number of correct digits doubles at each step. This is quadratic convergence, and the table shows the estimated order 2.00.</p>
+<h3>Scenario 2. The race of the five methods</h3><ol><li>Look at the error plot for the same equation: all five methods start from their starting points.</li><li>Change the method in the list and follow the construction of each on the top figure.</li></ol>
+<p><b>What you see:</b> to reach an error of 10⁻¹², bisection needs 38 iterations, false position 28, the fixed point 14, the secant 6 and Newton 5. Bisection gains exactly one bit per step (a straight line on the logarithmic scale); the secant has order 1.618 (the golden ratio) and needs no derivative; Newton has order 2, but evaluates both f and f′ at each step.</p>
+<h3>Scenario 3. When Newton goes astray</h3><ol><li>Choose f(x) = arctan x and Newton’s method. Drag the point x₀ between 1.3 and 1.5.</li><li>Then choose ∛x.</li></ol>
+<p><b>What you see:</b> from x₀ = 1.3 Newton converges to 0, but from x₀ = 1.4 the iterates jump from one side of the root to the other, further and further: 1.40, −1.41, 1.45, −1.55, 1.85. The threshold is x₀ ≈ 1.392, where the iterates would oscillate forever between ±1.392. For ∛x, each step doubles the distance: 0.5, −1, 2, −4. Bisection finds the root in both cases. That is why practical programs combine a safe method with a fast one.</p>
+<h3>Scenario 4. The chord that gets stuck</h3><ol><li>Choose the finite-well equation and the false position method (regula falsi). Press <b>Step</b> several times.</li></ol>
+<p><b>What you see:</b> the right end, b = 1.5, does not move at all: the function is convex on the interval, and each chord meets the axis on the same side of the root. The root 1.2524 is reached only after 82 iterations, more than with bisection. The equation comes from quantum mechanics: with z = ka/2, its roots give the even levels of a finite well with z₀ = 4.</p>
+<h3>Scenario 5. The fixed point and the slope of g</h3><ol><li>Return to x³ − 2x − 5 and choose the fixed-point method. Move the factor α between 0.5 and 2.4 and watch the cobweb diagram.</li></ol>
+<p><b>What you see:</b> the iteration x = g(x) converges only if |g′(x*)| &lt; 1. For α = 1, g′(x*) = 0.11 and 14 steps are enough; for α = 0.5, g′ = 0.55 and convergence is slower, as a “staircase”; for α = 1.5, g′ = −0.34 and the cobweb spirals towards the root. For α = 2.4, |g′| = 1.14 &gt; 1, and the iterates no longer reach the root. Newton is a fixed point with g′(x*) = 0, which is why it converges so fast.</p>
+<h3>Scenario 6. Newton basins</h3><ol><li>Look at the bottom-right figure for x³ − 2x − 5, then for cos x − x and Kepler’s equation.</li></ol>
+<p><b>What you see:</b> each bar shows where Newton ends up starting from that point; tall bars mean fast convergence. Near the root all bars are tall. For x³ − 2x − 5, the starting points on the left, where f′ approaches zero, give very large steps and many iterations, and the bar heights vary chaotically. The full picture of this chaos appears in the complex plane, in the app on Newton basins.</p>
+
+</div>
+</div>
+<aside>
+<h2>The equation</h2>
+<div><label for="fn">f(x)</label><select id="fn"><option value="wal" selected>x³ − 2x − 5</option><option value="cos">cos x − x</option><option value="kep">Kepler: E − 0.8·sin E − 1</option><option value="well">finite well: tan z − √(16/z² − 1)</option><option value="atan">arctan x</option><option value="cub">∛x</option></select></div>
+<div><label for="m">Method</label><select id="m"><option value="bis">bisection</option><option value="rf">false position (regula falsi)</option><option value="nw" selected>Newton</option><option value="sec">secant</option><option value="fp">fixed point: x = x − α·f(x)</option></select></div>
+<div class="row"><button id="stp"></button><button id="rs"></button></div>
+<div><label for="al">Fixed-point factor α (× default value): <b id="alv"></b></label><input id="al" type="range" min="0.1" max="2.5" step="0.01" value="1"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>Bracketing methods</summary><p>If f is continuous and f(a)·f(b) &lt; 0, there is a root in [a, b]. Bisection keeps the half in which the sign changes: after n steps, the interval has length (b − a)/2ⁿ, whatever the function. Regula falsi replaces the midpoint with the point where the chord meets the axis; it is usually faster, but if one end stays fixed, convergence becomes linear and slow. Neither method can miss the root.</p></details>
+<details><summary>Newton’s method</summary><p>Approximating the function by its tangent, xₖ₊₁ = xₖ − f(xₖ)/f′(xₖ). If f′(x*) ≠ 0 and the start is close enough, the error satisfies eₖ₊₁ ≈ (f″/2f′)·eₖ²: quadratic convergence. Far from the root, or where f′ is small, the steps can be very large, and the method can oscillate or diverge.</p></details>
+<details><summary>The secant and the fixed point</summary><p>The secant replaces the derivative with the slope of the chord through the last two points; its order is (1 + √5)/2 ≈ 1.618, but each step needs only one evaluation of f. The fixed-point iteration xₖ₊₁ = g(xₖ) converges linearly, with ratio |g′(x*)|, if this is smaller than 1. Here g(x) = x − α·f(x), and the factor α changes the slope of g at the root.</p></details>
+<details><summary>The order of convergence</summary><p>If eₖ₊₁ ≈ C·eₖᵖ, the order p is estimated from three consecutive errors: p ≈ ln(eₖ₊₁/eₖ)/ln(eₖ/eₖ₋₁). The table uses the last errors larger than rounding. For fair comparisons the cost of a step also matters: a Newton iteration needs f and f′, a secant iteration only f.</p></details>
+<p>Simplifications: a single real equation in one unknown; the reference roots are computed by bisection down to machine precision; the iterations stop after 50 steps or when the values exceed 10⁸.</p>
+<p>Sources: J. Wallis, <i>A Treatise of Algebra</i> (1685); J. Raphson, <i>Analysis Aequationum Universalis</i> (1690); A. Quarteroni, R. Sacco and F. Saleri, <i>Numerical Mathematics</i>, ch. 6; R. L. Burden and J. D. Faires, <i>Numerical Analysis</i>, ch. 2; R. P. Brent, <i>Algorithms for Minimization without Derivatives</i>, ch. 4 (1973). Related apps in this series: <a href="../deriv/" style="color:var(--sky)">the numerical derivative</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: equations without a formula</h2>
+<p>Optional reading: from planetary orbits to pocket calculators.</p>
+<details><summary>Kepler’s equation</summary>
+<p>The position of a planet on its elliptical orbit at a given time requires solving E − e·sin E = M, where e is the eccentricity and M the mean anomaly, proportional to time. Kepler solved it in 1609 by successive trials, in effect a fixed-point iteration. Today, satellites and space probes solve it millions of times with Newton’s method, starting from E₀ = M.</p>
+</details>
+<details><summary>The square root in a calculator</summary>
+<p>For √a, Newton’s method applied to x² − a gives xₖ₊₁ = (xₖ + a/xₖ)/2, a formula known since Babylon. Modern processors also compute division and square roots with Newton-type iterations, starting from an estimate taken from a small table: a few steps suffice for all 53 binary digits.</p>
+</details>
+<details><summary>Hybrid methods</summary>
+<p>Brent’s algorithm, published in 1973, combines bisection with the secant and inverse quadratic interpolation: it always keeps an interval containing the root, but takes fast steps when possible. It is the method used by many scientific libraries for a single equation, precisely because it cannot miss the root.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: roots of nonlinear equations",
+ "M":{"bis":"bisection","rf":"false position (regula falsi)","nw":"Newton","sec":"secant","fp":"fixed point"},
+ "PC":{"bis":["c = (a + b)/2","if f(a)·f(c) < 0: b = c","else: a = c","repeat until b − a < tolerance"],
+  "rf":["c = b − f(b)·(b − a)/(f(b) − f(a))","if f(a)·f(c) < 0: b = c","else: a = c","repeat until |f(c)| < tolerance"],
+  "nw":["x₁ = x₀ − f(x₀)/f′(x₀)","(the tangent at x₀ meets the axis at x₁)","x₀ = x₁","repeat until |x₁ − x₀| < tolerance"],
+  "sec":["x₂ = x₁ − f(x₁)·(x₁ − x₀)/(f(x₁) − f(x₀))","(the chord through the last two points)","x₀ = x₁, x₁ = x₂","repeat until |x₂ − x₁| < tolerance"],
+  "fp":["g(x) = x − α·f(x)","x₁ = g(x₀)","converges if |g′(x*)| < 1","repeat until |x₁ − x₀| < tolerance"]},
+ "it":"iteration","er":"Error |xₖ − x*| at each iteration","cob":"Fixed point: the cobweb diagram, y = g(x)","bas":"Newton: the root reached from each start","hgt":"tall bar = fast convergence","nr":"no root in 50 steps","st":"start",
+ "hd":["k","xₖ","f(xₖ)","|xₖ − x*|"],"step":"▶ Step","reset":"↺ From the start",
+ "tb":["Root x*","Iterations to 10⁻¹²: bisection; false position","Newton; secant; fixed point","Estimated order of the chosen method","Evaluations of f (chosen method)","g′(x*) for the fixed point"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const FN={wal:{f:x=>x**3-2*x-5,d:x=>3*x*x-2,r:[-3,3.5],a:1,b:3,x0:3,x1:2.5,al:.08,t:'x³ − 2x − 5'},
+ cos:{f:x=>Math.cos(x)-x,d:x=>-Math.sin(x)-1,r:[-1.5,2.5],a:0,b:1.5,x0:2,x1:1.5,al:-.5,t:'cos x − x'},
+ kep:{f:x=>x-.8*Math.sin(x)-1,d:x=>1-.8*Math.cos(x),r:[-1,4],a:0,b:3,x0:0,x1:.5,al:.9,t:'E − 0,8·sin E − 1'},
+ well:{f:x=>Math.tan(x)-Math.sqrt(Math.max(0,16/(x*x)-1)),d:x=>1/Math.cos(x)**2+16/(x**3*Math.sqrt(Math.max(1e-12,16/(x*x)-1))),r:[.2,1.55],a:.3,b:1.5,x0:1.5,x1:1.4,al:.08,t:'tan z − √(16/z² − 1)'},
+ atan:{f:Math.atan,d:x=>1/(1+x*x),r:[-3,3],a:-2,b:2.5,x0:1.5,x1:2.5,al:1,t:'arctan x'},
+ cub:{f:x=>Math.cbrt(x),d:x=>1/(3*Math.cbrt(x*x)+1e-300),r:[-2,2],a:-1,b:1.7,x0:.5,x1:1,al:1,t:'∛x'}};
+const P={fn:'wal',m:'nw',st:0};let S={};
+// all roots in the displayed range, by sign changes and bisection
+function roots(){const F=FN[P.fn],[a,b]=F.r,o=[];let xp=a,fp=F.f(a);for(let i=1;i<=2000;i++){const x=a+(b-a)*i/2000,fx=F.f(x);if(fp*fx<=0&&isFinite(fp)&&isFinite(fx)&&Math.abs(fp-fx)<50){let l=xp,r=x;for(let k=0;k<80;k++){const c=(l+r)/2;(F.f(l)*F.f(c)<=0)?r=c:l=c;}const c=(l+r)/2;if(!o.some(q=>Math.abs(q-c)<1e-9))o.push(c);}xp=x;fp=fx;}return o;}
+// run one method; returns the iterates and, for bracketing methods, the intervals
+function run(m,n=50){const F=FN[P.fn],f=F.f,out=[],iv=[];let a=S.a,b=S.b,x0=S.x0,x1=S.x1,ev=0;
+  if(m==='bis'||m==='rf'){let fa=f(a),fb=f(b);ev=2;if(fa*fb>0)return{x:[],iv:[],ev,bad:true};for(let k=0;k<n;k++){const c=m==='bis'?(a+b)/2:b-fb*(b-a)/(fb-fa),fc=f(c);ev++;iv.push([a,b,c]);out.push(c);if(fc===0)break;if(fa*fc<0){b=c;fb=fc;}else{a=c;fa=fc;}}}
+  else if(m==='nw'){let x=x0;out.push(x);for(let k=0;k<n;k++){const d=F.d(x);ev+=2;if(!isFinite(d)||d===0)break;x=x-f(x)/d;if(!isFinite(x)||Math.abs(x)>1e8)break;out.push(x);if(Math.abs(out[out.length-1]-out[out.length-2])<1e-15)break;}}
+  else if(m==='sec'){let p=x0,q=x1,fp=f(p),fq=f(q);ev=2;out.push(p,q);for(let k=0;k<n;k++){if(fq===fp)break;const r=q-fq*(q-p)/(fq-fp);if(!isFinite(r)||Math.abs(r)>1e8)break;p=q;fp=fq;q=r;fq=f(q);ev++;out.push(q);if(Math.abs(q-p)<1e-15)break;}}
+  else{let x=x0;out.push(x);for(let k=0;k<n;k++){const y=x-F.al*S.alk*f(x);ev++;if(!isFinite(y)||Math.abs(y)>1e8)break;out.push(y);if(Math.abs(y-x)<1e-15)break;x=y;}}
+  return{x:out,iv,ev};}
+const near=(R,x)=>R.length?R.reduce((p,q)=>Math.abs(q-x)<Math.abs(p-x)?q:p):NaN;
+function reset(){const F=FN[P.fn];S={a:F.a,b:F.b,x0:F.x0,x1:F.x1,alk:+$('al').value};P.st=0;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={bis:'#ffd166',rf:'#ff9f5a',nw:'#ff6fb5',sec:'#5ff5f0',fp:'#8be36b'};let G0=null;
+function axes(cx,W,H,F){const[a,b]=F.r;let ys=[];for(let i=0;i<=400;i++){const v=F.f(a+(b-a)*i/400);if(isFinite(v))ys.push(v);}ys.sort((p,q)=>p-q);let lo=Math.min(0,ys[Math.floor(ys.length*.02)]),hi=Math.max(0,ys[Math.floor(ys.length*.98)]);const pd=.1*(hi-lo);lo-=pd;hi+=pd;
+  const L=46,R=W-14,Tp=30,B=H-34,X=x=>L+(R-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
+  const st=(b-a)>4?1:.5;for(let k=Math.ceil(a/st)*st;k<=b+1e-9;k+=st)lab(cx,dec(k,st<1?1:0),X(k),B+16,'center');
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();let on=false;for(let i=0;i<=600;i++){const x=a+(b-a)*i/600,y=F.f(x);if(!isFinite(y)||y<lo-5*(hi-lo)||y>hi+5*(hi-lo)){on=false;continue;}on?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));on=true;}cx.stroke();return{X,Y,L,R,Tp,B,a,b,lo,hi};}
+function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn];cx.clearRect(0,0,W,H);const g=axes(cx,W,H,F);G0=g;const{X,Y}=g,m=P.m,r=run(m),n=P.st===0?r.x.length:Math.min(P.st,r.x.length),col=COL[m];
+  cx.save();cx.beginPath();cx.rect(g.L,g.Tp-10,g.R-g.L,g.B-g.Tp+20);cx.clip();
+  if(m==='bis'||m==='rf'){r.iv.slice(0,n).forEach(([a,b,c],k)=>{const y=g.B-6-k*5;if(y<g.Tp)return;cx.strokeStyle=col;cx.globalAlpha=.35+.65*(k===n-1);cx.lineWidth=3;cx.beginPath();cx.moveTo(X(a),y);cx.lineTo(X(b),y);cx.stroke();cx.globalAlpha=1;
+      if(m==='rf'&&k===n-1){cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(a),Y(F.f(a)));cx.lineTo(X(b),Y(F.f(b)));cx.stroke();}
+      if(k===n-1){cx.fillStyle=col;cx.beginPath();cx.arc(X(c),Y(0),5,0,TAU);cx.fill();}});
+    [[S.a,'a'],[S.b,'b']].forEach(([x,t])=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(X(x),Y(F.f(x)),6,0,TAU);cx.fill();lab(cx,t,X(x),Y(F.f(x))-10,'center','#fff',F14);});}
+  else if(m==='nw'||m==='sec'){const xs=r.x.slice(0,n+1+(m==='sec'));for(let k=(m==='sec'?1:0);k<xs.length-1;k++){const p=xs[k],q=xs[k+1];cx.globalAlpha=k>=xs.length-2?1:.45;cx.strokeStyle=col;cx.lineWidth=1.5;
+      if(m==='nw'){cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(p),Y(0));cx.lineTo(X(p),Y(F.f(p)));cx.stroke();cx.setLineDash([]);cx.beginPath();cx.moveTo(X(p),Y(F.f(p)));cx.lineTo(X(q),Y(0));cx.stroke();}
+      else{const o=xs[k-1];cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(p),Y(0));cx.lineTo(X(p),Y(F.f(p)));cx.stroke();cx.setLineDash([]);cx.beginPath();cx.moveTo(X(o),Y(F.f(o)));cx.lineTo(X(q),Y(0));cx.stroke();}
+      cx.globalAlpha=1;cx.fillStyle=col;cx.beginPath();cx.arc(X(q),Y(0),4,0,TAU);cx.fill();}
+    const st=m==='sec'?[S.x0,S.x1]:[S.x0];st.forEach((x,i)=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(X(x),Y(F.f(x)),6,0,TAU);cx.fill();lab(cx,'x'+'₀₁'[i],X(x),Y(F.f(x))-10,'center','#fff',F14);});}
+  else{const xs=r.x.slice(0,n+1);xs.forEach((x,k)=>{cx.fillStyle=col;cx.globalAlpha=k===xs.length-1?1:.5;cx.beginPath();cx.arc(X(x),Y(0),4,0,TAU);cx.fill();cx.globalAlpha=1;});cx.fillStyle='#fff';cx.beginPath();cx.arc(X(S.x0),Y(F.f(S.x0)),6,0,TAU);cx.fill();lab(cx,'x₀',X(S.x0),Y(F.f(S.x0))-10,'center','#fff',F14);}
+  cx.restore();roots().forEach(x=>{cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;cx.beginPath();cx.arc(X(x),Y(0),7,0,TAU);cx.stroke();});
+  lab(cx,'f(x) = '+F.t+'   ·   '+T.M[m],14,20,'left','#c9a7ff',F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const R=roots(),L=48,Rr=W-14,Tp=34,B=H-40,y0=-16,y1=2,N=40;
+  const X=k=>L+(Rr-L)*k/N,Y=e=>B-(B-Tp)*(Math.max(y0,Math.min(y1,Math.log10(Math.max(e,1e-30))))-y0)/(y1-y0);cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;
+  for(let e=y0;e<=y1;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(Rr,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let k=0;k<=N;k+=10)lab(cx,String(k),X(k),B+16,'center');lab(cx,T.it,Rr,B+30,'right');
+  let li=0;for(const m of['bis','rf','sec','nw','fp']){const r=run(m,N);if(!r.x.length)continue;const xs=m==='sec'?r.x.slice(1):r.x,xr=near(R,xs[xs.length-1]);if(!isFinite(xr))continue;cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.4;cx.beginPath();
+    xs.forEach((x,k)=>{const e=Math.abs(x-xr);k?cx.lineTo(X(k),Y(e)):cx.moveTo(X(k),Y(e));});cx.stroke();lab(cx,'— '+T.M[m],Rr,Tp+4+15*li,'right',COL[m]);li++;}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const F=FN[P.fn],[a,b]=F.r,g=x=>x-F.al*S.alk*F.f(x);
+  // cobweb diagram of the fixed-point iteration
+  lab(cx,T.cob,14,20,'left','#c9a7ff',F14);const L=40,R=w-14,Tp=32,B=hh-30,X=x=>L+(R-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-a)/(b-a);cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  cx.strokeStyle='rgba(201,167,255,.4)';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(a),Y(a));cx.lineTo(X(b),Y(b));cx.stroke();cx.strokeStyle='#8be36b';cx.lineWidth=2;cx.beginPath();
+  for(let i=0;i<=300;i++){const x=a+(b-a)*i/300;i?cx.lineTo(X(x),Y(g(x))):cx.moveTo(X(x),Y(g(x)));}cx.stroke();
+  let x=S.x0;cx.strokeStyle='#ffd166';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(X(x),Y(a));for(let k=0;k<30;k++){const y=g(x);if(!isFinite(y))break;cx.lineTo(X(x),Y(y));cx.lineTo(X(y),Y(y));x=y;}cx.stroke();cx.restore();
+  for(let k=Math.ceil(a);k<=b;k++)lab(cx,String(k),X(k),B+14,'center');
+  // Newton basins on the real line
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.bas,ox+14,oy+20,'left','#c9a7ff',F14);const Rt=roots(),PAL=['#ff6fb5','#5ff5f0','#ffd166','#8be36b','#9ec5ff'],L2=ox+20,R2=ox+w-14,n=Math.floor(R2-L2);
+  for(let i=0;i<n;i++){let x=a+(b-a)*(i+.5)/n,k=0;for(;k<50;k++){const d=F.d(x);if(!isFinite(d)||d===0){k=50;break;}const y=x-F.f(x)/d;if(!isFinite(y)||Math.abs(y)>1e6){k=50;break;}if(Math.abs(y-x)<1e-12){x=y;break;}x=y;}
+    const j=k<50?Rt.findIndex(r=>Math.abs(r-x)<1e-6):-1;const hgt=(hh-90)*Math.max(.15,1-k/30);cx.fillStyle=j<0?'#3a2860':PAL[j%5];cx.fillRect(L2+i,oy+hh-40-hgt,1,hgt);}
+  for(let k=Math.ceil(a);k<=b;k++)lab(cx,String(k),L2+(R2-L2)*(k-a)/(b-a),oy+hh-24,'center');Rt.forEach((r,j)=>lab(cx,'▲',L2+(R2-L2)*(r-a)/(b-a),oy+hh-8,'center',PAL[j%5]));lab(cx,'▬ '+T.nr,R2,oy+38,'right','#8a76b8');lab(cx,T.hgt,R2,oy+54,'right','#dccdf7');}
+function panel(){const m=P.m,r=run(m),R=roots();$('pc').innerHTML=T.PC[m].map(t=>`<li>${t}</li>`).join('');const xs=m==='sec'?r.x:r.x,n=P.st===0?xs.length:Math.min(P.st+(m==='nw'||m==='fp'?1:m==='sec'?2:0),xs.length),xr=near(R,xs[xs.length-1]||0);
+  if(r.bad){$('now').innerHTML='f(a)·f(b) > 0';return;}const rows=xs.slice(0,n).slice(-8);const k0=n-rows.length;
+  $('now').innerHTML='<table class="mx" style="display:table;width:100%"><tr>'+T.hd.map(h=>`<td style="color:#c9a7ff">${h}</td>`).join('')+'</tr>'+rows.map((x,i)=>`<tr><td>${k0+i}</td><td>${x.toPrecision(13).replace('.',T.dec)}</td><td>${sci(FN[P.fn].f(x))}</td><td>${sci(Math.abs(x-xr))}</td></tr>`).join('')+'</table>';}
+function table(){const R=roots(),m=P.m,F=FN[P.fn];const cnt=mm=>{const r=run(mm,200),xs=r.x,xr=near(R,xs[xs.length-1]);const k=xs.findIndex(x=>Math.abs(x-xr)<1e-12);return k<0?'—':String(mm==='sec'?k-1:k);};
+  const r=run(m),xs=r.x,xr=near(R,xs[xs.length-1]),e=xs.map(x=>Math.abs(x-xr)).filter(v=>v>1e-14&&v<.5);let ord='—';if(e.length>=3){const k=e.length-1;ord=dec(Math.log(e[k]/e[k-1])/Math.log(e[k-1]/e[k-2]),2);}
+  const gp=1-F.al*S.alk*F.d(near(R,S.x0));
+  const rr=[[T.tb[0],R.length?R.map(v=>Math.abs(v)<1e-12?'0':v.toPrecision(10).replace('.',T.dec)).join('; '):'—'],[T.tb[1],cnt('bis')+'; '+cnt('rf')],[T.tb[2],cnt('nw')+'; '+cnt('sec')+'; '+cnt('fp')],[T.tb[3],ord],[T.tb[4],String(r.ev)],[T.tb[5],dec(gp,3)]];
+  $('tb').innerHTML=rr.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, method ${P.m}, a ${S.a}, b ${S.b}, x0 ${S.x0}, x1 ${S.x1}, alpha ${S.alk}, step ${P.st}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('alv').textContent=dec(S.alk,2);}
+// ---- controls
+$('fn').onchange=()=>{P.fn=$('fn').value;reset();draw();};$('m').onchange=()=>{P.m=$('m').value;P.st=0;draw();};$('al').oninput=()=>{S.alk=+$('al').value;draw();};
+$('stp').onclick=()=>{P.st++;if(P.st>50)P.st=1;draw();};$('rs').onclick=()=>{P.st=1;draw();};
+{const c=$('c0');let dr=null;const xv=e=>{const r=c.getBoundingClientRect();return G0.a+(G0.b-G0.a)*(e.clientX-r.left-G0.L)/(G0.R-G0.L);};
+ c.onpointerdown=e=>{if(!G0)return;const x=xv(e),keys=P.m==='bis'||P.m==='rf'?['a','b']:P.m==='sec'?['x0','x1']:['x0'];dr=keys.reduce((p,k)=>Math.abs(S[k]-x)<Math.abs(S[p]-x)?k:p);c.setPointerCapture(e.pointerId);S[dr]=x;P.st=0;draw();};
+ c.onpointermove=e=>{if(!dr)return;S[dr]=Math.max(G0.a,Math.min(G0.b,xv(e)));draw();};c.onpointerup=c.onpointercancel=()=>{dr=null;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('rs').textContent=T.reset;
+window._t={P,get S(){return S;},run,roots,draw,reset,FN};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

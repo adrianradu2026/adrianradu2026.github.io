@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valori și vectori proprii: metoda puterii</title>
+<meta name="description" content="Aplicație interactivă: metoda puterii, puterea inversă, deplasarea și iterația câtului Rayleigh pentru valori și vectori proprii. Un vector care se rotește spre direcția proprie dominantă la fiecare înmulțire cu matricea, viteza de convergență |λ₂/λ₁|, discurile Gershgorin și modul fundamental al unui lanț de mase.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/power/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/power/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/power/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/power/">
+<link rel="canonical" href="https://adrianradu.com/numerical/power/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valori și vectori proprii: metoda puterii">
+<meta property="og:description" content="Aplicație interactivă: metoda puterii, puterea inversă, deplasarea și iterația câtului Rayleigh pentru valori și vectori proprii. Un vector care se rotește spre direcția proprie dominantă la fiecare înmulțire cu matricea, viteza de convergență |λ₂/λ₁|, discurile Gershgorin și modul fundamental al unui lanț de mase.">
+<meta property="og:url" content="https://adrianradu.com/numerical/power/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/power/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Valori și vectori proprii: metoda puterii</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>O matrice transformă cercul unitate într-o elipsă. Direcțiile care doar se întind, fără să se rotească, sunt <span class="hl hw">vectorii proprii</span>. Dacă înmulțești de multe ori un vector oarecare cu matricea, el se rotește spre direcția cu cea mai mare <span class="hl hc">valoare proprie</span>: aceasta este metoda puterii. Inversând matricea sau deplasând-o, poți ajunge la orice altă valoare proprie, <span class="hl hb">uneori în doar câțiva pași</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Metoda puterii — figura 1 din 3: cercul unitate și imaginea lui prin matrice, vectorii proprii și iterațiile vectorului care se rotește spre direcția proprie"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Metoda puterii — figura 2 din 3: unghiul dintre vectorul iterat și vectorul propriu căutat, pentru cele patru metode"></canvas></div>
+<div class="pc"><h3>Algoritmul</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Metoda puterii — figura 3 din 3: modul fundamental al unui lanț de 6 mase obținut prin puterea inversă și discurile Gershgorin ale matricei 2×2"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Vectorul de start se alege trăgând cu mouse-ul sau cu degetul pe figura de sus; butonul Pas arată iterațiile una câte una.</p>
+<h3>Scenariul 1. Vectorul care se rotește</h3><ol><li>Setările inițiale: A = [[2, 1], [1, 3]], metoda puterii. Apasă <b>Pas</b> de mai multe ori și urmărește săgețile roz.</li><li>Trage vectorul de start în alte poziții.</li></ol>
+<p><b>Ce observi:</b> cercul unitate devine o elipsă; axele ei sunt vectorii proprii, cu λ₁ = 3,618 și λ₂ = 1,382. La fiecare înmulțire cu A, componenta pe direcția lui λ₁ crește de 3,618 ori, iar cealaltă doar de 1,382 ori, deci vectorul se rotește spre direcția dominantă. Unghiul scade la fiecare pas de aproximativ 1/0,382 ≈ 2,6 ori, iar eroarea 10⁻¹⁰ este atinsă după 25 de pași. Valoarea estimată (câtul Rayleigh) converge chiar mai repede decât vectorul.</p>
+<h3>Scenariul 2. Valori proprii apropiate</h3><ol><li>Pune a₁₁ = 2, a₁₂ = 0,5, a₂₂ = −1,8.</li></ol>
+<p><b>Ce observi:</b> valorile proprii sunt 2,065 și −1,865, apropiate ca mărime. Raportul |λ₂/λ₁| = 0,90 face convergența foarte lentă: sunt necesari 216 pași. Vectorul pare să oscileze între două direcții, pentru că λ₂ este negativă: componenta ei își schimbă semnul la fiecare pas, dar scade doar puțin.</p>
+<h3>Scenariul 3. Puterea inversă și deplasarea</h3><ol><li>Revino la setările inițiale. Alege „puterea inversă”, apoi „inversă cu deplasare σ” și mișcă σ între 1 și 2,5.</li></ol>
+<p><b>Ce observi:</b> puterea inversă găsește cea mai mică valoare proprie, 1,382, pentru că A⁻¹ are valorile proprii inversate. Cu deplasarea σ, metoda găsește valoarea proprie cea mai apropiată de σ, iar viteza depinde de cât de aproape este σ: 12 pași pentru σ = 1, 7 pentru σ = 1,3, doar 4 pentru σ = 1,38. Pentru σ = 2,5, aflat exact la mijloc între cele două valori proprii, metoda nu mai converge deloc.</p>
+<h3>Scenariul 4. Câtul Rayleigh</h3><ol><li>Alege „câtul Rayleigh” și apasă <b>Pas</b> de câteva ori.</li></ol>
+<p><b>Ce observi:</b> deplasarea este actualizată la fiecare pas cu cea mai bună estimare a valorii proprii. Unghiurile sunt 0,36; 0,051; 1,4·10⁻⁴; 2,5·10⁻¹²: numărul de cifre corecte se triplează la fiecare pas (convergență cubică, pentru matrice simetrice). După 3 pași, vectorul propriu este exact până la rotunjire.</p>
+<h3>Scenariul 5. Valori proprii complexe</h3><ol><li>Debifează „simetrică” și pune a₁₂ = −1, a₂₁ = 1, a₁₁ = a₂₂ = 0.</li></ol>
+<p><b>Ce observi:</b> matricea este o rotație cu 90°, iar valorile ei proprii sunt ±i: nu există nicio direcție reală care să nu se rotească. Vectorul iterat se rotește la nesfârșit, iar metoda puterii nu converge. Discurile Gershgorin arată totuși unde se pot afla valorile proprii: în reuniunea discurilor cu centrele aᵢᵢ și razele egale cu suma modulelor celorlalte elemente din rând.</p>
+<h3>Scenariul 6. Lanțul de mase</h3><ol><li>Privește figura din stânga jos și apasă <b>Pas</b> de la început.</li></ol>
+<p><b>Ce observi:</b> 6 mase egale, legate prin resorturi între doi pereți, au 6 moduri de vibrație. Puterea inversă aplicată matricei de rigiditate pornește de la o formă oarecare și o transformă, în câțiva pași, în modul fundamental, o semiundă de sinus. Pătratul pulsației calculate, 0,198062, coincide cu valoarea exactă 2 − 2 cos(π/7). Așa se calculează primele moduri ale structurilor mari.</p>
+
+</div>
+</div>
+<aside>
+<h2>Matricea A</h2>
+<div class="row"><div><label for="a11">a<sub>11</sub>: <b id="a11v"></b></label><input id="a11" type="range" min="-4" max="4" step="0.1" value="2"></div><div><label for="a12">a<sub>12</sub>: <b id="a12v"></b></label><input id="a12" type="range" min="-4" max="4" step="0.1" value="1"></div></div>
+<div class="row"><div><label for="a21">a<sub>21</sub>: <b id="a21v"></b></label><input id="a21" type="range" min="-4" max="4" step="0.1" value="1"></div><div><label for="a22">a<sub>22</sub>: <b id="a22v"></b></label><input id="a22" type="range" min="-4" max="4" step="0.1" value="3"></div></div>
+<label class="ck"><input type="checkbox" id="sy" checked>simetrică (a₂₁ = a₁₂)</label>
+<h2>Metoda</h2>
+<div><label for="m">Iterația</label><select id="m"><option value="pw" selected>metoda puterii</option><option value="inv">puterea inversă</option><option value="sh">inversă cu deplasare σ</option><option value="rq">câtul Rayleigh</option></select></div>
+<div><label for="sg">σ: <b id="sgv"></b></label><input id="sg" type="range" min="-4" max="6" step="0.05" value="1.5"></div>
+<div class="row"><button id="stp"></button><button id="rs"></button></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Metoda puterii</summary><p>Un vector de start se poate scrie ca v = Σ cᵢ uᵢ în baza vectorilor proprii. După k înmulțiri, Aᵏv = Σ cᵢ λᵢᵏ uᵢ = λ₁ᵏ (c₁u₁ + c₂(λ₂/λ₁)ᵏu₂ + …): dacă |λ₁| &gt; |λ₂|, toți termenii în afară de primul scad ca |λ₂/λ₁|ᵏ. Vectorul este normat la fiecare pas ca să nu crească nelimitat. Metoda eșuează doar dacă c₁ = 0, ceea ce rotunjirea strică aproape întotdeauna.</p></details>
+<details><summary>Câtul Rayleigh</summary><p>Estimarea λ ≈ vᵀAv/vᵀv este exactă pentru un vector propriu. Pentru matrice simetrice, eroarea ei este de ordinul pătratului erorii vectorului, de aceea valoarea proprie converge de două ori mai repede (în cifre) decât vectorul.</p></details>
+<details><summary>Inversa și deplasarea</summary><p>Matricea (A − σI)⁻¹ are valorile proprii 1/(λᵢ − σ), iar cea mai mare dintre ele corespunde lui λᵢ cel mai apropiat de σ. În practică nu se calculează inversa: la fiecare pas se rezolvă un sistem liniar, cu matricea descompusă o singură dată. Raportul de convergență este |λ − σ|/|λ′ − σ|, unde λ′ este următoarea valoare proprie ca apropiere de σ.</p></details>
+<details><summary>Discurile Gershgorin</summary><p>Fiecare valoare proprie a unei matrice se află în cel puțin un disc cu centrul aᵢᵢ și raza Σⱼ≠ᵢ |aᵢⱼ| (Gershgorin, 1931). Pentru o matrice diagonal dominantă, discurile nu conțin originea, deci matricea este inversabilă.</p></details>
+<p>Simplificări: o matrice 2×2 pentru vizualizare și un lanț de 6 mase egale; valorile proprii exacte sunt calculate cu formula ecuației de gradul al doilea; iterațiile se opresc după 60 de pași.</p>
+<p>Surse: R. von Mises și H. Pollaczek-Geiringer, Z. Angew. Math. Mech. 9, 58 (1929); S. A. Gershgorin, Izv. Akad. Nauk SSSR 6, 749 (1931); B. N. Parlett, <i>The Symmetric Eigenvalue Problem</i>, cap. 4; L. N. Trefethen și D. Bau, <i>Numerical Linear Algebra</i>, cap. 27. Aplicații înrudite în această serie: <a href="../linsys/ro.html" style="color:var(--sky)">sisteme liniare</a>, <a href="../membrane/ro.html" style="color:var(--sky)">modurile membranelor</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: valoarea proprie care a construit un motor de căutare</h2>
+<p>Lectură facultativă: de la paginile de internet la mecanica cuantică.</p>
+<details><summary>PageRank</summary>
+<p>Algoritmul PageRank, publicat de Brin și Page în 1998, dă fiecărei pagini de internet o importanță egală cu componenta ei în vectorul propriu dominant al unei matrice uriașe de legături. Matricea are miliarde de rânduri, dar metoda puterii are nevoie doar de înmulțiri matrice–vector, iar câteva zeci de iterații sunt suficiente.</p>
+</details>
+<details><summary>Starea fundamentală</summary>
+<p>În mecanica cuantică, starea fundamentală a unui sistem este vectorul propriu al hamiltonianului cu cea mai mică energie. Metoda „evoluției în timp imaginar” aplică repetat operatorul e^(−Hτ), care amplifică stările de energie mică: este o metodă a puterii mascată, folosită în calculele de chimie cuantică și în metodele Monte Carlo cuantice.</p>
+</details>
+<details><summary>Algoritmul QR</summary>
+<p>Pentru a afla toate valorile proprii ale unei matrice dense, programele moderne folosesc algoritmul QR, descoperit independent de Francis și de Kublanovskaya în 1961. Acesta poate fi văzut ca o metodă a puterii aplicată simultan unui set întreg de vectori, cu deplasări alese inteligent; a fost inclus pe lista celor zece algoritmi cei mai importanți ai secolului XX.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: metoda puterii",
+ "M":{"pw":"metoda puterii","inv":"puterea inversă","sh":"inversă cu deplasare σ","rq":"câtul Rayleigh"},
+ "PC":{"pw":["v ← vector de start, normat","repetă:","  w = A v","  λ ≈ vᵀ w   (câtul Rayleigh)","  v ← w / ‖w‖"],"inv":["v ← vector de start, normat","repetă:","  rezolvă A w = v","  λ ≈ 1 / (vᵀ w)","  v ← w / ‖w‖"],
+  "sh":["v ← vector de start, normat","repetă:","  rezolvă (A − σI) w = v","  λ ≈ σ + 1 / (vᵀ w)","  v ← w / ‖w‖"],"rq":["v ← vector de start, normat; σ = vᵀ A v","repetă:","  rezolvă (A − σI) w = v","  v ← w / ‖w‖","  σ ← vᵀ A v"]},
+ "img":"cercul unitate și imaginea lui prin A","ev":"vectori proprii","it":"iterația","er":"Unghiul dintre vₖ și vectorul propriu căutat","hd":["k","vₖ","λₖ"],
+ "ch":"6 mase legate: modul fundamental","gd":"Discurile Gershgorin","step":"▶ Pas","reset":"↺ De la început","cplx":"valori proprii complexe: vectorul se rotește fără să se oprească",
+ "tb":["Valorile proprii λ₁; λ₂","Raportul |λ₂/λ₁|","Iterații până la 10⁻¹⁰ (putere; inversă; deplasare; Rayleigh)","Valoarea estimată după iterațiile arătate","Matricea este simetrică?","Lanțul: ω² fundamental (calculat; exact)"],"of":"din","y":"da","n":"nu"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const P={a:[[2,1],[1,3]],m:'pw',sg:1.5,v0:[1,-.2],st:0};
+// exact eigenpairs of the 2×2 matrix
+function eig2(){const[[a,b],[c,d]]=P.a,tr=a+d,dt=a*d-b*c,D=tr*tr/4-dt;if(D<0)return null;const l1=tr/2+Math.sqrt(D),l2=tr/2-Math.sqrt(D);
+  const vec=l=>{let v=Math.abs(b)>1e-12?[b,l-a]:Math.abs(c)>1e-12?[l-d,c]:(Math.abs(a-l)<1e-12?[1,0]:[0,1]);const n=Math.hypot(...v);return[v[0]/n,v[1]/n];};
+  const L=[[l1,vec(l1)],[l2,vec(l2)]].sort((p,q)=>Math.abs(q[0])-Math.abs(p[0]));return L;}
+const mv=(A,v)=>[A[0][0]*v[0]+A[0][1]*v[1],A[1][0]*v[0]+A[1][1]*v[1]];
+const sol=(A,v,s)=>{const a=A[0][0]-s,b=A[0][1],c=A[1][0],d=A[1][1]-s,dt=a*d-b*c;return[(d*v[0]-b*v[1])/dt,(-c*v[0]+a*v[1])/dt];};
+function run(m,n=60){let v=P.v0.slice();const nv=Math.hypot(...v);v=[v[0]/nv,v[1]/nv];const out=[[v,NaN]];let s=m==='rq'?v[0]*mv(P.a,v)[0]+v[1]*mv(P.a,v)[1]:P.sg;
+  for(let k=0;k<n;k++){let w,l;if(m==='pw'){w=mv(P.a,v);l=v[0]*w[0]+v[1]*w[1];}else if(m==='inv'){w=sol(P.a,v,0);l=1/(v[0]*w[0]+v[1]*w[1]);}else{w=sol(P.a,v,s);l=s+1/(v[0]*w[0]+v[1]*w[1]);}
+    const nw=Math.hypot(...w);if(!isFinite(nw)||nw===0)break;v=[w[0]/nw,w[1]/nw];if(m==='rq'){const Av=mv(P.a,v);s=v[0]*Av[0]+v[1]*Av[1];l=s;}out.push([v,l]);}return out;}
+// which eigenvector each method converges to
+function target(m){const E=eig2();if(!E)return null;if(m==='pw')return E[0];if(m==='inv')return E[1];if(m==='sh')return Math.abs(E[0][0]-P.sg)<Math.abs(E[1][0]-P.sg)?E[0]:E[1];
+  const r=run('rq',60),v=r[r.length-1][0];return Math.abs(v[0]*E[0][1][0]+v[1]*E[0][1][1])>Math.abs(v[0]*E[1][1][0]+v[1]*E[1][1][1])?E[0]:E[1];}
+const ang=(v,u)=>Math.atan2(Math.abs(v[0]*u[1]-v[1]*u[0]),Math.abs(v[0]*u[0]+v[1]*u[1]));
+// chain of 6 equal masses and springs, fixed ends: K = tridiag(−1, 2, −1)
+function chain(K=40){const n=6;let v=[1,.3,-.5,.8,.2,-.4];const o=[v.slice()];for(let k=0;k<K;k++){// solve K w = v (Thomas algorithm)
+  const a=Array(n).fill(-1),b=Array(n).fill(2),c=Array(n).fill(-1),d=v.slice();for(let i=1;i<n;i++){const m=a[i]/b[i-1];b[i]-=m*c[i-1];d[i]-=m*d[i-1];}const w=Array(n);w[n-1]=d[n-1]/b[n-1];for(let i=n-2;i>=0;i--)w[i]=(d[i]-c[i]*w[i+1])/b[i];
+  const nw=Math.hypot(...w);v=w.map(x=>x/nw);o.push(v.slice());}return o;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={pw:'#ff6fb5',inv:'#5ff5f0',sh:'#ffd166',rq:'#8be36b'};let G0=null;
+function arrow(cx,x0,y0,x1,y1,col,w=2){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();const a=Math.atan2(y1-y0,x1-x0);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));cx.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));cx.closePath();cx.fill();}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const E=eig2(),sm=Math.max(1,...P.a.flat().map(Math.abs))*1.6,S=Math.min(W,H)/(2*sm+.4),ox=W/2,oy=H/2,X=x=>ox+S*x,Y=y=>oy-S*y;G0={X,Y,S,ox,oy};
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let k=-Math.ceil(sm*W/H);k<=sm*W/H;k++){cx.beginPath();cx.moveTo(X(k),0);cx.lineTo(X(k),H);cx.stroke();}for(let k=-Math.ceil(sm);k<=sm;k++){cx.beginPath();cx.moveTo(0,Y(k));cx.lineTo(W,Y(k));cx.stroke();}
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(0,oy);cx.lineTo(W,oy);cx.moveTo(ox,0);cx.lineTo(ox,H);cx.stroke();
+  // unit circle and its image (an ellipse for symmetric A)
+  cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(ox,oy,S,0,TAU);cx.stroke();cx.strokeStyle='rgba(201,167,255,.9)';cx.beginPath();for(let i=0;i<=200;i++){const t=TAU*i/200,p=mv(P.a,[Math.cos(t),Math.sin(t)]);i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1]));}cx.stroke();
+  if(E)E.forEach(([l,v],i)=>{cx.strokeStyle=i?'rgba(95,245,240,.6)':'rgba(255,111,181,.6)';cx.setLineDash([6,4]);cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(-sm*2*v[0]),Y(-sm*2*v[1]));cx.lineTo(X(sm*2*v[0]),Y(sm*2*v[1]));cx.stroke();cx.setLineDash([]);
+    arrow(cx,ox,oy,X(l*v[0]),Y(l*v[1]),i?'#5ff5f0':'#ff6fb5',1.5);lab(cx,`λ${i?'₂':'₁'} = ${dec(l,3)}`,X(l*v[0])+8,Y(l*v[1])-6,'left',i?'#5ff5f0':'#ff6fb5');});
+  else lab(cx,T.cplx,W/2,H-14,'center','#ffd166');
+  const r=run(P.m,60),n=P.st===0?Math.min(r.length-1,12):Math.min(P.st,r.length-1);for(let k=0;k<=n;k++){const v=r[k][0];arrow(cx,ox,oy,X(v[0]),Y(v[1]),COL[P.m],k===n?3:1);cx.globalAlpha=1;}
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(P.v0[0]/Math.hypot(...P.v0)),Y(P.v0[1]/Math.hypot(...P.v0)),6,0,TAU);cx.fill();
+  lab(cx,T.img,14,20,'left','#c9a7ff',F14);lab(cx,T.M[P.m]+(P.m==='sh'?` (σ = ${dec(P.sg,2)})`:''),W-14,20,'right',COL[P.m],F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const L=48,R=W-14,Tp=36,B=H-40,N=30,X=k=>L+(R-L)*k/N,Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(1,Math.log10(Math.max(e,1e-30))))+16)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let k=0;k<=N;k+=10)lab(cx,String(k),X(k),B+16,'center');lab(cx,T.it,R,B+30,'right');
+  let li=0;for(const m of['pw','inv','sh','rq']){const tg=target(m);if(!tg)continue;const r=run(m,N);cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.4;cx.beginPath();r.forEach(([v],k)=>{const e=ang(v,tg[1]);k?cx.lineTo(X(k),Y(e)):cx.moveTo(X(k),Y(e));});cx.stroke();lab(cx,'— '+T.M[m],R,Tp+4+15*li,'right',COL[m]);li++;}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.ch,14,20,'left','#c9a7ff',F14);const C=chain(),k=Math.min(P.st===0?40:P.st,40),v=C[k],ex=[...Array(6)].map((_,i)=>Math.sin(Math.PI*(i+1)/7)),en=Math.hypot(...ex);
+  const L=30,R=w-20,mid=hh/2+10,amp=(hh-90)/2/.6,dx=(R-L)/7;cx.strokeStyle='rgba(201,167,255,.4)';cx.beginPath();cx.moveTo(L,mid);cx.lineTo(R,mid);cx.stroke();
+  const sg=Math.sign(v.reduce((s,x,i)=>s+x*ex[i],0))||1;cx.strokeStyle='rgba(255,255,255,.6)';cx.setLineDash([4,3]);cx.beginPath();for(let i=0;i<=60;i++){const x=i/60;cx.lineTo(L+(R-L)*x,mid-amp*Math.sin(Math.PI*x)/en);}cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(L,mid);v.forEach((y,i)=>cx.lineTo(L+dx*(i+1),mid-amp*sg*y));cx.lineTo(R,mid);cx.stroke();
+  v.forEach((y,i)=>{cx.fillStyle='#ff6fb5';cx.beginPath();cx.arc(L+dx*(i+1),mid-amp*sg*y,8,0,TAU);cx.fill();});cx.fillStyle='#fff';cx.fillRect(L-4,mid-14,4,28);cx.fillRect(R,mid-14,4,28);lab(cx,`k = ${k}`,L,hh-14,'left','#fff');
+  // Gershgorin discs of the 2×2 matrix
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.gd,ox+14,oy+20,'left','#c9a7ff',F14);const A=P.a,cs=[[A[0][0],Math.abs(A[0][1])],[A[1][1],Math.abs(A[1][0])]],lo=Math.min(...cs.map(c=>c[0]-c[1]))-.5,hi=Math.max(...cs.map(c=>c[0]+c[1]))+.5;
+  const sc=Math.min((w-40)/(hi-lo),(hh-70)/(hi-lo)),cxm=ox+w/2,cym=oy+hh/2+12,Xc=x=>cxm+sc*(x-(lo+hi)/2),Yc=y=>cym-sc*y;cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(ox+10,cym);cx.lineTo(ox+w-10,cym);cx.stroke();
+  cs.forEach(([c,r],i)=>{cx.fillStyle=i?'rgba(95,245,240,.15)':'rgba(255,111,181,.15)';cx.strokeStyle=i?'#5ff5f0':'#ff6fb5';cx.lineWidth=1.5;cx.beginPath();cx.arc(Xc(c),cym,sc*r,0,TAU);cx.fill();cx.stroke();});
+  const tr=A[0][0]+A[1][1],dt=A[0][0]*A[1][1]-A[0][1]*A[1][0],D=tr*tr/4-dt,ls=D>=0?[[tr/2+Math.sqrt(D),0],[tr/2-Math.sqrt(D),0]]:[[tr/2,Math.sqrt(-D)],[tr/2,-Math.sqrt(-D)]];
+  ls.forEach(([x,y])=>{cx.fillStyle='#ffd166';cx.beginPath();cx.arc(Xc(x),Yc(y)+cym-cym,5,0,TAU);cx.fill();});for(let k=Math.ceil(lo);k<=hi;k++)lab(cx,String(k),Xc(k),cym+16,'center');lab(cx,'Re λ',ox+w-14,cym-6,'right');}
+function panel(){const r=run(P.m,60),n=P.st===0?Math.min(8,r.length-1):Math.min(P.st,r.length-1);$('pc').innerHTML=T.PC[P.m].map(t=>`<li>${t}</li>`).join('');
+  const rows=r.slice(0,n+1).slice(-8),k0=n+1-rows.length;$('now').innerHTML='<table class="mx" style="display:table;width:100%"><tr>'+T.hd.map(h=>`<td style="color:#c9a7ff">${h}</td>`).join('')+'</tr>'+rows.map(([v,l],i)=>`<tr><td>${k0+i}</td><td>(${dec(v[0],5)}; ${dec(v[1],5)})</td><td>${isFinite(l)?l.toPrecision(12).replace('.',T.dec):'—'}</td></tr>`).join('')+'</table>';}
+function table(){const E=eig2(),cnt=m=>{const tg=target(m);if(!tg)return '—';const r=run(m,500);const k=r.findIndex(([v])=>ang(v,tg[1])<1e-10);return k<0?'—':String(k);};const r=run(P.m,60),n=P.st===0?r.length-1:Math.min(P.st,r.length-1);
+  const C=chain(60),v=C[60],Kv=v.map((x,i)=>2*x-(i?v[i-1]:0)-(i<5?v[i+1]:0)),w2=v.reduce((s,x,i)=>s+x*Kv[i],0);
+  const rr=[[T.tb[0],E?`${dec(E[0][0],4)}; ${dec(E[1][0],4)}`:'—'],[T.tb[1],E?dec(Math.abs(E[1][0]/E[0][0]),4):'—'],[T.tb[2],`${cnt('pw')}; ${cnt('inv')}; ${cnt('sh')}; ${cnt('rq')}`],[T.tb[3],r[n]&&isFinite(r[n][1])?r[n][1].toPrecision(10).replace('.',T.dec):'—'],[T.tb[4],P.a[0][1]===P.a[1][0]?T.y:T.n],[T.tb[5],`${dec(w2,6)}; ${dec(2-2*Math.cos(Math.PI/7),6)}`]];
+  $('tb').innerHTML=rr.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`A ${JSON.stringify(P.a)}, method ${P.m}, sigma ${P.sg}, start ${P.v0.map(v=>v.toFixed(2))}, step ${P.st}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();['a11','a12','a21','a22'].forEach((k,i)=>$(k+'v').textContent=dec(P.a[i>>1][i&1],1));$('sgv').textContent=dec(P.sg,2);}
+['a11','a12','a21','a22'].forEach((k,i)=>{$(k).oninput=()=>{P.a[i>>1][i&1]=+$(k).value;if($('sy').checked){if(i===1){P.a[1][0]=P.a[0][1];$('a21').value=P.a[0][1];}if(i===2){P.a[0][1]=P.a[1][0];$('a12').value=P.a[1][0];}}draw();};});
+$('sy').onchange=()=>{if($('sy').checked){P.a[1][0]=P.a[0][1];$('a21').value=P.a[0][1];}draw();};
+$('m').onchange=()=>{P.m=$('m').value;P.st=0;draw();};$('sg').oninput=()=>{P.sg=+$('sg').value;draw();};
+$('stp').onclick=()=>{P.st=P.st>=40?1:P.st+1;draw();};$('rs').onclick=()=>{P.st=0;draw();};
+{const c=$('c0');let dr=false;const mvp=e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left-G0.ox)/G0.S,y=(G0.oy-(e.clientY-r.top))/G0.S;if(Math.hypot(x,y)>1e-3){P.v0=[x,y];P.st=0;draw();}};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);mvp(e);};c.onpointermove=e=>{if(dr)mvp(e);};c.onpointerup=c.onpointercancel=()=>{dr=false;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('rs').textContent=T.reset;
+window._t={P,run,eig2,target,ang,chain,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

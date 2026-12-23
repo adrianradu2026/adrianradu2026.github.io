@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La integración numérica: rectángulos, trapecios, Simpson</title>
+<meta name="description" content="Aplicación interactiva: el área bajo una curva calculada con rectángulos, trapecios y la regla de Simpson. El error frente al número de intervalos, el orden de convergencia, el error local en cada intervalo y la tabla de Romberg.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/quadrature/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/quadrature/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/quadrature/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/quadrature/">
+<link rel="canonical" href="https://adrianradu.com/numerical/quadrature/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La integración numérica: rectángulos, trapecios, Simpson">
+<meta property="og:description" content="Aplicación interactiva: el área bajo una curva calculada con rectángulos, trapecios y la regla de Simpson. El error frente al número de intervalos, el orden de convergencia, el error local en cada intervalo y la tabla de Romberg.">
+<meta property="og:url" content="https://adrianradu.com/numerical/quadrature/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/quadrature/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La integración numérica: rectángulos, trapecios, Simpson</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una integral es un área. El ordenador no puede obtenerla exactamente, así que la <span class="hl hw">corta en franjas</span> y suma sus áreas. Pero importa <span class="hl hc">la forma de las franjas</span>: con los mismos valores de la función, la regla de Simpson puede ser millones de veces más precisa que los rectángulos. Y a partir de unos pocos resultados toscos se puede <span class="hl hb">extrapolar uno muy preciso</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Integración numérica — figura 1 de 3: la función y las franjas de la regla elegida"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Integración numérica — figura 2 de 3: el error relativo frente al número de intervalos, para las cuatro reglas, en escala logarítmica"></canvas></div>
+<div class="pc"><h3>La regla elegida</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Integración numérica — figura 3 de 3: el error en cada intervalo y la tabla de Romberg coloreada según el número de cifras correctas"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Para la regla de Simpson, un número impar de intervalos se aumenta automáticamente en 1.</p>
+<h3>Escenario 1. Los trapecios</h3><ol><li>Ajustes iniciales: sen x en [0, π], la regla de los trapecios, N = 6. Después aumenta N a 12.</li></ol>
+<p><b>Qué observas:</b> los trapecios quedan por debajo de la curva, porque el seno es cóncavo, y todos los errores locales (abajo a la izquierda) son subestimaciones. Con 6 intervalos el resultado es 1,95410 en lugar de 2, un error relativo del 2,3 %. Con 12 intervalos el error baja 4 veces: el orden observado es 2,00 y el error es proporcional a h². Para sen x en [0, π], los rectángulos por la izquierda dan exactamente el mismo resultado, ya que f(0) = f(π) = 0.</p>
+<h3>Escenario 2. El punto medio y los trapecios</h3><ol><li>Con N = 6, elige por turno «rectángulos (punto medio)» y «trapecios». Sigue la tabla y los errores locales.</li></ol>
+<p><b>Qué observas:</b> la regla del punto medio tiene un error relativo del 1,15 %, la mitad que los trapecios, y de signo contrario: sobrestima donde los trapecios subestiman. Por eso la combinación (2M + T)/3 anula el error de orden h² y da exactamente la regla de Simpson.</p>
+<h3>Escenario 3. Simpson</h3><ol><li>Elige la regla de Simpson, con N = 6, y después duplica N.</li></ol>
+<p><b>Qué observas:</b> las franjas ya no son rectas, sino arcos de parábola por tres puntos cada uno. El error relativo es 4,3·10⁻⁴ con 6 intervalos y 3,2·10⁻⁸ con 64; cada vez que N se duplica baja 16 veces, así que el orden es 4. Para eˣ en [0, 1] con 64 intervalos, Simpson llega a 3,3·10⁻¹⁰, mientras que los rectángulos por la izquierda solo llegan a 7,8·10⁻³, con prácticamente las mismas evaluaciones de la función.</p>
+<h3>Escenario 4. La extrapolación de Romberg</h3><ol><li>Mira la tabla de abajo a la derecha, para sen x y después para eˣ.</li></ol>
+<p><b>Qué observas:</b> la primera columna contiene la regla de los trapecios con 1, 2, 4, …, 32 intervalos; con 32 intervalos solo tiene 3,1 cifras correctas. Cada columna siguiente elimina otro término del error, h², h⁴, h⁶, …, combinando dos valores vecinos. Con las mismas 33 evaluaciones de la función, la esquina inferior derecha tiene 12 cifras correctas para sen x y la precisión de la máquina (error 7·10⁻¹⁶) para eˣ.</p>
+<h3>Escenario 5. Una función con derivada infinita</h3><ol><li>Elige √x en [0, 1] y compara las reglas.</li></ol>
+<p><b>Qué observas:</b> ahora todas las reglas convergen igual de despacio: al duplicar N, el error baja unas 2,8 veces, es decir, el orden es 1,5, incluido Simpson. Las fórmulas del error suponen derivadas acotadas, pero la derivada de √x es infinita en 0. Romberg tampoco ayuda (error 3,8·10⁻⁴). El remedio es un cambio de variable: con x = t², el integrando pasa a ser 2t², que Simpson integra exactamente.</p>
+<h3>Escenario 6. Una función periódica</h3><ol><li>Elige e^(sen 2πx) en un periodo completo y aumenta N de 4 a 16, con los trapecios y después con Simpson.</li></ol>
+<p><b>Qué observas:</b> los trapecios se vuelven espectacularmente precisos: el error es 4,3·10⁻³ con 4 intervalos, 1,6·10⁻⁷ con 8 y llega a la precisión de la máquina con 16. La convergencia es exponencial, no como una potencia de h. Simpson, que suele considerarse mejor, tiene con 16 intervalos un error de 5,2·10⁻⁸, y Romberg estropea el resultado. Para funciones suaves y periódicas integradas en un periodo, la regla de los trapecios es la mejor elección.</p>
+<h3>Escenario 7. Un salto</h3><ol><li>Elige el escalón y aumenta N despacio.</li></ol>
+<p><b>Qué observas:</b> el error ya no baja de forma regular, sino que salta según la posición del escalón respecto a los nodos. Todo el error procede del intervalo que contiene el salto y, en promedio, solo baja como h. Para una función con saltos, el intervalo de integración se divide en el punto del salto.</p>
+
+</div>
+</div>
+<aside>
+<h2>La función</h2>
+<div><label for="fn">Integrando e intervalo</label><select id="fn"><option value="sin" selected>sen x, [0, π]</option><option value="exp">eˣ, [0, 1]</option><option value="sqrt">√x, [0, 1]</option><option value="run">1/(1 + 25x²), [−1, 1]</option><option value="per">e^(sen 2πx), [0, 1]</option><option value="step">escalón en x = 0,37, [0, 1]</option></select></div>
+<h2>La regla</h2>
+<div><label for="r">Forma de las franjas</label><select id="r"><option value="left">rectángulos (izquierda)</option><option value="mid">rectángulos (punto medio)</option><option value="trap" selected>trapecios</option><option value="simp">Simpson</option></select></div>
+<div><label for="N">Número de intervalos N: <b id="Nv"></b></label><input id="N" type="range" min="1" max="64" step="1" value="6"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>Las reglas y sus errores</summary><p>En un intervalo de longitud h, el rectángulo por la izquierda tiene un error proporcional a h²f′, así que en todo el intervalo [a, b] el error es de orden h. La regla del punto medio y la de los trapecios tienen los errores (b − a)h²f″/24 y −(b − a)h²f″/12, evaluados en un punto intermedio: el mismo orden, signos opuestos, razón 1 : 2. La regla de Simpson integra exactamente los polinomios de grado 3, no solo los de grado 2, por razones de simetría; su error es −(b − a)h⁴f⁽⁴⁾/180.</p></details>
+<details><summary>El orden observado</summary><p>Si el error es E ≈ C·hᵖ, al duplicar N la razón de los errores es 2ᵖ, así que p = log₂(E(N)/E(2N)). La tabla muestra esta magnitud para la regla elegida. Cuando el resultado llega a la precisión de la máquina, la razón deja de tener sentido.</p></details>
+<details><summary>La fórmula de Euler–Maclaurin y la extrapolación de Richardson</summary><p>Para una función suave, el error de la regla de los trapecios se desarrolla solo en potencias pares de h: T(h) = I + c₁h² + c₂h⁴ + …, y los coeficientes dependen de las diferencias de las derivadas impares en los extremos. La combinación (4T(h/2) − T(h))/3 elimina el término en h²; repetida, da la tabla de Romberg. Para una función periódica integrada en un periodo, todos los coeficientes son nulos, de ahí la convergencia exponencial de los trapecios.</p></details>
+<details><summary>El error local</summary><p>La figura de abajo a la izquierda muestra, para cada intervalo (para Simpson, para cada par de intervalos), la diferencia entre el área aproximada y el área exacta, calculada aparte con muchísimos puntos. Donde la curvatura es grande, el error es grande; un método adaptativo subdividiría solo allí.</p></details>
+<p>Simplificaciones: los intervalos son iguales; las integrales exactas se conocen analíticamente, y la integral de la función periódica es I₀(1), la función de Bessel modificada; la tabla de Romberg parte de un solo intervalo.</p>
+<p>Fuentes: T. Simpson, <i>Mathematical Dissertations on a Variety of Physical and Analytical Subjects</i> (1743); L. F. Richardson, Phil. Trans. R. Soc. A 210, 307 (1911); W. Romberg, Det Kongelige Norske Videnskabers Selskabs Forhandlinger 28, 30 (1955); P. J. Davis, P. Rabinowitz, <i>Methods of Numerical Integration</i> (1984); L. N. Trefethen, J. A. C. Weideman, SIAM Review 56, 385 (2014); E. Süli, D. Mayers, <i>An Introduction to Numerical Analysis</i>, cap. 7. Aplicaciones relacionadas en esta serie: <a href="../lagrange/es.html" style="color:var(--sky)">la interpolación de Lagrange</a>, <a href="../deriv/es.html" style="color:var(--sky)">la derivada numérica</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: de los toneles a los planímetros</h2>
+<p>Lectura opcional: cómo se calculaban áreas y volúmenes antes y después de los ordenadores.</p>
+<details><summary>Los toneles de Kepler</summary>
+<p>En 1613, en su boda, Johannes Kepler observó que los mercaderes de vino medían el volumen de un tonel con una sola vara introducida en diagonal. Desconfiado, escribió un libro sobre los volúmenes de los toneles (1615), que contiene una fórmula de tres puntos equivalente a la regla de Simpson; en alemán, la regla se llama también «Keplersche Fassregel», la regla del tonel de Kepler.</p>
+</details>
+<details><summary>El planímetro</summary>
+<p>Antes de los ordenadores, los ingenieros medían el área de una figura dibujada con el planímetro: un brazo articulado con una ruedecita que gira mientras una aguja recorre el contorno. El instrumento de Jakob Amsler (1854) se basa en el teorema de Green: una integral sobre el área se convierte en una integral a lo largo del contorno, hecha mecánicamente.</p>
+</details>
+<details><summary>En muchas dimensiones</summary>
+<p>Para una integral en d dimensiones, una malla con N puntos por eje tiene Nᵈ puntos, y el error de la regla de Simpson baja como N⁻⁴ = (número de puntos)^(−4/d). Para d = 10, o para las integrales de la física estadística con cientos de variables, la malla deja de ser practicable; allí se usan los métodos de Monte Carlo, cuyo error baja como 1/√(número de puntos) en cualquier dimensión.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: la integración numérica",
+ "R":{"left":"rectángulos (izquierda)","mid":"rectángulos (punto medio)","trap":"trapecios","simp":"Simpson"},
+ "PC":{"left":["h = (b − a)/N","I ≈ h·Σ f(xᵢ),  i = 0 … N − 1","error ∝ h"],"mid":["h = (b − a)/N","I ≈ h·Σ f(xᵢ + h/2)","error ∝ h²"],"trap":["h = (b − a)/N","I ≈ h·[f₀/2 + f₁ + f₂ + … + f_N/2]","error ∝ h²"],"simp":["h = (b − a)/N,  N par","I ≈ h/3·[f₀ + 4f₁ + 2f₂ + 4f₃ + … + f_N]","error ∝ h⁴"]},
+ "now":(N,h,I,e)=>`N = <b>${N}</b>, h = ${h}<br>I ≈ <b>${I}</b><br>I − I<sub>exact</sub> = <b>${e}</b>`,
+ "er":"El error frente al número de intervalos N","nn":"N","loc":"El error en cada intervalo","lg":["sobrestimación","subestimación"],"sh":{"left":"izquierda","mid":"punto medio","trap":"trapecios","simp":"Simpson"},"rom":"Tabla de Romberg (extrapolación de Richardson)","dg":"cifras correctas:",
+ "tb":["Integral exacta","Resultado de la regla elegida","Error relativo","Evaluaciones de la función","Orden observado (N → 2N)","Mejor valor de Romberg"],"st":"escalón en x = 0,37","fs":"sen x, [0, π]","fp":"e^(sen 2πx), [0, 1]","of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const FN={sin:{f:Math.sin,a:0,b:Math.PI,I:2,t:T.fs},exp:{f:Math.exp,a:0,b:1,I:Math.E-1,t:'eˣ, [0, 1]'},sqrt:{f:Math.sqrt,a:0,b:1,I:2/3,t:'√x, [0, 1]'},
+ run:{f:x=>1/(1+25*x*x),a:-1,b:1,I:.4*Math.atan(5),t:'1/(1 + 25x²), [−1, 1]'},per:{f:x=>Math.exp(Math.sin(TAU*x)),a:0,b:1,I:1.2660658777520082,t:T.fp},
+ step:{f:x=>x<.37?1:0,a:0,b:1,I:.37,t:T.st}};
+const P={fn:'sin',r:'trap',N:6};
+function rule(r,N,fn=P.fn){const F=FN[fn],h=(F.b-F.a)/N,f=F.f;let s=0;if(r==='left')for(let i=0;i<N;i++)s+=f(F.a+i*h);else if(r==='mid')for(let i=0;i<N;i++)s+=f(F.a+(i+.5)*h);
+  else if(r==='trap'){s=(f(F.a)+f(F.b))/2;for(let i=1;i<N;i++)s+=f(F.a+i*h);}else{if(N%2)N++;const hh=(F.b-F.a)/N;s=f(F.a)+f(F.b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(F.a+i*hh);return s*hh/3;}return s*h;}
+const evals=(r,N)=>r==='left'||r==='mid'?N:N+1;
+function romberg(K=6,fn=P.fn){const R=[];for(let k=0;k<K;k++){R.push([rule('trap',2**k,fn)]);for(let j=1;j<=k;j++)R[k].push(R[k][j-1]+(R[k][j-1]-R[k-1][j-1])/(4**j-1));}return R;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={left:'#ff9f5a',mid:'#8be36b',trap:'#5ff5f0',simp:'#ff6fb5'};
+function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn],f=F.f;cx.clearRect(0,0,W,H);const ys=[...Array(401)].map((_,i)=>f(F.a+(F.b-F.a)*i/400));let lo=Math.min(0,...ys),hi=Math.max(0,...ys);const pd=.1*(hi-lo);lo-=pd;hi+=pd;
+  const L=46,R=W-16,Tp=30,B=H-34,X=x=>L+(R-L)*(x-F.a)/(F.b-F.a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);let N=P.N;if(P.r==='simp'&&N%2)N++;const h=(F.b-F.a)/N,col=COL[P.r];
+  cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
+  cx.fillStyle=col+'44';cx.strokeStyle=col;cx.lineWidth=1.2;
+  if(P.r==='simp'){for(let i=0;i<N;i+=2){const x0=F.a+i*h,x1=x0+h,x2=x0+2*h,f0=f(x0),f1=f(x1),f2=f(x2);cx.beginPath();cx.moveTo(X(x0),Y(0));for(let k=0;k<=30;k++){const x=x0+2*h*k/30,l0=(x-x1)*(x-x2)/((x0-x1)*(x0-x2)),l1=(x-x0)*(x-x2)/((x1-x0)*(x1-x2)),l2=(x-x0)*(x-x1)/((x2-x0)*(x2-x1));cx.lineTo(X(x),Y(f0*l0+f1*l1+f2*l2));}cx.lineTo(X(x2),Y(0));cx.closePath();cx.fill();cx.stroke();}}
+  else for(let i=0;i<N;i++){const x0=F.a+i*h,x1=x0+h;cx.beginPath();cx.moveTo(X(x0),Y(0));if(P.r==='trap'){cx.lineTo(X(x0),Y(f(x0)));cx.lineTo(X(x1),Y(f(x1)));}else{const v=P.r==='left'?f(x0):f(x0+h/2);cx.lineTo(X(x0),Y(v));cx.lineTo(X(x1),Y(v));}cx.lineTo(X(x1),Y(0));cx.closePath();cx.fill();cx.stroke();}
+  cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.beginPath();ys.forEach((y,i)=>{const x=F.a+(F.b-F.a)*i/400;i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));});cx.stroke();
+  const pts=P.r==='mid'?[...Array(N)].map((_,i)=>F.a+(i+.5)*h):P.r==='left'?[...Array(N)].map((_,i)=>F.a+i*h):[...Array(N+1)].map((_,i)=>F.a+i*h);pts.forEach(x=>{cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(x),Y(f(x)),3.5,0,TAU);cx.fill();});
+  lab(cx,F.t+'   ·   '+T.R[P.r]+`, N = ${N}`,14,20,'left','#c9a7ff',F14);lab(cx,dec(F.a,2),X(F.a),B+16,'center');lab(cx,dec(F.b,2),X(F.b),B+16,'center');}
+function draw1(){const{x:cx,W,H}=CV[1],F=FN[P.fn];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const Ns=[...Array(10)].map((_,k)=>2**(k+1)),L=48,R=W-14,Tp=38,B=H-58,X=N=>L+(R-L)*(Math.log2(N)-1)/9,Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(1,Math.log10(Math.max(e,1e-30))))+16)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}Ns.forEach((N,i)=>{if(i%2===0)lab(cx,String(N),X(N),B+16,'center');});lab(cx,T.nn,R,B+16,'right');
+  let li=0;for(const r of['left','mid','trap','simp']){cx.strokeStyle=COL[r];cx.lineWidth=r===P.r?2.6:1.4;cx.beginPath();Ns.forEach((N,i)=>{const e=Math.abs(rule(r,N)-F.I)/Math.abs(F.I);i?cx.lineTo(X(N),Y(e)):cx.moveTo(X(N),Y(e));});cx.stroke();cx.fillStyle=COL[r];const lx=L+(R-L)*li/4;cx.fillRect(lx,H-14,14,3);lab(cx,T.sh[r],lx+18,H-9,'left',COL[r]);li++;}
+  let N=P.N;if(P.r==='simp'&&N%2)N++;cx.fillStyle='#ffd166';cx.beginPath();cx.arc(L+(R-L)*(Math.log2(N)-1)/9,Y(Math.abs(rule(P.r,N)-F.I)/Math.abs(F.I)),5,0,TAU);cx.fill();}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const F=FN[P.fn],f=F.f;let N=P.N;if(P.r==='simp'&&N%2)N++;const h=(F.b-F.a)/N;
+  lab(cx,T.loc,14,20,'left','#c9a7ff',F14);// local errors: exact panel integral by fine Simpson minus the rule on that panel
+  const st=P.r==='simp'?2:1,loc=[];for(let i=0;i<N;i+=st){const x0=F.a+i*h,x1=x0+st*h;let ex=0;const m=400;for(let k=0;k<=m;k++){const x=x0+(x1-x0)*k/m;ex+=(k===0||k===m?1:k%2?4:2)*f(x);}ex*=(x1-x0)/(3*m);
+    const ap=P.r==='left'?h*f(x0):P.r==='mid'?h*f(x0+h/2):P.r==='trap'?h*(f(x0)+f(x1))/2:h/3*(f(x0)+4*f(x0+h)+f(x1));loc.push(ap-ex);}
+  const mx=Math.max(1e-300,...loc.map(Math.abs)),L=40,R=w-14,Tp=40,B=hh-30,bw=(R-L)/loc.length,mid=(Tp+B)/2;cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L,mid);cx.lineTo(R,mid);cx.stroke();
+  loc.forEach((e,i)=>{cx.fillStyle=e>0?'#ff6fb5':'#5ff5f0';const hg=(B-Tp)/2*e/mx;cx.fillRect(L+i*bw+1,mid-Math.max(hg,0),Math.max(1,bw-2),Math.abs(hg));});lab(cx,'±'+sci(mx),L-4,Tp+4,'left');cx.fillStyle='#ff6fb5';cx.fillRect(14,hh-16,12,8);lab(cx,T.lg[0],30,hh-8,'left');cx.fillStyle='#5ff5f0';cx.fillRect(w/2,hh-16,12,8);lab(cx,T.lg[1],w/2+16,hh-8,'left');
+  const ox=(vert?0:w)+14,oy=vert?hh:0;lab(cx,vert?T.rom.split(' (')[0]:T.rom,ox+14,oy+20,'left','#c9a7ff',F14);const Rm=romberg(6),cw=(w-46)/6,rh=(hh-64)/6;cx.font='11px ui-monospace,monospace';
+  Rm.forEach((row,k)=>row.forEach((v,j)=>{const e=Math.abs(v-F.I)/Math.abs(F.I),dg=Math.max(0,Math.min(16,-Math.log10(Math.max(e,1e-17))));const x=ox+15+j*cw,y=oy+48+k*rh;cx.fillStyle=`rgba(139,227,107,${.08+.6*dg/16})`;cx.fillRect(x+1,y+1,cw-2,rh-2);
+    cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(dec(v,Math.max(2,Math.min(10,Math.floor(cw/7.2)-3))),x+cw/2,y+rh/2+1);cx.fillStyle='#ffd166';cx.fillText(dec(dg,1),x+cw/2,y+rh/2+13);}));
+  ['T','k=1','k=2','k=3','k=4','k=5'].forEach((t,j)=>lab(cx,t,ox+15+j*cw+cw/2,oy+42,'center','#dccdf7'));Rm.forEach((_,k)=>lab(cx,String(2**k),ox+12,oy+48+k*rh+rh/2+4,'right','#dccdf7'));}
+function panel(){$('pc').innerHTML=T.PC[P.r].map(t=>`<li>${t}</li>`).join('');const F=FN[P.fn];let N=P.N;if(P.r==='simp'&&N%2)N++;const I=rule(P.r,N);$('now').innerHTML=T.now(N,sci((F.b-F.a)/N,3),I.toPrecision(12).replace('.',T.dec),sci(I-F.I,3));}
+function table(){const F=FN[P.fn];let N=P.N;if(P.r==='simp'&&N%2)N++;const I=rule(P.r,N),e1=Math.abs(I-F.I),e2=Math.abs(rule(P.r,2*N)-F.I),Rm=romberg(6),best=Rm[5][5];
+  const r=[[T.tb[0],F.I.toPrecision(12).replace('.',T.dec)],[T.tb[1],I.toPrecision(12).replace('.',T.dec)],[T.tb[2],sci(e1/Math.abs(F.I),3)],[T.tb[3],String(evals(P.r,N))],[T.tb[4],e2>0&&e1>0?dec(Math.log2(e1/e2),2):'—'],[T.tb[5],best.toPrecision(14).replace('.',T.dec)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, rule ${P.r}, N ${P.N}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('Nv').textContent=P.N;}
+$('fn').onchange=()=>{P.fn=$('fn').value;draw();};$('r').onchange=()=>{P.r=$('r').value;draw();};$('N').oninput=()=>{P.N=+$('N').value;draw();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,rule,romberg,FN,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

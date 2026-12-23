@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagrange interpolation and the Runge phenomenon</title>
+<meta name="description" content="Interactive app: the Lagrange interpolating polynomial through points you move with the mouse. The Runge phenomenon at equally spaced nodes, Chebyshev nodes, the basis polynomials, the Lebesgue function and constant, and the error versus the number of nodes.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/lagrange/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/lagrange/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/lagrange/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/lagrange/">
+<link rel="canonical" href="https://adrianradu.com/numerical/lagrange/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lagrange interpolation and the Runge phenomenon">
+<meta property="og:description" content="Interactive app: the Lagrange interpolating polynomial through points you move with the mouse. The Runge phenomenon at equally spaced nodes, Chebyshev nodes, the basis polynomials, the Lebesgue function and constant, and the error versus the number of nodes.">
+<meta property="og:url" content="https://adrianradu.com/numerical/lagrange/">
+<meta property="og:image" content="https://adrianradu.com/numerical/lagrange/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Lagrange interpolation and the Runge phenomenon</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Exactly one polynomial of degree n passes through n + 1 points. It seems natural that, taking <span class="hl hw">more and more points</span>, the polynomial gets closer and closer to the function. For Runge’s function with equally spaced nodes the opposite happens: <span class="hl hc">ever larger oscillations</span> appear at the ends. The cure is not another polynomial but <span class="hl hb">other nodes</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Lagrange interpolation — figure 1 of 3: the function, the draggable nodes, the interpolating polynomial and the shaded error"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Lagrange interpolation — figure 2 of 3: the maximum error versus the number of nodes, for equally spaced and Chebyshev nodes"></canvas></div>
+<div class="pc"><h3>Lagrange’s formula</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Lagrange interpolation — figure 3 of 3: the Lagrange basis polynomials and the Lebesgue function for the current nodes"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The nodes are dragged with the mouse or a finger on the top figure; a click on a node selects it and shows its basis polynomial.</p>
+<h3>Scenario 1. The Runge phenomenon</h3><ol><li>Initial settings: Runge’s function, 11 equally spaced nodes. Increase the degree from 4 to 20.</li></ol>
+<p><b>What you see:</b> in the middle of the interval, the polynomial follows the function better and better, but at the ends it oscillates more and more. The maximum error is 0.44 for n = 4, 1.9 for n = 10, 14 for n = 16 and 60 for n = 20: it grows exponentially. Carl Runge described the phenomenon in 1901. It has nothing to do with rounding: it also appears in exact arithmetic.</p>
+<h3>Scenario 2. Chebyshev nodes</h3><ol><li>Choose “Chebyshev” for the node placement and repeat scenario 1.</li></ol>
+<p><b>What you see:</b> the nodes crowd towards the ends, like the projections onto the axis of equally spaced points on a semicircle. The oscillations disappear and the error falls: 0.40, 0.17, 0.033, 0.015 for n = 4, 8, 16, 20 and 0.0021 for n = 30. The same function, the same kind of polynomial, just other nodes.</p>
+<h3>Scenario 3. The Lebesgue constant</h3><ol><li>Look at the bottom-right figure, first with equally spaced nodes, then with Chebyshev nodes, at n = 5, 10, 20 and 30.</li></ol>
+<p><b>What you see:</b> the Lebesgue function shows how many times interpolation can amplify an error in the given values. With equally spaced nodes, its maximum, the constant Λ, is 3.1, 30, 1.1·10⁴ and 6.6·10⁶. With Chebyshev nodes, Λ grows only like the logarithm of n: 2.1, 2.5, 2.9 and 3.2. That is why, for sin 3x with 31 equally spaced nodes, the error rises back to 2·10⁻¹⁰, although with Chebyshev nodes it is 10⁻¹⁵: the rounding of 10⁻¹⁶ is amplified millions of times.</p>
+<h3>Scenario 4. The basis polynomials</h3><ol><li>Click on different nodes and look at the bottom-left figure.</li></ol>
+<p><b>What you see:</b> each ℓₖ is 1 at its own node and 0 at all others, and the interpolating polynomial is the sum of the values yₖ times these polynomial “pyramids”. With equally spaced nodes, the basis polynomials of the middle nodes have huge peaks near the ends: that is where the Runge phenomenon is born.</p>
+<h3>Scenario 5. Functions that are not smooth</h3><ol><li>Choose |x|, then the step, with Chebyshev nodes.</li></ol>
+<p><b>What you see:</b> for |x|, the error falls slowly, from 0.12 to 0.019 between n = 4 and n = 30, because the function has a corner. For the step, the maximum error stays at 1, near the jump, however many nodes are taken. For smooth functions, like eˣ, the error falls very fast, down to rounding. The speed of convergence of interpolation depends on the smoothness of the function.</p>
+<h3>Scenario 6. Free points</h3><ol><li>Tick “free points” and drag a few nodes up or down.</li></ol>
+<p><b>What you see:</b> changing a single value changes the polynomial everywhere, not only near the moved point: global polynomial interpolation is not local. That is why, for experimental data or for many points, splines are used, piecewise polynomials of low degree, the subject of the next app.</p>
+
+</div>
+</div>
+<aside>
+<h2>The function</h2>
+<div><label for="fn">f(x)</label><select id="fn"><option value="run" selected>Runge: 1/(1 + 25x²)</option><option value="sin">sin 3x</option><option value="abs">|x|</option><option value="step">step</option><option value="exp">eˣ</option></select></div>
+<label class="ck"><input type="checkbox" id="fr">free points (drag vertically too)</label>
+<h2>The nodes</h2>
+<div><label for="n">Degree n: <b id="nv"></b></label><input id="n" type="range" min="1" max="30" step="1" value="10"></div>
+<div><label for="kd">Node placement</label><select id="kd"><option value="eq" selected>equally spaced</option><option value="ch">Chebyshev</option></select></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The interpolating polynomial</summary><p>Through n + 1 points (xᵢ, yᵢ) with distinct abscissae passes a single polynomial of degree at most n. Lagrange’s form writes it as p(x) = Σ yₖ ℓₖ(x). For computation, the app uses the barycentric form, p(x) = Σ wₖyₖ/(x − xₖ) / Σ wₖ/(x − xₖ), with weights wₖ = 1/Π(xₖ − xⱼ), which is numerically stable for any nodes.</p></details>
+<details><summary>The error</summary><p>If f has n + 1 derivatives, f(x) − p(x) = f⁽ⁿ⁺¹⁾(ξ)/(n + 1)!·Π(x − xⱼ), for some ξ in the interval. For Runge’s function, the derivatives grow very fast, and the product Π(x − xⱼ) is much larger at the ends than in the middle if the nodes are equally spaced. Chebyshev nodes, xₖ = −cos((2k + 1)π/(2n + 2)), make the product as small as possible over the whole interval.</p></details>
+<details><summary>The Lebesgue constant</summary><p>Λ = max Σ|ℓₖ(x)| relates the interpolation error to the best possible polynomial approximation: ‖f − p‖ ≤ (1 + Λ)·‖f − p*‖. For equally spaced nodes, Λ grows roughly as 2ⁿ⁺¹/(e·n·ln n); for Chebyshev nodes, as (2/π)·ln n. The same constant amplifies measurement or rounding errors in the values yₖ.</p></details>
+<p>Simplifications: the interval [−1, 1]; the maximum error is computed on 1001 points; dragged nodes cannot pass their neighbours.</p>
+<p>Sources: J.-L. Lagrange, <i>Leçons élémentaires sur les mathématiques</i> (1795); C. Runge, Z. Math. Phys. 46, 224 (1901); J.-P. Berrut and L. N. Trefethen, SIAM Rev. 46, 501 (2004); L. N. Trefethen, <i>Approximation Theory and Approximation Practice</i> (2013), ch. 5 and 15. Related apps in this series: <a href="../galerkin/" style="color:var(--sky)">the Galerkin method</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: where the nodes matter</h2>
+<p>Optional reading: from tables of logarithms to spectral methods.</p>
+<details><summary>Tables and interpolation</summary>
+<p>For centuries, function values were taken from tables, and intermediate values were obtained by interpolation, usually linear or with a few neighbouring points. The interpolation formulas of Newton, Lagrange and Bessel were written precisely for astronomers and navigators working with such tables.</p>
+</details>
+<details><summary>Spectral methods</summary>
+<p>In fluid dynamics and plasma physics, equations are often solved with high-degree polynomials evaluated at Chebyshev nodes. For smooth solutions, the error falls exponentially with the number of nodes, much faster than with finite differences. Without the right nodes, the Runge phenomenon would make the method useless.</p>
+</details>
+<details><summary>The Gibbs phenomenon</summary>
+<p>Fourier series of a function with a jump also oscillate near the jump, with an overshoot of about 9 % that does not disappear however many terms are added (Gibbs, 1899). As with the Runge phenomenon, the global approximation of a non-smooth function produces oscillations; the remedy is, again, a local approximation.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: Lagrange interpolation and the Runge phenomenon",
+ "pc":["ℓₖ(x) = Π (x − xⱼ)/(xₖ − xⱼ), j ≠ k","ℓₖ(xₖ) = 1,  ℓₖ(xⱼ) = 0 for j ≠ k","p(x) = Σₖ yₖ·ℓₖ(x)","error: f(x) − p(x) = f⁽ⁿ⁺¹⁾(ξ)/(n+1)! · Π (x − xⱼ)"],
+ "fx":"function","px":"interpolating polynomial","er":"Maximum error versus the number of nodes","eq":"equally spaced nodes","ch":"Chebyshev nodes","nn":"number of nodes n + 1",
+ "bas":"Basis polynomials ℓₖ(x)","leb":"Lebesgue function Σ|ℓₖ(x)|","now":(k,m)=>`The basis polynomial ℓ<sub>${k}</sub> is 1 at node ${k} and 0 at the other nodes. Its largest value on the interval: <b>${m}</b>.`,
+ "tb":["Number of nodes","Degree of the polynomial","Maximum error |f − p|","Lebesgue constant Λ","Error with Chebyshev nodes (same n)","Chosen node"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const FN={run:{f:x=>1/(1+25*x*x),t:'1/(1 + 25x²)'},sin:{f:x=>Math.sin(3*x),t:'sin 3x'},abs:{f:Math.abs,t:'|x|'},step:{f:x=>x<0?0:1,t:'0 / 1'},exp:{f:Math.exp,t:'eˣ'}};
+const P={fn:'run',n:10,kind:'eq',k:0,free:false,xs:[],ys:[]};
+function nodes(n,kind){return[...Array(n+1)].map((_,i)=>kind==='ch'?-Math.cos((2*i+1)*Math.PI/(2*n+2)):-1+2*i/n);}
+function setNodes(){P.xs=nodes(P.n,P.kind);P.ys=P.xs.map(FN[P.fn].f);if(P.k>P.n)P.k=0;}
+// barycentric weights and evaluation (stable for any node set)
+function bary(xs){return xs.map((x,i)=>1/xs.reduce((p,y,j)=>j===i?p:p*(x-y),1));}
+function pe(xs,ys,w,x){let a=0,b=0;for(let i=0;i<xs.length;i++){const d=x-xs[i];if(d===0)return ys[i];const t=w[i]/d;a+=t*ys[i];b+=t;}return a/b;}
+function basis(xs,k,x){return xs.reduce((p,y,j)=>j===k?p:p*(x-y)/(xs[k]-y),1);}
+const GRID=[...Array(1001)].map((_,i)=>-1+2*i/1000);
+function maxerr(xs,ys,f){const w=bary(xs);return Math.max(...GRID.map(x=>Math.abs(f(x)-pe(xs,ys,w,x))));}
+function lebesgue(xs){return Math.max(...GRID.map(x=>xs.reduce((s,_,k)=>s+Math.abs(basis(xs,k,x)),0)));}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const f=FN[P.fn].f,w=bary(P.xs),fy=GRID.map(f),py=GRID.map(x=>pe(P.xs,P.ys,w,x));
+  let lo=Math.min(...fy,...P.ys),hi=Math.max(...fy,...P.ys);const pd=.25*(hi-lo||1);lo-=pd;hi+=pd;lo=Math.max(lo,-2.5);hi=Math.min(hi,3.5);
+  const L=46,R=W-16,Tp=30,B=H-34,X=x=>L+(R-L)*(x+1)/2,Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);G0={X,Y,L,R,Tp,B,lo,hi};
+  cx.strokeStyle='rgba(201,167,255,.3)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();[-1,-.5,0,.5,1].forEach(x=>lab(cx,dec(x,1),X(x),B+16,'center'));
+  for(let v=Math.ceil(lo*2)/2;v<=hi;v+=.5)lab(cx,dec(v,1),L-6,Y(v)+4,'right');
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  cx.fillStyle='rgba(255,111,181,.18)';cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(py[i])):cx.moveTo(X(x),Y(py[i])));for(let i=GRID.length-1;i>=0;i--)cx.lineTo(X(GRID[i]),Y(fy[i]));cx.closePath();cx.fill();
+  if(!P.free){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(fy[i])):cx.moveTo(X(x),Y(fy[i])));cx.stroke();}
+  cx.strokeStyle='#ff6fb5';cx.lineWidth=2.4;cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(py[i])):cx.moveTo(X(x),Y(py[i])));cx.stroke();cx.restore();
+  P.xs.forEach((x,i)=>{cx.fillStyle=i===P.k?'#ffd166':'#5ff5f0';cx.beginPath();cx.arc(X(x),Y(P.ys[i]),i===P.k?7:5,0,TAU);cx.fill();cx.strokeStyle='rgba(95,245,240,.35)';cx.beginPath();cx.moveTo(X(x),B);cx.lineTo(X(x),B-6);cx.stroke();});
+  lab(cx,(P.free?'':T.fx+': '+FN[P.fn].t+'   ·   ')+T.px+`, n = ${P.n}`,14,20,'left','#c9a7ff',F14);}
+const CVC={};function curves(){const key=P.fn;if(CVC[key])return CVC[key];const f=FN[P.fn].f,o={eq:[],ch:[]};for(let n=2;n<=40;n++)for(const k of['eq','ch']){const xs=nodes(n,k);o[k].push([n+1,maxerr(xs,xs.map(f),f)]);}return CVC[key]=o;}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const c=curves(),L=48,R=W-14,Tp=38,B=H-40,X=n=>L+(R-L)*(n-3)/38,Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(8,Math.log10(Math.max(e,1e-30))))+16)/24;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=8;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  for(let n=5;n<=40;n+=5)lab(cx,String(n),X(n),B+16,'center');lab(cx,T.nn,R,B+30,'right');
+  [['eq','#ff6fb5',T.eq],['ch','#5ff5f0',T.ch]].forEach(([k,col,nm],i)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();c[k].forEach(([n,e],j)=>j?cx.lineTo(X(n),Y(e)):cx.moveTo(X(n),Y(e)));cx.stroke();lab(cx,'— '+nm,R,Tp+4+15*i,'right',col);});
+  if(!P.free){cx.fillStyle='#ffd166';const e=maxerr(P.xs,P.ys,FN[P.fn].f);cx.beginPath();cx.arc(X(P.n+1),Y(e),5,0,TAU);cx.fill();}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);lab(cx,T.bas,14,20,'left','#c9a7ff',F14);
+  const L=36,R=w-14,Tp=36,B=hh-30,lo=-1.6,hi=2.2,X=x=>L+(R-L)*(x+1)/2,Y=y=>B-(B-Tp)*(Math.max(lo,Math.min(hi,y))-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.3)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.moveTo(L,Y(1));cx.lineTo(R,Y(1));cx.stroke();lab(cx,'1',L-6,Y(1)+4,'right');lab(cx,'0',L-6,Y(0)+4,'right');
+  P.xs.forEach((_,k)=>{cx.strokeStyle=k===P.k?'#ffd166':'rgba(201,167,255,.35)';cx.lineWidth=k===P.k?2.4:1;cx.beginPath();GRID.forEach((x,i)=>{const v=basis(P.xs,k,x);i?cx.lineTo(X(x),Y(v)):cx.moveTo(X(x),Y(v));});cx.stroke();});
+  P.xs.forEach((x,i)=>{cx.fillStyle=i===P.k?'#ffd166':'#5ff5f0';cx.beginPath();cx.arc(X(x),Y(i===P.k?1:0),3.5,0,TAU);cx.fill();});
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.leb,ox+14,oy+20,'left','#c9a7ff',F14);const lv=GRID.map(x=>P.xs.reduce((s,_,k)=>s+Math.abs(basis(P.xs,k,x)),0)),lm=Math.max(...lv),L2=ox+44,R2=ox+w-14,T2=oy+36,B2=oy+hh-30,top=Math.max(2,lm*1.1),Y2=v=>B2-(B2-T2)*Math.log10(Math.max(v,1))/Math.log10(top),X2=x=>L2+(R2-L2)*(x+1)/2;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=0;10**e<=top;e++){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}
+  cx.fillStyle='rgba(255,209,102,.25)';cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(X2(-1),Y2(1));GRID.forEach((x,i)=>cx.lineTo(X2(x),Y2(lv[i])));cx.lineTo(X2(1),Y2(1));cx.closePath();cx.fill();cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X2(x),Y2(lv[i])):cx.moveTo(X2(x),Y2(lv[i])));cx.stroke();
+  lab(cx,'Λ = '+sci(lm,3),R2,T2+4,'right','#ffd166',F14);}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');const m=Math.max(...GRID.map(x=>Math.abs(basis(P.xs,P.k,x))));$('now').innerHTML=T.now(P.k,sci(m,3));}
+function table(){const f=FN[P.fn].f,e=P.free?NaN:maxerr(P.xs,P.ys,f),xc=nodes(P.n,'ch'),ec=maxerr(xc,xc.map(f),f);
+  const r=[[T.tb[0],String(P.n+1)],[T.tb[1],String(P.n)],[T.tb[2],P.free?'—':sci(e,3)],[T.tb[3],sci(lebesgue(P.xs),3)],[T.tb[4],sci(ec,3)],[T.tb[5],`x${P.k} = ${dec(P.xs[P.k],4)}`]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, n ${P.n}, nodes ${P.kind}, free ${P.free}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('nv').textContent=P.n;}
+// ---- controls
+$('fn').onchange=()=>{P.fn=$('fn').value;P.free=false;$('fr').checked=false;setNodes();draw();};$('n').oninput=()=>{P.n=+$('n').value;setNodes();draw();};
+$('kd').onchange=()=>{P.kind=$('kd').value;setNodes();draw();};$('fr').onchange=()=>{P.free=$('fr').checked;if(!P.free)setNodes();draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.onpointerdown=e=>{const[sx,sy]=pos(e);let b=-1,bd=18;P.xs.forEach((x,i)=>{const d=Math.hypot(G0.X(x)-sx,G0.Y(P.ys[i])-sy);if(d<bd){bd=d;b=i;}});if(b<0)return;P.k=b;dr=b;c.setPointerCapture(e.pointerId);draw();};
+ c.onpointermove=e=>{if(dr<0)return;const[sx,sy]=pos(e);let x=-1+2*(sx-G0.L)/(G0.R-G0.L);const i=dr,lo=i?P.xs[i-1]+.01:-1,hi=i<P.n?P.xs[i+1]-.01:1;x=Math.max(lo,Math.min(hi,x));P.xs[i]=x;
+   P.ys[i]=P.free?G0.lo+(G0.hi-G0.lo)*(G0.B-sy)/(G0.B-G0.Tp):FN[P.fn].f(x);draw();};c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,nodes,maxerr,lebesgue,FN,setNodes,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();setNodes();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

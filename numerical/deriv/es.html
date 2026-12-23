@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La derivada numérica y el paso h</title>
+<meta name="description" content="Aplicación interactiva: la derivada numérica con diferencias finitas hacia adelante, centradas y de 5 puntos. El error de truncamiento baja con el paso y el de redondeo sube: la gráfica en V del error, el paso óptimo, la cancelación de cifras al restar, precisión simple y doble.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/deriv/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/deriv/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/deriv/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/deriv/">
+<link rel="canonical" href="https://adrianradu.com/numerical/deriv/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La derivada numérica y el paso h">
+<meta property="og:description" content="Aplicación interactiva: la derivada numérica con diferencias finitas hacia adelante, centradas y de 5 puntos. El error de truncamiento baja con el paso y el de redondeo sube: la gráfica en V del error, el paso óptimo, la cancelación de cifras al restar, precisión simple y doble.">
+<meta property="og:url" content="https://adrianradu.com/numerical/deriv/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/deriv/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#fff}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La derivada numérica y el paso h</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>La derivada de una función se puede aproximar con una <span class="hl hw">diferencia finita</span>: una cuerda en lugar de la tangente. La intuición dice «h lo más pequeño posible». Pero el ordenador solo guarda unas 16 cifras, y con pasos muy pequeños los dos valores que se restan son casi iguales: el <span class="hl hc">error de redondeo</span> crece. Entre él y el <span class="hl hb">error de truncamiento</span> hay un paso óptimo.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="La derivada numérica — figura 1 de 3: la función, el punto elegido, la tangente exacta y las cuerdas de las diferencias finitas para el paso elegido"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="La derivada numérica — figura 2 de 3: el error de la derivada frente al paso h, en escala logarítmica, para los tres esquemas, con el modelo truncamiento más redondeo"></canvas></div>
+<div class="pc"><h3>Las fórmulas</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="La derivada numérica — figura 3 de 3: el número de cifras correctas de cada esquema con el paso elegido y el error de la segunda derivada frente al paso"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. El punto x se elige con el control deslizante o arrastrando con el ratón en la figura superior; el paso h se elige en escala logarítmica.</p>
+<h3>Escenario 1. La gráfica en V</h3><ol><li>Ajustes iniciales: f = sin x, x = 1, doble precisión. Mueve el paso h de 10⁰ hasta 10⁻¹⁶ y observa la gráfica del error.</li></ol>
+<p><b>Qué observas:</b> con pasos grandes, el error baja en línea recta en la escala logarítmica: proporcional a h para la diferencia hacia adelante, a h² para la centrada y a h⁴ para la fórmula de 5 puntos. Después cada curva gira y sube, con ruido, como 1/h. El mínimo de la diferencia hacia adelante está en h ≈ 10⁻⁸, con error 3·10⁻¹⁰; el de la centrada en h ≈ 10⁻⁶, con error 10⁻¹³; el de la fórmula de 5 puntos en h ≈ 4·10⁻⁴, con error 10⁻¹⁴. Cuanto más preciso es el esquema, mayor es el paso óptimo.</p>
+<h3>Escenario 2. Las cifras que se cancelan</h3><ol><li>Pon h = 10⁻³ y lee el panel bajo las fórmulas. Después h = 10⁻⁸ y h = 10⁻¹².</li></ol>
+<p><b>Qué observas:</b> f(x + h) y f(x) comparten sus primeras cifras, coloreadas. Al restar desaparecen, y de las unas 16 cifras de cada número solo quedan las demás. Con h = 10⁻¹², casi 12 cifras se cancelan, y la diferencia conserva solo 4–5 cifras correctas; dividir entre h no las recupera. Es la cancelación catastrófica.</p>
+<h3>Escenario 3. Precisión simple</h3><ol><li>Elige «simple (32 bits)» y repite el escenario 1.</li></ol>
+<p><b>Qué observas:</b> con unas 7 cifras decimales, el paso óptimo sube a h ≈ 2,5·10⁻⁴ para la diferencia hacia adelante (error 8·10⁻⁶) y a h ≈ 4·10⁻³ para la centrada (error 1,5·10⁻⁷). Con h = 10⁻¹², x + h se redondea a x, la diferencia es exactamente cero y la derivada calculada es 0. Las tarjetas gráficas y algunas redes neuronales trabajan en precisión simple o menor: allí el paso debe elegirse con cuidado.</p>
+<h3>Escenario 4. La segunda derivada</h3><ol><li>Vuelve a doble precisión y mira la gráfica inferior derecha.</li></ol>
+<p><b>Qué observas:</b> para la segunda derivada, el redondeo crece como 1/h², no como 1/h. El paso óptimo sube a h ≈ 6·10⁻⁵, y el mejor error es solo 10⁻⁹. Por debajo de h ≈ 10⁻⁸, el resultado es puro ruido. Por eso, en las ecuaciones con segundas derivadas, las rejillas de diferencias finitas nunca se hacen tan finas como para que el redondeo importe.</p>
+<h3>Escenario 5. Funciones distintas</h3><ol><li>Prueba eˣ, 1/(1 + 25x²) y √x, y mueve el punto x, también hacia 0 para √x.</li></ol>
+<p><b>Qué observas:</b> la forma en V se mantiene, pero la posición del mínimo cambia: el paso óptimo depende de la relación entre el valor de la función y sus derivadas superiores. Para √x cerca de 0, las derivadas superiores se hacen muy grandes, y el truncamiento domina hasta pasos pequeños. El paso óptimo estimado de la tabla sigue estos cambios.</p>
+
+</div>
+</div>
+<aside>
+<h2>La función</h2>
+<div><label for="fn">f(x)</label><select id="fn"><option value="sin" selected>sin x</option><option value="exp">eˣ</option><option value="run">1/(1 + 25x²)</option><option value="sqrt">√x</option></select></div>
+<div><label for="x0">El punto x: <b id="xv"></b></label><input id="x0" type="range" min="-0.45" max="3.55" step="0.005" value="1"></div>
+<h2>El paso</h2>
+<div><label for="lh">Paso h: <b id="hv"></b></label><input id="lh" type="range" min="-16" max="0" step="0.05" value="-1"></div>
+<div><label for="pr">Precisión del cálculo</label><select id="pr"><option value="d" selected>doble (64 bits)</option><option value="s">simple (32 bits)</option></select></div>
+<label class="ck"><input type="checkbox" id="s_fw" checked>diferencia hacia adelante</label>
+<label class="ck"><input type="checkbox" id="s_cd" checked>diferencia centrada</label>
+<label class="ck"><input type="checkbox" id="s_r5" checked>fórmula de 5 puntos</label>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>El truncamiento</summary><p>Del desarrollo de Taylor, f(x + h) = f(x) + h f′(x) + h²/2 f″(x) + …, así que la diferencia hacia adelante tiene el error h/2·f″(x) + …, de primer orden. La diferencia centrada cancela los términos pares y tiene el error h²/6·f‴(x) + …. La fórmula de 5 puntos cancela también el término en h² y tiene un error de orden h⁴.</p></details>
+<details><summary>El redondeo</summary><p>Un número en doble precisión tiene 53 bits de mantisa: el error relativo de un valor calculado es del orden de ε = 2⁻⁵³ ≈ 1,1·10⁻¹⁶. La diferencia f(x + h) − f(x) tiene un error absoluto del orden de ε|f|, y tras dividir entre h el error de la derivada pasa a ser ε|f|/h. Para la segunda derivada, la división entre h² da un error del orden de 4ε|f|/h².</p></details>
+<details><summary>El paso óptimo</summary><p>Minimizando la suma de los dos errores se obtiene h ≈ 2√(ε|f/f″|) para la diferencia hacia adelante, con un error del orden de √ε (unas 8 cifras correctas), y h ≈ (3ε|f/f‴|)^(1/3) para la centrada, con un error del orden de ε^(2/3) (unas 10–11 cifras). Para la segunda derivada centrada, h ≈ ε^(1/4) y el error es del orden de √ε. En la práctica |f/f″| no se conoce, y el paso se toma como la raíz cuadrada o cúbica de ε, multiplicada por la escala de x.</p></details>
+<details><summary>La precisión simple</summary><p>Aquí, la precisión simple se simula redondeando a 32 bits cada resultado intermedio (Math.fround). La unidad de redondeo es 2⁻²⁴ ≈ 6·10⁻⁸, unas 7 cifras decimales.</p></details>
+<p>Simplificaciones: las funciones se calculan con la biblioteca matemática del navegador, cuyo error es como mucho de unas pocas unidades de redondeo; los puntos en los que una función no es derivable no se tratan aparte.</p>
+<p>Fuentes: N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, cap. 1–2 (2002); D. Goldberg, ACM Comput. Surv. 23, 5 (1991); W. H. Press y otros, <i>Numerical Recipes</i>, cap. 5.7; IEEE 754-2019, <i>Standard for Floating-Point Arithmetic</i>. Aplicaciones relacionadas en esta serie: <a href="../fem1d/es.html" style="color:var(--sky)">elementos finitos en 1D</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: cuando el redondeo importa</h2>
+<p>Lectura opcional: errores numéricos con consecuencias reales y métodos que los evitan.</p>
+<details><summary>El misil Patriot, 1991</summary>
+<p>Durante la guerra del Golfo, un sistema antimisiles Patriot contaba el tiempo en décimas de segundo, y 0,1 no se puede escribir exactamente en binario. El error de redondeo de una décima era pequeño, pero tras unas 100 horas de funcionamiento se había acumulado hasta un tercio de segundo. El blanco se localizó mal y la interceptación falló. El informe oficial del Congreso de EE. UU. describió exactamente este mecanismo.</p>
+</details>
+<details><summary>Una derivada sin resta</summary>
+<p>Para funciones analíticas, la derivada se puede calcular con un paso imaginario: f′(x) ≈ Im f(x + ih)/h. No hay resta, por tanto no hay cancelación, y el paso puede ser 10⁻²⁰⁰ sin perder cifras. La diferenciación automática va más allá: aplica las reglas de derivación operación por operación y da la derivada exacta salvo redondeo; así se entrenan las redes neuronales.</p>
+</details>
+<details><summary>La extrapolación de Richardson</summary>
+<p>La fórmula de 5 puntos se puede obtener combinando dos diferencias centradas, con pasos h y 2h, de modo que se cancele el término de error en h². La idea, publicada por Lewis Fry Richardson en 1911, se puede repetir y está en la base de la integración de Romberg y de muchos métodos de orden alto.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: la derivada numérica y el paso h",
+ "S":{"fw":"adelante","cd":"centrada","r5":"5 puntos"},"tan":"tangente exacta","fx":"función","err":"Error de la derivada frente al paso h","hh":"paso h","tr":"truncamiento","ro":"redondeo",
+ "dt":"Cifras correctas de la derivada con el paso elegido","dg":"cifras correctas","d2":"Segunda derivada: (f(x+h) − 2f(x) + f(x−h))/h²","prec":{"d":"doble precisión (64 bits)","s":"precisión simple (32 bits)"},
+ "now":(h,a,b,d,k)=>`Con h = ${h}:<br>f(x+h) = <span class="mono">${a}</span><br>f(x) &nbsp;&nbsp;&nbsp;= <span class="mono">${b}</span><br>diferencia = <span class="mono">${d}</span><br>Las primeras <b>${k}</b> cifras significativas son comunes y se cancelan al restar.`,
+ "pc":["d ≈ (f(x+h) − f(x)) / h          (adelante)","d ≈ (f(x+h) − f(x−h)) / (2h)     (centrada)","d ≈ (−f(x+2h) + 8f(x+h) − 8f(x−h) + f(x−2h)) / (12h)","error = truncamiento + redondeo","truncamiento ∝ hᵖ,   redondeo ∝ ε·|f| / h"],
+ "tb":["Derivada exacta f′(x)","Diferencia hacia adelante; error","Diferencia centrada; error","5 puntos; error","Paso óptimo estimado (adelante; centrada)","Unidad de redondeo ε"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+// ---- functions with their first three derivatives
+const FN={sin:{f:Math.sin,d:[Math.cos,x=>-Math.sin(x),x=>-Math.cos(x),Math.sin],r:[-.5,3.6],x0:1,t:'sin x'},
+ exp:{f:Math.exp,d:[Math.exp,Math.exp,Math.exp,Math.exp],r:[-1,2.5],x0:1,t:'eˣ'},
+ run:{f:x=>1/(1+25*x*x),d:[x=>-50*x/(1+25*x*x)**2,x=>(3750*x*x-50)/(1+25*x*x)**3,x=>0,x=>0],r:[-1,1],x0:.5,t:'1/(1+25x²)'},
+ sqrt:{f:Math.sqrt,d:[x=>.5/Math.sqrt(x),x=>-.25*x**-1.5,x=>.375*x**-2.5,x=>-.9375*x**-3.5],r:[0,2],x0:.5,t:'√x'}};
+// third derivative of the Runge function, written out
+FN.run.d[2]=x=>{const u=1+25*x*x;return 15000*x*(1-25*x*x)/u**4;};FN.run.d[3]=x=>{const u=1+25*x*x;return 15000*(1-250*x*x+625*x**4)/u**5;};
+const P={fn:'sin',x0:1,lh:-1,prec:'d',show:{fw:true,cd:true,r5:true}};
+const R=v=>P.prec==='s'?Math.fround(v):v,EPS=()=>P.prec==='s'?2**-24:2**-53;
+function ev(x){return R(FN[P.fn].f(R(x)));}
+function diff(h,x=P.x0){h=R(h);x=R(x);const f=k=>ev(R(x+k*h));
+  return{fw:R(R(f(1)-f(0))/h),cd:R(R(f(1)-f(-1))/R(2*h)),r5:R(R(R(R(-f(2)+R(8*f(1)))-R(8*f(-1)))+f(2*-1))/R(12*h)),d2:R(R(R(f(1)-R(2*f(0)))+f(-1))/R(h*h))};}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={fw:'#ff6fb5',cd:'#5ff5f0',r5:'#8be36b',d2:'#ffd166'};let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn],[a,b]=F.r;cx.clearRect(0,0,W,H);let ys=[];for(let i=0;i<=200;i++)ys.push(F.f(a+(b-a)*i/200));
+  let lo=Math.min(...ys),hi=Math.max(...ys);const pd=.12*(hi-lo);lo-=pd;hi+=pd;const L=50,Rr=W-16,Tp=30,B=H-36,X=x=>L+(Rr-L)*(x-a)/(b-a),Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);G0={X,Y,L,Rr,a,b};
+  cx.strokeStyle='rgba(201,167,255,.25)';cx.beginPath();cx.moveTo(L,Y(0)>B?B:Y(0)<Tp?Tp:Y(0));cx.lineTo(Rr,Y(0)>B?B:Y(0)<Tp?Tp:Y(0));cx.stroke();
+  for(let k=Math.ceil(a*2)/2;k<=b;k+=.5)lab(cx,dec(k,1),X(k),B+16,'center');lab(cx,'x',Rr,B+30,'right');
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();ys.forEach((y,i)=>{const x=a+(b-a)*i/200;i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));});cx.stroke();
+  const x0=P.x0,f0=F.f(x0),d=F.d[0](x0),h=10**P.lh;cx.save();cx.beginPath();cx.rect(L,Tp,Rr-L,B-Tp);cx.clip();
+  const line=(sl,col,dash)=>{cx.strokeStyle=col;cx.lineWidth=1.6;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(X(a),Y(f0+sl*(a-x0)));cx.lineTo(X(b),Y(f0+sl*(b-x0)));cx.stroke();cx.setLineDash([]);};
+  line(d,'rgba(255,255,255,.75)',[6,4]);const D=diff(h);
+  if(P.show.fw){line(D.fw,COL.fw);cx.fillStyle=COL.fw;cx.beginPath();cx.arc(X(x0+h),Y(F.f(x0+h)),4,0,TAU);cx.fill();}
+  if(P.show.cd){cx.strokeStyle=COL.cd;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(X(a),Y(f0+D.cd*(a-x0)));cx.lineTo(X(b),Y(f0+D.cd*(b-x0)));cx.stroke();[x0-h,x0+h].forEach(x=>{cx.fillStyle=COL.cd;cx.beginPath();cx.arc(X(x),Y(F.f(x)),4,0,TAU);cx.fill();});}
+  cx.restore();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(x0),Y(f0),6,0,TAU);cx.fill();
+  lab(cx,T.fx+': '+F.t,14,20,'left','#c9a7ff',F14);lab(cx,'- - '+T.tan,Rr,20,'right','#fff');let k=0;for(const s of['fw','cd'])if(P.show[s]){lab(cx,'— '+T.S[s],Rr,36+16*k,'right',COL[s]);k++;}}
+// error versus h on log–log axes
+function errPlot(cx,ox,oy,W,H,second){const F=FN[P.fn],x0=P.x0,ex=second?F.d[1](x0):F.d[0](x0),hs=[];for(let e=-17;e<=0;e+=.125)hs.push(10**e);
+  const sets=second?{d2:hs.map(h=>Math.abs(diff(h).d2-ex))}:Object.fromEntries(['fw','cd','r5'].filter(s=>P.show[s]).map(s=>[s,hs.map(h=>Math.abs(diff(h)[s]-ex))]));
+  const L=ox+52,Rr=ox+W-14,Tp=oy+38,B=oy+H-40,y0=-17,y1=3,X=h=>L+(Rr-L)*(Math.log10(h)+17)/17,Y=e=>B-(B-Tp)*(Math.max(y0,Math.min(y1,Math.log10(Math.max(e,1e-30))))-y0)/(y1-y0);
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=y0;e<=y1;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(Rr,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  for(let e=-16;e<=0;e+=4)lab(cx,'10'+sup(e),X(10**e),B+16,'center');lab(cx,T.hh,Rr,B+30,'right');
+  for(const[s,v]of Object.entries(sets)){cx.strokeStyle=COL[s];cx.lineWidth=1.8;cx.beginPath();v.forEach((e,i)=>{i?cx.lineTo(X(hs[i]),Y(e)):cx.moveTo(X(hs[i]),Y(e));});cx.stroke();}
+  // theoretical model for the central difference (or the second derivative): truncation plus rounding
+  const fa=Math.abs(F.f(x0)),eps=EPS();if(!second&&P.show.cd){const c3=Math.abs(F.d[2](x0))/6;cx.setLineDash([4,4]);cx.strokeStyle='rgba(255,255,255,.55)';cx.beginPath();hs.forEach((h,i)=>{const e=c3*h*h+eps*fa/h;i?cx.lineTo(X(h),Y(e)):cx.moveTo(X(h),Y(e));});cx.stroke();cx.setLineDash([]);}
+  if(second){const c4=Math.abs(F.d[3](x0))/12;cx.setLineDash([4,4]);cx.strokeStyle='rgba(255,255,255,.55)';cx.beginPath();hs.forEach((h,i)=>{const e=c4*h*h+4*eps*fa/(h*h);i?cx.lineTo(X(h),Y(e)):cx.moveTo(X(h),Y(e));});cx.stroke();cx.setLineDash([]);}
+  const h=10**P.lh;cx.strokeStyle='rgba(255,209,102,.8)';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(h),Tp);cx.lineTo(X(h),B);cx.stroke();cx.setLineDash([]);
+  let k=0;for(const s of Object.keys(sets)){lab(cx,'— '+(second?'f″':T.S[s]),Rr,Tp+4+15*k,'right',COL[s]);k++;}lab(cx,'- - '+T.tr+' + '+T.ro,Rr,Tp+4+15*k,'right','rgba(255,255,255,.7)');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.err,W/2,20,'center','#c9a7ff',F14);errPlot(cx,0,0,W,H,false);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  // left: how many correct digits each scheme gives, as bars
+  lab(cx,T.dt,14,20,'left','#c9a7ff',F14);
+  const F=FN[P.fn],ex=F.d[0](P.x0),D=diff(10**P.lh),sch=['fw','cd','r5'],L=110,Rr=w-20,bh=26;
+  sch.forEach((s,i)=>{const e=Math.abs(D[s]-ex)/Math.max(Math.abs(ex),1e-300),dg=Math.max(0,Math.min(17,-Math.log10(Math.max(e,1e-17)))),y=50+i*(bh+18);
+    lab(cx,T.S[s],L-10,y+bh/2+4,'right',COL[s]);cx.fillStyle='rgba(201,167,255,.12)';cx.fillRect(L,y,Rr-L,bh);cx.fillStyle=COL[s];cx.fillRect(L,y,(Rr-L)*dg/17,bh);lab(cx,dec(dg,1),L+(Rr-L)*dg/17+6,y+bh/2+4,'left','#fff');});
+  for(let d=0;d<=16;d+=4)lab(cx,String(d),L+(Rr-L)*d/17,50+3*(bh+18)+4,'center');lab(cx,T.dg,Rr,50+3*(bh+18)+20,'right');
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.d2,ox+14,oy+20,'left','#c9a7ff',F14);errPlot(cx,ox,oy,w,hh,true);}
+function digits(a,b){if(a===0||b===0||Math.sign(a)!==Math.sign(b))return 0;const sa=Math.abs(a).toExponential(16),sb=Math.abs(b).toExponential(16);if(sa.split('e')[1]!==sb.split('e')[1])return 0;const da=sa.split('e')[0].replace('.',''),db=sb.split('e')[0].replace('.','');let k=0;while(k<da.length&&da[k]===db[k])k++;return k;}
+function fmt(v){const s=v.toPrecision(P.prec==='s'?9:17);return T.dec===','?s.replace('.',','):s;}
+function panel(){$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${(i===0&&P.show.fw)||(i===1&&P.show.cd)||(i===2&&P.show.r5)?'':''}">${t}</li>`).join('');
+  const h=R(10**P.lh),a=ev(P.x0+h),b=ev(P.x0),k=Math.min(digits(a,b),P.prec==='s'?9:17),sa=fmt(a),sb=fmt(b);
+  const mark=s=>{let n=0,o='',lead=true;for(const ch of s){if(/[1-9]/.test(ch))lead=false;if(/\d/.test(ch)&&!lead&&n<k){o+=`<b style="color:#ff6fb5">${ch}</b>`;n++;}else o+=ch;}return o;};
+  $('now').innerHTML=T.now(sci(h,2),mark(sa),mark(sb),fmt(R(a-b)),k);}
+function table(){const F=FN[P.fn],ex=F.d[0](P.x0),D=diff(10**P.lh),eps=EPS(),fa=Math.abs(F.f(P.x0)),hf=2*Math.sqrt(eps*fa/Math.max(Math.abs(F.d[1](P.x0)),1e-300)),hc=Math.cbrt(3*eps*fa/Math.max(Math.abs(F.d[2](P.x0)),1e-300));
+  const r=[[T.tb[0],fmt(ex)],[T.tb[1],`${fmt(D.fw)}; ${sci(Math.abs(D.fw-ex))}`],[T.tb[2],`${fmt(D.cd)}; ${sci(Math.abs(D.cd-ex))}`],[T.tb[3],`${fmt(D.r5)}; ${sci(Math.abs(D.r5-ex))}`],[T.tb[4],`${sci(hf)}; ${sci(hc)}`],[T.tb[5],sci(eps)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, x0 ${P.x0}, h 1e${P.lh}, precision ${P.prec}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('hv').textContent='10'+sup(dec(P.lh,2).replace(',','.').replace(/\.?0+$/,''));$('xv').textContent=dec(P.x0,3);}
+// ---- controls
+$('fn').onchange=()=>{P.fn=$('fn').value;P.x0=FN[P.fn].x0;$('x0').min=FN[P.fn].r[0]+.05;$('x0').max=FN[P.fn].r[1]-.05;$('x0').value=P.x0;draw();};
+$('x0').oninput=()=>{P.x0=+$('x0').value;draw();};$('lh').oninput=()=>{P.lh=+$('lh').value;draw();};$('pr').onchange=()=>{P.prec=$('pr').value;draw();};
+['fw','cd','r5'].forEach(s=>{$('s_'+s).onchange=()=>{P.show[s]=$('s_'+s).checked;draw();};});
+{const c=$('c0');let dr=false;const mv=e=>{if(!G0)return;const r=c.getBoundingClientRect(),x=G0.a+(G0.b-G0.a)*(e.clientX-r.left-G0.L)/(G0.Rr-G0.L),F=FN[P.fn];P.x0=Math.max(F.r[0]+.05,Math.min(F.r[1]-.05,x));$('x0').value=P.x0;draw();};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);mv(e);};c.onpointermove=e=>{if(dr)mv(e);};c.onpointerup=c.onpointercancel=()=>{dr=false;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,diff,FN,draw,EPS};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

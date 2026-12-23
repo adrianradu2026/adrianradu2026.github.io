@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El método de disparo: estados propios de la ecuación de Schrödinger</title>
+<meta name="description" content="Aplicación interactiva: el método de disparo para problemas de contorno. La función de onda integrada con el método de Numerov desde el extremo izquierdo, el objetivo F(E) en el extremo derecho, la bisección y la secante para los niveles de energía del pozo infinito, el oscilador armónico, el pozo finito, el pozo doble y el potencial lineal.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/shooting/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/shooting/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/shooting/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/shooting/">
+<link rel="canonical" href="https://adrianradu.com/numerical/shooting/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El método de disparo: estados propios de la ecuación de Schrödinger">
+<meta property="og:description" content="Aplicación interactiva: el método de disparo para problemas de contorno. La función de onda integrada con el método de Numerov desde el extremo izquierdo, el objetivo F(E) en el extremo derecho, la bisección y la secante para los niveles de energía del pozo infinito, el oscilador armónico, el pozo finito, el pozo doble y el potencial lineal.">
+<meta property="og:url" content="https://adrianradu.com/numerical/shooting/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/shooting/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>El método de disparo: estados propios de la ecuación de Schrödinger</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un problema de contorno impone condiciones en <span class="hl hw">ambos extremos</span>, pero una integración paso a paso parte de uno solo. El método de disparo convierte el problema en un tiro al blanco: sales desde la izquierda con una energía de prueba y ves adónde llega la solución por la derecha. Solo para ciertas energías <span class="hl hc">se acierta en el blanco</span>: son <span class="hl hb">los niveles de energía</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El método de disparo — figura 1 de 3: el potencial, la línea de la energía de prueba y la función de onda integrada desde la izquierda"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El método de disparo — figura 2 de 3: el valor de la función en el extremo derecho frente a la energía, con los ceros marcados"></canvas></div>
+<div class="pc"><h3>El algoritmo</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="El método de disparo — figura 3 de 3: la convergencia de la bisección y de la secante, y la escala de niveles hallados comparada con los valores exactos"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. La energía se cambia con el control deslizante o arrastrando con el ratón o con el dedo en la figura superior. Las unidades se eligen de modo que ħ²/2m = 1, así que la ecuación es −ψ″ + V(x)ψ = Eψ.</p>
+<h3>Escenario 1. Fallar el blanco</h3><ol><li>Ajustes iniciales: el oscilador armónico V = x², energía de prueba E ≈ 1,6. Mueve despacio la energía entre 0,5 y 2.</li></ol>
+<p><b>Qué observas:</b> la función parte por la izquierda como una exponencial creciente, se curva en la región clásicamente permitida, donde V &lt; E, y después, por la derecha, se escapa hacia +∞ o hacia −∞. El sentido cambia exactamente en E = 1: allí el objetivo F(E) pasa por cero y ψ baja suavemente hacia cero por ambos lados. Para cualquier otra energía, la solución desde la izquierda no puede cumplir la condición de la derecha; por eso las energías permitidas son discretas.</p>
+<h3>Escenario 2. Bisección y secante</h3><ol><li>Pulsa «Buscar el nivel más cercano» y mira la figura de abajo a la izquierda.</li></ol>
+<p><b>Qué observas:</b> partiendo de un intervalo en el que F(E) cambia de signo, la bisección lo divide por la mitad en cada paso: el error baja como 2⁻ⁿ, una recta en escala logarítmica, y necesita unas 36 iteraciones para 13 cifras. El método de la secante, que conserva un intervalo con cambio de signo, llega a la misma precisión en 6 iteraciones. Cada iteración cuesta una integración completa de la ecuación.</p>
+<h3>Escenario 3. El número de nodos</h3><ol><li>Busca por turno los niveles n = 0, 1, 2, 3 y cuenta los pasos por cero de la función.</li></ol>
+<p><b>Qué observas:</b> el estado n tiene exactamente n nodos. A medida que E crece entre dos niveles, entra un nodo más por la derecha. Esta regla (el teorema de oscilación de Sturm) permite saber qué nivel has hallado sin calcular los de debajo. Los niveles del oscilador son 1, 3, 5, …, es decir, 2n + 1, en las unidades elegidas.</p>
+<h3>Escenario 4. La precisión de la integración</h3><ol><li>Para el oscilador, busca el nivel n = 0 con N = 100, 200 y 400 pasos y lee el error relativo.</li></ol>
+<p><b>Qué observas:</b> el error es 1,6·10⁻⁶, 1,0·10⁻⁷ y 6,3·10⁻⁹: al duplicar N baja 16 veces, porque el método de Numerov tiene orden 4. Para el pozo finito, donde el potencial tiene saltos, el error solo baja 4 veces al duplicar N; la aplicación pone en el punto del salto la media de los dos valores; si no, el error sería aún mayor.</p>
+<h3>Escenario 5. El pozo finito</h3><ol><li>Elige el pozo finito de profundidad 20 y busca los niveles.</li></ol>
+<p><b>Qué observas:</b> solo hay tres estados ligados, con energías 1,639, 6,442 y 13,892, las mismas que las soluciones de las ecuaciones trascendentes q·tg(qa) = κ y −q·cotg(qa) = κ. Las funciones penetran un poco en las paredes, tanto más cuanto más cerca está la energía del borde del pozo. Por encima de V₀, el objetivo ya no tiene ceros aislados: el espectro se vuelve continuo.</p>
+<h3>Escenario 6. El pozo doble</h3><ol><li>Elige el pozo doble y busca los dos primeros niveles.</li></ol>
+<p><b>Qué observas:</b> los dos primeros niveles, 4,579 y 5,504, están próximos y ambos por debajo de la barrera de altura 8. El estado fundamental es simétrico, y el siguiente, antisimétrico. Una partícula que parte de un solo pozo es una combinación de ambos y pasa por efecto túnel de un lado a otro con periodo 2πħ/(E₁ − E₀), inversamente proporcional al desdoblamiento.</p>
+<h3>Escenario 7. El potencial lineal</h3><ol><li>Elige el potencial lineal con pared y compara los niveles con los valores exactos.</li></ol>
+<p><b>Qué observas:</b> los niveles 2,338, 4,088, 5,521, … son los ceros de la función de Airy, con el signo cambiado. La distancia entre niveles disminuye al crecer la energía, a diferencia del oscilador. Es el modelo de una pelota que rebota cuánticamente sobre un suelo, bajo la gravedad.</p>
+
+</div>
+</div>
+<aside>
+<h2>El potencial</h2>
+<div><label for="pot">V(x)</label><select id="pot"><option value="box">pozo infinito [0, 1]</option><option value="ho" selected>oscilador armónico x²</option><option value="fw">pozo finito, V₀ = 20</option><option value="dw">pozo doble 8(x² − 1)²</option><option value="lin">potencial lineal x, con pared</option></select></div>
+<h2>El disparo</h2>
+<div><label for="E">Energía de prueba E: <b id="Ev"></b></label><input id="E" type="range" min="0" max="1000" step="1" value="133"></div>
+<div class="row"><button id="go">Buscar el nivel más cercano</button></div>
+<div><label for="N">Número de pasos N: <b id="Nv"></b></label><input id="N" type="range" min="40" max="2000" step="10" value="400"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>El problema de contorno</summary><p>La ecuación −ψ″ + V(x)ψ = Eψ en el intervalo [a, b], con ψ(a) = ψ(b) = 0, solo tiene soluciones no nulas para ciertos valores de E. Para los potenciales que crecen en el infinito, el intervalo se elige lo bastante grande como para que las funciones sean prácticamente nulas en los extremos. Con ψ(a) = 0 y una pendiente arbitraria, la solución queda determinada salvo un factor, y su valor en b depende solo de E: F(E) = ψ(b).</p></details>
+<details><summary>El método de Numerov</summary><p>Para ecuaciones de la forma ψ″ = f(x)ψ, la fórmula de Numerov usa tres puntos y tiene un error local O(h⁶), luego un error global O(h⁴), con una sola evaluación de f por paso. La propuso Borís Numerov para cálculos de mecánica celeste y es una elección estándar para la ecuación de Schrödinger radial.</p></details>
+<details><summary>El objetivo normalizado</summary><p>Para una energía que no es un nivel, ψ crece exponencialmente hacia la derecha y ψ(b) puede alcanzar valores enormes. La aplicación divide ψ(b) entre la norma de la función, de modo que F(E) se mantiene de orden uno, pero conserva su signo y sus ceros. Por la misma razón, el método de la secante usa la variante de Illinois, que conserva siempre un intervalo con cambio de signo.</p></details>
+<details><summary>Disparar desde ambos extremos</summary><p>En las regiones clásicamente prohibidas, integrar hacia fuera amplifica cualquier error. Por eso, en la práctica se integra desde ambos extremos hacia un punto interior y se comparan las derivadas logarítmicas ψ′/ψ. Para los potenciales de la aplicación, disparar desde un solo extremo es suficientemente preciso.</p></details>
+<p>Simplificaciones: las unidades se eligen de modo que ħ²/2m = 1; los extremos del intervalo sustituyen al infinito para el oscilador, el pozo finito y el pozo doble; los niveles se buscan recorriendo F(E) en 600 energías, seguido de bisección.</p>
+<p>Fuentes: B. V. Numerov, Astron. Nachr. 230, 359 (1927); D. R. Hartree, <i>The Calculation of Atomic Structures</i> (1957); J. Stoer, R. Bulirsch, <i>Introduction to Numerical Analysis</i>, cap. 7; S. E. Koonin, D. C. Meredith, <i>Computational Physics</i> (1990); D. J. Griffiths, <i>Introduction to Quantum Mechanics</i>, cap. 2; V. V. Nesvizhevsky et al., Nature 415, 297 (2002). Aplicaciones relacionadas en esta serie: <a href="../fem-eigen/es.html" style="color:var(--sky)">problemas de valores propios con elementos finitos</a>, <a href="../roots/es.html" style="color:var(--sky)">ecuaciones no lineales</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: el disparo en la física</h2>
+<p>Lectura opcional: átomos, neutrones y trayectorias.</p>
+<details><summary>La estructura de los átomos</summary>
+<p>En los años veinte y treinta, Douglas Hartree calculó las funciones de onda de átomos con muchos electrones integrando la ecuación radial para energías de prueba, a mano y después con un analizador diferencial mecánico, hasta que la solución encajaba en ambos extremos. El método autoconsistente que lleva su nombre contenía estos disparos en cada iteración.</p>
+</details>
+<details><summary>Neutrones que rebotan en un espejo</summary>
+<p>En 2002, en el Instituto Laue–Langevin de Grenoble, se observaron los niveles cuánticos de neutrones muy lentos que caen y rebotan sobre un espejo horizontal. El potencial es el lineal de la aplicación, y las alturas características de los estados, del orden de diez micrómetros, corresponden a los ceros de la función de Airy.</p>
+</details>
+<details><summary>El disparo propiamente dicho</summary>
+<p>El nombre del método viene de la balística: para alcanzar un blanco a una distancia dada, se ajusta el ángulo de tiro hasta que la trayectoria calculada llega al punto deseado. La misma idea se usa para las trayectorias de las sondas espaciales, cuyas posiciones de salida y de llegada están fijadas y cuya velocidad inicial es desconocida.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: el método de disparo",
+ "pc":["ψ(a) = 0, ψ(a + h) = un valor pequeño","Numerov: ψₙ₊₁ = [2(1 + 5h²fₙ/12)ψₙ − (1 − h²fₙ₋₁/12)ψₙ₋₁] / (1 − h²fₙ₊₁/12),  f = V − E","objetivo: F(E) = ψ(b)/‖ψ‖","buscar E con F(E) = 0: bisección o secante"],
+ "now":(e,f,n)=>`E = <b>${e}</b><br>F(E) = <b>${f}</b><br>nodos en ψ: <b>${n}</b>`,
+ "f0":"Potencial, energía de prueba y ψ disparada desde la izquierda","drag":"arrastra la línea de energía","f1":"Objetivo F(E) = ψ(b)/‖ψ‖ frente a la energía","f2a":"Convergencia de la búsqueda: |E − Eₙ|","it":"iteración","bis":"bisección","sec":"secante (Illinois)","f2b":"Niveles hallados","ex":"exacto","nm":"numérico",
+ "tb":["Energía de prueba E","Objetivo F(E)","Nivel numérico más cercano","Valor exacto","Error relativo","Número de niveles bajo Eₘₐₓ"],"none":"—","of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const AIRY=[2.338107410459767,4.087949444130970,5.520559828095551,6.786708090071759,7.944133587120853,9.022650853340980,10.04017434155809,11.00852430373326];
+function finiteWell(V0,a){// even/odd levels of V=0 for |x|<a, V0 outside: exact transcendental equations
+  const out=[],k0=Math.sqrt(V0);for(let p=0;p<2;p++){const g=q=>{const ka=q*a,kp=Math.sqrt(Math.max(0,V0-q*q));return p===0?q*Math.sin(ka)-kp*Math.cos(ka):q*Math.cos(ka)+kp*Math.sin(ka);};
+   const n=4000;let pq=1e-9,pv=g(pq);for(let i=1;i<=n;i++){const q=k0*i/n*(1-1e-12),v=g(q);if(pv*v<0){let lo=pq,hi=q;for(let it=0;it<80;it++){const m=(lo+hi)/2;g(lo)*g(m)<=0?hi=m:lo=m;}const qq=(lo+hi)/2;// reject poles of the tangent form: we use the regular forms above, so roots are genuine
+     out.push(qq*qq);}pq=q;pv=v;}}return out.sort((x,y)=>x-y);}
+const POT={box:{a:0,b:1,V:x=>0,E:[0,200],ex:n=>((n+1)*Math.PI)**2},
+ ho:{a:-6,b:6,V:x=>x*x,E:[0,12],ex:n=>2*n+1},
+ fw:{a:-4,b:4,V:x=>{const d=Math.abs(x)-1;return Math.abs(d)<1e-9?10:d<0?0:20;},E:[0,20],ex:null},
+ dw:{a:-3,b:3,V:x=>8*(x*x-1)**2,E:[0,14],ex:null},
+ lin:{a:0,b:14,V:x=>x,E:[0,10],ex:n=>AIRY[n]}};
+POT.fw.ex=(()=>{const L=finiteWell(20,1);return n=>L[n];})();
+const P={pot:'ho',N:400,E:1.6,hist:null};
+const pot=()=>POT[P.pot];
+function shoot(E,N=P.N,p=pot()){const h=(p.b-p.a)/N,h2=h*h/12,ps=new Float64Array(N+1),f=i=>p.V(p.a+i*h)-E;ps[0]=0;ps[1]=1e-6;let fm=f(0),f0=f(1);
+  for(let i=1;i<N;i++){const fp=f(i+1);ps[i+1]=(2*(1+5*h2*f0)*ps[i]-(1-h2*fm)*ps[i-1])/(1-h2*fp);fm=f0;f0=fp;if(!isFinite(ps[i+1])){for(let j=i+1;j<=N;j++)ps[j]=ps[i];break;}}
+  let s=0;for(let i=0;i<=N;i++)s+=ps[i]*ps[i];const nr=Math.sqrt(s*h)||1;for(let i=0;i<=N;i++)ps[i]/=nr;return ps;}
+const F=(E,N)=>{const ps=shoot(E,N);return ps[ps.length-1];};
+function nodes(ps){// sign changes, ignoring the diverging tail beyond the last turning region
+  let c=0,last=0;const N=ps.length-1,m=Math.max(...Array.from(ps,Math.abs));for(let i=1;i<N;i++){if(Math.abs(ps[i])<1e-4*m)continue;const s=Math.sign(ps[i]);if(last&&s!==last)c++;last=s;}return c;}
+function bisect(lo,hi,N,rec){let flo=F(lo,N);for(let it=0;it<60;it++){const m=(lo+hi)/2,fm=F(m,N);if(rec)rec.push(m);if(flo*fm<=0)hi=m;else{lo=m;flo=fm;}if(hi-lo<1e-13*Math.max(1,Math.abs(hi)))break;}return(lo+hi)/2;}
+function secant(a,b,N,rec){// secant steps that keep a sign-changing interval (Illinois variant)
+  let fa=F(a,N),fb=F(b,N);for(let it=0;it<40;it++){const c=b-fb*(b-a)/(fb-fa),fc=F(c,N);rec.push(c);if(fc*fb<0){a=b;fa=fb;}else fa/=2;b=c;fb=fc;if(Math.abs(b-a)<1e-13*Math.max(1,Math.abs(b))||fc===0)break;}return b;}
+let LV=null;function levels(){if(LV&&LV.k===P.pot+P.N)return LV.v;const p=pot(),M=600,v=[];let pe=p.E[0]+1e-9,pf=F(pe);for(let i=1;i<=M;i++){const e=p.E[0]+(p.E[1]-p.E[0])*i/M,fe=F(e);if(pf*fe<0)v.push(bisect(pe,e,P.N));pe=e;pf=fe;}LV={k:P.pot+P.N,v};return v;}
+function bracket(E){const p=pot(),d=(p.E[1]-p.E[0])/600;let lo=E,hi=E,flo=F(lo),fhi=flo;for(let k=0;k<600;k++){lo=Math.max(p.E[0]+1e-9,lo-d);hi=Math.min(p.E[1],hi+d);const a=F(lo),b=F(hi);if(a*flo<0)return[lo,lo+d];if(b*fhi<0)return[hi-d,hi];flo=a;fhi=b;}return null;}
+function hist(){const br=bracket(P.E);if(!br)return null;const rb=[],rs=[];const Eb=bisect(br[0],br[1],P.N,rb);secant(br[0],br[1],P.N,rs);return{rb,rs,E:Eb};}
+function findLevel(){const H=hist();if(!H)return;P.E=H.E;P.hist=H;syncE();draw();}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0],p=pot();cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?54:36,B=H-28,eT=p.E[1]*1.08,X=x=>L+(R-L)*(x-p.a)/(p.b-p.a),Y=e=>B-(B-Tp)*e/eT;G0={L,R,Tp,B,Y,eT};
+  cx.save();cx.beginPath();cx.rect(L,Tp-20,R-L,B-Tp+20);cx.clip();
+  cx.fillStyle='rgba(201,167,255,.1)';cx.beginPath();cx.moveTo(X(p.a),B);for(let i=0;i<=600;i++){const x=p.a+(p.b-p.a)*i/600;cx.lineTo(X(x),Y(Math.min(eT*1.3,p.V(x))));}cx.lineTo(X(p.b),B);cx.closePath();cx.fill();
+  cx.strokeStyle='#dccdf7';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=600;i++){const x=p.a+(p.b-p.a)*i/600;const y=Y(Math.min(eT*1.3,p.V(x)));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
+  if(P.pot==='box'||P.pot==='lin'){cx.fillStyle='rgba(201,167,255,.25)';cx.fillRect(L,Tp-20,4,B-Tp+20);if(P.pot==='box')cx.fillRect(R-4,Tp-20,4,B-Tp+20);}
+  const lv=levels(),amp=(B-Tp)*.09;for(const e of lv){cx.strokeStyle='rgba(95,245,240,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(e));cx.lineTo(R,Y(e));cx.stroke();}
+  const ps=shoot(P.E),N=ps.length-1,h=(p.b-p.a)/N,al=[];for(let i=0;i<=N;i++)if(p.V(p.a+i*h)<=P.E)al.push(Math.abs(ps[i]));const m=Math.max(1e-9,...(al.length>3?al:Array.from(ps.slice(0,Math.floor(N*.75)),Math.abs))),k=amp*1.6/m;
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.5;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(L,Y(P.E));cx.lineTo(R,Y(P.E));cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#ff6fb5';cx.lineWidth=2.4;cx.beginPath();for(let i=0;i<=N;i++){const y=Math.max(Tp-18,Math.min(B,Y(P.E)-k*ps[i]));i?cx.lineTo(X(p.a+i*h),y):cx.moveTo(X(p.a),y);}cx.stroke();cx.restore();
+  lab(cx,'V(x)',L+6,Tp+2);lab(cx,'E',L-6,Y(P.E)+4,'right','#ffd166');for(const e of[0,p.E[1]/2,p.E[1]])lab(cx,dec(e,0),L-6,Y(e)+4,'right');lab(cx,dec(p.a,0),X(p.a),B+16,'center');lab(cx,dec(p.b,0),X(p.b),B+16,'center');lab(cx,'x',(L+R)/2,B+16,'center');
+  lab(cx,T.f0,14,20,'left','#c9a7ff',nar?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':F14);lab(cx,'↕ '+T.drag,R,nar?38:20,'right','#ffd166');}
+function draw1(){const{x:cx,W,H}=CV[1],p=pot();cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=40,R=W-12,Tp=34,B=H-34,M=300,fs=[];for(let i=0;i<=M;i++)fs.push(F(p.E[0]+(p.E[1]-p.E[0])*i/M));
+  const sc=Math.max(...fs.map(Math.abs))||1,X=e=>L+(R-L)*(e-p.E[0])/(p.E[1]-p.E[0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/sc;cx.strokeStyle='rgba(201,167,255,.4)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
+  cx.strokeStyle='#5ff5f0';cx.lineWidth=1.8;cx.beginPath();fs.forEach((v,i)=>{const x=X(p.E[0]+(p.E[1]-p.E[0])*i/M);i?cx.lineTo(x,Y(v)):cx.moveTo(x,Y(v));});cx.stroke();
+  for(const e of levels()){cx.fillStyle='#8be36b';cx.beginPath();cx.arc(X(e),Y(0),4,0,TAU);cx.fill();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(P.E),Y(F(P.E)),5.5,0,TAU);cx.fill();lab(cx,dec(p.E[0],0),L,B+16,'center');lab(cx,dec(p.E[1],0),R,B+16,'center');lab(cx,'E',(L+R)/2,B+16,'center');}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H,p=pot();cx.clearRect(0,0,W,H);lab(cx,T.f2a,14,20,'left','#c9a7ff',F14);
+  const L=46,R=w-14,Tp=40,B=hh-34,X=i=>L+(R-L)*i/40,Y=e=>B-(B-Tp)*(Math.max(-15,Math.min(2,Math.log10(Math.max(e,1e-30))))+15)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(const i of[0,10,20,30,40])lab(cx,String(i),X(i),B+16,'center');lab(cx,T.it,R,B+30,'right');
+  if(P.hist){const Er=P.hist.E;for(const[k,col]of[['rb','#ff9f5a'],['rs','#8be36b']]){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=1.8;cx.beginPath();P.hist[k].forEach((e,i)=>{const y=Y(Math.abs(e-Er)/Math.max(1,Math.abs(Er)));i?cx.lineTo(X(i+1),y):cx.moveTo(X(i+1),y);});cx.stroke();P.hist[k].forEach((e,i)=>{cx.beginPath();cx.arc(X(i+1),Y(Math.abs(e-Er)/Math.max(1,Math.abs(Er))),2.5,0,TAU);cx.fill();});}}
+  cx.fillStyle='#ff9f5a';cx.fillRect(L+6,Tp+2,12,3);lab(cx,T.bis,L+22,Tp+7,'left','#ff9f5a');cx.fillStyle='#8be36b';cx.fillRect(L+6,Tp+18,12,3);lab(cx,T.sec,L+22,Tp+23,'left','#8be36b');
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',F14);const lv=levels(),L2=ox+50,R2=ox+w-14,T2=oy+40,B2=oy+hh-24,Y2=e=>B2-(B2-T2)*(e-p.E[0])/(p.E[1]-p.E[0]);
+  cx.strokeStyle='rgba(201,167,255,.4)';cx.beginPath();cx.moveTo(L2,T2);cx.lineTo(L2,B2);cx.stroke();for(const e of[p.E[0],(p.E[0]+p.E[1])/2,p.E[1]])lab(cx,dec(e,0),L2-6,Y2(e)+4,'right');
+  const mid=(L2+R2)/2;lv.forEach((e,n)=>{const ex=p.ex?p.ex(n):NaN;cx.strokeStyle='#5ff5f0';cx.lineWidth=2;cx.beginPath();cx.moveTo(L2+8,Y2(e));cx.lineTo(mid-6,Y2(e));cx.stroke();if(isFinite(ex)){cx.strokeStyle='#fff';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(mid+6,Y2(ex));cx.lineTo(R2-60,Y2(ex));cx.stroke();cx.setLineDash([]);}
+    lab(cx,'n = '+n,R2-4,Y2(e)+4,'right');});lab(cx,T.nm,(L2+mid)/2,B2+16,'center','#5ff5f0');if(p.ex)lab(cx,T.ex,(mid+R2-60)/2,B2+16,'center','#fff');}
+function stats(){const lv=levels();let n=-1,bd=Infinity;lv.forEach((e,i)=>{if(Math.abs(e-P.E)<bd){bd=Math.abs(e-P.E);n=i;}});const ps=shoot(P.E);return{lv,n,En:n>=0?lv[n]:NaN,ex:n>=0&&pot().ex?pot().ex(n):NaN,f:ps[ps.length-1],nd:nodes(ps)};}
+function panel(s){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(P.E,6),sci(s.f,3),s.nd);}
+function table(s){const r=[[T.tb[0],dec(P.E,8)],[T.tb[1],sci(s.f,3)],[T.tb[2],s.n>=0?`n = ${s.n}: ${dec(s.En,8)}`:T.none],[T.tb[3],isFinite(s.ex)?dec(s.ex,8):T.none],[T.tb[4],isFinite(s.ex)?sci(Math.abs(s.En-s.ex)/s.ex,2):T.none],[T.tb[5],String(s.lv.length)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`potential ${P.pot}, N ${P.N}, E ${P.E}`)}`;}
+function syncE(){const p=pot();$('E').value=(P.E-p.E[0])/(p.E[1]-p.E[0])*1000;$('Ev').textContent=dec(P.E,4);}
+function draw(){if(!P.hist)P.hist=hist();const s=stats();draw0();draw1();draw2();panel(s);table(s);mail();$('Nv').textContent=P.N;}
+$('pot').onchange=()=>{P.pot=$('pot').value;const p=pot();P.E=p.E[0]+(p.E[1]-p.E[0])*.13;P.hist=null;syncE();draw();};
+$('E').oninput=()=>{const p=pot();P.E=p.E[0]+(p.E[1]-p.E[0])*$('E').value/1000;P.hist=null;syncE();draw();};
+$('N').oninput=()=>{P.N=+$('N').value;P.hist=null;draw();};$('go').onclick=findLevel;
+{const c=$('c0');let drag=false;const py=e=>{const r=c.getBoundingClientRect();return e.clientY-r.top;},setE=y=>{const p=pot();P.E=Math.max(p.E[0],Math.min(p.E[1],(G0.B-y)/(G0.B-G0.Tp)*G0.eT));P.hist=null;syncE();draw();};
+ c.addEventListener('pointerdown',e=>{if(!G0)return;drag=true;c.setPointerCapture(e.pointerId);setE(py(e));e.preventDefault();});c.addEventListener('pointermove',e=>{if(drag)setE(py(e));});
+ const up=()=>{drag=false;};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.style.touchAction='none';}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,POT,shoot,F,levels,findLevel,stats,nodes,draw,syncE};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();syncE();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

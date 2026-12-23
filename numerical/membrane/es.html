@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modos de vibración de las membranas</title>
+<meta name="description" content="Aplicación interactiva: los modos propios de una membrana fija en el borde, calculados con elementos finitos en 2D. Tambores con forma de círculo, cuadrado, rectángulo, triángulo, L y guitarra, líneas nodales, animación de la vibración, ley de Weyl y estados de un punto cuántico 2D.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/membrane/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/membrane/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/membrane/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/membrane/">
+<link rel="canonical" href="https://adrianradu.com/numerical/membrane/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modos de vibración de las membranas">
+<meta property="og:description" content="Aplicación interactiva: los modos propios de una membrana fija en el borde, calculados con elementos finitos en 2D. Tambores con forma de círculo, cuadrado, rectángulo, triángulo, L y guitarra, líneas nodales, animación de la vibración, ley de Weyl y estados de un punto cuántico 2D.">
+<meta property="og:url" content="https://adrianradu.com/numerical/membrane/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/membrane/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}@media(max-width:600px){#f0{aspect-ratio:1/1}}#ml{font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 4px}#ml td{text-align:right;padding:2px 4px}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Modos de vibración de las membranas</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Un tambor no tiene armónicos enteros como una cuerda: sus frecuencias propias dependen de la <span class="hl hw">forma de la membrana</span>. Los elementos finitos las calculan como valores propios del problema <span class="hl hc">K u = λ M u</span> en una malla de triángulos. Los mismos números son también los <span class="hl hb">niveles de energía</span> de un electrón encerrado en un punto cuántico con la misma forma.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Modos de las membranas — figura 1 de 3: el modo elegido, coloreado según el desplazamiento, con sus líneas nodales, o la membrana vibrando en perspectiva"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Modos de las membranas — figura 2 de 3: el número de modos con valor propio menor que λ, comparado con la ley de Weyl"></canvas></div>
+<div class="pc"><h3>Iteración de subespacio</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Modos de las membranas — figura 3 de 3: los 12 primeros modos de la membrana, con la razón de frecuencias respecto al modo fundamental"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Un modo se elige con los botones, con un clic en una miniatura de la figura inferior o en una fila de la tabla de la derecha. El tamaño de la malla se aplica al soltar el control.</p>
+<h3>Escenario 1. El tambor redondo</h3><ol><li>Ajustes iniciales: membrana circular, tamaño de la malla h = 0,06. Mira la galería inferior y la columna f/f₁ de la tabla.</li><li>Marca «animación 3D» y recorre los primeros modos con los botones.</li></ol>
+<p><b>Qué observas:</b> las frecuencias no son múltiplos enteros de la fundamental, como en una cuerda: las razones exactas son 1,593; 2,136; 2,295; 2,653; 2,917, dadas por los ceros de las funciones de Bessel (aquí, con la malla dada: 1,601; 2,161; 2,327; 2,707; 2,990). Por eso un tambor no tiene una altura musical clara. Los modos vienen en parejas con la misma frecuencia, girados uno respecto al otro, salvo los de simetría circular, como el modo 6, con una línea nodal en forma de círculo.</p>
+<h3>Escenario 2. Las líneas nodales</h3><ol><li>Elige el cuadrado y mira los modos 2–3 y 5–6 en la galería.</li><li>Cambia después al triángulo equilátero y al rectángulo 9×4.</li></ol>
+<p><b>Qué observas:</b> las líneas blancas son las líneas nodales, donde la membrana queda quieta; la arena esparcida sobre una placa vibrante se acumula justo sobre ellas (figuras de Chladni). Para el cuadrado, λ = (m² + n²)π²/a², y los modos (1, 2) y (2, 1) tienen la misma frecuencia: cualquier combinación de ellos también es un modo, por eso las líneas nodales calculadas pueden aparecer inclinadas. En el rectángulo largo, los primeros modos tienen cada vez más líneas nodales transversales, como una cuerda ancha.</p>
+<h3>Escenario 3. La convergencia</h3><ol><li>Círculo, tamaño de la malla h = 0,12; lee el error de λ₁. Repite con h = 0,06 y h = 0,03.</li><li>Repite con la forma de L.</li></ol>
+<p><b>Qué observas:</b> para el círculo, el error de λ₁ baja de 2,5 % a 0,65 % y a 0,16 %: 4 veces cada vez que el tamaño se divide por dos, como h². Todos los valores calculados son mayores que los exactos, como en cualquier método de Rayleigh–Ritz. Para la forma de L, el error baja de 11 % a 2,9 % y a 0,93 %: más despacio en el último paso (unas 3 veces), a causa de la esquina entrante, donde el modo tiene una singularidad.</p>
+<h3>Escenario 4. Modos altos</h3><ol><li>Círculo, h = 0,06. Lee la columna «error» para los modos 1–12.</li></ol>
+<p><b>Qué observas:</b> el error crece con el número del modo: 0,65 % para el primero, 3 % para el cuarto, 7 % para el duodécimo. Un modo con muchas líneas nodales tiene pocos nodos de la malla en cada «trozo», exactamente como en una dimensión. Los modos altos necesitan una malla fina.</p>
+<h3>Escenario 5. La ley de Weyl</h3><ol><li>Mira la figura de la izquierda: los escalones rosas cuentan los modos con valor propio menor que λ. Cambia las formas.</li></ol>
+<p><b>Qué observas:</b> el número de modos crece casi linealmente con λ, siguiendo la curva de Weyl, N(λ) ≈ Aλ/4π − L√λ/4π, donde A es el área y L el perímetro. Para el círculo, por debajo de λ₂₀ la curva predice 22 modos, y la malla encuentra 20. Así, del espectro de un tambor se pueden deducir su área y su perímetro. La pregunta «¿se puede oír la forma de un tambor?» recibió en 1992 la respuesta «no siempre»: hay tambores distintos con exactamente el mismo espectro.</p>
+<h3>Escenario 6. El punto cuántico</h3><ol><li>Marca «interpretación: punto cuántico» y mira la columna E/E₁.</li></ol>
+<p><b>Qué observas:</b> para un electrón encerrado en una región con paredes impenetrables, la ecuación de Schrödinger estacionaria tiene la misma forma: −Δψ = (2mE/ħ²)ψ, con ψ = 0 en el borde. Los valores propios se convierten en energías y los modos en funciones de onda; el color muestra el signo de ψ, y |ψ|² la densidad de probabilidad. Las energías crecen como λ, no como √λ: para el círculo, E₂/E₁ ≈ 2,56.</p>
+
+</div>
+</div>
+<aside>
+<h2>La membrana</h2>
+<div><label for="sh">Forma</label><select id="sh"><option value="circle" selected>círculo</option><option value="square">cuadrado</option><option value="rect">rectángulo 9×4</option><option value="tri">triángulo equilátero</option><option value="L">forma de L</option><option value="guitar">guitarra</option></select></div>
+<div><label for="h">Tamaño de la malla h: <b id="hv"></b></label><input id="h" type="range" min="0.03" max="0.12" step="0.005" value="0.06"></div>
+<h2>Los modos</h2>
+<div class="row"><button id="pv">◀ Modo anterior</button><button id="nx">Modo siguiente ▶</button></div>
+<label class="ck"><input type="checkbox" id="an">animación 3D</label>
+<label class="ck"><input type="checkbox" id="nd" checked>líneas nodales</label>
+<label class="ck"><input type="checkbox" id="qm">interpretación: punto cuántico</label>
+<table id="ml"></table>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>La ecuación de la membrana</summary><p>Una membrana tensada con tensión por unidad de longitud τ y densidad superficial σ cumple la ecuación de ondas ∂²u/∂t² = c²Δu, con c² = τ/σ. Un modo propio tiene la forma u = φ(x, y)·cos ωt, donde −Δφ = λφ y ω = c√λ. Con φ = 0 en el borde (membrana fija), los valores λ son positivos y forman una sucesión que crece hasta infinito.</p></details>
+<details><summary>El problema discreto</summary><p>Con elementos lineales sobre triángulos, la forma débil da K U = λ M U, con la matriz de rigidez K, como en la aplicación sobre el ensamblaje en 2D, y la matriz de masa consistente M, con entradas A/12·(2 en la diagonal, 1 en el resto) para cada triángulo. Los valores calculados son cotas superiores de los exactos, y el error baja como h² para modos suaves.</p></details>
+<details><summary>La iteración de subespacio</summary><p>Se calculan 20 modos a la vez. A partir de 30 vectores aleatorios, se resuelve repetidamente K Y = M X, con K factorizada una sola vez (Cholesky en banda, tras una renumeración de Cuthill–McKee); después el problema se proyecta sobre el subespacio de los vectores Y y se resuelve exactamente (método de Rayleigh–Ritz). Las iteraciones se detienen cuando los 20 primeros valores dejan de cambiar. Cada iteración reduce las componentes de los modos altos en el factor λᵢ/λ₃₁.</p></details>
+<details><summary>Los valores exactos</summary><p>Círculo de radio R: λ = (j/R)², donde j son los ceros de las funciones de Bessel Jₘ. Cuadrado de lado a: λ = (m² + n²)π²/a²; rectángulo a × b: λ = π²(m²/a² + n²/b²). Triángulo equilátero de lado s: λ = 16π²(m² + mn + n²)/(9s²), con m, n ≥ 1 (Lamé). Forma de L: los valores de referencia calculados por Fox, Henrici y Moler, con el primer λ = 9,6397 para brazos de anchura 1. Para la guitarra no hay fórmula.</p></details>
+<p>Simplificaciones: membrana ideal, sin rigidez a la flexión y sin aire; amplitudes pequeñas; elementos lineales; los bordes circulares se aproximan con polígonos; para el punto cuántico, masa efectiva constante y paredes infinitas.</p>
+<p>Fuentes: Lord Rayleigh, <i>The Theory of Sound</i>, vol. 1, cap. 9 (1877); E. F. F. Chladni, <i>Entdeckungen über die Theorie des Klanges</i> (1787); M. Kac, Amer. Math. Monthly 73, 1 (1966); C. Gordon, D. Webb y S. Wolpert, Bull. Amer. Math. Soc. 27, 134 (1992); L. Fox, P. Henrici y C. Moler, SIAM J. Numer. Anal. 4, 89 (1967); K.-J. Bathe, <i>Finite Element Procedures</i>, cap. 11. Aplicaciones relacionadas en esta serie: <a href="../fem-eigen/es.html" style="color:var(--sky)">valores propios con elementos finitos en 1D</a>, <a href="../fem2d/es.html" style="color:var(--sky)">funciones de forma y ensamblaje en 2D</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: tambores, violines y electrones</h2>
+<p>Lectura opcional: de las figuras de Chladni a los puntos cuánticos de las pantallas.</p>
+<details><summary>Las figuras de Chladni</summary>
+<p>A finales del siglo XVIII, Ernst Chladni esparcía arena sobre placas metálicas y las hacía vibrar con un arco. La arena se acumulaba en las líneas nodales y dibujaba figuras que lo hicieron famoso en toda Europa. Las placas vibran de otro modo que las membranas, porque resisten la flexión, pero la idea de las líneas nodales es la misma. Los constructores de violines usan todavía estas figuras para ajustar el grosor de las tapas.</p>
+</details>
+<details><summary>¿Se puede oír la forma de un tambor?</summary>
+<p>En 1966, Mark Kac preguntó si el espectro de un tambor determina su forma. La ley de Weyl muestra que el espectro da el área y el perímetro. En 1992, Gordon, Webb y Wolpert construyeron dos tambores poligonales distintos con exactamente las mismas frecuencias propias: la forma no siempre se puede oír. Los cálculos con elementos finitos confirmaron numéricamente que los dos espectros coinciden.</p>
+</details>
+<details><summary>Puntos cuánticos</summary>
+<p>Un punto cuántico es una región de semiconductor de unos pocos nanómetros en la que los electrones quedan encerrados como en un «tambor» cuántico. Sus niveles de energía dependen del tamaño y de la forma, y el color de la luz emitida se elige con el tamaño: los puntos más pequeños emiten hacia el azul. Los niveles se calculan con elementos finitos, como aquí, pero con masas efectivas y potenciales distintos en cada material.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: modos de vibración de las membranas",
+ "pc":["ensambla K (rigidez) y M (masa) en los triángulos","impone u = 0 en el borde","elige p vectores iniciales","repite: Y = K⁻¹ M X","  proyecta: (Yᵀ K Y) q = λ (Yᵀ M Y) q","  X = Y q, hasta que λ deje de cambiar"],
+ "mem":"membrana: ω = √λ (c = 1)","qd":"punto cuántico: E = λ (ħ²/2m = 1)","cq":"E/E₁","mode":(k,l)=>`modo ${k}: λ = ${l}`,"exact":"exacto","err":"error","ff":"f/f₁","cols":["k","λ","exacto","error","f/f₁"],
+ "wey":"Número de modos por debajo de λ y ley de Weyl","wl":"Weyl: Aλ/4π − L√λ/4π","st":"modos calculados","gal":"Los 12 primeros modos (clic para elegir)","nod":"líneas nodales",
+ "it":(n,i)=>`Incógnitas: <b>${n}</b>. Iteraciones de subespacio: <b>${i}</b>.`,
+ "tb":["Nodos (total; incógnitas)","Triángulos","λ₁ calculado; exacto","Error relativo de λ₁","Área A; perímetro L","Iteraciones de subespacio"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PI=Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=x=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,e>=1?2:Math.max(2,2-e)):dec(m,2)+'·10'+sup(e);};
+// ---- shapes in the unit box; exact Dirichlet eigenvalues where known
+const C=(x,y,r)=>({t:'c',c:[x,y],r}),PG=p=>({t:'p',p});
+const J=[[2.404826,1],[3.831706,2],[5.135622,2],[5.520078,1],[6.380162,2],[7.015587,2],[7.588342,2],[8.417244,2],[8.653728,1],[8.771484,2],[9.761023,2],[9.936110,2],[10.173468,2],[11.064709,1]];
+const SH={circle:{o:C(.5,.5,.45),ex:()=>J.flatMap(([j,m])=>Array(m).fill((j/.45)**2))},
+ square:{o:PG([[.1,.1],[.9,.1],[.9,.9],[.1,.9]]),ex:()=>{const o=[];for(let m=1;m<8;m++)for(let n=1;n<8;n++)o.push((m*m+n*n)*PI*PI/.64);return o.sort((a,b)=>a-b);}},
+ tri:{o:PG([[.05,.11],[.95,.11],[.5,.11+.45*Math.sqrt(3)]]),ex:()=>{const o=[],s=.9;for(let m=1;m<9;m++)for(let n=1;n<9;n++)o.push(16*PI*PI/(9*s*s)*(m*m+m*n+n*n));return o.sort((a,b)=>a-b);}},
+ L:{o:PG([[.1,.1],[.9,.1],[.9,.5],[.5,.5],[.5,.9],[.1,.9]]),ex:()=>[9.6397238445,15.19725192,19.7392088022,29.52148111,31.91263596].map(v=>v/.16)},
+ rect:{o:PG([[.05,.3],[.95,.3],[.95,.7],[.05,.7]]),ex:()=>{const o=[];for(let m=1;m<14;m++)for(let n=1;n<5;n++)o.push(PI*PI*(m*m/.81+n*n/.16));return o.sort((a,b)=>a-b);}},
+ guitar:{o:PG((()=>{const w=t=>Math.max(.3*Math.sqrt(Math.max(0,1-((t-.3)/.3)**2)),.215*Math.sqrt(Math.max(0,1-((t-.76)/.24)**2)),t>.35&&t<.7?.17:0),R=[],Lf=[];
+   for(let k=0;k<=60;k++){const t=k/60,y=.08+.84*t,x=w(t);if(x>1e-6||k===0||k===60){R.push([.5+x,y]);if(x>1e-6)Lf.unshift([.5-x,y]);}}return R.concat(Lf);})()),ex:null}};
+function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+const inL=(l,x,y)=>l.t==='c'?Math.hypot(x-l.c[0],y-l.c[1])<l.r:inPoly(l.p,x,y);
+function dSeg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
+const dL=(l,x,y)=>l.t==='c'?Math.abs(Math.hypot(x-l.c[0],y-l.c[1])-l.r):Math.min(...l.p.map((q,i)=>dSeg(x,y,q,l.p[(i+1)%l.p.length])));
+function bnodes(l,h){const o=[];if(l.t==='c'){const n=Math.max(12,Math.round(TAU*l.r/h));for(let i=0;i<n;i++)o.push([l.c[0]+l.r*Math.cos(TAU*i/n),l.c[1]+l.r*Math.sin(TAU*i/n)]);return o;}
+  const p=l.p;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/h));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}return o;}
+function circ(p,a,b,c){const[ax,ay]=p[a],[bx,by]=p[b],[cx,cy]=p[c],d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));if(Math.abs(d)<1e-18)return[0,0,Infinity];
+  const ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d;return[ux,uy,(ax-ux)**2+(ay-uy)**2];}
+function delaunay(pts,keep){const n=pts.length,p=pts.map((q,i)=>{const a=Math.sin(i*12.9898)*43758.5453,b=Math.sin(i*78.233)*24634.6345;return[q[0]+2e-8*(a-Math.floor(a)-.5),q[1]+2e-8*(b-Math.floor(b)-.5)];}).concat([[-1.2,-.6],[2.2,-.6],[.5,2.4]]);
+  let tr=[[n,n+1,n+2,...circ(p,n,n+1,n+2)]];const ord=[...Array(n).keys()].sort((i,j)=>{const a=Math.floor(pts[i][1]*20),b=Math.floor(pts[j][1]*20);return a-b||((a%2?-1:1)*(pts[i][0]-pts[j][0]));});
+  for(const k of ord){const[x,y]=p[k],bad=[],kp=[];for(const t of tr)((x-t[3])**2+(y-t[4])**2<t[5]*(1+1e-12)?bad:kp).push(t);const ed=new Map();
+    for(const t of bad)for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){const key=a<b?a+','+b:b+','+a;ed.set(key,ed.has(key)?null:[a,b]);}tr=kp;for(const e of ed.values())if(e)tr.push([e[0],e[1],k,...circ(p,e[0],e[1],k)]);}
+  return tr.filter(t=>t[0]<n&&t[1]<n&&t[2]<n).map(t=>t.slice(0,3)).filter(keep);}
+// ---- mesh and matrices
+const P={sh:'circle',h:.06,k:0,qm:false,anim:false,nod:true};
+let pts=[],bnd=[],tri=[],free=[],lam=[],V=[],its=0,A0=0,L0=0;
+function build(){const l=SH[P.sh].o,h=P.h;pts=bnodes(l,h);bnd=pts.map(()=>true);const dy=h*Math.sqrt(3)/2;
+  for(let j=-Math.ceil(.6/dy);j*dy<=.6;j++)for(let i=-Math.ceil(.6/h)-1;i*h<=.6+h;i++){const x=.5+i*h+(Math.abs(j)%2)*h/2,y=.5+j*dy;if(inL(l,x,y)&&dL(l,x,y)>.5*h){pts.push([x,y]);bnd.push(false);}}
+  tri=delaunay(pts,t=>{const x=(pts[t[0]][0]+pts[t[1]][0]+pts[t[2]][0])/3,y=(pts[t[0]][1]+pts[t[1]][1]+pts[t[2]][1])/3;return l.t==='c'||inPoly(l.p,x,y);});
+  A0=tri.reduce((s,t)=>s+area(t),0);L0=0;const b=bnodes(l,h);b.forEach((q,i)=>{const r=b[(i+1)%b.length];L0+=Math.hypot(r[0]-q[0],r[1]-q[1]);});eigen();}
+function area(t){const[a,b,c]=t.map(k=>pts[k]);return Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]))/2;}
+// ---- subspace iteration for the lowest eigenpairs of K u = λ M u
+function eigen(){const n=pts.length;free=[];for(let i=0;i<n;i++)if(!bnd[i])free.push(i);
+  // reverse Cuthill–McKee numbering of the free nodes keeps the Cholesky factor of K inside a narrow band
+  const adj=pts.map(()=>new Set());tri.forEach(t=>{for(const a of t)for(const b of t)if(a!==b&&!bnd[a]&&!bnd[b])adj[a].add(b);});
+  const seen=new Set(),ord=[];while(ord.length<free.length){let s=-1;for(const i of free)if(!seen.has(i)&&(s<0||adj[i].size<adj[s].size))s=i;const q=[s];seen.add(s);
+    while(q.length){const v=q.shift();ord.push(v);[...adj[v]].filter(w=>!seen.has(w)).sort((a,b)=>adj[a].size-adj[b].size).forEach(w=>{seen.add(w);q.push(w);});}}ord.reverse();
+  const m=ord.length,map=new Int32Array(n).fill(-1);ord.forEach((g,k)=>map[g]=k);const K=Array.from({length:m},()=>new Map()),M=Array.from({length:m},()=>new Map());
+  for(const t of tri){const[a,b,c]=t.map(k=>pts[k]),A2=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]),A=Math.abs(A2)/2,g=[[b[1]-c[1],c[0]-b[0]],[c[1]-a[1],a[0]-c[0]],[a[1]-b[1],b[0]-a[0]]].map(v=>[v[0]/A2,v[1]/A2]);
+    for(let i=0;i<3;i++){const I=map[t[i]];if(I<0)continue;for(let j=0;j<3;j++){const Jj=map[t[j]];if(Jj<0)continue;K[I].set(Jj,(K[I].get(Jj)||0)+A*(g[i][0]*g[j][0]+g[i][1]*g[j][1]));M[I].set(Jj,(M[I].get(Jj)||0)+A/12*(i===j?2:1));}}}
+  let bw=0;K.forEach((r,i)=>r.forEach((v,j)=>bw=Math.max(bw,i-j)));const W=bw+1,Lc=new Float64Array(m*W);K.forEach((r,i)=>r.forEach((v,j)=>{if(j<=i)Lc[i*W+(i-j)]=v;}));
+  for(let i=0;i<m;i++)for(let j=Math.max(0,i-bw);j<=i;j++){let s=Lc[i*W+(i-j)];for(let k=Math.max(0,i-bw,j-bw);k<j;k++)s-=Lc[i*W+(i-k)]*Lc[j*W+(j-k)];if(i===j)Lc[i*W]=Math.sqrt(s);else Lc[i*W+(i-j)]=s/Lc[j*W];}
+  const solveK=b=>{const y=new Float64Array(m);for(let i=0;i<m;i++){let s=b[i];for(let k=Math.max(0,i-bw);k<i;k++)s-=Lc[i*W+(i-k)]*y[k];y[i]=s/Lc[i*W];}
+    for(let i=m-1;i>=0;i--){let s=y[i];for(let k=i+1;k<=Math.min(m-1,i+bw);k++)s-=Lc[k*W+(k-i)]*y[k];y[i]=s/Lc[i*W];}return y;};
+  const mul=(A,x)=>{const y=new Float64Array(m);A.forEach((r,i)=>{let s=0;r.forEach((v,j)=>s+=v*x[j]);y[i]=s;});return y;};
+  const nm=Math.min(20,m),p=Math.min(m,nm+10);let s=12345;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647-.5;};
+  let X=Array.from({length:p},()=>Float64Array.from({length:m},rnd)),prev=null;lam=[];
+  for(its=1;its<=80;its++){const Y=X.map(x=>solveK(mul(M,x))),KY=Y.map(y=>mul(K,y)),MY=Y.map(y=>mul(M,y));
+    const Kr=Y.map(a=>KY.map(b=>a.reduce((t,v,i)=>t+v*b[i],0))),Mr=Y.map(a=>MY.map(b=>a.reduce((t,v,i)=>t+v*b[i],0)));
+    const{val,vec}=geig(Kr,Mr);X=vec.map(q=>{const x=new Float64Array(m);q.forEach((c,k)=>{const y=Y[k];for(let i=0;i<m;i++)x[i]+=c*y[i];});return x;});lam=val.slice(0,nm);
+    if(prev&&lam.every((l,i)=>Math.abs(l-prev[i])<1e-10*l))break;prev=lam.slice();}
+  V=X.slice(0,nm).map(x=>{const u=new Float64Array(n);ord.forEach((g,k)=>u[g]=x[k]);const mx=u.reduce((a,v)=>Math.abs(v)>Math.abs(a)?v:a,0);return u.map(v=>v/mx);});
+  if(P.k>=lam.length)P.k=0;}
+// small dense generalized eigenproblem: Cholesky of B, Jacobi rotations on L⁻¹ A L⁻ᵀ
+function geig(A,B){const p=A.length,L=B.map(r=>r.slice());for(let j=0;j<p;j++){let s=L[j][j];for(let k=0;k<j;k++)s-=L[j][k]**2;L[j][j]=Math.sqrt(Math.max(s,1e-300));for(let i=j+1;i<p;i++){let t=L[i][j];for(let k=0;k<j;k++)t-=L[i][k]*L[j][k];L[i][j]=t/L[j][j];}for(let i=0;i<j;i++)L[i][j]=0;}
+  const inv=r=>{const y=Array(p);for(let i=0;i<p;i++){let s=r[i];for(let k=0;k<i;k++)s-=L[i][k]*y[k];y[i]=s/L[i][i];}return y;};
+  const T1=A.map(r=>inv(r)),Cm=Array.from({length:p},(_,i)=>inv(T1.map(r=>r[i])));const Q=Array.from({length:p},(_,i)=>Array.from({length:p},(_,j)=>i===j?1:0));
+  for(let sw=0;sw<60;sw++){let off=0;for(let i=0;i<p;i++)for(let j=i+1;j<p;j++)off+=Cm[i][j]**2;if(off<1e-26)break;
+    for(let i=0;i<p;i++)for(let j=i+1;j<p;j++){if(Math.abs(Cm[i][j])<1e-300)continue;const th=(Cm[j][j]-Cm[i][i])/(2*Cm[i][j]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<p;k++){const a=Cm[k][i],b=Cm[k][j];Cm[k][i]=c*a-s*b;Cm[k][j]=s*a+c*b;}for(let k=0;k<p;k++){const a=Cm[i][k],b=Cm[j][k];Cm[i][k]=c*a-s*b;Cm[j][k]=s*a+c*b;}for(let k=0;k<p;k++){const a=Q[k][i],b=Q[k][j];Q[k][i]=c*a-s*b;Q[k][j]=s*a+c*b;}}}
+  const idx=[...Array(p).keys()].sort((a,b)=>Cm[a][a]-Cm[b][b]);
+  // back-substitute Lᵀ q = y for each eigenvector
+  const vec=idx.map(c=>{const y=Q.map(r=>r[c]),q=Array(p);for(let i=p-1;i>=0;i--){let s=y[i];for(let k=i+1;k<p;k++)s-=L[k][i]*q[k];q[i]=s/L[i][i];}return q;});return{val:idx.map(c=>Cm[c][c]),vec};}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'3/4':'2/1';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const ST=[[0,[95,215,255]],[.25,[70,95,225]],[.5,[34,18,66]],[.75,[230,70,150]],[1,[255,215,110]]];
+function cmap(t){t=Math.max(0,Math.min(1,t));let i=0;while(i<ST.length-2&&t>ST[i+1][0])i++;const[p,cp]=ST[i],[q,cq]=ST[i+1],u=(t-p)/(q-p);return cp.map((v,k)=>Math.round(v+(cq[k]-v)*u));}
+const LUT=[...Array(256)].map((_,i)=>cmap(i/255));
+// colour the mode u in a square box (x0, y0, size S) pixel by pixel, then draw the nodal lines
+function paint(cx,u,x0,y0,S,nod){const r=devicePixelRatio||1,X=x=>(x0+S*x)*r,Y=y=>(y0+S*(1-y))*r,bx=Math.floor(x0*r),by=Math.floor(y0*r),bw=Math.ceil(S*r)+2,img=cx.getImageData(bx,by,bw,bw),d=img.data;
+  for(const t of tri){const P3=t.map(k=>[X(pts[k][0])-bx,Y(pts[k][1])-by,u[k]]),[a,b,c]=P3,den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-9)continue;
+    const xa=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),xb=Math.min(bw-1,Math.ceil(Math.max(a[0],b[0],c[0]))),ya=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),yb=Math.min(bw-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+    for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){const px=x+.5,py=y+.5,l1=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,l2=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,l3=1-l1-l2;
+      if(l1<-.003||l2<-.003||l3<-.003)continue;const v=l1*a[2]+l2*b[2]+l3*c[2],q=LUT[Math.max(0,Math.min(255,Math.round((.5+.5*v)*255)))],o=4*(y*bw+x);d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255;}}
+  cx.putImageData(img,bx,by);if(!nod)return;cx.strokeStyle='#fff';cx.lineWidth=S>200?1.8:1;cx.beginPath();
+  for(const t of tri){const q=t.map(k=>pts[k]),w=t.map(k=>u[k]),s=[];for(const[i,j]of[[0,1],[1,2],[2,0]])if(w[i]*w[j]<0&&!(bnd[t[i]]&&bnd[t[j]])){const f=w[i]/(w[i]-w[j]);s.push([q[i][0]+f*(q[j][0]-q[i][0]),q[i][1]+f*(q[j][1]-q[i][1])]);}
+    if(s.length===2){cx.moveTo(x0+S*s[0][0],y0+S*(1-s[0][1]));cx.lineTo(x0+S*s[1][0],y0+S*(1-s[1][1]));}}cx.stroke();}
+function outline(cx,x0,y0,S){const l=SH[P.sh].o;cx.beginPath();if(l.t==='c')cx.arc(x0+S*l.c[0],y0+S*(1-l.c[1]),S*l.r,0,TAU);else l.p.forEach((q,i)=>i?cx.lineTo(x0+S*q[0],y0+S*(1-q[1])):cx.moveTo(x0+S*q[0],y0+S*(1-q[1])));cx.closePath();cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=1.5;cx.stroke();}
+let t0=performance.now(),raf=0;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const u=V[P.k];if(!u)return;
+  if(P.anim){// 3D view of the vibrating membrane: z = u·cos(ωt)
+    const w=Math.sqrt(lam[P.k]/lam[0]),ph=Math.cos(TAU*.6*w*(performance.now()-t0)/1000),c30=Math.cos(PI/6),s30=.5,hz=.2,du=pts.map(q=>q[0]-q[1]),dv=pts.map(q=>q[0]+q[1]),ua=Math.min(...du),ub=Math.max(...du),va=Math.min(...dv),vb=Math.max(...dv),S=Math.min((W-40)/((ub-ua)*c30),(H-60)/((vb-va)*s30+2*hz)),ox=W/2-S*c30*(ua+ub)/2,oy=H/2+10+S*s30*(va+vb)/2,X=(x,y)=>ox+S*(x-y)*c30,Y=(x,y,z)=>oy-S*(x+y)*s30-S*hz*z;
+    tri.map((t,e)=>[e,t.reduce((s,k)=>s+pts[k][0]+pts[k][1],0)]).sort((a,b)=>b[1]-a[1]).forEach(([e])=>{const t=tri[e],z=t.map(k=>u[k]*ph);cx.beginPath();t.forEach((k,i)=>{const sx=X(pts[k][0],pts[k][1]),sy=Y(pts[k][0],pts[k][1],z[i]);i?cx.lineTo(sx,sy):cx.moveTo(sx,sy);});cx.closePath();
+      const q=t.map((k,i)=>[pts[k][0],pts[k][1],hz*z[i]]),ux=q[1][0]-q[0][0],uy=q[1][1]-q[0][1],uz=q[1][2]-q[0][2],vx=q[2][0]-q[0][0],vy=q[2][1]-q[0][1],vz=q[2][2]-q[0][2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nn=Math.hypot(nx,ny,nz)||1;if(nz<0){nx=-nx;ny=-ny;nz=-nz;}
+      const lit=.55+.45*Math.max(0,(-.35*nx-.45*ny+.82*nz)/nn),cc=cmap(.5+.5*(z[0]+z[1]+z[2])/3);cx.fillStyle=`rgb(${cc.map(v=>Math.round(v*lit)).join(',')})`;cx.fill();cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=.5;cx.stroke();});}
+  else{const S=Math.min(W-20,H-40),x0=(W-S)/2,y0=(H-S)/2+10;paint(cx,u,x0,y0,S,P.nod);outline(cx,x0,y0,S);}
+  lab(cx,T.mode(P.k+1,sci(lam[P.k])),14,22,'left','#ffd166',F14);lab(cx,P.qm?T.qd:T.mem,W-14,22,'right','#c9a7ff');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.wey,W/2,20,'center','#c9a7ff',F14);const Lx=44,Rx=W-14,Tp=38,B=H-40,lm=lam[lam.length-1]*1.08,nm=lam.length;
+  const X=l=>Lx+(Rx-Lx)*l/lm,Y=n=>B-(B-Tp)*n/(nm+1);cx.strokeStyle='rgba(201,167,255,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(Lx,B);cx.lineTo(Rx,B);cx.moveTo(Lx,B);cx.lineTo(Lx,Tp);cx.stroke();
+  for(let n=0;n<=nm;n+=5)lab(cx,String(n),Lx-6,Y(n)+4,'right');const st=10**Math.floor(Math.log10(lm/3));for(let l=0;l<=lm;l+=st*(lm/st>12?2:1))lab(cx,String(Math.round(l)),X(l),B+16,'center');lab(cx,'λ',Rx,B+30,'right');
+  cx.save();cx.beginPath();cx.rect(Lx,Tp-4,Rx-Lx,B-Tp+4);cx.clip();cx.strokeStyle='#ffd166';cx.lineWidth=1.6;cx.beginPath();for(let l=0;l<=lm;l+=lm/200){const v=Math.max(0,A0*l/(4*PI)-L0*Math.sqrt(l)/(4*PI));l?cx.lineTo(X(l),Y(v)):cx.moveTo(X(l),Y(v));}cx.stroke();
+  cx.strokeStyle='#ff6fb5';cx.lineWidth=2;cx.beginPath();cx.moveTo(Lx,B);lam.forEach((l,i)=>{cx.lineTo(X(l),Y(i));cx.lineTo(X(l),Y(i+1));});cx.lineTo(Rx,Y(nm));cx.stroke();cx.restore();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(lam[P.k]),Y(P.k+1),4,0,TAU);cx.fill();lab(cx,'— '+T.st,Lx+8,Tp+6,'left','#ff6fb5');lab(cx,'— '+T.wl,Lx+8,Tp+22,'left','#ffd166');}
+let GAL=null;
+function draw2(){const{x:cx,W,H}=CV[2];cx.clearRect(0,0,W,H);lab(cx,T.gal,14,20,'left','#c9a7ff',F14);const cols=W<560?3:6,rows=Math.ceil(12/cols),cw=(W-20)/cols,ch=(H-34)/rows,S=Math.min(cw,ch)-22;GAL={cols,cw,ch,S};
+  for(let k=0;k<Math.min(12,V.length);k++){const c=k%cols,r=Math.floor(k/cols),x0=10+c*cw+(cw-S)/2,y0=30+r*ch+2;paint(cx,V[k],x0,y0,S,true);outline(cx,x0,y0,S);if(k===P.k){cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.strokeRect(x0-3,y0-3,S+6,S+6);}
+    lab(cx,(k+1)+'',x0,y0+S+13,'left','#fff');lab(cx,dec(P.qm?lam[k]/lam[0]:Math.sqrt(lam[k]/lam[0]),3),x0+S,y0+S+13,'right','#c9a7ff');}}
+function panel(){const ex=SH[P.sh].ex?SH[P.sh].ex():null;$('now').innerHTML=T.it(free.length,its);
+  $('ml').innerHTML='<tr>'+T.cols.map((c,i)=>`<th>${i===4&&P.qm?T.cq:c}</th>`).join('')+'</tr>'+lam.slice(0,12).map((l,k)=>{const e=ex&&ex[k]!==undefined?ex[k]:null;return `<tr data-k="${k}" class="${k===P.k?'on':''}" style="cursor:pointer;${k===P.k?'background:#ffd16633':''}"><td>${k+1}</td><td>${dec(l,1)}</td><td>${e?dec(e,1):'—'}</td><td>${e?dec(100*(l-e)/e,2)+' %':'—'}</td><td>${dec(P.qm?l/lam[0]:Math.sqrt(l/lam[0]),3)}</td></tr>`;}).join('');
+  [...$('ml').querySelectorAll('tr[data-k]')].forEach(tr=>tr.onclick=()=>{P.k=+tr.dataset.k;draw();});}
+function table(){const ex=SH[P.sh].ex?SH[P.sh].ex():null;const r=[[T.tb[0],`${pts.length}; ${free.length}`],[T.tb[1],String(tri.length)],[T.tb[2],`${dec(lam[0],3)}; ${ex?dec(ex[0],3):'—'}`],[T.tb[3],ex?sci((lam[0]-ex[0])/ex[0]):'—'],[T.tb[4],`${dec(A0,4)}; ${dec(L0,3)}`],[T.tb[5],String(its)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`shape ${P.sh}, h ${P.h}, mode ${P.k+1}, nodes ${pts.length}, view ${P.anim?'3D':'map'}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('hv').textContent=dec(P.h,3);}
+function loop(){draw0();if(P.anim)raf=requestAnimationFrame(loop);}
+// ---- controls
+$('sh').onchange=()=>{P.sh=$('sh').value;P.k=0;build();draw();};$('h').onchange=()=>{P.h=+$('h').value;build();draw();};$('h').oninput=()=>{$('hv').textContent=dec(+$('h').value,3);};
+$('qm').onchange=()=>{P.qm=$('qm').checked;draw();};$('nd').onchange=()=>{P.nod=$('nd').checked;draw();};
+$('an').onchange=()=>{P.anim=$('an').checked;cancelAnimationFrame(raf);if(P.anim){t0=performance.now();loop();}else draw0();};
+$('pv').onclick=()=>{P.k=(P.k+lam.length-1)%lam.length;draw();};$('nx').onclick=()=>{P.k=(P.k+1)%lam.length;draw();};
+$('c2').onclick=e=>{if(!GAL)return;const r=$('c2').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,c=Math.floor((x-10)/GAL.cw),rr=Math.floor((y-30)/GAL.ch),k=rr*GAL.cols+c;if(c>=0&&c<GAL.cols&&k>=0&&k<12&&k<lam.length){P.k=k;draw();}};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');
+window._t={P,get lam(){return lam;},get pts(){return pts;},get its(){return its;},build,draw,SH,get A0(){return A0;},get L0(){return L0;}};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();build();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

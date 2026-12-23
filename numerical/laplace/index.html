@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Laplace equation by relaxation: Jacobi, Gauss–Seidel, SOR</title>
+<meta name="description" content="Interactive app: the electrostatic potential in a box, computed by relaxation on a grid. Electrodes drawn with the mouse, the Jacobi, Gauss–Seidel and successive over-relaxation (SOR) methods, the residual versus iteration, the smooth error that remains and the optimal factor ω.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/laplace/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/laplace/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/laplace/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/laplace/">
+<link rel="canonical" href="https://adrianradu.com/numerical/laplace/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Laplace equation by relaxation: Jacobi, Gauss–Seidel, SOR">
+<meta property="og:description" content="Interactive app: the electrostatic potential in a box, computed by relaxation on a grid. Electrodes drawn with the mouse, the Jacobi, Gauss–Seidel and successive over-relaxation (SOR) methods, the residual versus iteration, the smooth error that remains and the optimal factor ω.">
+<meta property="og:url" content="https://adrianradu.com/numerical/laplace/">
+<meta property="og:image" content="https://adrianradu.com/numerical/laplace/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Laplace equation by relaxation: Jacobi, Gauss–Seidel, SOR</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>In regions without charges the electric potential has a simple property: the value at each point is <span class="hl hw">the average of its surroundings</span>. On a grid it is enough to replace each node repeatedly by the average of its neighbours until nothing changes any more. The method is <span class="hl hc">simple but slow</span>; with a single well-chosen parameter, ω, it becomes <span class="hl hb">tens of times faster</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="The Laplace equation by relaxation — figure 1 of 3: the potential on the grid, the equipotential lines and the electrodes, which can be drawn"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The Laplace equation by relaxation — figure 2 of 3: the relative residual versus the number of iterations"></canvas></div>
+<div class="pc"><h3>The chosen method</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The Laplace equation by relaxation — figure 3 of 3: the remaining error relative to the exact grid solution and the number of iterations versus the relaxation factor ω"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. On the top figure you can draw electrodes at potential +1 or −1, or erase them, with the mouse or a finger; when the mouse is released, relaxation restarts from V = 0. The walls of the box are at potential 0.</p>
+<h3>Scenario 1. The average of the neighbours</h3><ol><li>Initial settings: a 50 × 50 box with the lid at V = 1 and the other walls at 0, the Gauss–Seidel method. Watch the top figure.</li></ol>
+<p><b>What you see:</b> the potential starts from zero inside. The value on the lid propagates downward row by row, and the equipotential lines slowly descend toward their final shape, curved toward the corners. In the bottom left figure the remaining error is a smooth “cushion” without small details: short oscillations disappear in a few steps, but the smooth component decreases very slowly.</p>
+<h3>Scenario 2. Small residual, large error</h3><ol><li>Stop the animation after about 200 iterations and read the table.</li></ol>
+<p><b>What you see:</b> the relative residual has fallen to 2·10⁻³, but the error relative to the grid solution is still 0.2, that is 20 % of the lid potential. Each node is almost the average of its neighbours, so the residual is small, but the whole surface is still too low. A stopping criterion based on the residual alone, without accounting for the speed of convergence, can stop the computation far too early.</p>
+<h3>Scenario 3. Jacobi versus Gauss–Seidel</h3><ol><li>Choose the Jacobi method, then Gauss–Seidel; compare the number of iterations in the bottom right figure.</li></ol>
+<p><b>What you see:</b> for a residual of 10⁻⁶, Jacobi needs about 4230 iterations and Gauss–Seidel 2105, half as many. The difference is that Gauss–Seidel uses the already updated values at once. The convergence factor measured per iteration, 0.9931 for Gauss–Seidel, is very close to 1.</p>
+<h3>Scenario 4. Over-relaxation</h3><ol><li>Press “Use the optimal ω” (ω = 1.884 for n = 50).</li></ol>
+<p><b>What you see:</b> the same residual is reached in 115 iterations, 18 times faster than Gauss–Seidel. SOR takes the Gauss–Seidel step and then goes further in the same direction, by the factor ω. The curve at the bottom right shows a sharp minimum at the optimal ω: an ω slightly too small costs a lot, one too large produces oscillations, and for ω ≥ 2 the method diverges.</p>
+<h3>Scenario 5. The size of the grid</h3><ol><li>Compare the grids 20 × 20, 40 × 40 and 80 × 80, with Gauss–Seidel and with the optimal ω.</li></ol>
+<p><b>What you see:</b> Gauss–Seidel needs about 435, 1435 and 4705 iterations, a number proportional to n². With the optimal ω the number is 50, 95 and 180, proportional to n. Since each iteration costs n² operations, the gain grows with the fineness of the grid.</p>
+<h3>Scenario 6. Your own electrodes</h3><ol><li>Choose the parallel-plate capacitor or draw your own electrodes; also try ω = 1.5.</li></ol>
+<p><b>What you see:</b> between the plates the equipotentials are almost straight and equally spaced: the field is uniform. At the edges of the plates they curve. For electrodes inside the box, the optimal ω of the empty box is no longer exactly the best; sometimes a smaller value, such as 1.5, converges faster, and the curve at the bottom right shows where the minimum really is.</p>
+
+</div>
+</div>
+<aside>
+<h2>Configuration</h2>
+<div><label for="pre">Electrodes</label><select id="pre"><option value="cap" selected>box with the lid at V = 1</option><option value="cond">parallel-plate capacitor</option><option value="wire">charged wire</option><option value="dip">two electrodes ±1</option></select></div>
+<div><label for="tool">Drawing tool</label><select id="tool"><option value="1" selected>electrode +1</option><option value="-1">electrode −1</option><option value="2">eraser</option></select></div>
+<div><label for="n">Grid n × n: <b id="nv"></b></label><input id="n" type="range" min="10" max="120" step="2" value="50"></div>
+<h2>Relaxation</h2>
+<div><label for="m">Method</label><select id="m"><option value="ja">Jacobi</option><option value="gs" selected>Gauss–Seidel</option><option value="sor">SOR (over-relaxation)</option></select></div>
+<div id="ww"><label for="w">Factor ω: <b id="wv"></b></label><input id="w" type="range" min="1" max="1.99" step="0.001" value="1.5"></div>
+<div class="row"><button id="wo">Use the optimal ω</button></div>
+<h2>Animation</h2>
+<div class="row"><button id="pp"></button><button id="rs">Restart from V = 0</button></div>
+<div><label for="sp">Iterations per frame</label><input id="sp" type="range" min="1" max="200" step="1" value="10"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The Laplace equation on a grid</summary><p>In charge-free regions ∇²V = 0. On a grid with spacing h, ∇²V ≈ (Vᵢ₊₁,ⱼ + Vᵢ₋₁,ⱼ + Vᵢ,ⱼ₊₁ + Vᵢ,ⱼ₋₁ − 4Vᵢ,ⱼ)/h², so the condition becomes: each value is the average of its four neighbours. Electrodes and walls are nodes with fixed values. For an n × n grid this gives a linear system with n² unknowns, solved iteratively here.</p></details>
+<details><summary>Why relaxation is slow</summary><p>The error splits into sinusoidal modes of the grid. The Jacobi iteration multiplies each mode by a factor; the one closest to 1 belongs to the smoothest mode, cos(π/(n + 1)) ≈ 1 − π²/(2n²). For Gauss–Seidel the factor is its square, and for SOR with the optimal ω it is ω − 1 ≈ 1 − 2π/n. The number of iterations needed is inversely proportional to the distance between the factor and 1.</p></details>
+<details><summary>The optimal factor ω</summary><p>In 1950 David Young showed that, for the model problem, the optimal factor is ω = 2/(1 + sin(π/(n + 1))). It tends to 2 as the grid is refined. For other geometries the optimal ω differs slightly and can be estimated from the measured convergence rate.</p></details>
+<details><summary>Further: multigrid</summary><p>Relaxation quickly removes rapidly varying errors but only slowly the smooth ones, which remain as in the bottom left figure. Multigrid methods transfer this smooth error to a coarser grid, where it becomes “fast” and is removed cheaply. They solve the problem in a number of iterations independent of n.</p></details>
+<p>Simplifications: a square grid with equal spacing on both axes; the walls of the box at potential 0; electrodes are nodes with fixed potential; the residual is normalized by its initial value; the “solution” against which the error is measured is the exact solution of the grid system, obtained with SOR down to 10⁻¹³.</p>
+<p>Sources: C. G. J. Jacobi, Astron. Nachr. 22, 297 (1845); P. L. von Seidel, Abh. Bayer. Akad. Wiss. 11, 81 (1874); L. F. Richardson, Phil. Trans. R. Soc. A 210, 307 (1911); D. M. Young, <i>Iterative Methods for Solving Partial Difference Equations of Elliptic Type</i> (thesis, Harvard, 1950); S. P. Frankel, Math. Tables Aids Comput. 4, 65 (1950); R. S. Varga, <i>Matrix Iterative Analysis</i> (1962); W. L. Briggs, V. E. Henson, S. F. McCormick, <i>A Multigrid Tutorial</i> (2000). Related apps in this series: <a href="../linsys/" style="color:var(--sky)">Gaussian elimination and iterative methods</a>, <a href="../poisson2d/" style="color:var(--sky)">the Poisson equation with finite elements</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: relaxation before computers</h2>
+<p>Optional reading: teams of human computers and conducting paper.</p>
+<details><summary>Southwell’s relaxation method</summary>
+<p>In the 1930s and 1940s, Richard Southwell developed at Oxford a relaxation method done by hand: the human computer looked for the node with the largest residual and corrected it, then moved on to the next. With experience, operators deliberately over-corrected, which anticipated the idea of SOR. Stresses in mechanical parts and fluid flows were computed this way before electronic computers.</p>
+</details>
+<details><summary>Conducting paper and the electrolytic tank</summary>
+<p>Engineers also obtained equipotentials experimentally: on a weakly conducting paper with electrodes painted in silver paint, or in a tank of salt water, the voltage was measured with a probe. The equation of current in a homogeneous medium is again the Laplace equation, so the maps obtained were “analogue” solutions.</p>
+</details>
+<details><summary>Laplace in many places</summary>
+<p>The same equation describes the steady temperature, the potential flow of an ideal fluid, a stretched elastic membrane without load and the pressure of groundwater. A relaxation program written for electrostatics solves all these problems without any change.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: the Laplace equation by relaxation",
+ "M":{"ja":"Jacobi","gs":"Gauss–Seidel","sor":"SOR"},
+ "PC":{"ja":["each free node takes the average of its 4 neighbours","all nodes are computed from the old values","ρ ≈ 1 − π²/(2n²): iterations ∝ n²"],
+  "gs":["each free node takes the average of its 4 neighbours","new values are used at once (in place)","ρ ≈ 1 − π²/n²: twice as fast as Jacobi"],
+  "sor":["V* = average of the 4 neighbours (as in Gauss–Seidel)","V ← V + ω(V* − V), with 1 < ω < 2","optimal ω = 2/(1 + sin(π/(n + 1))): iterations ∝ n"]},
+ "now":(k,r,w)=>`iteration <b>${k}</b><br>relative residual: <b>${r}</b><br>ω = <b>${w}</b>`,
+ "f0":"Potential V and equipotential lines","draw":"draw with the mouse","f1":"Relative residual versus iteration","it":"iteration","f2a":"Remaining error (current iterate − solution)","f2b":"Iterations for a residual of 10⁻⁶ versus ω","om":"optimal ω","calc":"computing …",
+ "tb":["Grid","Iterations done","Relative residual","Largest error relative to the solution","Measured convergence factor","Theoretical optimal ω"],"pl":["Start","Stop"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const P={pre:'cap',n:50,m:'gs',w:1.5,play:true,sp:10,tool:1};
+const wopt=n=>2/(1+Math.sin(Math.PI/(n+1)));
+let S=null;// state: n, V, fix, val, k, res[], sol
+function idx(i,j){return i*(S.n+2)+j;}
+function build(){const n=P.n,M=n+2,fix=new Uint8Array(M*M),val=new Float64Array(M*M);for(let i=0;i<M;i++)for(let j=0;j<M;j++)if(i===0||j===0||i===M-1||j===M-1)fix[i*M+j]=1;
+  const set=(x,y,v)=>{const i=Math.max(1,Math.min(n,Math.round(y*(n+1)))),j=Math.max(1,Math.min(n,Math.round(x*(n+1))));fix[i*M+j]=1;val[i*M+j]=v;};
+  if(P.pre==='cap')for(let j=1;j<=n;j++)val[j]=1;// top edge (row 0) at V = 1
+  if(P.pre==='cond')for(let x=.25;x<=.75;x+=.5/(4*n)){set(x,.38,1);set(x,.62,-1);}
+  if(P.pre==='wire')for(let a=0;a<TAU;a+=.02)for(let r=0;r<=.05;r+=.25/n)set(.5+r*Math.cos(a),.5+r*Math.sin(a),1);
+  if(P.pre==='dip')for(let a=0;a<TAU;a+=.02)for(let r=0;r<=.06;r+=.25/n){set(.33+r*Math.cos(a),.5+r*Math.sin(a),1);set(.67+r*Math.cos(a),.5+r*Math.sin(a),-1);}
+  S={n,M,fix,val,V:Float64Array.from(val),k:0,res:[],sol:null,r0:1};S.r0=resid(S.V)||1;S.res=[1];solve();WS=null;}
+function resid(V){const{n,M,fix}=S;let r=0;for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){const p=i*M+j;if(fix[p])continue;const d=Math.abs(V[p-1]+V[p+1]+V[p-M]+V[p+M]-4*V[p]);if(d>r)r=d;}return r;}
+function sweep(V,m,w,tmp){const{n,M,fix}=S;if(m==='ja'){tmp.set(V);for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){const p=i*M+j;if(!fix[p])V[p]=.25*(tmp[p-1]+tmp[p+1]+tmp[p-M]+tmp[p+M]);}return;}
+  const om=m==='gs'?1:w;for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){const p=i*M+j;if(fix[p])continue;const g=.25*(V[p-1]+V[p+1]+V[p-M]+V[p+M]);V[p]+=om*(g-V[p]);}}
+function solve(){const V=Float64Array.from(S.val),w=wopt(S.n);for(let it=0;it<20000;it++){sweep(V,'sor',w);if(it%20===0&&resid(V)<1e-13*Math.max(1,S.r0))break;}S.sol=V;}
+let TMP=null;function iterate(k){if(!TMP||TMP.length!==S.V.length)TMP=new Float64Array(S.V.length);for(let i=0;i<k;i++){sweep(S.V,P.m,P.w,TMP);S.k++;S.res.push(resid(S.V)/S.r0);if(S.res[S.res.length-1]<1e-12||S.k>=20000){P.play=false;ui();break;}}}
+function restart(){S.V=Float64Array.from(S.val);S.k=0;S.res=[1];}
+// iterations-vs-omega curve, computed progressively
+let WS=null;function wscanStep(){if(!WS){WS={ws:[...Array(20)].map((_,i)=>1+.98*i/19),it:[],ja:null,i:0};}if(WS.i>WS.ws.length)return;const cnt=(m,w)=>{const V=Float64Array.from(S.val),tmp=new Float64Array(V.length);for(let k=1;k<=20000;k++){sweep(V,m,w,tmp);if(k%5===0&&resid(V)/S.r0<1e-6)return k;}return 20000;};
+  if(WS.i<WS.ws.length)WS.it.push(cnt('sor',WS.ws[WS.i]));else WS.ja=cnt('ja',1);WS.i++;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function div(v){const a=Math.max(-1,Math.min(1,v));if(a>=0)return[Math.round(26+229*a),Math.round(15+144*a),Math.round(51+39*a)];return[Math.round(26+69*-a),Math.round(15+230*-a),Math.round(51+189*-a)];}
+function fieldImg(cx,A,s,x0,y0,sz){const{M}=S,img=cx.createImageData(M,M);for(let p=0;p<M*M;p++){const c=div(A[p]/s);img.data[4*p]=c[0];img.data[4*p+1]=c[1];img.data[4*p+2]=c[2];img.data[4*p+3]=255;}const oc=document.createElement('canvas');oc.width=M;oc.height=M;oc.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(oc,x0,y0,sz,sz);}
+let G0=null;
+function contours(cx,V,x0,y0,sz){const{M}=S,c=sz/(M-1);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=.8;cx.beginPath();for(let L=-.9;L<=.91;L+=.1){if(Math.abs(L)<1e-9)continue;for(let i=0;i<M-1;i++)for(let j=0;j<M-1;j++){const a=V[i*M+j]-L,b=V[i*M+j+1]-L,d=V[(i+1)*M+j]-L,e=V[(i+1)*M+j+1]-L,pts=[];
+  const ed=(u,v,x1,y1,x2,y2)=>{if((u<0)!==(v<0)){const t=u/(u-v);pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t]);}};ed(a,b,j,i,j+1,i);ed(b,e,j+1,i,j+1,i+1);ed(e,d,j+1,i+1,j,i+1);ed(d,a,j,i+1,j,i);
+  for(let q=0;q+1<pts.length;q+=2){cx.moveTo(x0+pts[q][0]*c,y0+pts[q][1]*c);cx.lineTo(x0+pts[q+1][0]*c,y0+pts[q+1][1]*c);}}}cx.stroke();}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sz=Math.min(W-28,H-44),x0=(W-sz)/2,y0=34;G0={x0,y0,sz};fieldImg(cx,S.V,1,x0,y0,sz);contours(cx,S.V,x0,y0,sz);
+  const{M,fix}=S,c=sz/(M-1);cx.fillStyle='rgba(255,255,255,.85)';for(let i=1;i<M-1;i++)for(let j=1;j<M-1;j++)if(fix[i*M+j]){cx.fillStyle=S.val[i*M+j]>0?'#ffe1b0':S.val[i*M+j]<0?'#bff8ff':'#999';cx.fillRect(x0+j*c-c/2,y0+i*c-c/2,c,c);}
+  cx.strokeStyle='rgba(201,167,255,.5)';cx.strokeRect(x0,y0,sz,sz);lab(cx,T.f0,14,20,'left','#c9a7ff',W<560?'600 12px "Hanken Grotesk",system-ui,sans-serif':F14);lab(cx,'✎ '+T.draw,W-14,20,'right','#ffd166');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const r=S.res,km=Math.max(100,S.k*1.1),L=44,R=W-12,Tp=34,B=H-34,X=k=>L+(R-L)*k/km,Y=e=>B-(B-Tp)*(Math.max(-12,Math.min(0,Math.log10(Math.max(e,1e-30))))+12)/12;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=3){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}lab(cx,'0',L,B+16,'center');lab(cx,String(Math.round(km)),R,B+16,'right');lab(cx,T.it,(L+R)/2,B+16,'center');
+  cx.strokeStyle={ja:'#ff9f5a',gs:'#8be36b',sor:'#5ff5f0'}[P.m];cx.lineWidth=2;cx.beginPath();const st=Math.max(1,Math.floor(r.length/800));for(let k=0;k<r.length;k+=st){const y=Y(r[k]);k?cx.lineTo(X(k),y):cx.moveTo(X(k),y);}cx.stroke();}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);lab(cx,T.f2a,14,20,'left','#c9a7ff',vert?'600 12px "Hanken Grotesk",system-ui,sans-serif':F14);
+  const E=new Float64Array(S.V.length);let mx=0;for(let p=0;p<E.length;p++){E[p]=S.V[p]-S.sol[p];mx=Math.max(mx,Math.abs(E[p]));}const sz=Math.min(w-28,hh-58),x0=(w-sz)/2,y0=34;fieldImg(cx,E,mx||1,x0,y0,sz);cx.strokeStyle='rgba(201,167,255,.5)';cx.strokeRect(x0,y0,sz,sz);lab(cx,'max = '+sci(mx,2),w/2,y0+sz+16,'center');
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',vert?'600 12px "Hanken Grotesk",system-ui,sans-serif':F14);const L2=ox+50,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=v=>L2+(R2-L2)*(v-1)/.98;
+  if(!WS||!WS.it.length){lab(cx,T.calc,(L2+R2)/2,(T2+B2)/2,'center');return;}const all=[...WS.it,WS.ja||0],mxI=Math.max(...all),Y2=k=>B2-(B2-T2)*Math.log10(k)/Math.log10(mxI*1.3);
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=1;10**e<mxI*1.3;e++){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,String(10**e),L2-6,Y2(10**e)+4,'right');}
+  for(const v of[1,1.2,1.4,1.6,1.8,1.98])lab(cx,dec(v,v===1.98?2:1),X2(v),B2+16,'center');lab(cx,'ω',R2,B2+30,'right');
+  const wo=wopt(S.n);cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(wo),T2);cx.lineTo(X2(wo),B2);cx.stroke();cx.setLineDash([]);lab(cx,T.om+' '+dec(wo,3),X2(wo)-4,T2+10,'right','#ffd166');
+  cx.strokeStyle='#5ff5f0';cx.lineWidth=2;cx.beginPath();WS.it.forEach((k,i)=>{const y=Y2(k);i?cx.lineTo(X2(WS.ws[i]),y):cx.moveTo(X2(WS.ws[i]),y);});cx.stroke();cx.fillStyle='#5ff5f0';WS.it.forEach((k,i)=>{cx.beginPath();cx.arc(X2(WS.ws[i]),Y2(k),2.5,0,TAU);cx.fill();});
+  cx.fillStyle='#8be36b';cx.beginPath();cx.arc(X2(1),Y2(WS.it[0]),5,0,TAU);cx.fill();lab(cx,T.M.gs,X2(1)+8,Y2(WS.it[0])+14,'left','#8be36b');
+  if(WS.ja){cx.fillStyle='#ff9f5a';cx.beginPath();cx.arc(X2(1),Y2(WS.ja),5,0,TAU);cx.fill();lab(cx,T.M.ja,X2(1)+8,Y2(WS.ja)-4,'left','#ff9f5a');}
+  if(P.m==='sor'){cx.strokeStyle='#ff6fb5';cx.beginPath();cx.moveTo(X2(P.w),T2);cx.lineTo(X2(P.w),B2);cx.stroke();}}
+function rate(){const r=S.res,n=r.length;if(n<30)return NaN;const a=Math.max(0,n-21);return Math.pow(r[n-1]/r[a],1/(n-1-a));}
+function panel(){$('pc').innerHTML=T.PC[P.m].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(S.k,sci(S.res[S.res.length-1],2),P.m==='sor'?dec(P.w,3):P.m==='gs'?'1':'—');}
+let lastTab=0;function table(){let e=0;for(let p=0;p<S.V.length;p++)e=Math.max(e,Math.abs(S.V[p]-S.sol[p]));const r=[[T.tb[0],`${S.n} × ${S.n}`],[T.tb[1],String(S.k)],[T.tb[2],sci(S.res[S.res.length-1],2)],[T.tb[3],sci(e,2)],[T.tb[4],dec(rate(),5)],[T.tb[5],dec(wopt(S.n),4)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`preset ${P.pre}, n ${S.n}, method ${P.m}, omega ${P.w}, iter ${S.k}`)}`;}
+function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
+function ui(){$('nv').textContent=P.n;$('wv').textContent=dec(P.w,3);$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('ww').style.opacity=P.m==='sor'?1:.4;$('w').disabled=P.m!=='sor';}
+function frame(){if(P.play)iterate(Math.max(1,Math.round(P.sp)));if(WS&&WS.i<=WS.ws.length)wscanStep();draw();requestAnimationFrame(frame);}
+$('pre').onchange=()=>{P.pre=$('pre').value;build();P.play=true;ui();};$('n').onchange=()=>{P.n=+$('n').value;build();P.play=true;ui();};$('n').oninput=()=>{$('nv').textContent=$('n').value;};
+$('m').onchange=()=>{P.m=$('m').value;restart();P.play=true;ui();};$('w').oninput=()=>{P.w=+$('w').value;restart();P.play=true;ui();};$('wo').onclick=()=>{P.m='sor';$('m').value='sor';P.w=Math.round(wopt(S.n)*1000)/1000;$('w').value=P.w;restart();P.play=true;ui();};
+$('sp').oninput=()=>{P.sp=+$('sp').value;};$('pp').onclick=()=>{P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};$('tool').onchange=()=>{P.tool=+$('tool').value;};
+// drawing electrodes
+{const c=$('c0');let down=false;const paint=e=>{if(!G0)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left-G0.x0)/G0.sz,y=(e.clientY-r.top-G0.y0)/G0.sz,{n,M}=S;const j=Math.round(x*(M-1)),i=Math.round(y*(M-1));
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=i+di,jj=j+dj;if(ii<1||jj<1||ii>n||jj>n)continue;const p=ii*M+jj;if(P.tool===2){S.fix[p]=0;S.val[p]=0;}else{S.fix[p]=1;S.val[p]=P.tool===1?1:-1;S.V[p]=S.val[p];}}};
+ c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);paint(e);e.preventDefault();});c.addEventListener('pointermove',e=>{if(down)paint(e);});
+ const up=()=>{if(!down)return;down=false;S.r0=resid(Float64Array.from(S.val))||1;solve();restart();WS=null;wscanStep();P.play=true;ui();};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.style.touchAction='none';}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get S(){return S;},build,iterate,restart,wopt,wscanStep,get WS(){return WS;},rate,draw,table};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();build();wscanStep();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

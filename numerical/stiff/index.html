@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stability and stiff equations</title>
+<meta name="description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretized heat equation and the cost of explicit versus implicit methods.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/stiff/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/stiff/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/stiff/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/stiff/">
+<link rel="canonical" href="https://adrianradu.com/numerical/stiff/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stability and stiff equations">
+<meta property="og:description" content="Interactive app: the stability regions of the explicit and implicit Euler, Runge–Kutta 2 and 4 and trapezoidal methods in the complex hλ plane. Stiff equations with two time constants, oscillators, the discretized heat equation and the cost of explicit versus implicit methods.">
+<meta property="og:url" content="https://adrianradu.com/numerical/stiff/">
+<meta property="og:image" content="https://adrianradu.com/numerical/stiff/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Stability and stiff equations</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>An equation is <span class="hl hw">stiff</span> when it contains processes with very different speeds: a component that dies out almost instantly and a slow one, which is the one we care about. Explicit methods are forced to use a step suited to <span class="hl hc">the fastest process</span>, even after it has disappeared. Implicit methods escape this constraint, at the price of a <span class="hl hb">system to solve</span> at every step.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Stability and stiff equations — figure 1 of 3: the complex plane z = hλ, the stability region of the chosen method and the points hλ of the problem"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Stability and stiff equations — figure 2 of 3: the exact and the numerical solution versus time"></canvas></div>
+<div class="pc"><h3>The test equation</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Stability and stiff equations — figure 3 of 3: the amplification factor on the negative real axis and the number of steps needed versus stiffness"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. The points hλ in the top figure can be dragged with the mouse or a finger: a point moves along its ray, and the step h changes accordingly. A triangle at the left edge marks a point outside the figure.</p>
+<h3>Scenario 1. The step that leaves the region</h3><ol><li>Initial settings: y = e⁻ᵗ + e⁻⁵⁰ᵗ, the explicit Euler method, h = 0.05. Look at the top figure, then at the solution.</li></ol>
+<p><b>What you see:</b> the point hλ = −2.5 of the fast component lies outside the stability disk of the Euler method (centre −1, radius 1), so |R| = 1.5. The component e⁻⁵⁰ᵗ, which in reality disappears within a few hundredths of a second, is amplified 1.5 times at every step: at t = 5 the error is 4·10¹⁷. Drag the pink point to the right, into the disk: for h = 0.039 the method becomes stable and the error drops to 1.5·10⁻³.</p>
+<h3>Scenario 2. The same problem, other methods</h3><ol><li>Keep h = 0.05 and change the method.</li></ol>
+<p><b>What you see:</b> Runge–Kutta 2 has almost the same region on the real axis and blows up the same way. Runge–Kutta 4 has its region up to −2.785, so −2.5 is inside, and the error is 1.8·10⁻⁹. For the implicit methods the stability region contains the whole left half-plane: implicit Euler gives an error of 8.7·10⁻⁴ and the trapezoidal rule 7.0·10⁻⁶, with any step.</p>
+<h3>Scenario 3. The price of stiffness</h3><ol><li>Look at the bottom right figure and increase the ratio k.</li></ol>
+<p><b>What you see:</b> for an error of 10⁻³ after the fast component has died out, explicit methods need a number of steps proportional to k: for k = 10 000, explicit Euler takes about 25 000 steps and Runge–Kutta 4 about 18 000. Implicit Euler stays at about 920 steps, whatever k is, and the trapezoidal rule needs 656, a number that grows only slowly with k. For the explicit methods, the slow component would allow large steps; only stability forces the small ones.</p>
+<h3>Scenario 4. Trapezoids and spurious oscillations</h3><ol><li>Set k = 1000, the trapezoidal method and h = 0.1.</li></ol>
+<p><b>What you see:</b> the method is stable, but the numerical solution jumps at every step between positive and negative values: 2; −0.06; 1.74; −0.15; … For hλ = −100 the factor is R = −0.96, close to −1, so the fast component is not damped but changes sign at every step. Implicit Euler, with R = 1/101, damps it at once. That is why, for very stiff problems, methods with R(−∞) = 0, called L-stable, are preferred.</p>
+<h3>Scenario 5. The oscillator</h3><ol><li>Choose the undamped oscillator, with h = 0.1, and compare the methods.</li></ol>
+<p><b>What you see:</b> the eigenvalues ±i lie on the imaginary axis. The disk of explicit Euler touches this axis only at the origin, so the amplitude grows with any step: 2.7 times by t = 20. Implicit Euler reduces it to 0.37, although the equation has no friction. The trapezoidal rule keeps the amplitude exactly, since |R(iy)| = 1 for any y; Runge–Kutta 4 keeps it almost exactly, but becomes unstable for h &gt; 2.83.</p>
+<h3>Scenario 6. The heat equation</h3><ol><li>Choose the heat equation, then the steps 0.010 and 0.011, with explicit Euler.</li></ol>
+<p><b>What you see:</b> discretization with 21 nodes gives eigenvalues from −1 to −195, a ratio of 195; with more nodes the ratio grows as the square of their number. Explicit Euler is stable for h ≤ 0.0102 (error 9.5·10⁻⁴) and blows up for h = 0.011 (error 7·10¹³). With the trapezoidal rule, the step h = 0.1 gives an error of 1.6·10⁻⁴. This is the Crank–Nicolson scheme for the heat equation.</p>
+
+</div>
+</div>
+<aside>
+<h2>The problem</h2>
+<div><label for="pr">Equation</label><select id="pr"><option value="two" selected>two time constants: e⁻ᵗ + e⁻ᵏᵗ</option><option value="osc">undamped oscillator</option><option value="dmp">damped oscillator</option><option value="heat">heat equation, 21 nodes</option></select></div>
+<div id="kw"><label for="k">Stiffness ratio k: <b id="kv"></b></label><input id="k" type="range" min="0" max="4" step="0.05" value="1.7"></div>
+<h2>The method</h2>
+<div><label for="m">Numerical method</label><select id="m"><option value="ee" selected>explicit Euler</option><option value="rk2">Runge–Kutta 2</option><option value="rk4">Runge–Kutta 4</option><option value="ie">implicit Euler</option><option value="cn">trapezoidal (Crank–Nicolson)</option></select></div>
+<div><label for="h">Step h: <b id="hv"></b></label><input id="h" type="range" min="-3" max="0.3" step="0.01" value="-1.30103"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The test equation and the amplification factor</summary><p>For the equation y′ = λy, with complex λ, any linear one-step method produces yₙ₊₁ = R(hλ)·yₙ, where R is a rational function (a polynomial for explicit methods). The exact solution is multiplied at every step by e^(hλ), and R(z) approximates eᶻ for small z. The stability region is the set of points z for which |R(z)| ≤ 1.</p></details>
+<details><summary>Linear systems</summary><p>For y′ = Ay with a diagonalizable A, the solution splits along the eigenvectors, and each component evolves as in the test equation, with its own eigenvalue. The method is stable only if all points hλ are inside the region, including that of the fastest component. The app computes the numerical solutions exactly this way, for each mode separately.</p></details>
+<details><summary>A-stability and L-stability</summary><p>A method is A-stable if its region contains the whole left half-plane; then the step is not limited by stability for any dissipative problem. No explicit method is A-stable, since a polynomial cannot stay bounded on the whole half-plane. Implicit Euler and the trapezoidal rule are A-stable; only implicit Euler also has R(z) → 0 for z → −∞ (L-stability).</p></details>
+<details><summary>The cost of implicit methods</summary><p>An implicit step requires solving a system (I − hA)yₙ₊₁ = yₙ, linear or, for nonlinear equations, solved by Newton’s method. For large sparse systems this cost is small compared with the saving in steps. In practice, stiff problems are solved with BDF (Gear) methods and implicit Runge–Kutta methods, with adaptive steps.</p></details>
+<p>Simplifications: the problems are linear and are solved exactly in the coordinates of the eigenmodes; the step is constant; for the heat equation the temperature of the middle node is shown, with the eigenvalues scaled so that the slowest is about −1.</p>
+<p>Sources: C. F. Curtiss, J. O. Hirschfelder, Proc. Natl. Acad. Sci. USA 38, 235 (1952); G. Dahlquist, BIT 3, 27 (1963); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); C. W. Gear, <i>Numerical Initial Value Problems in Ordinary Differential Equations</i> (1971); E. Hairer, G. Wanner, <i>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems</i> (1996). Related apps in this series: <a href="../ode/" style="color:var(--sky)">Euler, Runge–Kutta and Verlet</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: where stiff equations appear</h2>
+<p>Optional reading: chemistry, circuits and the atmosphere.</p>
+<details><summary>Chemical kinetics</summary>
+<p>The name “stiff equations” comes from a 1952 paper by Curtiss and Hirschfelder on chemical kinetics. In a flame or in the atmosphere, some reactions equilibrate in microseconds while others evolve over hours or years; the ratio of time constants can exceed 10¹⁰. An explicit method would need billions of steps for a single simulated hour.</p>
+</details>
+<details><summary>Circuit simulation</summary>
+<p>SPICE-type programs, used to design electronic circuits, integrate equations with RC time constants from picoseconds to seconds. They use implicit methods, usually the trapezoidal rule or BDF formulas, and solve a nonlinear system by Newton’s method at every step.</p>
+</details>
+<details><summary>Dahlquist’s theorem</summary>
+<p>In 1963 Germund Dahlquist showed that an A-stable linear multistep method cannot have order higher than 2, and that among them the trapezoidal rule has the smallest error constant. The result, called the “second Dahlquist barrier”, explains why methods for stiff problems are a compromise between order and stability.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: stability and stiff equations",
+ "M":{"ee":"explicit Euler","rk2":"Runge–Kutta 2","rk4":"Runge–Kutta 4","ie":"implicit Euler","cn":"trapezoidal (Crank–Nicolson)"},
+ "R":{"ee":"R(z) = 1 + z","rk2":"R(z) = 1 + z + z²/2","rk4":"R(z) = 1 + z + z²/2 + z³/6 + z⁴/24","ie":"R(z) = 1/(1 − z)","cn":"R(z) = (1 + z/2)/(1 − z/2)"},
+ "U":{"ee":"yₙ₊₁ = yₙ + h·f(yₙ)","rk2":"yₙ₊₁ = yₙ + h·f(yₙ + (h/2)·f(yₙ))","rk4":"four evaluations of f, combined","ie":"yₙ₊₁ = yₙ + h·f(yₙ₊₁)  (a system to solve)","cn":"yₙ₊₁ = yₙ + (h/2)·[f(yₙ) + f(yₙ₊₁)]"},
+ "pc0":"test equation y′ = λy, z = hλ","pc1":"one step: yₙ₊₁ = R(z)·yₙ","pc2":"stable if |R(hλ)| ≤ 1 for every λ",
+ "now":(z,r)=>`largest |hλ| = <b>${z}</b><br>|R(hλ)| = <b>${r}</b>`,
+ "pl":"Complex plane z = hλ and the stability region","st":"stable","un":"unstable","sol":"Exact and numerical solution","ex":"exact","tt":"t","bl":"blows up: |y| ≈ ",
+ "am":"Amplification factor R(z) on the negative real axis","co":"Steps for an error of 10⁻³ (t ≥ 1) versus k","kk":"stiffness ratio k",
+ "tb":["Eigenvalues λ","Step h","Largest |R(hλ)|","Largest stable step","Number of steps to the final t","Error at the final t"],"inf":"any size","of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+// complex helpers
+const C=(re,im=0)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),dv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);},ab=a=>Math.hypot(a.re,a.im),sc=(a,s)=>C(a.re*s,a.im*s);
+function R(m,z){const one=C(1);if(m==='ee')return add(one,z);if(m==='ie')return dv(one,add(one,sc(z,-1)));if(m==='cn')return dv(add(one,sc(z,.5)),add(one,sc(z,-.5)));
+  const z2=mul(z,z);if(m==='rk2')return add(add(one,z),sc(z2,.5));const z3=mul(z2,z),z4=mul(z3,z);return add(add(add(add(one,z),sc(z2,1/2)),sc(z3,1/6)),sc(z4,1/24));}
+const MS=['ee','rk2','rk4','ie','cn'],COL={ee:'#ff6fb5',rk2:'#8be36b',rk4:'#c9a7ff',ie:'#5ff5f0',cn:'#ff9f5a'};
+// problems as modal sums: y(t) = Σ b_j e^{λ_j t}  (complex pairs give real outputs)
+function problem(id,k){if(id==='two')return{L:[C(-1),C(-k)],B:[C(1),C(1)],tf:5};
+  if(id==='osc')return{L:[C(0,1),C(0,-1)],B:[C(.5),C(.5)],tf:20};
+  if(id==='dmp')return{L:[C(-.15,2),C(-.15,-2)],B:[C(.5),C(.5)],tf:20};
+  const N=21,dx=1/(N+1),L=[],B=[];for(let j=1;j<=N;j++){const lam=-4/(dx*dx)*Math.sin(j*Math.PI*dx/2)**2/(Math.PI*Math.PI);let b=0;for(let i=1;i<=N;i++)b+=Math.sin(j*Math.PI*i*dx);b*=2*dx*Math.sin(j*Math.PI*(N+1)/2*dx);L.push(C(lam));B.push(C(b));}return{L,B,tf:3};}
+const P={pr:'two',k:50,lh:Math.log10(.05),m:'ee'};
+const h=()=>10**P.lh;
+const exact=(pr,t)=>pr.L.reduce((s,l,j)=>s+mul(pr.B[j],C(Math.exp(l.re*t)*Math.cos(l.im*t),Math.exp(l.re*t)*Math.sin(l.im*t))).re,0);
+function numeric(pr,m,hh,N){const R0=pr.L.map(l=>R(m,sc(l,hh)));let c=pr.B.map(b=>C(b.re,b.im));const y=[c.reduce((s,v)=>s+v.re,0)];for(let n=1;n<=N;n++){c=c.map((v,j)=>mul(v,R0[j]));y.push(c.reduce((s,v)=>s+v.re,0));}return y;}
+function maxStable(pr,m){const ok=hh=>pr.L.every(l=>ab(R(m,sc(l,hh)))<=1+1e-14);if(ok(1e4))return Infinity;// largest h such that every smaller step is stable
+  let a=0;const lm=Math.max(...pr.L.map(ab));for(let s=1;s<=4000;s++){const hh=s*(4/lm)/4000;if(!ok(hh))return a;a=hh;}return a;}
+function errFor(pr,m,N){const hh=pr.tf/N,y=numeric(pr,m,hh,N);let e=0;for(let n=0;n<=N;n++)if(n*hh>=1-1e-12)e=Math.max(e,Math.abs(y[n]-exact(pr,n*hh)));return e;}
+function cost(pr,m,tol=1e-3){const bad=N=>!(errFor(pr,m,N)<=tol);let N=1;while(bad(N)&&N<4e6)N*=2;if(N===1)return 1;let lo=N/2,hi=N;while(hi-lo>Math.max(1,lo*.01)){const md=Math.round((lo+hi)/2);bad(md)?lo=md:hi=md;}return hi;}
+let COST=null;function costs(){if(COST)return COST;const ks=[...Array(9)].map((_,i)=>10**(i*.5));COST={ks,n:{}};for(const m of MS)COST.n[m]=ks.map(k=>cost(problem('two',k),m));return COST;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=40,R0=W-14,Tp=38,B=H-28,xr=[-6,3],yr0=(B-Tp)/(R0-L)*(xr[1]-xr[0])/2,X=v=>L+(R0-L)*(v-xr[0])/(xr[1]-xr[0]),Y=v=>(Tp+B)/2-(B-Tp)/2*v/yr0;G0={X,Y,L,R0,Tp,B,xr,yr0};
+  const st=3;for(let px=L;px<R0;px+=st)for(let py=Tp;py<B;py+=st){const z=C(xr[0]+(px+st/2-L)/(R0-L)*(xr[1]-xr[0]),((Tp+B)/2-(py+st/2))/((B-Tp)/2)*yr0),a=ab(R(P.m,z));if(a<=1){cx.fillStyle=`rgba(95,245,240,${.12+.3*(1-a)})`;cx.fillRect(px,py,st,st);}}
+  cx.strokeStyle='rgba(201,167,255,.45)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R0,Y(0));cx.moveTo(X(0),Tp);cx.lineTo(X(0),B);cx.stroke();cx.strokeRect(L,Tp,R0-L,B-Tp);
+  for(let v=-6;v<=3;v++)if(v)lab(cx,String(v).replace('-','−'),X(v),Y(0)+14,'center');for(const v of[-2,2])if(Math.abs(v)<yr0)lab(cx,String(v).replace('-','−')+'i',X(0)-4,Y(v)+4,'right');lab(cx,'Re z',R0-4,Y(0)-6,'right');lab(cx,'Im z',X(0)+6,Tp+12);
+  const pr=problem(P.pr,P.k);for(const l of pr.L){const z=sc(l,h()),ok=ab(R(P.m,z))<=1+1e-12,col=ok?'#8be36b':'#ff6fb5';let x=X(z.re),y=Y(z.im),out=false;if(x<L+6){out=true;x=L+6;}if(y<Tp+6)y=Tp+6;if(y>B-6)y=B-6;
+    cx.fillStyle=col;cx.beginPath();if(out){cx.moveTo(x-5,y);cx.lineTo(x+5,y-6);cx.lineTo(x+5,y+6);cx.closePath();}else cx.arc(x,y,6,0,TAU);cx.fill();cx.strokeStyle='#1a0f33';cx.lineWidth=1.5;cx.stroke();}
+  const zm=pr.L.map(l=>sc(l,h())).reduce((a,b)=>ab(b)>ab(a)?b:a);if(X(zm.re)<L+6)lab(cx,'hλ = '+dec(zm.re,1),L+16,Y(zm.im)-10,'left','#ffd166');
+  lab(cx,T.pl,14,22,'left','#c9a7ff',F14);lab(cx,T.M[P.m],R0,22,'right',COL[P.m],F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.sol,W/2,20,'center','#c9a7ff',F14);const pr=problem(P.pr,P.k),N=Math.min(20000,Math.max(1,Math.round(pr.tf/h()))),hh=pr.tf/N,y=numeric(pr,P.m,hh,N);
+  const ex=[...Array(401)].map((_,i)=>exact(pr,pr.tf*i/400));let lo=Math.min(...ex),hi=Math.max(...ex);const pd=.25*(hi-lo||1);lo-=pd;hi+=pd;
+  const L=40,R0=W-12,Tp=50,B=H-34,X=t=>L+(R0-L)*t/pr.tf,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R0,Y(0));cx.stroke();
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();ex.forEach((v,i)=>{const t=pr.tf*i/400;i?cx.lineTo(X(t),Y(v)):cx.moveTo(X(t),Y(v));});cx.stroke();
+  cx.save();cx.beginPath();cx.rect(L,Tp,R0-L,B-Tp);cx.clip();cx.strokeStyle=COL[P.m];cx.lineWidth=1.6;cx.beginPath();y.forEach((v,n)=>{const yy=Y(Math.max(lo-50*(hi-lo),Math.min(hi+50*(hi-lo),v)));n?cx.lineTo(X(n*hh),yy):cx.moveTo(X(0),yy);});cx.stroke();
+  if(N<=80){cx.fillStyle=COL[P.m];y.forEach((v,n)=>{cx.beginPath();cx.arc(X(n*hh),Y(v),3,0,TAU);cx.fill();});}cx.restore();
+  lab(cx,'0',L,B+16,'center');lab(cx,dec(pr.tf,0),R0,B+16,'right');lab(cx,T.tt,(L+R0)/2,B+16,'center');const big=Math.max(...y.map(Math.abs));if(!isFinite(big)||big>10*Math.max(Math.abs(lo),Math.abs(hi)))lab(cx,T.bl+sci(big,1),R0,Tp-10,'right','#ff6fb5');
+  cx.fillStyle='#fff';cx.fillRect(L,Tp-15,14,3);lab(cx,T.ex,L+18,Tp-10);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.am,14,20,'left','#c9a7ff',F14);const L=40,R0=w-14,Tp=40,B=hh-30,X=v=>L+(R0-L)*(v+8)/8,Y=v=>B-(B-Tp)*(v+1.2)/3.4;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const v of[-1,0,1,2]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R0,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L-6,Y(v)+4,'right');}
+  cx.fillStyle='rgba(95,245,240,.08)';cx.fillRect(L,Y(1),R0-L,Y(-1)-Y(1));for(const v of[-8,-6,-4,-2,0])lab(cx,String(v).replace('-','−'),X(v),B+16,'center');lab(cx,'z = hλ',R0,B+28,'right');
+  for(const m of MS){cx.save();cx.beginPath();cx.rect(L,Tp,R0-L,B-Tp);cx.clip();cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.3;cx.beginPath();for(let i=0;i<=300;i++){const x=-8+8*i/300,v=R(m,C(x)).re;i?cx.lineTo(X(x),Y(v)):cx.moveTo(X(x),Y(v));}cx.stroke();cx.restore();}
+  MS.forEach((m,i)=>{const lx=L+6+((i%3)*(R0-L-10)/3),ly=Tp+10+14*Math.floor(i/3);cx.fillStyle=COL[m];cx.fillRect(lx,ly-4,10,3);lab(cx,T.M[m].replace(' (Crank–Nicolson)',''),lx+13,ly,'left',COL[m],'11px "Hanken Grotesk",system-ui,sans-serif');});
+  const ox=vert?0:w,oy=vert?hh:0,Cs=costs();lab(cx,T.co,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=k=>L2+(R2-L2)*Math.log10(k)/4,Y2=n=>B2-(B2-T2)*Math.log10(n)/6;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=0;e<=6;e+=2){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(let e=0;e<=4;e++)lab(cx,'10'+sup(e),X2(10**e),B2+16,'center');lab(cx,T.kk,R2,B2+30,'right');
+  for(const m of MS){cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.3;cx.beginPath();Cs.ks.forEach((k,i)=>{const y=Y2(Cs.n[m][i]);i?cx.lineTo(X2(k),y):cx.moveTo(X2(k),y);});cx.stroke();}
+  if(P.pr==='two'){cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(P.k),T2);cx.lineTo(X2(P.k),B2);cx.stroke();cx.setLineDash([]);}}
+function stats(){const pr=problem(P.pr,P.k),zs=pr.L.map(l=>sc(l,h())),rm=Math.max(...zs.map(z=>ab(R(P.m,z)))),zm=zs.reduce((a,b)=>ab(b)>ab(a)?b:a),N=Math.max(1,Math.round(pr.tf/h())),y=numeric(pr,P.m,pr.tf/N,N);return{pr,rm,zm,N,err:Math.abs(y[N]-exact(pr,pr.tf)),hs:maxStable(pr,P.m)};}
+const zs=z=>(Math.abs(z.im)<1e-12?dec(z.re,3):dec(z.re,3)+(z.im<0?' − ':' + ')+dec(Math.abs(z.im),3)+'i').replace(/^-/,'−');
+function panel(s){$('pc').innerHTML=[T.pc0,T.pc1,T.R[P.m],T.U[P.m],T.pc2].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(sci(ab(s.zm),3),sci(s.rm,3))+`<br><b style="color:${s.rm<=1+1e-12?'#8be36b':'#ff6fb5'}">${s.rm<=1+1e-12?T.st:T.un}</b>`;}
+function table(s){const lam=P.pr==='heat'?`${dec(s.pr.L[0].re,3)} … ${dec(s.pr.L[s.pr.L.length-1].re,1)}`.replace(/-/g,'−'):s.pr.L.map(zs).join(';  ');
+  const r=[[T.tb[0],lam],[T.tb[1],sci(h(),3)],[T.tb[2],sci(s.rm,3)],[T.tb[3],isFinite(s.hs)?sci(s.hs,3):T.inf],[T.tb[4],String(s.N)],[T.tb[5],sci(s.err,2)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`problem ${P.pr}, k ${P.k}, h ${sci(h(),3)}, method ${P.m}`)}`;}
+function draw(){const s=stats();draw0();draw1();draw2();panel(s);table(s);mail();$('hv').textContent=sci(h(),3);$('kv').textContent=Math.round(P.k);$('kw').style.opacity=P.pr==='two'?1:.4;$('k').disabled=P.pr!=='two';}
+$('pr').onchange=()=>{P.pr=$('pr').value;draw();};$('m').onchange=()=>{P.m=$('m').value;draw();};$('h').oninput=()=>{P.lh=+$('h').value;draw();};$('k').oninput=()=>{P.k=Math.round(10**+$('k').value);draw();};
+// drag an eigenvalue point: changes h along its ray
+{const c=$('c0');let drag=null;const px=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.addEventListener('pointerdown',e=>{if(!G0)return;const[mx,my]=px(e),pr=problem(P.pr,P.k);let best=null,bd=20;for(const l of pr.L){const z=sc(l,h());const x=Math.max(G0.L+6,G0.X(z.re)),y=Math.min(G0.B-6,Math.max(G0.Tp+6,G0.Y(z.im))),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=l;}}if(!best)return;drag=best;c.setPointerCapture(e.pointerId);e.preventDefault();});
+ c.addEventListener('pointermove',e=>{if(!drag)return;const[mx,my]=px(e),zx=G0.xr[0]+(mx-G0.L)/(G0.R0-G0.L)*(G0.xr[1]-G0.xr[0]),zy=((G0.Tp+G0.B)/2-my)/((G0.B-G0.Tp)/2)*G0.yr0,l=drag,proj=(zx*l.re+zy*l.im)/(l.re*l.re+l.im*l.im);
+  if(proj>0){P.lh=Math.max(-3,Math.min(Math.log10(2),Math.log10(proj)));$('h').value=P.lh;draw();}});
+ const up=()=>{drag=null;};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.style.touchAction='none';}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,R,C,problem,numeric,exact,maxStable,cost,costs,stats,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

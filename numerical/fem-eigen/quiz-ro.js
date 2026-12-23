@@ -1,0 +1,27 @@
+// Întrebările quizului pentru aplicația despre valori proprii cu element finit (română).
+const QUIZ=[
+ {make(){const n=qr(1,6);return{q:`Calculează: într-o groapă infinită de lărgime 1, în unități cu ħ²/2m = 1, cât este energia nivelului n = ${n}?`,a:(n*Math.PI)**2,u:"",tol:0.01,
+  e:`ψ = sin(nπx) satisface −ψ″ = (nπ)² ψ, deci E = (${n}π)² ≈ ${qf((n*Math.PI)**2)}.`};}},
+ {make(){const k=qr(1,4),N=qr(10,40),t=k*Math.PI/N;return{q:`Calculează: pentru o coardă uniformă cu ${N} elemente liniare și masă consistentă, eroarea relativă a modului ${k} este aproximativ (kπh)²/12. Cât este ea, în procente?`,a:100*t*t/12,u:"%",tol:0.02,
+  e:`h = 1/${N}, kπh = ${qf(t)}, (kπh)²/12 = ${qf(t*t/12)}, adică ${qf(100*t*t/12)} %.`};}},
+ {q:"Calculează: o coardă cu 2 elemente liniare egale are un singur nod interior. Cu masă consistentă, K = 4 și M = 1/3. Cât este λ₁ (exact: π² ≈ 9,87)?",a:12,u:"",tol:0.001,
+  e:"λ = K/M = 4/(1/3) = 12, cu 22 % peste valoarea exactă. Cu masă concentrată, M = 1/2 și λ = 8, cu 19 % sub ea."},
+ {make(){const Lm=qr(5,12)/10,Tn=qr(50,200),mu=qr(2,9)/1000;const f=Math.sqrt(Tn/mu)/(2*Lm);return{q:`Calculează: frecvența fundamentală a unei corzi de lungime ${qf(Lm)} m, întinse cu ${Tn} N, cu densitatea liniară ${qf(mu)} kg/m.`,a:f,u:"Hz",tol:0.01,
+  e:`f₁ = (1/2L)·√(T/μ) = √(${Tn}/${qf(mu)})/(2·${qf(Lm)}) ≈ ${qf(f)} Hz.`};}},
+ {q:"Cu masa consistentă și integralele calculate exact, valorile proprii calculate sunt:",o:["mai mari sau egale cu cele exacte","mai mici sau egale cu cele exacte","când mai mari, când mai mici"],a:0,
+  e:"Metoda este de tip Rayleigh–Ritz: principiul de minim al valorilor proprii dă margini superioare."},
+ {q:"Ce face masa concentrată?",o:["pune masa în noduri, iar matricea M devine diagonală","mărește masa totală","elimină matricea de rigiditate"],a:0,
+  e:"Fiecare rând al matricei consistente este adunat pe diagonală. Masa totală rămâne aceeași, iar valorile proprii ies, pentru coarda uniformă, sub cele exacte."},
+ {q:"Aproximativ câte elemente liniare pe semiundă sunt necesare pentru o eroare de 1 % a unei valori proprii?",o:["circa 9","circa 2","circa 100"],a:0,
+  e:"Din (kπh)²/12 = 0,01 rezultă kπh ≈ 0,35, adică circa 9 elemente pe lungimea 1/k a unei semiunde."},
+ {q:"Cum scade eroarea unei valori proprii cu elemente pătratice?",o:["ca h⁴","ca h²","ca h"],a:0,
+  e:"Eroarea valorii proprii este de ordinul pătratului erorii în norma energiei, care este h² la elementele pătratice."},
+ {q:"O rețea are 39 de necunoscute. Câte moduri ale ei sunt precise?",o:["doar primele câteva","toate 39","jumătate, exact 19"],a:0,
+  e:"Modurile înalte nu au destule noduri pe semiundă. Cu 40 de elemente liniare, doar 4 moduri au eroare sub 1 %."},
+ {q:"În ecuația Schrödinger, în ce matrice intră potențialul V(x)?",o:["în matricea K, ca ∫ V φᵢ φⱼ dx","în matricea M","în niciuna, se adaugă la valorile proprii"],a:0,
+  e:"Termenul V ψ stă în stânga ecuației, alături de −ψ″, deci contribuie la matricea „de rigiditate”."},
+ {q:"De ce nivelele groapei duble vin în perechi apropiate?",o:["din efectul tunel prin barieră, care despică nivelele în simetrice și antisimetrice","din eroarea de discretizare","din masa concentrată"],a:0,
+  e:"Fără tunelare, cele două gropi ar avea nivele identice. Tunelarea le cuplează, iar nivelele se despică puțin, cu 4,16 aici."},
+ {q:"Cum găsește aplicația valorile de referință?",o:["numără zerourile soluției integrate numeric (teorema lui Sturm) și înjumătățește intervalul","diagonalizează o matrice foarte mare","folosește formule exacte pentru toate problemele"],a:0,
+  e:"Numărul de zerouri ale soluției pentru o valoare de probă λ este egal cu numărul de valori proprii mai mici decât λ."}
+];

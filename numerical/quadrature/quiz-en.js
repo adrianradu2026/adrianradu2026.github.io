@@ -1,0 +1,11 @@
+// Quiz questions for the numerical integration app (English).
+const QUIZ=[
+ {make(){const a=qr(1,4);const v=3*a**3/8;return{q:`Calculate the trapezoidal-rule approximation, with N = 2 intervals, of the integral of x² on [0, ${a}].`,a:v,u:"",tol:0.001,e:`h = ${qf(a/2)}; I ≈ h·(0/2 + (${qf(a/2)})² + ${a}²/2) = 3·${a}³/8 = ${qf(v)}.`};}},
+ {make(){const a=qr(1,4);const v=a**4/4;return{q:`Calculate Simpson’s-rule approximation, with N = 2 intervals, of the integral of x³ on [0, ${a}].`,a:v,u:"",tol:0.001,e:`I ≈ h/3·(f₀ + 4f₁ + f₂) = ${qf(a/6)}·(0 + 4·${qf((a/2)**3)} + ${a**3}) = ${qf(v)}; Simpson’s rule is exact for polynomials of degree 3.`};}},
+ {make(){const k=qr(2,4),E=qr(2,9);const v=E/k/k;return{q:`The trapezoidal rule gives the error ${E}·10⁻⁴ with N intervals. Calculate the error (in units of 10⁻⁴) with ${k}N intervals.`,a:v,u:"",tol:0.002,e:`The error falls like h², so ${k}² = ${k*k} times: ${qf(v)}·10⁻⁴.`};}},
+ {make(){const a=qr(10,40)/10,b=a+qr(1,9)/100;const v=b+(b-a)/3;return{q:`The trapezoidal rule gives T(h) = ${qf(a)} and T(h/2) = ${qf(b)}. Calculate the Richardson extrapolated value (4T(h/2) − T(h))/3.`,a:v,u:"",tol:0.0005,e:`(4·${qf(b)} − ${qf(a)})/3 = ${qf(v)}.`};}},
+ {make(){const N=qr(4,40);return{q:`How many function evaluations does the trapezoidal rule need with N = ${N} intervals?`,a:N+1,u:"",tol:0.001,e:`The function is evaluated at the ${N+1} nodes x₀, …, x_N.`};}},
+ {q:"Why does Simpson’s rule have order 4, although it uses parabolas?",o:["by symmetry, it also integrates polynomials of degree 3 exactly","because it uses four times more points","because the rounding error is smaller"],a:0,e:"The degree-3 term is odd about the middle of the pair of intervals and cancels."},
+ {q:"Which rule is the most accurate for a smooth periodic function integrated over a whole period?",o:["the trapezoidal rule","Simpson’s rule","the left rectangles"],a:0,e:"All the terms of the Euler–Maclaurin formula vanish, and the convergence becomes exponential."},
+ {q:"Why does Romberg extrapolation not help for √x on [0, 1]?",o:["the error does not expand in even powers of h, because the derivative is infinite at 0","because √x is not integrable","because rounding dominates"],a:0,e:"The extrapolation assumes T(h) = I + c₁h² + c₂h⁴ + …, which requires bounded derivatives."},
+];

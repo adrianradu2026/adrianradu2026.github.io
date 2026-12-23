@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecuația undelor și condiția CFL</title>
+<meta name="description" content="Aplicație interactivă: ecuația undelor pe o coardă, rezolvată cu schema explicită leapfrog și cu schema implicită Newmark. Numărul Courant, condiția Courant–Friedrichs–Lewy, conurile de dependență, dispersia numerică a pachetelor de undă, capete fixe și capete absorbante.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/wave/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/wave/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/wave/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/wave/">
+<link rel="canonical" href="https://adrianradu.com/numerical/wave/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecuația undelor și condiția CFL">
+<meta property="og:description" content="Aplicație interactivă: ecuația undelor pe o coardă, rezolvată cu schema explicită leapfrog și cu schema implicită Newmark. Numărul Courant, condiția Courant–Friedrichs–Lewy, conurile de dependență, dispersia numerică a pachetelor de undă, capete fixe și capete absorbante.">
+<meta property="og:url" content="https://adrianradu.com/numerical/wave/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/wave/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:4/3}}</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Ecuația undelor și condiția CFL</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Pe o grilă, informația nu poate avansa într-un pas de timp mai departe decât până la nodul vecin. Dacă unda reală parcurge în acest timp o distanță mai mare decât <span class="hl hw">un pas al grilei</span>, schema explicită nu are de unde să afle ce s-a întâmplat și <span class="hl hc">explodează</span>. Chiar și sub această limită, undele scurte merg pe grilă <span class="hl hb">mai încet decât în realitate</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Ecuația undelor — figura 1 din 3: profilul corzii calculat pe grilă și soluția exactă"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Ecuația undelor — figura 2 din 3: harta spațiu–timp a deplasării, cu conul de dependență fizic și cel al grilei"></canvas></div>
+<div class="pc"><h3>Schema aleasă</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Ecuația undelor — figura 3 din 3: viteza de fază numerică în funcție de lungimea de undă și eroarea după o traversare în funcție de numărul Courant"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Orice schimbare de schemă, grilă, număr Courant sau condiție inițială repornește simularea de la t = 0; simularea se oprește la t = 4. Viteza undei este c = 1, iar coarda are lungimea 1.</p>
+<h3>Scenariul 1. Pulsul care se desparte</h3><ol><li>Setările inițiale: puls gaussian pornit din repaus, capete fixe, 100 de intervale, schema explicită, C = 0,9.</li></ol>
+<p><b>Ce observi:</b> pulsul se împarte în două jumătăți de amplitudine 0,5, care pleacă în sensuri opuse cu viteza c, după soluția lui d’Alembert. La capetele fixe ele se reflectă cu semnul schimbat și se întâlnesc din nou. Pe harta spațiu–timp, traiectoriile sunt drepte de pantă ±1, caracteristicile ecuației. După o traversare (t = 1), abaterea față de soluția exactă este circa 10⁻².</p>
+<h3>Scenariul 2. Pasul magic</h3><ol><li>Pune C = 1.</li></ol>
+<p><b>Ce observi:</b> soluția numerică devine exactă, până la rotunjire (eroarea 10⁻¹⁴ după o traversare). Pentru C = 1, schema mută valorile exact cu un nod pe pas, iar conul grilei coincide cu conul fizic. În figura din dreapta jos, eroarea are un minim ascuțit la C = 1; pentru C mai mic, eroarea crește, deși pasul de timp este mai mic, deoarece dispersia grilei spațiale nu mai este compensată.</p>
+<h3>Scenariul 3. Încălcarea condiției CFL</h3><ol><li>Pune C = 1,05, apoi C = 1,1.</li></ol>
+<p><b>Ce observi:</b> soluția explodează: pentru C = 1,05 ajunge la 6·10⁹ până la t = 1. Pe harta din stânga, conul grilei (zona galbenă) devine mai îngust decât conul fizic (liniile albe): valoarea dintr-un nod ar trebui să depindă de puncte pe care schema nu le „vede”. În figura din stânga jos, pentru undele mai scurte de o anumită limită (zona roz) nu există frecvență reală: ele cresc exponențial.</p>
+<h3>Scenariul 4. Dispersia numerică</h3><ol><li>Alege pachetul de unde, cu lungimea de undă 0,05, adică 5 puncte pe lungimea de undă, apoi mărește N la 200.</li></ol>
+<p><b>Ce observi:</b> pachetul rămâne în urma soluției exacte și se deformează: după o traversare abaterea este mai mare decât amplitudinea. Cu 10 puncte pe lungimea de undă, abaterea scade la 0,18. Viteza de fază numerică este 0,986·c pentru 5 puncte, dar viteza de grup, cu care se mișcă pachetul, rămâne și mai mult în urmă. Regula practică: cel puțin 10–20 de puncte pe lungimea de undă cea mai scurtă care contează.</p>
+<h3>Scenariul 5. Schema implicită</h3><ol><li>Alege schema implicită, cu pulsul gaussian și C = 0,9, apoi C = 1,2.</li></ol>
+<p><b>Ce observi:</b> schema implicită rămâne stabilă și pentru C &gt; 1, dar este mult mai puțin precisă: abaterea după o traversare este 0,27 pentru C = 0,9, față de 0,013 pentru schema explicită. Undele scurte merg mult mai încet (0,86·c la 5 puncte pe lungimea de undă). Pentru unde, unde oricum vrem să urmărim semnalul pas cu pas, schemele explicite cu C aproape de 1 sunt alegerea obișnuită.</p>
+<h3>Scenariul 6. Capete absorbante</h3><ol><li>Alege capete absorbante, cu pulsul gaussian.</li></ol>
+<p><b>Ce observi:</b> cele două jumătăți ies din domeniu aproape fără reflexie; la t = 1,5 rămâne pe coardă o perturbație de ordinul 3·10⁻³. Condiția la capăt impune ecuația unei unde care pleacă, u_t ± c·u_x = 0. Astfel de condiții permit simularea unei regiuni mici dintr-un mediu foarte mare.</p>
+<h3>Scenariul 7. Coarda ciupită</h3><ol><li>Alege coarda ciupită și urmărește forma ei.</li></ol>
+<p><b>Ce observi:</b> profilul triunghiular se transformă într-un trapez, apoi se inversează, cu colțuri care se deplasează cu viteza c; mișcarea se repetă cu perioada 2. Pe grilă, colțurile ascuțite conțin unde scurte, care rămân în urmă și formează mici ondulații.</p>
+
+</div>
+</div>
+<aside>
+<h2>Problema</h2>
+<div><label for="ic">Deplasarea inițială</label><select id="ic"><option value="gauss" selected>puls gaussian</option><option value="narrow">puls îngust</option><option value="packet">pachet de unde (λ = 0,05)</option><option value="pluck">coardă ciupită</option></select></div>
+<div><label for="bc">Capetele</label><select id="bc"><option value="fix" selected>fixe, u = 0</option><option value="abs">absorbante</option></select></div>
+<h2>Discretizarea</h2>
+<div><label for="sc">Schema</label><select id="sc"><option value="lf" selected>explicită (leapfrog)</option><option value="nm">implicită (Newmark)</option></select></div>
+<div><label for="N">Numărul de intervale N: <b id="Nv"></b></label><input id="N" type="range" min="20" max="400" step="10" value="100"></div>
+<div><label for="C">Numărul Courant C = cΔt/Δx: <b id="Cv"></b></label><input id="C" type="range" min="0.1" max="1.2" step="0.01" value="0.9"></div>
+<h2>Animația</h2>
+<div class="row"><button id="pp"></button><button id="rs">Reia de la t = 0</button></div>
+<div><label for="sp">Viteza animației</label><input id="sp" type="range" min="0.2" max="5" step="0.1" value="1"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Schema leapfrog</summary><p>Derivatele a doua în timp și în spațiu se înlocuiesc cu diferențe centrate, ceea ce dă uⱼⁿ⁺¹ = 2uⱼⁿ − uⱼⁿ⁻¹ + C²(uⱼ₊₁ⁿ − 2uⱼⁿ + uⱼ₋₁ⁿ), cu numărul Courant C = cΔt/Δx. Schema are ordinul 2 în timp și în spațiu. Primul pas folosește viteza inițială nulă: uⱼ¹ = uⱼ⁰ + (C²/2)(uⱼ₊₁⁰ − 2uⱼ⁰ + uⱼ₋₁⁰).</p></details>
+<details><summary>Condiția CFL</summary><p>Valoarea uⱼⁿ⁺¹ depinde de noduri aflate la cel mult Δx/Δt·t distanță în trecut: acesta este conul de dependență al grilei. Soluția exactă depinde de punctele aflate la distanța c·t. Courant, Friedrichs și Lewy au arătat în 1928 că o schemă explicită poate converge doar dacă conul grilei îl conține pe cel fizic, adică C ≤ 1.</p></details>
+<details><summary>Relația de dispersie numerică</summary><p>Pentru o undă e^(i(kx − ωt)), schema leapfrog dă sin(ωΔt/2) = C·sin(kΔx/2), în loc de ω = ck. Pentru C = 1 relația este exactă. Pentru C &lt; 1, viteza de fază ω/k este mai mică decât c și scade când kΔx crește; pentru C &gt; 1 și kΔx mare, ω devine complex, iar unda crește exponențial. Schema Newmark cu media accelerațiilor dă tg(ωΔt/2) = C·sin(kΔx/2), deci ω este real pentru orice C.</p></details>
+<details><summary>Energia discretă</summary><p>Schema leapfrog conservă exact o energie discretă, care combină pătratul vitezelor și produsul deformărilor la doi pași consecutivi. Tabelul arată raportul ei față de valoarea inițială: 1 pentru capete fixe, mai mic pentru capete absorbante, unde energia iese din domeniu.</p></details>
+<p>Simplificări: c = 1 și lungimea corzii 1; coarda pornește din repaus; capetele absorbante folosesc o condiție de ordinul întâi, exactă doar pentru C = 1; soluția exactă este dată de formula lui d’Alembert, cu extensia impară pentru capetele fixe.</p>
+<p>Surse: J. d’Alembert, Hist. Acad. Roy. Sci. Berlin 3, 214 (1747); R. Courant, K. Friedrichs, H. Lewy, Math. Ann. 100, 32 (1928); N. M. Newmark, J. Eng. Mech. Div. ASCE 85, 67 (1959); B. Engquist, A. Majda, Math. Comp. 31, 629 (1977); L. N. Trefethen, <i>Group velocity in finite difference schemes</i>, SIAM Review 24, 113 (1982); R. J. LeVeque, <i>Finite Difference Methods for Ordinary and Partial Differential Equations</i> (2007). Aplicații înrudite din această serie: <a href="../heat/ro.html" style="color:var(--sky)">ecuația căldurii</a>, <a href="../membrane/ro.html" style="color:var(--sky)">modurile unei membrane</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: unde contează condiția CFL</h2>
+<p>Lectură opțională: cutremure, meteorologie și antene.</p>
+<details><summary>Seismologia</summary>
+<p>Simulările propagării undelor seismice prin Pământ folosesc scheme explicite pe grile cu miliarde de puncte. Pasul de timp este impus de cea mai mare viteză a undelor și de cea mai mică celulă a grilei, conform condiției CFL; de aceea, o singură zonă cu celule foarte mici poate încetini întreaga simulare.</p>
+</details>
+<details><summary>Metoda FDTD pentru undele electromagnetice</summary>
+<p>În 1966, Kane Yee a propus o schemă de tip leapfrog pentru ecuațiile lui Maxwell, cu câmpul electric și cel magnetic pe grile decalate. Metoda, numită FDTD, este folosită pentru proiectarea antenelor, a circuitelor de microunde și a dispozitivelor optice, iar pasul ei de timp este limitat tot de condiția CFL.</p>
+</details>
+<details><summary>Un articol despre existență</summary>
+<p>Articolul din 1928 al lui Courant, Friedrichs și Lewy nu era despre calculatoare, care nu existau, ci despre demonstrarea existenței soluțiilor ecuațiilor cu derivate parțiale prin limita unor scheme cu diferențe finite. Condiția care le poartă numele a devenit esențială abia două decenii mai târziu, odată cu primele calculatoare electronice.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: ecuația undelor și condiția CFL",
+ "S":{"lf":"explicită (leapfrog)","nm":"implicită (Newmark)"},
+ "PC":{"lf":["C = cΔt/Δx (numărul Courant)","uⱼⁿ⁺¹ = 2uⱼⁿ − uⱼⁿ⁻¹ + C²(uⱼ₊₁ⁿ − 2uⱼⁿ + uⱼ₋₁ⁿ)","stabilă doar dacă C ≤ 1 (condiția CFL)","pentru C = 1 este exactă pe grilă"],
+  "nm":["C = cΔt/Δx","uⁿ⁺¹ − 2uⁿ + uⁿ⁻¹ = C²L(uⁿ⁺¹ + 2uⁿ + uⁿ⁻¹)/4","un sistem tridiagonal pe pas","stabilă pentru orice C, dar undele scurte rămân în urmă"]},
+ "now":(t,c,n)=>`t = <b>${t}</b><br>C = <b>${c}</b><br>pași în timp: <b>${n}</b>`,
+ "f0":"Coarda u(x, t): numeric și exact","ex":"soluția exactă","f1":"Spațiu–timp și conurile de dependență","ph":"conul fizic","nu":"conul grilei","f2a":"Viteza de fază numerică v/c","kk":"kΔx (puncte pe lungimea de undă: 2π/kΔx)","f2b":"Eroarea după o traversare (t = 1) față de C","cc":"numărul Courant C",
+ "tb":["Pasul în spațiu Δx","Pasul în timp Δt","Numărul Courant C","Abaterea maximă față de soluția exactă","Energia discretă / energia inițială","Puncte pe lungimea de undă (pachet)"],"pl":["Pornește","Oprește"],"of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const IC={gauss:x=>Math.exp(-(((x-.3)/.04)**2)),narrow:x=>Math.exp(-(((x-.3)/.012)**2)),packet:x=>Math.exp(-(((x-.3)/.06)**2))*Math.cos(2*Math.PI*(x-.3)/.05),pluck:x=>x<.2?x/.2:Math.max(0,(1-x)/.8)};
+const P={ic:'gauss',bc:'fix',sc:'lf',N:100,C:.9,play:true,sp:1};
+const SC=['lf','nm'],COL={lf:'#ff6fb5',nm:'#5ff5f0'},TMAX=4;
+const dx=()=>1/P.N,dt=()=>P.C*dx();
+function f0(x){const f=IC[P.ic];if(P.bc==='abs')return(x>=0&&x<=1)?f(x):0;let y=((x+1)%2+2)%2-1;return y>=0?f(y):-f(-y);}// odd 2-periodic extension for fixed ends
+const exact=(x,t)=>.5*(f0(x-t)+f0(x+t));
+function thomas(a,b,c,d){const n=d.length,cp=new Float64Array(n),dp=new Float64Array(n);cp[0]=c[0]/b[0];dp[0]=d[0]/b[0];for(let i=1;i<n;i++){const m=b[i]-a[i]*cp[i-1];cp[i]=c[i]/m;dp[i]=(d[i]-a[i]*dp[i-1])/m;}const x=new Float64Array(n);x[n-1]=dp[n-1];for(let i=n-2;i>=0;i--)x[i]=dp[i]-cp[i]*x[i+1];return x;}
+const lap=(u,j)=>u[j-1]-2*u[j]+u[j+1];
+function step(sc,um,u,C,bc){const M=u.length,un=new Float64Array(M),c2=C*C;
+  if(sc==='lf'){for(let j=1;j<M-1;j++)un[j]=2*u[j]-um[j]+c2*lap(u,j);}
+  else{const n=M-2,a=new Float64Array(n),b=new Float64Array(n),cc=new Float64Array(n),d=new Float64Array(n),q=c2/4;
+   for(let i=0;i<n;i++){const j=i+1;a[i]=-q;cc[i]=-q;b[i]=1+2*q;d[i]=2*u[j]-um[j]+c2*(2*lap(u,j)+lap(um,j))/4;}a[0]=0;cc[n-1]=0;
+   if(bc==='abs'){const ul=u[0]+Math.min(C,1)*(u[1]-u[0]),ur=u[M-1]+Math.min(C,1)*(u[M-2]-u[M-1]);d[0]+=q*ul;d[n-1]+=q*ur;un[0]=ul;un[M-1]=ur;}
+   const x=thomas(a,b,cc,d);for(let i=0;i<n;i++)un[i+1]=x[i];}
+  if(bc==='abs'){if(sc==='lf'){un[0]=u[0]+Math.min(C,1)*(u[1]-u[0]);un[M-1]=u[M-1]+Math.min(C,1)*(u[M-2]-u[M-1]);}}else{un[0]=0;un[M-1]=0;}return un;}
+function init(N,C,bc){const h=1/N,u0=Float64Array.from({length:N+1},(_,j)=>j===0||j===N?(bc==='abs'?f0(0):0):f0(j*h)),u1=new Float64Array(N+1);for(let j=1;j<N;j++)u1[j]=u0[j]+C*C/2*lap(u0,j);if(bc==='abs'){u1[0]=u0[0]+Math.min(C,1)*(u0[1]-u0[0]);u1[N]=u0[N]+Math.min(C,1)*(u0[N-1]-u0[N]);}return[u0,u1];}
+function energy(um,u,C){const M=u.length;let e=0;for(let j=0;j<M;j++){const v=(u[j]-um[j])/C;e+=v*v;}for(let j=0;j<M-1;j++)e+=(u[j+1]-u[j])*(um[j+1]-um[j]);return e/2;}
+let UM,U,tN=0,ROWS=[],nextRow=0,acc=0,E0=1;const ROWDT=TMAX/200;
+function reset(){[UM,U]=init(P.N,P.C,P.bc);tN=1;ROWS=[Float64Array.from(UM)];nextRow=ROWDT;acc=0;E0=energy(UM,U,P.C)||1;CONV=null;}
+function advance(n){for(let i=0;i<n;i++){const un=step(P.sc,UM,U,P.C,P.bc);UM=U;U=un;tN++;const t=tN*dt();while(t>=nextRow-1e-12&&ROWS.length<=200){ROWS.push(Float64Array.from(U));nextRow+=ROWDT;}}}
+const vph=(sc,C,th)=>{const s=Math.sin(th/2);if(th===0)return 1;if(sc==='lf'){const a=C*s;return a<=1?2*Math.asin(a)/(C*th):NaN;}return 2*Math.atan(C*s)/(C*th);};
+let CONV=null;function conv(){if(CONV)return CONV;const Cs=[...Array(23)].map((_,i)=>.1+.05*i);CONV={Cs,e:{}};for(const sc of SC)CONV.e[sc]=Cs.map(C=>{let[um,u]=init(P.N,C,P.bc);const n=Math.round(1/(C/P.N));for(let k=1;k<n;k++){const un=step(sc,um,u,C,P.bc);um=u;u=un;if(!isFinite(u[1])||Math.abs(u[P.N>>1])>1e20)return 1e20;}
+  const t=n*C/P.N;let e=0;for(let j=0;j<=P.N;j++)e=Math.max(e,Math.abs(u[j]-exact(j/P.N,t)));return e;});return CONV;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const nar=W<560,L=40,R=W-14,Tp=46,B=H-28,X=x=>L+(R-L)*x,Y=v=>(Tp+B)/2-(B-Tp)/2*v/1.15,t=tN*dt();
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(const v of[-1,0,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L-6,Y(v)+4,'right');}
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=600;i++){const x=i/600,y=Y(exact(x,t));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
+  cx.save();cx.beginPath();cx.rect(L,Tp-6,R-L,B-Tp+12);cx.clip();cx.strokeStyle=COL[P.sc];cx.lineWidth=1.6;cx.beginPath();for(let j=0;j<U.length;j++){const y=Y(Math.max(-3,Math.min(3,U[j])));j?cx.lineTo(X(j*dx()),y):cx.moveTo(X(0),y);}cx.stroke();
+  if(U.length<=120){cx.fillStyle=COL[P.sc];for(let j=0;j<U.length;j++){cx.beginPath();cx.arc(X(j*dx()),Y(U[j]),2.4,0,TAU);cx.fill();}}cx.restore();
+  const big=Math.max(...Array.from(U,Math.abs));if(big>1.3)lab(cx,'max |u| = '+sci(big,2),R,Tp+14,'right','#ff6fb5');
+  lab(cx,'0',X(0),B+16,'center');lab(cx,'1',X(1),B+16,'center');lab(cx,'x',X(.5),B+16,'center');lab(cx,T.f0+'   ·   t = '+dec(t,3),14,20,'left','#c9a7ff',nar?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':F14);
+  cx.font=F12;const w1=cx.measureText(T.ex).width;cx.fillStyle='#fff';cx.fillRect(L,Tp-15,14,3);lab(cx,T.ex,L+18,Tp-10);cx.fillStyle=COL[P.sc];cx.fillRect(L+30+w1,Tp-15,14,3);lab(cx,T.S[P.sc].split(' (')[0],L+48+w1,Tp-10,'left',COL[P.sc]);}
+function cmap(v){if(!isFinite(v))return[255,255,255];const a=Math.max(-1,Math.min(1,v));if(a>=0)return[Math.round(26+229*a),Math.round(15+96*a),Math.round(51+130*a)];return[Math.round(26+69*-a),Math.round(15+230*-a),Math.round(51+189*-a)];}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=36,R=W-12,Tp=32,B=H-46,nr=ROWS.length,M=ROWS[0].length,X=x=>L+(R-L)*x,Y=t=>Tp+(B-Tp)*t/TMAX;
+  const img=cx.createImageData(M,201);for(let r=0;r<201;r++)for(let j=0;j<M;j++){const k=4*(r*M+j);if(r<nr){const c=cmap(ROWS[r][j]);img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}else img.data[k+3]=0;}
+  const oc=document.createElement('canvas');oc.width=M;oc.height=201;oc.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(oc,L,Tp,R-L,B-Tp);cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(L,Tp,R-L,B-Tp);
+  const t=Math.min(TMAX,tN*dt()),hgt=Math.min(t,.6),x0=.5;cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  cx.fillStyle='rgba(255,209,102,.18)';cx.beginPath();cx.moveTo(X(x0),Y(t));cx.lineTo(X(x0-hgt/P.C),Y(t-hgt));cx.lineTo(X(x0+hgt/P.C),Y(t-hgt));cx.closePath();cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(X(x0-hgt),Y(t-hgt));cx.lineTo(X(x0),Y(t));cx.lineTo(X(x0+hgt),Y(t-hgt));cx.stroke();cx.restore();
+  lab(cx,'0',L,B+14,'center');lab(cx,'1',R,B+14,'center');lab(cx,'x',(L+R)/2,B+14,'center');lab(cx,'0',L-4,Tp+10,'right');lab(cx,String(TMAX),L-4,B,'right');lab(cx,'t',L-4,(Tp+B)/2,'right');
+  cx.fillStyle='#fff';cx.fillRect(L,H-14,12,2);lab(cx,T.ph,L+16,H-10);cx.fillStyle='rgba(255,209,102,.6)';cx.fillRect((L+R)/2,H-17,12,8);lab(cx,T.nu,(L+R)/2+16,H-10);}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.f2a+`, C = ${dec(P.C,2)}`,14,20,'left','#c9a7ff',F14);const L=40,R=w-14,Tp=40,B=hh-40,X=v=>L+(R-L)*v/Math.PI,Y=v=>B-(B-Tp)*(v-.3)/.85;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const v of[.4,.6,.8,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,dec(v,1),L-6,Y(v)+4,'right');}
+  for(const[v,s]of[[0,'0'],[Math.PI/4,'π/4 (8)'],[Math.PI/2,'π/2 (4)'],[Math.PI,'π (2)']])lab(cx,s,X(v),B+16,'center');lab(cx,T.kk,R,B+32,'right');
+  for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.3;cx.beginPath();let on=false;for(let i=1;i<=200;i++){const th=Math.PI*i/200,v=vph(sc,P.C,th);if(!isFinite(v)){on=false;continue;}on?cx.lineTo(X(th),Y(v)):cx.moveTo(X(th),Y(v));on=true;}cx.stroke();}
+  if(P.C>1){const thc=2*Math.asin(1/P.C);cx.fillStyle='rgba(255,111,181,.15)';cx.fillRect(X(thc),Tp,R-X(thc),B-Tp);}
+  SC.forEach((sc,i)=>{cx.fillStyle=COL[sc];cx.fillRect(L+6,B-30+14*i,10,3);lab(cx,T.S[sc],L+20,B-26+14*i,'left',COL[sc],'11px "Hanken Grotesk",system-ui,sans-serif');});
+  const ox=vert?0:w,oy=vert?hh:0,Cv=conv();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,X2=c=>L2+(R2-L2)*(c-.1)/1.1,Y2=e=>B2-(B2-T2)*(Math.max(-15,Math.min(2,Math.log10(Math.max(e,1e-30))))+15)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(const c of[.2,.4,.6,.8,1,1.2])lab(cx,dec(c,1),X2(c),B2+16,'center');lab(cx,T.cc,R2,B2+30,'right');
+  cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(1),T2);cx.lineTo(X2(1),B2);cx.stroke();cx.setLineDash([]);
+  for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.3;cx.save();cx.beginPath();cx.rect(L2,T2,R2-L2,B2-T2);cx.clip();cx.beginPath();Cv.Cs.forEach((c,i)=>{const y=Y2(Cv.e[sc][i]);i?cx.lineTo(X2(c),y):cx.moveTo(X2(c),y);});cx.stroke();cx.restore();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X2(P.C),B2,4,0,TAU);cx.fill();}
+function panel(){$('pc').innerHTML=T.PC[P.sc].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(tN*dt(),3),dec(P.C,2),tN);}
+let lastTab=0;function table(){const t=tN*dt();let e=0;for(let j=0;j<U.length;j++)e=Math.max(e,Math.abs(U[j]-exact(j*dx(),t)));
+  const r=[[T.tb[0],sci(dx(),3)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(P.C,2)],[T.tb[3],sci(e,2)],[T.tb[4],dec(energy(UM,U,P.C)/E0,4)],[T.tb[5],P.ic==='packet'?dec(.05/dx(),1):'—']];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`ic ${P.ic}, bc ${P.bc}, scheme ${P.sc}, N ${P.N}, C ${P.C}`)}`;}
+function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
+function ui(){$('Nv').textContent=P.N;$('Cv').textContent=dec(P.C,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){if(P.play&&tN*dt()<TMAX){acc+=.006*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,3000));if(tN*dt()>=TMAX){P.play=false;ui();}}draw();requestAnimationFrame(frame);}
+const restart=()=>{reset();ui();lastTab=0;};
+$('ic').onchange=()=>{P.ic=$('ic').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('sc').onchange=()=>{P.sc=$('sc').value;restart();};
+$('N').oninput=()=>{P.N=+$('N').value;restart();};$('C').oninput=()=>{P.C=+$('C').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;};
+$('pp').onclick=()=>{if(tN*dt()>=TMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,advance,reset,restart,exact,conv,vph,energy,get U(){return U;},get UM(){return UM;},get tN(){return tN;},draw,dt,table};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

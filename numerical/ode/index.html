@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euler, Runge–Kutta and Verlet: the nonlinear pendulum</title>
+<meta name="description" content="Interactive app: the nonlinear pendulum integrated simultaneously with the Euler, Euler–Cromer, Verlet, Runge–Kutta 2 and 4 methods. Phase-space trajectories, the energy error in time, the order of convergence, symplectic methods and the exact period from the elliptic integral.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/ode/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/ode/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/ode/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/ode/">
+<link rel="canonical" href="https://adrianradu.com/numerical/ode/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Euler, Runge–Kutta and Verlet: the nonlinear pendulum">
+<meta property="og:description" content="Interactive app: the nonlinear pendulum integrated simultaneously with the Euler, Euler–Cromer, Verlet, Runge–Kutta 2 and 4 methods. Phase-space trajectories, the energy error in time, the order of convergence, symplectic methods and the exact period from the elliptic integral.">
+<meta property="og:url" content="https://adrianradu.com/numerical/ode/">
+<meta property="og:image" content="https://adrianradu.com/numerical/ode/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Euler, Runge–Kutta and Verlet: the nonlinear pendulum</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Five identical pendulums start from the same position, but each is computed with a different numerical method. With the same time step, one <span class="hl hw">gains energy</span> until it swings over the top, another <span class="hl hc">loses it very slowly</span>, and others <span class="hl hb">keep the energy</span> however long the simulation runs.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Numerical methods for the pendulum — figure 1 of 3: the trajectories in phase space over the curves of constant energy"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Numerical methods for the pendulum — figure 2 of 3: the relative energy error versus time, on a logarithmic scale"></canvas></div>
+<div class="pc"><h3>The highlighted method</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Numerical methods for the pendulum — figure 3 of 3: the error versus the step on a log–log scale, and the animated pendulums"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. Any change of the initial conditions or of the step restarts the simulation from t = 0. Time is measured in periods of small oscillations, T₀ = 2π√(L/g).</p>
+<h3>Scenario 1. Five methods, the same step</h3><ol><li>Initial settings: θ₀ = 120°, starting from rest, step h = 0.2 (about 31 steps per interval T₀). Watch the phase space and the pendulums.</li></ol>
+<p><b>What you see:</b> the pendulum computed with Euler (pink) gains energy at every step: in less than half a period it crosses the separatrix (yellow curve) and starts rotating over the top. Runge–Kutta 2 (green) also gains energy, but slowly: +7.5 % after 20 periods. The other three stay on the correct curve, and their period is 1.3729·T₀, longer than the period of small oscillations.</p>
+<h3>Scenario 2. Energy over long times</h3><ol><li>Let the simulation run, with a higher animation speed, and watch the left figure.</li></ol>
+<p><b>What you see:</b> for Verlet (light blue) and Euler–Cromer (orange) the energy error oscillates but does not grow: after 200 periods its maximum is 7.5·10⁻³ for Verlet and 8.6·10⁻² for Euler–Cromer. Runge–Kutta 4 is much more accurate in the short run, but loses energy slowly and steadily: −2.8·10⁻⁴ after 20 periods and −2.8·10⁻³ after 200. Runge–Kutta 2 reaches twice the energy after 200 periods. Symplectic methods do not conserve the energy exactly, but a slightly modified energy, so their error stays bounded.</p>
+<h3>Scenario 3. The order of the methods</h3><ol><li>Look at the bottom right figure: the error of θ at t = 10 (in units of 1/ω₀) for steps from 0.002 to 0.5.</li></ol>
+<p><b>What you see:</b> on a log–log scale, the lines have slopes 1 for Euler and Euler–Cromer, 2 for Verlet and Runge–Kutta 2, and 4 for Runge–Kutta 4. Making the step 10 times smaller reduces the Euler error 10 times, but the Runge–Kutta 4 error 10 000 times. With h = 0.2 the error is 4.2·10⁻⁵ for Runge–Kutta 4 and 8.9·10⁻³ for Verlet, although Runge–Kutta 4 evaluates the force 4 times more per step.</p>
+<h3>Scenario 4. A large step</h3><ol><li>Increase the step to h = 1 (only about 6 steps per interval T₀).</li></ol>
+<p><b>What you see:</b> Euler and Runge–Kutta 2 quickly go over the top. Runge–Kutta 4 does not blow up, but the pendulum gradually stops: after 20 periods it has lost half its energy, like a pendulum with friction that does not exist in the equation. Verlet stays on a closed, slightly deformed orbit, with the energy error bounded at 20 %.</p>
+<h3>Scenario 5. Close to the top</h3><ol><li>Set θ₀ = 179°, with h = 0.2.</li></ol>
+<p><b>What you see:</b> the exact period is 3.90·T₀: the pendulum spends a long time near the top position, where the force is very small. Euler and Runge–Kutta 2 go over the top and rotate. Verlet, Euler–Cromer and Runge–Kutta 4 keep oscillating, but at t = 10·T₀ their phases differ: close to the separatrix, a small energy error changes the period a lot.</p>
+<h3>Scenario 6. Small oscillations</h3><ol><li>Set θ₀ = 5° and let the simulation run for 20 periods.</li></ol>
+<p><b>What you see:</b> the period is 1.0005·T₀, practically that of the linear pendulum. Even here, the energy computed with Euler grows a few thousand times in 20 periods, and its spiral in phase space leaves the figure. For the harmonic oscillator, each Euler step multiplies the energy by 1 + h², however small the step.</p>
+<h3>Scenario 7. Rotation</h3><ol><li>Set θ₀ = 5° and ω(0) = 2.1·ω₀.</li></ol>
+<p><b>What you see:</b> the energy exceeds 2mgL, the pendulum goes over the top and keeps rotating in the same direction; the phase-space trajectory lies above the separatrix, and the motion no longer has an oscillation period. The symplectic methods keep this motion on its energy curve as well.</p>
+
+</div>
+</div>
+<aside>
+<h2>Initial conditions</h2>
+<div><label for="th">Initial angle θ₀: <b id="thv"></b></label><input id="th" type="range" min="5" max="179" step="1" value="120"></div>
+<div><label for="w0">Initial angular velocity ω(0)/ω₀: <b id="wv"></b></label><input id="w0" type="range" min="-2.5" max="2.5" step="0.05" value="0"></div>
+<h2>The methods</h2>
+<div><label for="h">Time step h (in units of 1/ω₀): <b id="hv"></b></label><input id="h" type="range" min="0" max="8" step="1" value="4"></div>
+<label class="ck"><input type="checkbox" id="s_eu" checked>Euler</label><label class="ck"><input type="checkbox" id="s_ec" checked>Euler–Cromer</label><label class="ck"><input type="checkbox" id="s_ve" checked>Verlet</label><label class="ck"><input type="checkbox" id="s_r2" checked>Runge–Kutta 2</label><label class="ck"><input type="checkbox" id="s_r4" checked>Runge–Kutta 4</label>
+<div><label for="hl">Highlighted method</label><select id="hl"><option value="eu">Euler</option><option value="ec">Euler–Cromer</option><option value="ve" selected>Verlet</option><option value="r2">Runge–Kutta 2</option><option value="r4">Runge–Kutta 4</option></select></div>
+<h2>Animation</h2>
+<div class="row"><button id="pp"></button><button id="rs">Restart from t = 0</button></div>
+<div><label for="sp">Animation speed</label><input id="sp" type="range" min="0.2" max="5" step="0.1" value="1"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The equation and the units</summary><p>The frictionless pendulum satisfies θ″ = −(g/L)·sin θ. With time measured in units of 1/ω₀, where ω₀ = √(g/L), the equation becomes θ″ = −sin θ, and the energy per unit mgL is E = ω²/2 + 1 − cos θ. For E &lt; 2 the motion is an oscillation, for E &gt; 2 a rotation; the separatrix E = 2 passes through the unstable top position.</p></details>
+<details><summary>The exact period</summary><p>The period of an oscillation with amplitude θ₀ is T = (2/π)·K(k)·T₀, where K is the complete elliptic integral of the first kind and k = sin(θ₀/2). The app computes it with the arithmetic–geometric mean: K(k) = π/[2·M(1, √(1 − k²))]. The “exact” solution in the animation is integrated separately with Runge–Kutta 4, with a step 20 times smaller.</p></details>
+<details><summary>Symplectic methods</summary><p>Euler–Cromer and Verlet update position and velocity alternately, each time using the newest value. The map of one step preserves area in phase space, like the exact evolution. As a consequence, the method exactly conserves a modified energy that differs from the true one by a term proportional to hᵖ, so the energy error stays bounded over very long times.</p></details>
+<details><summary>Order and cost</summary><p>The global error of a method of order p is proportional to hᵖ. Runge–Kutta 4 evaluates the force 4 times per step, Verlet once (the value at the end of a step is reused at the next one). For high required accuracy, high order wins; for very long simulations of conservative systems, for example in molecular dynamics, Verlet is preferred.</p></details>
+<p>Simplifications: no friction; the step is constant; the force is computed exactly; when the step is small, the animation shows only part of the steps.</p>
+<p>Sources: L. Euler, <i>Institutiones calculi integralis</i> (1768); C. Runge, Math. Ann. 46, 167 (1895); W. Kutta, Z. Math. Phys. 46, 435 (1901); L. Verlet, Phys. Rev. 159, 98 (1967); A. Cromer, Am. J. Phys. 49, 455 (1981); E. Hairer, C. Lubich, G. Wanner, <i>Geometric Numerical Integration</i> (2006); J. C. Butcher, <i>Numerical Methods for Ordinary Differential Equations</i> (2016). Related apps in this series: <a href="../quadrature/" style="color:var(--sky)">numerical integration</a>, <a href="../gauss/" style="color:var(--sky)">Gaussian quadrature</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: where energy conservation matters</h2>
+<p>Optional reading: planets, molecules and a student’s observation.</p>
+<details><summary>The solar system over billions of years</summary>
+<p>Computations of the long-term stability of the solar system, such as those of Jacques Laskar, integrate the orbits over billions of years. Symplectic methods are used there: a method that lost or gained a little energy on each orbit would make the planets fall toward the Sun or escape, for purely numerical reasons.</p>
+</details>
+<details><summary>Molecular dynamics</summary>
+<p>Loup Verlet used the method in 1967 to simulate liquid argon with 864 atoms. His algorithm, with a single force evaluation per step and an energy that stays stable over millions of steps, is still the basis of molecular dynamics programs for proteins and materials.</p>
+</details>
+<details><summary>A student’s “mistake”</summary>
+<p>The Euler–Cromer method is named after Alan Cromer, who noticed in 1981 that some students, when programming Euler, carelessly updated first the velocity and then the position with the new velocity, and their programs worked better than the “correct” one. The explanation is the symplectic property described in the notes.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: methods for differential equations",
+ "M":{"eu":"Euler","ec":"Euler–Cromer","ve":"Verlet","r2":"Runge–Kutta 2","r4":"Runge–Kutta 4"},
+ "PC":{"eu":["a = −sin θₙ","θₙ₊₁ = θₙ + h·ωₙ","ωₙ₊₁ = ωₙ + h·a","order 1; the energy grows"],
+  "ec":["ωₙ₊₁ = ωₙ − h·sin θₙ","θₙ₊₁ = θₙ + h·ωₙ₊₁  (new velocity)","order 1; symplectic"],
+  "ve":["ω½ = ωₙ − (h/2)·sin θₙ","θₙ₊₁ = θₙ + h·ω½","ωₙ₊₁ = ω½ − (h/2)·sin θₙ₊₁","order 2; symplectic, reversible"],
+  "r2":["k₁ = f(yₙ)","k₂ = f(yₙ + (h/2)·k₁)","yₙ₊₁ = yₙ + h·k₂","order 2"],
+  "r4":["k₁ = f(yₙ),  k₂ = f(yₙ + (h/2)k₁)","k₃ = f(yₙ + (h/2)k₂),  k₄ = f(yₙ + h·k₃)","yₙ₊₁ = yₙ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄)","order 4; 4 evaluations per step"]},
+ "now":(t,s)=>`t = <b>${t}</b>·T₀<br>steps done: <b>${s}</b>`,
+ "ph":"Phase space (θ, ω)","sep":"separatrix","en":"Relative energy error |ΔE/E₀|","tt":"t / T₀","cv":"Error of θ at t = 10 versus the step h","hh":"step h","pe":"The pendulums","ex":"exact solution",
+ "tb":["Time t / T₀","Initial energy E₀ (mgL)","Exact period T / T₀"],"de":"ΔE/E₀ — ","rot":"rotation (no period)","pl":["Start","Stop"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,T0=TAU;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const MS=['eu','ec','ve','r2','r4'],COL={eu:'#ff6fb5',ec:'#ff9f5a',ve:'#5ff5f0',r2:'#8be36b',r4:'#c9a7ff'};
+const HS=[.01,.02,.05,.1,.2,.3,.5,.8,1];
+const a=t=>-Math.sin(t),En=(t,w)=>w*w/2+1-Math.cos(t);
+function step(m,s,h){let[t,w]=s;if(m==='eu')return[t+h*w,w+h*a(t)];if(m==='ec'){w+=h*a(t);return[t+h*w,w];}if(m==='ve'){const wh=w+h/2*a(t),tn=t+h*wh;return[tn,wh+h/2*a(tn)];}
+  if(m==='r2'){const tm=t+h/2*w,wm=w+h/2*a(t);return[t+h*wm,w+h*a(tm)];}
+  const k1=[w,a(t)],k2=[w+h/2*k1[1],a(t+h/2*k1[0])],k3=[w+h/2*k2[1],a(t+h/2*k2[0])],k4=[w+h*k3[1],a(t+h*k3[0])];return[t+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),w+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];}
+function run(m,s,h,N){for(let i=0;i<N;i++)s=step(m,s,h);return s;}
+const agm=(x,y)=>{for(let i=0;i<40;i++){const c=(x+y)/2;y=Math.sqrt(x*y);x=c;}return x;};
+function period(E){if(E>=2)return NaN;const k=Math.sqrt(E/2);return 1/agm(1,Math.sqrt(1-k*k));}// T/T0 = 2K(k)/π
+const P={th:120,w0:0,hi:4,sh:{eu:1,ec:1,ve:1,r2:1,r4:1},hl:'ve',play:true,sp:1};
+let S={},tN=0,ref=[0,0],HIST={},EH={},acc=0,CONV=null;
+const h=()=>HS[P.hi];
+function reset(){const s0=[P.th*Math.PI/180,P.w0];tN=0;acc=0;ref=s0.slice();for(const m of MS){S[m]=s0.slice();HIST[m]=[s0.slice()];EH[m]=[];}CONV=null;}
+function advance(n){const hh=h();for(let i=0;i<n;i++){for(const m of MS){S[m]=step(m,S[m],hh);if(HIST[m].length<30000)HIST[m].push(S[m]);const E0=En(P.th*Math.PI/180,P.w0);EH[m].push(Math.abs(En(...S[m])-E0)/Math.max(E0,1e-12));}
+  for(let k=0;k<20;k++)ref=step('r4',ref,hh/20);tN++;}}
+function conv(){if(CONV)return CONV;const s0=[P.th*Math.PI/180,P.w0],R=run('r4',s0,1e-3,1e4),hs=[...Array(13)].map((_,i)=>10**(-2.7+i*.2));CONV={hs:[],e:{}};for(const m of MS)CONV.e[m]=[];
+  for(const x of hs){const N=Math.round(10/x),hh=10/N;CONV.hs.push(hh);for(const m of MS){const s=run(m,s0,hh,N);CONV.e[m].push(Math.hypot(s[0]-R[0],s[1]-R[1]));}}return CONV;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const wrap=t=>{t=(t+Math.PI)%TAU;if(t<0)t+=TAU;return t-Math.PI;};
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const nar=W<560,L=44,R=W-14,Tp=nar?52:34,B=H-30,WM=3,X=t=>L+(R-L)*(t+Math.PI)/TAU,Y=w=>(Tp+B)/2-(B-Tp)/2*w/WM;
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  for(const E of[.1,.3,.6,1,1.5,2,2.6,3.4,4.3]){cx.strokeStyle=E===2?'rgba(255,209,102,.6)':'rgba(201,167,255,.16)';cx.lineWidth=E===2?1.4:1;for(const sg of[1,-1]){cx.beginPath();let on=false;for(let i=0;i<=400;i++){const t=-Math.PI+TAU*i/400,v=2*(E-1+Math.cos(t));if(v<0){on=false;continue;}const y=Y(sg*Math.sqrt(v));on?cx.lineTo(X(t),y):cx.moveTo(X(t),y);on=true;}cx.stroke();}}
+  for(const m of MS){if(!P.sh[m])continue;const Hh=HIST[m];cx.strokeStyle=COL[m];cx.globalAlpha=m===P.hl?1:.7;cx.lineWidth=m===P.hl?2.2:1.2;cx.beginPath();let pt=null;for(const s of Hh){const t=wrap(s[0]);if(pt!==null&&Math.abs(t-pt)>Math.PI)cx.moveTo(X(t),Y(s[1]));else if(pt===null)cx.moveTo(X(t),Y(s[1]));else cx.lineTo(X(t),Y(s[1]));pt=t;}cx.stroke();cx.globalAlpha=1;
+   const s=S[m];cx.fillStyle=COL[m];cx.beginPath();cx.arc(X(wrap(s[0])),Y(s[1]),m===P.hl?6:4,0,TAU);cx.fill();}
+  cx.restore();cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(L,Tp,R-L,B-Tp);cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.moveTo(X(0),Tp);cx.lineTo(X(0),B);cx.stroke();
+  lab(cx,'−π',X(-Math.PI),B+16,'center');lab(cx,'0',X(0),B+16,'center');lab(cx,'π',X(Math.PI),B+16,'center');lab(cx,'θ',X(Math.PI/2),B+16,'center');for(const w of[-2,2])lab(cx,String(w).replace('-','−'),L-6,Y(w)+4,'right');lab(cx,'ω/ω₀',L-6,Tp+12,'right');
+  lab(cx,T.ph+`   ·   h = ${dec(h(),2)}`,14,20,'left','#c9a7ff',F14);let lx=R;const ly=nar?40:20;cx.font=nar?'10px "Hanken Grotesk",system-ui,sans-serif':F12;for(const m of [...MS].reverse()){if(!P.sh[m])continue;const nm=nar?T.M[m].replace('Runge–Kutta ','RK').replace('Euler–Cromer','E–C'):T.M[m];const tw=cx.measureText(nm).width;lx-=tw+(nar?18:24);cx.fillStyle=COL[m];cx.fillRect(lx,ly-7,nar?9:12,4);cx.textAlign='left';cx.fillStyle=COL[m];cx.fillText(nm,lx+(nar?12:16),ly);}}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.en,W/2,20,'center','#c9a7ff',F14);const L=48,R=W-12,Tp=36,B=H-34,tmax=Math.max(10,tN*h()/T0*1.05),X=t=>L+(R-L)*t/tmax,Y=e=>B-(B-Tp)*(Math.max(-14,Math.min(1,Math.log10(Math.max(e,1e-30))))+14)/15;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  lab(cx,'0',L,B+16,'center');lab(cx,dec(tmax,0),R,B+16,'right');lab(cx,T.tt,(L+R)/2,B+16,'center');
+  for(const m of MS){if(!P.sh[m])continue;const e=EH[m],st=Math.max(1,Math.floor(e.length/600));cx.strokeStyle=COL[m];cx.lineWidth=m===P.hl?2:1.1;cx.beginPath();for(let i=0;i<e.length;i+=st){const x=X((i+1)*h()/T0),y=Y(e[i]);i?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const C=conv();
+  lab(cx,T.cv,14,20,'left','#c9a7ff',F14);const L=46,R=w-14,Tp=40,B=hh-34,lx=x=>Math.log10(x),X=x=>L+(R-L)*(lx(x)+2.8)/2.8,Y=e=>B-(B-Tp)*(Math.max(-14,Math.min(1,lx(Math.max(e,1e-30))))+14)/15;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  for(const v of[.01,.1,1])lab(cx,dec(v,v<.1?2:v<1?1:0),X(v),B+16,'center');lab(cx,T.hh,R,B+30,'right');
+  for(const m of MS){if(!P.sh[m])continue;cx.strokeStyle=COL[m];cx.lineWidth=m===P.hl?2.2:1.2;cx.beginPath();C.hs.forEach((x,i)=>{const y=Y(C.e[m][i]);i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);});cx.stroke();}
+  cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(h()),Tp);cx.lineTo(X(h()),B);cx.stroke();cx.setLineDash([]);
+  // pendulums
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.pe,ox+14,oy+20,'left','#c9a7ff',F14);const cxp=ox+w/2,cyp=oy+hh*.47,Lr=Math.min(w,hh)*.36;
+  cx.strokeStyle='rgba(201,167,255,.25)';cx.beginPath();cx.arc(cxp,cyp,Lr,0,TAU);cx.stroke();
+  const bob=(t,col,r,lw)=>{const x=cxp+Lr*Math.sin(t),y=cyp+Lr*Math.cos(t);cx.strokeStyle=col;cx.lineWidth=lw;cx.beginPath();cx.moveTo(cxp,cyp);cx.lineTo(x,y);cx.stroke();cx.fillStyle=col;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill();};
+  cx.globalAlpha=.5;bob(ref[0],'#fff',9,2);cx.globalAlpha=1;for(const m of MS)if(P.sh[m])bob(S[m][0],COL[m],m===P.hl?8:6,m===P.hl?2.2:1.4);cx.fillStyle='#dccdf7';cx.beginPath();cx.arc(cxp,cyp,4,0,TAU);cx.fill();
+  cx.globalAlpha=.5;cx.fillStyle='#fff';cx.beginPath();cx.arc(ox+18,oy+hh-16,6,0,TAU);cx.fill();cx.globalAlpha=1;lab(cx,T.ex,ox+30,oy+hh-12);}
+function panel(){$('pc').innerHTML=T.PC[P.hl].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(tN*h()/T0,2),tN);}
+function table(){const E0=En(P.th*Math.PI/180,P.w0),pr=period(E0);const r=[[T.tb[0],dec(tN*h()/T0,2)],[T.tb[1],dec(E0,4)],[T.tb[2],isFinite(pr)?dec(pr,4):T.rot]];
+  for(const m of MS)r.push([T.de+T.M[m],sci((En(...S[m])-E0)/Math.max(E0,1e-12),2)]);$('tb').innerHTML=r.map(([x,y])=>`<tr><td>${x}</td><td>${y}</td></tr>`).join('');}
+function mail(){const el=$('fbl');el.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`theta0 ${P.th}, omega0 ${P.w0}, h ${h()}, t ${dec(tN*h()/T0,2)}`)}`;}
+let lastTab=0;
+function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>250){table();mail();lastTab=now;}}
+function ui(){$('thv').textContent=P.th+'°';$('wv').textContent=dec(P.w0,2);$('hv').textContent=dec(h(),2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){if(P.play){acc+=.04*P.sp/h();const n=Math.floor(acc);acc-=n;if(n){advance(Math.min(n,400));}if(tN*h()/T0>400)P.play=false,ui();}draw();requestAnimationFrame(frame);}
+const restart=()=>{reset();ui();lastTab=0;draw();};
+$('th').oninput=()=>{P.th=+$('th').value;restart();};$('w0').oninput=()=>{P.w0=+$('w0').value;restart();};$('h').oninput=()=>{P.hi=+$('h').value;restart();};
+$('sp').oninput=()=>{P.sp=+$('sp').value;};$('hl').onchange=()=>{P.hl=$('hl').value;lastTab=0;};
+for(const m of MS)$('s_'+m).onchange=()=>{P.sh[m]=$('s_'+m).checked;lastTab=0;};
+$('pp').onclick=()=>{P.play=!P.play;ui();};$('rs').onclick=restart;
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,S,step,run,En,period,advance,reset,conv,EH,get tN(){return tN;},draw,restart};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

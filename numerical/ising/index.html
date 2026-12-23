@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Metropolis algorithm: the Ising model</title>
+<meta name="description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetization compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/ising/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/ising/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/ising/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/ising/">
+<link rel="canonical" href="https://adrianradu.com/numerical/ising/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Metropolis algorithm: the Ising model">
+<meta property="og:description" content="Interactive app: the two-dimensional Ising model simulated with the Metropolis and Wolff algorithms. Magnetic domains, the phase transition at the critical temperature, the magnetization compared with Onsager’s exact solution, the specific heat, an external field and hysteresis.">
+<meta property="og:url" content="https://adrianradu.com/numerical/ising/">
+<meta property="og:image" content="https://adrianradu.com/numerical/ising/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>The Metropolis algorithm: the Ising model</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Each arrow of a lattice of spins wants to be parallel to its neighbours, but thermal agitation flips it at random now and then. At high temperature <span class="hl hw">disorder dominates</span>; below a precise critical temperature <span class="hl hc">ever larger domains</span> appear, and the lattice magnetizes by itself. The Metropolis algorithm reaches equilibrium <span class="hl hb">only through local, random flips</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="The Ising model — figure 1 of 3: the lattice of spins, coloured by orientation"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="The Ising model — figure 2 of 3: the magnetization and the energy per spin versus the number of Monte Carlo steps"></canvas></div>
+<div class="pc"><h3>The algorithm</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="The Ising model — figure 3 of 3: the mean magnetization and the specific heat versus temperature, compared with the exact solution"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. Temperature and field can be changed during the simulation; the averages in the table then restart from zero. Changing the lattice size or the initial state restarts the simulation. The curves in the bottom figure are computed once, for a 32 × 32 lattice.</p>
+<h3>Scenario 1. A sudden quench</h3><ol><li>Initial settings: a 100 × 100 lattice started disordered, T = 2.0 (0.88·T<sub>c</sub>), zero field, the Metropolis algorithm.</li></ol>
+<p><b>What you see:</b> within a few steps orange and blue patches form, domains with parallel spins. Then the small domains disappear, the large ones grow and the boundaries straighten. The energy falls quickly, but the mean magnetization stays small: after 500 steps |m| is only about 0.14, although at equilibrium, according to Onsager’s solution, it should be 0.911. Domains of opposite sign eat each other up very slowly.</p>
+<h3>Scenario 2. Same T, different history</h3><ol><li>Choose the ordered initial state, at the same temperature.</li></ol>
+<p><b>What you see:</b> on the orange background small blue islands appear and vanish. The mean magnetization is 0.915, very close to the exact value 0.911. The system is the same, but the path to equilibrium differs enormously: starting ordered, equilibrium is reached almost at once; starting disordered, thousands of steps are needed. Monte Carlo simulations must be checked with several initial states.</p>
+<h3>Scenario 3. Above the critical temperature</h3><ol><li>Set T = 3.5.</li></ol>
+<p><b>What you see:</b> the lattice looks like fine noise, with small groups that appear and vanish. The magnetization fluctuates around zero (⟨|m|⟩ ≈ 0.02), and the acceptance rate of flips is 55 %. Thermal agitation beats the interaction between neighbours.</p>
+<h3>Scenario 4. At the critical temperature</h3><ol><li>Set T = 2.27, then switch to the Wolff algorithm.</li></ol>
+<p><b>What you see:</b> domains of all sizes appear, nested inside each other, and the picture looks the same at every scale. With Metropolis the configuration changes very slowly: this is critical slowing down. The Wolff algorithm flips whole clusters at once, on average about 3300 spins (a third of the lattice), and produces independent configurations much faster.</p>
+<h3>Scenario 5. Low temperature</h3><ol><li>Set T = 1.5, with the ordered initial state.</li></ol>
+<p><b>What you see:</b> almost nothing moves: only 1.3 % of the attempts are accepted. The mean magnetization, 0.987, coincides with the exact value 0.986. At low temperatures the Metropolis algorithm wastes time proposing moves that are almost always rejected.</p>
+<h3>Scenario 6. External field and hysteresis</h3><ol><li>With T = 1.5 and the ordered state, set the field to h = −0.3, then h = −1.</li></ol>
+<p><b>What you see:</b> although the field now favours down spins, the lattice stays magnetized up for a long time: only after about 280 steps does a large enough blue nucleus appear, which then grows and takes over everything. With h = −1 the reversal takes about 12 steps. The up state was metastable; this is the origin of the hysteresis of real magnets. Above T<sub>c</sub> the field induces only a partial magnetization: at T = 3 and h = 0.3, m ≈ 0.66.</p>
+<h3>Scenario 7. The phase transition</h3><ol><li>Look at the bottom figures, computed for a 32 × 32 lattice.</li></ol>
+<p><b>What you see:</b> below T<sub>c</sub> the simulated magnetization follows Onsager’s exact curve (0.909 against 0.911 at T = 2). At T<sub>c</sub> = 2.269 the exact curve drops vertically to zero, but the finite lattice has a rounded transition and a tail above T<sub>c</sub>. The specific heat has a sharp peak near T<sub>c</sub>; for an infinite lattice it would diverge logarithmically.</p>
+
+</div>
+</div>
+<aside>
+<h2>The system</h2>
+<div><label for="T">Temperature T (J/k<sub>B</sub>): <b id="Tv"></b></label><input id="T" type="range" min="0.5" max="5" step="0.01" value="2"></div>
+<div id="hw"><label for="h">External field h: <b id="hv"></b></label><input id="h" type="range" min="-1" max="1" step="0.01" value="0"></div>
+<div><label for="L">Lattice side L: <b id="Lv"></b></label><input id="L" type="range" min="16" max="200" step="4" value="100"></div>
+<div><label for="init">Initial state</label><select id="init"><option value="hot" selected>disordered (infinite T)</option><option value="cold">ordered (all spins up)</option></select></div>
+<h2>Simulation</h2>
+<div><label for="alg">Algorithm</label><select id="alg"><option value="met" selected>Metropolis</option><option value="wolff">Wolff (clusters, h = 0)</option></select></div>
+<div class="row"><button id="pp"></button><button id="rs">New series</button></div>
+<div><label for="sp">Monte Carlo steps per frame: <b id="spv"></b></label><input id="sp" type="range" min="1" max="20" step="1" value="2"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>The Ising model</summary><p>Each node of the lattice has a spin sᵢ = ±1. The energy is E = −J Σ sᵢsⱼ − h Σ sᵢ, the first sum running over pairs of neighbours. The app uses J = 1 and k<sub>B</sub> = 1, so temperature is measured in units of J/k<sub>B</sub>, and the lattice has periodic boundaries. Wilhelm Lenz proposed the model in 1920, and Ernst Ising solved it in 1925 for a chain, where there is no phase transition.</p></details>
+<details><summary>The Metropolis algorithm</summary><p>To compute averages with the Boltzmann weight e^(−E/T), one does not generate independent configurations but a Markov chain in which each step proposes a small change. The acceptance rule min(1, e^(−ΔE/T)) ensures that, after enough steps, configurations appear exactly with the Boltzmann probability (detailed balance). The first configurations, still influenced by the initial state, are not used in averages.</p></details>
+<details><summary>Onsager’s exact solution</summary><p>In 1944 Lars Onsager solved the two-dimensional model exactly for h = 0. The critical temperature is T<sub>c</sub> = 2/ln(1 + √2) ≈ 2.269, and the spontaneous magnetization, computed by C. N. Yang in 1952, is m = [1 − sinh⁻⁴(2/T)]^(1/8) below T<sub>c</sub>. The exponent 1/8 shows how abruptly the magnetization vanishes near T<sub>c</sub>.</p></details>
+<details><summary>The Wolff algorithm</summary><p>Near T<sub>c</sub> the domains are very large, and single flips change them only with great difficulty. The Wolff algorithm builds a cluster starting from one spin, adding parallel neighbours with probability 1 − e^(−2J/T), and flips it as a whole. The rule respects detailed balance, so the move is always accepted.</p></details>
+<p>Simplifications: a square lattice with periodic boundaries; the mean magnetization in the table uses the last 200 steps, without checking whether equilibrium has been reached; the curves in the bottom figures use 100 equilibration steps and 600 measurements with the Wolff algorithm.</p>
+<p>Sources: E. Ising, Z. Phys. 31, 253 (1925); L. Onsager, Phys. Rev. 65, 117 (1944); C. N. Yang, Phys. Rev. 85, 808 (1952); N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E. Teller, J. Chem. Phys. 21, 1087 (1953); U. Wolff, Phys. Rev. Lett. 62, 361 (1989); M. E. J. Newman, G. T. Barkema, <i>Monte Carlo Methods in Statistical Physics</i> (1999). Related apps in this series: <a href="../montecarlo/" style="color:var(--sky)">the Monte Carlo method</a>, <a href="../randomwalk/" style="color:var(--sky)">random walks</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: an algorithm with five authors</h2>
+<p>Optional reading: Los Alamos, magnets and neural networks.</p>
+<details><summary>The 1953 paper</summary>
+<p>The algorithm was published in 1953 by Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller, for a liquid of hard discs, on the MANIAC computer at Los Alamos. Later accounts indicate that most of the practical work and programming was done by the Rosenbluths, although the algorithm bears Metropolis’s name.</p>
+</details>
+<details><summary>The same model, other systems</summary>
+<p>In other words, the Ising model also describes a lattice gas (site occupied or empty), an ordered binary alloy (an atom of one kind or the other) or a population of opinions. Near the critical point all these systems share the same critical exponents: this is universality, explained by Kenneth Wilson’s renormalization group, Nobel Prize 1982.</p>
+</details>
+<details><summary>Hopfield networks and Boltzmann machines</summary>
+<p>In 1982 John Hopfield showed that a network of binary neurons with symmetric interactions is an Ising-type model whose energy minima can store patterns. Geoffrey Hinton’s Boltzmann machines added temperature and Monte Carlo sampling. For these ideas Hopfield and Hinton received the Nobel Prize in Physics in 2024.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: the Metropolis algorithm and the Ising model",
+ "A":{"met":"Metropolis","wolff":"Wolff (clusters)"},
+ "PC":{"met":["pick a spin sᵢ at random","ΔE = 2sᵢ(J·Σ neighbours + h)","accept the flip if ΔE ≤ 0 or if u < e^(−ΔE/T)","one “Monte Carlo step” = L² attempts"],
+  "wolff":["pick a seed spin","add parallel neighbours with probability p = 1 − e^(−2J/T)","flip the whole cluster (always accepted)","valid for h = 0"]},
+ "now":(t,m,e)=>`T = <b>${t}</b><br>m = <b>${m}</b><br>e = <b>${e}</b>`,
+ "f0":"Lattice of spins","sw":"Monte Carlo steps","f1":"Magnetization m and energy e per spin in time","mm":"m","ee":"e","f2a":"Mean magnetization |m| versus T (L = 32)","ons":"Onsager (L → ∞)","f2b":"Specific heat per spin versus T (L = 32)","calc":"computing …",
+ "tb":["Temperature T / Tc","Mean magnetization ⟨|m|⟩ (last 200 steps)","Exact Onsager value (infinite lattice)","Mean energy per spin ⟨e⟩","Acceptance rate / mean cluster size","Monte Carlo steps done"],"pl":["Start","Stop"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+const TC=2/Math.log(1+Math.SQRT2);
+const onsager=t=>t>=TC?0:Math.pow(1-Math.pow(Math.sinh(2/t),-4),1/8);
+const P={L:100,T:2,h:0,alg:'met',init:'hot',sp:2,play:true,seed:1};
+let S,L,R,nsw=0,HM=[],HE=[],acc=0,tries=0,csum=0,ccnt=0;
+function nb(i){const x=i%L,y=(i/L)|0;return[y*L+(x+1)%L,y*L+(x+L-1)%L,((y+1)%L)*L+x,((y+L-1)%L)*L+x];}
+let NB;function reset(){L=P.L;R=rng(P.seed*1031+7);S=new Int8Array(L*L);for(let i=0;i<L*L;i++)S[i]=P.init==='cold'?1:(R()<.5?1:-1);NB=new Int32Array(4*L*L);for(let i=0;i<L*L;i++){const n=nb(i);for(let k=0;k<4;k++)NB[4*i+k]=n[k];}nsw=0;HM=[];HE=[];acc=0;tries=0;csum=0;ccnt=0;record();}
+function sumNb(i){return S[NB[4*i]]+S[NB[4*i+1]]+S[NB[4*i+2]]+S[NB[4*i+3]];}
+function metSweep(){const N=L*L,t=P.T,h=P.h;for(let k=0;k<N;k++){const i=(R()*N)|0,dE=2*S[i]*(sumNb(i)+h);tries++;if(dE<=0||R()<Math.exp(-dE/t)){S[i]=-S[i];acc++;}}}
+const STK=[];function wolffStep(){const N=L*L,p=1-Math.exp(-2/P.T),i0=(R()*N)|0,s0=S[i0];let st=[i0];S[i0]=-s0;let c=1;while(st.length){const i=st.pop();for(let k=0;k<4;k++){const j=NB[4*i+k];if(S[j]===s0&&R()<p){S[j]=-s0;st.push(j);c++;}}}csum+=c;ccnt++;return c;}
+function wolffSweep(){const N=L*L;let done=0;while(done<N)done+=wolffStep();}
+function obs(){const N=L*L;let m=0,e=0;for(let i=0;i<N;i++){m+=S[i];e-=S[i]*(S[NB[4*i]]+S[NB[4*i+2]])+P.h*S[i];}return[m/N,e/N];}
+function record(){const[m,e]=obs();HM.push(m);HE.push(e);if(HM.length>4000){HM.shift();HE.shift();}}
+function advance(k){for(let s=0;s<k;s++){P.alg==='wolff'&&P.h===0?wolffSweep():metSweep();nsw++;record();}}
+// temperature scan, L = 32, Wolff (h = 0), progressive
+let SC=null;function scanStep(){if(!SC)SC={Ts:[...Array(22)].map((_,i)=>1+i*.1),m:[],c:[],i:0,g:rng(99)};if(SC.i>=SC.Ts.length)return;const t=SC.Ts[SC.i],Ls=32,N=Ls*Ls,g=SC.g,s=new Int8Array(N).fill(1),nbr=new Int32Array(4*N);
+  for(let i=0;i<N;i++){const x=i%Ls,y=(i/Ls)|0;nbr[4*i]=y*Ls+(x+1)%Ls;nbr[4*i+1]=y*Ls+(x+Ls-1)%Ls;nbr[4*i+2]=((y+1)%Ls)*Ls+x;nbr[4*i+3]=((y+Ls-1)%Ls)*Ls+x;}
+  const p=1-Math.exp(-2/t),wolff=()=>{const i0=(g()*N)|0,s0=s[i0];const st=[i0];s[i0]=-s0;let c=1;while(st.length){const i=st.pop();for(let k=0;k<4;k++){const j=nbr[4*i+k];if(s[j]===s0&&g()<p){s[j]=-s0;st.push(j);c++;}}}return c;};
+  const sweep=()=>{let d=0;while(d<N)d+=wolff();};for(let k=0;k<100;k++)sweep();let am=0,ae=0,ae2=0;const M=600;for(let k=0;k<M;k++){sweep();let m=0,e=0;for(let i=0;i<N;i++){m+=s[i];e-=s[i]*(s[nbr[4*i]]+s[nbr[4*i+2]]);}am+=Math.abs(m)/N;ae+=e;ae2+=e*e;}
+  ae/=M;ae2/=M;SC.m.push(am/M);SC.c.push((ae2-ae*ae)/(N*t*t));SC.i++;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let OC=null;function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const sz=Math.min(W-28,H-44),x0=(W-sz)/2,y0=34;if(!OC||OC.width!==L){OC=document.createElement('canvas');OC.width=L;OC.height=L;}
+  const oc=OC.getContext('2d'),img=oc.createImageData(L,L);for(let i=0;i<L*L;i++){const up=S[i]>0;img.data[4*i]=up?255:40;img.data[4*i+1]=up?159:150;img.data[4*i+2]=up?90:200;img.data[4*i+3]=255;}oc.putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(OC,x0,y0,sz,sz);
+  cx.strokeStyle='rgba(201,167,255,.5)';cx.strokeRect(x0,y0,sz,sz);lab(cx,T.f0+`  ${L} × ${L}`,14,20,'left','#c9a7ff',F14);lab(cx,nsw+' '+T.sw,W-14,20,'right','#ffd166');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff','600 13px "Hanken Grotesk",system-ui,sans-serif');const L0=36,R0=W-12,Tp=34,B=H-34,n=HM.length,X=k=>L0+(R0-L0)*k/Math.max(100,n-1),Y=v=>(Tp+B)/2-(B-Tp)/2*v/1.05;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const v of[-1,0,1]){cx.beginPath();cx.moveTo(L0,Y(v));cx.lineTo(R0,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L0-6,Y(v)+4,'right');}const e0=-2;// e ∈ [−2, 0] mapped to [−1, 1]
+  const st=Math.max(1,Math.floor(n/600));cx.strokeStyle='#ffd166';cx.lineWidth=1.6;cx.beginPath();for(let k=0;k<n;k+=st){const y=Y(HM[k]);k?cx.lineTo(X(k),y):cx.moveTo(X(k),y);}cx.stroke();
+  cx.strokeStyle="#5ff5f0";cx.beginPath();for(let k=0;k<n;k+=st){k?cx.lineTo(X(k),Y(1+HE[k])):cx.moveTo(X(k),Y(1+HE[k]));}cx.stroke();
+  cx.fillStyle='#ffd166';cx.fillRect(L0+4,B-24,12,3);lab(cx,'m',L0+20,B-19,'left','#ffd166');cx.fillStyle='#5ff5f0';cx.fillRect(L0+40,B-24,12,3);lab(cx,'1 + e',L0+56,B-19,'left','#5ff5f0');lab(cx,'0',L0,B+16,'center');lab(cx,String(Math.max(100,n-1)),R0,B+16,'right');}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const fnt=vert?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':'600 13px "Hanken Grotesk",system-ui,sans-serif';
+  const panelP=(ox,oy,title,key,ymax,exact)=>{lab(cx,title,ox+14,oy+20,'left','#c9a7ff',fnt);const L0=ox+44,R0=ox+w-14,Tp=oy+40,B=oy+hh-34,X=t=>L0+(R0-L0)*(t-1)/2.1,Y=v=>B-(B-Tp)*v/ymax;
+   cx.strokeStyle='rgba(201,167,255,.18)';const stp=ymax>1.5?.5:.25;for(let v=0;v<=ymax+1e-9;v+=stp){cx.beginPath();cx.moveTo(L0,Y(v));cx.lineTo(R0,Y(v));cx.stroke();lab(cx,dec(v,stp<.5?2:1),L0-6,Y(v)+4,'right');}for(const t of[1,1.5,2,2.5,3])lab(cx,dec(t,1),X(t),B+16,'center');lab(cx,'T',R0,B+30,'right');
+   cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(TC),Tp);cx.lineTo(X(TC),B);cx.stroke();cx.setLineDash([]);lab(cx,'Tc',X(TC)+4,Tp+10,'left','#ffd166');
+   if(exact){cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.setLineDash([5,4]);cx.beginPath();for(let i=0;i<=300;i++){const t=1+2.1*i/300;i?cx.lineTo(X(t),Y(onsager(t))):cx.moveTo(X(t),Y(onsager(t)));}cx.stroke();cx.setLineDash([]);cx.fillStyle='#fff';cx.fillRect(L0+6,B-14,12,2);lab(cx,T.ons,L0+22,B-9,'left','#fff');}
+   if(!SC||!SC.m.length){lab(cx,T.calc,(L0+R0)/2,(Tp+B)/2,'center');return;}cx.strokeStyle='#5ff5f0';cx.fillStyle='#5ff5f0';cx.lineWidth=2;cx.beginPath();SC[key].forEach((v,i)=>{i?cx.lineTo(X(SC.Ts[i]),Y(v)):cx.moveTo(X(SC.Ts[i]),Y(v));});cx.stroke();SC[key].forEach((v,i)=>{cx.beginPath();cx.arc(X(SC.Ts[i]),Y(v),2.6,0,TAU);cx.fill();});
+   const pt=key==='m'?avgAbsM():null;if(pt!==null&&P.T>=1&&P.T<=3.1){cx.fillStyle='#ff6fb5';cx.beginPath();cx.arc(X(P.T),Y(pt),5,0,TAU);cx.fill();}};
+  panelP(0,0,T.f2a,'m',1.05,true);panelP(vert?0:w,vert?hh:0,T.f2b,'c',2.2,false);}
+function avgAbsM(){const n=Math.min(200,HM.length);if(!n)return 0;let s=0;for(let k=HM.length-n;k<HM.length;k++)s+=Math.abs(HM[k]);return s/n;}
+function avgE(){const n=Math.min(200,HE.length);let s=0;for(let k=HE.length-n;k<HE.length;k++)s+=HE[k];return s/n;}
+function panel(){$('pc').innerHTML=T.PC[P.alg==='wolff'&&P.h===0?'wolff':'met'].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(P.T,2),dec(HM[HM.length-1],3),dec(HE[HE.length-1],3));}
+let lastTab=0;function table(){const ar=P.alg==='wolff'&&P.h===0?(ccnt?dec(csum/ccnt,1):'—'):(tries?dec(100*acc/tries,1)+' %':'—');
+  const r=[[T.tb[0],dec(P.T/TC,3)],[T.tb[1],dec(avgAbsM(),3)],[T.tb[2],P.h===0?dec(onsager(P.T),3):'—'],[T.tb[3],dec(avgE(),3)],[T.tb[4],ar],[T.tb[5],String(nsw)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`L ${L}, T ${P.T}, h ${P.h}, alg ${P.alg}, sweeps ${nsw}`)}`;}
+function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>250){table();lastTab=now;}}
+function ui(){$('Lv').textContent=P.L;$('Tv').textContent=dec(P.T,2)+'  (T/Tc = '+dec(P.T/TC,2)+')';$('hv').textContent=dec(P.h,2);$('pp').textContent=P.play?T.pl[1]:T.pl[0];$('spv').textContent=P.sp;$('hw').style.opacity=P.alg==='wolff'?.4:1;$('h').disabled=P.alg==='wolff';}
+function frame(){if(P.play)advance(P.sp);if(SC&&SC.i<SC.Ts.length)scanStep();draw();requestAnimationFrame(frame);}
+const resetStats=()=>{HM=[];HE=[];acc=0;tries=0;csum=0;ccnt=0;record();};
+$('L').onchange=()=>{P.L=+$('L').value;reset();ui();};$('L').oninput=()=>{$('Lv').textContent=$('L').value;};
+$('T').oninput=()=>{P.T=+$('T').value;resetStats();ui();};$('h').oninput=()=>{P.h=+$('h').value;resetStats();ui();};
+$('alg').onchange=()=>{P.alg=$('alg').value;if(P.alg==='wolff'){P.h=0;$('h').value=0;}resetStats();ui();};$('init').onchange=()=>{P.init=$('init').value;reset();ui();};
+$('sp').oninput=()=>{P.sp=+$('sp').value;ui();};$('pp').onclick=()=>{P.play=!P.play;ui();};$('rs').onclick=()=>{P.seed++;reset();P.play=true;ui();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,advance,reset,resetStats,obs,avgAbsM,avgE,onsager,TC,scanStep,get SC(){return SC;},get nsw(){return nsw;},draw,table,get acc(){return [acc,tries,csum,ccnt];}};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();scanStep();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

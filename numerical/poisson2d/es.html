@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La ecuación de Poisson en un dominio que dibujas tú</title>
+<meta name="description" content="Aplicación interactiva: elementos finitos en 2D para la ecuación de Poisson en dominios elegidos o dibujados con el ratón, con cargas y electrodos. El mapa del potencial, las líneas equipotenciales y el campo, el estimador de error en los triángulos y el refinamiento adaptativo comparado con el uniforme.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/poisson2d/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/poisson2d/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/poisson2d/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/poisson2d/">
+<link rel="canonical" href="https://adrianradu.com/numerical/poisson2d/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La ecuación de Poisson en un dominio que dibujas tú">
+<meta property="og:description" content="Aplicación interactiva: elementos finitos en 2D para la ecuación de Poisson en dominios elegidos o dibujados con el ratón, con cargas y electrodos. El mapa del potencial, las líneas equipotenciales y el campo, el estimador de error en los triángulos y el refinamiento adaptativo comparado con el uniforme.">
+<meta property="og:url" content="https://adrianradu.com/numerical/poisson2d/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/poisson2d/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La ecuación de Poisson en un dominio que dibujas tú</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>La ecuación de Poisson describe el potencial eléctrico creado por <span class="hl hw">cargas</span>, la temperatura creada por fuentes de calor o la deformación de una membrana tensa. Aquí dibujas el dominio, colocas cargas y electrodos, y los elementos finitos calculan el potencial. Después la malla se <span class="hl hc">refina sola</span> allí donde un <span class="hl hb">estimador de error</span> indica que la solución aún está mal aproximada.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="La ecuación de Poisson — figura 1 de 3: mapa en color del potencial sobre el dominio, con las líneas equipotenciales, la malla, las cargas, los electrodos y, si se pide, flechas del campo"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="La ecuación de Poisson — figura 2 de 3: el indicador de error en cada triángulo, en escala logarítmica, con los triángulos marcados para refinar contorneados"></canvas></div>
+<div class="pc"><h3>El bucle adaptativo</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="La ecuación de Poisson — figura 3 de 3: el error o el estimador frente al número de nodos, para el refinamiento adaptativo y el uniforme, y el perfil del potencial a lo largo de una recta horizontal"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Lo que hace un clic en la figura superior se elige en la lista «Clic en la figura»: añadir una carga positiva o negativa, borrar una carga o dibujar un dominio nuevo, vértice a vértice.</p>
+<h3>Escenario 1. Una carga en una caja</h3><ol><li>Ajustes iniciales: un cuadrado con una carga positiva, potencial nulo en el borde. Pulsa varias veces <b>Paso adaptativo</b> y observa la figura inferior izquierda.</li><li>Pulsa <b>Comparar automáticamente</b>.</li></ol>
+<p><b>Qué observas:</b> en el primer paso solo se marcan unos pocos triángulos, todos cerca de la carga: allí el potencial se curva mucho y el gradiente salta bastante de un triángulo al siguiente. Con solo 3 nodos nuevos, el estimador baja de 1,47 a 0,70. En la comparación automática, el refinamiento uniforme llega a η = 0,30 con 1873 nodos, y el adaptativo a η = 0,16 con 898 nodos: el estimador se reduce a la mitad con la mitad de nodos.</p>
+<h3>Escenario 2. El cable coaxial</h3><ol><li>Elige «cable coaxial»: el conductor interior tiene potencial 1 y el exterior 0, sin cargas entre ellos. Mira el perfil y la fila «Error en energía».</li><li>Pulsa <b>Comparar automáticamente</b>.</li></ol>
+<p><b>Qué observas:</b> para el cable coaxial se conoce la solución exacta, u = ln(R/r)/ln(R/r₀), dibujada a trazos en el perfil. El error en energía empieza en 0,186. El refinamiento uniforme lo lleva a 0,051 con 1602 nodos; el adaptativo a 0,054 con 1128 nodos y a 0,038 con 1966. Los nodos se acumulan cerca del conductor interior, donde el campo es más intenso (E ∝ 1/r). La ganancia es moderada, porque la solución es suave en todas partes.</p>
+<h3>Escenario 3. El condensador</h3><ol><li>Elige «condensador de dos placas»: las placas están a potenciales +1 y −1. Marca «campo E = −∇u».</li><li>Pulsa <b>Paso adaptativo</b> 4 veces.</li></ol>
+<p><b>Qué observas:</b> entre las placas, las líneas equipotenciales son casi paralelas y el campo es casi uniforme, como en el modelo del condensador plano. En los extremos de las placas las líneas se aprietan: el campo es mucho más intenso en las esquinas, y el refinamiento se concentra justo allí. Con 1054 nodos adaptativos, el estimador (0,75) ya es menor que con 2595 nodos uniformes (0,83).</p>
+<h3>Escenario 4. La esquina entrante</h3><ol><li>Elige «forma de L, fuente uniforme». Pulsa <b>Paso adaptativo</b> varias veces.</li></ol>
+<p><b>Qué observas:</b> los nodos se acumulan hacia la esquina entrante, donde el gradiente de la solución se hace infinito. Aun así, la ganancia frente al refinamiento uniforme es pequeña aquí (η = 0,020 en ambos casos, con 1853 y con 1441 nodos): la fuente uniforme produce error en todo el dominio, así que el estimador también pide nodos en todas partes. El refinamiento adaptativo gana mucho cuando el error está concentrado.</p>
+<h3>Escenario 5. Un dipolo</h3><ol><li>Cuadrado con una carga. Elige «añadir una carga −» y coloca una carga negativa a poca distancia de la positiva. Marca «campo E = −∇u».</li><li>Refina de forma adaptativa varias veces.</li></ol>
+<p><b>Qué observas:</b> el potencial es positivo cerca de la carga positiva y negativo cerca de la negativa, y la línea equipotencial cero pasa entre ellas. El campo sale de la carga positiva y llega a la negativa. El refinamiento se hace alrededor de las dos cargas, no en el resto del dominio.</p>
+<h3>Escenario 6. Cuando el estimador se equivoca</h3><ol><li>Elige «guitarra»: una carga en el cuerpo y una boca a potencial 0. Pulsa <b>Refinamiento uniforme</b> una vez.</li></ol>
+<p><b>Qué observas:</b> tras el refinamiento, el estimador sube de 0,47 a 0,58, aunque la malla sea más fina. La malla inicial, con tamaño 0,08, no «ve» bien la carga, que mide unos 0,02: el estimador solo usa lo que la malla ha calculado. Solo después de resolver la carga, el estimador baja con regularidad. Un estimador a posteriori es fiable solo cuando la malla ya capta los detalles esenciales de la fuente.</p>
+<h3>Escenario 7. Tu propio dominio</h3><ol><li>Elige «dibujar un dominio nuevo» y haz clic en la figura superior para colocar los vértices de un contorno; después haz clic cerca del primer vértice o pulsa <b>Cerrar el contorno</b>.</li><li>Coloca una o varias cargas y refina de forma adaptativa.</li></ol>
+<p><b>Qué observas:</b> el contorno se convierte en el borde del dominio, a potencial 0, y la malla se construye automáticamente con la triangulación de Delaunay. Las esquinas agudas hacia dentro atraen nodos, como en la forma de L. Las cargas del dominio anterior que caen dentro del nuevo contorno se conservan.</p>
+
+</div>
+</div>
+<aside>
+<h2>Refinamiento</h2>
+<div class="row"><button id="ad">Paso adaptativo</button><button id="un">Refinamiento uniforme</button></div>
+<div class="row"><button id="rs">Malla inicial</button><button id="cmp">Comparar automáticamente</button></div>
+<p class="cap" id="stt"></p>
+<h2>Dominio y fuentes</h2>
+<div><label for="pre">Dominio</label><select id="pre"><option value="sq" selected>cuadrado con una carga</option><option value="L">forma de L, fuente uniforme</option><option value="coax">cable coaxial</option><option value="cap">condensador de dos placas</option><option value="guitar">guitarra</option></select></div>
+<div><label for="h">Tamaño de la malla inicial h: <b id="hv"></b></label><input id="h" type="range" min="0.04" max="0.15" step="0.005" value="0.08"></div>
+<label class="ck"><input type="checkbox" id="fu">fuente uniforme f = 1 en todo el dominio</label>
+<div><label for="md">Clic en la figura</label><select id="md"><option value="qp" selected>añadir una carga +</option><option value="qn">añadir una carga −</option><option value="del">borrar una carga</option><option value="draw">dibujar un dominio nuevo</option></select></div>
+<button id="cl">Cerrar el contorno</button>
+<h2>Visualización</h2>
+<label class="ck"><input type="checkbox" id="ct" checked>líneas equipotenciales</label>
+<label class="ck"><input type="checkbox" id="ar">campo E = −∇u</label>
+<label class="ck"><input type="checkbox" id="ms" checked>aristas de la malla</label>
+<div><label for="yp">Perfil en y: <b id="ypv"></b></label><input id="yp" type="range" min="0.02" max="0.98" step="0.01" value="0.5"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>El problema</summary><p>Se resuelve −Δu = f, donde f es una suma de cargas «suavizadas» (gaussianas de anchura 0,022 y carga total ±1) y, si se pide, una fuente uniforme f = 1. En el borde exterior u = 0, y en los electrodos u tiene el valor fijo del electrodo. En electrostática, u es el potencial en unidades con ε₀ = 1; la misma ecuación describe la temperatura estacionaria con fuentes de calor o la pequeña deformación de una membrana tensa y cargada.</p></details>
+<details><summary>El estimador de error</summary><p>Para cada triángulo T, η_T² = h_T²·‖f‖²_T + ½ Σ |E|²·[∂u_h/∂n]², donde la suma recorre las aristas interiores del triángulo y [∂u_h/∂n] es el salto de la derivada normal de la solución aproximada de un triángulo a su vecino. La solución exacta tiene derivada normal continua, así que los saltos grandes indican dónde u_h está mal aproximada. El estimador no usa la solución exacta, por lo que se puede calcular en cualquier problema.</p></details>
+<details><summary>Marcado y refinamiento</summary><p>Los triángulos se ordenan según η_T, y se marcan los mayores hasta que contienen la mitad del η² total (criterio de Dörfler). Los puntos medios de las aristas marcadas se convierten en nodos nuevos; los que están en el borde se colocan exactamente sobre la curva del borde y reciben su potencial. La malla se rehace con la triangulación de Delaunay. Los programas reales dividen los triángulos directamente, por bisección o con refinamiento «rojo–verde», para mantener los ángulos bajo control.</p></details>
+<details><summary>La resolución del sistema</summary><p>El sistema lineal se resuelve con el método de gradientes conjugados con precondicionamiento diagonal (Jacobi). La matriz es dispersa, simétrica y definida positiva; el número de iteraciones crece aproximadamente con el número de nodos por lado y aparece en la tabla.</p></details>
+<details><summary>El error para el cable coaxial</summary><p>Entre dos cilindros coaxiales de radios r₀ y R, a potenciales 1 y 0, la solución exacta es u = ln(R/r)/ln(R/r₀) y el campo E = 1/(r·ln(R/r₀)). El error en energía compara el gradiente aproximado con el exacto en todo el dominio, en relación con el tamaño del gradiente exacto.</p></details>
+<p>Simplificaciones: dominios 2D con bordes poligonales o circulares; cargas suavizadas, no puntuales; elementos lineales; el borde exterior siempre a potencial 0; el refinamiento se detiene en 3000 nodos; no se eliminan los triángulos muy aplastados.</p>
+<p>Fuentes: I. Babuška y W. C. Rheinboldt, SIAM J. Numer. Anal. 15, 736 (1978); W. Dörfler, SIAM J. Numer. Anal. 33, 1106 (1996); R. Verfürth, <i>A Posteriori Error Estimation Techniques for Finite Element Methods</i> (2013); M. R. Hestenes y E. Stiefel, J. Res. Natl. Bur. Stand. 49, 409 (1952); P. P. Silvester y R. L. Ferrari, <i>Finite Elements for Electrical Engineers</i>, cap. 2–3; J. D. Jackson, <i>Classical Electrodynamics</i>, cap. 1–2. Aplicaciones relacionadas en esta serie: <a href="../fem2d/es.html" style="color:var(--sky)">funciones de forma y ensamblaje en 2D</a>, <a href="../mesh2d/es.html" style="color:var(--sky)">mallas de triángulos</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: donde importan las esquinas</h2>
+<p>Lectura opcional: campos intensos cerca de puntas y aristas, y mallas que se adaptan solas.</p>
+<details><summary>El efecto punta</summary>
+<p>El campo eléctrico es más intenso cerca de las aristas y puntas de los conductores, como en los extremos de las placas del condensador de esta aplicación. Por eso los pararrayos son puntiagudos y los componentes de alta tensión tienen bordes redondeados: un campo demasiado intenso ioniza el aire y produce la descarga corona. El diseño de aisladores usa precisamente cálculos como este, con mallas muy finas cerca de las aristas.</p>
+</details>
+<details><summary>La misma ecuación, otros fenómenos</summary>
+<p>La temperatura estacionaria de una placa calentada, la presión del agua subterránea alrededor de un pozo, la deformación de la membrana de un altavoz o la torsión de una barra cumplen todas la ecuación de Poisson. Una malla adaptativa construida para cualquiera de ellas muestra dónde cambia deprisa la magnitud física: cerca de las fuentes, las esquinas y los bordes.</p>
+</details>
+<details><summary>El refinamiento automático en la práctica</summary>
+<p>Casi todos los programas de elementos finitos usados en ingeniería tienen un bucle adaptativo: resolver, estimar el error, refinar y repetir hasta que el estimador baje de una tolerancia fijada por el usuario. En tres dimensiones la ganancia es aún mayor que en el plano, porque un refinamiento uniforme multiplica el número de nodos por 8 en cada paso.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: la ecuación de Poisson en un dominio dibujado",
+ "pc":["malla inicial, con tamaño h","repite:","  RESUELVE: ensambla K U = F, gradientes conjugados","  ESTIMA: η en cada triángulo (saltos del gradiente)","  MARCA: los η mayores, hasta la mitad del η² total","  REFINA: los puntos medios de las aristas marcadas se convierten en nodos","  rehace la triangulación de Delaunay"],
+ "now0":"La malla inicial. Pulsa <b>Paso adaptativo</b> para un ciclo resolver–estimar–marcar–refinar, o <b>Refinamiento uniforme</b> para dividir todos los triángulos.",
+ "nowA":(m,n,a)=>`Se han marcado <b>${m}</b> triángulos de ${n} (contorneados en amarillo en la figura inferior izquierda). Contienen la mitad del η² total. La malla tiene ahora <b>${a}</b> nodos.`,
+ "nowU":a=>`Refinamiento uniforme: cada arista ha recibido un nodo en su punto medio. La malla tiene ahora <b>${a}</b> nodos.`,
+ "nowD":k=>`Estás dibujando un contorno nuevo: ${k} vértices. Haz clic cerca del primer vértice o pulsa <b>Cerrar el contorno</b>.`,
+ "cap":"el límite de 3000 nodos","u":"potencial u","eta":"Indicador de error η en los triángulos","mk":"marcados para refinar",
+ "cv":"Convergencia","nn":"número de nodos","ad":"adaptativo","un":"uniforme","er":"error en energía","es":"estimador η","pr":"Perfil de u en la recta y = ","ex":"exacta","fem":"elementos finitos",
+ "tb":["Nodos (total; incógnitas)","Triángulos; ángulo mínimo","Iteraciones de gradientes conjugados","Estimador total η","Error en energía (relativo)","u mínimo; u máximo"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PI=Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=x=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,e>=1?2:Math.max(2,2-e)):dec(m,2)+'·10'+sup(e);};
+// ---- domains: an outer loop with u = 0 and electrodes (holes) with fixed potentials; loops are polygons or circles
+const C=(x,y,r,v)=>({t:'c',c:[x,y],r,v}),PG=(p,v)=>({t:'p',p,v});
+const PRE={sq:()=>({o:PG([[.1,.1],[.9,.1],[.9,.9],[.1,.9]],0),h:[],q:[[.42,.55,1]],f:0}),
+ L:()=>({o:PG([[.1,.1],[.9,.1],[.9,.5],[.5,.5],[.5,.9],[.1,.9]],0),h:[],q:[],f:1}),
+ coax:()=>({o:C(.5,.5,.42,0),h:[C(.5,.5,.1,1)],q:[],f:0}),
+ cap:()=>({o:PG([[.05,.1],[.95,.1],[.95,.9],[.05,.9]],0),h:[PG([[.3,.25],[.34,.25],[.34,.75],[.3,.75]],1),PG([[.66,.25],[.7,.25],[.7,.75],[.66,.75]],-1)],q:[],f:0}),
+ guitar:()=>{const p=[];for(let k=0;k<72;k++){const a=TAU*k/72,y=.5+.36*Math.sin(a),w=.21+.08*Math.cos(2*PI*(y-.5)/.72*1.0)+.04*Math.cos(a*2);p.push([.5+w*Math.cos(a)*1.0,y]);}return{o:PG(p,0),h:[C(.5,.6,.07,0)],q:[[.5,.36,1]],f:0};}};
+let D=PRE.sq();
+function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+const inL=(l,x,y)=>l.t==='c'?Math.hypot(x-l.c[0],y-l.c[1])<l.r:inPoly(l.p,x,y);
+const inside=(x,y)=>inL(D.o,x,y)&&!D.h.some(l=>inL(l,x,y));
+function dSeg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
+const dL=(l,x,y)=>l.t==='c'?Math.abs(Math.hypot(x-l.c[0],y-l.c[1])-l.r):Math.min(...l.p.map((q,i)=>dSeg(x,y,q,l.p[(i+1)%l.p.length])));
+const dB=(x,y)=>Math.min(dL(D.o,x,y),...D.h.map(l=>dL(l,x,y)));
+const loops=()=>[D.o,...D.h];
+function bnodes(l,h){const o=[];if(l.t==='c'){const n=Math.max(12,Math.round(TAU*l.r/h));for(let i=0;i<n;i++)o.push([l.c[0]+l.r*Math.cos(TAU*i/n),l.c[1]+l.r*Math.sin(TAU*i/n)]);return o;}
+  const p=l.p;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/h));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}return o;}
+// ---- source: smooth charges (Gaussians of width s) plus an optional uniform density
+const SG=.022;const fsrc=(x,y)=>D.f+D.q.reduce((s,[a,b,q])=>s+q/(TAU*SG*SG)*Math.exp(-((x-a)**2+(y-b)**2)/(2*SG*SG)),0);
+// exact solution for the coaxial cable: u = ln(R/r)/ln(R/r0)
+const exact=()=>P.pre==='coax'&&!D.q.length&&!D.f?{u:(x,y)=>Math.log(.42/Math.hypot(x-.5,y-.5))/Math.log(4.2),gx:(x,y)=>{const r2=(x-.5)**2+(y-.5)**2;return[-(x-.5)/r2/Math.log(4.2),-(y-.5)/r2/Math.log(4.2)];}}:null;
+// ---- Delaunay triangulation (Bowyer–Watson)
+function circ(p,a,b,c){const[ax,ay]=p[a],[bx,by]=p[b],[cx,cy]=p[c],d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));if(Math.abs(d)<1e-18)return[0,0,Infinity];
+  const ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d;return[ux,uy,(ax-ux)**2+(ay-uy)**2];}
+function delaunay(pts){const n=pts.length,p=pts.map((q,i)=>{const a=Math.sin(i*12.9898)*43758.5453,b=Math.sin(i*78.233)*24634.6345;return[q[0]+2e-8*(a-Math.floor(a)-.5),q[1]+2e-8*(b-Math.floor(b)-.5)];}).concat([[-1.2,-.6],[2.2,-.6],[.5,2.4]]);  /* a tiny fixed jitter breaks ties between cocircular nodes */let tr=[[n,n+1,n+2,...circ(p,n,n+1,n+2)]];
+  // insert in a spatially sorted order: the cavities stay small and the search can stop early in the newest triangles
+  const ord=[...Array(n).keys()].sort((i,j)=>{const a=Math.floor(pts[i][1]*20),b=Math.floor(pts[j][1]*20);return a-b||((a%2?-1:1)*(pts[i][0]-pts[j][0]));});
+  for(const k of ord){const[x,y]=p[k],bad=[],keep=[];for(const t of tr)((x-t[3])**2+(y-t[4])**2<t[5]*(1+1e-12)?bad:keep).push(t);
+    const ed=new Map();for(const t of bad)for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){const key=a<b?a+','+b:b+','+a;ed.set(key,ed.has(key)?null:[a,b]);}
+    tr=keep;for(const e of ed.values())if(e)tr.push([e[0],e[1],k,...circ(p,e[0],e[1],k)]);}
+  return tr.filter(t=>t[0]<n&&t[1]<n&&t[2]<n).map(t=>t.slice(0,3)).filter(keepT);}
+// a triangle belongs to the domain if its centroid is inside the polygonal loops; for circular loops, the discrete boundary decides:
+// a triangle with all three nodes on a circular hole is inside that hole, otherwise the circle is ignored (the mesh boundary is made of chords)
+function keepT(t){const x=(pts[t[0]][0]+pts[t[1]][0]+pts[t[2]][0])/3,y=(pts[t[0]][1]+pts[t[1]][1]+pts[t[2]][1])/3;
+  if(D.o.t==='p'&&!inPoly(D.o.p,x,y))return false;for(let i=0;i<D.h.length;i++){const l=D.h[i];if(l.t==='p'?inPoly(l.p,x,y):t.every(k=>bl[k]===i+1))return false;}return true;}
+// ---- the mesh: nodes, boundary values (null inside), triangles
+const P={pre:'sq',h:.08,mode:'qp',cont:true,arr:false,mesh:true,yp:.5};
+let pts=[],bv=[],bl=[],tri=[],hist=[],last=null,draft=null;
+function initMesh(){pts=[];bv=[];bl=[];loops().forEach((l,li)=>bnodes(l,li&&l.t==='p'?Math.min(P.h,.03):P.h).forEach(q=>{pts.push(q);bv.push(l.v);bl.push(li);}));
+  const h=P.h,dy=h*Math.sqrt(3)/2;for(let j=-Math.ceil(.6/dy);j*dy<=.6;j++)for(let i=-Math.ceil(.6/h)-1;i*h<=.6+h;i++){const x=.5+i*h+(Math.abs(j)%2)*h/2,y=.5+j*dy;if(inside(x,y)&&dB(x,y)>.5*h){pts.push([x,y]);bv.push(null);bl.push(-1);}}
+  tri=delaunay(pts);hist=[];last=null;solveAll();record('i');}
+// ---- assembly and conjugate gradients
+let U=[],its=0,eta=[],mark=new Set(),etaTot=0,err=null;
+function grads(t){const[a,b,c]=t.map(k=>pts[k]),A2=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);return{A:Math.abs(A2)/2,g:[[b[1]-c[1],c[0]-b[0]],[c[1]-a[1],a[0]-c[0]],[a[1]-b[1],b[0]-a[0]]].map(v=>[v[0]/A2,v[1]/A2])};}
+function solveAll(){const n=pts.length,rows=Array.from({length:n},()=>new Map()),F=new Float64Array(n);
+  for(const t of tri){const{A,g}=grads(t),q=t.map(k=>pts[k]),m=[[(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2],[(q[1][0]+q[2][0])/2,(q[1][1]+q[2][1])/2],[(q[2][0]+q[0][0])/2,(q[2][1]+q[0][1])/2]].map(r=>fsrc(r[0],r[1]));
+    const Fe=[(m[0]+m[2])/2,(m[0]+m[1])/2,(m[1]+m[2])/2].map(v=>v*A/3);
+    for(let a=0;a<3;a++){F[t[a]]+=Fe[a];for(let b=0;b<3;b++){const v=A*(g[a][0]*g[b][0]+g[a][1]*g[b][1]),r=rows[t[a]];r.set(t[b],(r.get(t[b])||0)+v);}}}
+  // Dirichlet nodes are known: move their columns to the right-hand side
+  U=new Float64Array(n);for(let i=0;i<n;i++)if(bv[i]!==null)U[i]=bv[i];
+  const fr=[];for(let i=0;i<n;i++)if(bv[i]===null)fr.push(i);const b=new Float64Array(n);for(const i of fr){let s=F[i];for(const[j,v]of rows[i])if(bv[j]!==null)s-=v*bv[j];b[i]=s;}
+  const Ax=x=>{const y=new Float64Array(n);for(const i of fr){let s=0;for(const[j,v]of rows[i])if(bv[j]===null)s+=v*x[j];y[i]=s;}return y;};
+  const Dg=new Float64Array(n);for(const i of fr)Dg[i]=rows[i].get(i)||1;
+  const x=new Float64Array(n),r=b.slice(),z=new Float64Array(n);for(const i of fr)z[i]=r[i]/Dg[i];const p=z.slice();let rz=0;for(const i of fr)rz+=r[i]*z[i];const b2=fr.reduce((s,i)=>s+b[i]*b[i],0)||1;
+  its=0;for(;its<4000;its++){const Ap=Ax(p);let pAp=0;for(const i of fr)pAp+=p[i]*Ap[i];if(!(pAp>0))break;const al=rz/pAp;let rr=0;for(const i of fr){x[i]+=al*p[i];r[i]-=al*Ap[i];rr+=r[i]*r[i];}
+    if(rr<1e-22*b2)break;let rz2=0;for(const i of fr){z[i]=r[i]/Dg[i];rz2+=r[i]*z[i];}const be=rz2/rz;rz=rz2;for(const i of fr)p[i]=z[i]+be*p[i];}
+  for(const i of fr)U[i]=x[i];estimate();}
+// ---- a posteriori error indicator: interior residual plus jumps of the normal derivative across edges
+function estimate(){const G=tri.map(t=>{const{A,g}=grads(t);return{A,gx:g.reduce((s,v,k)=>s+v[0]*U[t[k]],0),gy:g.reduce((s,v,k)=>s+v[1]*U[t[k]],0)};});
+  const E=new Map();tri.forEach((t,e)=>[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]].forEach(([a,b])=>{const k=a<b?a+','+b:b+','+a;(E.get(k)||E.set(k,[]).get(k)).push(e);}));
+  eta=tri.map((t,e)=>{const q=t.map(k=>pts[k]),hT=Math.max(...[[0,1],[1,2],[2,0]].map(([i,j])=>Math.hypot(q[i][0]-q[j][0],q[i][1]-q[j][1]))),fc=fsrc((q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3);return hT*hT*G[e].A*fc*fc;});
+  for(const[k,v]of E)if(v.length===2){const[a,b]=k.split(',').map(Number),dx=pts[b][0]-pts[a][0],dy=pts[b][1]-pts[a][1],L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L,j=(G[v[0]].gx-G[v[1]].gx)*nx+(G[v[0]].gy-G[v[1]].gy)*ny,c=.5*L*L*j*j;eta[v[0]]+=c/2;eta[v[1]]+=c/2;}
+  etaTot=Math.sqrt(eta.reduce((s,v)=>s+v,0));eta=eta.map(Math.sqrt);
+  const ex=exact();if(ex){let e2=0,n2=0;tri.forEach((t,e)=>{const q=t.map(k=>pts[k]),x=(q[0][0]+q[1][0]+q[2][0])/3,y=(q[0][1]+q[1][1]+q[2][1])/3;
+      // 3-point rule at the edge midpoints for the gradient error (the FE gradient is constant on the triangle)
+      [[0,1],[1,2],[2,0]].forEach(([i,j])=>{const mx=(q[i][0]+q[j][0])/2,my=(q[i][1]+q[j][1])/2,[ux,uy]=ex.gx(mx,my);e2+=G[e].A/3*((G[e].gx-ux)**2+(G[e].gy-uy)**2);n2+=G[e].A/3*(ux*ux+uy*uy);});});err=Math.sqrt(e2/n2);}else err=null;
+  // Dörfler marking: the largest indicators that together hold half of η²
+  const ord=eta.map((v,i)=>[v*v,i]).sort((a,b)=>b[0]-a[0]),tot=etaTot*etaTot;mark=new Set();let s=0;for(const[v,i]of ord){if(s>=.5*tot)break;mark.add(i);s+=v;}}
+function record(k){hist.push({k,n:pts.length,eta:etaTot,err});}
+// ---- refinement: midpoints of the edges of the chosen triangles become nodes; boundary midpoints stay on the boundary
+function refine(sel){const E=new Map();tri.forEach(t=>[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]].forEach(([a,b])=>{const k=a<b?a+','+b:b+','+a;E.set(k,(E.get(k)||0)+1);}));
+  const add=new Map();sel.forEach(e=>{const t=tri[e];[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]].forEach(([a,b])=>{const k=a<b?a+','+b:b+','+a;if(add.has(k))return;let x=(pts[a][0]+pts[b][0])/2,y=(pts[a][1]+pts[b][1])/2,v=null,li=-1;
+    const L=Math.hypot(pts[a][0]-pts[b][0],pts[a][1]-pts[b][1]);
+    // a midpoint outside the domain or very close to its boundary is moved onto the nearest boundary curve and gets its fixed potential
+    if(!inside(x,y)||dB(x,y)<.2*L){const ls=loops();li=ls.map((l,i)=>[dL(l,x,y),i]).sort((u,w)=>u[0]-w[0])[0][1];const l=ls[li];v=l.v;
+      if(l.t==='c'){const d=Math.hypot(x-l.c[0],y-l.c[1]);x=l.c[0]+(x-l.c[0])*l.r/d;y=l.c[1]+(y-l.c[1])*l.r/d;}
+      else{let bd=9,bp=null;l.p.forEach((q,i)=>{const r=l.p[(i+1)%l.p.length],dx=r[0]-q[0],dy=r[1]-q[1],tt=Math.max(0,Math.min(1,((x-q[0])*dx+(y-q[1])*dy)/(dx*dx+dy*dy))),px=q[0]+tt*dx,py=q[1]+tt*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bp=[px,py];}});[x,y]=bp;}
+      if(pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<.25*L)||[...add.values()].some(q=>Math.hypot(q[0]-x,q[1]-y)<.25*L))return;}
+    add.set(k,[x,y,v,li]);});});
+  if(pts.length+add.size>3000){$('stt').textContent=T.cap;return false;}
+  for(const[x,y,v,li]of add.values()){pts.push([x,y]);bv.push(v);bl.push(li);}tri=delaunay(pts);return true;}
+function adapt(){if(!refine([...mark]))return;const m=mark.size,n=last?last.n:0;const mt=mark.size,nt=tri.length;solveAll();record('a');last={k:'a',m:mt};draw();}
+function uniform(){if(!refine(tri.map((_,i)=>i)))return;solveAll();record('u');last={k:'u'};draw();}
+// ---- point location for profiles and arrows
+function locate(x,y){for(let e=0;e<tri.length;e++){const t=tri[e],[a,b,c]=t.map(k=>pts[k]),d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]),l1=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/d,l2=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/d,l3=1-l1-l2;
+  if(l1>=-1e-9&&l2>=-1e-9&&l3>=-1e-9)return l1*U[t[0]]+l2*U[t[1]]+l3*U[t[2]];}return null;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const ST=[[0,[130,235,255]],[.25,[70,95,225]],[.5,[34,18,66]],[.75,[230,70,150]],[1,[255,215,110]]];
+function cmap(t,s=ST){t=Math.max(0,Math.min(1,t));let i=0;while(i<s.length-2&&t>s[i+1][0])i++;const[p,cp]=s[i],[q,cq]=s[i+1],u=(t-p)/(q-p);return `rgb(${cp.map((v,k)=>Math.round(v+(cq[k]-v)*u)).join(',')})`;}
+const SE=[[0,[40,20,90]],[.4,[110,60,200]],[.7,[255,111,181]],[1,[255,230,120]]];
+let G0=null;const LUT=[...Array(256)].map((_,i)=>cmap(i/255).match(/\d+/g).map(Number));
+// the colour of u, linearly interpolated inside each triangle, drawn pixel by pixel
+function raster(cx,v,um){const r=devicePixelRatio||1,cw=cx.canvas.width,ch=cx.canvas.height,img=cx.getImageData(0,0,cw,ch),d=img.data;
+  for(const t of tri){const P3=t.map(k=>[v.X(pts[k][0])*r,v.Y(pts[k][1])*r,U[k]]),x0=Math.max(0,Math.floor(Math.min(P3[0][0],P3[1][0],P3[2][0]))),x1=Math.min(cw-1,Math.ceil(Math.max(P3[0][0],P3[1][0],P3[2][0]))),
+    y0=Math.max(0,Math.floor(Math.min(P3[0][1],P3[1][1],P3[2][1]))),y1=Math.min(ch-1,Math.ceil(Math.max(P3[0][1],P3[1][1],P3[2][1])));const[a,b,c]=P3,den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-9)continue;
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+.5,py=y+.5,l1=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,l2=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,l3=1-l1-l2;
+      if(l1<-.002||l2<-.002||l3<-.002)continue;const u=l1*a[2]+l2*b[2]+l3*c[2],q=LUT[Math.max(0,Math.min(255,Math.round((.5+.5*u/um)*255)))],o=4*(y*cw+x);d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255;}}
+  cx.putImageData(img,0,0);}
+function view(W,H){const S=Math.min(W-20,H-20),ox=(W-S)/2,oy=(H+S)/2;return{S,ox,oy,X:x=>ox+S*x,Y:y=>oy-S*y};}
+function outline(cx,v){const path=l=>{cx.beginPath();if(l.t==='c')cx.arc(v.X(l.c[0]),v.Y(l.c[1]),v.S*l.r,0,TAU);else l.p.forEach((q,i)=>i?cx.lineTo(v.X(q[0]),v.Y(q[1])):cx.moveTo(v.X(q[0]),v.Y(q[1])));cx.closePath();};
+  path(D.o);cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke();D.h.forEach(l=>{path(l);cx.fillStyle=l.v>0?'#ff6fb5':l.v<0?'#5f8cf5':'#1c0e38';cx.fill();cx.stroke();});}
+function draw0(){const{x:cx,W,H}=CV[0],v=view(W,H);G0=v;cx.clearRect(0,0,W,H);const um=Math.max(1e-12,...Array.from(U).map(Math.abs));
+  raster(cx,v,um);if(P.mesh){cx.strokeStyle='rgba(201,167,255,.25)';cx.lineWidth=.6;cx.beginPath();tri.forEach(t=>{t.forEach((k,i)=>i?cx.lineTo(v.X(pts[k][0]),v.Y(pts[k][1])):cx.moveTo(v.X(pts[k][0]),v.Y(pts[k][1])));cx.closePath();});cx.stroke();}
+  if(P.cont){cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1;const lv=[];for(let k=-9;k<=9;k++)if(k)lv.push(um*k/10);
+    cx.beginPath();for(const t of tri){const q=t.map(k=>pts[k]),u=t.map(k=>U[k]);for(const L of lv){const s=[];for(const[i,j]of[[0,1],[1,2],[2,0]])if((u[i]-L)*(u[j]-L)<0){const w=(L-u[i])/(u[j]-u[i]);s.push([q[i][0]+w*(q[j][0]-q[i][0]),q[i][1]+w*(q[j][1]-q[i][1])]);}
+      if(s.length===2){cx.moveTo(v.X(s[0][0]),v.Y(s[0][1]));cx.lineTo(v.X(s[1][0]),v.Y(s[1][1]));}}}cx.stroke();}
+  if(P.arr){cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.lineWidth=1.3;const ng=18,d=1/ng;tri.length&&(()=>{const G=tri.map(t=>{const{g}=grads(t);return[-g.reduce((s,w,k)=>s+w[0]*U[t[k]],0),-g.reduce((s,w,k)=>s+w[1]*U[t[k]],0)];});
+    let gm=0;const S=[];for(let i=0;i<ng;i++)for(let j=0;j<ng;j++){const x=(i+.5)*d,y=(j+.5)*d;if(!inside(x,y))continue;const e=tri.findIndex(t=>{const[a,b,c]=t.map(k=>pts[k]),s=(u,w)=>(w[0]-u[0])*(y-u[1])-(x-u[0])*(w[1]-u[1]),s1=s(a,b),s2=s(b,c),s3=s(c,a);return(s1>=0&&s2>=0&&s3>=0)||(s1<=0&&s2<=0&&s3<=0);});if(e<0)continue;S.push([x,y,G[e]]);gm=Math.max(gm,Math.hypot(...G[e]));}
+    for(const[x,y,g]of S){const m=Math.hypot(...g)/gm;if(m<.03)continue;const L=.42*d*v.S*Math.sqrt(m),a=Math.atan2(-g[1],g[0]),sx=v.X(x),sy=v.Y(y),ex=sx+L*Math.cos(a),ey=sy+L*Math.sin(a);
+      cx.beginPath();cx.moveTo(sx-L*Math.cos(a)*.3,sy-L*Math.sin(a)*.3);cx.lineTo(ex,ey);cx.stroke();cx.beginPath();cx.moveTo(ex,ey);cx.lineTo(ex-5*Math.cos(a-.45),ey-5*Math.sin(a-.45));cx.lineTo(ex-5*Math.cos(a+.45),ey-5*Math.sin(a+.45));cx.closePath();cx.fill();}})();}
+  outline(cx,v);
+  D.q.forEach(([x,y,q])=>{cx.fillStyle=q>0?'#ff3b7a':'#3b6bff';cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.arc(v.X(x),v.Y(y),8,0,TAU);cx.fill();cx.stroke();lab(cx,q>0?'+':'−',v.X(x),v.Y(y)+4.5,'center','#fff','700 13px sans-serif');});
+  cx.strokeStyle='rgba(255,209,102,.6)';cx.setLineDash([5,4]);cx.lineWidth=1;cx.beginPath();cx.moveTo(v.X(0),v.Y(P.yp));cx.lineTo(v.X(1),v.Y(P.yp));cx.stroke();cx.setLineDash([]);
+  if(draft){cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();draft.forEach((q,i)=>i?cx.lineTo(v.X(q[0]),v.Y(q[1])):cx.moveTo(v.X(q[0]),v.Y(q[1])));cx.stroke();draft.forEach((q,i)=>{cx.fillStyle=i?'#ffd166':'#fff';cx.beginPath();cx.arc(v.X(q[0]),v.Y(q[1]),i?4:6,0,TAU);cx.fill();});}
+  lab(cx,T.u,14,22,'left','#ffd166',F14);const lw=Math.min(140,W*.3),lx=W-lw-14,ly=14,g=cx.createLinearGradient(lx,0,lx+lw,0);ST.forEach(([t])=>g.addColorStop(t,cmap(t)));cx.fillStyle=g;cx.fillRect(lx,ly,lw,8);
+  lab(cx,sci(-um),lx,ly+22,'left');lab(cx,sci(um),lx+lw,ly+22,'right');}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);const v=(()=>{const S=Math.min(W-20,H-60),ox=(W-S)/2,oy=36+S;return{S,ox,oy,X:x=>ox+S*x,Y:y=>oy-S*y};})();lab(cx,T.eta,W/2,20,'center','#c9a7ff',F14);
+  const lg=eta.map(e=>Math.log10(Math.max(e,1e-16))),hi=Math.max(...lg),lo=hi-3;
+  tri.forEach((t,e)=>{cx.beginPath();t.forEach((k,i)=>i?cx.lineTo(v.X(pts[k][0]),v.Y(pts[k][1])):cx.moveTo(v.X(pts[k][0]),v.Y(pts[k][1])));cx.closePath();cx.fillStyle=cmap((lg[e]-lo)/(hi-lo),SE);cx.fill();cx.strokeStyle='rgba(28,14,56,.5)';cx.lineWidth=.5;cx.stroke();});
+  cx.strokeStyle='#ffd166';cx.lineWidth=1.2;mark.forEach(e=>{const t=tri[e];cx.beginPath();t.forEach((k,i)=>i?cx.lineTo(v.X(pts[k][0]),v.Y(pts[k][1])):cx.moveTo(v.X(pts[k][0]),v.Y(pts[k][1])));cx.closePath();cx.stroke();});
+  outline(cx,v);lab(cx,'▭ '+T.mk,W/2,H-10,'center','#ffd166');}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  // convergence history
+  lab(cx,T.cv,14,20,'left','#c9a7ff',F14);const key=exact()?'err':'eta',pts2=hist.filter(r=>r[key]>0);if(pts2.length){const Lx=56,Rx=w-14,Tp=40,B=hh-44;
+    const xs=pts2.map(r=>Math.log10(r.n)),ys=pts2.map(r=>Math.log10(r[key])),x0=Math.floor(Math.min(...xs)*2)/2,x1=Math.max(x0+1,Math.ceil(Math.max(...xs)*2)/2),y0=Math.floor(Math.min(...ys)),y1=Math.max(y0+1,Math.ceil(Math.max(...ys)));
+    const X=v=>Lx+(Rx-Lx)*(Math.log10(v)-x0)/(x1-x0),Y=v=>B-(B-Tp)*(Math.log10(v)-y0)/(y1-y0);cx.strokeStyle='rgba(201,167,255,.2)';cx.lineWidth=1;
+    for(let e=y0;e<=y1;e++){cx.beginPath();cx.moveTo(Lx,Y(10**e));cx.lineTo(Rx,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),Lx-6,Y(10**e)+4,'right');}
+    for(let e=Math.floor(x0);e<=x1;e++)for(const m of[1,3])if(Math.log10(m*10**e)>=x0-1e-9&&Math.log10(m*10**e)<=x1+1e-9)lab(cx,String(m*10**e),X(m*10**e),B+16,'center');lab(cx,T.nn,Rx,B+32,'right');
+    // slope −1/2 reference (energy error ∝ N^(−1/2) for smooth problems)
+    const r0=pts2[0];cx.strokeStyle='rgba(255,255,255,.35)';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(X(r0.n),Y(r0[key]));cx.lineTo(X(r0.n*100),Y(r0[key]/10));cx.stroke();cx.setLineDash([]);lab(cx,'N^(−1/2)',X(r0.n*10)+4,Y(r0[key]/Math.sqrt(10))-6,'left','rgba(255,255,255,.55)');
+    let prev=null;pts2.forEach(r=>{const col=r.k==='u'?'#5ff5f0':r.k==='a'?'#ff6fb5':'#fff';if(prev){cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.moveTo(X(prev.n),Y(prev[key]));cx.lineTo(X(r.n),Y(r[key]));cx.stroke();}prev=r;cx.fillStyle=col;cx.beginPath();cx.arc(X(r.n),Y(r[key]),3.5,0,TAU);cx.fill();});
+    lab(cx,'● '+T.ad,Rx,Tp+4,'right','#ff6fb5');lab(cx,'● '+T.un,Rx,Tp+20,'right','#5ff5f0');lab(cx,key==='err'?T.er:T.es,Lx+4,Tp+4,'left','#fff');}
+  // profile along y = yp
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.pr+dec(P.yp,2),ox+14,oy+20,'left','#c9a7ff',F14);const Lx=ox+56,Rx=ox+w-14,Tp=oy+40,B=oy+hh-40,ns=160,smp=[];
+  for(let i=0;i<=ns;i++){const x=i/ns;smp.push([x,inside(x,P.yp)?locate(x,P.yp):null]);}const ex=exact(),vals=smp.filter(s=>s[1]!==null).map(s=>s[1]);if(!vals.length)return;
+  let mn=Math.min(0,...vals),mx=Math.max(0,...vals);if(mx-mn<1e-12)mx=mn+1;const pad=.08*(mx-mn);mn-=pad;mx+=pad;const X=x=>Lx+(Rx-Lx)*x,Y=u=>B-(B-Tp)*(u-mn)/(mx-mn);
+  cx.strokeStyle='rgba(201,167,255,.3)';cx.beginPath();cx.moveTo(Lx,Y(0));cx.lineTo(Rx,Y(0));cx.stroke();lab(cx,sci(mx-pad),Lx-6,Y(mx-pad)+4,'right');lab(cx,'0',Lx-6,Y(0)+4,'right');if(mn+pad<-1e-12)lab(cx,sci(mn+pad),Lx-6,Y(mn+pad)+4,'right');
+  [0,.5,1].forEach(x=>lab(cx,dec(x,1),X(x),B+16,'center'));lab(cx,'x',Rx,B+30,'right');
+  if(ex){cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=1.5;cx.setLineDash([5,3]);cx.beginPath();let on=false;smp.forEach(([x,u])=>{if(u===null){on=false;return;}const ue=ex.u(x,P.yp);on?cx.lineTo(X(x),Y(ue)):cx.moveTo(X(x),Y(ue));on=true;});cx.stroke();cx.setLineDash([]);lab(cx,'- - '+T.ex,Rx,Tp+20,'right','#fff');}
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();let on=false;smp.forEach(([x,u])=>{if(u===null){on=false;return;}on?cx.lineTo(X(x),Y(u)):cx.moveTo(X(x),Y(u));on=true;});cx.stroke();lab(cx,'— '+T.fem,Rx,Tp+4,'right','#ffd166');}
+function panel(){const on=draft?[]:!last?[0]:last.k==='a'?[3,4,5,6]:[5,6];$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${on.includes(i)?'on':''}">${t}</li>`).join('');
+  $('now').innerHTML=draft?T.nowD(draft.length):!last?T.now0:last.k==='a'?T.nowA(last.m,last.nt||'',pts.length):T.nowU(pts.length);}
+function table(){const nf=bv.filter(v=>v===null).length;let amin=180;tri.forEach(t=>{const q=t.map(k=>pts[k]);for(let i=0;i<3;i++){const a=q[i],b=q[(i+1)%3],c=q[(i+2)%3],v1=[b[0]-a[0],b[1]-a[1]],v2=[c[0]-a[0],c[1]-a[1]];amin=Math.min(amin,Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/Math.hypot(...v1)/Math.hypot(...v2))))*180/PI);}});
+  const r=[[T.tb[0],`${pts.length}; ${nf}`],[T.tb[1],`${tri.length}; ${dec(amin,1)}°`],[T.tb[2],String(its)],[T.tb[3],sci(etaTot)],[T.tb[4],err===null?'—':sci(err)],[T.tb[5],`${sci(Math.min(...U))}; ${sci(Math.max(...U))}`]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`domain ${P.pre}, h ${P.h}, nodes ${pts.length}, charges ${D.q.length}, uniform source ${D.f}, steps ${hist.map(r=>r.k).join('')}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('hv').textContent=dec(P.h,3);$('ypv').textContent=dec(P.yp,2);}
+// ---- controls
+function restart(){$('stt').textContent='';initMesh();draw();}
+$('pre').onchange=()=>{P.pre=$('pre').value;D=PRE[P.pre]();$('fu').checked=!!D.f;draft=null;restart();};
+$('h').oninput=()=>{P.h=+$('h').value;restart();};$('fu').onchange=()=>{D.f=$('fu').checked?1:0;restart();};
+$('ad').onclick=()=>{const nt=tri.length,m=mark.size;adapt();if(last&&last.k==='a'){last.m=m;last.nt=nt;draw();}};
+$('un').onclick=uniform;$('rs').onclick=restart;
+$('cmp').onclick=()=>{restart();const save=()=>({p:pts.slice(),b:bv.slice(),l:bl.slice(),t:tri.slice()});const s0=save();
+  for(let k=0;k<3&&pts.length<1500;k++){refine(tri.map((_,i)=>i));solveAll();record('u');}
+  pts=s0.p;bv=s0.b;bl=s0.l;tri=s0.t;solveAll();hist.push({k:'i',n:pts.length,eta:etaTot,err});for(let k=0;k<12&&pts.length<2500;k++){const m=[...mark];if(!refine(m))break;solveAll();record('a');}last={k:'a',m:mark.size,nt:tri.length};draw();};
+$('md').onchange=()=>{P.mode=$('md').value;if(P.mode==='draw'){draft=[];}else draft=null;draw();};
+$('cl').onclick=()=>closeDraft();$('ct').onchange=()=>{P.cont=$('ct').checked;draw();};$('ar').onchange=()=>{P.arr=$('ar').checked;draw();};$('ms').onchange=()=>{P.mesh=$('ms').checked;draw();};
+$('yp').oninput=()=>{P.yp=+$('yp').value;draw();};
+function closeDraft(){if(!draft||draft.length<3)return;let A=0;draft.forEach((q,i)=>{const r=draft[(i+1)%draft.length];A+=q[0]*r[1]-r[0]*q[1];});if(A<0)draft.reverse();
+  D={o:PG(draft.slice(),0),h:[],q:D.q.filter(([x,y])=>inPoly(draft,x,y)),f:D.f};P.pre='drawn';draft=null;P.mode='qp';$('md').value='qp';restart();}
+{const c=$('c0');c.onpointerdown=e=>{if(!G0)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left-G0.ox)/G0.S,y=(G0.oy-(e.clientY-r.top))/G0.S;
+  if(P.mode==='draw'){if(x<0||x>1||y<0||y>1)return;if(draft.length>=3&&Math.hypot(x-draft[0][0],y-draft[0][1])<.03)return closeDraft();draft.push([x,y]);draw();return;}
+  if(P.mode==='del'){let b=-1,bd=.04;D.q.forEach(([a,bb],i)=>{const d=Math.hypot(a-x,bb-y);if(d<bd){bd=d;b=i;}});if(b>=0){D.q.splice(b,1);restart();}return;}
+  if(!inside(x,y)||dB(x,y)<.02)return;D.q.push([x,y,P.mode==='qp'?1:-1]);restart();};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={area:()=>tri.reduce((s,t)=>s+grads(t).A,0),P,get D(){return D;},set D(v){D=v;},get pts(){return pts;},get tri(){return tri;},get U(){return U;},get hist(){return hist;},get err(){return err;},get eta(){return etaTot;},get its(){return its;},get mark(){return mark;},restart,adapt,uniform,draw,PRE};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();initMesh();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

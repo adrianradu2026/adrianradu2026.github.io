@@ -1,0 +1,27 @@
+// Quiz questions for the Galerkin method app (English).
+const QUIZ=[
+ {make(){const f=qr(1,9);return{q:`Calculate: for −u″ = ${f} on [0, 1], with u(0) = u(1) = 0, a single basis function φ = x(1 − x) is used. What is the Galerkin coefficient c?`,a:f/2,u:"",tol:0.01,
+  e:`A = ∫ φ′² dx = ∫ (1 − 2x)² dx = 1/3 and b = ∫ f φ dx = ${f}/6, so c = b/A = ${f}/2. The exact solution is (${f}/2)·x(1 − x), so the approximation is exact.`};}},
+ {make(){const f=qr(1,9);return{q:`Calculate: for −u″ = ${f} on [0, 1], with a single basis function φ = sin πx, what is the Galerkin coefficient c? (Hint: ∫ sin πx dx = 2/π, ∫ π² cos² πx dx = π²/2.)`,a:4*f/Math.PI**3,u:"",tol:0.01,
+  e:`c = ∫ f φ dx / ∫ φ′² dx = (${f}·2/π)/(π²/2) = 4·${f}/π³ ≈ ${qf(4*f/Math.PI**3)}.`};}},
+ {make(){const n=qr(3,15);return{q:`Calculate: with ${n} hat functions on equally spaced nodes in (0, 1), what is the diagonal entry of the Galerkin matrix Aᵢᵢ = ∫ φᵢ′² dx?`,a:2*(n+1),u:"",tol:0.01,
+  e:`h = 1/${n+1}; φᵢ′ = ±1/h on two elements of length h, so Aᵢᵢ = 2·h·(1/h²) = 2/h = ${2*(n+1)}.`};}},
+ {make(){const a1=qr(1,9),a2=qr(1,9),d1=qr(1,5)/10,d2=qr(1,5)/10;return{q:`Calculate: the Galerkin matrix for two functions is diagonal, with A₁₁ = ${a1} and A₂₂ = ${a2}. By how much does the energy J increase if you move the coefficients away from the minimum by Δc₁ = ${qf(d1)} and Δc₂ = ${qf(d2)}?`,a:0.5*(a1*d1*d1+a2*d2*d2),u:"",tol:0.01,
+  e:`J(c) − J(c*) = ½ Δcᵀ A Δc = ½(${a1}·${qf(d1)}² + ${a2}·${qf(d2)}²) = ${qf(0.5*(a1*d1*d1+a2*d2*d2))}.`};}},
+ {q:"What does the Galerkin method require of the residual R?",o:["the integral of R times each basis function to be zero","R to be zero at n points","R to be zero everywhere"],a:0,
+  e:"The test functions are the basis functions themselves: ∫ R φᵢ dx = 0. The residual does not vanish, but becomes “orthogonal” to the space of approximations."},
+ {q:"What does the collocation method require?",o:["the residual to vanish at n chosen points","the integral of the squared residual to be minimal","the energy to be minimal"],a:0,
+  e:"The test functions are impulses concentrated at the collocation points, so the condition is R(xₖ) = 0."},
+ {q:"For −u″ = f, which method gives the smallest error in the energy norm?",o:["Galerkin","collocation","subdomains"],a:0,
+  e:"The Galerkin solution is the orthogonal projection of the exact solution onto the space of approximations in the energy inner product, hence the best approximation in this norm."},
+ {q:"Why can piecewise-linear hat functions be used in the Galerkin method but not in collocation?",o:["the weak form needs only the first derivative","hats are orthogonal","collocation needs periodic functions"],a:0,
+  e:"After integration by parts only u′ and φᵢ′ appear. The second derivative of a broken line is not a function, so the strong residual does not exist."},
+ {q:"Why is the Galerkin matrix for the basis sin(iπx) diagonal?",o:["because the derivatives cos(iπx) are orthogonal on [0, 1]","because the sines vanish at the ends","because the matrix is always diagonal"],a:0,
+  e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx is zero for i ≠ j. The sines are the eigenfunctions of −d²/dx² on this interval."},
+ {q:"What problem appears with the polynomials xⁱ(1 − x) as their number grows?",o:["the matrix becomes very ill-conditioned","the matrix becomes diagonal","the residual becomes infinite"],a:0,
+  e:"High-degree polynomials look more and more alike; the condition number reaches about 10⁹ for 8 functions, and rounding errors become important."},
+ {q:"Predict, then check: the exact solution is a combination of the chosen basis functions. What do the four methods give?",o:["they all give the exact solution","only Galerkin gives the exact solution","none gives it exactly"],a:0,
+  e:"If the exact solution lies in the space of approximations, its residual is zero, so it satisfies the conditions of every method."},
+ {q:"Which test functions does the least-squares method use?",o:["∂R/∂cᵢ, that is φᵢ″ for this equation","the basis functions φᵢ","impulses at points"],a:0,
+  e:"Minimizing ∫ R² dx gives the conditions ∫ R ∂R/∂cᵢ dx = 0."}
+];

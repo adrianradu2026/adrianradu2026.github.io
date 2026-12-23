@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpolarea Lagrange și fenomenul Runge</title>
+<meta name="description" content="Aplicație interactivă: polinomul de interpolare Lagrange prin puncte pe care le muți cu mouse-ul. Fenomenul Runge la noduri echidistante, nodurile Cebîșev, polinoamele de bază, funcția și constanta Lebesgue, eroarea în funcție de numărul de noduri.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/lagrange/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/lagrange/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/lagrange/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/lagrange/">
+<link rel="canonical" href="https://adrianradu.com/numerical/lagrange/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interpolarea Lagrange și fenomenul Runge">
+<meta property="og:description" content="Aplicație interactivă: polinomul de interpolare Lagrange prin puncte pe care le muți cu mouse-ul. Fenomenul Runge la noduri echidistante, nodurile Cebîșev, polinoamele de bază, funcția și constanta Lebesgue, eroarea în funcție de numărul de noduri.">
+<meta property="og:url" content="https://adrianradu.com/numerical/lagrange/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/lagrange/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Interpolarea Lagrange și fenomenul Runge</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Prin n + 1 puncte trece exact un polinom de grad n. Pare firesc ca, luând <span class="hl hw">tot mai multe puncte</span>, polinomul să se apropie tot mai mult de funcție. Pentru funcția lui Runge, cu noduri echidistante, se întâmplă invers: la margini apar <span class="hl hc">oscilații tot mai mari</span>. Soluția nu este alt polinom, ci <span class="hl hb">alte noduri</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Interpolarea Lagrange — figura 1 din 3: funcția, nodurile care se pot trage, polinomul de interpolare și eroarea colorată"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Interpolarea Lagrange — figura 2 din 3: eroarea maximă în funcție de numărul de noduri, pentru noduri echidistante și Cebîșev"></canvas></div>
+<div class="pc"><h3>Formula lui Lagrange</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Interpolarea Lagrange — figura 3 din 3: polinoamele de bază Lagrange și funcția Lebesgue pentru nodurile curente"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Nodurile se trag cu mouse-ul sau cu degetul pe figura de sus; un click pe un nod îl alege și îi arată polinomul de bază.</p>
+<h3>Scenariul 1. Fenomenul Runge</h3><ol><li>Setările inițiale: funcția lui Runge, 11 noduri echidistante. Mărește gradul de la 4 la 20.</li></ol>
+<p><b>Ce observi:</b> în mijlocul intervalului, polinomul urmărește tot mai bine funcția, dar la margini oscilează tot mai tare. Eroarea maximă este 0,44 pentru n = 4, 1,9 pentru n = 10, 14 pentru n = 16 și 60 pentru n = 20: crește exponențial. Carl Runge a descris fenomenul în 1901. El nu ține de rotunjire: apare și în aritmetică exactă.</p>
+<h3>Scenariul 2. Nodurile Cebîșev</h3><ol><li>Alege „Cebîșev” la așezarea nodurilor și refă scenariul 1.</li></ol>
+<p><b>Ce observi:</b> nodurile se îndesesc spre margini, ca proiecțiile pe axă ale unor puncte egal distanțate pe un semicerc. Oscilațiile dispar, iar eroarea scade: 0,40; 0,17; 0,033; 0,015 pentru n = 4, 8, 16, 20 și 0,0021 pentru n = 30. Aceeași funcție, același tip de polinom, doar alte noduri.</p>
+<h3>Scenariul 3. Constanta Lebesgue</h3><ol><li>Privește figura din dreapta jos, întâi cu noduri echidistante, apoi Cebîșev, la n = 5, 10, 20 și 30.</li></ol>
+<p><b>Ce observi:</b> funcția Lebesgue arată de câte ori poate amplifica interpolarea o eroare din valorile date. Cu noduri echidistante, maximul ei, constanta Λ, este 3,1; 30; 1,1·10⁴ și 6,6·10⁶. Cu noduri Cebîșev, Λ crește doar ca logaritmul lui n: 2,1; 2,5; 2,9 și 3,2. De aceea, pentru sin 3x cu 31 de noduri echidistante, eroarea crește înapoi la 2·10⁻¹⁰, deși cu noduri Cebîșev este 10⁻¹⁵: rotunjirea de 10⁻¹⁶ este amplificată de milioane de ori.</p>
+<h3>Scenariul 4. Polinoamele de bază</h3><ol><li>Fă click pe diferite noduri și privește figura din stânga jos.</li></ol>
+<p><b>Ce observi:</b> fiecare ℓₖ este 1 în nodul lui și 0 în toate celelalte, iar polinomul de interpolare este suma valorilor yₖ înmulțite cu aceste „piramide” polinomiale. Cu noduri echidistante, polinoamele de bază ale nodurilor din mijloc au vârfuri uriașe lângă margini: acolo se naște fenomenul Runge.</p>
+<h3>Scenariul 5. Funcții care nu sunt netede</h3><ol><li>Alege |x|, apoi treapta, cu noduri Cebîșev.</li></ol>
+<p><b>Ce observi:</b> pentru |x|, eroarea scade încet, de la 0,12 la 0,019 între n = 4 și n = 30, pentru că funcția are un colț. Pentru treaptă, eroarea maximă rămâne 1, lângă salt, oricâte noduri am lua. Pentru funcții netede, ca eˣ, eroarea scade foarte repede, până la rotunjire. Viteza de convergență a interpolării depinde de netezimea funcției.</p>
+<h3>Scenariul 6. Puncte libere</h3><ol><li>Bifează „puncte libere” și trage câteva noduri în sus sau în jos.</li></ol>
+<p><b>Ce observi:</b> o singură valoare schimbată modifică polinomul peste tot, nu doar lângă punctul mutat: interpolarea polinomială globală nu este locală. De aceea, pentru date experimentale sau pentru multe puncte se folosesc spline-uri, polinoame de grad mic pe porțiuni, subiectul aplicației următoare.</p>
+
+</div>
+</div>
+<aside>
+<h2>Funcția</h2>
+<div><label for="fn">f(x)</label><select id="fn"><option value="run" selected>Runge: 1/(1 + 25x²)</option><option value="sin">sin 3x</option><option value="abs">|x|</option><option value="step">treaptă</option><option value="exp">eˣ</option></select></div>
+<label class="ck"><input type="checkbox" id="fr">puncte libere (trage și pe verticală)</label>
+<h2>Nodurile</h2>
+<div><label for="n">Gradul n: <b id="nv"></b></label><input id="n" type="range" min="1" max="30" step="1" value="10"></div>
+<div><label for="kd">Așezarea nodurilor</label><select id="kd"><option value="eq" selected>echidistante</option><option value="ch">Cebîșev</option></select></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Polinomul de interpolare</summary><p>Prin n + 1 puncte (xᵢ, yᵢ) cu abscise distincte trece un singur polinom de grad cel mult n. Forma lui Lagrange îl scrie ca p(x) = Σ yₖ ℓₖ(x). Pentru calcul, aplicația folosește forma baricentrică, p(x) = Σ wₖyₖ/(x − xₖ) / Σ wₖ/(x − xₖ), cu ponderile wₖ = 1/Π(xₖ − xⱼ), care este stabilă numeric pentru orice noduri.</p></details>
+<details><summary>Eroarea</summary><p>Dacă f are n + 1 derivate, f(x) − p(x) = f⁽ⁿ⁺¹⁾(ξ)/(n + 1)!·Π(x − xⱼ), pentru un ξ din interval. Pentru funcția lui Runge, derivatele cresc foarte repede, iar produsul Π(x − xⱼ) este mult mai mare la margini decât în mijloc, dacă nodurile sunt echidistante. Nodurile Cebîșev, xₖ = −cos((2k + 1)π/(2n + 2)), fac produsul cât mai mic posibil pe tot intervalul.</p></details>
+<details><summary>Constanta Lebesgue</summary><p>Λ = max Σ|ℓₖ(x)| leagă eroarea interpolării de cea mai bună aproximare polinomială posibilă: ‖f − p‖ ≤ (1 + Λ)·‖f − p*‖. Pentru noduri echidistante, Λ crește aproximativ ca 2ⁿ⁺¹/(e·n·ln n); pentru noduri Cebîșev, ca (2/π)·ln n. Aceeași constantă amplifică erorile de măsurare sau de rotunjire din valorile yₖ.</p></details>
+<p>Simplificări: intervalul [−1, 1]; eroarea maximă este calculată pe 1001 puncte; nodurile trase nu pot depăși vecinii lor.</p>
+<p>Surse: J.-L. Lagrange, <i>Leçons élémentaires sur les mathématiques</i> (1795); C. Runge, Z. Math. Phys. 46, 224 (1901); J.-P. Berrut și L. N. Trefethen, SIAM Rev. 46, 501 (2004); L. N. Trefethen, <i>Approximation Theory and Approximation Practice</i> (2013), cap. 5 și 15. Aplicații înrudite în această serie: <a href="../galerkin/ro.html" style="color:var(--sky)">metoda Galerkin</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: unde contează nodurile</h2>
+<p>Lectură facultativă: de la tabelele de logaritmi la metodele spectrale.</p>
+<details><summary>Tabelele și interpolarea</summary>
+<p>Timp de secole, valorile funcțiilor se luau din tabele, iar valorile intermediare se obțineau prin interpolare, de obicei liniară sau cu câteva puncte vecine. Formulele lui Newton, Lagrange și Bessel pentru interpolare au fost scrise tocmai pentru astronomi și navigatori care lucrau cu astfel de tabele.</p>
+</details>
+<details><summary>Metodele spectrale</summary>
+<p>În dinamica fluidelor și în fizica plasmei, ecuațiile se rezolvă adesea cu polinoame de grad mare, evaluate în noduri Cebîșev. Pentru soluții netede, eroarea scade exponențial cu numărul de noduri, mult mai repede decât la diferențele finite. Fără nodurile potrivite, fenomenul Runge ar face metoda inutilizabilă.</p>
+</details>
+<details><summary>Fenomenul Gibbs</summary>
+<p>Și seriile Fourier ale unei funcții cu salt oscilează lângă salt, cu o depășire de circa 9 % care nu dispare oricâți termeni s-ar adăuga (Gibbs, 1899). Ca la fenomenul Runge, aproximarea globală a unei funcții nenetede produce oscilații; remediul este, din nou, o aproximare locală.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: interpolarea Lagrange și fenomenul Runge",
+ "pc":["ℓₖ(x) = Π (x − xⱼ)/(xₖ − xⱼ), j ≠ k","ℓₖ(xₖ) = 1,  ℓₖ(xⱼ) = 0 pentru j ≠ k","p(x) = Σₖ yₖ·ℓₖ(x)","eroarea: f(x) − p(x) = f⁽ⁿ⁺¹⁾(ξ)/(n+1)! · Π (x − xⱼ)"],
+ "fx":"funcția","px":"polinomul de interpolare","er":"Eroarea maximă în funcție de numărul de noduri","eq":"noduri echidistante","ch":"noduri Cebîșev","nn":"numărul de noduri n + 1",
+ "bas":"Polinoamele de bază ℓₖ(x)","leb":"Funcția Lebesgue Σ|ℓₖ(x)|","now":(k,m)=>`Polinomul de bază ℓ<sub>${k}</sub> este 1 în nodul ${k} și 0 în celelalte noduri. Valoarea lui maximă pe interval: <b>${m}</b>.`,
+ "tb":["Numărul de noduri","Gradul polinomului","Eroarea maximă |f − p|","Constanta Lebesgue Λ","Eroarea cu noduri Cebîșev (același n)","Nodul ales"],"of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const FN={run:{f:x=>1/(1+25*x*x),t:'1/(1 + 25x²)'},sin:{f:x=>Math.sin(3*x),t:'sin 3x'},abs:{f:Math.abs,t:'|x|'},step:{f:x=>x<0?0:1,t:'0 / 1'},exp:{f:Math.exp,t:'eˣ'}};
+const P={fn:'run',n:10,kind:'eq',k:0,free:false,xs:[],ys:[]};
+function nodes(n,kind){return[...Array(n+1)].map((_,i)=>kind==='ch'?-Math.cos((2*i+1)*Math.PI/(2*n+2)):-1+2*i/n);}
+function setNodes(){P.xs=nodes(P.n,P.kind);P.ys=P.xs.map(FN[P.fn].f);if(P.k>P.n)P.k=0;}
+// barycentric weights and evaluation (stable for any node set)
+function bary(xs){return xs.map((x,i)=>1/xs.reduce((p,y,j)=>j===i?p:p*(x-y),1));}
+function pe(xs,ys,w,x){let a=0,b=0;for(let i=0;i<xs.length;i++){const d=x-xs[i];if(d===0)return ys[i];const t=w[i]/d;a+=t*ys[i];b+=t;}return a/b;}
+function basis(xs,k,x){return xs.reduce((p,y,j)=>j===k?p:p*(x-y)/(xs[k]-y),1);}
+const GRID=[...Array(1001)].map((_,i)=>-1+2*i/1000);
+function maxerr(xs,ys,f){const w=bary(xs);return Math.max(...GRID.map(x=>Math.abs(f(x)-pe(xs,ys,w,x))));}
+function lebesgue(xs){return Math.max(...GRID.map(x=>xs.reduce((s,_,k)=>s+Math.abs(basis(xs,k,x)),0)));}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const f=FN[P.fn].f,w=bary(P.xs),fy=GRID.map(f),py=GRID.map(x=>pe(P.xs,P.ys,w,x));
+  let lo=Math.min(...fy,...P.ys),hi=Math.max(...fy,...P.ys);const pd=.25*(hi-lo||1);lo-=pd;hi+=pd;lo=Math.max(lo,-2.5);hi=Math.min(hi,3.5);
+  const L=46,R=W-16,Tp=30,B=H-34,X=x=>L+(R-L)*(x+1)/2,Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);G0={X,Y,L,R,Tp,B,lo,hi};
+  cx.strokeStyle='rgba(201,167,255,.3)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();[-1,-.5,0,.5,1].forEach(x=>lab(cx,dec(x,1),X(x),B+16,'center'));
+  for(let v=Math.ceil(lo*2)/2;v<=hi;v+=.5)lab(cx,dec(v,1),L-6,Y(v)+4,'right');
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();
+  cx.fillStyle='rgba(255,111,181,.18)';cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(py[i])):cx.moveTo(X(x),Y(py[i])));for(let i=GRID.length-1;i>=0;i--)cx.lineTo(X(GRID[i]),Y(fy[i]));cx.closePath();cx.fill();
+  if(!P.free){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(fy[i])):cx.moveTo(X(x),Y(fy[i])));cx.stroke();}
+  cx.strokeStyle='#ff6fb5';cx.lineWidth=2.4;cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X(x),Y(py[i])):cx.moveTo(X(x),Y(py[i])));cx.stroke();cx.restore();
+  P.xs.forEach((x,i)=>{cx.fillStyle=i===P.k?'#ffd166':'#5ff5f0';cx.beginPath();cx.arc(X(x),Y(P.ys[i]),i===P.k?7:5,0,TAU);cx.fill();cx.strokeStyle='rgba(95,245,240,.35)';cx.beginPath();cx.moveTo(X(x),B);cx.lineTo(X(x),B-6);cx.stroke();});
+  lab(cx,(P.free?'':T.fx+': '+FN[P.fn].t+'   ·   ')+T.px+`, n = ${P.n}`,14,20,'left','#c9a7ff',F14);}
+const CVC={};function curves(){const key=P.fn;if(CVC[key])return CVC[key];const f=FN[P.fn].f,o={eq:[],ch:[]};for(let n=2;n<=40;n++)for(const k of['eq','ch']){const xs=nodes(n,k);o[k].push([n+1,maxerr(xs,xs.map(f),f)]);}return CVC[key]=o;}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const c=curves(),L=48,R=W-14,Tp=38,B=H-40,X=n=>L+(R-L)*(n-3)/38,Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(8,Math.log10(Math.max(e,1e-30))))+16)/24;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=8;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}
+  for(let n=5;n<=40;n+=5)lab(cx,String(n),X(n),B+16,'center');lab(cx,T.nn,R,B+30,'right');
+  [['eq','#ff6fb5',T.eq],['ch','#5ff5f0',T.ch]].forEach(([k,col,nm],i)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();c[k].forEach(([n,e],j)=>j?cx.lineTo(X(n),Y(e)):cx.moveTo(X(n),Y(e)));cx.stroke();lab(cx,'— '+nm,R,Tp+4+15*i,'right',col);});
+  if(!P.free){cx.fillStyle='#ffd166';const e=maxerr(P.xs,P.ys,FN[P.fn].f);cx.beginPath();cx.arc(X(P.n+1),Y(e),5,0,TAU);cx.fill();}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);lab(cx,T.bas,14,20,'left','#c9a7ff',F14);
+  const L=36,R=w-14,Tp=36,B=hh-30,lo=-1.6,hi=2.2,X=x=>L+(R-L)*(x+1)/2,Y=y=>B-(B-Tp)*(Math.max(lo,Math.min(hi,y))-lo)/(hi-lo);cx.strokeStyle='rgba(201,167,255,.3)';cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.moveTo(L,Y(1));cx.lineTo(R,Y(1));cx.stroke();lab(cx,'1',L-6,Y(1)+4,'right');lab(cx,'0',L-6,Y(0)+4,'right');
+  P.xs.forEach((_,k)=>{cx.strokeStyle=k===P.k?'#ffd166':'rgba(201,167,255,.35)';cx.lineWidth=k===P.k?2.4:1;cx.beginPath();GRID.forEach((x,i)=>{const v=basis(P.xs,k,x);i?cx.lineTo(X(x),Y(v)):cx.moveTo(X(x),Y(v));});cx.stroke();});
+  P.xs.forEach((x,i)=>{cx.fillStyle=i===P.k?'#ffd166':'#5ff5f0';cx.beginPath();cx.arc(X(x),Y(i===P.k?1:0),3.5,0,TAU);cx.fill();});
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.leb,ox+14,oy+20,'left','#c9a7ff',F14);const lv=GRID.map(x=>P.xs.reduce((s,_,k)=>s+Math.abs(basis(P.xs,k,x)),0)),lm=Math.max(...lv),L2=ox+44,R2=ox+w-14,T2=oy+36,B2=oy+hh-30,top=Math.max(2,lm*1.1),Y2=v=>B2-(B2-T2)*Math.log10(Math.max(v,1))/Math.log10(top),X2=x=>L2+(R2-L2)*(x+1)/2;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=0;10**e<=top;e++){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}
+  cx.fillStyle='rgba(255,209,102,.25)';cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(X2(-1),Y2(1));GRID.forEach((x,i)=>cx.lineTo(X2(x),Y2(lv[i])));cx.lineTo(X2(1),Y2(1));cx.closePath();cx.fill();cx.beginPath();GRID.forEach((x,i)=>i?cx.lineTo(X2(x),Y2(lv[i])):cx.moveTo(X2(x),Y2(lv[i])));cx.stroke();
+  lab(cx,'Λ = '+sci(lm,3),R2,T2+4,'right','#ffd166',F14);}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');const m=Math.max(...GRID.map(x=>Math.abs(basis(P.xs,P.k,x))));$('now').innerHTML=T.now(P.k,sci(m,3));}
+function table(){const f=FN[P.fn].f,e=P.free?NaN:maxerr(P.xs,P.ys,f),xc=nodes(P.n,'ch'),ec=maxerr(xc,xc.map(f),f);
+  const r=[[T.tb[0],String(P.n+1)],[T.tb[1],String(P.n)],[T.tb[2],P.free?'—':sci(e,3)],[T.tb[3],sci(lebesgue(P.xs),3)],[T.tb[4],sci(ec,3)],[T.tb[5],`x${P.k} = ${dec(P.xs[P.k],4)}`]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, n ${P.n}, nodes ${P.kind}, free ${P.free}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('nv').textContent=P.n;}
+// ---- controls
+$('fn').onchange=()=>{P.fn=$('fn').value;P.free=false;$('fr').checked=false;setNodes();draw();};$('n').oninput=()=>{P.n=+$('n').value;setNodes();draw();};
+$('kd').onchange=()=>{P.kind=$('kd').value;setNodes();draw();};$('fr').onchange=()=>{P.free=$('fr').checked;if(!P.free)setNodes();draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.onpointerdown=e=>{const[sx,sy]=pos(e);let b=-1,bd=18;P.xs.forEach((x,i)=>{const d=Math.hypot(G0.X(x)-sx,G0.Y(P.ys[i])-sy);if(d<bd){bd=d;b=i;}});if(b<0)return;P.k=b;dr=b;c.setPointerCapture(e.pointerId);draw();};
+ c.onpointermove=e=>{if(dr<0)return;const[sx,sy]=pos(e);let x=-1+2*(sx-G0.L)/(G0.R-G0.L);const i=dr,lo=i?P.xs[i-1]+.01:-1,hi=i<P.n?P.xs[i+1]-.01:1;x=Math.max(lo,Math.min(hi,x));P.xs[i]=x;
+   P.ys[i]=P.free?G0.lo+(G0.hi-G0.lo)*(G0.B-sy)/(G0.B-G0.Tp):FN[P.fn].f(x);draw();};c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,nodes,maxerr,lebesgue,FN,setNodes,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();setNodes();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

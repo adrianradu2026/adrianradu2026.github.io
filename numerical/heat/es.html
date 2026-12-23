@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La ecuación del calor: esquemas explícitos e implícitos</title>
+<meta name="description" content="Aplicación interactiva: la ecuación del calor en una barra, resuelta con diferencias finitas mediante los esquemas explícito, implícito y de Crank–Nicolson. El número r = DΔt/Δx², la condición de estabilidad r ≤ 1/2, el factor de amplificación, el mapa espacio–tiempo y el orden de convergencia en el tiempo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/heat/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/heat/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/heat/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/heat/">
+<link rel="canonical" href="https://adrianradu.com/numerical/heat/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La ecuación del calor: esquemas explícitos e implícitos">
+<meta property="og:description" content="Aplicación interactiva: la ecuación del calor en una barra, resuelta con diferencias finitas mediante los esquemas explícito, implícito y de Crank–Nicolson. El número r = DΔt/Δx², la condición de estabilidad r ≤ 1/2, el factor de amplificación, el mapa espacio–tiempo y el orden de convergencia en el tiempo.">
+<meta property="og:url" content="https://adrianradu.com/numerical/heat/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/heat/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:4/3}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La ecuación del calor: esquemas explícitos e implícitos</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>El calor de una barra se suaviza con el tiempo: los picos bajan y los huecos se llenan. En una malla de puntos, lo mismo se calcula paso a paso. Si el paso de tiempo supera un límite ligado <span class="hl hw">al cuadrado del paso espacial</span>, el esquema explícito empieza a producir <span class="hl hc">oscilaciones en diente de sierra</span> que crecen exponencialmente. Los esquemas implícitos <span class="hl hb">siguen siendo estables</span> con cualquier paso.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="La ecuación del calor — figura 1 de 3: el perfil de temperatura numérico, con los puntos de la malla, y la solución exacta"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="La ecuación del calor — figura 2 de 3: el mapa espacio–tiempo de la temperatura calculada"></canvas></div>
+<div class="pc"><h3>El esquema elegido</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="La ecuación del calor — figura 3 de 3: el factor de amplificación para cada longitud de onda y el error en el tiempo frente a Δt"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Cualquier cambio de esquema, malla, paso o condición inicial reinicia la simulación desde t = 0; la simulación se detiene en t = 0,25. El coeficiente de difusión es D = 1 y la barra tiene longitud 1.</p>
+<h3>Escenario 1. El esquema explícito, por debajo del límite</h3><ol><li>Ajustes iniciales: zona caliente en el centro, extremos a temperatura 0, el esquema explícito, 29 nodos interiores (Δx = 1/30), Δt = 5·10⁻⁴, es decir, r = 0,45.</li></ol>
+<p><b>Qué observas:</b> los bordes abruptos de la zona caliente se redondean de inmediato, y el perfil se convierte poco a poco en una bóveda cada vez más baja, parecida a sen πx. Los puntos de la malla siguen la solución exacta: en t = 0,1 la mayor desviación es 7·10⁻⁴. El mapa de la izquierda muestra cómo el calor se extiende y se pierde por los extremos.</p>
+<h3>Escenario 2. Por encima del límite</h3><ol><li>Aumenta el paso a Δt = 6·10⁻⁴, es decir, r = 0,54.</li></ol>
+<p><b>Qué observas:</b> tras unos 30 pasos (t ≈ 0,02) aparece un diente de sierra: los valores de nodos vecinos alternan arriba y abajo, con una amplitud que crece en cada paso y llega a 5·10⁷ en t = 0,1. En el mapa aparece un patrón de tablero de ajedrez. En la figura de abajo a la derecha, el factor G del esquema explícito baja de −1 para las ondas más cortas: cambian de signo y crecen en cada paso. El límite es r = 1/2, es decir, Δt ≤ Δx²/2D.</p>
+<h3>Escenario 3. El precio de una malla fina</h3><ol><li>Vuelve a r = 0,45 y aumenta el número de nodos a 59.</li></ol>
+<p><b>Qué observas:</b> con el mismo Δt, r crece 4 veces y el esquema se vuelve inestable. Para reducir Δx a la mitad, el paso de tiempo debe reducirse 4 veces, así que el número total de operaciones crece 8 veces. En tres dimensiones, reducir a la mitad el paso espacial cuesta 32 veces más. Es la rigidez de la ecuación del calor discretizada.</p>
+<h3>Escenario 4. Crank–Nicolson con un paso grande</h3><ol><li>Elige Crank–Nicolson y Δt = 5·10⁻³ (r = 4,5), y después el esquema implícito con el mismo paso.</li></ol>
+<p><b>Qué observas:</b> ambos esquemas siguen siendo estables, con un paso 10 veces mayor que el límite del esquema explícito. En t = 0,1 la desviación es 3·10⁻⁴ para Crank–Nicolson y 7·10⁻³ para el esquema implícito, que solo tiene orden 1 en el tiempo. Cada paso exige resolver un sistema tridiagonal, con un coste proporcional al número de nodos.</p>
+<h3>Escenario 5. Las oscilaciones de Crank–Nicolson</h3><ol><li>Elige el punto caliente, Crank–Nicolson y Δt = 10⁻², y después el esquema implícito.</li></ol>
+<p><b>Qué observas:</b> con Crank–Nicolson, el pico agudo no se suaviza, sino que produce oscilaciones que persisten: en t = 0,02 la desviación es 0,19. Para las ondas cortas, el factor G está cerca de −1, así que no se amortiguan, sino que cambian de signo en cada paso. El esquema implícito, con G cercano a 0 para esas mismas ondas, las extingue de inmediato (desviación 0,03). Es el comportamiento de los trapecios en la aplicación sobre ecuaciones rígidas.</p>
+<h3>Escenario 6. El orden en el tiempo</h3><ol><li>Mira la figura de abajo a la derecha, para cualquier temperatura inicial.</li></ol>
+<p><b>Qué observas:</b> el error debido solo al paso de tiempo baja en proporción a Δt para los esquemas explícito e implícito, y en proporción a Δt² para Crank–Nicolson. La curva explícita se interrumpe bruscamente en la línea r = 1/2: más allá, el error explota. El error se calcula respecto a la solución exacta del sistema discretizado solo en el espacio, para ver por separado la contribución del paso de tiempo.</p>
+<h3>Escenario 7. Extremos aislados</h3><ol><li>Elige «mitad izquierda caliente» y extremos térmicamente aislados.</li></ol>
+<p><b>Qué observas:</b> el calor ya no sale de la barra: el perfil tiende a la temperatura uniforme 0,5, y el calor total de la tabla se mantiene en 0,5000 con cualquier esquema estable. La discretización conserva exactamente esta magnitud, como la ecuación continua.</p>
+
+</div>
+</div>
+<aside>
+<h2>El problema</h2>
+<div><label for="ic">Temperatura inicial</label><select id="ic"><option value="step" selected>zona caliente en el centro</option><option value="sin">sin πx</option><option value="spot">punto caliente</option><option value="half">mitad izquierda caliente</option></select></div>
+<div><label for="bc">Extremos de la barra</label><select id="bc"><option value="d" selected>temperatura fija, u = 0</option><option value="n">aislados, ∂u/∂x = 0</option></select></div>
+<h2>Discretización</h2>
+<div><label for="sc">Esquema</label><select id="sc"><option value="ex" selected>explícito (FTCS)</option><option value="cn">Crank–Nicolson</option><option value="im">implícito (BTCS)</option></select></div>
+<div><label for="N">Nodos interiores N: <b id="Nv"></b></label><input id="N" type="range" min="9" max="99" step="2" value="29"></div>
+<div><label for="dt">Paso de tiempo Δt: <b id="dtv"></b></label><input id="dt" type="range" min="-5" max="-1.5" step="0.01" value="-3.30103"></div>
+<h2>Animación</h2>
+<div class="row"><button id="pp"></button><button id="rs">Reiniciar desde t = 0</button></div>
+<div><label for="sp">Velocidad de la animación</label><input id="sp" type="range" min="0.2" max="5" step="0.1" value="1"></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>La ecuación y su discretización</summary><p>La ecuación del calor ∂u/∂t = D ∂²u/∂x² se discretiza en una malla con pasos Δx y Δt. La derivada segunda se convierte en (uⱼ₊₁ − 2uⱼ + uⱼ₋₁)/Δx², con un error O(Δx²). Los esquemas difieren en el momento en que se evalúa esta diferencia: en el paso antiguo (explícito), en el nuevo (implícito) o como su media (Crank–Nicolson). El número adimensional r = DΔt/Δx² lo controla todo.</p></details>
+<details><summary>El análisis de von Neumann</summary><p>Una onda uⱼ = Gⁿ·e^(ikjΔx) es solución del esquema si G toma cierto valor, llamado factor de amplificación. Para el esquema explícito G = 1 − 4r sen²(kΔx/2); para la onda más corta, kΔx = π, G = 1 − 4r, y |G| ≤ 1 exige r ≤ 1/2. Para el esquema implícito G = 1/(1 + 4r sen²(kΔx/2)), y para Crank–Nicolson G = (1 − 2r sen²)/(1 + 2r sen²); ambos tienen |G| ≤ 1 para cualquier r. La solución exacta amortigua la onda con el factor e^(−r(kΔx)²) por paso.</p></details>
+<details><summary>El algoritmo de Thomas</summary><p>Los esquemas implícitos exigen resolver en cada paso un sistema con matriz tridiagonal. La eliminación de Gauss sin pivoteo, adaptada a esta estructura, necesita unas 8N operaciones, tan pocas como un paso explícito; para las matrices diagonalmente dominantes de aquí es estable.</p></details>
+<details><summary>Las condiciones de contorno</summary><p>Para la temperatura fija, los nodos de los extremos permanecen en 0. Para los extremos aislados, la derivada nula se impone con un nodo ficticio simétrico, uⱼ₋₁ = uⱼ₊₁, lo que da una fila modificada de la matriz; con peso 1/2 para los nodos extremos, la suma Σuⱼ·Δx se conserva exactamente.</p></details>
+<p>Simplificaciones: D = 1 y longitud de la barra 1; una sola dimensión; los nodos situados exactamente en un salto de la temperatura inicial reciben la media de los dos valores; la solución exacta es la serie de Fourier con hasta 300 términos.</p>
+<p>Fuentes: J. Fourier, <i>Théorie analytique de la chaleur</i> (1822); L. F. Richardson, Phil. Trans. R. Soc. A 210, 307 (1911); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947); J. G. Charney, R. Fjørtoft, J. von Neumann, Tellus 2, 237 (1950); L. H. Thomas, <i>Elliptic Problems in Linear Difference Equations over a Network</i> (1949); R. D. Richtmyer, K. W. Morton, <i>Difference Methods for Initial-Value Problems</i> (1967); J. C. Strikwerda, <i>Finite Difference Schemes and Partial Differential Equations</i> (2004). Aplicaciones relacionadas en esta serie: <a href="../stiff/es.html" style="color:var(--sky)">estabilidad y ecuaciones rígidas</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: un esquema que explotó</h2>
+<p>Lectura opcional: de la predicción del tiempo al enfriamiento de la Tierra.</p>
+<details><summary>La predicción de Richardson</summary>
+<p>En 1922, Lewis Fry Richardson publicó la primera predicción meteorológica numérica, calculada a mano en una malla sobre Europa. El resultado, una subida de presión de 145 hPa en 6 horas, era totalmente erróneo, en gran parte por unos datos iniciales desequilibrados. Las condiciones de estabilidad de los esquemas de diferencias finitas solo se entendieron después de 1928, con el trabajo de Courant, Friedrichs y Lewy, y con el análisis de von Neumann de los años cuarenta.</p>
+</details>
+<details><summary>Von Neumann y el ENIAC</summary>
+<p>El análisis de estabilidad mediante ondas de Fourier lo desarrolló John von Neumann en Los Álamos, para cálculos con diferencias finitas. En 1950 su equipo lo usó para la primera predicción numérica con éxito, en el ordenador ENIAC: una predicción a 24 horas que tardó casi 24 horas de cálculo.</p>
+</details>
+<details><summary>La edad de la Tierra</summary>
+<p>En 1862, Lord Kelvin estimó la edad de la Tierra resolviendo la ecuación del calor para un globo que se enfría por conducción, y obtuvo entre 20 y 400 millones de años. La estimación era demasiado baja porque no tenía en cuenta el calor producido por la radiactividad, descubierta más tarde, ni el transporte de calor por convección en el manto.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: la ecuación del calor",
+ "S":{"ex":"explícito (FTCS)","cn":"Crank–Nicolson","im":"implícito (BTCS)"},
+ "PC":{"ex":["r = DΔt/Δx²","uⱼⁿ⁺¹ = uⱼⁿ + r(uⱼ₊₁ⁿ − 2uⱼⁿ + uⱼ₋₁ⁿ)","estable solo si r ≤ 1/2","orden 1 en tiempo, 2 en espacio"],
+  "cn":["r = DΔt/Δx²","(I − (r/2)L)uⁿ⁺¹ = (I + (r/2)L)uⁿ","un sistema tridiagonal por paso (algoritmo de Thomas)","estable para cualquier r; orden 2 en tiempo"],
+  "im":["r = DΔt/Δx²","(I − rL)uⁿ⁺¹ = uⁿ","un sistema tridiagonal por paso (algoritmo de Thomas)","estable para cualquier r; orden 1 en tiempo"]},
+ "now":(t,r,n)=>`t = <b>${t}</b><br>r = <b>${r}</b><br>pasos de tiempo: <b>${n}</b>`,
+ "f0":"Temperatura u(x, t): numérica y exacta","ex":"solución exacta","f1":"Mapa espacio–tiempo","tt":"t","f2a":"Factor de amplificación por paso, G(kΔx)","kk":"kΔx","exd":"amortiguación exacta","f2b":"Error temporal en t = 0,05 frente a Δt","dt":"Δt","lim":"r = 1/2",
+ "tb":["Paso espacial Δx","Paso de tiempo Δt","El número r = DΔt/Δx²","Mayor |G| (modo más rápido)","Mayor desviación respecto a la solución exacta","Calor total ∫u dx"],"pl":["Iniciar","Detener"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const near=(x,a)=>Math.abs(x-a)<1e-9;// at a jump, a grid node takes the mean of the two values
+const IC={step:x=>near(x,.3)||near(x,.7)?.5:x>.3&&x<.7?1:0,sin:x=>Math.sin(Math.PI*x),spot:x=>Math.exp(-(((x-.35)/.04)**2)),half:x=>near(x,.5)?.5:x<.5?1:0};
+const P={ic:'step',bc:'d',sc:'ex',N:29,ldt:Math.log10(5e-4),play:true,sp:1};
+const SC=['ex','cn','im'],TH={ex:0,cn:.5,im:1},COL={ex:'#ff6fb5',cn:'#8be36b',im:'#5ff5f0'};
+const dt=()=>10**P.ldt,dx=()=>1/(P.N+1),rr=()=>dt()/dx()**2;
+// grid: Dirichlet -> interior nodes 1..N (boundaries 0); Neumann -> nodes 0..N+1 all unknown
+function grid(){const M=P.N+2,x=[...Array(M)].map((_,j)=>j*dx());return x;}
+function thomas(a,b,c,d){const n=d.length,cp=new Float64Array(n),dp=new Float64Array(n);cp[0]=c[0]/b[0];dp[0]=d[0]/b[0];for(let i=1;i<n;i++){const m=b[i]-a[i]*cp[i-1];cp[i]=c[i]/m;dp[i]=(d[i]-a[i]*dp[i-1])/m;}const x=new Float64Array(n);x[n-1]=dp[n-1];for(let i=n-2;i>=0;i--)x[i]=dp[i]-cp[i]*x[i+1];return x;}
+function stepU(u,sc,r,bc){const M=u.length,th=TH[sc],Lu=j=>{if(bc==='d')return(j===0||j===M-1)?0:u[j-1]-2*u[j]+u[j+1];if(j===0)return 2*(u[1]-u[0]);if(j===M-1)return 2*(u[M-2]-u[M-1]);return u[j-1]-2*u[j]+u[j+1];};
+  const rhs=new Float64Array(M);for(let j=0;j<M;j++)rhs[j]=u[j]+(1-th)*r*Lu(j);if(bc==='d'){rhs[0]=0;rhs[M-1]=0;}if(th===0)return rhs;
+  const a=new Float64Array(M),b=new Float64Array(M),c=new Float64Array(M);for(let j=0;j<M;j++){a[j]=-th*r;c[j]=-th*r;b[j]=1+2*th*r;}
+  if(bc==='d'){b[0]=1;c[0]=0;a[M-1]=0;b[M-1]=1;}else{c[0]=-2*th*r;a[M-1]=-2*th*r;}a[0]=0;c[M-1]=0;return thomas(a,b,c,rhs);}
+// exact PDE solution by Fourier series (D = 1)
+let COEF=null;function coef(){const k=P.ic+P.bc;if(COEF&&COEF.k===k)return COEF;const K=300,n=6000,f=IC[P.ic],c=[];for(let m=0;m<=K;m++){let s=0;for(let i=0;i<=n;i++){const x=i/n,w=(i===0||i===n)?.5:1;s+=w*f(x)*(P.bc==='d'?Math.sin(m*Math.PI*x):Math.cos(m*Math.PI*x));}c.push(s/n*(P.bc==='n'&&m===0?1:2));}COEF={k,c};return COEF;}
+function exact(x,t){const c=coef().c;let s=0;for(let m=0;m<c.length;m++){const e=Math.exp(-m*m*Math.PI*Math.PI*t);if(e<1e-16&&m>0)break;s+=c[m]*e*(P.bc==='d'?Math.sin(m*Math.PI*x):Math.cos(m*Math.PI*x));}return s;}
+let U,tN=0,ROWS=[],nextRow=0,acc=0;const TMAX=.25,ROWDT=TMAX/150;
+function reset(){const x=grid();U=Float64Array.from(x,v=>IC[P.ic](v));if(P.bc==='d'){U[0]=0;U[U.length-1]=0;}tN=0;ROWS=[Float64Array.from(U)];nextRow=ROWDT;acc=0;CONV=null;}
+function advance(n){const r=rr();for(let i=0;i<n;i++){U=stepU(U,P.sc,r,P.bc);tN++;const t=tN*dt();while(t>=nextRow-1e-12&&ROWS.length<=150){ROWS.push(Float64Array.from(U));nextRow+=ROWDT;}}}
+const G=(sc,r,th)=>{const s=4*r*Math.sin(th/2)**2,q=TH[sc];return(1-(1-q)*s)/(1+q*s);};
+// time-convergence: exact solution of the semi-discrete system (Dirichlet), via the discrete sine transform
+let CONV=null;function conv(){if(CONV)return CONV;const N=P.N,h=1/(N+1),x=[...Array(N)].map((_,j)=>(j+1)*h),u0=x.map(IC[P.ic]),lam=[],b=[];
+  for(let k=1;k<=N;k++){lam.push(-4/(h*h)*Math.sin(k*Math.PI*h/2)**2);let s=0;for(let j=0;j<N;j++)s+=u0[j]*Math.sin(k*Math.PI*x[j]);b.push(2*h*s);}
+  const tf=.05,ue=x.map((xx,j)=>b.reduce((s,bk,k)=>s+bk*Math.exp(lam[k]*tf)*Math.sin((k+1)*Math.PI*xx),0)),dts=[...Array(12)].map((_,i)=>tf/Math.round(tf/10**(-5.5+i*.3)));CONV={dts,e:{}};
+  for(const sc of SC){CONV.e[sc]=dts.map(d=>{let u=Float64Array.from([0,...u0,0]);const n=Math.round(tf/d),r=d/(h*h);for(let i=0;i<n;i++){u=stepU(u,sc,r,'d');if(!isFinite(u[1])||Math.abs(u[1])>1e30)return 1e30;}let e=0;for(let j=0;j<N;j++)e=Math.max(e,Math.abs(u[j+1]-ue[j]));return e;});}return CONV;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=44,R=W-14,Tp=40,B=H-28,X=x=>L+(R-L)*x,lo=-.3,hi=1.3,Y=v=>B-(B-Tp)*(v-lo)/(hi-lo),t=tN*dt();
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(const v of[0,.5,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,dec(v,1),L-6,Y(v)+4,'right');}
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=400;i++){const x=i/400,y=Y(exact(x,t));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
+  const x=grid();cx.save();cx.beginPath();cx.rect(L,Tp-10,R-L,B-Tp+10);cx.clip();cx.strokeStyle=COL[P.sc];cx.lineWidth=1.6;cx.beginPath();x.forEach((xx,j)=>{const y=Y(Math.max(lo-5,Math.min(hi+5,U[j])));j?cx.lineTo(X(xx),y):cx.moveTo(X(xx),y);});cx.stroke();
+  if(x.length<=80){cx.fillStyle=COL[P.sc];x.forEach((xx,j)=>{cx.beginPath();cx.arc(X(xx),Y(U[j]),3,0,TAU);cx.fill();});}cx.restore();
+  const big=Math.max(...Array.from(U,Math.abs));if(big>hi)lab(cx,'max |u| = '+sci(big,2),R,Tp+14,'right','#ff6fb5');
+  lab(cx,'0',X(0),B+16,'center');lab(cx,'1',X(1),B+16,'center');lab(cx,'x',X(.5),B+16,'center');lab(cx,T.f0+'   ·   t = '+dec(t,4),14,20,'left','#c9a7ff',W<560?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':F14);
+  cx.font=F12;const w1=cx.measureText(T.ex).width;cx.fillStyle='#fff';cx.fillRect(L,Tp-12,14,3);lab(cx,T.ex,L+18,Tp-7);cx.fillStyle=COL[P.sc];cx.fillRect(L+30+w1,Tp-12,14,3);lab(cx,T.S[P.sc].split(' (')[0],L+48+w1,Tp-7,'left',COL[P.sc]);}
+function cmap(v){if(!isFinite(v))return[255,111,181];if(v<0){const a=Math.min(1,-v/.3);return[Math.round(30+65*a),Math.round(18+227*a),Math.round(60+180*a)];}if(v>1.05){return[255,111,181];}const s=Math.min(1,v);
+  const st=[[26,15,51],[90,45,145],[201,100,160],[255,159,90],[255,230,160]],p=s*(st.length-1),i=Math.min(st.length-2,Math.floor(p)),f=p-i;return st[i].map((c,k)=>Math.round(c+(st[i+1][k]-c)*f));}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=36,R=W-12,Tp=32,B=H-30,nr=ROWS.length,M=ROWS[0].length;
+  const img=cx.createImageData(M,151);for(let r=0;r<151;r++)for(let j=0;j<M;j++){const k=4*(r*M+j);if(r<nr){const c=cmap(ROWS[r][j]);img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}else img.data[k+3]=0;}
+  const oc=document.createElement('canvas');oc.width=M;oc.height=151;oc.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(oc,L,Tp,R-L,B-Tp);cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(L,Tp,R-L,B-Tp);
+  lab(cx,'0',L,B+14,'center');lab(cx,'1',R,B+14,'center');lab(cx,'x',(L+R)/2,B+14,'center');lab(cx,'0',L-4,Tp+10,'right');lab(cx,dec(TMAX,2),L-4,B,'right');lab(cx,T.tt,L-4,(Tp+B)/2,'right');}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const r=rr();
+  lab(cx,T.f2a+`, r = ${dec(r,3)}`,14,20,'left','#c9a7ff',F14);const L=40,R=w-14,Tp=40,B=hh-34,X=v=>L+(R-L)*v/Math.PI,Y=v=>B-(B-Tp)*(v+1.6)/2.8;
+  cx.fillStyle='rgba(95,245,240,.07)';cx.fillRect(L,Y(1),R-L,Y(-1)-Y(1));cx.strokeStyle='rgba(201,167,255,.18)';for(const v of[-1,0,1]){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(R,Y(v));cx.stroke();lab(cx,String(v).replace('-','−'),L-6,Y(v)+4,'right');}
+  lab(cx,'0',X(0),B+16,'center');lab(cx,'π/2',X(Math.PI/2),B+16,'center');lab(cx,'π',X(Math.PI),B+16,'center');lab(cx,T.kk,R,B+30,'right');
+  cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.lineWidth=1.5;cx.beginPath();for(let i=0;i<=200;i++){const th=Math.PI*i/200,v=Math.exp(-r*th*th);i?cx.lineTo(X(th),Y(v)):cx.moveTo(X(th),Y(v));}cx.stroke();cx.setLineDash([]);
+  for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.2;cx.beginPath();for(let i=0;i<=200;i++){const th=Math.PI*i/200,v=G(sc,r,th);i?cx.lineTo(X(th),Y(v)):cx.moveTo(X(th),Y(v));}cx.stroke();}cx.restore();
+  SC.forEach((sc,i)=>{cx.fillStyle=COL[sc];cx.fillRect(L+6,B-50+14*i,10,3);lab(cx,T.S[sc],L+20,B-46+14*i,'left',COL[sc],'11px "Hanken Grotesk",system-ui,sans-serif');});cx.fillStyle='#fff';cx.fillRect(L+6,B-64,10,2);lab(cx,T.exd,L+20,B-60,'left','#fff','11px "Hanken Grotesk",system-ui,sans-serif');
+  const ox=vert?0:w,oy=vert?hh:0,Cv=conv();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,lx=v=>Math.log10(v),X2=v=>L2+(R2-L2)*(lx(v)+5.6)/3.6,Y2=e=>B2-(B2-T2)*(Math.max(-12,Math.min(1,lx(Math.max(e,1e-30))))+12)/13;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(let e=-5;e<=-2;e++)lab(cx,'10'+sup(e),X2(10**e),B2+16,'center');lab(cx,T.dt,R2,B2+30,'right');
+  const dl=.5*dx()**2;cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(dl),T2);cx.lineTo(X2(dl),B2);cx.stroke();cx.setLineDash([]);lab(cx,T.lim,X2(dl)+4,T2+10,'left','#ffd166');
+  for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.3;cx.save();cx.beginPath();cx.rect(L2,T2,R2-L2,B2-T2);cx.clip();cx.beginPath();Cv.dts.forEach((d,i)=>{const y=Y2(Cv.e[sc][i]);i?cx.lineTo(X2(d),y):cx.moveTo(X2(d),y);});cx.stroke();cx.restore();}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X2(dt()),B2,4,0,TAU);cx.fill();}
+function panel(){$('pc').innerHTML=T.PC[P.sc].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(tN*dt(),4),dec(rr(),3),tN);}
+let lastTab=0;function table(){const x=grid(),t=tN*dt();let e=0,q=0;x.forEach((xx,j)=>{e=Math.max(e,Math.abs(U[j]-exact(xx,t)));q+=U[j]*((j===0||j===x.length-1)?.5:1)*dx();});
+  const gm=Math.max(...[...Array(P.N)].map((_,k)=>Math.abs(G(P.sc,rr(),(k+1)*Math.PI*dx()))));
+  const r=[[T.tb[0],sci(dx(),4)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(rr(),3)],[T.tb[3],dec(gm,4)],[T.tb[4],tN?sci(e,2):'—'],[T.tb[5],dec(q,4)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`ic ${P.ic}, bc ${P.bc}, scheme ${P.sc}, N ${P.N}, dt ${sci(dt(),3)}, r ${dec(rr(),3)}`)}`;}
+function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
+function ui(){$('Nv').textContent=P.N;$('dtv').textContent=sci(dt(),2)+'  (r = '+dec(rr(),3)+')';$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+function frame(){if(P.play&&tN*dt()<TMAX){acc+=4e-4*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,2000));if(tN*dt()>=TMAX){P.play=false;ui();}}draw();requestAnimationFrame(frame);}
+const restart=()=>{reset();ui();lastTab=0;};
+$('ic').onchange=()=>{P.ic=$('ic').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('sc').onchange=()=>{P.sc=$('sc').value;restart();};
+$('N').oninput=()=>{P.N=+$('N').value;restart();};$('dt').oninput=()=>{P.ldt=+$('dt').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;};
+$('pp').onclick=()=>{if(tN*dt()>=TMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,advance,reset,restart,exact,conv,G,get U(){return U;},get tN(){return tN;},draw,rr,dt,table};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();reset();ui();requestAnimationFrame(frame);
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

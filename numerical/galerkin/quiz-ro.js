@@ -1,0 +1,27 @@
+// Întrebările quizului pentru aplicația despre metoda Galerkin (română).
+const QUIZ=[
+ {make(){const f=qr(1,9);return{q:`Calculează: pentru −u″ = ${f} pe [0, 1], cu u(0) = u(1) = 0, se folosește o singură funcție de bază, φ = x(1 − x). Cât este coeficientul Galerkin c?`,a:f/2,u:"",tol:0.01,
+  e:`A = ∫ φ′² dx = ∫ (1 − 2x)² dx = 1/3 și b = ∫ f φ dx = ${f}/6, deci c = b/A = ${f}/2. Soluția exactă este (${f}/2)·x(1 − x), deci aproximarea este exactă.`};}},
+ {make(){const f=qr(1,9);return{q:`Calculează: pentru −u″ = ${f} pe [0, 1], cu o singură funcție de bază φ = sin πx, cât este coeficientul Galerkin c? (Indicație: ∫ sin πx dx = 2/π, ∫ π² cos² πx dx = π²/2.)`,a:4*f/Math.PI**3,u:"",tol:0.01,
+  e:`c = ∫ f φ dx / ∫ φ′² dx = (${f}·2/π)/(π²/2) = 4·${f}/π³ ≈ ${qf(4*f/Math.PI**3)}.`};}},
+ {make(){const n=qr(3,15);return{q:`Calculează: cu ${n} funcții căciulă pe noduri echidistante în (0, 1), cât este elementul de pe diagonala matricei Galerkin Aᵢᵢ = ∫ φᵢ′² dx?`,a:2*(n+1),u:"",tol:0.01,
+  e:`h = 1/${n+1}; φᵢ′ = ±1/h pe două elemente de lungime h, deci Aᵢᵢ = 2·h·(1/h²) = 2/h = ${2*(n+1)}.`};}},
+ {make(){const a1=qr(1,9),a2=qr(1,9),d1=qr(1,5)/10,d2=qr(1,5)/10;return{q:`Calculează: matricea Galerkin pentru două funcții este diagonală, cu A₁₁ = ${a1} și A₂₂ = ${a2}. Cu cât crește energia J dacă deplasezi coeficienții din minim cu Δc₁ = ${qf(d1)} și Δc₂ = ${qf(d2)}?`,a:0.5*(a1*d1*d1+a2*d2*d2),u:"",tol:0.01,
+  e:`J(c) − J(c*) = ½ Δcᵀ A Δc = ½(${a1}·${qf(d1)}² + ${a2}·${qf(d2)}²) = ${qf(0.5*(a1*d1*d1+a2*d2*d2))}.`};}},
+ {q:"Ce cere metoda Galerkin de la reziduul R?",o:["integrala lui R înmulțit cu fiecare funcție de bază să fie zero","R să fie zero în n puncte","R să fie zero peste tot"],a:0,
+  e:"Funcțiile test sunt chiar funcțiile de bază: ∫ R φᵢ dx = 0. Reziduul nu dispare, ci devine „ortogonal” pe spațiul aproximărilor."},
+ {q:"Ce cere metoda colocării?",o:["reziduul să fie zero în n puncte alese","integrala reziduului pătrat să fie minimă","energia să fie minimă"],a:0,
+  e:"Funcțiile test sunt impulsuri concentrate în punctele de colocare, deci condiția este R(xₖ) = 0."},
+ {q:"Pentru −u″ = f, care metodă dă cea mai mică eroare în norma energiei?",o:["Galerkin","colocarea","subdomeniile"],a:0,
+  e:"Soluția Galerkin este proiecția ortogonală a soluției exacte pe spațiul aproximărilor în produsul scalar al energiei, deci cea mai bună aproximare în această normă."},
+ {q:"De ce se pot folosi funcții căciulă, liniare pe porțiuni, în metoda Galerkin, dar nu în colocare?",o:["formularea slabă cere numai derivata întâi","căciulile sunt ortogonale","colocarea cere funcții periodice"],a:0,
+  e:"După integrarea prin părți apar doar u′ și φᵢ′. Derivata a doua a unei linii frânte nu este o funcție, deci reziduul tare nu există."},
+ {q:"De ce matricea Galerkin pentru baza sin(iπx) este diagonală?",o:["pentru că derivatele cos(iπx) sunt ortogonale pe [0, 1]","pentru că sinusurile se anulează la capete","pentru că matricea este întotdeauna diagonală"],a:0,
+  e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx este zero pentru i ≠ j. Sinusurile sunt funcțiile proprii ale lui −d²/dx² pe acest interval."},
+ {q:"Ce problemă apare cu polinoamele xⁱ(1 − x) când numărul lor crește?",o:["matricea devine foarte prost condiționată","matricea devine diagonală","reziduul devine infinit"],a:0,
+  e:"Polinoamele de grad mare seamănă tot mai mult între ele; numărul de condiționare ajunge la circa 10⁹ pentru 8 funcții, iar erorile de rotunjire devin importante."},
+ {q:"Prezice, apoi verifică: soluția exactă este o combinație a funcțiilor de bază alese. Ce dau cele patru metode?",o:["toate dau soluția exactă","numai Galerkin dă soluția exactă","niciuna nu o dă exact"],a:0,
+  e:"Dacă soluția exactă se află în spațiul aproximărilor, reziduul ei este zero, deci satisface condițiile oricărei metode."},
+ {q:"Ce funcții test folosește metoda celor mai mici pătrate?",o:["∂R/∂cᵢ, adică φᵢ″ pentru această ecuație","funcțiile de bază φᵢ","impulsuri în puncte"],a:0,
+  e:"Minimizarea lui ∫ R² dx dă condițiile ∫ R ∂R/∂cᵢ dx = 0."}
+];

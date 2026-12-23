@@ -1,0 +1,11 @@
+// Preguntas del cuestionario de la aplicación sobre la ecuación de Laplace por relajación (español).
+const QUIZ=[
+ {make(){const a=qr(-9,9)/10,b=qr(-9,9)/10,c=qr(-9,9)/10,d=qr(-9,9)/10;const v=(a+b+c+d)/4;return{q:`Los vecinos de un nodo tienen potenciales ${qf(a)}, ${qf(b)}, ${qf(c)} y ${qf(d)} V. Calcula el nuevo valor que da un paso de Jacobi.`,a:v,u:"V",tol:0.001,e:`Media: (${qf(a)} + ${qf(b)} + ${qf(c)} + ${qf(d)})/4 = ${qf(v)} V.`};}},
+ {make(){const n=qr(10,100);const v=2/(1+Math.sin(Math.PI/(n+1)));return{q:`Calcula el factor óptimo de sobrerrelajación ω = 2/(1 + sen(π/(n + 1))) para n = ${n}.`,a:v,u:"",tol:0.001,e:`ω = ${qf(v)}.`};}},
+ {make(){const v0=qr(0,9)/10,g=qr(0,9)/10,w=1+qr(1,9)/10;const v=v0+w*(g-v0);return{q:`Un nodo tiene V = ${qf(v0)} y la media de sus vecinos es ${qf(g)}. Calcula el nuevo valor que da SOR con ω = ${qf(w)}.`,a:v,u:"",tol:0.001,e:`V + ω(V* − V) = ${qf(v0)} + ${qf(w)}·(${qf(g)} − ${qf(v0)}) = ${qf(v)}.`};}},
+ {make(){const k=qr(2,4);return{q:`Con Gauss–Seidel, el número de iteraciones crece como n². ¿Cuántas veces crece si la malla se hace ${k} veces más fina en cada eje?`,a:k*k,u:"",tol:0.001,e:`${k}² = ${k*k}.`};}},
+ {make(){const r=qr(990,999)/1000;const v=Math.ceil(Math.log(1e-6)/Math.log(r));return{q:`El error se multiplica por ${qf(r)} en cada iteración. ¿Cuántas iteraciones se necesitan, como mínimo, para reducirlo 10⁶ veces?`,a:v,u:"",tol:0.002,e:`n = ln(10⁻⁶)/ln(${qf(r)}) ≈ ${v}.`};}},
+ {q:"¿Qué componente del error elimina con más dificultad la relajación?",o:["la componente suave, que varía despacio en la malla","las oscilaciones de un nodo a otro","los errores de las paredes"],a:0,e:"Su factor de reducción es el más cercano a 1."},
+ {q:"¿Por qué es Gauss–Seidel más rápido que Jacobi?",o:["usa de inmediato los valores ya actualizados","usa más vecinos","usa un paso de tiempo mayor"],a:0,e:"Para el problema modelo, su factor de convergencia es el cuadrado del de Jacobi."},
+ {q:"¿Qué significa un residuo pequeño?",o:["cada nodo es casi la media de sus vecinos, pero el error puede ser aún grande","la solución es exacta","la malla es lo bastante fina"],a:0,e:"Con una convergencia lenta, el error puede ser cientos de veces mayor que el residuo."},
+];

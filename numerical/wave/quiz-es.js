@@ -1,0 +1,11 @@
+// Preguntas del cuestionario de la aplicación sobre la ecuación de ondas y la condición CFL (español).
+const QUIZ=[
+ {make(){const c=qr(1,9)*100,n=qr(2,10)*10;const v=1/(n*c)*1e6;return{q:`Una onda con velocidad c = ${c} m/s se simula en una malla con Δx = 1/${n} m. Calcula el mayor paso de tiempo permitido por la condición CFL, en microsegundos.`,a:v,u:"",tol:0.002,e:`Δt ≤ Δx/c = 1/(${n}·${c}) s = ${qf(v)} μs.`};}},
+ {make(){const dt=qr(1,9)/1000,n=qr(20,200);const v=dt*n;return{q:`Calcula el número de Courant C = cΔt/Δx para c = 1, Δt = ${qf(dt)} y Δx = 1/${n}.`,a:v,u:"",tol:0.001,e:`C = ${qf(dt)}·${n} = ${qf(v)}${v>1?' > 1: el esquema explícito es inestable.':'.'}`};}},
+ {make(){const p=qr(4,20);const th=2*Math.PI/p,C=1;return{q:`¿Cuántos nodos de la malla abarca una longitud de onda con kΔx = 2π/${p}?`,a:p,u:"",tol:0.001,e:`λ/Δx = 2π/(kΔx) = ${p}.`};}},
+ {make(){const C=qr(2,9)/10,p=qr(4,12),th=2*Math.PI/p;const v=2*Math.asin(C*Math.sin(th/2))/(C*th);return{q:`Calcula la velocidad de fase numérica v/c del esquema leapfrog para C = ${qf(C)} y ${p} puntos por longitud de onda: v/c = 2·arcsen(C·sen(kΔx/2))/(C·kΔx).`,a:v,u:"",tol:0.001,e:`kΔx = 2π/${p}; v/c = ${qf(v)} < 1: la onda se retrasa.`};}},
+ {make(){const k=qr(2,4);return{q:`Con C fijo, ¿cuántas veces crece el número de pasos de tiempo si Δx se hace ${k} veces menor?`,a:k,u:"",tol:0.001,e:`Δt = CΔx/c baja ${k} veces, así que los pasos crecen ${k} veces (no ${k*k}, como en la ecuación del calor).`};}},
+ {q:"¿Qué dice la condición de Courant–Friedrichs–Lewy?",o:["el dominio de dependencia de la malla debe contener al físico","el paso de tiempo debe ser igual al paso espacial","el esquema debe ser implícito"],a:0,e:"Para la ecuación de ondas, C = cΔt/Δx ≤ 1."},
+ {q:"¿Por qué se retrasa en la malla un paquete de ondas cortas?",o:["las velocidades numéricas de fase y de grupo son menores que c para kΔx grande","porque el esquema pierde energía","porque C > 1"],a:0,e:"Es la dispersión numérica."},
+ {q:"¿Qué ocurre con el esquema leapfrog en 1D para C = 1?",o:["se vuelve exacto: los valores se desplazan un nodo por paso","se vuelve inestable","se vuelve implícito"],a:0,e:"El cono de la malla coincide con el cono físico."},
+];

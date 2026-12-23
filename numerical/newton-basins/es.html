@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuencas de Newton en el plano complejo</title>
+<meta name="description" content="Aplicación interactiva: el método de Newton para polinomios en el plano complejo. Cada punto de partida coloreado según la raíz a la que llega: fronteras fractales, ciclos atractores, relajación del paso, trayectorias y raíces que se arrastran con el ratón.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/newton-basins/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/newton-basins/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/newton-basins/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/newton-basins/">
+<link rel="canonical" href="https://adrianradu.com/numerical/newton-basins/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuencas de Newton en el plano complejo">
+<meta property="og:description" content="Aplicación interactiva: el método de Newton para polinomios en el plano complejo. Cada punto de partida coloreado según la raíz a la que llega: fronteras fractales, ciclos atractores, relajación del paso, trayectorias y raíces que se arrastran con el ratón.">
+<meta property="og:url" content="https://adrianradu.com/numerical/newton-basins/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/newton-basins/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Cuencas de Newton en el plano complejo</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>El método de Newton también funciona con números complejos. Si cada punto del plano se colorea según la <span class="hl hw">raíz</span> a la que llega, aparecen regiones llamadas cuencas de atracción. Para z² − 1, su frontera es una recta. A partir del grado 3, las fronteras se vuelven <span class="hl hc">fractales</span>: por mucho que amplíes la imagen, los colores vuelven a mezclarse. Y a veces regiones enteras <span class="hl hb">no llegan a ninguna raíz</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Cuencas de Newton — figura 1 de 3: el plano complejo coloreado según la raíz alcanzada por el método de Newton desde cada punto, con el brillo según el número de pasos, las raíces y la trayectoria elegida"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Cuencas de Newton — figura 2 de 3: la distancia a la raíz en cada paso, para la trayectoria elegida"></canvas></div>
+<div class="pc"><h3>El algoritmo para cada píxel</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Cuencas de Newton — figura 3 de 3: la fracción de la imagen que llega a cada raíz y el histograma del número de pasos"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Lo que hace un clic en la figura superior se elige en la lista «Clic en la figura»: ampliar 2 veces la imagen alrededor del punto, mostrar la trayectoria que parte del punto o mover las raíces con el ratón.</p>
+<h3>Escenario 1. El problema de Cayley</h3><ol><li>Elige z² − 1.</li><li>Vuelve a z³ − 1 y amplía varias veces la imagen en la frontera entre dos colores.</li></ol>
+<p><b>Qué observas:</b> para z² − 1, el plano se divide exactamente en dos mitades, 50 % y 50 %, separadas por el eje imaginario: cada punto llega a la raíz más cercana. Arthur Cayley lo demostró en 1879 y escribió que para el grado 3 el problema parecía presentar dificultades considerables. Para z³ − 1, entre dos cuencas cualesquiera aparece también la tercera: en cada ampliación, la frontera parece igual de complicada. Es un fractal, estudiado solo después de 1980, con ayuda de los ordenadores.</p>
+<h3>Escenario 2. Una trayectoria</h3><ol><li>Para z³ − 1, elige «trayectoria» y haz clic dentro de una cuenca, y después cerca de una frontera.</li></ol>
+<p><b>Qué observas:</b> partiendo del interior de una cuenca, el punto llega a la raíz en pocos pasos; la gráfica inferior izquierda muestra primero una bajada lenta y después una caída brusca: la convergencia cuadrática. Partiendo cerca de una frontera, los primeros pasos saltan lejos, a veces al otro lado de los ejes, y el número de pasos crece mucho. El brillo de la figura muestra exactamente ese número: las zonas oscuras junto a las fronteras son las de muchos pasos.</p>
+<h3>Escenario 3. Regiones sin raíz</h3><ol><li>Elige z³ − 2z + 2. Elige «trayectoria» y haz clic muy cerca de 0.</li></ol>
+<p><b>Qué observas:</b> aparecen manchas negras, alrededor del 1 % de la imagen, en torno a 0 y a 1. Desde 0, Newton da 1, y desde 1 vuelve a dar 0: un ciclo de período 2 que atrae los puntos cercanos. Esos puntos no llegan nunca a ninguna raíz. El ejemplo muestra que Newton puede fallar no solo en puntos aislados, sino en regiones enteras.</p>
+<h3>Escenario 4. El paso relajado</h3><ol><li>Vuelve a z³ − 1 y mueve el factor a de 1 a 0,5, después a 1,5 y a 1,8.</li></ol>
+<p><b>Qué observas:</b> con a ≠ 1, la convergencia ya no es cuadrática sino lineal: el número medio de pasos sube de 6 a unos 15. Con a = 0,5 las fronteras se suavizan y las cuencas se vuelven más «tranquilas». Con a = 1,8, los pasos son demasiado largos, y el 38 % de la imagen ya no llega a ninguna raíz en 40 pasos. El paso reducido (amortiguado) se usa en la práctica para que Newton sea más seguro lejos de la raíz.</p>
+<h3>Escenario 5. Tus propias raíces</h3><ol><li>Elige «4 raíces móviles» y «mover las raíces», y arrastra las raíces con el ratón. Acerca dos raíces entre sí.</li></ol>
+<p><b>Qué observas:</b> las cuencas se deforman de forma continua con las raíces, pero las fronteras siguen siendo fractales. Cuando dos raíces se acercan, sus cuencas se mezclan mucho y el número de pasos crece: cerca de una raíz doble, Newton converge solo linealmente. El histograma inferior derecho se desplaza hacia más pasos.</p>
+
+</div>
+</div>
+<aside>
+<h2>El polinomio</h2>
+<div><label for="pre">f(z)</label><select id="pre"><option value="z2">z² − 1</option><option value="z3" selected>z³ − 1</option><option value="z4">z⁴ − 1</option><option value="z5">z⁵ − 1</option><option value="cyc">z³ − 2z + 2</option><option value="free">4 raíces móviles</option></select></div>
+<div><label for="a">Factor de relajación a: <b id="av"></b></label><input id="a" type="range" min="0.3" max="1.9" step="0.01" value="1"></div>
+<div><label for="N">Pasos máximos N: <b id="Nv"></b></label><input id="N" type="range" min="10" max="120" step="5" value="40"></div>
+<h2>La imagen</h2>
+<div><label for="md">Clic en la figura</label><select id="md"><option value="zoom" selected>ampliar</option><option value="orbit">trayectoria</option><option value="move">mover las raíces</option></select></div>
+<div class="row"><button id="out">Alejar</button><button id="home">Vista inicial</button></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>Newton en el plano complejo</summary><p>Para un polinomio f, la iteración zₖ₊₁ = zₖ − a·f(zₖ)/f′(zₖ) se aplica directamente a los números complejos. Si f(z) = Π(z − rⱼ), entonces f′/f = Σ 1/(z − rⱼ), la fórmula que se usa aquí para cada píxel. Un píxel se colorea según la raíz a la que se acerca a menos de 10⁻⁴, y su brillo disminuye con el número de pasos.</p></details>
+<details><summary>Las fronteras fractales</summary><p>La frontera de una cuenca es el conjunto de Julia de la función racional N(z) = z − f/f′. Una propiedad sorprendente: a partir del grado 3, cada punto de la frontera está en la frontera de todas las cuencas, no solo de dos. Por eso, por mucho que amplíes, los colores siempre se mezclan.</p></details>
+<details><summary>Ciclos atractores</summary><p>Para z³ − 2z + 2, N(0) = 1 y N(1) = 0, y la derivada de N∘N en 0 es cero: el ciclo atrae los puntos cercanos. Hay polinomios para los que regiones de área no nula no convergen a ninguna raíz. Para polinomios se puede demostrar que un conjunto finito y bien elegido de puntos de partida encuentra todas las raíces (Hubbard, Schleicher y Sutherland, 2001).</p></details>
+<details><summary>La relajación</summary><p>Con el factor a, la iteración tiene en una raíz simple la derivada N′(r) = 1 − a: para a = 1 es cero, así que la convergencia es cuadrática; para otros valores, la convergencia es lineal con razón |1 − a|, y para a ≥ 2 las raíces dejan de atraer.</p></details>
+<p>Simplificaciones: la imagen se calcula con resolución reducida y se escala; un píxel sin raíz tras N pasos se colorea de negro, aunque llegaría a una raíz más tarde; las raíces móviles son raíces simples de un polinomio de grado 4.</p>
+<p>Fuentes: A. Cayley, Amer. J. Math. 2, 97 (1879); H.-O. Peitgen y P. H. Richter, <i>The Beauty of Fractals</i> (1986); J. H. Hubbard, D. Schleicher y S. Sutherland, Invent. Math. 146, 1 (2001); S. Smale, Bull. Amer. Math. Soc. 13, 87 (1985). Aplicaciones relacionadas en esta serie: <a href="../roots/es.html" style="color:var(--sky)">raíces de ecuaciones</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: caos en una fórmula sencilla</h2>
+<p>Lectura opcional: fractales, sistemas dinámicos y cálculos que necesitan saber desde dónde empiezan.</p>
+<details><summary>De Cayley al ordenador</summary>
+<p>Cayley no pudo resolver el problema para el grado 3 con los medios del siglo XIX. Solo después de 1980, cuando los ordenadores pudieron colorear millones de puntos, se vio lo complicada que es la frontera. Las imágenes de las cuencas de Newton se convirtieron, junto al conjunto de Mandelbrot, en un símbolo de la teoría moderna de los sistemas dinámicos.</p>
+</details>
+<details><summary>Los sistemas de ecuaciones no lineales</summary>
+<p>En ingeniería, el método de Newton resuelve sistemas con millones de incógnitas: circuitos eléctricos, estructuras con comportamiento no lineal, flujos. El mismo fenómeno aparece allí: la solución encontrada depende del punto de partida. Por eso los cálculos parten de una solución conocida y cambian los parámetros despacio (el método de continuación), para que el inicio esté siempre cerca de la solución.</p>
+</details>
+<details><summary>¿Cuántos puntos de partida bastan?</summary>
+<p>En 2001, Hubbard, Schleicher y Sutherland mostraron que, para un polinomio de grado d, unos 1,1·d·(ln d)² puntos colocados en unos pocos círculos grandes encuentran con seguridad todas las raíces. El resultado convierte un método «impredecible» en un algoritmo con garantía.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: cuencas de Newton en el plano complejo",
+ "pc":["z ← el punto de partida (un píxel)","repite como mucho N veces:","  z ← z − a·f(z)/f′(z)","  si z está cerca de una raíz: colorea el píxel","color = la raíz, brillo = el número de pasos","negro: ninguna raíz en N pasos"],
+ "orb":(z,k,r)=>`Inicio: <b>${z}</b>. ${r>=0?`Llega a la raíz <b>${r+1}</b> en <b>${k}</b> pasos.`:'No llega a ninguna raíz en 60 pasos.'}`,"hint":"Elige «trayectoria» y haz clic en la figura para seguir un punto de partida.",
+ "er":"Distancia a la raíz alcanzada, en cada paso","it":"paso k","hi":"Cuántos puntos llegan a cada raíz y en cuántos pasos","pas":"pasos","frac":"fracción de la imagen",
+ "tb":["Polinomio (grado)","Raíces","Fracción de puntos sin raíz","Número medio de pasos","Ventana (centro; anchura)","Factor de relajación a"],"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const cz=(a,b)=>`${dec(a,3)} ${b<0?'−':'+'} ${dec(Math.abs(b),3)}i`;
+const unity=n=>[...Array(n)].map((_,k)=>[Math.cos(TAU*k/n),Math.sin(TAU*k/n)]);
+const PRE={z2:{r:[[1,0],[-1,0]],t:'z² − 1'},z3:{r:unity(3),t:'z³ − 1'},z4:{r:unity(4),t:'z⁴ − 1'},z5:{r:unity(5),t:'z⁵ − 1'},
+  cyc:{r:[[-1.769292354238631,0],[.8846461771193157,.5897428050222055],[.8846461771193157,-.5897428050222055]],t:'z³ − 2z + 2'},
+  free:{r:[[-.8,-.4],[.9,.3],[-.1,.85],[.3,-.8]],t:''}};
+const PAL=[[255,111,181],[95,245,240],[255,209,102],[139,227,107],[158,197,255],[255,159,90],[201,167,255]];
+const P={pre:'z3',a:1,N:40,mode:'zoom',cx:0,cy:0,w:4,orbit:null};let R=PRE.z3.r.map(r=>r.slice());
+// one Newton step for f(z) = Π (z − r_j): f/f′ = 1 / Σ 1/(z − r_j)
+function step(x,y,a){let sx=0,sy=0;for(const[rx,ry]of R){const dx=x-rx,dy=y-ry,d=dx*dx+dy*dy;if(d<1e-300)return[x,y];sx+=dx/d;sy+=-dy/d;}const d=sx*sx+sy*sy;if(d<1e-300)return[NaN,NaN];return[x-a*sx/d,y+a*sy/d];}
+function settle(x,y,N){for(let k=0;k<N;k++){for(let j=0;j<R.length;j++){const dx=x-R[j][0],dy=y-R[j][1];if(dx*dx+dy*dy<1e-8)return[j,k];}[x,y]=step(x,y,P.a);if(!isFinite(x))return[-1,N];}return[-1,N];}
+function polyText(){if(P.pre!=='free'&&!P.moved)return PRE[P.pre].t;// expand Π(z − r) into coefficients
+  let c=[[1,0]];for(const[rx,ry]of R){const n=[[0,0],...c.map(v=>v.slice())];for(let i=0;i<c.length;i++){n[i][0]-=rx*c[i][0]-ry*c[i][1];n[i][1]-=rx*c[i][1]+ry*c[i][0];}c=n;}
+  return 'z'+sup(R.length)+' …';}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null,STAT=null,low=false;
+function draw0(){const{x:cx,W,H}=CV[0],r=devicePixelRatio||1,sc=low?.35:Math.min(r,1.5),pw=Math.round(W*sc),ph=Math.round(H*sc),h=P.w*H/W;
+  const X=x=>(x-P.cx+P.w/2)/P.w*W,Y=y=>(P.cy+h/2-y)/h*H;G0={X,Y,W,H,h};
+  const off=new OffscreenCanvas(pw,ph),oc=off.getContext('2d'),img=oc.createImageData(pw,ph),d=img.data,cnt=new Float64Array(R.length+1),its=new Float64Array(P.N+1);let sum=0;
+  for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){const x=P.cx-P.w/2+P.w*(i+.5)/pw,y=P.cy+h/2-h*(j+.5)/ph,[k,n]=settle(x,y,P.N),o=4*(j*pw+i);
+    if(k<0){d[o]=18;d[o+1]=8;d[o+2]=34;cnt[R.length]++;}else{const b=Math.max(.18,1-n/(P.N*.7)),c=PAL[k%7];d[o]=c[0]*b;d[o+1]=c[1]*b;d[o+2]=c[2]*b;cnt[k]++;its[Math.min(n,P.N)]++;sum+=n;}d[o+3]=255;}
+  oc.putImageData(img,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=!low;cx.drawImage(off,0,0,W,H);
+  STAT={cnt,its,mean:sum/Math.max(1,pw*ph-cnt[R.length]),tot:pw*ph};
+  // axes, roots, orbit
+  cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.stroke();
+  R.forEach(([x,y],k)=>{cx.fillStyle=`rgb(${PAL[k%7].join(',')})`;cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(X(x),Y(y),7,0,TAU);cx.fill();cx.stroke();lab(cx,String(k+1),X(x)+10,Y(y)-8,'left','#fff','600 13px sans-serif');});
+  if(P.orbit){let[x,y]=P.orbit;cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(x),Y(y));for(let k=0;k<60;k++){[x,y]=step(x,y,P.a);if(!isFinite(x))break;cx.lineTo(X(x),Y(y));}cx.stroke();
+    let[a,b]=P.orbit;cx.fillStyle='#fff';for(let k=0;k<12;k++){cx.beginPath();cx.arc(X(a),Y(b),k?2.5:5,0,TAU);cx.fill();[a,b]=step(a,b,P.a);if(!isFinite(a))break;}}
+  lab(cx,'f(z) = '+polyText()+(P.a!==1?`   ·   a = ${dec(P.a,2)}`:''),14,22,'left','#fff',F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);if(!P.orbit){lab(cx,T.hint,W/2,H/2,'center','#dccdf7');return;}
+  let[x,y]=P.orbit;const z=[[x,y]];for(let k=0;k<60;k++){[x,y]=step(x,y,P.a);if(!isFinite(x))break;z.push([x,y]);}const[kr]=settle(...P.orbit,60);
+  const tgt=kr>=0?R[kr]:null,L=48,Rr=W-14,Tp=36,B=H-40,N=Math.min(60,z.length),Xk=k=>L+(Rr-L)*k/Math.max(10,N),Ye=e=>B-(B-Tp)*(Math.max(-16,Math.min(2,Math.log10(Math.max(e,1e-30))))+16)/18;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-16;e<=2;e+=4){cx.beginPath();cx.moveTo(L,Ye(10**e));cx.lineTo(Rr,Ye(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Ye(10**e)+4,'right');}
+  for(let k=0;k<=Math.max(10,N);k+=Math.max(10,N)>30?10:2)lab(cx,String(k),Xk(k),B+16,'center');lab(cx,T.it,Rr,B+30,'right');
+  const ref=tgt||R[0];cx.strokeStyle=tgt?`rgb(${PAL[kr%7].join(',')})`:'#fff';cx.lineWidth=2;cx.beginPath();z.slice(0,N).forEach((p,k)=>{const e=Math.hypot(p[0]-ref[0],p[1]-ref[1]);k?cx.lineTo(Xk(k),Ye(e)):cx.moveTo(Xk(k),Ye(e));});cx.stroke();
+  z.slice(0,N).forEach((p,k)=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(Xk(k),Ye(Math.hypot(p[0]-ref[0],p[1]-ref[1])),2.5,0,TAU);cx.fill();});}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);if(!STAT)return;lab(cx,T.hi,14,20,'left','#c9a7ff',F14);
+  // left: fraction of the picture for each root (and for no root)
+  const n=R.length+1,bw=(w-60)/n;for(let k=0;k<n;k++){const f=STAT.cnt[k]/STAT.tot,x=40+k*bw,hg=(hh-90)*f;cx.fillStyle=k<R.length?`rgb(${PAL[k%7].join(',')})`:'#3a2860';cx.fillRect(x+4,hh-40-hg,bw-8,hg);lab(cx,dec(100*f,1)+' %',x+bw/2,hh-46-hg,'center','#fff');lab(cx,k<R.length?String(k+1):'∅',x+bw/2,hh-22,'center');}
+  lab(cx,T.frac,w/2,hh-6,'center');
+  // right: histogram of the number of steps
+  const ox=vert?0:w,oy=vert?hh:0,mx=Math.max(1,...STAT.its),L=ox+40,Rr=ox+w-14,B=oy+hh-40,Tp=oy+40,b2=(Rr-L)/(P.N+1);
+  for(let k=0;k<=P.N;k++){const hg=(B-Tp)*STAT.its[k]/mx;cx.fillStyle=`rgba(201,167,255,${.35+.65*(1-k/P.N)})`;cx.fillRect(L+k*b2,B-hg,Math.max(1,b2-1),hg);}
+  for(let k=0;k<=P.N;k+=10)lab(cx,String(k),L+k*b2,B+16,'center');lab(cx,T.pas,Rr,B+30,'right');}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');if(P.orbit){const[k,n]=settle(...P.orbit,60);$('now').innerHTML=T.orb(cz(...P.orbit),n,k);}else $('now').innerHTML=T.hint;}
+function table(){const nr=STAT?STAT.cnt[R.length]/STAT.tot:0;const r=[[T.tb[0],`${polyText()} (${R.length})`],[T.tb[1],R.map(q=>cz(...q)).join('<br>')],[T.tb[2],dec(100*nr,2)+' %'],[T.tb[3],STAT?dec(STAT.mean,2):'—'],[T.tb[4],`${cz(P.cx,P.cy)}; ${sci(P.w)}`],[T.tb[5],dec(P.a,2)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`polynomial ${P.pre}, roots ${JSON.stringify(R.map(q=>q.map(v=>+v.toFixed(3))))}, a ${P.a}, N ${P.N}, window ${P.cx},${P.cy},${P.w}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('av').textContent=dec(P.a,2);$('Nv').textContent=P.N;}
+// ---- controls
+$('pre').onchange=()=>{P.pre=$('pre').value;R=PRE[P.pre].r.map(r=>r.slice());P.moved=false;P.cx=0;P.cy=0;P.w=4;P.orbit=null;draw();};
+$('a').oninput=()=>{P.a=+$('a').value;low=true;draw0();clearTimeout(tm);tm=setTimeout(()=>{low=false;draw();},250);};let tm=0;
+$('N').onchange=()=>{P.N=+$('N').value;draw();};$('N').oninput=()=>{$('Nv').textContent=$('N').value;};
+$('md').onchange=()=>{P.mode=$('md').value;};$('home').onclick=()=>{P.cx=0;P.cy=0;P.w=4;draw();};$('out').onclick=()=>{P.w*=2;draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;return[P.cx-P.w/2+P.w*sx/G0.W,P.cy+G0.h/2-G0.h*sy/G0.H,sx,sy];};
+ c.onpointerdown=e=>{if(!G0)return;const[x,y,sx,sy]=pos(e);
+   if(P.mode==='zoom'){P.cx=x;P.cy=y;P.w/=2;draw();return;}
+   if(P.mode==='orbit'){P.orbit=[x,y];draw();return;}
+   let b=-1,bd=16;R.forEach((q,k)=>{const d=Math.hypot(G0.X(q[0])-sx,G0.Y(q[1])-sy);if(d<bd){bd=d;b=k;}});if(b>=0){dr=b;c.setPointerCapture(e.pointerId);}};
+ c.onpointermove=e=>{if(dr<0)return;const[x,y]=pos(e);R[dr]=[x,y];P.moved=true;low=true;draw0();};
+ c.onpointerup=c.onpointercancel=()=>{if(dr>=0){dr=-1;low=false;draw();}};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get R(){return R;},set R(v){R=v;},settle,step,draw,get STAT(){return STAT;}};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

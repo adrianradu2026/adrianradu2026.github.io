@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton basins in the complex plane</title>
+<meta name="description" content="Interactive app: Newton’s method for polynomials in the complex plane. Every starting point coloured by the root it reaches: fractal boundaries, attracting cycles, step relaxation, trajectories and roots that can be dragged with the mouse.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/newton-basins/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/newton-basins/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/newton-basins/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/newton-basins/">
+<link rel="canonical" href="https://adrianradu.com/numerical/newton-basins/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Newton basins in the complex plane">
+<meta property="og:description" content="Interactive app: Newton’s method for polynomials in the complex plane. Every starting point coloured by the root it reaches: fractal boundaries, attracting cycles, step relaxation, trajectories and roots that can be dragged with the mouse.">
+<meta property="og:url" content="https://adrianradu.com/numerical/newton-basins/">
+<meta property="og:image" content="https://adrianradu.com/numerical/newton-basins/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:4/3}@media(max-width:600px){#f0{aspect-ratio:1/1}}</style></head><body>
+<header><nav class="nv"><span><a href="../../index.html">← Home</a> · <a href="../index.html">← Numerical methods</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Newton basins in the complex plane</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Terms of Use</button></div>
+<div id="termsText" hidden>
+<p>All visitors may use the apps on this site online, free of charge, exclusively for teaching and learning. You may share direct links to the apps with students, colleagues and other learners.</p>
+<p>Copying any app, including the source code in its HTML file, or republishing it on another website requires the express prior permission of Adrian Radu. Any authorized copy or republication must clearly credit <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+</div>
+<p>Newton’s method also works with complex numbers. If each point of the plane is coloured by the <span class="hl hw">root</span> it reaches, regions called basins of attraction appear. For z² − 1, their boundary is a straight line. From degree 3 on, the boundaries become <span class="hl hc">fractals</span>: however much you zoom in, the colours mix again. And sometimes whole regions <span class="hl hb">reach no root at all</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Newton basins — figure 1 of 3: the complex plane coloured by the root reached by Newton’s method from each point, with brightness by the number of steps, the roots and the chosen trajectory"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Newton basins — figure 2 of 3: the distance to the root at each step, for the chosen trajectory"></canvas></div>
+<div class="pc"><h3>The algorithm for each pixel</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Newton basins — figure 3 of 3: the fraction of the picture that reaches each root and the histogram of the number of steps"></canvas></div>
+<div class="ops" id="ops" hidden><p>Each scenario starts from the initial settings: reload the page or return the controls to their values at loading. What a click on the top figure does is chosen in the list “Click on the figure”: zoom in 2 times around the point, show the trajectory started from the point, or move the roots with the mouse.</p>
+<h3>Scenario 1. Cayley’s problem</h3><ol><li>Choose z² − 1.</li><li>Return to z³ − 1 and zoom in several times on the boundary between two colours.</li></ol>
+<p><b>What you see:</b> for z² − 1, the plane splits exactly into two halves, 50 % and 50 %, separated by the imaginary axis: each point reaches the nearest root. Arthur Cayley proved this in 1879 and wrote that for degree 3 the problem seemed to present considerable difficulty. For z³ − 1, between any two basins the third one also appears: at each zoom, the boundary looks just as complicated. It is a fractal, studied only after 1980, with the help of computers.</p>
+<h3>Scenario 2. A trajectory</h3><ol><li>For z³ − 1, choose “trajectory” and click inside a basin, then near a boundary.</li></ol>
+<p><b>What you see:</b> starting inside a basin, the point reaches the root in a few steps; the bottom-left plot shows first a slow decrease, then a sudden drop: quadratic convergence. Starting near a boundary, the first steps jump far away, sometimes across the axes, and the number of steps grows a lot. The brightness in the figure shows exactly this number: the dark zones near the boundaries are those with many steps.</p>
+<h3>Scenario 3. Regions without a root</h3><ol><li>Choose z³ − 2z + 2. Choose “trajectory” and click very close to 0.</li></ol>
+<p><b>What you see:</b> black spots appear, about 1 % of the picture, around 0 and around 1. From 0, Newton gives 1, and from 1 it gives 0 again: a cycle of period 2 that attracts the nearby points. These points never reach any root. The example shows that Newton can fail not only at isolated points, but on whole regions.</p>
+<h3>Scenario 4. The relaxed step</h3><ol><li>Return to z³ − 1 and move the factor a from 1 to 0.5, then to 1.5 and to 1.8.</li></ol>
+<p><b>What you see:</b> with a ≠ 1, convergence is no longer quadratic but linear: the mean number of steps grows from 6 to about 15. For a = 0.5 the boundaries become smoother, and the basins “tamer”. For a = 1.8, the steps are too long, and 38 % of the picture no longer reaches any root within 40 steps. The reduced (damped) step is used in practice to make Newton safer far from the root.</p>
+<h3>Scenario 5. Your own roots</h3><ol><li>Choose “4 movable roots” and “move the roots”, then drag the roots with the mouse. Bring two roots close to each other.</li></ol>
+<p><b>What you see:</b> the basins deform continuously with the roots, but the boundaries remain fractal. When two roots come close, their basins mix strongly, and the number of steps grows: near a double root, Newton converges only linearly. The histogram at the bottom right shifts towards more steps.</p>
+
+</div>
+</div>
+<aside>
+<h2>The polynomial</h2>
+<div><label for="pre">f(z)</label><select id="pre"><option value="z2">z² − 1</option><option value="z3" selected>z³ − 1</option><option value="z4">z⁴ − 1</option><option value="z5">z⁵ − 1</option><option value="cyc">z³ − 2z + 2</option><option value="free">4 movable roots</option></select></div>
+<div><label for="a">Relaxation factor a: <b id="av"></b></label><input id="a" type="range" min="0.3" max="1.9" step="0.01" value="1"></div>
+<div><label for="N">Maximum steps N: <b id="Nv"></b></label><input id="N" type="range" min="10" max="120" step="5" value="40"></div>
+<h2>The picture</h2>
+<div><label for="md">Click on the figure</label><select id="md"><option value="zoom" selected>zoom in</option><option value="orbit">trajectory</option><option value="move">move the roots</option></select></div>
+<div class="row"><button id="out">Zoom out</button><button id="home">Initial view</button></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Send feedback</a> (radu.adrian@upb.ro): the message includes the current settings.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notes</h2>
+<details><summary>Newton in the complex plane</summary><p>For a polynomial f, the iteration zₖ₊₁ = zₖ − a·f(zₖ)/f′(zₖ) applies directly to complex numbers. If f(z) = Π(z − rⱼ), then f′/f = Σ 1/(z − rⱼ), the formula used here for each pixel. A pixel is coloured by the root it approaches within 10⁻⁴, and its brightness decreases with the number of steps.</p></details>
+<details><summary>Fractal boundaries</summary><p>The boundary of a basin is the Julia set of the rational function N(z) = z − f/f′. A surprising property: for degree 3 and higher, every point of the boundary lies on the boundary of all the basins, not just two. That is why, however much you zoom in, the colours always mix.</p></details>
+<details><summary>Attracting cycles</summary><p>For z³ − 2z + 2, N(0) = 1 and N(1) = 0, and the derivative of N∘N at 0 is zero: the cycle attracts the nearby points. There are polynomials for which regions of nonzero area converge to no root. For polynomials, it can be proved that a finite, well-chosen set of starting points finds all the roots (Hubbard, Schleicher and Sutherland, 2001).</p></details>
+<details><summary>Relaxation</summary><p>With the factor a, the iteration has the derivative N′(r) = 1 − a at a simple root: for a = 1 it is zero, so convergence is quadratic; for other values, convergence is linear with ratio |1 − a|, and for a ≥ 2 the roots stop attracting.</p></details>
+<p>Simplifications: the picture is computed at reduced resolution and scaled; a pixel without a root after N steps is coloured black, even if it would reach a root later; the moved roots are simple roots of a degree-4 polynomial.</p>
+<p>Sources: A. Cayley, Amer. J. Math. 2, 97 (1879); H.-O. Peitgen and P. H. Richter, <i>The Beauty of Fractals</i> (1986); J. H. Hubbard, D. Schleicher and S. Sutherland, Invent. Math. 146, 1 (2001); S. Smale, Bull. Amer. Math. Soc. 13, 87 (1985). Related apps in this series: <a href="../roots/" style="color:var(--sky)">roots of equations</a>.</p>
+<section class="extra">
+<h2>Beyond the simulator: chaos in a simple formula</h2>
+<p>Optional reading: fractals, dynamical systems and calculations that need to know where they start.</p>
+<details><summary>From Cayley to the computer</summary>
+<p>Cayley could not solve the problem for degree 3 with the means of the 19th century. Only after 1980, when computers could colour millions of points, did people see how complicated the boundary is. Pictures of Newton basins became, together with the Mandelbrot set, a symbol of the modern theory of dynamical systems.</p>
+</details>
+<details><summary>Systems of nonlinear equations</summary>
+<p>In engineering, Newton’s method solves systems with millions of unknowns: electrical circuits, structures with nonlinear behaviour, flows. The same phenomenon appears there: the solution found depends on the starting point. That is why calculations start from a known solution and change the parameters slowly (the continuation method), so that the start is always close to the solution.</p>
+</details>
+<details><summary>How many starting points are enough?</summary>
+<p>In 2001, Hubbard, Schleicher and Sutherland showed that, for a polynomial of degree d, about 1.1·d·(ln d)² points placed on a few large circles are sure to find all the roots. The result turns an “unpredictable” method into an algorithm with a guarantee.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com":"Comments","subj":"Feedback: Newton basins in the complex plane",
+ "pc":["z ← the starting point (one pixel)","repeat at most N times:","  z ← z − a·f(z)/f′(z)","  if z is close to a root: colour the pixel","colour = the root, brightness = the number of steps","black: no root within N steps"],
+ "orb":(z,k,r)=>`Start: <b>${z}</b>. ${r>=0?`It reaches root <b>${r+1}</b> in <b>${k}</b> steps.`:'It reaches no root within 60 steps.'}`,"hint":"Choose “trajectory” and click on the figure to follow a starting point.",
+ "er":"Distance to the root reached, at each step","it":"step k","hi":"How many points reach each root and in how many steps","pas":"steps","frac":"fraction of the picture",
+ "tb":["Polynomial (degree)","Roots","Fraction of points without a root","Mean number of steps","Window (centre; width)","Relaxation factor a"],"of":"of"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const cz=(a,b)=>`${dec(a,3)} ${b<0?'−':'+'} ${dec(Math.abs(b),3)}i`;
+const unity=n=>[...Array(n)].map((_,k)=>[Math.cos(TAU*k/n),Math.sin(TAU*k/n)]);
+const PRE={z2:{r:[[1,0],[-1,0]],t:'z² − 1'},z3:{r:unity(3),t:'z³ − 1'},z4:{r:unity(4),t:'z⁴ − 1'},z5:{r:unity(5),t:'z⁵ − 1'},
+  cyc:{r:[[-1.769292354238631,0],[.8846461771193157,.5897428050222055],[.8846461771193157,-.5897428050222055]],t:'z³ − 2z + 2'},
+  free:{r:[[-.8,-.4],[.9,.3],[-.1,.85],[.3,-.8]],t:''}};
+const PAL=[[255,111,181],[95,245,240],[255,209,102],[139,227,107],[158,197,255],[255,159,90],[201,167,255]];
+const P={pre:'z3',a:1,N:40,mode:'zoom',cx:0,cy:0,w:4,orbit:null};let R=PRE.z3.r.map(r=>r.slice());
+// one Newton step for f(z) = Π (z − r_j): f/f′ = 1 / Σ 1/(z − r_j)
+function step(x,y,a){let sx=0,sy=0;for(const[rx,ry]of R){const dx=x-rx,dy=y-ry,d=dx*dx+dy*dy;if(d<1e-300)return[x,y];sx+=dx/d;sy+=-dy/d;}const d=sx*sx+sy*sy;if(d<1e-300)return[NaN,NaN];return[x-a*sx/d,y+a*sy/d];}
+function settle(x,y,N){for(let k=0;k<N;k++){for(let j=0;j<R.length;j++){const dx=x-R[j][0],dy=y-R[j][1];if(dx*dx+dy*dy<1e-8)return[j,k];}[x,y]=step(x,y,P.a);if(!isFinite(x))return[-1,N];}return[-1,N];}
+function polyText(){if(P.pre!=='free'&&!P.moved)return PRE[P.pre].t;// expand Π(z − r) into coefficients
+  let c=[[1,0]];for(const[rx,ry]of R){const n=[[0,0],...c.map(v=>v.slice())];for(let i=0;i<c.length;i++){n[i][0]-=rx*c[i][0]-ry*c[i][1];n[i][1]-=rx*c[i][1]+ry*c[i][0];}c=n;}
+  return 'z'+sup(R.length)+' …';}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+let G0=null,STAT=null,low=false;
+function draw0(){const{x:cx,W,H}=CV[0],r=devicePixelRatio||1,sc=low?.35:Math.min(r,1.5),pw=Math.round(W*sc),ph=Math.round(H*sc),h=P.w*H/W;
+  const X=x=>(x-P.cx+P.w/2)/P.w*W,Y=y=>(P.cy+h/2-y)/h*H;G0={X,Y,W,H,h};
+  const off=new OffscreenCanvas(pw,ph),oc=off.getContext('2d'),img=oc.createImageData(pw,ph),d=img.data,cnt=new Float64Array(R.length+1),its=new Float64Array(P.N+1);let sum=0;
+  for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){const x=P.cx-P.w/2+P.w*(i+.5)/pw,y=P.cy+h/2-h*(j+.5)/ph,[k,n]=settle(x,y,P.N),o=4*(j*pw+i);
+    if(k<0){d[o]=18;d[o+1]=8;d[o+2]=34;cnt[R.length]++;}else{const b=Math.max(.18,1-n/(P.N*.7)),c=PAL[k%7];d[o]=c[0]*b;d[o+1]=c[1]*b;d[o+2]=c[2]*b;cnt[k]++;its[Math.min(n,P.N)]++;sum+=n;}d[o+3]=255;}
+  oc.putImageData(img,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=!low;cx.drawImage(off,0,0,W,H);
+  STAT={cnt,its,mean:sum/Math.max(1,pw*ph-cnt[R.length]),tot:pw*ph};
+  // axes, roots, orbit
+  cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.stroke();
+  R.forEach(([x,y],k)=>{cx.fillStyle=`rgb(${PAL[k%7].join(',')})`;cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(X(x),Y(y),7,0,TAU);cx.fill();cx.stroke();lab(cx,String(k+1),X(x)+10,Y(y)-8,'left','#fff','600 13px sans-serif');});
+  if(P.orbit){let[x,y]=P.orbit;cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(x),Y(y));for(let k=0;k<60;k++){[x,y]=step(x,y,P.a);if(!isFinite(x))break;cx.lineTo(X(x),Y(y));}cx.stroke();
+    let[a,b]=P.orbit;cx.fillStyle='#fff';for(let k=0;k<12;k++){cx.beginPath();cx.arc(X(a),Y(b),k?2.5:5,0,TAU);cx.fill();[a,b]=step(a,b,P.a);if(!isFinite(a))break;}}
+  lab(cx,'f(z) = '+polyText()+(P.a!==1?`   ·   a = ${dec(P.a,2)}`:''),14,22,'left','#fff',F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);if(!P.orbit){lab(cx,T.hint,W/2,H/2,'center','#dccdf7');return;}
+  let[x,y]=P.orbit;const z=[[x,y]];for(let k=0;k<60;k++){[x,y]=step(x,y,P.a);if(!isFinite(x))break;z.push([x,y]);}const[kr]=settle(...P.orbit,60);
+  const tgt=kr>=0?R[kr]:null,L=48,Rr=W-14,Tp=36,B=H-40,N=Math.min(60,z.length),Xk=k=>L+(Rr-L)*k/Math.max(10,N),Ye=e=>B-(B-Tp)*(Math.max(-16,Math.min(2,Math.log10(Math.max(e,1e-30))))+16)/18;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-16;e<=2;e+=4){cx.beginPath();cx.moveTo(L,Ye(10**e));cx.lineTo(Rr,Ye(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Ye(10**e)+4,'right');}
+  for(let k=0;k<=Math.max(10,N);k+=Math.max(10,N)>30?10:2)lab(cx,String(k),Xk(k),B+16,'center');lab(cx,T.it,Rr,B+30,'right');
+  const ref=tgt||R[0];cx.strokeStyle=tgt?`rgb(${PAL[kr%7].join(',')})`:'#fff';cx.lineWidth=2;cx.beginPath();z.slice(0,N).forEach((p,k)=>{const e=Math.hypot(p[0]-ref[0],p[1]-ref[1]);k?cx.lineTo(Xk(k),Ye(e)):cx.moveTo(Xk(k),Ye(e));});cx.stroke();
+  z.slice(0,N).forEach((p,k)=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(Xk(k),Ye(Math.hypot(p[0]-ref[0],p[1]-ref[1])),2.5,0,TAU);cx.fill();});}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);if(!STAT)return;lab(cx,T.hi,14,20,'left','#c9a7ff',F14);
+  // left: fraction of the picture for each root (and for no root)
+  const n=R.length+1,bw=(w-60)/n;for(let k=0;k<n;k++){const f=STAT.cnt[k]/STAT.tot,x=40+k*bw,hg=(hh-90)*f;cx.fillStyle=k<R.length?`rgb(${PAL[k%7].join(',')})`:'#3a2860';cx.fillRect(x+4,hh-40-hg,bw-8,hg);lab(cx,dec(100*f,1)+' %',x+bw/2,hh-46-hg,'center','#fff');lab(cx,k<R.length?String(k+1):'∅',x+bw/2,hh-22,'center');}
+  lab(cx,T.frac,w/2,hh-6,'center');
+  // right: histogram of the number of steps
+  const ox=vert?0:w,oy=vert?hh:0,mx=Math.max(1,...STAT.its),L=ox+40,Rr=ox+w-14,B=oy+hh-40,Tp=oy+40,b2=(Rr-L)/(P.N+1);
+  for(let k=0;k<=P.N;k++){const hg=(B-Tp)*STAT.its[k]/mx;cx.fillStyle=`rgba(201,167,255,${.35+.65*(1-k/P.N)})`;cx.fillRect(L+k*b2,B-hg,Math.max(1,b2-1),hg);}
+  for(let k=0;k<=P.N;k+=10)lab(cx,String(k),L+k*b2,B+16,'center');lab(cx,T.pas,Rr,B+30,'right');}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');if(P.orbit){const[k,n]=settle(...P.orbit,60);$('now').innerHTML=T.orb(cz(...P.orbit),n,k);}else $('now').innerHTML=T.hint;}
+function table(){const nr=STAT?STAT.cnt[R.length]/STAT.tot:0;const r=[[T.tb[0],`${polyText()} (${R.length})`],[T.tb[1],R.map(q=>cz(...q)).join('<br>')],[T.tb[2],dec(100*nr,2)+' %'],[T.tb[3],STAT?dec(STAT.mean,2):'—'],[T.tb[4],`${cz(P.cx,P.cy)}; ${sci(P.w)}`],[T.tb[5],dec(P.a,2)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`polynomial ${P.pre}, roots ${JSON.stringify(R.map(q=>q.map(v=>+v.toFixed(3))))}, a ${P.a}, N ${P.N}, window ${P.cx},${P.cy},${P.w}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('av').textContent=dec(P.a,2);$('Nv').textContent=P.N;}
+// ---- controls
+$('pre').onchange=()=>{P.pre=$('pre').value;R=PRE[P.pre].r.map(r=>r.slice());P.moved=false;P.cx=0;P.cy=0;P.w=4;P.orbit=null;draw();};
+$('a').oninput=()=>{P.a=+$('a').value;low=true;draw0();clearTimeout(tm);tm=setTimeout(()=>{low=false;draw();},250);};let tm=0;
+$('N').onchange=()=>{P.N=+$('N').value;draw();};$('N').oninput=()=>{$('Nv').textContent=$('N').value;};
+$('md').onchange=()=>{P.mode=$('md').value;};$('home').onclick=()=>{P.cx=0;P.cy=0;P.w=4;draw();};$('out').onclick=()=>{P.w*=2;draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;return[P.cx-P.w/2+P.w*sx/G0.W,P.cy+G0.h/2-G0.h*sy/G0.H,sx,sy];};
+ c.onpointerdown=e=>{if(!G0)return;const[x,y,sx,sy]=pos(e);
+   if(P.mode==='zoom'){P.cx=x;P.cy=y;P.w/=2;draw();return;}
+   if(P.mode==='orbit'){P.orbit=[x,y];draw();return;}
+   let b=-1,bd=16;R.forEach((q,k)=>{const d=Math.hypot(G0.X(q[0])-sx,G0.Y(q[1])-sy);if(d<bd){bd=d;b=k;}});if(b>=0){dr=b;c.setPointerCapture(e.pointerId);}};
+ c.onpointermove=e=>{if(dr<0)return;const[x,y]=pos(e);R[dr]=[x,y];P.moved=true;low=true;draw0();};
+ c.onpointerup=c.onpointercancel=()=>{if(dr>=0){dr=-1;low=false;draw();}};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,get R(){return R;},set R(v){R=v;},settle,step,draw,get STAT(){return STAT;}};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

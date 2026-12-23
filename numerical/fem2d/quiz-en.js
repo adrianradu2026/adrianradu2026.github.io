@@ -1,0 +1,14 @@
+// Quiz questions for the 2D shape functions and assembly app (English).
+const QUIZ=[
+ {make(){const a=qr(2,9),b=qr(2,9);return{q:`Calculate the area of a triangle with vertices (0, 0), (${a}, 0) and (0, ${b}).`,a:a*b/2,u:"",tol:0.001,e:`A = ${a}·${b}/2 = ${qf(a*b/2)}.`};}},
+ {make(){const d=qr(20,80,5),th=d*Math.PI/180;return{q:`Calculate: in a triangle, the angle opposite an edge is ${d}°. What is this triangle’s contribution to the off-diagonal entry of the Laplace matrix for that edge (−½·cot θ)?`,a:-0.5/Math.tan(th),u:"",tol:0.01,
+  e:`−½·cot ${d}° ≈ ${qf(-0.5/Math.tan(th))}. For angles below 90° the contribution is negative, for obtuse angles positive.`};}},
+ {make(){const N=qr(4,40);return{q:`Calculate: a square mesh with ${N} elements per side, each square split into 2 triangles. How many unknowns (interior nodes) does the problem with u = 0 on the boundary have?`,a:(N-1)**2,u:"",tol:0.001,e:`The interior nodes form an (N − 1)×(N − 1) grid = ${(N-1)**2}.`};}},
+ {make(){const N=qr(4,40);return{q:`Calculate the number of triangles of the same square mesh, with ${N} elements per side.`,a:2*N*N,u:"",tol:0.001,e:`N² squares, 2 triangles each: 2·${N}² = ${2*N*N}.`};}},
+ {q:"Calculate the diagonal entry of the matrix for an interior node of a regular mesh with all diagonals the same.",a:4,u:"",tol:0.001,e:"The 6 triangles around the node give 4 together, as in the 5-point finite difference scheme."},
+ {q:"What shape does the linear shape function of a node have in a triangle mesh?",o:["a pyramid with its apex at the node, flat on each triangle","a Gaussian centred on the node","a plane over the whole domain"],a:0,e:"It is 1 at the node, 0 at the other nodes and linear on each triangle around the node."},
+ {q:"What is the sum of the entries of a row of the stiffness matrix, before the boundary conditions are imposed?",o:["0","1","the number of neighbours of the node"],a:0,e:"A constant function, the sum of all shape functions, has zero gradient, so K times the vector of ones gives 0."},
+ {q:"When does a positive off-diagonal entry appear in the Laplace matrix?",o:["when the sum of the angles opposite the edge exceeds 180°","when the triangles are equilateral","when the mesh has too many nodes"],a:0,e:"The entry is −½(cot α + cot β), positive exactly when α + β > 180°: the mesh is no longer Delaunay."},
+ {q:"By what factor does the L² error drop when the mesh size h is halved, for linear elements and a smooth solution?",o:["about 4","about 2","about 8"],a:0,e:"The L² error is proportional to h², and the energy error to h."},
+ {q:"What does the local matrix of the Laplace equation for a linear triangle in 2D depend on?",o:["only on the angles of the triangle","only on its area","on its position in the domain"],a:0,e:"The off-diagonal entries are −½·cot θ; the size of the triangle cancels out."},
+];

@@ -1,0 +1,14 @@
+// Întrebările quizului pentru aplicația despre ecuația Poisson în 2D (română).
+const QUIZ=[
+ {make(){const r0=qr(1,4),R=qr(6,15),r=qr(r0+1,R-1);const u=Math.log(R/r)/Math.log(R/r0);return{q:`Calculează: într-un cablu coaxial, conductorul interior (raza ${r0} mm) are potențialul 1 V, iar cel exterior (raza ${R} mm) 0 V. Cât este potențialul la raza ${r} mm?`,a:u,u:"V",tol:0.01,
+  e:`u = ln(R/r)/ln(R/r₀) = ln(${R}/${r})/ln(${R}/${r0}) ≈ ${qf(u)} V.`};}},
+ {make(){const r0=qr(1,4),R=qr(6,15),V=qr(1,20)*10,r=qr(r0,R);const E=V/(r*1e-3*Math.log(R/r0));return{q:`Calculează intensitatea câmpului electric în același tip de cablu, cu r₀ = ${r0} mm, R = ${R} mm și tensiunea ${V} V, la raza r = ${r} mm.`,a:E,u:"V/m",tol:0.01,
+  e:`E = V/(r·ln(R/r₀)) = ${V}/(${qf(r*1e-3)} m · ln(${R}/${r0})) ≈ ${qf(E)} V/m.`};}},
+ {make(){const N=qr(200,800,50),k=qr(2,4);return{q:`Calculează: o rețea 2D are ${N} de noduri. Câte noduri are, aproximativ, după ${k} rafinări uniforme, dacă fiecare rafinare înmulțește numărul de noduri cu 4?`,a:N*4**k,u:"",tol:0.01,e:`${N}·4^${k} = ${N*4**k}.`};}},
+ {make(){const a=qr(2,9);return{q:`Calculează: estimatorul de eroare scade ca N^(−1/2), unde N este numărul de noduri. De câte ori trebuie mărit N pentru ca estimatorul să scadă de ${a} ori?`,a:a*a,u:"",tol:0.01,e:`N^(−1/2) scade de ${a} ori când N crește de ${a}² = ${a*a} ori.`};}},
+ {q:"Ce măsoară estimatorul de eroare folosit în aplicație?",o:["salturile derivatei normale a soluției aproximative între triunghiuri, plus restul ecuației în fiecare triunghi","diferența față de soluția exactă","numărul de noduri din fiecare triunghi"],a:0,e:"Este un estimator a posteriori: folosește numai soluția calculată, nu pe cea exactă."},
+ {q:"Unde se adună nodurile la rafinarea adaptivă a condensatorului?",o:["la capetele și colțurile plăcilor, unde câmpul este cel mai intens","în centrul dintre plăci","uniform, în tot domeniul"],a:0,e:"Acolo soluția se schimbă cel mai repede, iar salturile gradientului sunt cele mai mari."},
+ {q:"Ce spune criteriul de marcare al lui Dörfler, folosit aici?",o:["se marchează cele mai mari η_T până când conțin o fracțiune fixă din η² total","se marchează toate triunghiurile","se marchează triunghiurile cu aria cea mai mare"],a:0,e:"Aici fracțiunea este 1/2: puține triunghiuri dacă eroarea este concentrată, multe dacă este răspândită."},
+ {q:"De ce rafinarea adaptivă câștigă puțin pentru forma de L cu sursă uniformă?",o:["pentru că eroarea este răspândită în tot domeniul, nu doar în colț","pentru că forma de L nu are colțuri","pentru că sursa este zero"],a:0,e:"Câștigul este mare când eroarea este concentrată, de exemplu lângă o sarcină sau la marginile unor electrozi."},
+ {q:"Ce ecuație rezolvă aplicația?",o:["−Δu = f, cu u fixat pe margini","ecuația undelor","ecuația Schrödinger dependentă de timp"],a:0,e:"Este ecuația Poisson; fără sarcini, ecuația Laplace."},
+];

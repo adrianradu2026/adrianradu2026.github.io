@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rețele de triunghiuri: triangularea Delaunay</title>
+<meta name="description" content="Aplicație interactivă: cum se construiește o rețea de triunghiuri pentru elementul finit 2D. Triangularea Delaunay pas cu pas (Bowyer–Watson), cercul circumscris gol, calitatea triunghiurilor, netezirea, rafinarea, diagrama Voronoi și numerotarea nodurilor pentru o matrice cu bandă îngustă.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/mesh2d/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/mesh2d/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/mesh2d/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/mesh2d/">
+<link rel="canonical" href="https://adrianradu.com/numerical/mesh2d/ro.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rețele de triunghiuri: triangularea Delaunay">
+<meta property="og:description" content="Aplicație interactivă: cum se construiește o rețea de triunghiuri pentru elementul finit 2D. Triangularea Delaunay pas cu pas (Bowyer–Watson), cercul circumscris gol, calitatea triunghiurilor, netezirea, rafinarea, diagrama Voronoi și numerotarea nodurilor pentru o matrice cu bandă îngustă.">
+<meta property="og:url" content="https://adrianradu.com/numerical/mesh2d/ro.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/mesh2d/og-ro.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:4/3}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+</head><body>
+<header><nav class="nv"><span><a href="../../ro.html">← Acasă</a> · <a href="../ro.html">← Metode numerice</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Rețele de triunghiuri: triangularea Delaunay</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiții de utilizare</button></div>
+<div id="termsText" hidden>
+<p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
+<p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+</div>
+<p>Înainte de orice calcul cu element finit în două dimensiuni, domeniul trebuie împărțit în <span class="hl hw">triunghiuri</span>. Din aceleași noduri se pot face multe rețele; cea <span class="hl hc">Delaunay</span> are o proprietate simplă: cercul circumscris fiecărui triunghi nu conține alt nod. Aici pui nodurile cu mouse-ul, urmărești construcția pas cu pas și vezi de ce contează <span class="hl hb">forma triunghiurilor</span> și ordinea în care sunt numerotate nodurile.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Rețele de triunghiuri — figura 1 din 3: domeniul cu nodurile și triunghiurile, colorate după calitate sau după arie; în timpul construcției pas cu pas, cavitatea și cercurile circumscrise care conțin noul punct"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Rețele de triunghiuri — figura 2 din 3: elementele nenule ale matricei elementului finit pentru numerotarea aleasă a nodurilor, cu banda marcată"></canvas></div>
+<div class="pc"><h3>Algoritmul Bowyer–Watson</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Rețele de triunghiuri — figura 3 din 3: histograma unghiului minim al triunghiurilor și histograma tuturor unghiurilor, cu unghiurile obtuze marcate"></canvas></div>
+<div class="ops" id="ops" hidden><p>Fiecare scenariu pornește de la setările inițiale: reîncarcă pagina sau readu comenzile la valorile de la încărcare. Acțiunea mouse-ului (sau a degetului) pe figura de sus se alege din lista „Click pe figură”: adaugă un nod, mută un nod, șterge un nod sau inspectează un triunghi. Nodurile de pe margine (albe) nu se pot muta sau șterge.</p>
+<h3>Scenariul 1. Construcția pas cu pas</h3><ol><li>Pătrat, rețea regulată, pasul h = 0,25: rezultă 23 de noduri, 16 pe margine și 7 în interior.</li><li>Apasă <b>Pas</b> de mai multe ori și urmărește figura, pseudocodul și textul de sub el. Apoi apasă <b>Construiește pas cu pas</b>.</li></ol>
+<p><b>Ce observi:</b> totul începe într-un triunghi mare ajutător, desenat punctat. Fiecare punct nou are o cavitate: triunghiurile al căror cerc circumscris îl conține (cercurile roșii). Cavitatea este ștearsă și umplută cu un „evantai” de triunghiuri noi în jurul punctului. Oricât de mare ar fi cavitatea, numărul total de triunghiuri crește de fiecare dată cu exact 2: cavitatea cu m triunghiuri are m + 2 laturi, deci apar m + 2 triunghiuri noi. După 23 de puncte sunt 2·23 + 1 = 47 de triunghiuri; ștergerea celor legate de vârfurile ajutătoare lasă 28.</p>
+<h3>Scenariul 2. Cercul gol</h3><ol><li>Setările inițiale. Alege „inspectează un triunghi” la „Click pe figură” și apasă pe câteva triunghiuri.</li><li>Alege „mută un nod” și trage un nod interior spre cercul circumscris al unui triunghi vecin.</li></ol>
+<p><b>Ce observi:</b> cercul circumscris al oricărui triunghi nu conține alt nod: aceasta este proprietatea care definește rețeaua Delaunay. Când nodul tras intră în cercul unui vecin, latura dintre cele două triunghiuri „basculează” și leagă celelalte două vârfuri ale patrulaterului. Dintre toate împărțirile posibile ale acelorași noduri în triunghiuri, rețeaua Delaunay are cel mai mare unghi minim.</p>
+<h3>Scenariul 3. Noduri regulate și noduri aleatoare</h3><ol><li>Setările inițiale (pătrat, h = 0,12, rețea regulată). Citește tabelul și histogramele.</li><li>Alege „aleatoare” la „Nodurile interioare”.</li></ol>
+<p><b>Ce observi:</b> pe rețeaua regulată, calitatea medie este 0,946, unghiul minim 28,1°, iar histograma unghiurilor are un vârf la 60°. Cu noduri aleatoare, chiar dacă rețeaua este tot Delaunay, calitatea medie scade la 0,671, unghiul minim la 1,2°, iar unghiul maxim urcă la 155,6°: 32 de triunghiuri au q &lt; 0,5. Delaunay alege cea mai bună triangulare pentru nodurile date, dar nu poate repara noduri prost așezate.</p>
+<h3>Scenariul 4. Netezirea</h3><ol><li>Noduri aleatoare, ca în scenariul 3. Apasă <b>Netezește</b> și urmărește animația.</li><li>Apasă încă o dată.</li></ol>
+<p><b>Ce observi:</b> fiecare nod interior se mută în media pozițiilor vecinilor săi, de 8 ori la rând, iar rețeaua este refăcută. Unghiul minim urcă de la 1,2° la 16,2°, calitatea medie de la 0,671 la 0,899, iar triunghiurile cu q &lt; 0,5 scad de la 32 la 2. Nodurile și triunghiurile rămân aceleași ca număr: 93 de noduri, 156 de triunghiuri. A doua apăsare aproape nu mai schimbă nimic (16,5°): netezirea repară mult la început, apoi se oprește.</p>
+<h3>Scenariul 5. Rafinarea triunghiurilor proaste</h3><ol><li>Disc, fără noduri interioare: rămân doar cele 24 de noduri de pe cerc.</li><li>Apasă <b>Rafinează triunghiurile proaste</b>. Apoi încearcă același buton pe pătratul cu noduri aleatoare.</li></ol>
+<p><b>Ce observi:</b> fără noduri interioare, discul este împărțit într-un evantai de 22 de triunghiuri subțiri, cu unghiul minim de 7,5°, unghiul maxim de 165° și calitatea medie 0,212. Rafinarea adaugă noduri în centrele cercurilor circumscrise ale celor mai proaste triunghiuri, până când toate unghiurile depășesc 25°: cu doar 11 noduri noi, unghiul minim devine 27,4°, iar cel maxim 97,2°. Pe pătratul cu noduri aleatoare, rafinarea crește numărul de noduri de la 93 la 298 și adună multe noduri mici în jurul perechilor de puncte foarte apropiate: o latură foarte scurtă cere triunghiuri mici în jurul ei.</p>
+<h3>Scenariul 6. Împărțirea în patru</h3><ol><li>Setările inițiale. Apasă <b>Împarte fiecare triunghi în 4</b>.</li><li>Repetă pe disc.</li></ol>
+<p><b>Ce observi:</b> mijloacele laturilor devin noduri noi, iar fiecare triunghi se împarte în 4 triunghiuri asemenea cu el. Pe pătrat, numărul de noduri crește de la 75 la 269, triunghiurile de la 120 la 480, iar unghiul minim rămâne exact 28,1°: forma nu se schimbă, doar mărimea. Pe disc, mijloacele laturilor de pe margine sunt împinse pe cerc, iar unghiurile se modifică puțin. Așa se face un studiu de convergență: rețea după rețea, cu h înjumătățit.</p>
+<h3>Scenariul 7. Numerotarea nodurilor</h3><ol><li>Noduri aleatoare pe pătrat. Schimbă „Numerotarea nodurilor” între cele trei variante și privește matricea.</li><li>Apasă <b>Rafinează</b> și compară din nou.</li></ol>
+<p><b>Ce observi:</b> matricea are un element nenul pentru fiecare latură a rețelei, în rândul și coloana celor două noduri. Rețeaua și matricea sunt aceleași, doar ordinea nodurilor diferă. În ordinea creării, lățimea de bandă este 86; de la stânga la dreapta, 29; cu Cuthill–McKee inversă, 18. După rafinare, cu 298 de noduri: 269 în ordinea creării și 46 cu Cuthill–McKee. Un algoritm de rezolvare care lucrează în interiorul benzii face de câteva ori mai puține operații.</p>
+<h3>Scenariul 8. Formula lui Euler și găurile</h3><ol><li>Setările inițiale: citește rândul „Euler”.</li><li>Alege inelul, apoi placa cu gaură. Adaugă și șterge câteva noduri cu mouse-ul.</li></ol>
+<p><b>Ce observi:</b> pentru pătrat, V − L + T = 75 − 194 + 120 = 1, oricât de mult ai modifica rețeaua. Pentru inel și pentru placa cu gaură, rezultatul este 0: fiecare gaură scade cu 1 această sumă. De aici rezultă numărul de triunghiuri fără a le număra: T = 2V − V<sub>m</sub> − 2 + 2g, unde V<sub>m</sub> este numărul de noduri de pe margine și g numărul de găuri. Pentru pătrat, 2·75 − 28 − 2 = 120.</p>
+<h3>Scenariul 9. Placa cu gaură</h3><ol><li>Placă cu gaură, h = 0,08. Citește unghiurile și numărul de triunghiuri obtuze.</li><li>Apasă <b>Netezește</b>, apoi bifează „diagrama Voronoi”.</li></ol>
+<p><b>Ce observi:</b> lângă gaură, nodurile rețelei regulate nu se potrivesc cu cele de pe cerc, iar acolo apar triunghiurile mai proaste: unghiul minim este 29,0°, iar 11 triunghiuri sunt obtuze. După netezire, unghiul minim devine 31,4°, iar triunghiurile obtuze scad la 6. Diagrama Voronoi unește centrele cercurilor circumscrise ale triunghiurilor vecine: fiecare celulă conține punctele mai apropiate de un nod decât de oricare altul. La un triunghi obtuz, centrul cercului circumscris cade în afara lui.</p>
+
+</div>
+</div>
+<aside>
+<h2>Construcția pas cu pas</h2>
+<div class="row"><button id="stp"></button><button id="run"></button></div>
+<button id="all"></button>
+<h2>Domeniul</h2>
+<div><label for="sh">Forma</label><select id="sh"><option value="sq" selected>pătrat</option><option value="disc">disc</option><option value="L">formă de L</option><option value="ring">inel</option><option value="plate">placă cu gaură</option></select></div>
+<div><label for="h">Pasul rețelei h: <b id="hv"></b></label><input id="h" type="range" min="0.05" max="0.3" step="0.005" value="0.12"></div>
+<div class="row"><div><label for="gen">Nodurile interioare</label><select id="gen"><option value="grid" selected>rețea regulată</option><option value="rand">aleatoare</option><option value="none">fără</option></select></div>
+<div><label>&nbsp;</label><button id="rs">Alte puncte aleatoare</button></div></div>
+<div><label for="md">Click pe figură</label><select id="md"><option value="add" selected>adaugă un nod</option><option value="move">mută un nod</option><option value="del">șterge un nod</option><option value="insp">inspectează un triunghi</option></select></div>
+<h2>Calitatea rețelei</h2>
+<div class="row"><button id="sm">Netezește</button><button id="rb">Rafinează triunghiurile proaste</button></div>
+<button id="sp">Împarte fiecare triunghi în 4</button>
+<p class="cap" id="stt"></p>
+<h2>Afișarea</h2>
+<div class="row"><div><label for="col">Culoarea triunghiurilor</label><select id="col"><option value="q" selected>după calitate</option><option value="a">după arie</option></select></div>
+<div><label for="ord">Numerotarea nodurilor</label><select id="ord"><option value="c" selected>în ordinea creării</option><option value="x">de la stânga la dreapta</option><option value="rcm">Cuthill–McKee inversă</option></select></div></div>
+<label class="ck"><input type="checkbox" id="vor">diagrama Voronoi</label>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro): mesajul conține setările curente.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Note</h2>
+<details><summary>Proprietatea Delaunay</summary><p>O triangulare a unui set de puncte este Delaunay dacă cercul circumscris al fiecărui triunghi nu conține în interior niciun alt punct. Pentru puncte în poziție generală (nu patru pe același cerc), ea este unică. Dintre toate triangulările acelorași puncte, ea maximizează cel mai mic unghi. Testul local este simplu: pentru o latură comună a două triunghiuri, suma celor două unghiuri opuse laturii nu depășește 180°. Dacă o depășește, latura se basculează în celălalt diagonal al patrulaterului.</p></details>
+<details><summary>Algoritmul Bowyer–Watson</summary><p>Punctele sunt introduse pe rând într-o triangulare Delaunay care există deja. Triunghiurile al căror cerc circumscris conține noul punct formează o cavitate în formă de stea în jurul lui; ele sunt șterse, iar fiecare latură a marginii cavității este unită cu punctul. Calculul pornește de la un triunghi ajutător care conține tot domeniul și se încheie cu ștergerea triunghiurilor legate de vârfurile lui. Aici căutarea cavității parcurge toate triunghiurile, deci timpul crește ca n²; programele reale găsesc rapid triunghiul care conține punctul și ajung la circa n log n.</p></details>
+<details><summary>Calitatea unui triunghi</summary><p>Măsura folosită aici este q = 4√3·A/(a² + b² + c²), unde A este aria și a, b, c laturile. Ea este 1 pentru triunghiul echilateral și tinde la 0 pentru triunghiuri turtite. Pentru elementul finit contează mai ales unghiurile mari: când un unghi se apropie de 180°, eroarea gradientului soluției crește necontrolat (condiția unghiului maxim, Babuška și Aziz, 1976). Unghiurile foarte mici fac matricea prost condiționată.</p></details>
+<details><summary>Delaunay și elementul finit</summary><p>Pentru ecuația Laplace cu elemente liniare, elementul matricei de rigiditate corespunzător laturii ij este −(cot α + cot β)/2, unde α și β sunt unghiurile opuse laturii în cele două triunghiuri. El este negativ sau zero exact când α + β ≤ 180°, adică exact condiția Delaunay. Cu această proprietate, soluția discretă respectă principiul de maxim: nu apar oscilații nefizice, de exemplu temperaturi mai mari decât cele de pe margine.</p></details>
+<details><summary>Netezirea și rafinarea</summary><p>Netezirea laplaciană mută fiecare nod interior în media vecinilor săi. Este simplă și ieftină, dar nu garantează îmbunătățirea celui mai prost triunghi și, în domenii concave, poate împinge noduri în afară: aici o astfel de mutare este refuzată. Rafinarea Delaunay adaugă noduri în centrele cercurilor circumscrise ale triunghiurilor proaste, începând cu cele mai proaste. Dacă centrul cade în afara domeniului sau prea aproape de margine, este împărțită în două latura de pe margine cea mai apropiată, iar nodurile interioare din cercul cu diametrul ei sunt eliminate, ca în algoritmul lui Ruppert. Aici ținta este un unghi minim de 25°.</p></details>
+<details><summary>Numărul de triunghiuri și forma matricei</summary><p>Pentru o rețea de triunghiuri, formula lui Euler dă V − L + T = 1 − g, unde g este numărul de găuri. Fiecare triunghi are 3 laturi, iar fiecare latură interioară este comună pentru 2 triunghiuri, deci 3T = 2L − V<sub>m</sub>. Din cele două relații rezultă T ≈ 2V și L ≈ 3V pentru rețele mari: în medie, un nod are 6 vecini, iar un rând al matricei are circa 7 elemente nenule. Algoritmul Cuthill–McKee numerotează nodurile pe straturi, pornind de la un nod cu puțini vecini; inversarea ordinii (George, 1971) reduce și umplerea matricei în timpul eliminării Gauss.</p></details>
+<p>Simplificări: domenii fixe, aproximate de poligoane; noduri de pe margine fixe, așezate cu pasul h; rețeaua este refăcută complet după fiecare modificare; rafinarea folosește un criteriu simplificat și se oprește la cel mult 1200 de noduri; matricea arată numai elementele nenule, nu valorile lor.</p>
+<p>Surse: B. Delaunay, Bull. Acad. Sci. URSS, Classe Sci. Math. Nat. 7, 793 (1934); G. Voronoi, J. Reine Angew. Math. 134, 198 (1908); A. Bowyer, Comput. J. 24, 162 (1981); D. F. Watson, Comput. J. 24, 167 (1981); L. P. Chew, Cornell TR 89-983 (1989); J. Ruppert, J. Algorithms 18, 548 (1995); J. R. Shewchuk, Comput. Geom. 22, 21 (2002); I. Babuška și A. K. Aziz, SIAM J. Numer. Anal. 13, 214 (1976); E. Cuthill și J. McKee, Proc. 24th ACM Natl. Conf., 157 (1969); S.-W. Cheng, T. K. Dey și J. R. Shewchuk, <i>Delaunay Mesh Generation</i> (2012). Aplicații înrudite în această serie: <a href="../fem1d/ro.html" style="color:var(--sky)">elementul finit 1D</a>, <a href="../fem-eigen/ro.html" style="color:var(--sky)">valori proprii cu element finit</a>.</p>
+<section class="extra">
+<h2>Dincolo de simulator: triunghiuri și celule</h2>
+<p>Lectură facultativă: unde mai apar rețelele Delaunay și diagramele Voronoi, de la cristale la hărți.</p>
+<details><summary>Celula Wigner–Seitz și zona Brillouin</summary>
+<p>Celula Voronoi a unui nod al unei rețele cristaline este celula Wigner–Seitz: mulțimea punctelor mai apropiate de acel nod decât de oricare alt nod. Ea se construiește la fel ca în această aplicație, cu planele mediatoare dintre nodul ales și vecinii săi. Aceeași construcție în spațiul reciproc dă prima zonă Brillouin, în care se desenează benzile de energie ale electronilor din solide.</p>
+</details>
+<details><summary>Rețele adaptive</summary>
+<p>În calculele reale, rețeaua nu se alege o singură dată. După un prim calcul se estimează eroarea pe fiecare element, iar elementele cu eroare mare sunt împărțite: lângă colțuri, fisuri, contacte sau straturi limită, rețeaua devine foarte fină, iar în rest rămâne rară. Ciclul calcul, estimare, rafinare se repetă până când eroarea scade sub ținta dorită.</p>
+</details>
+<details><summary>Hărți, grafică și interpolare</summary>
+<p>Modelele digitale de teren din sistemele de informații geografice sunt adesea rețele de triunghiuri construite din puncte măsurate (TIN). În grafica pe calculator, suprafețele sunt descrise tot prin triunghiuri. Celulele Voronoi stau la baza interpolării „după vecinii naturali” și a unor metode de volume finite, în care fiecare nod primește celula sa.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucțiuni de operare","Ascunde instrucțiunile"],"com":"Comentarii","subj":"Părere: rețele de triunghiuri",
+ "step":"▶ Pas","run":"▶▶ Construiește pas cu pas","pause":"■ Oprește","all":"Arată rețeaua finală",
+ "pc":["pornește de la un triunghi mare care conține tot","pentru fiecare punct nou p:","  găsește triunghiurile al căror cerc circumscris conține p","  șterge-le: rămâne o cavitate poligonală","  unește p cu marginile cavității","șterge triunghiurile legate de triunghiul mare","șterge triunghiurile din afara domeniului"],
+ "idle":"Apasă <b>Pas</b> ca să urmărești construcția Delaunay de la început, punct cu punct. Până atunci se vede rețeaua finală.",
+ "ncav":(k,n,m)=>`Punctul <b>${k}</b> din ${n}: ${m===1?'cercul circumscris al unui triunghi îl conține':`cercurile circumscrise a <b>${m}</b> triunghiuri îl conțin`} (${m===1?'cercul roșu':'cercurile roșii'}). ${m===1?'Acel triunghi formează':'Triunghiurile lor formează'} cavitatea.`,
+ "nfan":(k,m)=>`Punctul <b>${k}</b> este unit cu cele <b>${m}</b> laturi ale cavității: apar ${m} triunghiuri noi, toate cu cercurile circumscrise goale.`,
+ "cap":(k,n)=>`Bowyer–Watson: ${k} / ${n} puncte`,"nsup":"Se șterg triunghiurile care folosesc vârfurile triunghiului mare ajutător.","nout":"Se șterg triunghiurile al căror centru de greutate cade în afara domeniului (în găuri sau în colțurile interioare).",
+ "QC":"calitatea q","AC":"aria","lo":"mică","hi":"mare","hq":"Unghiul minim al fiecărui triunghi","ha":"Toate unghiurile","deg":"grade","cnt":"număr",
+ "mx":"Matricea elementului finit: elementele nenule","bw":"lățimea de bandă","sel":(q,a)=>`triunghiul ales: q = ${q}; unghiuri ${a}`,
+ "tb":["Noduri (pe margine; în interior)","Triunghiuri; laturi","Euler: V − L + T","Unghiul minim; unghiul maxim","Calitatea medie q","Triunghiuri cu q < 0,5","Triunghiuri obtuze (unghi > 90°)","Lățimea de bandă a matricei"],"full":"Limita de 1200 de noduri a fost atinsă.","of":"din"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff'];
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+// ---- the domains: an outer boundary and holes, each a polygon or a circle
+const C=(cx,cy,r)=>({c:[cx,cy,r]}),PG=p=>({p});
+const SH={sq:{o:PG([[.05,.05],[.95,.05],[.95,.95],[.05,.95]]),h:[]},disc:{o:C(.5,.5,.45),h:[]},L:{o:PG([[.05,.05],[.95,.05],[.95,.5],[.5,.5],[.5,.95],[.05,.95]]),h:[]},
+  ring:{o:C(.5,.5,.45),h:[C(.5,.5,.2)]},plate:{o:PG([[.05,.15],[.95,.15],[.95,.85],[.05,.85]]),h:[C(.62,.5,.17)]}};
+function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+const inB=(b,x,y)=>b.c?Math.hypot(x-b.c[0],y-b.c[1])<b.c[2]:inPoly(b.p,x,y);
+function dSeg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
+const dBd=b=>(x,y)=>b.c?Math.abs(Math.hypot(x-b.c[0],y-b.c[1])-b.c[2]):Math.min(...b.p.map((q,i)=>dSeg(x,y,q,b.p[(i+1)%b.p.length])));
+const dB=(x,y)=>{const s=SH[P.shape];return Math.min(...[s.o,...s.h].map(b=>dBd(b)(x,y)));};
+const inside=(x,y)=>{const s=SH[P.shape];return inB(s.o,x,y)&&!s.h.some(b=>inB(b,x,y));};
+function bnodes(b,h){const o=[];if(b.c){const[cx,cy,r]=b.c,n=Math.max(8,Math.round(TAU*r/h));for(let i=0;i<n;i++)o.push([cx+r*Math.cos(TAU*i/n),cy+r*Math.sin(TAU*i/n)]);return o;}
+  const p=b.p;for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.max(1,Math.round(L/h));for(let k=0;k<n;k++)o.push([a[0]+(c[0]-a[0])*k/n,a[1]+(c[1]-a[1])*k/n]);}return o;}
+function area(){let a=0;const s=SH[P.shape],A=b=>b.c?PI*b.c[2]**2:Math.abs(b.p.reduce((t,q,i)=>{const r=b.p[(i+1)%b.p.length];return t+q[0]*r[1]-r[0]*q[1];},0))/2;return A(s.o)-s.h.reduce((t,b)=>t+A(b),0);}
+const PI=Math.PI;let rnd=()=>0;const seed=s=>{rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
+// ---- the node set: boundary nodes, then interior nodes from the generator, then the user's nodes
+const P={shape:'sq',h:0.12,gen:'grid',sd:1,pts:[],nb:0,order:'c',color:'q',vor:false,mode:'add',sel:-1};
+function build(){const s=SH[P.shape],h=P.h,B=[s.o,...s.h].flatMap(b=>bnodes(b,h)),I=[];
+  const far=(x,y,d)=>B.every(q=>Math.hypot(q[0]-x,q[1]-y)>d)&&I.every(q=>Math.hypot(q[0]-x,q[1]-y)>d*0.2);
+  if(P.gen==='grid'){const dy=h*Math.sqrt(3)/2,J=Math.ceil(.6/dy),K=Math.ceil(.6/h)+1;for(let j=-J;j<=J;j++)for(let i=-K;i<=K;i++){const x=.5+i*h+(Math.abs(j)%2)*h/2,y=.5+j*dy;if(x>0&&x<1&&inside(x,y)&&far(x,y,0.55*h))I.push([x,y]);}}
+  else if(P.gen==='rand'){seed(P.sd);const n=Math.round(area()/(0.866*h*h));let t=0;while(I.length<n&&t<50000){t++;const x=rnd(),y=rnd();if(inside(x,y)&&dB(x,y)>0.2*h)I.push([x,y]);}}
+  P.pts=B.concat(I);P.nb=B.length;P.sel=-1;}
+// ---- Bowyer–Watson Delaunay triangulation; returns the triangles after `upto` points, with the last cavity if asked
+function circ(p,a,b,c){const[ax,ay]=p[a],[bx,by]=p[b],[cx,cy]=p[c],d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));if(Math.abs(d)<1e-18)return[0,0,Infinity];
+  const ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d;return[ux,uy,(ax-ux)**2+(ay-uy)**2];}
+const SUP=[[-1.2,-0.6],[2.2,-0.6],[.5,2.4]];   // the large auxiliary triangle; it contains the whole unit square
+function bw(pts,upto,trace){const n=pts.length,p=pts.concat(SUP),S=[n,n+1,n+2];let tr=[[...S,...circ(p,...S)]],last=null;
+  for(let k=0;k<Math.min(upto,n);k++){const[x,y]=p[k],bad=[],keep=[];for(const t of tr)((x-t[3])**2+(y-t[4])**2<t[5]*(1+1e-12)?bad:keep).push(t);
+    const ed=new Map();for(const t of bad)for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){const key=a<b?a+','+b:b+','+a;ed.set(key,ed.has(key)?null:[a,b]);}
+    const nw=[];for(const e of ed.values())if(e)nw.push([e[0],e[1],k,...circ(p,e[0],e[1],k)]);tr=keep.concat(nw);if(trace&&k===upto-1)last={bad,nw,k};}
+  return{tr,p,last};}
+function triangulate(upto,stage){const{tr,p,last}=bw(P.pts,upto,true),n=P.pts.length;let t=tr;
+  if(stage>=1)t=t.filter(q=>q[0]<n&&q[1]<n&&q[2]<n);if(stage>=2)t=t.filter(q=>inside((p[q[0]][0]+p[q[1]][0]+p[q[2]][0])/3,(p[q[0]][1]+p[q[1]][1]+p[q[2]][1])/3));return{tr:t,p,last};}
+// ---- triangle quality, angles, edges, numbering
+function ang(p,t){const[a,b,c]=[p[t[0]],p[t[1]],p[t[2]]],la=Math.hypot(b[0]-c[0],b[1]-c[1]),lb=Math.hypot(a[0]-c[0],a[1]-c[1]),lc=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const A=Math.acos(Math.max(-1,Math.min(1,(lb*lb+lc*lc-la*la)/(2*lb*lc)))),Bn=Math.acos(Math.max(-1,Math.min(1,(la*la+lc*lc-lb*lb)/(2*la*lc))));return[A,Bn,PI-A-Bn].map(v=>v*180/PI);}
+function qual(p,t){const[a,b,c]=[p[t[0]],p[t[1]],p[t[2]]],ar=Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]))/2,s=(a[0]-b[0])**2+(a[1]-b[1])**2+(b[0]-c[0])**2+(b[1]-c[1])**2+(c[0]-a[0])**2+(c[1]-a[1])**2;return{q:4*Math.sqrt(3)*ar/s,ar};}
+function edges(tr){const m=new Map();for(const t of tr)for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){const k=a<b?a+','+b:b+','+a;m.set(k,(m.get(k)||0)+1);}return m;}
+function numbering(n,E){if(P.order==='c')return[...Array(n)].map((_,i)=>i);
+  if(P.order==='x'){const o=[...Array(n)].map((_,i)=>i).sort((i,j)=>P.pts[i][0]-P.pts[j][0]||P.pts[i][1]-P.pts[j][1]),r=Array(n);o.forEach((v,k)=>r[v]=k);return r;}
+  const adj=[...Array(n)].map(()=>[]);for(const k of E.keys()){const[a,b]=k.split(',').map(Number);adj[a].push(b);adj[b].push(a);}const deg=i=>adj[i].length,seen=Array(n).fill(false),ord=[];
+  while(ord.length<n){let s=-1;for(let i=0;i<n;i++)if(!seen[i]&&(s<0||deg(i)<deg(s)))s=i;const q=[s];seen[s]=true;
+    while(q.length){const v=q.shift();ord.push(v);adj[v].filter(w=>!seen[w]).sort((a,b)=>deg(a)-deg(b)).forEach(w=>{seen[w]=true;q.push(w);});}}
+  ord.reverse();const r=Array(n);ord.forEach((v,k)=>r[v]=k);return r;}   // reverse Cuthill–McKee
+// ---- state of the step-by-step construction
+let st=0,R=null;const NST=()=>2*P.pts.length+2;
+function compute(){const n=P.pts.length,ns=NST();let upto=n,stage=2,ph=null;
+  if(st>0&&st<=ns){if(st<=2*n){upto=Math.ceil(st/2);stage=0;ph=st%2?'cav':'fan';}else if(st===2*n+1){stage=1;ph='sup';}else{stage=2;ph='out';}}
+  const T0=triangulate(upto,stage),fin=stage===2?T0:triangulate(n,2),E=edges(fin.tr);
+  const qs=fin.tr.map(t=>qual(P.pts,t)),an=fin.tr.map(t=>ang(P.pts,t)),num=numbering(n,E);let bwid=0;for(const k of E.keys()){const[a,b]=k.split(',').map(Number);bwid=Math.max(bwid,Math.abs(num[a]-num[b]));}
+  R={show:T0,fin,E,qs,an,num,bwid,ph,upto,n};}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+const STOPS=[[0,[255,59,92]],[0.5,[255,209,102]],[0.8,[139,227,107]],[1,[95,245,240]]];
+function cmap(t){t=Math.max(0,Math.min(1,t));let i=0;while(i<STOPS.length-2&&t>STOPS[i+1][0])i++;const[a,ca]=STOPS[i],[b,cb]=STOPS[i+1],u=(t-a)/(b-a);return `rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*u)).join(',')})`;}
+let G0=null;
+function draw0(){const{x:cx,W,H}=CV[0],stepping=st>0,vb=stepping?[-1.3,-0.7,3.6,3.2]:[0,0,1,1],S=Math.min((W-20)/vb[2],(H-48)/vb[3]),ox=(W-S*vb[2])/2-S*vb[0],oy=(H-S*vb[3])/2+12,
+  X=v=>ox+S*v,Y=v=>oy+S*(vb[1]+vb[3]-v);G0={X,Y,S,ox,oy};cx.clearRect(0,0,W,H);
+  const{show,fin,qs,an,ph,upto,n}=R,p=show.p;
+  if(stepping)lab(cx,T.cap(Math.min(upto,n),n),14,22,'left','#ffd166',F14);
+  if(stepping){cx.beginPath();SUP.forEach((q,i)=>i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1])));cx.closePath();cx.setLineDash([6,5]);cx.strokeStyle='rgba(255,209,102,.7)';cx.lineWidth=1.5;cx.stroke();cx.setLineDash([]);}
+  // domain outline
+  const sh=SH[P.shape],path=b=>{cx.beginPath();if(b.c)cx.arc(X(b.c[0]),Y(b.c[1]),S*b.c[2],0,TAU);else b.p.forEach((q,i)=>i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1])));cx.closePath();};
+  path(sh.o);cx.fillStyle='rgba(201,167,255,.06)';cx.fill();sh.h.forEach(b=>{path(b);cx.fillStyle='#1c0e38';cx.fill();});
+  // triangles: coloured by quality or area in the final view, outlined during the construction
+  const amax=Math.max(...qs.map(q=>q.ar),1e-12);cx.lineJoin='round';
+  show.tr.forEach((t,i)=>{const vs=t.slice(0,3).map(k=>p[k]);cx.beginPath();vs.forEach((q,k)=>k?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1])));cx.closePath();
+    if(!stepping){const v=P.color==='q'?qs[i].q:Math.sqrt(qs[i].ar/amax);cx.fillStyle=cmap(v);cx.globalAlpha=0.8;cx.fill();cx.globalAlpha=1;}
+    cx.strokeStyle=stepping?'rgba(255,255,255,.55)':'rgba(28,14,56,.85)';cx.lineWidth=1;cx.stroke();});
+  if(stepping&&show.last&&(ph==='cav'||ph==='fan')){const L=show.last;
+    if(ph==='cav')L.bad.forEach(t=>{cx.beginPath();t.slice(0,3).forEach((k,j)=>{const q=p[k];j?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1]));});cx.closePath();cx.fillStyle='rgba(255,59,92,.35)';cx.fill();
+      if(isFinite(t[5])&&t[5]<4){cx.beginPath();cx.arc(X(t[3]),Y(t[4]),S*Math.sqrt(t[5]),0,TAU);cx.strokeStyle='rgba(255,59,92,.8)';cx.lineWidth=1.2;cx.stroke();}});
+    else L.nw.forEach((t,i)=>{cx.beginPath();t.slice(0,3).forEach((k,j)=>{const q=p[k];j?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1]));});cx.closePath();cx.fillStyle=rgba(PAL[i%6],.45);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();});}
+  // Voronoi diagram: circumcentres of neighbouring triangles joined
+  if(P.vor&&!stepping){const own=new Map();fin.tr.forEach((t,i)=>{for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){const k=a<b?a+','+b:b+','+a;(own.get(k)||own.set(k,[]).get(k)).push(i);}});
+    cx.save();path(sh.o);cx.clip();cx.strokeStyle='#ffd166';cx.lineWidth=1.3;cx.beginPath();for(const v of own.values())if(v.length===2){const a=fin.tr[v[0]],b=fin.tr[v[1]];cx.moveTo(X(a[3]),Y(a[4]));cx.lineTo(X(b[3]),Y(b[4]));}cx.stroke();cx.restore();}
+  // the selected triangle: circumcircle and angles
+  if(P.sel>=0&&!stepping&&fin.tr[P.sel]){const t=fin.tr[P.sel];cx.beginPath();cx.arc(X(t[3]),Y(t[4]),S*Math.sqrt(t[5]),0,TAU);cx.strokeStyle='#fff';cx.lineWidth=2;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([]);
+    cx.beginPath();t.slice(0,3).forEach((k,j)=>{const q=P.pts[k];j?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1]));});cx.closePath();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();
+    an[P.sel].forEach((a,j)=>{const q=P.pts[t[j]];lab(cx,dec(a,0)+'°',X(q[0])+6,Y(q[1])-6,'left','#fff','600 12px sans-serif');});}
+  // colour legend
+  if(!stepping){const lw=Math.min(150,W*0.3),lx=W-lw-14,ly=14;const g=cx.createLinearGradient(lx,0,lx+lw,0);STOPS.forEach(([t])=>g.addColorStop(t,cmap(t)));cx.fillStyle=g;cx.fillRect(lx,ly,lw,8);
+    lab(cx,P.color==='q'?T.QC:T.AC,lx-6,ly+9,'right');lab(cx,P.color==='q'?'0':T.lo,lx,ly+22,'left');lab(cx,P.color==='q'?'1':T.hi,lx+lw,ly+22,'right');}
+  // nodes
+  const lim=stepping?upto:n;for(let i=0;i<lim;i++){const q=P.pts[i],b=i<P.nb;cx.fillStyle=stepping&&i===upto-1?'#ffd166':b?'#ffffff':'#c9a7ff';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),stepping&&i===upto-1?6:b?3.2:2.8,0,TAU);cx.fill();}
+  if(stepping)for(let i=lim;i<n;i++){const q=P.pts[i];cx.fillStyle='rgba(201,167,255,.35)';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),2,0,TAU);cx.fill();}
+  if(P.sel>=0&&!stepping&&fin.tr[P.sel]){const{q}=qs[P.sel];lab(cx,T.sel(dec(q,2),an[P.sel].map(a=>dec(a,0)+'°').join(', ')),12,H-10,'left','#fff');}}
+function draw1(){const{x:cx,W,H}=CV[1],{E,num,n,bwid}=R;cx.clearRect(0,0,W,H);const S=Math.min(W,H)-64,ox=(W-S)/2,oy=32;lab(cx,T.mx,W/2,18,'center','#c9a7ff',F14);
+  cx.fillStyle='rgba(201,167,255,.06)';cx.fillRect(ox,oy,S,S);const cs=S/n,d=Math.max(1.2,cs);
+  // diagonal band of the current numbering
+  cx.fillStyle='rgba(255,209,102,.12)';cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+bwid*cs,oy);cx.lineTo(ox+S,oy+S-bwid*cs);cx.lineTo(ox+S,oy+S);cx.lineTo(ox+S-bwid*cs,oy+S);cx.lineTo(ox,oy+bwid*cs);cx.closePath();cx.fill();
+  cx.fillStyle='#ff6fb5';for(let i=0;i<n;i++)cx.fillRect(ox+num[i]*cs,oy+num[i]*cs,d,d);
+  cx.fillStyle='#5ff5f0';for(const k of E.keys()){const[a,b]=k.split(',').map(Number),i=num[a],j=num[b];cx.fillRect(ox+j*cs,oy+i*cs,d,d);cx.fillRect(ox+i*cs,oy+j*cs,d,d);}
+  lab(cx,`${T.bw}: ${bwid}`,W/2,oy+S+18,'center','#ffd166');}
+function hist(cx,ox,oy,w,h,vals,lo,hi,nb,title,col,mark){const L=ox+44,Rr=ox+w-12,Tp=oy+40,B=oy+h-40,c=Array(nb).fill(0);vals.forEach(v=>{const k=Math.min(nb-1,Math.max(0,Math.floor((v-lo)/(hi-lo)*nb)));c[k]++;});
+  const m=Math.max(1,...c),bw=(Rr-L)/nb;lab(cx,title,L,oy+18,'left','#c9a7ff',F14);cx.strokeStyle='rgba(201,167,255,.25)';cx.beginPath();cx.moveTo(L,B);cx.lineTo(Rr,B);cx.stroke();
+  for(const mk of mark){const x=L+(Rr-L)*(mk[0]-lo)/(hi-lo);if(mk[2]){cx.fillStyle='rgba(255,59,92,.10)';cx.fillRect(x,Tp,Rr-x,B-Tp);}cx.strokeStyle='rgba(255,255,255,.4)';cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(x,Tp);cx.lineTo(x,B);cx.stroke();cx.setLineDash([]);lab(cx,mk[1],x,Tp-4,'center','rgba(255,255,255,.7)');}
+  c.forEach((v,k)=>{cx.fillStyle=col(lo+(k+.5)*(hi-lo)/nb);cx.fillRect(L+k*bw+1,B-(B-Tp)*v/m,bw-2,(B-Tp)*v/m);});
+  for(let v=lo;v<=hi;v+=(hi-lo)/6)lab(cx,dec(v,0),L+(Rr-L)*(v-lo)/(hi-lo),B+15,'center');lab(cx,T.deg,Rr,B+30,'right');lab(cx,String(m),L-5,Tp+4,'right');lab(cx,'0',L-5,B+4,'right');}
+function draw2(){const{x:cx,W,H}=CV[2],{an}=R,vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  hist(cx,0,0,w,hh,an.map(a=>Math.min(...a)),0,60,30,T.hq,v=>cmap(v/60),[]);
+  hist(cx,vert?0:w,vert?hh:0,w,hh,an.flat(),0,180,36,T.ha,v=>v>90?'#ff3b5c':v<30?'#ffd166':'#c9a7ff',[[60,'60°'],[90,'90°',true]]);}
+function panel(){const on={cav:[1,2,3],fan:[4],sup:[5],out:[6]}[R.ph]||[];$('pc').innerHTML=T.pc.map((t,i)=>`<li class="${on.includes(i)?'on':''}">${t}</li>`).join('');
+  let h=T.idle;if(st>0){const L=R.show.last;if(R.ph==='cav'&&L)h=T.ncav(R.upto,R.n,L.bad.length);else if(R.ph==='fan'&&L)h=T.nfan(R.upto,L.nw.length);else if(R.ph==='sup')h=T.nsup;else if(R.ph==='out')h=T.nout;}$('now').innerHTML=h;}
+function table(){const{fin,E,qs,an,bwid}=R,n=P.pts.length,mins=an.map(a=>Math.min(...a)),maxs=an.map(a=>Math.max(...a)),holes=SH[P.shape].h.length;
+  const r=[[T.tb[0],`${n} (${P.nb}; ${n-P.nb})`],[T.tb[1],`${fin.tr.length}; ${E.size}`],[T.tb[2],`${n} − ${E.size} + ${fin.tr.length} = ${n-E.size+fin.tr.length}`],
+    [T.tb[3],`${dec(Math.min(...mins),1)}°; ${dec(Math.max(...maxs),1)}°`],[T.tb[4],dec(qs.reduce((s,q)=>s+q.q,0)/qs.length,3)],[T.tb[5],String(qs.filter(q=>q.q<0.5).length)],[T.tb[6],String(maxs.filter(a=>a>90).length)],[T.tb[7],String(bwid)]];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(s){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+s)}`;}
+function draw(){compute();draw0();draw1();draw2();panel();table();$('hv').textContent=dec(P.h,3);
+  mail(`shape ${P.shape}, h ${P.h}, generator ${P.gen}, seed ${P.sd}, nodes ${P.pts.length}, numbering ${P.order}, step ${st}`);}
+// ---- mesh improvement: Laplacian smoothing, refinement of bad triangles, uniform refinement
+function smooth(){const tr=triangulate(P.pts.length,2).tr,nb=Array(P.pts.length).fill(0).map(()=>[]);for(const t of tr)for(const[a,b]of[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]]){nb[a].push(b);nb[b].push(a);}
+  P.pts=P.pts.map((q,i)=>{if(i<P.nb||!nb[i].length)return q;const u=[...new Set(nb[i])],x=u.reduce((s,k)=>s+P.pts[k][0],0)/u.length,y=u.reduce((s,k)=>s+P.pts[k][1],0)/u.length;return inside(x,y)?[x,y]:q;});}
+function onB(x,y){const s=SH[P.shape];for(const b of[s.o,...s.h])if(b.c){const[cx,cy,r]=b.c,d=Math.hypot(x-cx,y-cy);if(Math.abs(d-r)<0.2*r)return[cx+(x-cx)*r/d,cy+(y-cy)*r/d];}return[x,y];}
+const AMIN=25;
+function refineBad(){for(let pass=0;pass<30;pass++){const tr=triangulate(P.pts.length,2).tr,E=edges(tr),BE=[...E].filter(e=>e[1]===1).map(e=>e[0].split(',').map(Number)),add=[],addB=[],del=new Set(),far=(x,y,d)=>P.pts.concat(add,addB).every(q=>Math.hypot(q[0]-x,q[1]-y)>d);
+  const bad=tr.map(t=>[t,Math.min(...ang(P.pts,t))]).filter(u=>u[1]<AMIN).sort((u,v)=>u[1]-v[1]).map(u=>u[0]);   // worst triangles first
+  for(const t of bad){const L=[[0,1],[1,2],[2,0]].map(([i,j])=>[t[i],t[j],Math.hypot(P.pts[t[i]][0]-P.pts[t[j]][0],P.pts[t[i]][1]-P.pts[t[j]][1])]),lmin=Math.min(...L.map(e=>e[2]));
+    const x=t[3],y=t[4],Rc=Math.sqrt(t[5]);if(inside(x,y)&&dB(x,y)>0.5*lmin){if(far(x,y,0.7*Rc))add.push([x,y]);continue;}
+    // the circumcentre falls outside or near the boundary: split the boundary edge closest to it (an "encroached" edge)
+    let be=null,bd=Infinity;for(const e of BE){const d=dSeg(x,y,P.pts[e[0]],P.pts[e[1]]);if(d<bd){bd=d;be=e;}}if(!be)continue;
+    const m=onB((P.pts[be[0]][0]+P.pts[be[1]][0])/2,(P.pts[be[0]][1]+P.pts[be[1]][1])/2),hl=Math.hypot(P.pts[be[0]][0]-P.pts[be[1]][0],P.pts[be[0]][1]-P.pts[be[1]][1])/2;
+    if(addB.every(q=>Math.hypot(q[0]-m[0],q[1]-m[1])>0.5*hl)){addB.push(m);for(let k=P.nb;k<P.pts.length;k++)if(Math.hypot(P.pts[k][0]-m[0],P.pts[k][1]-m[1])<hl)del.add(k);}}  // interior nodes inside the edge's diametral circle are removed, as in Ruppert's algorithm
+  if((!add.length&&!addB.length)||P.pts.length+add.length+addB.length>1200)break;P.pts=P.pts.slice(0,P.nb).concat(addB,P.pts.slice(P.nb).filter((q,k)=>!del.has(k+P.nb)),add.filter(q=>addB.every(m=>Math.hypot(q[0]-m[0],q[1]-m[1])>0.3*P.h)));P.nb+=addB.length;}}
+function split(){const tr=triangulate(P.pts.length,2).tr,E=edges(tr),sh=SH[P.shape],B=[],I=[];if(P.pts.length+E.size>1200){$('stt').textContent=T.full;return;}
+  for(const[k,c]of E){const[a,b]=k.split(',').map(Number);let x=(P.pts[a][0]+P.pts[b][0])/2,y=(P.pts[a][1]+P.pts[b][1])/2;
+    if(c===1){[x,y]=onB(x,y);B.push([x,y]);}else I.push([x,y]);}
+  P.pts=P.pts.slice(0,P.nb).concat(B,P.pts.slice(P.nb),I);P.nb+=B.length;P.h/=2;$('h').value=P.h;}
+// ---- controls
+let tm=0;const stop=()=>{if(tm)clearInterval(tm);tm=0;$('run').textContent=T.run;};
+function changed(){stop();st=0;P.sel=-1;$('stt').textContent='';draw();}
+$('sh').onchange=()=>{P.shape=$('sh').value;build();changed();};$('h').oninput=()=>{P.h=+$('h').value;build();changed();};
+$('gen').onchange=()=>{P.gen=$('gen').value;build();changed();};$('rs').onclick=()=>{P.sd++;P.gen='rand';$('gen').value='rand';build();changed();};
+$('ord').onchange=()=>{P.order=$('ord').value;draw();};$('col').onchange=()=>{P.color=$('col').value;draw();};$('vor').onchange=()=>{P.vor=$('vor').checked;draw();};$('md').onchange=()=>{P.mode=$('md').value;P.sel=-1;draw();};
+$('sm').onclick=()=>{stop();st=0;let k=0;const f=()=>{smooth();draw();if(++k<8)setTimeout(f,90);};f();};
+$('rb').onclick=()=>{refineBad();changed();};$('sp').onclick=()=>{split();changed();};
+$('stp').onclick=()=>{stop();st=st>=NST()?1:st+1;draw();};
+$('run').onclick=()=>{if(tm)return stop();if(st>=NST())st=0;$('run').textContent=T.pause;const dt=Math.max(30,Math.min(500,12000/NST()));tm=setInterval(()=>{st++;draw();if(st>=NST())stop();},dt);};
+$('all').onclick=()=>{stop();st=0;draw();};
+{const c=$('c0');let dr=-1;const pos=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return[(x-G0.ox)/G0.S,1-(y-G0.oy)/G0.S,x,y];};
+ const near=(x,y,from)=>{let b=-1,bd=14/G0.S;for(let i=from;i<P.pts.length;i++){const d=Math.hypot(P.pts[i][0]-x,P.pts[i][1]-y);if(d<bd){bd=d;b=i;}}return b;};
+ c.onpointerdown=e=>{if(!G0)return;if(st>0){stop();st=0;draw();return;}const[x,y]=pos(e);stop();
+   if(P.mode==='add'){if(inside(x,y)&&P.pts.length<1200){P.pts.push([x,y]);P.sel=-1;draw();}else if(P.pts.length>=1200)$('stt').textContent=T.full;}
+   else if(P.mode==='del'){const i=near(x,y,P.nb);if(i>=0){P.pts.splice(i,1);P.sel=-1;draw();}}
+   else if(P.mode==='move'){const i=near(x,y,P.nb);if(i>=0){dr=i;c.setPointerCapture(e.pointerId);e.preventDefault();}}
+   else{const tr=R.fin.tr;P.sel=tr.findIndex(t=>{const[a,b,d]=t.slice(0,3).map(k=>P.pts[k]),s=(u,v,w)=>(v[0]-u[0])*(w[1]-u[1])-(w[0]-u[0])*(v[1]-u[1]),q=[x,y],s1=s(a,b,q),s2=s(b,d,q),s3=s(d,a,q);return(s1>=0&&s2>=0&&s3>=0)||(s1<=0&&s2<=0&&s3<=0);});draw();}};
+ c.onpointermove=e=>{if(dr<0)return;const[x,y]=pos(e);if(inside(x,y)){P.pts[dr]=[x,y];draw();}};c.onpointerup=c.onpointercancel=()=>{dr=-1;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('run').textContent=T.run;$('all').textContent=T.all;
+window._t={P,get R(){return R;},build,draw,smooth,refineBad,split,get st(){return st;},set st(v){st=v;}};
+build();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

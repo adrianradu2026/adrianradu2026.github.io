@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valores y vectores propios: el método de la potencia</title>
+<meta name="description" content="Aplicación interactiva: el método de la potencia, la potencia inversa, el desplazamiento y la iteración del cociente de Rayleigh para valores y vectores propios. Un vector que gira hacia la dirección propia dominante en cada multiplicación por la matriz, la velocidad de convergencia |λ₂/λ₁|, los discos de Gershgorin y el modo fundamental de una cadena de masas.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/power/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/power/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/power/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/power/">
+<link rel="canonical" href="https://adrianradu.com/numerical/power/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valores y vectores propios: el método de la potencia">
+<meta property="og:description" content="Aplicación interactiva: el método de la potencia, la potencia inversa, el desplazamiento y la iteración del cociente de Rayleigh para valores y vectores propios. Un vector que gira hacia la dirección propia dominante en cada multiplicación por la matriz, la velocidad de convergencia |λ₂/λ₁|, los discos de Gershgorin y el modo fundamental de una cadena de masas.">
+<meta property="og:url" content="https://adrianradu.com/numerical/power/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/power/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/9}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>Valores y vectores propios: el método de la potencia</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Una matriz transforma la circunferencia unidad en una elipse. Las direcciones que solo se estiran, sin girar, son los <span class="hl hw">vectores propios</span>. Si multiplicas muchas veces un vector cualquiera por la matriz, gira hacia la dirección con el mayor <span class="hl hc">valor propio</span>: es el método de la potencia. Invirtiendo o desplazando la matriz puedes llegar a cualquier otro valor propio, <span class="hl hb">a veces en solo unos pocos pasos</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El método de la potencia — figura 1 de 3: la circunferencia unidad y su imagen por la matriz, los vectores propios y las iteraciones del vector que gira hacia la dirección propia"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="El método de la potencia — figura 2 de 3: el ángulo entre el vector iterado y el vector propio buscado, para los cuatro métodos"></canvas></div>
+<div class="pc"><h3>El algoritmo</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="El método de la potencia — figura 3 de 3: el modo fundamental de una cadena de 6 masas obtenido con la potencia inversa y los discos de Gershgorin de la matriz 2×2"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. El vector de partida se elige arrastrando con el ratón o con el dedo en la figura superior; el botón Paso muestra las iteraciones una a una.</p>
+<h3>Escenario 1. El vector que gira</h3><ol><li>Ajustes iniciales: A = [[2, 1], [1, 3]], el método de la potencia. Pulsa <b>Paso</b> varias veces y sigue las flechas rosas.</li><li>Arrastra el vector de partida a otras posiciones.</li></ol>
+<p><b>Qué observas:</b> la circunferencia unidad se convierte en una elipse; sus ejes son los vectores propios, con λ₁ = 3,618 y λ₂ = 1,382. En cada multiplicación por A, la componente en la dirección de λ₁ crece 3,618 veces y la otra solo 1,382 veces, así que el vector gira hacia la dirección dominante. El ángulo baja en cada paso unas 1/0,382 ≈ 2,6 veces, y el error 10⁻¹⁰ se alcanza tras 25 pasos. El valor estimado (el cociente de Rayleigh) converge incluso más deprisa que el vector.</p>
+<h3>Escenario 2. Valores propios cercanos</h3><ol><li>Pon a₁₁ = 2, a₁₂ = 0,5, a₂₂ = −1,8.</li></ol>
+<p><b>Qué observas:</b> los valores propios son 2,065 y −1,865, parecidos en módulo. La razón |λ₂/λ₁| = 0,90 hace la convergencia muy lenta: hacen falta 216 pasos. El vector parece oscilar entre dos direcciones, porque λ₂ es negativo: su componente cambia de signo en cada paso, pero disminuye poco.</p>
+<h3>Escenario 3. La potencia inversa y el desplazamiento</h3><ol><li>Vuelve a los ajustes iniciales. Elige «potencia inversa», después «inversa con desplazamiento σ» y mueve σ entre 1 y 2,5.</li></ol>
+<p><b>Qué observas:</b> la potencia inversa encuentra el menor valor propio, 1,382, porque A⁻¹ tiene los valores propios invertidos. Con el desplazamiento σ, el método encuentra el valor propio más cercano a σ, y la velocidad depende de lo cerca que esté σ: 12 pasos para σ = 1, 7 para σ = 1,3, solo 4 para σ = 1,38. Para σ = 2,5, justo a medio camino entre los dos valores propios, el método ya no converge en absoluto.</p>
+<h3>Escenario 4. El cociente de Rayleigh</h3><ol><li>Elige «cociente de Rayleigh» y pulsa <b>Paso</b> varias veces.</li></ol>
+<p><b>Qué observas:</b> el desplazamiento se actualiza en cada paso con la mejor estimación del valor propio. Los ángulos son 0,36; 0,051; 1,4·10⁻⁴; 2,5·10⁻¹²: el número de cifras correctas se triplica en cada paso (convergencia cúbica, para matrices simétricas). Tras 3 pasos, el vector propio es exacto salvo redondeo.</p>
+<h3>Escenario 5. Valores propios complejos</h3><ol><li>Desmarca «simétrica» y pon a₁₂ = −1, a₂₁ = 1, a₁₁ = a₂₂ = 0.</li></ol>
+<p><b>Qué observas:</b> la matriz es un giro de 90°, y sus valores propios son ±i: no hay ninguna dirección real que no gire. El vector iterado gira indefinidamente, y el método de la potencia no converge. Los discos de Gershgorin muestran aun así dónde pueden estar los valores propios: en la unión de los discos con centro aᵢᵢ y radio igual a la suma de los módulos de los demás elementos de la fila.</p>
+<h3>Escenario 6. La cadena de masas</h3><ol><li>Mira la figura inferior izquierda y pulsa <b>Paso</b> desde el inicio.</li></ol>
+<p><b>Qué observas:</b> 6 masas iguales, unidas por muelles entre dos paredes, tienen 6 modos de vibración. La potencia inversa aplicada a la matriz de rigidez parte de una forma cualquiera y la convierte, en pocos pasos, en el modo fundamental, media onda de seno. El cuadrado de la pulsación calculada, 0,198062, coincide con el valor exacto 2 − 2 cos(π/7). Así se calculan los primeros modos de las grandes estructuras.</p>
+
+</div>
+</div>
+<aside>
+<h2>La matriz A</h2>
+<div class="row"><div><label for="a11">a<sub>11</sub>: <b id="a11v"></b></label><input id="a11" type="range" min="-4" max="4" step="0.1" value="2"></div><div><label for="a12">a<sub>12</sub>: <b id="a12v"></b></label><input id="a12" type="range" min="-4" max="4" step="0.1" value="1"></div></div>
+<div class="row"><div><label for="a21">a<sub>21</sub>: <b id="a21v"></b></label><input id="a21" type="range" min="-4" max="4" step="0.1" value="1"></div><div><label for="a22">a<sub>22</sub>: <b id="a22v"></b></label><input id="a22" type="range" min="-4" max="4" step="0.1" value="3"></div></div>
+<label class="ck"><input type="checkbox" id="sy" checked>simétrica (a₂₁ = a₁₂)</label>
+<h2>El método</h2>
+<div><label for="m">Iteración</label><select id="m"><option value="pw" selected>método de la potencia</option><option value="inv">potencia inversa</option><option value="sh">inversa con desplazamiento σ</option><option value="rq">cociente de Rayleigh</option></select></div>
+<div><label for="sg">σ: <b id="sgv"></b></label><input id="sg" type="range" min="-4" max="6" step="0.05" value="1.5"></div>
+<div class="row"><button id="stp"></button><button id="rs"></button></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>El método de la potencia</summary><p>Un vector de partida se puede escribir como v = Σ cᵢ uᵢ en la base de los vectores propios. Tras k multiplicaciones, Aᵏv = Σ cᵢ λᵢᵏ uᵢ = λ₁ᵏ (c₁u₁ + c₂(λ₂/λ₁)ᵏu₂ + …): si |λ₁| &gt; |λ₂|, todos los términos salvo el primero bajan como |λ₂/λ₁|ᵏ. El vector se normaliza en cada paso para que no crezca sin límite. El método solo falla si c₁ = 0, algo que el redondeo casi siempre rompe.</p></details>
+<details><summary>El cociente de Rayleigh</summary><p>La estimación λ ≈ vᵀAv/vᵀv es exacta para un vector propio. Para matrices simétricas, su error es del orden del cuadrado del error del vector, por eso el valor propio converge el doble de rápido (en cifras) que el vector.</p></details>
+<details><summary>La inversa y el desplazamiento</summary><p>La matriz (A − σI)⁻¹ tiene los valores propios 1/(λᵢ − σ), y el mayor de ellos corresponde al λᵢ más cercano a σ. En la práctica no se calcula la inversa: en cada paso se resuelve un sistema lineal, con la matriz factorizada una sola vez. La razón de convergencia es |λ − σ|/|λ′ − σ|, donde λ′ es el siguiente valor propio en cercanía a σ.</p></details>
+<details><summary>Los discos de Gershgorin</summary><p>Todo valor propio de una matriz está en al menos un disco con centro aᵢᵢ y radio Σⱼ≠ᵢ |aᵢⱼ| (Gershgorin, 1931). Para una matriz diagonal dominante, los discos no contienen el origen, así que la matriz es invertible.</p></details>
+<p>Simplificaciones: una matriz 2×2 para la visualización y una cadena de 6 masas iguales; los valores propios exactos se calculan con la fórmula de la ecuación de segundo grado; las iteraciones se detienen tras 60 pasos.</p>
+<p>Fuentes: R. von Mises y H. Pollaczek-Geiringer, Z. Angew. Math. Mech. 9, 58 (1929); S. A. Gershgorin, Izv. Akad. Nauk SSSR 6, 749 (1931); B. N. Parlett, <i>The Symmetric Eigenvalue Problem</i>, cap. 4; L. N. Trefethen y D. Bau, <i>Numerical Linear Algebra</i>, cap. 27. Aplicaciones relacionadas en esta serie: <a href="../linsys/es.html" style="color:var(--sky)">sistemas lineales</a>, <a href="../membrane/es.html" style="color:var(--sky)">modos de las membranas</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: el valor propio que construyó un buscador</h2>
+<p>Lectura opcional: de las páginas web a la mecánica cuántica.</p>
+<details><summary>PageRank</summary>
+<p>El algoritmo PageRank, publicado por Brin y Page en 1998, da a cada página web una importancia igual a su componente en el vector propio dominante de una enorme matriz de enlaces. La matriz tiene miles de millones de filas, pero el método de la potencia solo necesita productos matriz–vector, y bastan unas decenas de iteraciones.</p>
+</details>
+<details><summary>El estado fundamental</summary>
+<p>En mecánica cuántica, el estado fundamental de un sistema es el vector propio del hamiltoniano con la menor energía. El método de la «evolución en tiempo imaginario» aplica repetidamente el operador e^(−Hτ), que amplifica los estados de baja energía: es un método de la potencia disfrazado, usado en química cuántica y en los métodos de Monte Carlo cuántico.</p>
+</details>
+<details><summary>El algoritmo QR</summary>
+<p>Para obtener todos los valores propios de una matriz densa, los programas modernos usan el algoritmo QR, descubierto de forma independiente por Francis y por Kublanovskaya en 1961. Se puede ver como un método de la potencia aplicado a la vez a todo un conjunto de vectores, con desplazamientos bien elegidos; figura en la lista de los diez algoritmos más importantes del siglo XX.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: el método de la potencia",
+ "M":{"pw":"método de la potencia","inv":"potencia inversa","sh":"inversa con desplazamiento σ","rq":"cociente de Rayleigh"},
+ "PC":{"pw":["v ← vector de partida, normalizado","repite:","  w = A v","  λ ≈ vᵀ w   (cociente de Rayleigh)","  v ← w / ‖w‖"],"inv":["v ← vector de partida, normalizado","repite:","  resuelve A w = v","  λ ≈ 1 / (vᵀ w)","  v ← w / ‖w‖"],
+  "sh":["v ← vector de partida, normalizado","repite:","  resuelve (A − σI) w = v","  λ ≈ σ + 1 / (vᵀ w)","  v ← w / ‖w‖"],"rq":["v ← vector de partida, normalizado; σ = vᵀ A v","repite:","  resuelve (A − σI) w = v","  v ← w / ‖w‖","  σ ← vᵀ A v"]},
+ "img":"la circunferencia unidad y su imagen por A","ev":"vectores propios","it":"iteración","er":"Ángulo entre vₖ y el vector propio buscado","hd":["k","vₖ","λₖ"],
+ "ch":"6 masas acopladas: el modo fundamental","gd":"Discos de Gershgorin","step":"▶ Paso","reset":"↺ Desde el inicio","cplx":"valores propios complejos: el vector gira sin detenerse",
+ "tb":["Valores propios λ₁; λ₂","Razón |λ₂/λ₁|","Iteraciones hasta 10⁻¹⁰ (potencia; inversa; desplazamiento; Rayleigh)","Valor estimado tras las iteraciones mostradas","¿Es simétrica la matriz?","Cadena: ω² fundamental (calculado; exacto)"],"of":"de","y":"sí","n":"no"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const P={a:[[2,1],[1,3]],m:'pw',sg:1.5,v0:[1,-.2],st:0};
+// exact eigenpairs of the 2×2 matrix
+function eig2(){const[[a,b],[c,d]]=P.a,tr=a+d,dt=a*d-b*c,D=tr*tr/4-dt;if(D<0)return null;const l1=tr/2+Math.sqrt(D),l2=tr/2-Math.sqrt(D);
+  const vec=l=>{let v=Math.abs(b)>1e-12?[b,l-a]:Math.abs(c)>1e-12?[l-d,c]:(Math.abs(a-l)<1e-12?[1,0]:[0,1]);const n=Math.hypot(...v);return[v[0]/n,v[1]/n];};
+  const L=[[l1,vec(l1)],[l2,vec(l2)]].sort((p,q)=>Math.abs(q[0])-Math.abs(p[0]));return L;}
+const mv=(A,v)=>[A[0][0]*v[0]+A[0][1]*v[1],A[1][0]*v[0]+A[1][1]*v[1]];
+const sol=(A,v,s)=>{const a=A[0][0]-s,b=A[0][1],c=A[1][0],d=A[1][1]-s,dt=a*d-b*c;return[(d*v[0]-b*v[1])/dt,(-c*v[0]+a*v[1])/dt];};
+function run(m,n=60){let v=P.v0.slice();const nv=Math.hypot(...v);v=[v[0]/nv,v[1]/nv];const out=[[v,NaN]];let s=m==='rq'?v[0]*mv(P.a,v)[0]+v[1]*mv(P.a,v)[1]:P.sg;
+  for(let k=0;k<n;k++){let w,l;if(m==='pw'){w=mv(P.a,v);l=v[0]*w[0]+v[1]*w[1];}else if(m==='inv'){w=sol(P.a,v,0);l=1/(v[0]*w[0]+v[1]*w[1]);}else{w=sol(P.a,v,s);l=s+1/(v[0]*w[0]+v[1]*w[1]);}
+    const nw=Math.hypot(...w);if(!isFinite(nw)||nw===0)break;v=[w[0]/nw,w[1]/nw];if(m==='rq'){const Av=mv(P.a,v);s=v[0]*Av[0]+v[1]*Av[1];l=s;}out.push([v,l]);}return out;}
+// which eigenvector each method converges to
+function target(m){const E=eig2();if(!E)return null;if(m==='pw')return E[0];if(m==='inv')return E[1];if(m==='sh')return Math.abs(E[0][0]-P.sg)<Math.abs(E[1][0]-P.sg)?E[0]:E[1];
+  const r=run('rq',60),v=r[r.length-1][0];return Math.abs(v[0]*E[0][1][0]+v[1]*E[0][1][1])>Math.abs(v[0]*E[1][1][0]+v[1]*E[1][1][1])?E[0]:E[1];}
+const ang=(v,u)=>Math.atan2(Math.abs(v[0]*u[1]-v[1]*u[0]),Math.abs(v[0]*u[0]+v[1]*u[1]));
+// chain of 6 equal masses and springs, fixed ends: K = tridiag(−1, 2, −1)
+function chain(K=40){const n=6;let v=[1,.3,-.5,.8,.2,-.4];const o=[v.slice()];for(let k=0;k<K;k++){// solve K w = v (Thomas algorithm)
+  const a=Array(n).fill(-1),b=Array(n).fill(2),c=Array(n).fill(-1),d=v.slice();for(let i=1;i<n;i++){const m=a[i]/b[i-1];b[i]-=m*c[i-1];d[i]-=m*d[i-1];}const w=Array(n);w[n-1]=d[n-1]/b[n-1];for(let i=n-2;i>=0;i--)w[i]=(d[i]-c[i]*w[i+1])/b[i];
+  const nw=Math.hypot(...w);v=w.map(x=>x/nw);o.push(v.slice());}return o;}
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={pw:'#ff6fb5',inv:'#5ff5f0',sh:'#ffd166',rq:'#8be36b'};let G0=null;
+function arrow(cx,x0,y0,x1,y1,col,w=2){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();const a=Math.atan2(y1-y0,x1-x0);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));cx.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));cx.closePath();cx.fill();}
+function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const E=eig2(),sm=Math.max(1,...P.a.flat().map(Math.abs))*1.6,S=Math.min(W,H)/(2*sm+.4),ox=W/2,oy=H/2,X=x=>ox+S*x,Y=y=>oy-S*y;G0={X,Y,S,ox,oy};
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let k=-Math.ceil(sm*W/H);k<=sm*W/H;k++){cx.beginPath();cx.moveTo(X(k),0);cx.lineTo(X(k),H);cx.stroke();}for(let k=-Math.ceil(sm);k<=sm;k++){cx.beginPath();cx.moveTo(0,Y(k));cx.lineTo(W,Y(k));cx.stroke();}
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(0,oy);cx.lineTo(W,oy);cx.moveTo(ox,0);cx.lineTo(ox,H);cx.stroke();
+  // unit circle and its image (an ellipse for symmetric A)
+  cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(ox,oy,S,0,TAU);cx.stroke();cx.strokeStyle='rgba(201,167,255,.9)';cx.beginPath();for(let i=0;i<=200;i++){const t=TAU*i/200,p=mv(P.a,[Math.cos(t),Math.sin(t)]);i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1]));}cx.stroke();
+  if(E)E.forEach(([l,v],i)=>{cx.strokeStyle=i?'rgba(95,245,240,.6)':'rgba(255,111,181,.6)';cx.setLineDash([6,4]);cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(-sm*2*v[0]),Y(-sm*2*v[1]));cx.lineTo(X(sm*2*v[0]),Y(sm*2*v[1]));cx.stroke();cx.setLineDash([]);
+    arrow(cx,ox,oy,X(l*v[0]),Y(l*v[1]),i?'#5ff5f0':'#ff6fb5',1.5);lab(cx,`λ${i?'₂':'₁'} = ${dec(l,3)}`,X(l*v[0])+8,Y(l*v[1])-6,'left',i?'#5ff5f0':'#ff6fb5');});
+  else lab(cx,T.cplx,W/2,H-14,'center','#ffd166');
+  const r=run(P.m,60),n=P.st===0?Math.min(r.length-1,12):Math.min(P.st,r.length-1);for(let k=0;k<=n;k++){const v=r[k][0];arrow(cx,ox,oy,X(v[0]),Y(v[1]),COL[P.m],k===n?3:1);cx.globalAlpha=1;}
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(X(P.v0[0]/Math.hypot(...P.v0)),Y(P.v0[1]/Math.hypot(...P.v0)),6,0,TAU);cx.fill();
+  lab(cx,T.img,14,20,'left','#c9a7ff',F14);lab(cx,T.M[P.m]+(P.m==='sh'?` (σ = ${dec(P.sg,2)})`:''),W-14,20,'right',COL[P.m],F14);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const L=48,R=W-14,Tp=36,B=H-40,N=30,X=k=>L+(R-L)*k/N,Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(1,Math.log10(Math.max(e,1e-30))))+16)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}for(let k=0;k<=N;k+=10)lab(cx,String(k),X(k),B+16,'center');lab(cx,T.it,R,B+30,'right');
+  let li=0;for(const m of['pw','inv','sh','rq']){const tg=target(m);if(!tg)continue;const r=run(m,N);cx.strokeStyle=COL[m];cx.lineWidth=m===P.m?2.6:1.4;cx.beginPath();r.forEach(([v],k)=>{const e=ang(v,tg[1]);k?cx.lineTo(X(k),Y(e)):cx.moveTo(X(k),Y(e));});cx.stroke();lab(cx,'— '+T.M[m],R,Tp+4+15*li,'right',COL[m]);li++;}}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
+  lab(cx,T.ch,14,20,'left','#c9a7ff',F14);const C=chain(),k=Math.min(P.st===0?40:P.st,40),v=C[k],ex=[...Array(6)].map((_,i)=>Math.sin(Math.PI*(i+1)/7)),en=Math.hypot(...ex);
+  const L=30,R=w-20,mid=hh/2+10,amp=(hh-90)/2/.6,dx=(R-L)/7;cx.strokeStyle='rgba(201,167,255,.4)';cx.beginPath();cx.moveTo(L,mid);cx.lineTo(R,mid);cx.stroke();
+  const sg=Math.sign(v.reduce((s,x,i)=>s+x*ex[i],0))||1;cx.strokeStyle='rgba(255,255,255,.6)';cx.setLineDash([4,3]);cx.beginPath();for(let i=0;i<=60;i++){const x=i/60;cx.lineTo(L+(R-L)*x,mid-amp*Math.sin(Math.PI*x)/en);}cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.moveTo(L,mid);v.forEach((y,i)=>cx.lineTo(L+dx*(i+1),mid-amp*sg*y));cx.lineTo(R,mid);cx.stroke();
+  v.forEach((y,i)=>{cx.fillStyle='#ff6fb5';cx.beginPath();cx.arc(L+dx*(i+1),mid-amp*sg*y,8,0,TAU);cx.fill();});cx.fillStyle='#fff';cx.fillRect(L-4,mid-14,4,28);cx.fillRect(R,mid-14,4,28);lab(cx,`k = ${k}`,L,hh-14,'left','#fff');
+  // Gershgorin discs of the 2×2 matrix
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.gd,ox+14,oy+20,'left','#c9a7ff',F14);const A=P.a,cs=[[A[0][0],Math.abs(A[0][1])],[A[1][1],Math.abs(A[1][0])]],lo=Math.min(...cs.map(c=>c[0]-c[1]))-.5,hi=Math.max(...cs.map(c=>c[0]+c[1]))+.5;
+  const sc=Math.min((w-40)/(hi-lo),(hh-70)/(hi-lo)),cxm=ox+w/2,cym=oy+hh/2+12,Xc=x=>cxm+sc*(x-(lo+hi)/2),Yc=y=>cym-sc*y;cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(ox+10,cym);cx.lineTo(ox+w-10,cym);cx.stroke();
+  cs.forEach(([c,r],i)=>{cx.fillStyle=i?'rgba(95,245,240,.15)':'rgba(255,111,181,.15)';cx.strokeStyle=i?'#5ff5f0':'#ff6fb5';cx.lineWidth=1.5;cx.beginPath();cx.arc(Xc(c),cym,sc*r,0,TAU);cx.fill();cx.stroke();});
+  const tr=A[0][0]+A[1][1],dt=A[0][0]*A[1][1]-A[0][1]*A[1][0],D=tr*tr/4-dt,ls=D>=0?[[tr/2+Math.sqrt(D),0],[tr/2-Math.sqrt(D),0]]:[[tr/2,Math.sqrt(-D)],[tr/2,-Math.sqrt(-D)]];
+  ls.forEach(([x,y])=>{cx.fillStyle='#ffd166';cx.beginPath();cx.arc(Xc(x),Yc(y)+cym-cym,5,0,TAU);cx.fill();});for(let k=Math.ceil(lo);k<=hi;k++)lab(cx,String(k),Xc(k),cym+16,'center');lab(cx,'Re λ',ox+w-14,cym-6,'right');}
+function panel(){const r=run(P.m,60),n=P.st===0?Math.min(8,r.length-1):Math.min(P.st,r.length-1);$('pc').innerHTML=T.PC[P.m].map(t=>`<li>${t}</li>`).join('');
+  const rows=r.slice(0,n+1).slice(-8),k0=n+1-rows.length;$('now').innerHTML='<table class="mx" style="display:table;width:100%"><tr>'+T.hd.map(h=>`<td style="color:#c9a7ff">${h}</td>`).join('')+'</tr>'+rows.map(([v,l],i)=>`<tr><td>${k0+i}</td><td>(${dec(v[0],5)}; ${dec(v[1],5)})</td><td>${isFinite(l)?l.toPrecision(12).replace('.',T.dec):'—'}</td></tr>`).join('')+'</table>';}
+function table(){const E=eig2(),cnt=m=>{const tg=target(m);if(!tg)return '—';const r=run(m,500);const k=r.findIndex(([v])=>ang(v,tg[1])<1e-10);return k<0?'—':String(k);};const r=run(P.m,60),n=P.st===0?r.length-1:Math.min(P.st,r.length-1);
+  const C=chain(60),v=C[60],Kv=v.map((x,i)=>2*x-(i?v[i-1]:0)-(i<5?v[i+1]:0)),w2=v.reduce((s,x,i)=>s+x*Kv[i],0);
+  const rr=[[T.tb[0],E?`${dec(E[0][0],4)}; ${dec(E[1][0],4)}`:'—'],[T.tb[1],E?dec(Math.abs(E[1][0]/E[0][0]),4):'—'],[T.tb[2],`${cnt('pw')}; ${cnt('inv')}; ${cnt('sh')}; ${cnt('rq')}`],[T.tb[3],r[n]&&isFinite(r[n][1])?r[n][1].toPrecision(10).replace('.',T.dec):'—'],[T.tb[4],P.a[0][1]===P.a[1][0]?T.y:T.n],[T.tb[5],`${dec(w2,6)}; ${dec(2-2*Math.cos(Math.PI/7),6)}`]];
+  $('tb').innerHTML=rr.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`A ${JSON.stringify(P.a)}, method ${P.m}, sigma ${P.sg}, start ${P.v0.map(v=>v.toFixed(2))}, step ${P.st}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();['a11','a12','a21','a22'].forEach((k,i)=>$(k+'v').textContent=dec(P.a[i>>1][i&1],1));$('sgv').textContent=dec(P.sg,2);}
+['a11','a12','a21','a22'].forEach((k,i)=>{$(k).oninput=()=>{P.a[i>>1][i&1]=+$(k).value;if($('sy').checked){if(i===1){P.a[1][0]=P.a[0][1];$('a21').value=P.a[0][1];}if(i===2){P.a[0][1]=P.a[1][0];$('a12').value=P.a[1][0];}}draw();};});
+$('sy').onchange=()=>{if($('sy').checked){P.a[1][0]=P.a[0][1];$('a21').value=P.a[0][1];}draw();};
+$('m').onchange=()=>{P.m=$('m').value;P.st=0;draw();};$('sg').oninput=()=>{P.sg=+$('sg').value;draw();};
+$('stp').onclick=()=>{P.st=P.st>=40?1:P.st+1;draw();};$('rs').onclick=()=>{P.st=0;draw();};
+{const c=$('c0');let dr=false;const mvp=e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left-G0.ox)/G0.S,y=(G0.oy-(e.clientY-r.top))/G0.S;if(Math.hypot(x,y)>1e-3){P.v0=[x,y];P.st=0;draw();}};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);mvp(e);};c.onpointermove=e=>{if(dr)mvp(e);};c.onpointerup=c.onpointercancel=()=>{dr=false;};}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+$('stp').textContent=T.step;$('rs').textContent=T.reset;
+window._t={P,run,eig2,target,ang,chain,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

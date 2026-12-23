@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cuadratura de Gauss: nodos y pesos óptimos</title>
+<meta name="description" content="Aplicación interactiva: nodos que mueves con el ratón y los pesos que hacen exacta la integración de polinomios. El grado de exactitud, los nodos de Gauss–Legendre como raíces de los polinomios de Legendre, la comparación con Newton–Cotes, Clenshaw–Curtis y los trapecios, el periodo de un péndulo.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/gauss/">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/gauss/ro.html">
+<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/gauss/es.html">
+<link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/gauss/">
+<link rel="canonical" href="https://adrianradu.com/numerical/gauss/es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La cuadratura de Gauss: nodos y pesos óptimos">
+<meta property="og:description" content="Aplicación interactiva: nodos que mueves con el ratón y los pesos que hacen exacta la integración de polinomios. El grado de exactitud, los nodos de Gauss–Legendre como raíces de los polinomios de Legendre, la comparación con Newton–Cotes, Clenshaw–Curtis y los trapecios, el periodo de un péndulo.">
+<meta property="og:url" content="https://adrianradu.com/numerical/gauss/es.html">
+<meta property="og:image" content="https://adrianradu.com/numerical/gauss/og-es.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1650;--panel:#1c0e38;--ink:#ffffff;--dim:#dccdf7;--line:#5d3c99;--sky:#c9a7ff;--fx:#ff6fb5;--fy:#8be36b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+.nv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}.nv a{color:var(--sky);text-decoration:none}
+h1{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#ece3ff;font-size:18px;text-align:justify;max-width:66%}
+.hl{white-space:nowrap;padding:0 4px;border-radius:4px;color:#fff}.hw{background:rgba(255,255,255,.18)}.hc{background:rgba(201,167,255,.30)}.hb{background:rgba(255,209,102,.30)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;padding:16px max(5vw,16px) 32px;max-width:1240px;margin:auto}
+.figs{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;width:100%;background:var(--panel);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3}.figs{grid-column:1;grid-row:1}
+h2{font-size:15px;font-weight:600;margin:6px 0 -6px;color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th{font-weight:600;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);color:var(--dim)}
+td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}label b{color:var(--ink);font-weight:600}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--sky);min-height:44px;margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#7240d6;border:0;border-radius:22px;min-height:44px;padding:0 12px;width:100%}button:hover{background:#8552ea}button.al{background:#c2335f}button.al:hover{background:#d9446f}
+#opb{background:none;border:1px solid var(--sky);color:var(--sky)}#opb:hover{background:rgba(201,167,255,.12)}
+.ops{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;font-size:14px;color:var(--dim)}.ops h3{color:var(--sky);font-size:15px;margin:10px 0 4px}.ops p{margin:4px 0;text-align:justify}.ops ol{margin:4px 0;padding-left:20px}.ops b{color:#fff}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:38px;margin:0;color:var(--ink)}.ck input{width:20px;height:20px;margin:0;accent-color:var(--sky);flex:none}
+.cap{margin:0;font-size:13px;color:var(--dim);text-align:justify}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.fb{color:var(--sky);font-size:14px;margin:0}
+.notes{grid-column:1;grid-row:2;align-self:start;color:var(--dim);font-size:14px}
+.notes p{margin:0 0 6px;text-align:justify}
+details{margin:0 0 6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--sky);font-weight:600}
+details p{margin:6px 0 2px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}aside,.figs,.notes{grid-column:auto;grid-row:auto}header p{max-width:none}}
+#f0{aspect-ratio:16/9}#f1{aspect-ratio:1/1}#f2{aspect-ratio:16/8}#tb td:first-child{white-space:normal;color:var(--dim)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
+.pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
+#c0{touch-action:pan-y}
+.extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
+.tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
+</style><style>#ml{width:100%;border-collapse:collapse;font-size:13px}#ml th{color:var(--sky);font-weight:600;text-align:right;padding:2px 6px;border-bottom:1px solid var(--line)}#ml td{text-align:right;padding:2px 6px;border:0;color:#fff}#ml tr[data-k]{cursor:pointer}#ml tr[data-k]:hover{background:rgba(201,167,255,.12)}#ml tr.on{background:rgba(255,209,102,.25)}</style>
+<style>#f0{aspect-ratio:16/10}#f1{aspect-ratio:5/4}@media(max-width:600px){#f0{aspect-ratio:4/3}}</style></head><body>
+<header><nav class="nv"><span><a href="../../es.html">← Inicio</a> · <a href="../es.html">← Métodos numéricos</a></span><span><a href="index.html">English</a> · <a href="ro.html">Română</a> · <a href="es.html">Español</a></span></nav><div class="tit"><h1>La cuadratura de Gauss: nodos y pesos óptimos</h1><button type="button" id="terms" aria-controls="termsText" aria-expanded="false" onclick="var p=document.getElementById('termsText');p.hidden=!p.hidden;this.classList.toggle('on',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden))">Condiciones de uso</button></div>
+<div id="termsText" hidden>
+<p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
+<p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+</div>
+<p>Con n valores de la función, una regla de integración con nodos fijos puede integrar exactamente polinomios hasta el grado n − 1. Si <span class="hl hw">eliges también los nodos</span>, ganas n grados más: la regla de Gauss es <span class="hl hc">exacta hasta el grado 2n − 1</span>. Los nodos adecuados no son equiespaciados, sino <span class="hl hb">las raíces de los polinomios de Legendre</span>.</p></header>
+<main>
+<div class="figs">
+<div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Cuadratura de Gauss — figura 1 de 3: la función, los nodos que se arrastran, el polinomio de interpolación y los pesos"></canvas></div>
+<div class="duo">
+<div class="fig" id="f1"><canvas id="c1" role="img" aria-label="Cuadratura de Gauss — figura 2 de 3: el error relativo frente al número de nodos, para cuatro familias de reglas"></canvas></div>
+<div class="pc"><h3>Cómo se construye la regla</h3><ol id="pc"></ol><div id="now"></div></div>
+</div>
+<div class="fig" id="f2"><canvas id="c2" role="img" aria-label="Cuadratura de Gauss — figura 3 de 3: el error para cada monomio y el polinomio de Legendre con los nodos de Gauss y los nodos actuales"></canvas></div>
+<div class="ops" id="ops" hidden><p>Cada escenario parte de los ajustes iniciales: recarga la página o devuelve los controles a sus valores al cargarla. Los nodos se arrastran horizontalmente con el ratón o con el dedo en la figura superior; al primer movimiento, la colocación pasa a ser «nodos libres», y los pesos se recalculan en cada movimiento.</p>
+<h3>Escenario 1. Cuatro nodos, grado 7</h3><ol><li>Ajustes iniciales: eˣ en [−1, 1], 4 nodos de Gauss–Legendre. Mira la figura de abajo a la izquierda.</li></ol>
+<p><b>Qué observas:</b> la regla integra exactamente todos los monomios de x⁰ a x⁷ (barras verdes) y solo falla en x⁸; el grado de exactitud es 7 = 2n − 1. Para eˣ, el error relativo es 1,3·10⁻⁷ con solo cuatro valores de la función. Los nodos son exactamente las raíces del polinomio de Legendre P₄ (figura de abajo a la derecha), y todos los pesos son positivos y suman 2, la longitud del intervalo.</p>
+<h3>Escenario 2. Nodos movidos a mano</h3><ol><li>Arrastra con el ratón uno de los nodos, un poco, hacia un lado.</li></ol>
+<p><b>Qué observas:</b> los pesos se recalculan de inmediato, de modo que la regla sigue siendo exacta para los polinomios de grado como mucho 3. Pero el grado de exactitud baja de 7 a 3, y el error para eˣ crece varios órdenes de magnitud. Para nodos cualesquiera, n pesos solo pueden cumplir n condiciones; las posiciones de Gauss son las únicas para las que se cumplen gratis n condiciones más.</p>
+<h3>Escenario 3. Tres nodos</h3><ol><li>Pon n = 3 y compara, en la tabla, «equiespaciados», «Chebyshev» y «Gauss–Legendre».</li></ol>
+<p><b>Qué observas:</b> con los nodos −1, 0, 1 se obtiene la regla de Simpson, con pesos 1/3, 4/3, 1/3 y grado 3. La regla de Gauss con tres nodos usa los nodos 0 y ±√(3/5) ≈ ±0,7746, con pesos 8/9 y 5/9, y tiene grado 5. Con el mismo esfuerzo, gana dos grados.</p>
+<h3>Escenario 4. El polinomio x¹⁰</h3><ol><li>Elige x¹⁰ y aumenta n de 4 a 6, con los nodos de Gauss.</li></ol>
+<p><b>Qué observas:</b> con 5 nodos, el grado de exactitud es 9 y el error relativo es del 1,6 %. Con 6 nodos, el grado llega a 11 y el resultado es exacto, salvo el redondeo (10⁻¹⁵). El polinomio de interpolación por 6 puntos no coincide con x¹⁰, pero su área sí: los errores por encima y por debajo se compensan exactamente.</p>
+<h3>Escenario 5. La función de Runge</h3><ol><li>Elige 1/(1 + 25x²) y sigue el error en la figura de la izquierda para n hasta 40.</li></ol>
+<p><b>Qué observas:</b> las reglas de Newton–Cotes, con nodos equiespaciados, no convergen: el error llega a 5,7 para n = 24 y a 1300 para n = 40. La causa se ve en los pesos: ya desde 9 nodos aparecen pesos negativos y la suma de |wᵢ| crece deprisa, así que se amplifican los errores de redondeo y las oscilaciones de Runge. Gauss y Clenshaw–Curtis tienen pesos positivos y convergen (2·10⁻⁷ para n = 40).</p>
+<h3>Escenario 6. Funciones no suaves</h3><ol><li>Elige |x| y después √(1 − x²).</li></ol>
+<p><b>Qué observas:</b> la ventaja de Gauss casi desaparece: para |x|, con 40 nodos, el error es 5·10⁻⁴, como con los trapecios. La fórmula del error contiene la derivada de orden 2n, que para estas funciones no existe. Para √(1 − x²), el remedio es incluir la raíz en el peso de la regla: las reglas de Gauss–Chebyshev integran exactamente estas funciones.</p>
+<h3>Escenario 7. El periodo del péndulo</h3><ol><li>Elige «péndulo, θ₀ = 150°» y lee la última fila de la tabla.</li></ol>
+<p><b>Qué observas:</b> el periodo de un péndulo con una amplitud de 150° es T = 1,7622·T₀, un 76 % mayor que el periodo de las oscilaciones pequeñas. Se expresa mediante una integral elíptica, que la regla de Gauss calcula con 8 nodos con un error de 1,3·10⁻⁵ y con 16 nodos con 1,1·10⁻¹⁰. El valor exacto se obtiene con la media aritmético-geométrica, también un resultado de Gauss.</p>
+
+</div>
+</div>
+<aside>
+<h2>La función</h2>
+<div><label for="fn">Integrando en [−1, 1]</label><select id="fn"><option value="exp" selected>eˣ</option><option value="cos">cos(πx/2)</option><option value="pol">x¹⁰</option><option value="run">1/(1 + 25x²)</option><option value="abs">|x|</option><option value="semi">√(1 − x²)</option><option value="pend">péndulo, θ₀ = 150°</option></select></div>
+<label class="ck"><input type="checkbox" id="ip" checked>mostrar el polinomio de interpolación</label>
+<h2>Los nodos</h2>
+<div><label for="n">Número de nodos n: <b id="nv"></b></label><input id="n" type="range" min="1" max="16" step="1" value="4"></div>
+<div><label for="k">Colocación de los nodos</label><select id="k"><option value="ga" selected>Gauss–Legendre</option><option value="nc">equiespaciados (Newton–Cotes)</option><option value="cc">Chebyshev (Clenshaw–Curtis)</option><option value="tr">trapecios</option><option value="free">nodos libres (arrástralos)</option></select></div>
+<button id="opb"></button><table><tbody id="tb"></tbody></table>
+<p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
+<script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
+document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
+  if(h.indexOf('subject=')<0)h+=(h.indexOf('?')<0?'?':'&')+'subject='+encodeURIComponent(document.title);
+  if(h.indexOf('body=')<0)h+='&body=';
+  if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
+  this.href=h;});
+</script>
+<p class="fb"><button id="qzb"></button></p>
+<p class="fb" id="rate"></p>
+<script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
+const d=document.getElementById('rate'),A=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/').filter(s=>s&&!s.includes('.')).join('-'),K='rated-'+A,
+  L={ro:['Notează aplicația:','Mulțumesc!','Nota nu a putut fi trimisă acum (statisticile sunt blocate sau încă se încarcă); încearcă din nou.'],es:['Valora esta aplicación:','¡Gracias!','No se ha podido enviar la valoración ahora (las estadísticas están bloqueadas o todavía se cargan); inténtalo de nuevo.']}[document.documentElement.lang]||['Rate this app:','Thank you!','The rating could not be sent now (statistics are blocked or still loading); please try again.'];
+let v=0;try{v=+localStorage.getItem(K)||0;}catch(e){}
+const show=()=>{d.textContent=`${L[1]} ${'★'.repeat(v)}${'☆'.repeat(5-v)}`;};
+if(v)show();else{d.append(L[0]+' ');const bs=[];
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='☆';b.title=i+'/5';
+    b.style.cssText='width:auto;display:inline;flex:none;margin:0;background:none;border:0;padding:0 2px;min-height:0;font-size:22px;line-height:1;color:#ffd166;cursor:pointer;vertical-align:middle';
+    b.onmouseenter=b.onfocus=()=>bs.forEach((c,j)=>c.textContent=j<i?'★':'☆');
+    b.onclick=()=>{if(!(window.goatcounter&&goatcounter.count)){let e=d.querySelector('.rerr');if(!e){e=document.createElement('span');e.className='rerr';e.style.cssText='display:block;font-size:13px;color:#ff9ab5';d.append(e);}e.textContent=L[2];return;}   // nothing is stored unless the vote can be sent
+      goatcounter.count({path:`rate-${A}-${i}`,title:`${A} ${i}/5`,event:true});
+      v=i;try{localStorage.setItem(K,i);}catch(e){}show();};
+    bs.push(b);d.append(b);}
+  d.onmouseleave=()=>bs.forEach(c=>c.textContent='☆');}}
+</script>
+</aside>
+<div class="notes">
+<h2>Notas</h2>
+<details><summary>Los pesos para nodos dados</summary><p>Para n nodos distintos, los pesos se eligen de modo que la regla integre exactamente los polinomios de grado como mucho n − 1. Las condiciones forman un sistema lineal; la aplicación lo escribe en la base de los polinomios de Legendre, Σ wᵢ Pⱼ(xᵢ) = ∫Pⱼ dx, que vale 2 para j = 0 y 0 en los demás casos, porque en la base de monomios el sistema estaría mal condicionado. De forma equivalente, la regla integra exactamente el polinomio de interpolación por los n puntos.</p></details>
+<details><summary>Por qué las raíces de Pₙ</summary><p>Todo polinomio p de grado como mucho 2n − 1 se escribe p = q·Pₙ + r, con q y r de grado como mucho n − 1. El polinomio Pₙ es ortogonal a todos los polinomios de grado menor, así que ∫q·Pₙ dx = 0. Si los nodos son las raíces de Pₙ, el término q·Pₙ también se anula en los nodos, y la regla integra exactamente el resto r. El error es proporcional a f⁽²ⁿ⁾, y los pesos son wᵢ = 2/[(1 − xᵢ²)Pₙ′(xᵢ)²], todos positivos.</p></details>
+<details><summary>El cálculo de los nodos</summary><p>La aplicación halla las raíces de Pₙ con el método de Newton, partiendo de la aproximación cos(π(i − 1/4)/(n + 1/2)) y evaluando Pₙ mediante la recurrencia (k + 1)Pₖ₊₁ = (2k + 1)xPₖ − kPₖ₋₁. Una alternativa es el algoritmo de Golub–Welsch: los nodos son los valores propios de una matriz tridiagonal simétrica.</p></details>
+<details><summary>La estabilidad y la suma de los pesos</summary><p>Si los valores de la función tienen errores de como mucho ε, el error del resultado es como mucho ε·Σ|wᵢ|. Para pesos positivos la suma es 2; para Newton–Cotes con muchos nodos crece exponencialmente. Por eso, en la práctica se usan reglas de Newton–Cotes de grado bajo, compuestas en subintervalos.</p></details>
+<p>Simplificaciones: el intervalo es [−1, 1], y cualquier intervalo [a, b] se reduce a él con un cambio lineal de variable; para el péndulo, el ángulo φ ∈ [0, π/2] se transformó así; los nodos libres deben ser distintos; la regla de los trapecios se da solo para comparar.</p>
+<p>Fuentes: C. F. Gauss, <i>Methodus nova integralium valores per approximationem inveniendi</i> (1814); C. G. J. Jacobi, J. Reine Angew. Math. 1, 301 (1826); G. H. Golub, J. H. Welsch, Math. Comp. 23, 221 (1969); C. W. Clenshaw, A. R. Curtis, Numer. Math. 2, 197 (1960); L. N. Trefethen, SIAM Review 50, 67 (2008); P. J. Davis, P. Rabinowitz, <i>Methods of Numerical Integration</i> (1984). Aplicaciones relacionadas en esta serie: <a href="../quadrature/es.html" style="color:var(--sky)">la integración numérica</a>, <a href="../lagrange/es.html" style="color:var(--sky)">la interpolación de Lagrange</a>.</p>
+<section class="extra">
+<h2>Más allá del simulador: dónde se usan los nodos de Gauss</h2>
+<p>Lectura opcional: de los elementos finitos a la mecánica cuántica.</p>
+<details><summary>En los programas de elementos finitos</summary>
+<p>Las matrices de rigidez y de masa de cada elemento se calculan casi siempre con la cuadratura de Gauss: los elementos de segundo orden suelen usar 2 × 2 o 3 × 3 puntos por elemento. Las posiciones de estos puntos aparecen en los manuales de mecánica de estructuras como los «puntos de Gauss», donde también se dan las tensiones, porque allí son más precisas.</p>
+</details>
+<details><summary>Otros pesos, otros polinomios</summary>
+<p>La misma idea funciona para integrales con un peso: para e^(−x²) en todo el eje se usan los polinomios de Hermite, y para e^(−x) en [0, ∞), los de Laguerre. Son exactamente las funciones que aparecen en el oscilador armónico cuántico y en el átomo de hidrógeno, y las reglas correspondientes se usan para las integrales de la química cuántica.</p>
+</details>
+<details><summary>Gauss y el cálculo a mano</summary>
+<p>Gauss publicó el método en 1814, para cálculos astronómicos hechos a mano, en los que cada valor de la función costaba horas de trabajo. La ganancia de precisión con el mismo número de evaluaciones importaba entonces como hoy, cuando una sola evaluación puede ser una simulación entera.</p>
+</details>
+</section>
+
+</div>
+</main>
+<script>
+const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"com":"Comentarios","subj":"Opinión: la cuadratura de Gauss",
+ "pc":["eliges n nodos x₁ … xₙ en [−1, 1]","pesos wᵢ: la regla integra Pⱼ exactamente, j = 0 … n − 1","I ≈ Σ wᵢ f(xᵢ)","nodos de Gauss: las raíces de Pₙ ⇒ exacta hasta el grado 2n − 1"],
+ "now":(n,d,e)=>`n = <b>${n}</b> nodos<br>exacta hasta el grado <b>${d}</b><br>error: <b>${e}</b>`,
+ "K":{"free":"nodos libres","nc":"equiespaciados (Newton–Cotes)","cc":"Chebyshev (Clenshaw–Curtis)","ga":"Gauss–Legendre","tr":"trapecios"},
+ "w":"pesos wᵢ","ip":"polinomio de interpolación","er":"Error relativo frente a n","sh":{"tr":"trapecios","nc":"Newton–Cotes","cc":"Clenshaw–Curtis","ga":"Gauss"},"nn":"n","ex":"Exactitud en los monomios xʲ","jj":"grado j","ok":"exacto","pl":"Polinomio de Legendre Pₙ(x) y los nodos",
+ "tb":["Número de nodos","Grado de exactitud","Resultado de la regla","Integral exacta","Error relativo","Suma de |wᵢ| (2 si todos son positivos)","Periodo del péndulo T/T₀"],
+ "F":{"exp":"eˣ","cos":"cos(πx/2)","run":"1/(1 + 25x²)","abs":"|x|","semi":"√(1 − x²)","pol":"x¹⁰","pend":"péndulo, θ₀ = 150°"},"of":"de"};
+const $=i=>document.getElementById(i),TAU=2*Math.PI;
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(!isFinite(x))return '—';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return (e>=-2&&e<=3)?dec(x,Math.max(d,d-e)):dec(m,d)+'·10'+sup(e);};
+const agm=(a,b)=>{for(let i=0;i<40;i++){const c=(a+b)/2;b=Math.sqrt(a*b);a=c;}return a;};
+const kp=Math.sin(75*Math.PI/180);// k = sin(θ₀/2), θ₀ = 150°
+const FN={exp:{f:Math.exp,I:Math.E-1/Math.E},cos:{f:x=>Math.cos(Math.PI*x/2),I:4/Math.PI},run:{f:x=>1/(1+25*x*x),I:.4*Math.atan(5)},abs:{f:Math.abs,I:1},
+ semi:{f:x=>Math.sqrt(Math.max(0,1-x*x)),I:Math.PI/2},pol:{f:x=>x**10,I:2/11},pend:{f:x=>Math.PI/4/Math.sqrt(1-kp*kp*Math.sin(Math.PI*(x+1)/4)**2),I:Math.PI/2/agm(1,Math.sqrt(1-kp*kp))}};
+// Legendre P_0..P_m at x
+function leg(m,x){const p=[1,x];for(let k=1;k<m;k++)p.push(((2*k+1)*x*p[k]-k*p[k-1])/(k+1));return p.slice(0,m+1);}
+function gaussNodes(n){const x=[],w=[];for(let i=1;i<=n;i++){let z=Math.cos(Math.PI*(i-.25)/(n+.5)),dp=1;for(let it=0;it<100;it++){const p=leg(n,z),pn=p[n],pm=n?p[n-1]:0;dp=n*(z*pn-pm)/(z*z-1);const dz=pn/dp;z-=dz;if(Math.abs(dz)<1e-16)break;}x.push(-z);w.push(2/((1-z*z)*dp*dp));}return{x,w};}
+function solve(A,b){const n=b.length;A=A.map(r=>r.slice());b=b.slice();for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;[A[k],A[p]]=[A[p],A[k]];[b[k],b[p]]=[b[p],b[k]];if(Math.abs(A[k][k])<1e-300)return null;
+  for(let i=k+1;i<n;i++){const m=A[i][k]/A[k][k];for(let j=k;j<n;j++)A[i][j]-=m*A[k][j];b[i]-=m*b[k];}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i];}return x;}
+// interpolatory weights for arbitrary distinct nodes (Legendre basis keeps the system well scaled)
+function weights(x){const n=x.length,A=[...Array(n)].map((_,j)=>x.map(xi=>leg(n,xi)[j])),b=[...Array(n)].map((_,j)=>j?0:2);return solve(A,b)||Array(n).fill(NaN);}
+function nodesOf(k,n){if(k==='ga')return gaussNodes(n).x;if(n===1)return[0];if(k==='nc'||k==='tr')return[...Array(n)].map((_,i)=>-1+2*i/(n-1));return[...Array(n)].map((_,i)=>-Math.cos(Math.PI*i/(n-1)));}
+function ruleW(k,x){const n=x.length;if(k==='ga'&&n>1)return gaussNodes(n).w;if(k==='tr')return n===1?[2]:x.map((_,i)=>(i===0||i===n-1?1:2)/(n-1));return weights(x);}
+const quad=(x,w,f)=>x.reduce((s,xi,i)=>s+w[i]*f(xi),0);
+function exactness(x,w){const n=x.length;let d=-1;for(let j=0;j<=2*n+1;j++){const m=j%2?0:2/(j+1),q=quad(x,w,t=>t**j);if(Math.abs(q-m)<1e-9*Math.max(1,Math.abs(m)))d=j;else break;}return d;}
+const P={fn:'exp',k:'ga',n:4,x:nodesOf('ga',4),sel:-1};
+// ---- drawing
+const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
+  for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
+const F12='12px "Hanken Grotesk",system-ui,sans-serif',F14='600 14px "Hanken Grotesk",system-ui,sans-serif';
+function lab(cx,t,x,y,al='left',col='#dccdf7',f=F12){cx.font=f;cx.textAlign=al;cx.fillStyle=col;cx.fillText(t,x,y);}
+const COL={nc:'#ff9f5a',cc:'#8be36b',ga:'#5ff5f0',tr:'#ff6fb5',free:'#ffd166'};
+let G0={};
+function draw0(){const{x:cx,W,H}=CV[0],F=FN[P.fn],f=F.f,x=P.x,w=ruleW(P.k,x);cx.clearRect(0,0,W,H);
+  const nar=W<560,L=40,R=W-20,Tp=nar?50:34,B=H*.62,wT=B+46,wB=H-22,X=t=>L+(R-L)*(t+1)/2;const ys=[...Array(401)].map((_,i)=>f(-1+2*i/400));let lo=Math.min(0,...ys),hi=Math.max(...ys);const pd=.12*(hi-lo||1);lo-=pd;hi+=pd;const Y=y=>B-(B-Tp)*(y-lo)/(hi-lo);
+  G0={L,R,X,B,Tp,wT,wB};cx.strokeStyle='rgba(201,167,255,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(R,Y(0));cx.stroke();
+  // interpolating polynomial (barycentric), only if nodes are distinct
+  const n=x.length,fx=x.map(f),ok=x.every((a,i)=>x.every((b,j)=>i===j||Math.abs(a-b)>1e-9));
+  if(ok&&$('ip').checked){const bw=x.map((a,i)=>1/x.reduce((p,b,j)=>j===i?p:p*(a-b),1));cx.save();cx.beginPath();cx.rect(L,Tp-10,R-L,B-Tp+10);cx.clip();cx.fillStyle='rgba(255,209,102,.13)';cx.strokeStyle='#ffd166';cx.setLineDash([6,4]);cx.lineWidth=1.8;cx.beginPath();cx.moveTo(X(-1),Y(0));
+    for(let i=0;i<=400;i++){const t=-1+2*i/400;let num=0,den=0,hit=-1;for(let k=0;k<n;k++){const d=t-x[k];if(Math.abs(d)<1e-13){hit=k;break;}num+=bw[k]*fx[k]/d;den+=bw[k]/d;}const p=hit>=0?fx[hit]:num/den;cx.lineTo(X(t),Y(Math.max(lo-10*(hi-lo),Math.min(hi+10*(hi-lo),p))));}
+    cx.lineTo(X(1),Y(0));cx.closePath();cx.fill();cx.stroke();cx.setLineDash([]);cx.restore();}
+  cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.beginPath();ys.forEach((y,i)=>{const t=-1+2*i/400;i?cx.lineTo(X(t),Y(y)):cx.moveTo(X(t),Y(y));});cx.stroke();
+  x.forEach((t,i)=>{cx.strokeStyle='rgba(255,209,102,.35)';cx.beginPath();cx.moveTo(X(t),Y(fx[i]));cx.lineTo(X(t),wB);cx.stroke();cx.fillStyle=i===P.sel?'#fff':COL[P.k];cx.beginPath();cx.arc(X(t),Y(fx[i]),6,0,TAU);cx.fill();});
+  // weights strip
+  const wm=Math.max(1e-9,...w.map(v=>Math.abs(v))),neg=w.some(v=>v<0),z=neg?(wT+wB)/2:wB;cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L,z);cx.lineTo(R,z);cx.stroke();
+  w.forEach((v,i)=>{const h=(neg?(wB-wT)/2:wB-wT)*v/wm;cx.strokeStyle=v<0?'#ff6fb5':'#5ff5f0';cx.lineWidth=3;cx.beginPath();cx.moveTo(X(x[i]),z);cx.lineTo(X(x[i]),z-h);cx.stroke();cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(X(x[i]),z-h,3.5,0,TAU);cx.fill();});
+  lab(cx,T.w+'  (max |w| = '+sci(wm,3)+')',L,wT-12);lab(cx,'−1',X(-1),B+16,'center');lab(cx,'1',X(1),B+16,'center');lab(cx,'0',X(0),B+16,'center');
+  lab(cx,T.F[P.fn]+'   ·   '+T.K[P.k]+`, n = ${n}`,14,20,'left','#c9a7ff',F14);if($('ip').checked){cx.setLineDash([6,4]);cx.strokeStyle='#ffd166';cx.beginPath();const ly=nar?36:16,lx=nar?14:R-150;cx.moveTo(lx,ly);cx.lineTo(lx+22,ly);cx.stroke();cx.setLineDash([]);lab(cx,T.ip,lx+28,ly+4);}}
+function errFor(k,n){const x=nodesOf(k,n),w=ruleW(k,x),F=FN[P.fn];return Math.abs(quad(x,w,F.f)-F.I)/Math.abs(F.I);}
+function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.er,W/2,20,'center','#c9a7ff',F14);const NM=40,L=48,R=W-14,Tp=38,B=H-58,X=n=>L+(R-L)*(n-1)/(NM-1),Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(2,Math.log10(Math.max(e,1e-30))))+16)/18;
+  cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;for(let e=-16;e<=0;e+=4){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-6,Y(10**e)+4,'right');}[1,10,20,30].forEach(n=>lab(cx,String(n),X(n),B+16,'center'));lab(cx,'40   '+T.nn,R,B+16,'right');
+  let li=0;for(const k of['tr','nc','cc','ga']){cx.strokeStyle=COL[k];cx.lineWidth=k===P.k?2.6:1.4;cx.beginPath();for(let n=1;n<=NM;n++){const e=errFor(k,n);n>1?cx.lineTo(X(n),Y(e)):cx.moveTo(X(n),Y(e));}cx.stroke();const lx=L+(R-L)*(li%2)/2,ly=H-24+14*Math.floor(li/2);cx.fillStyle=COL[k];cx.fillRect(lx,ly-4,14,3);lab(cx,T.sh[k],lx+18,ly,'left',COL[k]);li++;}
+  const F=FN[P.fn],w=ruleW(P.k,P.x),e=Math.abs(quad(P.x,w,F.f)-F.I)/Math.abs(F.I);cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(P.n),Y(e),5,0,TAU);cx.fill();}
+function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const x=P.x,wt=ruleW(P.k,x),n=x.length,J=2*n+1;
+  lab(cx,T.ex,14,20,'left','#c9a7ff',F14);const L=40,R=w-14,Tp=40,B=hh-36,bw=(R-L)/(J+1),Y=e=>B-(B-Tp)*(Math.max(-16,Math.min(1,Math.log10(Math.max(e,1e-17))))+16)/17;
+  cx.strokeStyle='rgba(201,167,255,.18)';for(const e of[-16,-8,0]){cx.beginPath();cx.moveTo(L,Y(10**e));cx.lineTo(R,Y(10**e));cx.stroke();lab(cx,'10'+sup(e),L-4,Y(10**e)+4,'right');}
+  for(let j=0;j<=J;j++){const m=j%2?0:2/(j+1),e=Math.abs(quad(x,wt,t=>t**j)-m)/Math.max(.01,m),good=e<1e-9;cx.fillStyle=good?'#8be36b':'#ff6fb5';const y=good?B-4:Y(e);cx.fillRect(L+j*bw+2,y,Math.max(1,bw-4),B-y);if(bw>14||j%2===0)lab(cx,String(j),L+j*bw+bw/2,B+14,'center');}
+  lab(cx,T.jj,R,B+28,'right');cx.fillStyle='#8be36b';cx.fillRect(L,B+20,10,8);lab(cx,T.ok,L+14,B+28);
+  const ox=vert?0:w,oy=vert?hh:0;lab(cx,T.pl.replace('ₙ',n>9?'':'ₙ'),ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+40,R2=ox+w-14,T2=oy+40,B2=oy+hh-26,X2=t=>L2+(R2-L2)*(t+1)/2,Y2=v=>(T2+B2)/2-(B2-T2)/2*v/1.05;
+  cx.strokeStyle='rgba(201,167,255,.35)';cx.beginPath();cx.moveTo(L2,Y2(0));cx.lineTo(R2,Y2(0));cx.stroke();cx.strokeStyle='#c9a7ff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=300;i++){const t=-1+2*i/300,v=leg(n,t)[n];i?cx.lineTo(X2(t),Y2(v)):cx.moveTo(X2(t),Y2(v));}cx.stroke();
+  gaussNodes(n).x.forEach(t=>{cx.strokeStyle='#5ff5f0';cx.lineWidth=1.5;cx.beginPath();cx.arc(X2(t),Y2(0),7,0,TAU);cx.stroke();});x.forEach(t=>{cx.fillStyle=COL[P.k];cx.beginPath();cx.arc(X2(t),Y2(0),3.5,0,TAU);cx.fill();});
+  lab(cx,'−1',X2(-1),B2+16,'center');lab(cx,'1',X2(1),B2+16,'center');}
+function panel(){$('pc').innerHTML=T.pc.map(t=>`<li>${t}</li>`).join('');const F=FN[P.fn],w=ruleW(P.k,P.x),I=quad(P.x,w,F.f);$('now').innerHTML=T.now(P.x.length,exactness(P.x,w),sci(I-F.I,3));}
+function table(){const F=FN[P.fn],w=ruleW(P.k,P.x),I=quad(P.x,w,F.f),sw=w.reduce((s,v)=>s+Math.abs(v),0);
+  const r=[[T.tb[0],String(P.x.length)],[T.tb[1],String(exactness(P.x,w))],[T.tb[2],I.toPrecision(12).replace('.',T.dec)],[T.tb[3],F.I.toPrecision(12).replace('.',T.dec)],[T.tb[4],sci(Math.abs(I-F.I)/Math.abs(F.I),3)],[T.tb[5],sci(sw,4)],[T.tb[6],P.fn==='pend'?dec(2*I/Math.PI,6):'—']];
+  $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
+function mail(){const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`f ${P.fn}, nodes ${P.k}, n ${P.x.length}`)}`;}
+function draw(){draw0();draw1();draw2();panel();table();mail();$('nv').textContent=P.n;}
+function place(){P.x=nodesOf(P.k==='free'?'cc':P.k,P.n);P.sel=-1;draw();}
+$('fn').onchange=()=>{P.fn=$('fn').value;draw();};$('k').onchange=()=>{P.k=$('k').value;if(P.k!=='free')place();else draw();};$('n').oninput=()=>{P.n=+$('n').value;place();};$('ip').onchange=draw;
+// dragging nodes on figure 1
+{const c=$('c0');let drag=-1;const px=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ c.addEventListener('pointerdown',e=>{const[mx]=px(e);let b=-1,bd=18;P.x.forEach((t,i)=>{const d=Math.abs(G0.X(t)-mx);if(d<bd){bd=d;b=i;}});if(b<0)return;drag=b;P.sel=b;c.setPointerCapture(e.pointerId);e.preventDefault();draw();});
+ c.addEventListener('pointermove',e=>{if(drag<0)return;const[mx]=px(e);let t=-1+2*(mx-G0.L)/(G0.R-G0.L);t=Math.max(-1,Math.min(1,t));P.x[drag]=t;if(P.k!=='free'){P.k='free';$('k').value='free';}draw();});
+ const up=()=>{drag=-1;};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.style.touchAction='none';}
+{const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
+window._t={P,gaussNodes,weights,nodesOf,ruleW,quad,exactness,FN,errFor,draw};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();draw();},120);});fit();draw();
+</script>
+
+<div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd" data-d="2026-12-23T12:00"></span></div>
+<script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
+<script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

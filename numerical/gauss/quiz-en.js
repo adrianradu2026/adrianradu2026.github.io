@@ -1,0 +1,11 @@
+// Quiz questions for the Gaussian quadrature app (English).
+const QUIZ=[
+ {make(){const n=qr(2,12);return{q:`What is the degree of exactness of the Gauss–Legendre rule with ${n} nodes?`,a:2*n-1,u:"",tol:0.001,e:`The degree is 2n − 1 = ${2*n-1}.`};}},
+ {make(){const d=qr(3,21);const n=Math.ceil((d+1)/2);return{q:`At least how many Gauss–Legendre nodes are needed to integrate a polynomial of degree ${d} exactly?`,a:n,u:"",tol:0.001,e:`We need 2n − 1 ≥ ${d}, so n = ${n}.`};}},
+ {make(){const c=qr(1,9);const v=c*(5/9*Math.exp(-Math.sqrt(.6))+8/9+5/9*Math.exp(Math.sqrt(.6)));return{q:`Calculate the 3-node Gauss approximation of the integral of ${c}·eˣ on [−1, 1] (nodes 0, ±√(3/5); weights 8/9, 5/9).`,a:v,u:"",tol:0.001,e:`${c}·[8/9 + 5/9·(e^(−0.7746) + e^(0.7746))] = ${qf(v)}.`};}},
+ {make(){const a=qr(1,5);const v=2*a*a/3;return{q:`The 2-node Gauss rule, ±1/√3, has weights 1. Calculate the approximation of the integral of ${a}²x² on [−1, 1].`,a:v,u:"",tol:0.001,e:`${a*a}·(1/3 + 1/3) = ${qf(v)}, equal to the exact value, since degree 2 ≤ 3.`};}},
+ {q:"What is the sum of the weights of any rule that is exact for constants, on the interval [−1, 1]?",a:2,u:"",tol:0.001,e:"The integral of 1 on [−1, 1] is 2, so Σ wᵢ = 2."},
+ {q:"Why are the Gauss nodes the roots of the Legendre polynomial Pₙ?",o:["Pₙ is orthogonal to all polynomials of lower degree, and the term q·Pₙ vanishes at the nodes","because the roots of Pₙ are equally spaced","because Pₙ has integer coefficients"],a:0,e:"The remainder of the division by Pₙ is integrated exactly by interpolation, and the quotient does not contribute."},
+ {q:"Why are Newton–Cotes rules with many nodes not used?",o:["negative weights appear and the sum of |wᵢ| grows, amplifying the errors","because the nodes do not include the ends","because the degree of exactness decreases"],a:0,e:"From 9 nodes on, negative weights appear; the rule becomes unstable."},
+ {q:"For what kind of functions does the advantage of Gaussian quadrature almost disappear?",o:["for non-smooth functions, like |x|","for high-degree polynomials","for exponential functions"],a:0,e:"The error depends on the derivative of order 2n, which does not exist for |x|."},
+];
