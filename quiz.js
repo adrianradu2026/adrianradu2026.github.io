@@ -58,7 +58,7 @@ function quiz(btn){
   btn.textContent=L[0];
   const keep=()=>{const r=w.getBoundingClientRect();if(!r.width||w.style.bottom!=='auto')return;w.style.left=Math.max(0,Math.min(r.left,innerWidth-r.width))+'px';w.style.top=Math.max(0,Math.min(r.top,innerHeight-r.height))+'px';};
   btn.onclick=()=>{w.style.display='flex';bd.style.display='';bm.setAttribute('aria-expanded','true');if(!Q)start();keep();};addEventListener('resize',keep);
-  for(const k of['keydown','keyup','keypress'])w.addEventListener(k,e=>e.stopPropagation());
+  for(const k of['keydown','keyup','keypress'])w.addEventListener(k,e=>e.stopPropagation());addEventListener('keydown',e=>{if(e.key==='Escape')w.style.display='none';},true);
   bx.onclick=()=>{w.style.display='none';};
   bm.onclick=()=>{bd.style.display=bd.style.display?'':'none';bm.setAttribute('aria-expanded',String(!bd.style.display));keep();};
   const hd=w.querySelector('.hd');hd.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=w.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
