@@ -197,10 +197,10 @@ function plots(){let v=CV.c1;if(v){const cx=v.x,ym=Math.max(50,...pts.map(p=>p.r
   v=CV.c2;fa=fb=null;if(v){const cx=v.x,P=rows.filter(r=>r.c===cr()&&r.a===an()&&r.ok&&r.k!=='m'),{X,Y}=axes(v,0,4.5,0,0.8,'n','sin θ');let out=[];for(const[k,c,nm]of[['a','#ff4fb0','Kα'],['b','#9ec5e8','Kβ']]){const Q=P.filter(r=>r.k===k);if(!Q.length)continue;const xs=Q.map(r=>r.n),ys=Q.map(r=>Math.sin(rad(r.th)));dots(cx,X,Y,xs,ys,c);
       if(new Set(xs).size>=2){const f=origfit(xs,ys);let sr=0,sx=0;xs.forEach((q,j)=>{sr+=(ys[j]-f.b*q)**2;sx+=q*q;});f.sb=Math.sqrt(sr/(xs.length-1)/sx);k==='a'?fa=f:fb=f;fitline(cx,X,Y,f,0,4.4,c);out.push(`${nm}: ${T.slope} = <b>${dec(f.b,4)} ± ${dec(f.sb,4)}</b>`);}}$('fitr').innerHTML=out.length?out.join('; '):T.more;}}
 function table(){$('tb').innerHTML=rows.filter(r=>r.c===cr()&&r.a===an()).slice(-30).map((r,i)=>`<tr><td>${i+1}</td><td>${r.k==='m'?'λ<sub>min</sub>, '+dec(r.u,0)+' kV':(r.k==='a'?'Kα':'Kβ')+', n = '+r.n}</td><td>${dec(r.th,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plots();
-  mail(rows.map((r,i)=>`${i+1}: ${r.c}, ${r.a}, ${r.k}${r.k==='m'?' '+r.u+' kV':' n='+r.n}, theta = ${r.th} deg${r.ok?'':' (x)'}`).join('\n'));}
+  mail(rows.map((r,i)=>`${i+1}: ${r.c}, ${r.a}, ${r.k}${r.k==='m'?' '+r.u+' kV':' n='+r.n}, θ = ${r.th}°${r.ok?'':' (x)'}`).join('\n'));}
 $('ms').onclick=()=>{meas(+th().toFixed(1));plots();};$('sc').onclick=()=>{clearSp();for(let t=2.5;t<=45;t+=0.1)meas(+t.toFixed(1));plots();};
-$('rec').onclick=()=>{const k=$('ln').value,n=+$('nn').value,t=th();if(!pts.some(p=>Math.abs(p.t-t)<0.3)){$('msg').textContent=T.nosp;return;}let ok;if(k==='m'){ok=near(t,tmin(),0.35);$('msg').textContent=ok?'':T.notmin;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k==='m'&&r.u===UU()));}
-  else{const p=peak(k,n);ok=near(t,p,0.15);const oth=['a','b'].some(q=>[1,2,3,4].some(m=>near(t,peak(q,m),0.15)));$('msg').textContent=ok?'':oth?T.badpk:T.nopk;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k===k&&r.n===n));}rows.push({c:cr(),a:an(),k,n,th:+t.toFixed(1),u:UU(),ok});table();};
+$('rec').onclick=()=>{const k=$('ln').value,n=+$('nn').value,t=th();if(!pts.some(p=>Math.abs(p.t-t)<0.3)){$('msg').textContent=T.nosp;return;}let ok;if(k==='m'){ok=near(t,tmin(),0.35);$('msg').textContent=ok?'':T.notmin;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k==='m'&&r.u===UU()&&(ok||!r.ok)));}
+  else{const p=peak(k,n);ok=near(t,p,0.15);const oth=['a','b'].some(q=>[1,2,3,4].some(m=>near(t,peak(q,m),0.15)));$('msg').textContent=ok?'':oth?T.badpk:T.nopk;rows=rows.filter(r=>!(r.c===cr()&&r.a===an()&&r.k===k&&r.n===n&&(ok||!r.ok)));}rows.push({c:cr(),a:an(),k,n,th:+t.toFixed(1),u:UU(),ok});table();};
 $('clr').onclick=()=>{rows=rows.filter(r=>!(r.c===cr()&&r.a===an()));table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const la=num('la'),lb=num('lb'),d1=num('d1'),h=num('hh'),A=AN[an()],out=[],un=cr()==='un',M=rows.filter(r=>r.c===cr()&&r.a===an()&&r.ok&&r.k==='m').slice(-1)[0];
   if(!un&&isFinite(la)){if(!fa)out.push(T.more);else{const s=2*dd()*fa.b,ok=near(la,s,0.01*s);out.push(`<span ${okc(ok)}>λ(Kα): ${ok?T.okcalc+' ('+T.acc+' '+dec(A.a,2)+' pm)':T.badlam}</span>`);}}
@@ -209,7 +209,7 @@ $('chk').onclick=()=>{const la=num('la'),lb=num('lb'),d1=num('d1'),h=num('hh'),A
   if(isFinite(h)){if(!M)out.push(T.nomin);else{const s=QEH*M.u*2*dd()*Math.sin(rad(M.th)),ok=near(h,s,0.02*s);out.push(`<span ${okc(ok)}>h: ${ok?T.okcalc+' ('+T.acc+' 6'+T.dec+'626)':T.badh}</span>`);}}
   $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
 const QEH=1.602176634e-19*1000*1e-12/2.99792458e8*1e34;   // e·(1 kV)·(1 pm)/c in units of 1e-34 J·s
-for(const id of['cr','an','fl'])$(id).onchange=()=>{clearSp();table();};$('uu').oninput=()=>{clearSp();plots();};$('lg').onchange=plots;holdBtns([['bm',-6],['fm',-0.3],['fp',0.3],['bp',6]]);
+for(const id of['cr','an','fl'])$(id).onchange=()=>{clearSp();table();$('res').innerHTML='';};$('uu').oninput=()=>{clearSp();plots();};$('lg').onchange=plots;holdBtns([['bm',-6],['fm',-0.3],['fp',0.3],['bp',6]]);
 window.redraw=()=>{scene();plots();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;clicks(rate(+$('ts').value),D);if(hold){const s=$('ts');heldPosition=Math.max(2.5,Math.min(45,heldPosition+hold*D));s.value=heldPosition;plots();}scene();requestAnimationFrame(loop);})(last);$('ts').oninput=plots;table();window._t={peak,tmin};
 
 fit();

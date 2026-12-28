@@ -150,7 +150,7 @@ const GD=2.0036,GAM=GD*13.99625;                       // MHz per mT
 const Bax=(Math.random()<0.5?-1:1)*(0.02+0.02*Math.random());   // mT
 const SM={d:{w:0.27*(1+0.06*gauss()),a:1},r:{w:0.47*(1+0.06*gauss()),a:0.6},n:{w:1,a:0}};
 const RG={a:[30,50],b:[50,85],c:[85,130]},fX=45+60*Math.random(),PH0=(Math.random()<0.5?-1:1)*(15+25*Math.random());
-let rows=[],drift=0,dispI=0,last=performance.now(),acc=0,cur=[-1.5,1.5],dragc=-1,ph=0;
+let rows=[],dh=[],drift=0,dispI=0,last=performance.now(),acc=0,cur=[-1.5,1.5],dragc=-1,ph=0;
 const cfg=()=>({co:$('co').value,sa:$('sa').value,po:+$('po').value,I0:+$('ic').value,Im:+$('im').value,phs:+$('ph').value,xs:+$('xs').value,yg:+$('yg').value,md:$('md').value});
 const freq=c=>c.co==='x'?fX:RG[c.co][0]+(RG[c.co][1]-RG[c.co][0])*(+$('fr').value)/100+drift;
 const ires=(c,f)=>((f||freq(c))/GAM-c.po*Bax)/kc;                 // resonance current for the chosen polarity
@@ -187,19 +187,20 @@ function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${cname
 function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok&&r.co!=='x'),{X,Y}=axes(v,0,1.3,0,140,'I (A)','f (MHz)'),o=[];
   for(const[p,col,sg]of[[1,'#ff4fb0','+'],[-1,'#9ec5e8','−']]){const S=Q.filter(r=>r.po===p),xs=S.map(r=>r.I),ys=S.map(r=>r.f);dots(cx,X,Y,xs,ys,col);if(S.length>=2&&Math.max(...xs)-Math.min(...xs)>0.05){const g=linfit(xs,ys);fitline(cx,X,Y,g,0,1.3,col);o.push(`(${sg}) f = ${dec(g.a,2)} + ${dec(g.b,2)}·I`);}}
   $('fitr').innerHTML=o.length?o.join('<br>')+' (MHz, A)':T.needp;}
-$('rec').onclick=()=>{const c=cfg(),f=num('vf'),i=num('vi');if(!isFinite(i)||(c.co!=='x'&&!isFinite(f))){$('msg').textContent=T.need;return;}if(c.sa==='n'){$('msg').textContent=T.nos;return;}const centred=near(c.I0,ires(c),Math.max(0.003,SM[c.sa].w/(8*kc)));const ok=centred&&near(i,dispI,0.0025)&&(c.co==='x'||near(f,freq(c),0.035));rows.push({co:c.co,sa:c.sa,po:c.po,f:c.co==='x'?NaN:f,I:i,ok});$('msg').textContent=ok?'':centred?T.badr:"Centre the absorption dip before recording.";tbl();};
+$('rec').onclick=()=>{const c=cfg(),f=num('vf'),i=num('vi');if(!isFinite(i)||(c.co!=='x'&&!isFinite(f))){$('msg').textContent=T.need;return;}if(c.sa==='n'){$('msg').textContent=T.nos;return;}const centred=near(c.I0,ires(c),Math.max(0.003,SM[c.sa].w/(8*kc)));const ok=centred&&near(i,dispI,0.0025)&&(c.co==='x'||dh.concat([[0,drift]]).some(q=>near(f,freq(c)-drift+q[1],0.035)));rows.push({co:c.co,sa:c.sa,po:c.po,f:c.co==='x'?NaN:f,I:i,ok});$('msg').textContent=ok?'':centred?T.badr:"Centre the absorption dip before recording.";tbl();};
 $('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
 $('chk').onclick=()=>{const c=cfg(),o=[],g=num('rg'),w=num('rw'),b=num('rb'),fx=num('rx');
-  if(isFinite(g)){const ok=near(g,GD,0.015*GD);o.push(`<span ${okc(ok)}>g: ${ok?T.ok:T.badg}</span>`);}
+  if(isFinite(g)){const Q=rows.filter(r=>r.ok&&r.co!=='x'),sl=[1,-1].map(p=>{const S=Q.filter(r=>r.po===p),xs=S.map(r=>r.I);return S.length>=2&&Math.max(...xs)-Math.min(...xs)>0.05?linfit(xs,S.map(r=>r.f)).b:NaN;}).filter(isFinite);
+    if(!sl.length)o.push(T.needp);else{const gs=sl.reduce((p,q)=>p+q,0)/sl.length/(13.99625*kc),ok=near(g,gs,0.015*gs);o.push(`<span ${okc(ok)}>g: ${ok?T.ok:T.badg}</span>`);}}
   if(isFinite(w)){if(c.sa==='n')o.push(T.nos);else{const ok=near(w,SM[c.sa].w,0.15*SM[c.sa].w);o.push(`<span ${okc(ok)}>ΔB: ${ok?T.ok:T.badw}</span>`);}}
   if(isFinite(b)){const ok=near(Math.abs(b),Math.abs(Bax)*1000,6);o.push(`<span ${okc(ok)}>B∥: ${ok?T.ok:T.badb}</span>`);}
   if(isFinite(fx)){const ok=near(fx,fX,0.015*fX);o.push(`<span ${okc(ok)}>f_X: ${ok?T.ok:T.badx}</span>`);}
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const c=cfg();$('lic').innerHTML=`${T.ic}: <b>${dec(c.I0,3)} A</b>`;$('lim').innerHTML=`${T.im}: <b>${dec(c.Im,3)} A</b>`;$('lph').innerHTML=`${T.ph}: <b>${c.phs}°</b>`;$('lfr').innerHTML=c.co==='x'?T.frx:T.fr;$('fr').disabled=c.co==='x';$('vf').disabled=c.co==='x';}
-['co','sa','po','ic','im','ph','xs','yg','md','fr'].forEach(i=>$(i).addEventListener('input',info));
+['co','sa','po','ic','im','ph','xs','yg','md','fr'].forEach(i=>$(i).addEventListener('input',info));$('sa').addEventListener('input',()=>{$('res').innerHTML='';});
 const bump=d=>{const e=$('ic');e.value=Math.max(0,Math.min(1.5,+e.value+d)).toFixed(3);info();};
 $('i1m').onclick=()=>bump(-0.001);$('i1p').onclick=()=>bump(0.001);$('i2m').onclick=()=>bump(-0.01);$('i2p').onclick=()=>bump(0.01);
-function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;acc+=dt;ph+=dt*2.1;if(acc>0.35){acc=0;drift=Math.max(-0.03,Math.min(0.03,drift+0.004*gauss()));dispI=Math.max(0,+$('ic').value+0.0006*gauss());setup();}scope();requestAnimationFrame(loop);}
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;acc+=dt;ph+=dt*2.1;if(acc>0.35){acc=0;drift=Math.max(-0.03,Math.min(0.03,drift+0.004*gauss()));dh.push([now,drift]);while(dh[0][0]<now-10000)dh.shift();dispI=Math.max(0,+$('ic').value+0.0006*gauss());setup();}scope();requestAnimationFrame(loop);}
 window.redraw=()=>{setup();scope();gplot();};
 window._demo=()=>{$('co').value='b';$('fr').value='30';$('im').value='0.12';$('ph').value=String(Math.round(-PH0));info();const c=cfg();$('ic').value=ires(c).toFixed(3);cur=[-SM.d.w/kc/c.xs/2,SM.d.w/kc/c.xs/2];for(const co of['a','b','c'])for(const fr of[15,50,85])for(const po of[1,-1]){const f=RG[co][0]+(RG[co][1]-RG[co][0])*fr/100;rows.push({co,sa:'d',po,f,I:(f/GAM-po*Bax)/kc,ok:true});}info();tbl();dispI=+$('ic').value;setup();};
 window._t={kc,GAM,Bax,SM,fX,PH0,RC,ires,cfg,freq,rows:()=>rows};

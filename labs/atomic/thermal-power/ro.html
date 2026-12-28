@@ -172,7 +172,7 @@ $('chk').onclick=()=>{const r0=num('r0'),n=num('nx'),out=[],Q=rows.filter(r=>r.l
   if(isFinite(r0)){if(!Q.length)out.push(T.nor0);else{const ra=Q.reduce((a,r)=>a+r.u/r.i,0)/Q.length,s=ra/(1+AL*TA+BE*TA*TA),ok=near(r0,s,0.02*s);out.push(`<span ${okc(ok)}>R₀: ${ok?T.okcalc:T.badr0.replace('#',dec(TA,1))}</span>`);}}
   if(isFinite(n)){if(!lfit)out.push(T.more);else{const ok=near(n,lfit.b,0.02*Math.abs(lfit.b));out.push(`<span ${okc(ok)}>n: ${ok?T.okcalc+'; '+T.devi+': '+dec((n-4)/4*100,1)+' %':T.badn}</span>`);}}
   $('res').innerHTML=out.length?out.join('<br>'):T.needc;};
-$('dd').onchange=()=>{plot();$('res').textContent='';};$('md').onchange=setM;$('lp').onchange=setM;
+$('dd').onchange=()=>{plot();$('res').textContent='';};$('md').onchange=setM;$('lp').onchange=()=>{setM();$('res').innerHTML='';};
 function draw(){const o=op();nz=0.9*nz+0.1*gauss();uC=o[1]*(1+0.001*nz);iC=o[2]*(1+0.002*nz);thC=Math.max(0,o[3]*(1+0.004*nz)+(md()==='h'?0.002*nz:0));$('uv').textContent=md()==='r'?`U = ${dec(uC*1000,2)} mV`:`U = ${dec(uC,2)} V`;$('tv').textContent=`U_th = ${dec(thC,3)} mV`;$('av').textContent=`${T.amb}: ${dec(TA,1)} °C`;scene();}
 window.redraw=()=>{draw();plot();};(function loop(now){last=now;draw();requestAnimationFrame(loop);})(last);setM();window._t={op};
 

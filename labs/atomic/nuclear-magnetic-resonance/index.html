@@ -164,9 +164,9 @@ function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${T.ss[
 function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,c=cfg(),S=rows.filter(r=>r.ok&&r.s===c.s),xs=S.map(r=>r.B),ys=S.map(r=>r.f),{X,Y}=axes(v,0,750,0,22,'B (mT)','f (MHz)');dots(cx,X,Y,xs,ys);if(new Set(xs).size>=3){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,750);$('fitr').innerHTML=`f = ${dec(f.a,3)} + ${dec(f.b*1000,3)}·B (MHz, T)`;}else $('fitr').innerHTML=T.need3;}
 $('rec').onclick=()=>{const c=cfg(),s=SM[c.s],ok=Math.abs(Bres(c)-Bt(c))<Math.max(0.03,0.12*s.w);rows.push({s:c.s,f:c.f,B:Brd(c),ok});$('msg').textContent=ok?'':T.notc;tbl();};
 $('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
-$('chk').onclick=()=>{const o=[],a=num('r1'),b=num('r2'),x=num('r3');
-  if(isFinite(a)){const ok=near(a,5.5857,0.003*5.5857);o.push(`<span ${okc(ok)}>g<sub>p</sub>: ${ok?T.ok:T.bad1}</span>`);}
-  if(isFinite(b)){const ok=near(b,40.052,0.003*40.052);o.push(`<span ${okc(ok)}>γ<sub>F</sub>/2π: ${ok?T.ok:T.bad2}</span>`);}
+$('chk').onclick=()=>{const o=[],a=num('r1'),b=num('r2'),x=num('r3'),own=ss=>{const S=rows.filter(r=>r.ok&&ss.includes(r.s));return new Set(S.map(r=>r.B)).size>=3?linfit(S.map(r=>r.B),S.map(r=>r.f)).b*1000:NaN;};   // γ/2π (MHz/T) from the student's own line f(B)
+  if(isFinite(a)){const s=own(['wa','gl','ps'])/7.6226;if(!isFinite(s))o.push(T.need3);else{const ok=near(a,s,0.003*s);o.push(`<span ${okc(ok)}>g<sub>p</sub>: ${ok?T.ok:T.bad1}</span>`);}}
+  if(isFinite(b)){const s=own(['tf']);if(!isFinite(s))o.push(T.need3);else{const ok=near(b,s,0.003*s);o.push(`<span ${okc(ok)}>γ<sub>F</sub>/2π: ${ok?T.ok:T.bad2}</span>`);}}
   if(isFinite(x)){const q=XN[1]/7.6226,ok=near(x,q,0.005*q);o.push(`<span ${okc(ok)}>g<sub>X</sub>: ${ok?T.ok+' ('+XN[0]+')':T.bad1}</span>`);}
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const c=cfg();$('lff').innerHTML=`${T.fq}: <b>${dec(c.f,4)} MHz</b>`;$('lii').innerHTML=`${T.cur}: <b>${dec(c.I,4)} A</b>`;}

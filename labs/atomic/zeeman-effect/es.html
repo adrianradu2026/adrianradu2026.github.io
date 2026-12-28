@@ -194,7 +194,7 @@ function groups(){const G={};rows.filter(r=>r.ok).forEach(r=>{const g=(G[r.I]=G[
     for(const k of['i','m','o'])for(let p=1;p<3;p++){const a=R(p+k),b=R(p+1+k);if(a!==null&&b!==null)D.push(b-a);}for(let p=1;p<=3;p++){const a=R(p+'i'),b=R(p+'o');if(a!==null&&b!==null)d.push(b-a);}
     if(D.length&&d.length){const ds=av(d)/av(D)/(2*ND*DD*2);out.push({I:g.I,B:av(g.B),ds});}}return out.sort((a,b)=>a.B-b.B);}
 function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.I,1)}</td><td>${dec(r.B*1000,0)}</td><td>${r.p}</td><td>${T['k_'+r.k]}</td><td>${dec(r.D,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();
-  mail(`etalon d = 3.000 mm, n = 1.4567, f = 150 mm\n`+rows.map((r,i)=>`${i+1}: I = ${r.I} A, B = ${r.B} T, order ${r.p}, ${r.k}, D = ${r.D} mm ${r.ok?'ok':'x'}`).join('\n'));}
+  mail(`etalón d = 3,000 mm, n = 1,4567, f = 150 mm\n`+rows.map((r,i)=>`${i+1}: I = ${r.I} A, B = ${r.B} T, orden ${r.p}, ${r.k}, D = ${r.D} mm ${r.ok?'ok':'x'}`).join('\n'));}
 function gplot(){const v=CV.c3;if(!v)return;const G=groups(),cx=v.x,xs=G.map(g=>g.B),ys=G.map(g=>g.ds);$('fitr').innerHTML=G.map(g=>`B = ${dec(g.B*1000,0)} mT: Δ(1/λ) = ${dec(g.ds,4)} cm⁻¹`).join('<br>');
   const{X,Y}=axes(v,0,1.1,0,0.6,'B (T)','Δ(1/λ) (cm⁻¹)');dots(cx,X,Y,xs,ys);if(xs.length>=3){const f=linfit(xs,ys);fitline(cx,X,Y,f,0,1.1);$('fitr').innerHTML+=`<br>${T.slope} = ${dec(f.b,4)} cm⁻¹/T, ${T.icpt} = ${dec(f.a,4)} cm⁻¹`;}}
 $('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};

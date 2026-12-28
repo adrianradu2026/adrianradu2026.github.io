@@ -162,7 +162,7 @@ function plots(){const P=rows.filter(r=>r.t===tb()&&r.k===kk()&&r.ok&&r.i>0&&r.u
   $('fitr').innerHTML=out.length?out.join('<br>'):T.more;}
 function table(){$('res').textContent='';$('tb').innerHTML=rows.filter(r=>r.t===tb()&&r.k===kk()).sort((a,b)=>a.u-b.u).map((r,i)=>`<tr><td>${i+1}</td><td>${r.u}</td><td>${sig(r.i,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plots();mail(rows.map((r,i)=>`${i+1}: tube ${r.t}, step ${r.k}, Ua = ${r.u} V, Ia = ${r.i} mA${r.ok?'':' (x)'}`).join('\n'));}
 $('rec').onclick=()=>{draw();const i=num('ii'),rg=+$('rg').value,tr=cur(Ua(),kk());if(!isFinite(i)){$('msg').textContent=T.need;return;}if(tr>rg*1.02){$('msg').textContent=T.over;return;}const ok=i>=0&&i<=rg&&near(i,tr,rg*0.025);$('msg').textContent=ok?(tr<rg*0.08?T.small:''):T.badi;
-  rows=rows.filter(r=>!(r.t===tb()&&r.k===kk()&&r.u===Ua()));rows.push({t:tb(),k:kk(),u:Ua(),i,ok});table();$('ii').value='';};
+  rows=rows.filter(r=>!(r.t===tb()&&r.k===kk()&&r.u===Ua()&&(ok||!r.ok)));rows.push({t:tb(),k:kk(),u:Ua(),i,ok});table();$('ii').value='';};
 $('clr').onclick=()=>{rows=rows.filter(r=>!(r.t===tb()&&r.k===kk()));table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const n=num('nx'),em=num('em'),out=[];if(!f1||!f2){$('res').textContent=T.more;return;}
   if(!(f1.b>0&&f2.b>0)){$('res').textContent="The fitted slopes must be positive. Check the readings and choose the space-charge region.";return;}

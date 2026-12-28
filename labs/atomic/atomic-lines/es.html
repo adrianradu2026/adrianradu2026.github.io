@@ -194,7 +194,7 @@ function table(){calib();$('tb').innerHTML=rows.filter(r=>r.s===ss()).sort((a,b)
   mail(rows.map((r,i)=>`${i+1}: ${r.s}${r.s==='hg'?' '+r.l+' nm':''}, x = ${r.x} div${r.ok?'':' (x)'}`).join('\n'));}
 function setSrc(){$('hw').style.display=ss()==='hg'?'':'none';$('uw').style.display=ss()==='un'?'':'none';$('msg').textContent='';table();}
 $('rec').onclick=()=>{const x=num('xi'),s=ss();if(!isFinite(x)){$('msg').textContent=T.need;return;}if(Math.abs(x-tx())>11){$('msg').textContent=T.far;return;}const tol=s==='ab'?0.5:0.2;let ok,l;
-  if(s==='hg'){l=+$('lh').value;ok=near(x,xof(l),tol);$('msg').textContent=ok?'':SRC.hg.some(q=>near(x,xof(q[0]),tol))?T.badl:T.noline;rows=rows.filter(r=>!(r.s==='hg'&&r.l===l));}
+  if(s==='hg'){l=+$('lh').value;ok=near(x,xof(l),tol);$('msg').textContent=ok?'':SRC.hg.some(q=>near(x,xof(q[0]),tol))?T.badl:T.noline;rows=rows.filter(r=>!(r.s==='hg'&&r.l===l&&(ok||!r.ok)));}
   else{const nearest=lines().reduce((a,b)=>Math.abs(x-xof(a[0]))<=Math.abs(x-xof(b[0]))?a:b);l=nearest[0];ok=near(x,xof(l),tol);$('msg').textContent=ok?'':T.noline;}rows.push({s,l,x:+x.toFixed(1),ok});$('xi').value='';table();};
 $('clr').onclick=()=>{rows=rows.filter(r=>r.s!==ss());table();$('res').innerHTML='';};
 $('chk').onclick=()=>{const n=new Set(rows.filter(r=>r.s==='un'&&r.ok).map(r=>r.l)).size;if(!cal){$('res').textContent=T.morec;return;}if(n<Math.min(3,SRC[UNK].length)){$('res').textContent=T.moreu;return;}const ok=$('uk').value===UNK;$('res').innerHTML=`<span ${okc(ok)}>${ok?T.oku:T.badu}</span>`;};
