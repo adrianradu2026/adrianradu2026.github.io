@@ -47,7 +47,7 @@ function quiz(btn){
       let ok,right;
       if(o.o){const c=bd.querySelector('input:checked');if(!c){warn(L[12]);return;}ok=+c.value===o.a;right=o.o[o.a];}
       else{const t=bd.querySelector('input').value,vs=read(t);if(!vs.length){warn(t.trim()?L[14]:L[13]);return;}
-        ok=vs.some(v=>Math.abs(v-o.a)<=(o.abs??Math.abs(o.a)*(o.tol??0.01)));right=fmt(o.a)+' '+(o.u||'');}
+        ok=vs.some(v=>Math.abs(v-o.a)<=(o.abs??Math.abs(o.a)*(o.tol??0.01)));right=fmt(o.a)+(o.u==='°'?'':' ')+(o.u||'');}
       if(ok)score++;
       bd.querySelectorAll('input').forEach(e=>e.disabled=true);
       bd.querySelector('.fb').innerHTML=`<p>${ok?`<span class="ok">${L[5]}</span>`:`<span class="no">${L[6]}</span> ${L[7]} ${right}`}</p><p class="ex">${o.e}</p>`;
