@@ -42,12 +42,12 @@ function quiz(btn){
     bd.innerHTML=`<p><b>${L[1]} ${i+1} ${L[2]} ${Q.length}</b></p><p>${o.q}</p>`+
       (o.o?o.o.map((s,k)=>`<label><input type="radio" name="qa" value="${k}">${s}</label>`).join(''):`<p><input type="text" inputmode="decimal"> ${o.u||''}</p>`)+
       `<div class="fb"></div><button>${L[3]}</button>`;
-    const b=bd.querySelector('button'),warn=t=>{bd.querySelector('.fb').innerHTML=`<p class="no">${t}</p>`;};
+    const b=bd.querySelector('button'),warn=t=>{bd.querySelector('.fb').innerHTML=`<p class="no">${t}</p>`;keep();};
     b.onclick=()=>{
       let ok,right;
       if(o.o){const c=bd.querySelector('input:checked');if(!c){warn(L[12]);return;}ok=+c.value===o.a;right=o.o[o.a];}
       else{const t=bd.querySelector('input').value,vs=read(t);if(!vs.length){warn(t.trim()?L[14]:L[13]);return;}
-        ok=vs.some(v=>Math.abs(v-o.a)<=(o.abs??Math.abs(o.a)*(o.tol??0.01)));right=fmt(o.a)+(o.u==='°'?'':' ')+(o.u||'');}
+        ok=vs.some(v=>Math.abs(v-o.a)<=(o.abs??Math.abs(o.a)*(o.tol??0.01))+1e-9*Math.max(1,Math.abs(o.a)));right=fmt(o.a)+(o.u==='°'?'':' ')+(o.u||'');}
       if(ok)score++;
       bd.querySelectorAll('input').forEach(e=>e.disabled=true);
       bd.querySelector('.fb').innerHTML=`<p>${ok?`<span class="ok">${L[5]}</span>`:`<span class="no">${L[6]}</span> ${L[7]} ${right}`}</p><p class="ex">${o.e}</p>`;
