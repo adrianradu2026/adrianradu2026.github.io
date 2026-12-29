@@ -60,7 +60,7 @@ details p{margin:6px 0 2px}
 <p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
 <p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorised copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
-<p>Two lead balls attract each other with a force <span class="hl hw">tens of billions of times</span> smaller than their weight, and yet it can be measured. A very thin torsion fibre turns this force into a minute rotation, which a <span class="hl hc">spot of light</span> magnifies on a scale a few metres away. From there you get <span class="hl hb">G</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="cavendish-balance-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
+<p>Two lead balls attract each other with a force <span class="hl hw">hundreds of millions of times</span> smaller than the weight of the smaller one, and yet it can be measured. A very thin torsion fibre turns this force into a minute rotation, which a <span class="hl hc">spot of light</span> magnifies on a scale a few metres away. From there you get <span class="hl hb">G</span>.</p><p class="fisa"><a class="fv" href="fisa-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lab Worksheet (PDF)</a><a class="fd" href="fisa-en.pdf" download="cavendish-balance-fisa-en.pdf" title="Download the worksheet" aria-label="Download the worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0"></canvas></div><div class="fig" id="f1"><canvas id="c1"></canvas></div>
@@ -147,15 +147,15 @@ function lab(cx,t,x,y,al,c){cx.fillStyle=c||'#f0cfe1';cx.font=F11;cx.textAlign=a
 // Cavendish torsion balance: θ'' + 2γθ' + ω0²(θ − s·θe) = 0, light spot S = S0 + 2Lθ on a scale at distance L; chart recorder with a cursor
 const GN=6.6743e-11,MB=Math.round((1.45+0.1*Math.random())*1000)/1000,DA=0.05,BB=0.0465,RS=0.0068,LS=Math.round((4.8+0.8*Math.random())*100)/100,T0=480+120*Math.random(),W0=TAU/T0,GAM=Math.log(1/(0.62+0.1*Math.random()))/T0;
 const BET=Math.pow(BB,3)/Math.pow(BB*BB+4*DA*DA,1.5),THE=GN*MB*DA*(1-BET)/(BB*BB*(DA*DA+0.4*RS*RS)*W0*W0),S00=-60+120*Math.random(),DR=(Math.random()<0.5?-1:1)*(0.3+0.5*Math.random())/3600;   // mm/s
-let th=THE*0.25*gauss(),om=0,ts=0,pos=0,tr=[],rows=[],cur=null,last=performance.now(),acc=0,nxt=0;
+let th=THE*0.25*gauss(),om=0,ts=0,pos=0,pl=[[0,0]],tr=[],rows=[],cur=null,last=performance.now(),acc=0,nxt=0;
 const cfg=()=>({sp:+$('sp').value});
 const spot=()=>S00+DR*ts+2*LS*th*1000;
 function adv(dt){let r=dt;while(r>1e-9){const h=Math.min(0.5,r);om+=(-2*GAM*om-W0*W0*(th-pos*THE))*h;th+=om*h;ts+=h;r-=h;if(ts>=nxt){tr.push([ts,spot()+0.15*gauss()]);nxt+=2;if(tr.length>20000)tr.splice(0,2000);}}}
 const clk=s=>{const m=Math.floor(s/60);return m+':'+String(Math.floor(s-60*m)).padStart(2,'0');};
-function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const sh=H-56,mx=W*0.3,my=sh*0.56,k=Math.min(W*0.0042,sh*0.0052)*1000;   // px per m
+function setup(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W,H);const sh=H-56,mx=W*0.33,my=sh*0.56,k=Math.min(W*0.0042,sh*0.0052)*1000;   // px per m
   cx.fillStyle='#39424f';cx.fillRect(mx-DA*k*1.5,my-18,DA*k*3,36);cx.fillStyle='#1c0a16';cx.fillRect(mx-DA*k*1.4,my-14,DA*k*2.8,28);
-  const a=th*25;cx.save();cx.translate(mx,my);cx.rotate(-a);cx.strokeStyle='#c9ccd2';cx.lineWidth=2;cx.beginPath();cx.moveTo(-DA*k,0);cx.lineTo(DA*k,0);cx.stroke();cx.fillStyle='#9aa0ab';for(const s of[-1,1]){cx.beginPath();cx.arc(s*DA*k,0,Math.max(4,RS*k),0,TAU);cx.fill();}cx.fillStyle='#e8f0ff';cx.fillRect(-4,-2,8,4);cx.restore();cx.lineWidth=1;
-  const RM=0.032*k;for(const s of[-1,1]){const bx=mx+s*DA*k,by=my+(pos===0?s*BB*k*2.2:pos*s*BB*k);cx.fillStyle='#6f7684';cx.beginPath();cx.arc(pos===0?mx+s*(DA+0.02)*k*1.9:bx,pos===0?my:by,RM,0,TAU);cx.fill();cx.strokeStyle='#c9ccd2';cx.stroke();}
+  const a=th*25;cx.save();cx.translate(mx,my);cx.rotate(a);cx.strokeStyle='#c9ccd2';cx.lineWidth=2;cx.beginPath();cx.moveTo(-DA*k,0);cx.lineTo(DA*k,0);cx.stroke();cx.fillStyle='#9aa0ab';for(const s of[-1,1]){cx.beginPath();cx.arc(s*DA*k,0,Math.max(4,RS*k),0,TAU);cx.fill();}cx.fillStyle='#e8f0ff';cx.fillRect(-4,-2,8,4);cx.restore();cx.lineWidth=1;
+  const RM=0.032*k;for(const s of[-1,1]){const bx=mx+s*DA*k,by=my+(pos===0?s*BB*k*2.2:pos*s*BB*k);cx.fillStyle='#6f7684';cx.beginPath();cx.arc(pos===0?mx+s*Math.min((DA+0.02)*k*1.9,mx-RM-4):bx,pos===0?my:by,RM,0,TAU);cx.fill();cx.strokeStyle='#c9ccd2';cx.stroke();}
   lab(cx,T.top,mx,18,'center');lab(cx,`M = ${dec(MB,3)} kg · m = 15 g · r = 6,8 mm`.replace(',',T.dec),W-10,sh-22,'right');lab(cx,`d = 50,0 mm · b = 46,5 mm · L = ${dec(LS,2)} m`.replace(/,/g,T.dec),W-10,sh-6,'right');
   // laser path (schematic) and scale
   const sx=W*0.62,sw=W*0.34,sy=sh*0.2;cx.fillStyle='#e8dfe6';cx.fillRect(sx,sy,sw,10);const sp=spot(),px=sx+sw/2+sp/400*sw/2;cx.strokeStyle='rgba(255,60,60,.8)';cx.beginPath();cx.moveTo(sx+sw/2,sh*0.72);cx.lineTo(mx,my);cx.lineTo(Math.max(sx,Math.min(sx+sw,px)),sy+10);cx.stroke();cx.fillStyle='#ff3c3c';cx.beginPath();cx.arc(Math.max(sx,Math.min(sx+sw,px)),sy+5,4,0,TAU);cx.fill();cx.fillStyle='#39424f';cx.fillRect(sx+sw/2-10,sh*0.72,20,10);lab(cx,T.las,sx+sw/2-16,sh*0.72+9,'right');lab(cx,T.scl,sx+sw/2,sy-6,'center');
@@ -168,12 +168,12 @@ function chart(){const v=CV.c1;if(!v)return;const cx=v.x,t1=Math.max(1800,ts),t0
 const cset=e=>{const b=$('c1').getBoundingClientRect();cur=e.clientX-b.left;chart();};$('c1').onpointerdown=$('c1').onpointermove=e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse'&&!e.buttons)return;cset(e);};
 function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.p>0?'I':r.p<0?'II':'0'}</td><td>${dec(r.t,0)}</td><td>${dec(r.S,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();mail(rows.map((r,i)=>`${i+1}: pos ${r.p} t=${r.t} s S=${r.S} mm ${r.ok?'ok':'x'}`).join('\n'));}
 function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok),xs=Q.map(r=>r.t),ys=Q.map(r=>r.S),{X,Y}=axes(v,Math.min(0,...xs),Math.max(600,...xs)*1.05,Math.min(-20,...ys)-10,Math.max(20,...ys)+10,'t (s)','S (mm)');dots(cx,X,Y,Q.filter(r=>r.p>0).map(r=>r.t),Q.filter(r=>r.p>0).map(r=>r.S),'#ff4fb0');dots(cx,X,Y,Q.filter(r=>r.p<0).map(r=>r.t),Q.filter(r=>r.p<0).map(r=>r.S),'#9ec5e8');dots(cx,X,Y,Q.filter(r=>r.p===0).map(r=>r.t),Q.filter(r=>r.p===0).map(r=>r.S),'#ffd166');$('fitr').innerHTML=T.gh;}
-for(const[id,p]of[['p1',1],['p0',0],['p2',-1]])$(id).onclick=()=>{pos=p;om+=2e-7*gauss();info();};
-$('rec').onclick=()=>{const t=num('vt'),S=num('vs');if(!isFinite(t)||!isFinite(S)){$('msg').textContent=T.need;return;}let b=null;for(const p of tr)if(!b||Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;const ok=!!b&&Math.abs(b[0]-t)<=3&&near(S,b[1],0.8);let pp=pos;rows.push({p:pp,t,S,ok});$('msg').textContent=ok?'':T.badr;tbl();};
+for(const[id,p]of[['p1',1],['p0',0],['p2',-1]])$(id).onclick=()=>{pos=p;pl.push([ts,p]);om+=2e-7*gauss();info();};
+$('rec').onclick=()=>{const t=num('vt'),S=num('vs');if(!isFinite(t)||!isFinite(S)){$('msg').textContent=T.need;return;}let b=null;for(const p of tr)if(!b||Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;const ok=!!b&&Math.abs(b[0]-t)<=3&&near(S,b[1],0.8);let pp=0;for(const q of pl)if(q[0]<=t)pp=q[1];rows.push({p:pp,t,S,ok});$('msg').textContent=ok?'':T.badr;tbl();};
 $('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
 $('chk').onclick=()=>{const o=[],t=num('rt'),d=num('rd'),g=num('rg');
   if(isFinite(t)){const tt=TAU/Math.sqrt(W0*W0-GAM*GAM),ok=near(t,tt,0.015*tt);o.push(`<span ${okc(ok)}>T: ${ok?T.ok:T.badt}</span>`);}
-  if(isFinite(d)){const tt=4*LS*THE*1000,ok=near(Math.abs(d),tt,0.04*tt);o.push(`<span ${okc(ok)}>ΔS: ${ok?T.ok:T.badd}</span>`);}
+  if(isFinite(d)){const tt=4*LS*THE*1000,ok=d>0&&near(d,tt,0.04*tt);o.push(`<span ${okc(ok)}>ΔS: ${ok?T.ok:T.badd}</span>`);}
   if(isFinite(g)){const ok=near(g,6.674,0.4);o.push(`<span ${okc(ok)}>G: ${ok?T.ok:T.badg}</span>`);}
   $('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){$('lpos').innerHTML=`${T.pos}: <b>${pos>0?'I':pos<0?'II':'0'}</b>`;}
@@ -181,7 +181,7 @@ $('win').onchange=chart;
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;adv(dt*cfg().sp);acc+=dt;setup();if(acc>0.25){acc=0;chart();}requestAnimationFrame(loop);}
 window.redraw=()=>{setup();chart();gplot();};
 window._demo=()=>{pos=1;adv(2400);pos=-1;adv(2100);info();cur=null;chart();};
-window._t={GN,MB,LS,T0,W0,GAM,THE,BET,S00,DR,step:adv,spot,set:p=>{pos=p;},tr:()=>tr,get:()=>({th,ts,pos})};
+window._t={GN,MB,LS,T0,W0,GAM,THE,BET,S00,DR,step:adv,spot,set:p=>{pos=p;pl.push([ts,p]);},tr:()=>tr,get:()=>({th,ts,pos})};
 info();adv(60);requestAnimationFrame(loop);
 
 fit();
