@@ -169,7 +169,7 @@ function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v;cx.clearRect(0,0,W
   // front view of the screen
   const sx=W*0.2,sy=H*0.75,R=H*0.21,mm=R/25;cx.fillStyle='#0c1a12';cx.beginPath();cx.arc(sx,sy,R,0,TAU);cx.fill();cx.strokeStyle='#5c7a66';cx.stroke();cx.strokeStyle='rgba(141,224,166,0.18)';for(let k=-20;k<=20;k+=5){cx.beginPath();const c=Math.sqrt(625-k*k)*mm;cx.moveTo(sx+k*mm,sy-c);cx.lineTo(sx+k*mm,sy+c);cx.moveTo(sx-c,sy+k*mm);cx.lineTo(sx+c,sy+k*mm);cx.stroke();}
   const l=a/2*sinc(f)*mm,ang=(p==='y'?-Math.PI/2:0)+f,dx=Math.cos(ang)*l,dy=Math.sin(ang)*l;cx.lineCap='round';for(const[w,c]of[[7,'rgba(120,255,160,0.25)'],[3.2,'rgba(170,255,190,0.95)']]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(sx-dx,sy-dy);cx.lineTo(sx+dx+0.01,sy+dy);cx.stroke();}cx.lineWidth=1;cx.lineCap='butt';
-  lab(cx,T.scr,sx+R+W*0.07,sy-4);lab(cx,T.div,sx+R+W*0.07,sy+12);
+  lab(cx,T.scr,sx+R+8,sy+12,'left');lab(cx,T.div,sx+R+8,sy+28,'left');
   const rg=+$('rg').value;gauge(cx,W*0.77,H*0.8,H*0.52,iC,rg,5,'A');lab(cx,T.amm,W*0.77,H*0.93);}
 function plot(){const v=CV.c1;if(!v)return;lfit=null;const cx=v.x,P=rows.filter(r=>r.p===pl()&&r.ok),{X,Y}=axes(v,0,1600,0,Math.max(1,...P.map(r=>r.i*r.i))*1.15,'U (V)','I² (A²)');
   for(const[n,c]of[[1,'#ff4fb0'],[2,'#9ec5e8']]){const Q=P.filter(r=>r.n===n);dots(cx,X,Y,Q.map(r=>r.u),Q.map(r=>r.i*r.i),c);if(new Set(Q.map(r=>r.u)).size>=4){const f=linfit(Q.map(r=>r.u),Q.map(r=>r.i*r.i));fitline(cx,X,Y,f,0,1600,n===nn()?'#ffd166':'#7a5d70');if(n===nn())lfit=f;}}
@@ -177,9 +177,9 @@ function plot(){const v=CV.c1;if(!v)return;lfit=null;const cx=v.x,P=rows.filter(
 function table(){$('res').textContent='';$('tb').innerHTML=rows.filter(r=>r.p===pl()).sort((a,b)=>a.n-b.n||a.u-b.u).map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td>${r.u}</td><td>${dec(r.i,3)}</td><td>${dec(r.i*r.i,3)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();mail(rows.map((r,i)=>`${i+1}: ${r.p}, n = ${r.n}, U = ${r.u} V, I = ${r.i} A${r.ok?'':' (x)'}`).join('\n'));}
 $('rec').onclick=()=>{draw();const i=num('ii'),rg=+$('rg').value,f=phi(Ic(),U(),pl()),n=nn();if(!isFinite(i)){$('msg').textContent=T.need;return;}if(Ic()>rg*1.02){$('msg').textContent=T.over;return;}
   const k=Math.round(f/Math.PI),foc=k>=1&&am()/2*Math.abs(sinc(f))<0.35,okn=k===n,oki=i>=0&&i<=rg&&near(i,Ic(),rg*0.02),ok=foc&&okn&&oki;$('msg').textContent=!foc?T.nofoc:!okn?T.badn:!oki?T.badi:(Ic()<rg*0.4?T.small:'');rows.push({p:pl(),n,u:U(),i,ok});table();$('ii').value='';};
-$('clr').onclick=()=>{rows=rows.filter(r=>r.p!==pl());table();$('res').innerHTML='';};
+$('clr').onclick=()=>{rows=rows.filter(r=>r.p!==pl());table();$('res').innerHTML='';$('msg').textContent='';};
 $('chk').onclick=()=>{const e=num('em');if(!lfit){$('res').textContent=T.more;return;}if(!isFinite(e)){$('res').textContent=T.needr;return;}const n=nn(),own=8*Math.PI**2*n*n/(lfit.b*LP[pl()]**2*MU**2*NS**2)/1e11,ok=near(e,own,0.02*own);$('res').innerHTML=`<span ${okc(ok)}>e/m: ${ok?T.okcalc+' ('+T.dev+' '+dec((own/1.75882-1)*100,1)+' %)':T.bade}</span>`;};
-for(const id of['pl','nf'])$(id).onchange=()=>{table();$('res').innerHTML='';};$('ua').oninput=()=>{};holdBtns([['bm',-0.12],['fm',-0.008],['fp',0.008],['bp',0.12]]);
+for(const id of['pl','nf'])$(id).onchange=()=>{table();$('res').innerHTML='';$('msg').textContent='';};$('ua').oninput=()=>{};holdBtns([['bm',-0.12],['fm',-0.008],['fp',0.008],['bp',0.12]]);
 function draw(){nz=0.9*nz+0.1*gauss();iC=Ic()*(1+0.002*nz);$('uv').textContent=`U = ${dec(U(),0)} V`;scene();}
 window.redraw=()=>{draw();plot();};(function loop(now){const D=Math.min((now-last)/1000||0,0.05);last=now;if(hold){const s=$('ic');advanceSlider(s,hold*D);}draw();requestAnimationFrame(loop);})(last);table();window._t={phi,If,get lfit(){return lfit}};
 

@@ -6,7 +6,7 @@ const QUIZ=[
  {q:"The line on the screen shrinks to a point when…",o:["the time of flight from the plates to the screen is a whole number of periods of rotation", "the solenoid current is zero and the electrons travel in straight lines", "the accelerating voltage equals the voltage on the deflection plates"],a:0,
   e:"L/v = nT gives e/m = 8π²n²U/(B²L²)."},
  {q:"Predict, then check: you raise the solenoid current from zero. The luminous line…",o:["rotates and shortens until it becomes a point", "lengthens steadily without rotating", "moves sideways without changing its length"],a:0,
-  e:"Each electron has turned through the same angle on arrival; the line rotates by half that angle and its length is proportional to |sin| of it."},
+  e:"Each electron has turned through the same angle (2φ) on arrival; the line rotates by half that angle (φ) and its length varies as |sin φ|/φ."},
  {q:"Predict, then check: you raise the accelerating voltage. The focusing current…",o:["increases, as √U", "decreases", "does not change"],a:0,
   e:"Faster electrons reach the screen sooner, so a shorter period, hence a stronger field, is needed."},
  {make(){const a=QIF(1000,0.150);return{q:`Measure in the app: Y plates (L = 150 mm), U = 1000 V. At what solenoid current does the line first shrink to a point?`,a,u:"A",tol:0.03,e:`B = (2π/L)√(2U/(e/m)) ≈ 4.47 mT and I = B/(μ₀N) ≈ ${qf(a,3)} A (accepted within 3%).`};}},

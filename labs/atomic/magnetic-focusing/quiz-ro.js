@@ -6,7 +6,7 @@ const QUIZ=[
  {q:"Linia de pe ecran se strânge într-un punct atunci când…",o:["timpul de zbor de la plăci la ecran este un număr întreg de perioade de rotație", "curentul prin solenoid este zero și electronii merg în linie dreaptă", "tensiunea de accelerare este egală cu tensiunea de pe plăcile de deflexie"],a:0,
   e:"L/v = nT dă e/m = 8π²n²U/(B²L²)."},
  {q:"Prezice, apoi verifică: mărești curentul prin solenoid de la zero. Linia luminoasă…",o:["se rotește și se scurtează până devine un punct", "se lungește continuu, fără să se rotească", "se deplasează lateral fără să își schimbe lungimea"],a:0,
-  e:"Fiecare electron s-a rotit cu același unghi la sosire; linia se rotește cu jumătate din acest unghi, iar lungimea ei este proporțională cu |sin| de el."},
+  e:"Fiecare electron s-a rotit cu același unghi (2φ) la sosire; linia se rotește cu jumătate din acest unghi (φ), iar lungimea ei variază ca |sin φ|/φ."},
  {q:"Prezice, apoi verifică: mărești tensiunea de accelerare. Curentul de focalizare…",o:["crește, ca √U", "scade", "nu se schimbă"],a:0,
   e:"Electronii mai rapizi ajung mai repede la ecran, deci este nevoie de o perioadă mai scurtă, adică de un câmp mai intens."},
  {make(){const a=QIF(1000,0.150);return{q:`Măsoară în aplicație: plăcile Y (L = 150 mm), U = 1000 V. La ce curent prin solenoid se strânge prima dată linia într-un punct?`,a,u:"A",tol:0.03,e:`B = (2π/L)√(2U/(e/m)) ≈ 4,47 mT și I = B/(μ₀N) ≈ ${qf(a,3)} A (se acceptă 3%).`};}},
