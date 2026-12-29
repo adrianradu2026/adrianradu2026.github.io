@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cod pentru laborator — Adrian Radu</title><meta name="description" content="Construiește un program Python sau MATLAB pentru datele de laborator: regresie liniară, parabolă, axe logaritmice, interpolare și histograme cu distribuții Gauss și Poisson.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/lab-code/"><link rel="alternate" hreflang="ro" href="https://adrianradu.com/lab-code/ro.html"><link rel="alternate" hreflang="es" href="https://adrianradu.com/lab-code/es.html"><link rel="alternate" hreflang="x-default" href="https://adrianradu.com/lab-code/"><link rel="canonical" href="https://adrianradu.com/lab-code/ro.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Cod pentru laborator — Adrian Radu"><meta property="og:description" content="Construiește un program Python sau MATLAB pentru datele de laborator: regresie liniară, parabolă, axe logaritmice, interpolare și histograme cu distribuții Gauss și Poisson."><meta property="og:url" content="https://adrianradu.com/lab-code/ro.html"><meta property="og:image" content="https://adrianradu.com/lab-code/og-ro.jpg"><meta property="og:locale" content="ro_RO"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><nav class="nv"><span><a href="../ro.html">← Acasă</a> · <a href="../experimental-methodology/ro.html">← Metodologie experimentală</a></span><span class="langs"><a href="index.html" hreflang="en">English</a> · <a href="ro.html" hreflang="ro">Română</a> · <a href="es.html" hreflang="es">Español</a></span></nav>
+<div class="titleline"><h1>Cod pentru laborator</h1><button id="terms" class="quiet" aria-controls="termsText" aria-expanded="false">Condiții de utilizare</button></div>
+<div id="termsText" hidden><p>Toți vizitatorii pot folosi această aplicație online, gratuit, în scopuri de predare și învățare. Linkurile directe pot fi trimise studenților și colegilor.</p><p>Programele Python și MATLAB generate de aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p><p>Copierea codului sursă al aplicației sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie autorizată trebuie să indice clar adrianradu.com ca sursă originală.</p></div>
+<p class="intro">Alege ce vrei să faci cu măsurătorile, introdu datele și primești un program complet, care face calculele și trasează graficul.</p></header>
+<main>
+<section class="panel" id="form" aria-labelledby="formTitle">
+  <h2 id="formTitle">Datele și opțiunile</h2>
+  <label for="recipe" class="first">Ce vrei să faci</label>
+  <select id="recipe"><option value="linie">Dreaptă de regresie</option><option value="parabola">Ajustare cu o parabolă</option><option value="log">Lege exponențială sau de putere (axe logaritmice)</option><option value="interp">Interpolare liniară sau spline</option><option value="hist">Histogramă, cu Gauss sau Poisson</option></select>
+  <p class="notes" id="purpose"></p>
+  <label for="example">Exemplu</label>
+  <select id="example"></select>
+  <p class="notes" id="context"></p>
+  <div class="head"><h3>Datele</h3></div>
+  <div class="actions data-actions"><button class="small" id="start">Începe cu datele mele</button><button class="quiet small" id="reset">Revino la exemplu</button><button class="quiet small" id="undo" hidden>Anulează înlocuirea</button></div>
+  <div data-for="hist"><label for="shape">Forma datelor</label><select id="shape"><option value="list">listă cu toate valorile</option><option value="freq">tabel: valoare și frecvență</option></select></div>
+  <label for="table" id="tableLabel"></label>
+  <textarea id="table" rows="8" spellcheck="false"></textarea>
+  <p class="error" id="error" role="alert"></p>
+  <p class="notes" id="readNote"></p>
+  <div class="grid">
+    <div><label for="xs">Mărimea x</label><input id="xs" maxlength="30"></div><div><label for="xu">Unitatea x</label><input id="xu" maxlength="20"></div>
+    <div><label for="ys" id="ysLabel">Mărimea y</label><input id="ys" maxlength="30"></div><div data-for="linie parabola log interp"><label for="yu">Unitatea y</label><input id="yu" maxlength="20"></div>
+    <div data-for="linie parabola log interp"><label for="ux">Incertitudinea lui x</label><input id="ux" inputmode="decimal"></div><div data-for="linie parabola log interp"><label for="uy">Incertitudinea lui y</label><input id="uy" inputmode="decimal"></div>
+  </div>
+  <label class="check" data-for="linie parabola log"><input type="checkbox" id="weighted"> Regresie ponderată cu aceste incertitudini</label><p class="notes" id="weightedNote" data-for="linie parabola log"></p>
+  <div data-for="log"><h3>Legea</h3><label for="model">Tipul dependenței</label><select id="model"><option value="exp">exponențială, y = A·exp(b·x)</option><option value="pow">de putere, y = A·xⁿ</option></select>
+    <label class="check"><input type="checkbox" id="logAxes"> Folosește axe logaritmice</label></div>
+  <div data-for="interp"><h3>Interpolarea</h3><label for="method">Metoda</label><select id="method"><option value="spline">spline cubică</option><option value="linear">liniară, între puncte vecine</option></select>
+    <label for="x0">Valoarea x la care cauți y</label><input id="x0" inputmode="decimal"></div>
+  <div data-for="hist"><h3>Histograma</h3><div class="grid"><div><label for="h">Lățimea unui interval</label><input id="h" inputmode="decimal"></div><div><label for="step">Pasul citirilor (opțional)</label><input id="step" inputmode="decimal"></div></div>
+    <label class="check"><input type="checkbox" id="gauss"> Suprapune distribuția Gauss</label>
+    <label class="check"><input type="checkbox" id="poisson"> Suprapune distribuția Poisson</label>
+    <label class="check"><input type="checkbox" id="chi2"> Testul χ² pentru distribuția suprapusă</label>
+    <label class="check"><input type="checkbox" id="sqrtBars"> Bare de incertitudine √n pe coloane</label></div>
+  <div data-for="linie parabola log"><h3>Mărimea căutată</h3>
+    <label for="formula">Se obține prin</label><select id="formula"></select>
+    <div class="grid"><div><label for="rs">Simbolul</label><input id="rs" maxlength="30"></div><div><label for="ru">Unitatea</label><input id="ru" maxlength="20"></div></div></div>
+  <h3>Aspectul graficului</h3>
+  <label for="title">Titlul</label><input id="title" maxlength="80">
+  <div class="grid"><div><label for="color">Culoarea datelor</label><input type="color" id="color"></div><div><label for="lineColor">Culoarea curbei</label><input type="color" id="lineColor"></div></div>
+  <label class="check"><input type="checkbox" id="grid"> Afișează grila</label>
+  <label class="check" data-for="linie parabola log"><input type="checkbox" id="residuals"> Adaugă graficul reziduurilor</label>
+</section>
+<div class="column">
+  <section class="panel"><h2>Graficul</h2><p class="notes" id="empty" hidden>Graficul apare după ce introduci datele.</p><div id="chart"></div><div id="residualChart"></div><p id="result"></p><p class="sr" id="live" role="status"></p><p class="notes" id="warning" role="status"></p><p class="notes" id="remark"></p><details id="valuesBox"><summary>Valorile din grafic</summary><div id="values"></div></details></section>
+  <section class="panel"><div class="head"><h2>Programul</h2><div class="tabs" role="group" aria-label="Limbajul"><button class="quiet small" data-lang="python">Python</button><button class="quiet small" data-lang="matlab">MATLAB</button></div></div>
+    <p class="notes" id="emptyCode" hidden>Programul apare după ce introduci datele.</p>
+    <div id="programBody">
+    <div class="actions"><button id="copy">Copiază programul</button><button class="quiet" id="download">Descarcă</button><span id="status" role="status"></span></div>
+    <p class="notes">Alege un bloc ca să afli ce face și ce poți modifica. Blocurile schimbate de ultima ta alegere sunt marcate.</p>
+    <div class="code-layout" id="codeLayout"><div id="code"></div><aside id="explain" aria-live="polite"></aside></div>
+    <p class="notes" id="howto"></p>
+    <h3>Ce trebuie să afișeze</h3><pre class="output" id="output"></pre>
+    <p class="notes">Ultima cifră poate diferi cu o unitate, din cauza rotunjirii.</p>
+    </div>
+  </section>
+  <section class="panel"><h2>Verifică-te</h2><div id="quiz"></div></section>
+</div>
+</main>
+<footer><span>© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></span><span id="footerTools"></span></footer><script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});</script>
+<noscript>Aplicația are nevoie de JavaScript.</noscript>
+<script src="lang-ro.js"></script><script src="examples.js"></script><script src="codegen.js"></script><script src="app.js"></script><script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

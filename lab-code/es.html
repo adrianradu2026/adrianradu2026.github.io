@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código para el laboratorio — Adrian Radu</title><meta name="description" content="Construye un programa en Python o MATLAB para tus datos de laboratorio: regresión lineal, parábola, ejes logarítmicos, interpolación e histogramas con distribuciones de Gauss y Poisson.">
+<link rel="alternate" hreflang="en" href="https://adrianradu.com/lab-code/"><link rel="alternate" hreflang="ro" href="https://adrianradu.com/lab-code/ro.html"><link rel="alternate" hreflang="es" href="https://adrianradu.com/lab-code/es.html"><link rel="alternate" hreflang="x-default" href="https://adrianradu.com/lab-code/"><link rel="canonical" href="https://adrianradu.com/lab-code/es.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Código para el laboratorio — Adrian Radu"><meta property="og:description" content="Construye un programa en Python o MATLAB para tus datos de laboratorio: regresión lineal, parábola, ejes logarítmicos, interpolación e histogramas con distribuciones de Gauss y Poisson."><meta property="og:url" content="https://adrianradu.com/lab-code/es.html"><meta property="og:image" content="https://adrianradu.com/lab-code/og-es.jpg"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><nav class="nv"><span><a href="../es.html">← Inicio</a> · <a href="../experimental-methodology/es.html">← Metodología experimental</a></span><span class="langs"><a href="index.html" hreflang="en">English</a> · <a href="ro.html" hreflang="ro">Română</a> · <a href="es.html" hreflang="es">Español</a></span></nav>
+<div class="titleline"><h1>Código para el laboratorio</h1><button id="terms" class="quiet" aria-controls="termsText" aria-expanded="false">Condiciones de uso</button></div>
+<div id="termsText" hidden><p>Todos los visitantes pueden utilizar esta aplicación en línea, gratuitamente, con fines de enseñanza y aprendizaje. Los enlaces directos pueden compartirse con estudiantes y colegas.</p><p>Los programas de Python y MATLAB generados por la aplicación pueden copiarse, modificarse y utilizarse libremente, sin consentimiento previo.</p><p>La copia del código fuente de la aplicación o su republicación en otro sitio requiere el consentimiento expreso previo de Adrian Radu. Las copias autorizadas deben acreditar adrianradu.com como fuente original.</p></div>
+<p class="intro">Elige qué quieres hacer con tus mediciones, introduce los datos y obtén un programa completo que hace los cálculos y dibuja el gráfico.</p></header>
+<main>
+<section class="panel" id="form" aria-labelledby="formTitle">
+  <h2 id="formTitle">Datos y opciones</h2>
+  <label for="recipe" class="first">Qué quieres hacer</label>
+  <select id="recipe"><option value="linie">Recta de regresión</option><option value="parabola">Ajuste con una parábola</option><option value="log">Ley exponencial o de potencias (ejes logarítmicos)</option><option value="interp">Interpolación lineal o con spline</option><option value="hist">Histograma, con Gauss o Poisson</option></select>
+  <p class="notes" id="purpose"></p>
+  <label for="example">Ejemplo</label>
+  <select id="example"></select>
+  <p class="notes" id="context"></p>
+  <div class="head"><h3>Datos</h3></div>
+  <div class="actions data-actions"><button class="small" id="start">Empezar con mis datos</button><button class="quiet small" id="reset">Volver al ejemplo</button><button class="quiet small" id="undo" hidden>Deshacer la sustitución</button></div>
+  <div data-for="hist"><label for="shape">Formato de los datos</label><select id="shape"><option value="list">lista con todos los valores</option><option value="freq">tabla: valor y frecuencia</option></select></div>
+  <label for="table" id="tableLabel"></label>
+  <textarea id="table" rows="8" spellcheck="false"></textarea>
+  <p class="error" id="error" role="alert"></p>
+  <p class="notes" id="readNote"></p>
+  <div class="grid">
+    <div><label for="xs">Magnitud x</label><input id="xs" maxlength="30"></div><div><label for="xu">Unidad de x</label><input id="xu" maxlength="20"></div>
+    <div><label for="ys" id="ysLabel">Magnitud y</label><input id="ys" maxlength="30"></div><div data-for="linie parabola log interp"><label for="yu">Unidad de y</label><input id="yu" maxlength="20"></div>
+    <div data-for="linie parabola log interp"><label for="ux">Incertidumbre de x</label><input id="ux" inputmode="decimal"></div><div data-for="linie parabola log interp"><label for="uy">Incertidumbre de y</label><input id="uy" inputmode="decimal"></div>
+  </div>
+  <label class="check" data-for="linie parabola log"><input type="checkbox" id="weighted"> Regresión ponderada con estas incertidumbres</label><p class="notes" id="weightedNote" data-for="linie parabola log"></p>
+  <div data-for="log"><h3>Ley</h3><label for="model">Tipo de dependencia</label><select id="model"><option value="exp">exponencial, y = A·exp(b·x)</option><option value="pow">de potencias, y = A·xⁿ</option></select>
+    <label class="check"><input type="checkbox" id="logAxes"> Usar ejes logarítmicos</label></div>
+  <div data-for="interp"><h3>Interpolación</h3><label for="method">Método</label><select id="method"><option value="spline">spline cúbica</option><option value="linear">lineal, entre puntos vecinos</option></select>
+    <label for="x0">Valor de x en el que buscas y</label><input id="x0" inputmode="decimal"></div>
+  <div data-for="hist"><h3>Histograma</h3><div class="grid"><div><label for="h">Anchura de un intervalo</label><input id="h" inputmode="decimal"></div><div><label for="step">Paso de las lecturas (opcional)</label><input id="step" inputmode="decimal"></div></div>
+    <label class="check"><input type="checkbox" id="gauss"> Superponer la distribución de Gauss</label>
+    <label class="check"><input type="checkbox" id="poisson"> Superponer la distribución de Poisson</label>
+    <label class="check"><input type="checkbox" id="chi2"> Prueba χ² para la distribución superpuesta</label>
+    <label class="check"><input type="checkbox" id="sqrtBars"> Barras de incertidumbre √n en las columnas</label></div>
+  <div data-for="linie parabola log"><h3>Magnitud buscada</h3>
+    <label for="formula">Se obtiene mediante</label><select id="formula"></select>
+    <div class="grid"><div><label for="rs">Símbolo</label><input id="rs" maxlength="30"></div><div><label for="ru">Unidad</label><input id="ru" maxlength="20"></div></div></div>
+  <h3>Aspecto del gráfico</h3>
+  <label for="title">Título</label><input id="title" maxlength="80">
+  <div class="grid"><div><label for="color">Color de los datos</label><input type="color" id="color"></div><div><label for="lineColor">Color de la curva</label><input type="color" id="lineColor"></div></div>
+  <label class="check"><input type="checkbox" id="grid"> Mostrar la cuadrícula</label>
+  <label class="check" data-for="linie parabola log"><input type="checkbox" id="residuals"> Añadir el gráfico de residuos</label>
+</section>
+<div class="column">
+  <section class="panel"><h2>Gráfico</h2><p class="notes" id="empty" hidden>El gráfico aparece cuando introduces los datos.</p><div id="chart"></div><div id="residualChart"></div><p id="result"></p><p class="sr" id="live" role="status"></p><p class="notes" id="warning" role="status"></p><p class="notes" id="remark"></p><details id="valuesBox"><summary>Valores del gráfico</summary><div id="values"></div></details></section>
+  <section class="panel"><div class="head"><h2>Programa</h2><div class="tabs" role="group" aria-label="Lenguaje"><button class="quiet small" data-lang="python">Python</button><button class="quiet small" data-lang="matlab">MATLAB</button></div></div>
+    <p class="notes" id="emptyCode" hidden>El programa aparece cuando introduces los datos.</p>
+    <div id="programBody">
+    <div class="actions"><button id="copy">Copiar el programa</button><button class="quiet" id="download">Descargar</button><span id="status" role="status"></span></div>
+    <p class="notes">Elige un bloque para saber qué hace y qué puedes modificar. Los bloques cambiados por tu última elección aparecen marcados.</p>
+    <div class="code-layout" id="codeLayout"><div id="code"></div><aside id="explain" aria-live="polite"></aside></div>
+    <p class="notes" id="howto"></p>
+    <h3>Qué debe mostrar</h3><pre class="output" id="output"></pre>
+    <p class="notes">La última cifra puede diferir en una unidad debido al redondeo.</p>
+    </div>
+  </section>
+  <section class="panel"><h2>Ponte a prueba</h2><div id="quiz"></div></section>
+</div>
+</main>
+<footer><span>© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></span><span id="footerTools"></span></footer><script>document.getElementById('upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});</script>
+<noscript>La aplicación necesita JavaScript.</noscript>
+<script src="lang-es.js"></script><script src="examples.js"></script><script src="codegen.js"></script><script src="app.js"></script><script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
