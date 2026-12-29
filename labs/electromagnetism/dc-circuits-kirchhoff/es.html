@@ -176,7 +176,7 @@ function pairs(){const L=rows.filter(r=>r.ok&&r.c==='L'&&(r.q==='I3'||r.q==='R3V
   for(const r of L)if(r.e1===z.e1&&r.e2===z.e2)(m[r.rl]=m[r.rl]||{})[r.q]=r.v;return Object.values(m).filter(p=>'I3' in p&&'R3V' in p).map(p=>[p.I3,p.R3V]);}
 function plot(){const v=CV.c1;if(!v)return;const pts=pairs(),rg=(a,d)=>{let lo=Math.min(0,...a)*1.15,hi=Math.max(0,...a)*1.15;if(hi-lo<d)lo<0?lo=hi-d:hi=d;return[lo,hi];},[x0,x1]=rg(pts.map(p=>p[0]),10),[y0,y1]=rg(pts.map(p=>p[1]),2);
   const{X,Y}=axes(v,x0,x1,y0,y1,'I (mA)','U (V)');dots(v.x,X,Y,pts.map(p=>p[0]),pts.map(p=>p[1]));
-  if(pts.length>=3){const f=linfit(pts.map(p=>p[0]),pts.map(p=>p[1]));fitline(v.x,X,Y,f,0,-f.a/f.b);$('fitr').innerHTML=`U = ${dec(f.a,3)} V − ${dec(-f.b*1000,1)} Ω · I`;}else $('fitr').textContent=pts.length?T.more3:'';}
+  if(pts.length>=3){const f=linfit(pts.map(p=>p[0]),pts.map(p=>p[1]));fitline(v.x,X,Y,f,x0,x1);$('fitr').innerHTML=`U = ${dec(f.a,3)} V − ${dec(-f.b*1000,1)} Ω · I`;}else $('fitr').textContent=pts.length?T.more3:'';}
 function table(){const SH={I1:'I₁',I2:'I₂',I3:'I₃',R1V:'U(R₁)',R2V:'U(R₂)',R3V:'U(R₃)',E1V:'U(E₁)',E2V:'U(E₂)',R1O:'R₁',R2O:'R₂',R3O:'R₃'},CS={B:'E₁ + E₂','1':'E₁','2':'E₂'};
   $('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.c==='L'?'R<sub>L</sub> = '+(isFinite(LD[r.rl])?LD[r.rl]+' Ω':'∞'):CS[r.c]}</td><td>${SH[r.q]}</td><td>${dec(r.v,r.m==='A'?1:r.m==='O'?1:2)} ${r.u}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');plot();
   mail(rows.map((r,i)=>`${i+1}: ${r.c}${r.c==='L'?' RL='+LD[r.rl]:''}, ${r.qq} = ${r.v} ${r.u}, E1 = ${r.e1} V, E2 = ${r.e2} V ${r.ok?'✓':'✗'}`).join('\n'));}
