@@ -53,6 +53,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+<p>Programele MATLAB și Python oferite de această aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p>
 </div>
 <p>Până la zece <span class="hl hw">pendule gravitaționale</span> atârnă de același punct, cu lungimi în progresie aritmetică sau geometrică, și sunt lăsate libere împreună din același unghi θ<sub>0</sub>, fără frecări. <span class="hl hc">Perioada calculată numeric</span> din ecuația completă de mișcare este comparată cu <span class="hl hb">perioada modelului armonic</span>, valabil la amplitudini mici.</p></header>
 <main>
@@ -77,6 +78,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -195,10 +197,12 @@ $('pr').onchange=()=>{const N=+$('n').value,Lm=+$('lm').value,Ln=P.L[P.N-1],geo=
   if(N>1)$('dl').value=geo?(Ln/Lm)**(1/(N-1)):(Lm-Ln)/(N-1)*100;anim=false;$('go').textContent=T.go;dirty=true;};
 ['n','lm','dl','a0'].forEach(id=>$(id).oninput=()=>{anim=false;$('go').textContent=T.go;dirty=true;});
 size();requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value,geo=$('pr').value==='g';if(dirty){dirty=false;setup();draw1();draw2();}return{N:P.N,Lm:P.Lm,geo,v:P.N>1?g('dl'):geo?1:0,a0:Math.max(P.a0,1),L:P.L,T0:P.T0,T:P.a0?P.T:P.L.map(l=>period(l,Math.PI/180))};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

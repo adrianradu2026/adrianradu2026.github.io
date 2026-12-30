@@ -55,6 +55,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+<p>Programele MATLAB și Python oferite de această aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p>
 </div>
 <p>Două piese din <span class="hl hw">materiale</span> diferite, cu aceeași secțiune și temperaturi inițiale diferite, sunt lipite cap la cap. Temperatura evoluează după <span class="hl hc">ecuația căldurii</span>, cu fluxul de căldură continuu la interfață, până când bara ajunge la <span class="hl hb">echilibru</span> (bară izolată) sau la o stare staționară (capete termostatate).</p></header>
 <main>
@@ -85,6 +86,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -218,10 +220,12 @@ $('go').onclick=()=>{anim=!anim;last=performance.now();$('go').textContent=anim?
 ['L1','L2','T1','T2'].forEach(id=>$(id).oninput=reset);['ma1','ma2','bc'].forEach(id=>$(id).onchange=reset);
 $('pl').onchange=()=>{if(!anim)draw2();};
 requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value;return{m1:MAT[g('ma1')],n1:T.mat[g('ma1')],m2:MAT[g('ma2')],n2:T.mat[g('ma2')],L1:g('L1')/100,L2:g('L2')/100,T1:g('T1'),T2:g('T2'),bc:g('bc')};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

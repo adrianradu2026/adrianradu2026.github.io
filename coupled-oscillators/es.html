@@ -51,6 +51,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
 <p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+<p>Los programas de MATLAB y Python ofrecidos por esta aplicación pueden copiarse, modificarse y utilizarse libremente, sin consentimiento previo.</p>
 </div>
 <p>Hasta cinco <span class="hl hw">cuerpos</span> se deslizan sin rozamiento sobre una recta, unidos por muelles entre sí y a dos paredes fijas. Arrastra los cuerpos para fijar sus <span class="hl hc">posiciones iniciales</span> y después inicia el movimiento. Todo movimiento es una superposición de <span class="hl hb">modos normales</span>, en los que todos los cuerpos oscilan con la misma frecuencia; un clic en un modo inicia el sistema en él.</p></header>
 <main>
@@ -76,6 +77,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -239,10 +241,12 @@ const mrow=e=>{const y=mx(c3,e)[1],n=Math.floor((y-6)/62);return n>=0&&n<P.N?n:-
 c3.onpointermove=e=>{hov=mrow(e)+10;if(hov<10)hov=-1;};c3.onpointerleave=()=>{hov=-1;};
 c3.onclick=e=>{const n=mrow(e);if(n<0)return;P.S[n].forEach((s,i)=>e0[i]=0.3*L0*s);reset();};
 size();requestAnimationFrame(loop);
+window.PAR=()=>{if(dirty){dirty=false;setup();draw1();draw2();}return{m:P.m,k:P.k,x0:e0.slice(0,P.N),w:P.w,E:P.E};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

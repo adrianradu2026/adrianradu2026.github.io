@@ -55,6 +55,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
 <p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+<p>Los programas de MATLAB y Python ofrecidos por esta aplicación pueden copiarse, modificarse y utilizarse libremente, sin consentimiento previo.</p>
 </div>
 <p>Elige un <span class="hl hw">pozo cuántico</span>, fija la anchura, la masa efectiva y las dos barreras, y arrastra la cadena de cuentas hacia arriba o hacia abajo para dar forma al fondo del pozo. Los <span class="hl hc">estados ligados</span> se recalculan por diferencias finitas en cada movimiento: cada nivel se dibuja a su energía junto con su función de onda, y la tabla da los <span class="hl hb">elementos de matriz</span> de las transiciones de cada nivel excitado al nivel fundamental.</p></header>
 <main>
@@ -87,6 +88,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -235,10 +237,12 @@ $('undo').onclick=()=>{if(undo.length){bv=undo.pop();dirty=true;}};$('reset').on
 ['L','ms','mL','mR','VL','VR','sig','bw'].forEach(id=>$(id).oninput=()=>{dirty=true;});['sh','bl','br'].forEach(id=>$(id).onchange=()=>{dirty=true;});
 $('mm').onchange=()=>{['mL','ms','mR'].forEach(id=>$(id).disabled=+$('mm').value===1);dirty=true;};
 $('mm').onchange();load();requestAnimationFrame(loop);   // also after the browser restores the form state
+window.PAR=()=>{const g=id=>+$(id).value;if(dirty){dirty=false;bv=bv.map(v=>Math.min(cap(),v));solve();draw();table();}return{L:g('L'),VL:g('VL'),VR:g('VR'),B:g('bw'),dep:g('mm'),mL:g('mL'),ms:g('ms'),mR:g('mR'),bl:g('bl'),br:g('br'),well:bv,E:res.E,z:res.z,f:res.f};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

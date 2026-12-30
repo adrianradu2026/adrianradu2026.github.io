@@ -55,6 +55,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+<p>Programele MATLAB și Python oferite de această aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p>
 </div>
 <p>Alegi o <span class="hl hw">groapă cuantică</span>, fixezi lărgimea, masa efectivă și cele două bariere, apoi tragi șiragul de mărgele în sus sau în jos ca să modelezi fundul gropii. <span class="hl hc">Stările legate</span> se recalculează prin diferențe finite la fiecare mișcare: fiecare nivel este desenat la energia lui, împreună cu funcția de undă, iar tabelul dă <span class="hl hb">elementele de matrice</span> ale tranzițiilor de pe fiecare nivel excitat pe nivelul fundamental.</p></header>
 <main>
@@ -87,6 +88,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -235,10 +237,12 @@ $('undo').onclick=()=>{if(undo.length){bv=undo.pop();dirty=true;}};$('reset').on
 ['L','ms','mL','mR','VL','VR','sig','bw'].forEach(id=>$(id).oninput=()=>{dirty=true;});['sh','bl','br'].forEach(id=>$(id).onchange=()=>{dirty=true;});
 $('mm').onchange=()=>{['mL','ms','mR'].forEach(id=>$(id).disabled=+$('mm').value===1);dirty=true;};
 $('mm').onchange();load();requestAnimationFrame(loop);   // also after the browser restores the form state
+window.PAR=()=>{const g=id=>+$(id).value;if(dirty){dirty=false;bv=bv.map(v=>Math.min(cap(),v));solve();draw();table();}return{L:g('L'),VL:g('VL'),VR:g('VR'),B:g('bw'),dep:g('mm'),mL:g('mL'),ms:g('ms'),mR:g('mR'),bl:g('bl'),br:g('br'),well:bv,E:res.E,z:res.z,f:res.f};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

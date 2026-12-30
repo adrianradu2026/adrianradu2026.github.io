@@ -53,6 +53,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+<p>Programele MATLAB și Python oferite de această aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p>
 </div>
 <p>Două <span class="hl hw">corpuri punctiforme</span> atârnă unul sub altul pe tije fără masă, fără frecări. Mișcarea rezultă din ecuațiile lui Lagrange și este <span class="hl hc">haotică</span>: un <span class="hl hb">pendul geamăn</span>, pornit cu un unghi inițial mai mare cu doar δ, se mișcă împreună cu primul câteva secunde, apoi cele două se despart complet.</p></header>
 <main>
@@ -83,6 +84,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -230,10 +232,17 @@ c1.onpointermove=e=>{if(!fr)return;const b=c1.getBoundingClientRect(),mx=(e.clie
   const p=pos(S[0]),a=drag===1?Math.atan2(mx,-my):Math.atan2(mx-p[0],-(my-p[1]));$(drag===1?'a1':'a2').value=Math.round(a/R);dirty=true;};
 c1.onpointerup=c1.onpointercancel=()=>{drag=null;};
 plots();size();requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value,del=10**g('dl');if(dirty){dirty=false;setup();draw1();draw2();table();}
+  const a=[g('a1')*R,g('a2')*R,g('w1')*R,g('w2')*R],S0=[a,[a[0]+del*R,a[1],a[2],a[3]]],Em=G*((P.m1+P.m2)*P.L1+P.m2*P.L2);let dt,at5;
+  for(dt of[1e-3,5e-4,2e-4,1e-4]){let S=S0,ok=true;const n=Math.round(5/dt);   // the largest step that keeps the relative energy error below 1e-6 for 20 s
+    for(let i=1;i<=4*n&&(ok||dt<2e-4);i++){S=S.map(s=>rk(s,dt));if(i===n)at5=S;if(i%50===0)ok=S.every((s,j)=>{const E0=en(S0[j])[2];return Math.abs(en(s)[2]-E0)<=1e-6*Math.max(E0+Em,1e-3);});}
+    if(ok)break;}
+  return{L1:P.L1,L2:P.L2,m1:P.m1,m2:P.m2,a1:g('a1'),a2:g('a2'),w1:g('w1'),w2:g('w2'),del:+del.toPrecision(3),dt,at5};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

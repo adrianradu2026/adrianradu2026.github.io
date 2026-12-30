@@ -54,6 +54,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
 <p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
+<p>The MATLAB and Python programs offered by this application may be freely copied, modified and used, without prior permission.</p>
 </div>
 <p>A spherical <span class="hl hw">projectile</span> is launched with speed v<sub>0</sub> at the angle α<sub>0</sub>. Air slows it down with a viscous force, linear in the speed, and a pressure drag, quadratic in the speed. The trajectory is computed in <span class="hl hc">air of constant density</span> and in the <span class="hl hb">International Standard Atmosphere</span>, where the air thins out with altitude.</p></header>
 <main>
@@ -81,6 +82,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -248,11 +250,13 @@ $('go').onclick=()=>{if(anim){anim=null;$('go').textContent=T.go;dirty=true;}els
 ['v0','al','r'].forEach(id=>$(id).oninput=()=>{anim=null;$('go').textContent=T.go;dirty=true;});
 $('mach').onchange=()=>{anim=null;$('go').textContent=T.go;dirty=true;};$('mat').onchange=$('pl').onchange=()=>{dirty=true;};
 size();requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value;if(dirty){dirty=false;compute();draw1();draw2();drag(0);}return{v0:g('v0'),al:g('al'),r:g('r'),rho:RHO[g('mat')],mat:T.mat[g('mat')].split(' (')[0],mach:$('mach').checked,u:res.u,i:res.i};};   // used by the MATLAB / Python programs
 window.APP={fly,best,isa,uni,RHO};   // used by the quiz
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. All rights reserved. · Last updated: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-en.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

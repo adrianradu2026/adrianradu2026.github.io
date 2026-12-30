@@ -57,6 +57,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Toți vizitatorii pot folosi aplicațiile de pe acest site online, gratuit, exclusiv pentru predare și învățare. Puteți trimite linkuri directe către aplicații studenților, colegilor și altor persoane care învață.</p>
 <p>Copierea oricărei aplicații, inclusiv a codului sursă din fișierul ei HTML, sau republicarea ei pe alt site necesită acordul expres prealabil al lui Adrian Radu. Orice copie sau republicare autorizată trebuie să indice clar <a href="https://adrianradu.com/">adrianradu.com</a> ca sursă originală.</p>
+<p>Programele MATLAB și Python oferite de această aplicație pot fi preluate, modificate și folosite liber, fără acord prealabil.</p>
 </div>
 <p>Într-un gaz ideal aflat în echilibru termic la temperatura T, vitezele moleculelor urmează <span class="hl hw">distribuția Maxwell</span> f(v). Compari mai multe gaze, vezi <span class="hl hc">vitezele caracteristice</span> și probabilitatea ca viteza să fie între v<sub>1</sub> și v<sub>2</sub>, și urmărești cum o <span class="hl hb">histogramă de molecule aleatoare</span> construiește curba.</p></header>
 <main>
@@ -83,6 +84,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -212,10 +214,12 @@ c1.onpointermove=e=>{if(!fr)return;const b=c1.getBoundingClientRect(),px=e.clien
   const v=Math.round(Math.max(0,Math.min(P.vmax,vx(e)))/10)*10;$(drag).value=v;$(drag).oninput();};
 c1.onpointerup=c1.onpointercancel=()=>{drag=null;};
 requestAnimationFrame(loop);
+window.PAR=()=>{if(dirty){dirty=false;setup();clear();draw();}else if(iv){iv=false;setup();recount();draw();}return{T:P.Tk,G:P.G,v1:P.v1,v2:P.v2,h:P.G.indexOf(P.h)};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Toate drepturile rezervate. · Ultima actualizare: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-ro.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

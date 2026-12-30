@@ -53,6 +53,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
 <p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+<p>Los programas de MATLAB y Python ofrecidos por esta aplicación pueden copiarse, modificarse y utilizarse libremente, sin consentimiento previo.</p>
 </div>
 <p>Hasta diez <span class="hl hw">péndulos simples</span> cuelgan del mismo punto, con longitudes en progresión aritmética o geométrica, y se sueltan a la vez desde el mismo ángulo θ<sub>0</sub>, sin rozamiento. El <span class="hl hc">periodo calculado numéricamente</span> a partir de la ecuación de movimiento completa se compara con el <span class="hl hb">periodo del modelo armónico</span>, válido para amplitudes pequeñas.</p></header>
 <main>
@@ -77,6 +78,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -195,10 +197,12 @@ $('pr').onchange=()=>{const N=+$('n').value,Lm=+$('lm').value,Ln=P.L[P.N-1],geo=
   if(N>1)$('dl').value=geo?(Ln/Lm)**(1/(N-1)):(Lm-Ln)/(N-1)*100;anim=false;$('go').textContent=T.go;dirty=true;};
 ['n','lm','dl','a0'].forEach(id=>$(id).oninput=()=>{anim=false;$('go').textContent=T.go;dirty=true;});
 size();requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value,geo=$('pr').value==='g';if(dirty){dirty=false;setup();draw1();draw2();}return{N:P.N,Lm:P.Lm,geo,v:P.N>1?g('dl'):geo?1:0,a0:Math.max(P.a0,1),L:P.L,T0:P.T0,T:P.a0?P.T:P.L.map(l=>period(l,Math.PI/180))};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

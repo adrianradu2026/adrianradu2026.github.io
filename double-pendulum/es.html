@@ -53,6 +53,7 @@ button{font:inherit;font-size:16px;font-weight:600;color:#fff;background:#1b8a5a
 <div id="termsText" hidden>
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio web en línea, de forma gratuita, únicamente para la enseñanza y el aprendizaje. Puede compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que aprenden.</p>
 <p>La copia de cualquier aplicación, incluido el código fuente de su archivo HTML, o su republicación en otro sitio web requieren el permiso expreso previo de Adrian Radu. Toda copia o republicación autorizada debe identificar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
+<p>Los programas de MATLAB y Python ofrecidos por esta aplicación pueden copiarse, modificarse y utilizarse libremente, sin consentimiento previo.</p>
 </div>
 <p>Dos <span class="hl hw">masas puntuales</span> cuelgan una debajo de la otra de varillas sin masa, sin rozamiento. El movimiento se deduce de las ecuaciones de Lagrange y es <span class="hl hc">caótico</span>: un <span class="hl hb">péndulo gemelo</span>, iniciado con un ángulo inicial mayor en solo δ, se mueve junto con el primero durante unos segundos y después ambos se separan por completo.</p></header>
 <main>
@@ -83,6 +84,7 @@ document.getElementById('fbl').addEventListener('click',function(){var u=documen
   if(h.indexOf(encodeURIComponent(u))<0)h=h.replace('body=','body='+encodeURIComponent(u+'\n\n'));
   this.href=h;});
 </script>
+<p class="fb"><button id="cdb"></button></p>
 <p class="fb"><button id="qzb"></button></p>
 <p class="fb" id="rate"></p>
 <script>{   // rating 1–5 sent to GoatCounter as the event rate-<app>-<n>; one vote per browser
@@ -230,10 +232,17 @@ c1.onpointermove=e=>{if(!fr)return;const b=c1.getBoundingClientRect(),mx=(e.clie
   const p=pos(S[0]),a=drag===1?Math.atan2(mx,-my):Math.atan2(mx-p[0],-(my-p[1]));$(drag===1?'a1':'a2').value=Math.round(a/R);dirty=true;};
 c1.onpointerup=c1.onpointercancel=()=>{drag=null;};
 plots();size();requestAnimationFrame(loop);
+window.PAR=()=>{const g=id=>+$(id).value,del=10**g('dl');if(dirty){dirty=false;setup();draw1();draw2();table();}
+  const a=[g('a1')*R,g('a2')*R,g('w1')*R,g('w2')*R],S0=[a,[a[0]+del*R,a[1],a[2],a[3]]],Em=G*((P.m1+P.m2)*P.L1+P.m2*P.L2);let dt,at5;
+  for(dt of[1e-3,5e-4,2e-4,1e-4]){let S=S0,ok=true;const n=Math.round(5/dt);   // the largest step that keeps the relative energy error below 1e-6 for 20 s
+    for(let i=1;i<=4*n&&(ok||dt<2e-4);i++){S=S.map(s=>rk(s,dt));if(i===n)at5=S;if(i%50===0)ok=S.every((s,j)=>{const E0=en(S0[j])[2];return Math.abs(en(s)[2]-E0)<=1e-6*Math.max(E0+Em,1e-3);});}
+    if(ok)break;}
+  return{L1:P.L1,L2:P.L2,m1:P.m1,m2:P.m2,a1:g('a1'),a2:g('a2'),w1:g('w1'),w2:g('w2'),del:+del.toPrecision(3),dt,at5};};   // used by the MATLAB / Python programs
 }
 </script>
 <div style="clear:both;text-align:center;font-size:13px;color:var(--dim);padding:4px 16px 24px">© 2026 Adrian Radu. Todos los derechos reservados. · Última actualización: <span id="upd"></span></div>
 <script>{const u=document.getElementById('upd');u.textContent=new Date(u.dataset.d||document.lastModified).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});}</script>
+<script src="../code.js"></script><script src="program.js"></script><script>codeBox(document.getElementById('cdb'));</script>
 <script src="../quiz.js"></script><script src="quiz-es.js"></script><script>quiz(document.getElementById('qzb'));</script>
 <script data-goatcounter="https://adrianradu2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
