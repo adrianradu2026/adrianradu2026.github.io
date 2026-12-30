@@ -201,7 +201,8 @@ function info(){const c=cfg();$('kb').textContent=st.k?T.kopen:T.kclose;$('hi').
 $('kb').onclick=()=>{st.k=!st.k;info();};$('fb2').onclick=()=>{st.fuse=true;st.k=false;$('msg').textContent='';info();};
 ['src','cn','rh','va','aa'].forEach(i=>{$(i).onchange=()=>{if(i==='src')st.p=0;$('res').innerHTML='';$('msg').textContent='';info();};});$('rx').oninput=$('rx').onchange=scene;
 holdBtns([['rm',-1],['rp',1]],d=>{const s=$('rx');s.stepUp(d);s.dispatchEvent(new Event('input',{bubbles:true}));});
-function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(hold){$('rx').value=Math.max(0,Math.min(1000,+$('rx').value+hold*dt*60));}stepSim(dt);scene();requestAnimationFrame(loop);}
+let fx=NaN;   // exact position while an adjustment button is held: the slider itself rounds to its step and would swallow the small steps
+function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(hold){const s=$('rx');if(isNaN(fx))fx=+s.value;fx=Math.max(0,Math.min(1000,fx+hold*dt*60));s.value=fx;}else fx=NaN;stepSim(dt);scene();requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();};
 window._demo=()=>{$('src').value='dn';$('rh').value='a';$('va').value='3';$('aa').value='0.3';st.k=true;for(const x of[1000,700,500,350,250,180,120,80]){$('rx').value=x;const s=solve(cfg());rows.push({s:'dn',cn:'a',va:'3',aa:'0.3',U:Math.round(s.U*100)/100,I:Math.round(s.I*1000)/1000,ok:true});}$('rx').value=350;tbl();info();};
 window._t={st:()=>st,solve,cfg,SE,SR,AR,rows:()=>rows,stepSim,set:o=>Object.assign(st,o)};
