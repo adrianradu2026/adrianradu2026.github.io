@@ -127,7 +127,7 @@ function mail(body){$('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURI
 
 document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.type==='number'&&e.data&&e.data.includes(',')){e.preventDefault();document.execCommand('insertText',false,e.data.replace(/,/g,'.'));}});
 const num=id=>parseFloat(($(id).value||'').replace(',','.')),rad=a=>a*Math.PI/180,F12='12px "Hanken Grotesk",sans-serif',F11='11px "Hanken Grotesk",sans-serif';
-let hold=0;function holdBtns(list){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}
+let hold=0;function holdBtns(list,nudge){for(const[id,d]of list){const b=$(id);if(!b)continue;b.onpointerdown=e=>{hold=d;if(nudge)nudge(d);try{b.setPointerCapture(e.pointerId);}catch(_){}};b.onclick=e=>{if(nudge&&e.detail===0)nudge(d);};b.onpointerup=b.onpointercancel=()=>{hold=0;};}}   // nudge: one step at every press (also from the keyboard); holding continues in loop()
 // linear scale strip seen through a window, value under the fixed index; u = pixels per unit, st = minor tick, lb = label every lb units
 function strip(cx,W,y0,h,val,u,st,lb,lab,mod){cx.fillStyle='#e8dfe6';cx.fillRect(0,y0,W,h);cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F12;cx.textAlign='center';
   for(let k=Math.floor((val-W/2/u)/st);k<=(val+W/2/u)/st;k++){const a=k*st,xx=W/2+(a-val)*u,big=Math.abs(a/lb-Math.round(a/lb))<1e-6,mid=Math.abs(2*a/lb-Math.round(2*a/lb))<1e-6;cx.beginPath();cx.moveTo(xx,y0);cx.lineTo(xx,y0+(big?h*0.5:mid?h*0.35:h*0.2));cx.stroke();
@@ -188,7 +188,7 @@ $('chk').onclick=()=>{const o=[],ii=num('ci'),d=num('cd'),n=num('cn'),df=num('cf
   const f=FM[$('fm').value];one(df,f.d,0.03*f.d,T.dfilm,T.baddf);one(no,Math.sqrt(1.52),0.01,'n_opt',T.badno);$('res').innerHTML=o.length?o.join('<br>'):T.needr;};
 function info(){const m=md();$('w_w').style.display=m==='w'?'':'none';$('w_s').style.display=m==='s'?'':'none';$('vaw').style.display=m==='w'?'':'none';$('lvb').textContent=m==='w'?'x (mm)':'λ (nm)';$('hi').textContent=T['h_'+m];scene();gplot();}
 ['mo','sp','sr','lq','xx','fm','ty'].forEach(i=>$(i).addEventListener('input',info));
-holdBtns([['xm',-1],['xp',1]]);
+holdBtns([['xm',-1],['xp',1]],d=>{if(md()!=='w')return;const s=$('xx');s.value=+s.value+d*s.step;scene();});
 let fx=NaN;   // exact position while an adjustment button is held: the slider itself rounds to its step and would swallow the small steps
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(hold&&md()==='w'){const s=$('xx');if(isNaN(fx))fx=+s.value;fx=Math.max(0,Math.min(60,fx+hold*0.25*dt));s.value=fx;scene();}else fx=NaN;requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();};
