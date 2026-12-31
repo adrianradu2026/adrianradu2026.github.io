@@ -78,14 +78,14 @@ details p{margin:6px 0 2px}
 <h3>Scenario 1. The explicit scheme, below the limit</h3><ol><li>Initial settings: warm zone in the middle, ends at temperature 0, the explicit scheme, 29 interior nodes (Δx = 1/30), Δt = 5·10⁻⁴, so r = 0.45.</li></ol>
 <p><b>What you see:</b> the sharp edges of the warm zone round off at once, and the profile gradually becomes an ever lower arch, close to sin πx. The grid points follow the exact solution: at t = 0.1 the largest deviation is 7·10⁻⁴. The map on the left shows the heat spreading and escaping through the ends.</p>
 <h3>Scenario 2. Above the limit</h3><ol><li>Increase the step to Δt = 6·10⁻⁴, that is r = 0.54.</li></ol>
-<p><b>What you see:</b> after about 30 steps (t ≈ 0.02) a saw tooth appears: the values at neighbouring nodes alternate up and down, with an amplitude that grows at every step, reaching 5·10⁷ at t = 0.1. A checkerboard pattern appears on the map. In the bottom right figure, the factor G of the explicit scheme drops below −1 for the shortest waves: they change sign and grow at every step. The limit is r = 1/2, that is Δt ≤ Δx²/2D.</p>
+<p><b>What you see:</b> after about 30 steps (t ≈ 0.02) a saw tooth appears: the values at neighbouring nodes alternate up and down, with an amplitude that grows at every step, reaching 5·10⁷ at t = 0.1. A checkerboard pattern appears on the map. In the figure G(kΔx), the factor G of the explicit scheme drops below −1 for the shortest waves: they change sign and grow at every step. The limit is r = 1/2, that is Δt ≤ Δx²/2D.</p>
 <h3>Scenario 3. The price of a fine grid</h3><ol><li>Return to r = 0.45 and increase the number of nodes to 59.</li></ol>
 <p><b>What you see:</b> at the same Δt, r grows 4 times and the scheme becomes unstable. To halve Δx, the time step must be cut 4 times, so the total number of operations grows 8 times. In three dimensions, halving the space step costs 32 times more. This is the stiffness of the discretised heat equation.</p>
 <h3>Scenario 4. Crank–Nicolson with a large step</h3><ol><li>Choose Crank–Nicolson and Δt = 5·10⁻³ (r = 4.5), then the implicit scheme with the same step.</li></ol>
 <p><b>What you see:</b> both schemes stay stable, with a step 10 times larger than the limit of the explicit scheme. At t = 0.1 the deviation is 3·10⁻⁴ for Crank–Nicolson and 7·10⁻³ for the implicit scheme, which is only first order in time. Each step requires solving a tridiagonal system, at a cost proportional to the number of nodes.</p>
 <h3>Scenario 5. Crank–Nicolson oscillations</h3><ol><li>Choose the hot spot, Crank–Nicolson and Δt = 10⁻², then the implicit scheme.</li></ol>
 <p><b>What you see:</b> with Crank–Nicolson, the sharp peak is not smoothed but produces oscillations that persist: at t = 0.02 the deviation is 0.19. For short waves the factor G is close to −1, so they are not damped but change sign at every step. The implicit scheme, with G close to 0 for the same waves, damps them at once (deviation 0.03). The behaviour is that of the trapezoidal rule in the app on stiff equations.</p>
-<h3>Scenario 6. The order in time</h3><ol><li>Look at the bottom right figure, for any initial temperature.</li></ol>
+<h3>Scenario 6. The order in time</h3><ol><li>Look at the figure of the time error versus Δt, for any initial temperature.</li></ol>
 <p><b>What you see:</b> the error due to the time step alone decreases in proportion to Δt for the explicit and implicit schemes and in proportion to Δt² for Crank–Nicolson. The explicit curve stops abruptly at the line r = 1/2: beyond it, the error blows up. The error is computed against the exact solution of the system discretised only in space, so that the contribution of the time step is seen separately.</p>
 <h3>Scenario 7. Insulated ends</h3><ol><li>Choose “left half warm” and thermally insulated ends.</li></ol>
 <p><b>What you see:</b> heat no longer leaves the rod: the profile tends to the uniform temperature 0.5, and the total heat in the table stays 0.5000 with any stable scheme. The discretisation conserves this quantity exactly, like the continuous equation.</p>
@@ -133,7 +133,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <div class="notes">
 <h2>Notes</h2>
 <details><summary>The equation and its discretisation</summary><p>The heat equation ∂u/∂t = D ∂²u/∂x² is discretised on a grid with steps Δx and Δt. The second derivative becomes (uⱼ₊₁ − 2uⱼ + uⱼ₋₁)/Δx², with an error O(Δx²). The schemes differ in when this difference is evaluated: at the old step (explicit), at the new step (implicit) or as their average (Crank–Nicolson). The dimensionless number r = DΔt/Δx² controls everything.</p></details>
-<details><summary>Von Neumann analysis</summary><p>A wave uⱼ = Gⁿ·e^(ikjΔx) is a solution of the scheme if G has a certain value, called the amplification factor. For the explicit scheme G = 1 − 4r sin²(kΔx/2); for the shortest wave, kΔx = π, G = 1 − 4r, and |G| ≤ 1 requires r ≤ 1/2. For the implicit scheme G = 1/(1 + 4r sin²(kΔx/2)), and for Crank–Nicolson G = (1 − 2r sin²)/(1 + 2r sin²); both have |G| ≤ 1 for any r. The exact solution damps the wave by the factor e^(−r(kΔx)²) per step.</p></details>
+<details><summary>Von Neumann analysis</summary><p>A wave uⱼⁿ = Gⁿ·e^(ikjΔx) is a solution of the scheme if G has a certain value, called the amplification factor. For the explicit scheme G = 1 − 4r sin²(kΔx/2); for the shortest wave, kΔx = π, G = 1 − 4r, and |G| ≤ 1 requires r ≤ 1/2. For the implicit scheme G = 1/(1 + 4r sin²(kΔx/2)), and for Crank–Nicolson G = (1 − 2r sin²(kΔx/2))/(1 + 2r sin²(kΔx/2)); both have |G| ≤ 1 for any r. The exact solution damps the wave by the factor e^(−r(kΔx)²) per step.</p></details>
 <details><summary>The Thomas algorithm</summary><p>Implicit schemes require solving a system with a tridiagonal matrix at every step. Gaussian elimination without pivoting, adapted to this structure, needs about 8N operations, as little as an explicit step; for the diagonally dominant matrices here it is stable.</p></details>
 <details><summary>Boundary conditions</summary><p>For a fixed temperature, the end nodes stay at 0. For insulated ends, the zero derivative is imposed with a symmetric ghost node, uⱼ₋₁ = uⱼ₊₁, which gives a modified row of the matrix; with weight 1/2 for the end nodes, the sum Σuⱼ·Δx is conserved exactly.</p></details>
 <p>Simplifications: D = 1 and rod length 1; a single dimension; nodes lying exactly on a jump of the initial temperature receive the mean of the two values; the exact solution is the Fourier series with up to 300 terms.</p>
@@ -162,7 +162,7 @@ const T={"dec":".","ops":["Operating instructions","Hide the instructions"],"com
   "im":["r = DΔt/Δx²","(I − rL)uⁿ⁺¹ = uⁿ","one tridiagonal system per step (Thomas algorithm)","stable for any r; order 1 in time"]},
  "now":(t,r,n)=>`t = <b>${t}</b><br>r = <b>${r}</b><br>time steps: <b>${n}</b>`,
  "f0":"Temperature u(x, t): numerical and exact","ex":"exact solution","f1":"Space–time map","tt":"t","f2a":"Amplification factor per step, G(kΔx)","kk":"kΔx","exd":"exact damping","f2b":"Time error at t = 0.05 versus Δt","dt":"Δt","lim":"r = 1/2",
- "tb":["Space step Δx","Time step Δt","The number r = DΔt/Δx²","Largest |G| (fastest mode)","Largest deviation from the exact solution","Total heat ∫u dx"],"pl":["Start","Stop"],"of":"of"};
+ "ovf":"numerical overflow, the computation stops","tb":["Space step Δx","Time step Δt","The number r = DΔt/Δx²","Largest |G| over all modes","Largest deviation from the exact solution","Total heat ∫u dx"],"pl":["Start","Stop"],"of":"of"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI;
 const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace(/^-/,'−');return T.dec===','?s.replace('.',','):s;};
 const sup=e=>String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
@@ -182,15 +182,17 @@ function stepU(u,sc,r,bc){const M=u.length,th=TH[sc],Lu=j=>{if(bc==='d')return(j
 // exact PDE solution by Fourier series (D = 1)
 let COEF=null;function coef(){const k=P.ic+P.bc;if(COEF&&COEF.k===k)return COEF;const K=300,n=6000,f=IC[P.ic],c=[];for(let m=0;m<=K;m++){let s=0;for(let i=0;i<=n;i++){const x=i/n,w=(i===0||i===n)?.5:1;s+=w*f(x)*(P.bc==='d'?Math.sin(m*Math.PI*x):Math.cos(m*Math.PI*x));}c.push(s/n*(P.bc==='n'&&m===0?1:2));}COEF={k,c};return COEF;}
 function exact(x,t){const c=coef().c;let s=0;for(let m=0;m<c.length;m++){const e=Math.exp(-m*m*Math.PI*Math.PI*t);if(e<1e-16&&m>0)break;s+=c[m]*e*(P.bc==='d'?Math.sin(m*Math.PI*x):Math.cos(m*Math.PI*x));}return s;}
-let U,tN=0,ROWS=[],nextRow=0,acc=0;const TMAX=.25,ROWDT=TMAX/150;
-function reset(){const x=grid();U=Float64Array.from(x,v=>IC[P.ic](v));if(P.bc==='d'){U[0]=0;U[U.length-1]=0;}tN=0;ROWS=[Float64Array.from(U)];nextRow=ROWDT;acc=0;CONV=null;}
-function advance(n){const r=rr();for(let i=0;i<n;i++){U=stepU(U,P.sc,r,P.bc);tN++;const t=tN*dt();while(t>=nextRow-1e-12&&ROWS.length<=150){ROWS.push(Float64Array.from(U));nextRow+=ROWDT;}}}
+let U,tN=0,ROWS=[],nextRow=0,acc=0,ovf=false;const TMAX=.25,ROWDT=TMAX/150;
+function reset(){const x=grid();U=Float64Array.from(x,v=>IC[P.ic](v));if(P.bc==='d'){U[0]=0;U[U.length-1]=0;}tN=0;ROWS=[Float64Array.from(U)];nextRow=ROWDT;acc=0;ovf=false;}
+function advance(n){const r=rr();for(let i=0;i<n&&!ovf;i++){const V=stepU(U,P.sc,r,P.bc);if(!V.every(v=>Math.abs(v)<1e300)){ovf=true;P.play=false;fin=true;ui();break;}U=V;tN++;const t=tN*dt();while(t>=nextRow-1e-12&&ROWS.length<=150){ROWS.push(Float64Array.from(U));nextRow+=ROWDT;}}}
 const G=(sc,r,th)=>{const s=4*r*Math.sin(th/2)**2,q=TH[sc];return(1-(1-q)*s)/(1+q*s);};
-// time-convergence: exact solution of the semi-discrete system (Dirichlet), via the discrete sine transform
-let CONV=null;function conv(){if(CONV)return CONV;const N=P.N,h=1/(N+1),x=[...Array(N)].map((_,j)=>(j+1)*h),u0=x.map(IC[P.ic]),lam=[],b=[];
-  for(let k=1;k<=N;k++){lam.push(-4/(h*h)*Math.sin(k*Math.PI*h/2)**2);let s=0;for(let j=0;j<N;j++)s+=u0[j]*Math.sin(k*Math.PI*x[j]);b.push(2*h*s);}
-  const tf=.05,ue=x.map((xx,j)=>b.reduce((s,bk,k)=>s+bk*Math.exp(lam[k]*tf)*Math.sin((k+1)*Math.PI*xx),0)),dts=[...Array(12)].map((_,i)=>tf/Math.round(tf/10**(-5.5+i*.3)));CONV={dts,e:{}};
-  for(const sc of SC){CONV.e[sc]=dts.map(d=>{let u=Float64Array.from([0,...u0,0]);const n=Math.round(tf/d),r=d/(h*h);for(let i=0;i<n;i++){u=stepU(u,sc,r,'d');if(!isFinite(u[1])||Math.abs(u[1])>1e30)return 1e30;}let e=0;for(let j=0;j<N;j++)e=Math.max(e,Math.abs(u[j+1]-ue[j]));return e;});}return CONV;}
+// time convergence: error against the exact solution of the system discretised only in space
+let CONV=null;function conv(){const key=P.N+P.ic+P.bc;if(CONV&&CONV.key===key)return CONV;const N=P.N,M=N+1,h=1/M,bc=P.bc,x=[...Array(M+1)].map((_,j)=>j*h),u0=x.map(IC[P.ic]);if(bc==='d'){u0[0]=0;u0[M]=0;}
+  // semi-discrete system solved exactly: discrete sine transform (Dirichlet) or cosine transform (insulated ends)
+  const ks=bc==='d'?[...Array(N)].map((_,i)=>i+1):[...Array(M+1)].map((_,i)=>i),f=(k,xx)=>bc==='d'?Math.sin(k*Math.PI*xx):Math.cos(k*Math.PI*xx),w=j=>(j===0||j===M)?.5:1,lam=ks.map(k=>-4/(h*h)*Math.sin(k*Math.PI*h/2)**2),b=ks.map(k=>{let s=0;for(let j=0;j<=M;j++)s+=w(j)*u0[j]*f(k,x[j]);return s*(bc==='n'&&(k===0||k===M)?1:2)/M;});
+  const tf=.05,ue=x.map(xx=>ks.reduce((s,k,i)=>s+b[i]*Math.exp(lam[i]*tf)*f(k,xx),0)),dts=[...Array(12)].map((_,i)=>tf/Math.round(tf/10**(-5.5+i*.3)));CONV={key,dts,e:{}};
+  for(const sc of SC){CONV.e[sc]=dts.map(d=>{let u=Float64Array.from(u0);const n=Math.round(tf/d),r=d/(h*h);for(let i=0;i<n;i++){u=stepU(u,sc,r,bc);if(!isFinite(u[1])||Math.abs(u[1])>1e30)return 1e30;}let e=0;for(let j=0;j<=M;j++)e=Math.max(e,Math.abs(u[j]-ue[j]));return e;});}return CONV;}
+let convT=0,lastIn=0;function convNow(){if(CONV&&CONV.key===P.N+P.ic+P.bc)return CONV;if(!convT)convT=setTimeout(function f(){if(performance.now()-lastIn<150){convT=setTimeout(f,150);return;}convT=0;conv();dirty=true;},150);return null;}
 // ---- drawing
 const CV={};function fit(){const r=devicePixelRatio||1;$('f2').style.aspectRatio=$('f2').clientWidth<560?'4/5':'16/8';
   for(const i of[0,1,2]){const c=$('c'+i);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[i]={x,W:c.clientWidth,H:c.clientHeight};}}
@@ -209,14 +211,14 @@ function draw0(){const{x:cx,W,H}=CV[0];cx.clearRect(0,0,W,H);const L=44,R=W-14,T
   cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=400;i++){const x=i/400,y=Y(exact(x,t));i?cx.lineTo(X(x),y):cx.moveTo(X(x),y);}cx.stroke();
   const x=grid();cx.save();cx.beginPath();cx.rect(L,Tp-10,R-L,B-Tp+10);cx.clip();cx.strokeStyle=COL[P.sc];cx.lineWidth=1.6;cx.beginPath();x.forEach((xx,j)=>{const y=Y(Math.max(lo-5,Math.min(hi+5,U[j])));j?cx.lineTo(X(xx),y):cx.moveTo(X(xx),y);});cx.stroke();
   if(x.length<=80){cx.fillStyle=COL[P.sc];x.forEach((xx,j)=>{cx.beginPath();cx.arc(X(xx),Y(U[j]),3,0,TAU);cx.fill();});}cx.restore();
-  const big=Math.max(...Array.from(U,Math.abs));if(big>hi)lab(cx,'max |u| = '+sci(big,2),R,Tp+14,'right','#ff6fb5');
+  const big=Math.max(...Array.from(U,Math.abs));if(ovf)lab(cx,'max |u| > 10³⁰⁰: '+T.ovf,R,Tp+14,'right','#ff6fb5');else if(big>hi)lab(cx,'max |u| = '+sci(big,2),R,Tp+14,'right','#ff6fb5');
   lab(cx,'0',X(0),B+16,'center');lab(cx,'1',X(1),B+16,'center');lab(cx,'x',X(.5),B+16,'center');lab(cx,T.f0+'   ·   t = '+dec(t,4),14,20,'left','#c9a7ff',W<560?'600 11.5px "Hanken Grotesk",system-ui,sans-serif':F14);
   cx.font=F12;const w1=cx.measureText(T.ex).width;cx.fillStyle='#fff';cx.fillRect(L,Tp-12,14,3);lab(cx,T.ex,L+18,Tp-7);cx.fillStyle=COL[P.sc];cx.fillRect(L+30+w1,Tp-12,14,3);lab(cx,T.S[P.sc].split(' (')[0],L+48+w1,Tp-7,'left',COL[P.sc]);}
 function cmap(v){if(!isFinite(v))return[255,111,181];if(v<0){const a=Math.min(1,-v/.3);return[Math.round(30+65*a),Math.round(18+227*a),Math.round(60+180*a)];}if(v>1.05){return[255,111,181];}const s=Math.min(1,v);
   const st=[[26,15,51],[90,45,145],[201,100,160],[255,159,90],[255,230,160]],p=s*(st.length-1),i=Math.min(st.length-2,Math.floor(p)),f=p-i;return st[i].map((c,k)=>Math.round(c+(st[i+1][k]-c)*f));}
-function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=36,R=W-12,Tp=32,B=H-30,nr=ROWS.length,M=ROWS[0].length;
+let OC=null;function draw1(){const{x:cx,W,H}=CV[1];cx.clearRect(0,0,W,H);lab(cx,T.f1,W/2,20,'center','#c9a7ff',F14);const L=36,R=W-12,Tp=32,B=H-30,nr=ROWS.length,M=ROWS[0].length;
   const img=cx.createImageData(M,151);for(let r=0;r<151;r++)for(let j=0;j<M;j++){const k=4*(r*M+j);if(r<nr){const c=cmap(ROWS[r][j]);img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}else img.data[k+3]=0;}
-  const oc=document.createElement('canvas');oc.width=M;oc.height=151;oc.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(oc,L,Tp,R-L,B-Tp);cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(L,Tp,R-L,B-Tp);
+  const oc=OC||(OC=document.createElement('canvas'));oc.width=M;oc.height=151;oc.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(oc,L,Tp,R-L,B-Tp);cx.strokeStyle='rgba(201,167,255,.4)';cx.strokeRect(L,Tp,R-L,B-Tp);
   lab(cx,'0',L,B+14,'center');lab(cx,'1',R,B+14,'center');lab(cx,'x',(L+R)/2,B+14,'center');lab(cx,'0',L-4,Tp+10,'right');lab(cx,dec(TMAX,2),L-4,B,'right');lab(cx,T.tt,L-4,(Tp+B)/2,'right');}
 function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);const r=rr();
   lab(cx,T.f2a+`, r = ${dec(r,3)}`,14,20,'left','#c9a7ff',F14);const L=40,R=w-14,Tp=40,B=hh-34,X=v=>L+(R-L)*v/Math.PI,Y=v=>B-(B-Tp)*(v+1.6)/2.8;
@@ -225,23 +227,23 @@ function draw2(){const{x:cx,W,H}=CV[2],vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.
   cx.save();cx.beginPath();cx.rect(L,Tp,R-L,B-Tp);cx.clip();cx.strokeStyle='#fff';cx.setLineDash([5,4]);cx.lineWidth=1.5;cx.beginPath();for(let i=0;i<=200;i++){const th=Math.PI*i/200,v=Math.exp(-r*th*th);i?cx.lineTo(X(th),Y(v)):cx.moveTo(X(th),Y(v));}cx.stroke();cx.setLineDash([]);
   for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.2;cx.beginPath();for(let i=0;i<=200;i++){const th=Math.PI*i/200,v=G(sc,r,th);i?cx.lineTo(X(th),Y(v)):cx.moveTo(X(th),Y(v));}cx.stroke();}cx.restore();
   SC.forEach((sc,i)=>{cx.fillStyle=COL[sc];cx.fillRect(L+6,B-50+14*i,10,3);lab(cx,T.S[sc],L+20,B-46+14*i,'left',COL[sc],'11px "Hanken Grotesk",system-ui,sans-serif');});cx.fillStyle='#fff';cx.fillRect(L+6,B-64,10,2);lab(cx,T.exd,L+20,B-60,'left','#fff','11px "Hanken Grotesk",system-ui,sans-serif');
-  const ox=vert?0:w,oy=vert?hh:0,Cv=conv();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,lx=v=>Math.log10(v),X2=v=>L2+(R2-L2)*(lx(v)+5.6)/3.6,Y2=e=>B2-(B2-T2)*(Math.max(-12,Math.min(1,lx(Math.max(e,1e-30))))+12)/13;
+  const ox=vert?0:w,oy=vert?hh:0,Cv=convNow();lab(cx,T.f2b,ox+14,oy+20,'left','#c9a7ff',F14);const L2=ox+46,R2=ox+w-14,T2=oy+40,B2=oy+hh-34,lx=v=>Math.log10(v),X2=v=>L2+(R2-L2)*(lx(v)+5.6)/4.2,Y2=e=>B2-(B2-T2)*(Math.max(-12,Math.min(1,lx(Math.max(e,1e-30))))+12)/13;
   cx.strokeStyle='rgba(201,167,255,.18)';for(let e=-12;e<=0;e+=4){cx.beginPath();cx.moveTo(L2,Y2(10**e));cx.lineTo(R2,Y2(10**e));cx.stroke();lab(cx,'10'+sup(e),L2-6,Y2(10**e)+4,'right');}for(let e=-5;e<=-2;e++)lab(cx,'10'+sup(e),X2(10**e),B2+16,'center');lab(cx,T.dt,R2,B2+30,'right');
   const dl=.5*dx()**2;cx.strokeStyle='#ffd166';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X2(dl),T2);cx.lineTo(X2(dl),B2);cx.stroke();cx.setLineDash([]);lab(cx,T.lim,X2(dl)+4,T2+10,'left','#ffd166');
-  for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.3;cx.save();cx.beginPath();cx.rect(L2,T2,R2-L2,B2-T2);cx.clip();cx.beginPath();Cv.dts.forEach((d,i)=>{const y=Y2(Cv.e[sc][i]);i?cx.lineTo(X2(d),y):cx.moveTo(X2(d),y);});cx.stroke();cx.restore();}
+  if(Cv)for(const sc of SC){cx.strokeStyle=COL[sc];cx.lineWidth=sc===P.sc?2.6:1.3;cx.save();cx.beginPath();cx.rect(L2,T2,R2-L2,B2-T2);cx.clip();cx.beginPath();let up=false;Cv.dts.forEach((d,i)=>{if(up)return;const v=Cv.e[sc][i],y=Y2(v);i?cx.lineTo(X2(d),y):cx.moveTo(X2(d),y);if(v>=1)up=true;});cx.stroke();cx.restore();}
   cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X2(dt()),B2,4,0,TAU);cx.fill();}
 function panel(){$('pc').innerHTML=T.PC[P.sc].map(t=>`<li>${t}</li>`).join('');$('now').innerHTML=T.now(dec(tN*dt(),4),dec(rr(),3),tN);}
 let lastTab=0;function table(){const x=grid(),t=tN*dt();let e=0,q=0;x.forEach((xx,j)=>{e=Math.max(e,Math.abs(U[j]-exact(xx,t)));q+=U[j]*((j===0||j===x.length-1)?.5:1)*dx();});
-  const gm=Math.max(...[...Array(P.N)].map((_,k)=>Math.abs(G(P.sc,rr(),(k+1)*Math.PI*dx()))));
-  const r=[[T.tb[0],sci(dx(),4)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(rr(),3)],[T.tb[3],dec(gm,4)],[T.tb[4],tN?sci(e,2):'—'],[T.tb[5],dec(q,4)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  const ks=P.bc==='n'?[...Array(P.N+2)].map((_,k)=>k):[...Array(P.N)].map((_,k)=>k+1),gm=Math.max(...ks.map(k=>Math.abs(G(P.sc,rr(),k*Math.PI*dx()))));
+  const r=[[T.tb[0],sci(dx(),4)],[T.tb[1],sci(dt(),3)],[T.tb[2],dec(rr(),3)],[T.tb[3],dec(gm,4)],[T.tb[4],tN?sci(e,2):'—'],[T.tb[5],Math.abs(q)<1e6?dec(q,4):sci(q,2)]];$('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   const a=$('fbl');a.href=`mailto:radu.adrian@upb.ro?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(T.com+'\n\n\n---\n'+`ic ${P.ic}, bc ${P.bc}, scheme ${P.sc}, N ${P.N}, dt ${sci(dt(),3)}, r ${dec(rr(),3)}`)}`;}
 function draw(){draw0();draw1();draw2();panel();const now=performance.now();if(now-lastTab>200){table();lastTab=now;}}
-let dirty=true;function ui(){dirty=true;lastTab=0;$('Nv').textContent=P.N;$('dtv').textContent=sci(dt(),2)+'  (r = '+dec(rr(),3)+')';$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
+let dirty=true;function ui(){dirty=true;lastIn=performance.now();lastTab=0;$('Nv').textContent=P.N;$('dtv').textContent=sci(dt(),2)+'  (r = '+dec(rr(),3)+')';$('pp').textContent=P.play?T.pl[1]:T.pl[0];}
 function frame(){const run=P.play&&tN*dt()<TMAX;if(run){acc+=4e-4*P.sp/dt();const n=Math.floor(acc);acc-=n;if(n)advance(Math.min(n,2000));if(tN*dt()>=TMAX){P.play=false;fin=true;ui();}}if(run||dirty){dirty=false;draw();}requestAnimationFrame(frame);}
 let fin=false;const restart=()=>{reset();if(fin){fin=false;P.play=true;}ui();lastTab=0;};
 $('ic').onchange=()=>{P.ic=$('ic').value;restart();};$('bc').onchange=()=>{P.bc=$('bc').value;restart();};$('sc').onchange=()=>{P.sc=$('sc').value;restart();};
 $('N').oninput=()=>{P.N=+$('N').value;restart();};$('dt').oninput=()=>{P.ldt=+$('dt').value;restart();};$('sp').oninput=()=>{P.sp=+$('sp').value;};
-$('pp').onclick=()=>{if(tN*dt()>=TMAX)reset();P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
+$('pp').onclick=()=>{if(tN*dt()>=TMAX||ovf)reset();fin=false;P.play=!P.play;ui();};$('rs').onclick=()=>{restart();P.play=true;ui();};
 {const b=$('opb'),o=$('ops');b.textContent=T.ops[0];b.setAttribute('aria-controls','ops');b.setAttribute('aria-expanded','false');
  b.onclick=()=>{o.hidden=!o.hidden;b.textContent=T.ops[o.hidden?0:1];b.setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden)o.scrollIntoView({behavior:'smooth',block:'start'});};}
 window._t={P,advance,reset,restart,exact,conv,G,get U(){return U;},get tN(){return tN;},draw,rr,dt,table};
