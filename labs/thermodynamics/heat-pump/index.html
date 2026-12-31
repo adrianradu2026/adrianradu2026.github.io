@@ -103,7 +103,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </main>
 <script>
 {
-const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: heat pump", "phh": "pressure–enthalpy diagram of R134a (move the cursor to read)", "hot": "hot vessel (condenser)", "cold": "cold vessel (evaporator)", "airev": "evaporator in room air", "valve": "expansion valve", "comp": "compressor", "hp": "high pressure", "lp": "low pressure", "watt": "wattmeter · energy meter", "clock": "time", "paused": "paused", "baro": "barometer", "room": "room", "run": "compressor running", "off": "compressor off", "trip_hp": "stopped by the high-pressure switch", "trip_lt": "stopped by the protection thermostat (cold water below 1.5 °C)", "startc": "Start compressor", "stopc": "Stop compressor", "pause": "Pause", "resume": "Resume", "src": "cold source", "h_w": "Start the compressor and pause every minute to read the clock, the two thermometers (under the magnifier, 0.1 °C), the gauges (gauge pressure) and the wattmeter. At the end stop the compressor and follow the cooling of the hot vessel for a few minutes: it gives the losses to the room.", "h_a": "The evaporator takes heat from the room air, whose temperature stays constant. Every minute read the clock, the hot-vessel thermometer, the room thermometer, the gauges and the wattmeter.", "need": "Enter at least the time, the two temperatures and the power.", "badr": "Wrong values: ", "need3": "The slopes need at least three correct measurements in the window.", "okcalc": "correct calculation ✓", "nowin": "The chosen window must lie in an interval in which the compressor ran all the time.", "loss": "close, but you forgot the losses to the room: add k·(θ − θ_a), with k from the cooling curve.", "badch": "COP_h = (m_h·c + C_v)·(dθ_h/dt)/P̄, plus the losses.", "badcc": "COP_c = (m_c·c + C_v)·|dθ_c/dt|/P̄, plus the heat the cold vessel receives from the room.", "airc": "With the air source, Q̇_c is not measured calorimetrically: get it from the balance, Q̇_c ≈ ṁ(h₁ − h₃).", "badcr": "COP_Carnot = T_h/(T_h − T_c), with the absolute water temperatures at the middle of the window.", "needon": "The enthalpies are read with the compressor running, in a nearly steady state.", "badh1": "point 1: the suction pressure (absolute) and temperature 1, in the superheated-vapour region.", "badh2": "point 2: the discharge pressure (absolute) and temperature 2, on the corresponding isotherm.", "badh3": "point 3: subcooled liquid; h₃ ≈ the enthalpy of saturated liquid at temperature 3.", "badcy": "COP_cycle = (h₂ − h₃)/(h₂ − h₁).", "bades": "η_s = (h₂s − h₁)/(h₂ − h₁): follow the isentrope from point 1 up to the discharge pressure.", "needr": "Enter at least one result."};
+const T={"dec": ".", "go": "Start", "stop": "Stop", "reset": "Reset", "com": "Comments", "subj": "Feedback: heat pump", "phh": "pressure–enthalpy diagram of R134a (move the cursor to read)", "hot": "hot vessel (condenser)", "cold": "cold vessel (evaporator)", "airev": "evaporator in room air", "valve": "expansion valve", "comp": "compressor", "hp": "high pressure", "lp": "low pressure", "watt": "wattmeter · energy meter", "clock": "time", "paused": "paused", "baro": "barometer", "room": "room", "run": "compressor running", "off": "compressor off", "trip_hp": "stopped by the high-pressure switch", "trip_lt": "stopped by the protection thermostat (cold water below 1.5 °C)", "startc": "Start compressor", "stopc": "Stop compressor", "pause": "Pause", "resume": "Resume", "src": "cold source", "h_w": "Start the compressor and pause every minute to read the clock, the two thermometers (under the magnifier, 0.1 °C), the gauges (gauge pressure) and the wattmeter. At the end stop the compressor and follow the cooling of the hot vessel for a few minutes: it gives the losses to the room.", "h_a": "The evaporator takes heat from the room air, whose temperature stays constant. Every minute read the clock, the hot-vessel thermometer, the room thermometer, the gauges and the wattmeter.", "need": "Enter at least the time, the two temperatures and the power.", "badr": "Wrong values: ", "need3": "The slopes need at least three correct measurements in the window.", "okcalc": "correct calculation ✓", "nowin": "The chosen window must lie in an interval in which the compressor ran all the time.", "loss": "close, but you forgot the losses to the room: add k·|θ − θ_a|, with k from the cooling curve.", "badch": "COP_h = (m_h·c + C_v)·(dθ_h/dt)/P̄, plus the losses.", "badcc": "COP_c = (m_c·c + C_v)·|dθ_c/dt|/P̄, plus the heat the cold vessel receives from the room.", "airc": "With the air source, Q̇_c is not measured calorimetrically: get it from the balance, Q̇_c ≈ ṁ(h₁ − h₃).", "badcr": "COP_Carnot = T_h/(T_h − T_c), with the absolute water temperatures at the middle of the window.", "needon": "Record a row in the table (with both pressures) when you read the pipe temperatures, with the compressor running.", "cyl": "COP_cycle", "badh1": "point 1: the suction pressure (absolute) and temperature 1, in the superheated-vapour region.", "badh2": "point 2: the discharge pressure (absolute) and temperature 2, on the corresponding isotherm.", "badh3": "point 3: subcooled liquid; h₃ ≈ the enthalpy of saturated liquid at temperature 3.", "badcy": "COP_cycle = (h₂ − h₃)/(h₂ − h₁).", "bades": "η_s = (h₂s − h₁)/(h₂ − h₁): follow the isentrope from point 1 up to the discharge pressure.", "needr": "Enter at least one result."};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
 const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
@@ -111,7 +111,7 @@ const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random
 function step(s){const e=10**Math.floor(Math.log10(s/5)),r=s/5/e;return e*(r<1.5?1:r<3.5?2:r<7.5?5:10);}
 const nd=s=>Number.isFinite(s)&&s>0?Math.min(12,Math.max(0,-Math.floor(Math.log10(s)+1e-9))):0;
 const CV={};
-function fit(){const r=devicePixelRatio||1;document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
+function fit(){const r=devicePixelRatio||1,f0=$('f0');if(f0){const w=f0.clientWidth;f0.style.aspectRatio=w<600?'auto':'';f0.style.height=w<600?Math.round(480+0.2*w)+'px':'';}document.querySelectorAll('.fig>canvas').forEach(c=>{const b=c.parentNode.getBoundingClientRect();c.width=b.width*r;c.height=b.height*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);CV[c.id]={c,x,W:b.width,H:b.height};});if(window.redraw)redraw();}
 new ResizeObserver(fit).observe(document.querySelector('.figs'));
 // axes: cx context, m margins, data ranges; returns mapping functions
 function axes(v,x0,x1,y0,y1,xl,yl,m={l:52,r:14,t:12,b:30}){if(!Number.isFinite(x0)||!Number.isFinite(x1)||!Number.isFinite(x1-x0)){x0=0;x1=1;}if(!Number.isFinite(y0)||!Number.isFinite(y1)||!Number.isFinite(y1-y0)){y0=0;y1=1;}if(!(x1>x0))x1=x0+Math.max(1,Math.abs(x0)*1e-6);if(!(y1>y0))y1=y0+Math.max(1,Math.abs(y0)*1e-6);
@@ -181,51 +181,71 @@ function mano(cx,x,y,R,v,max,mi,lb,cap){const A=q=>rad(-225+270*q/max);cx.fillSt
   cx.strokeStyle='#2a0920';cx.fillStyle='#2a0920';cx.lineWidth=1;cx.font=F11;cx.textAlign='center';const n=Math.round(max/mi);
   for(let k=0;k<=n;k++){const q=k*mi,a=A(q),big=Math.abs(q/lb-Math.round(q/lb))<1e-6,mid=Math.abs(2*q/lb-Math.round(2*q/lb))<1e-6,r0=R*(big?0.74:mid?0.8:0.84);cx.lineWidth=big?1.5:1;cx.beginPath();cx.moveTo(x+r0*Math.cos(a),y+r0*Math.sin(a));cx.lineTo(x+R*0.93*Math.cos(a),y+R*0.93*Math.sin(a));cx.stroke();
     if(big)cx.fillText(String(Math.round(q)),x+R*0.58*Math.cos(a),y+R*0.58*Math.sin(a)+4);}
-  cx.lineWidth=1;cx.fillText('bar',x,y+R*0.42);cx.font='9px sans-serif';cx.fillText('R134a',x,y+R*0.6);const a=A(Math.max(-0.02*max,Math.min(max*1.02,v)));cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-R*0.15*Math.cos(a),y-R*0.15*Math.sin(a));cx.lineTo(x+R*0.9*Math.cos(a),y+R*0.9*Math.sin(a));cx.stroke();
+  cx.lineWidth=1;cx.fillText('bar',x,y+R*0.42);if(R>=50){cx.font='9px sans-serif';cx.fillText('R134a',x,y+R*0.6);}const a=A(Math.max(-0.02*max,Math.min(max*1.02,v)));cx.strokeStyle='#c2177e';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-R*0.15*Math.cos(a),y-R*0.15*Math.sin(a));cx.lineTo(x+R*0.9*Math.cos(a),y+R*0.9*Math.sin(a));cx.stroke();
   cx.lineWidth=1;cx.fillStyle='#2a0920';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();lab(cx,cap,x,y-R*1.06-6,'center','#ffd166');}
 function lcd(cx,x,y,txt,cap){cx.font='13px monospace';const w=cx.measureText(txt).width+10;cx.fillStyle='#0d1a12';cx.fillRect(x-w/2,y-11,w,16);cx.strokeStyle='#5a6a60';cx.strokeRect(x-w/2,y-11,w,16);cx.fillStyle='#7dffa0';cx.textAlign='center';cx.fillText(txt,x,y+2);if(cap)lab(cx,cap,x,y-15,'center','#f0cfe1');}
 function coil(cx,x0,x1,y0,y1,c){cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();const n=7;for(let i=0;i<=n;i++){const y=y0+(y1-y0)*i/n;if(i===0)cx.moveTo(x0,y);cx.lineTo(i%2?x0:x1,y);}cx.stroke();cx.lineWidth=1;}
-function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),air=c.src==='a',L=lineT(),g=gp();cx.clearRect(0,0,W,H);
+function wrapT(cx,t,w){const ws=String(t).split(/ (?!°)/),L=[];let s='';for(const x of ws){const q=s?s+' '+x:x;if(s&&cx.measureText(q).width>w){L.push(s);s=x;}else s=q;}if(s)L.push(s);return L;}
+// layout: 16:10 on large screens; on narrow screens the canvas is taller (see fit) and the parts are stacked so that every reading stays legible
+function scene(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),air=c.src==='a',L=lineT(),g=gp(),nar=H>W*0.75;cx.clearRect(0,0,W,H);
   const wcol=T=>`rgba(${Math.round(90+(T-5)*3.2)},${Math.round(150-(Math.abs(T-20))*0.6)},${Math.round(235-(T-5)*3.2)},0.75)`;
-  // vessels
-  const vy=H*0.47,vh=H*0.44,hx=W*0.04,hw=W*0.19,cxx=W*0.67,cw=W*0.19;
-  cx.fillStyle=wcol(st.Th);cx.fillRect(hx,vy+vh*0.1,hw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(hx,vy);cx.lineTo(hx,vy+vh);cx.lineTo(hx+hw,vy+vh);cx.lineTo(hx+hw,vy);cx.stroke();cx.lineWidth=1;
-  coil(cx,hx+hw*0.25,hx+hw*0.7,vy+vh*0.25,vy+vh*0.85,'#d08a5a');lab(cx,`${T.hot} · ${c.mh} kg`,hx+hw/2,vy+vh+14);
-  if(!air){cx.fillStyle=wcol(st.Tc);cx.fillRect(cxx,vy+vh*0.1,cw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(cxx,vy);cx.lineTo(cxx,vy+vh);cx.lineTo(cxx+cw,vy+vh);cx.lineTo(cxx+cw,vy);cx.stroke();cx.lineWidth=1;
-    coil(cx,cxx+cw*0.3,cxx+cw*0.75,vy+vh*0.25,vy+vh*0.85,'#9ec5e8');lab(cx,`${T.cold} · ${c.mc} kg`,cxx+cw/2,vy+vh+14);}
+  const hx=W*0.04,hw=W*0.19,cxx=W*0.67,cw=W*0.19,vx=W*0.45,tw=Math.max(W*0.052,40),thx=W*0.232,tcx=Math.min(W*0.872,W-tw-3),cv=`C_v = ${dec(CVS,0)} J/K`;
+  const clk=`${T.clock}: ${Math.floor(st.t/60)} min ${String(Math.floor(st.t%60)).padStart(2,'0')} s (×${c.sp})`,sts=st.on?T.run:st.trip?T['trip_'+st.trip]:T.off;
+  cx.font=F11;const vl=(name,m)=>{const a=nar?wrapT(cx,name,W*0.5-6):[name];if(m!==undefined)a.push(`${m} kg · ${cv}`);return a;},LH=vl(T.hot,c.mh),LC=air?vl(T.airev):vl(T.cold,c.mc);
+  cx.font='13px monospace';const bw=cx.measureText('00,0 °C').width+10;cx.font=F12;
+  let kx=W*0.45,R,gy,vyv,vy,vh,ky,krx,kry,d2,d5,s1,s2,s3,s4,wm,lw,rw,cap;
+  if(!nar){vyv=H*0.36;R=Math.min(H*0.145,(vyv-41)/2.12);gy=18+1.06*R;lw=W*0.285-1.06*R-10;rw=W*0.39-1.06*R-10;vy=H*0.47;vh=H*0.44;ky=H*0.78;krx=W*0.055;kry=H*0.065;d2=H*0.02;d5=H*0.05;
+    s2=[kx-W*0.03,H*0.56];s1=[kx+W*0.09,H*0.62];s3=[hx+hw*0.12+W*0.06,vyv+H*0.075];s4=[W*0.57,vyv+H*0.075];wm={x:W*0.33,y:H*0.87,w:W*0.24,h:H*0.11};cap=[T.watt];}
+  else{lw=rw=W*0.5-6;const nl=wrapT(cx,clk,lw).length+Math.max(...[T.run,T.off,T.trip_hp,T.trip_lt].map(t=>wrapT(cx,t,lw).length))+1;
+    R=Math.min(W*0.135,60);gy=14+15*(nl-1)+26+1.06*R;vyv=gy+1.06*R+24;vy=vyv+62;d2=18;d5=26;vh=H-6-13*Math.max(LH.length,LC.length)-vy;
+    s3=[hx+hw*0.12+W*0.06,vyv+28];s4=[W*0.57,vyv+28];const x0=thx+tw+3,x1=cxx-3;cx.font=F11;cap=cx.measureText(T.watt).width<=x1-x0+16?[T.watt]:T.watt.split(' · ');
+    wm={x:x0,w:x1-x0,h:44,y:vy+vh-44};kx=(x0+x1)/2;kry=16;krx=Math.min(W*0.09,(x1-x0)/2-2);ky=wm.y-18-12*(cap.length-1)-kry;s1=[Math.min(kx+W*0.09,x1-bw/2),ky-kry-22];s2=[Math.max(kx-W*0.03,x0+bw/2),Math.max(vy+20,s1[1]-34)];}
+  const vb=vy+vh,yk=ky-kry*0.77;
+  // top lines: clock, state and pause on the left, barometer and room on the right
+  cx.font=F12;cx.textAlign='left';let ly=14;cx.fillStyle='#f0cfe1';for(const t of wrapT(cx,clk,lw)){cx.fillText(t,W*0.01,ly,lw);ly+=15;}
+  cx.fillStyle=st.on?'#8de0a6':'#ff8a8a';for(const t of wrapT(cx,sts,lw)){cx.fillText(t,W*0.01,ly,lw);ly+=15;}if(paused){cx.fillStyle='#ffd166';cx.fillText(T.paused,W*0.01,ly,lw);}
+  cx.textAlign='right';cx.fillStyle='#f0cfe1';cx.fillText(`${T.baro}: ${dec(PATM*1000,0)} hPa`,W*0.99,14,rw);cx.fillText(`${T.room}: ${dec(TA,1)} °C`,W*0.99,29,rw);
+  // vessels; the label under each one gives the water mass and the heat capacity C_v written on the vessel
+  cx.fillStyle=wcol(st.Th);cx.fillRect(hx,vy+vh*0.1,hw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(hx,vy);cx.lineTo(hx,vb);cx.lineTo(hx+hw,vb);cx.lineTo(hx+hw,vy);cx.stroke();cx.lineWidth=1;
+  coil(cx,hx+hw*0.25,hx+hw*0.7,vy+vh*0.25,vy+vh*0.85,'#d08a5a');
+  if(!air){cx.fillStyle=wcol(st.Tc);cx.fillRect(cxx,vy+vh*0.1,cw,vh*0.9);cx.strokeStyle=c.ins==='i'?'#d8c27a':'#d8c8d2';cx.lineWidth=c.ins==='i'?5:2;cx.beginPath();cx.moveTo(cxx,vy);cx.lineTo(cxx,vb);cx.lineTo(cxx+cw,vb);cx.lineTo(cxx+cw,vy);cx.stroke();cx.lineWidth=1;
+    coil(cx,cxx+cw*0.3,cxx+cw*0.75,vy+vh*0.25,vy+vh*0.85,'#9ec5e8');}
   else{cx.fillStyle='#4a2140';cx.fillRect(cxx,vy+vh*0.15,cw,vh*0.75);for(let i=0;i<16;i++){cx.strokeStyle='#9aa3ad';cx.beginPath();cx.moveTo(cxx+cw*(0.05+0.9*i/15),vy+vh*0.18);cx.lineTo(cxx+cw*(0.05+0.9*i/15),vy+vh*0.87);cx.stroke();}
-    coil(cx,cxx+cw*0.1,cxx+cw*0.9,vy+vh*0.25,vy+vh*0.8,'#9ec5e8');const fx=cxx+cw*0.5,fy=vy+vh*0.52,ph=st.on?performance.now()/60:0;cx.fillStyle='rgba(200,210,230,0.55)';for(let i=0;i<3;i++){cx.beginPath();cx.ellipse(fx+Math.cos(ph+i*TAU/3)*12,fy+Math.sin(ph+i*TAU/3)*12,12,5,ph+i*TAU/3,0,TAU);cx.fill();}
-    lab(cx,T.airev,cxx+cw/2,vy+vh+14);}
+    coil(cx,cxx+cw*0.1,cxx+cw*0.9,vy+vh*0.25,vy+vh*0.8,'#9ec5e8');const fx=cxx+cw*0.5,fy=vy+vh*0.52,ph=st.on?performance.now()/60:0;cx.fillStyle='rgba(200,210,230,0.55)';for(let i=0;i<3;i++){cx.beginPath();cx.ellipse(fx+Math.cos(ph+i*TAU/3)*12,fy+Math.sin(ph+i*TAU/3)*12,12,5,ph+i*TAU/3,0,TAU);cx.fill();}}
+  const vlab=(A,xc,left)=>{cx.font=F11;cx.fillStyle='#f0cfe1';const mw=nar?W*0.5-6:left?wm.x-8:W-wm.x-wm.w-8;A.forEach((t,i)=>{const w=Math.min(cx.measureText(t).width,mw);let x=xc,al='center';if(left&&xc-w/2<2){x=2;al='left';}if(!left&&xc+w/2>W-2){x=W-2;al='right';}cx.textAlign=al;cx.fillText(t,x,vb+13+13*i,mw);});};
+  vlab(LH,hx+hw/2,true);vlab(LC,cxx+cw/2,false);
   // pipes: compressor (bottom centre) → discharge → condenser → liquid line → valve (top centre) → evaporator → suction
-  const kx=W*0.45,ky=H*0.78,vx=W*0.45,vyv=H*0.36;cx.lineWidth=3;
-  cx.strokeStyle='#ff6b6b';cx.beginPath();cx.moveTo(kx-W*0.03,ky-H*0.05);cx.lineTo(kx-W*0.03,vy-H*0.02);cx.lineTo(hx+hw*0.7,vy-H*0.02);cx.lineTo(hx+hw*0.7,vy+vh*0.25);cx.stroke();
+  cx.lineWidth=3;
+  cx.strokeStyle='#ff6b6b';cx.beginPath();cx.moveTo(kx-W*0.03,yk);cx.lineTo(kx-W*0.03,vy-d2);cx.lineTo(hx+hw*0.7,vy-d2);cx.lineTo(hx+hw*0.7,vy+vh*0.25);cx.stroke();
   cx.strokeStyle='#ffb36b';cx.beginPath();cx.moveTo(hx+hw*0.25,vy+vh*0.85);cx.lineTo(hx+hw*0.12,vy+vh*0.85);cx.lineTo(hx+hw*0.12,vyv);cx.lineTo(vx-10,vyv);cx.stroke();
   cx.strokeStyle='#9ec5e8';cx.beginPath();cx.moveTo(vx+10,vyv);cx.lineTo(cxx+cw*0.3,vyv);cx.lineTo(cxx+cw*0.3,vy+vh*0.25);cx.stroke();
-  cx.strokeStyle='#8fb8ff';cx.beginPath();cx.moveTo(cxx+cw*(air?0.9:0.75),vy+vh*(air?0.8:0.85));cx.lineTo(cxx+cw*0.9,vy+vh*0.85);cx.lineTo(cxx+cw*0.9,vy-H*0.05);cx.lineTo(kx+W*0.03,vy-H*0.05);cx.lineTo(kx+W*0.03,ky-H*0.05);cx.stroke();cx.lineWidth=1;
-  cx.fillStyle='#c9ced4';cx.beginPath();cx.moveTo(vx-10,vyv-8);cx.lineTo(vx+10,vyv+8);cx.lineTo(vx+10,vyv-8);cx.lineTo(vx-10,vyv+8);cx.closePath();cx.fill();lab(cx,T.valve,vx,vyv-14);
-  cx.fillStyle=st.on?'#5a6f8a':'#4a4652';cx.beginPath();cx.ellipse(kx,ky,W*0.055,H*0.065,0,0,TAU);cx.fill();cx.strokeStyle='#9aa3ad';cx.stroke();lab(cx,T.comp,kx,ky+4,'center','#fff');
+  cx.strokeStyle='#8fb8ff';cx.beginPath();cx.moveTo(cxx+cw*(air?0.9:0.75),vy+vh*(air?0.8:0.85));cx.lineTo(cxx+cw*0.9,vy+vh*0.85);cx.lineTo(cxx+cw*0.9,vy-d5);cx.lineTo(kx+W*0.03,vy-d5);cx.lineTo(kx+W*0.03,yk);cx.stroke();cx.lineWidth=1;
+  cx.fillStyle='#c9ced4';cx.beginPath();cx.moveTo(vx-10,vyv-8);cx.lineTo(vx+10,vyv+8);cx.lineTo(vx+10,vyv-8);cx.lineTo(vx-10,vyv+8);cx.closePath();cx.fill();lab(cx,T.valve,vx,vyv-12);
+  cx.fillStyle=st.on?'#5a6f8a':'#4a4652';cx.beginPath();cx.ellipse(kx,ky,krx,kry,0,0,TAU);cx.fill();cx.strokeStyle='#9aa3ad';cx.stroke();cx.font=F11;cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(T.comp,kx,ky+4,nar?wm.w-4:W);
   // line thermometers (contact sensors)
-  lcd(cx,kx-W*0.03,H*0.56,dec(L.T2,1)+' °C','2');lcd(cx,hx+hw*0.12+W*0.06,vyv+H*0.075,dec(L.T3,1)+' °C','3');lcd(cx,W*0.57,vyv+H*0.075,dec(L.T4,1)+' °C','4');lcd(cx,kx+W*0.09,H*0.62,dec(L.T1,1)+' °C','1');
-  // gauges
-  const R=H*0.145;mano(cx,W*0.285,H*0.19,R,g.pc,20,0.5,2,T.hp);mano(cx,W*0.61,H*0.19,R,g.pe,8,0.2,1,T.lp);
+  lcd(cx,s2[0],s2[1],dec(L.T2,1)+' °C','2');lcd(cx,s3[0],s3[1],dec(L.T3,1)+' °C','3');lcd(cx,s4[0],s4[1],dec(L.T4,1)+' °C','4');lcd(cx,s1[0],s1[1],dec(L.T1,1)+' °C','1');
+  // gauges (fewer numbers on small dials)
+  mano(cx,W*0.285,gy,R,g.pc,20,0.5,R<50?4:2,T.hp);mano(cx,W*0.61,gy,R,g.pe,8,0.2,R<50?2:1,T.lp);
   // thermometers
-  col(cx,W*0.232,vy,W*0.052,vh,Math.round(st.Th),5,st.Th,0.1,1,'θ_h','#ff6b6b');col(cx,W*0.872,vy,W*0.052,vh,Math.round(air?TA:st.Tc),5,air?TA:st.Tc,0.1,1,air?'θ_a':'θ_c','#ff6b6b');
+  col(cx,thx,vy,tw,vh,Math.round(st.Th),5,st.Th,0.1,1,'θ_h','#ff6b6b');col(cx,tcx,vy,tw,vh,Math.round(air?TA:st.Tc),5,air?TA:st.Tc,0.1,1,air?'θ_a':'θ_c','#ff6b6b');
   // wattmeter and energy counter
   const now=performance.now();if(!paused&&(now-dPt>400||Math.abs(dP-st.P)>0.03*st.P+0.5)){dPt=now;dP=st.P>0?st.P*(1+0.003*gauss()):0;}
-  cx.fillStyle='#1c0a16';cx.fillRect(W*0.33,H*0.87,W*0.24,H*0.11);cx.strokeStyle='#7a2e62';cx.strokeRect(W*0.33,H*0.87,W*0.24,H*0.11);cx.font='15px monospace';cx.fillStyle='#ff6b6b';cx.textAlign='left';
-  cx.fillText(`${dec(dP,1).padStart(6,' ')} W`,W*0.345,H*0.92);cx.fillStyle='#ffd166';cx.fillText(`${dec(st.E,1).padStart(6,' ')} Wh`,W*0.345,H*0.965);lab(cx,T.watt,W*0.45,H*0.86);
-  cx.font=F12;cx.textAlign='left';cx.fillStyle='#f0cfe1';cx.fillText(`${T.clock}: ${Math.floor(st.t/60)} min ${String(Math.floor(st.t%60)).padStart(2,'0')} s (×${c.sp})${paused?' · '+T.paused:''}`,W*0.01,H*0.035);
-  cx.textAlign='right';cx.fillText(`${T.baro}: ${dec(PATM*1000,0)} hPa`,W*0.99,H*0.035);cx.fillText(`${T.room}: ${dec(TA,1)} °C`,W*0.99,H*0.075);
-  cx.textAlign='left';cx.fillStyle=st.on?'#8de0a6':'#ff8a8a';cx.fillText(st.on?T.run:st.trip?T['trip_'+st.trip]:T.off,W*0.01,H*0.075);}
+  cx.fillStyle='#1c0a16';cx.fillRect(wm.x,wm.y,wm.w,wm.h);cx.strokeStyle='#7a2e62';cx.strokeRect(wm.x,wm.y,wm.w,wm.h);cx.font=`${Math.min(15,(wm.w-8)/5.2)}px monospace`;cx.textAlign='left';
+  const tx=nar?wm.x+(wm.w-cx.measureText('0000,0 Wh').width)/2:W*0.345;cx.fillStyle='#ff6b6b';cx.fillText(`${dec(dP,1).padStart(6,' ')} W`,tx,nar?wm.y+18:H*0.92);cx.fillStyle='#ffd166';cx.fillText(`${dec(st.E,1).padStart(6,' ')} Wh`,tx,nar?wm.y+37:H*0.965);
+  cx.font=F11;cx.fillStyle='#f0cfe1';cx.textAlign='center';cap.forEach((t,i)=>cx.fillText(t,nar?wm.x+wm.w/2:W*0.45,nar?wm.y-6-12*(cap.length-1-i):H*0.86,nar?wm.w:W*0.3));}
 // table, temperature graph with a slope window, p–h diagram
 function tbl(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${dec(r.t,0)}</td><td>${dec(r.h,1)}</td><td>${dec(r.c,1)}</td><td>${isFinite(r.pc)?dec(r.pc,1):'—'}</td><td>${isFinite(r.pe)?dec(r.pe,2):'—'}</td><td>${dec(r.P,1)}</td><td ${okc(r.ok)}>${r.ok?'✓':'✗'}</td></tr>`).join('');gplot();phd();
   mail(`${T.src}: ${$('src').selectedOptions[0].text}, m_h = ${cfg().mh} kg, m_c = ${cfg().mc} kg, ${$('ins').selectedOptions[0].text}, C_v = ${dec(CVS/1000,2)} kJ/K, p_atm = ${dec(PATM*1000,0)} hPa, t_room = ${dec(TA,1)} C\n`+rows.map((r,i)=>`${i+1}: t=${r.t} s, th=${r.h}, tc=${r.c}, pc=${r.pc}, pe=${r.pe}, P=${r.P} W ${r.ok?'ok':'x'}`).join('\n'));}
 function win(){const t0=+$('tw').value*60;return[t0-120,t0+120];}
 function gplot(){const v=CV.c3;if(!v)return;const cx=v.x,Q=rows.filter(r=>r.ok),tm=Math.max(10,...Q.map(r=>r.t/60))+1,ys=Q.flatMap(r=>[r.h,r.c]),y0=Math.floor(Math.min(TA-2,...ys)),y1=Math.ceil(Math.max(TA+2,...ys));
-  const{X,Y}=axes(v,0,tm,y0,y1,'t (min)','θ (°C)'),[a,b]=win();cx.fillStyle='rgba(255,209,102,0.12)';cx.fillRect(X(Math.max(0,a/60)),Y(y1),X(b/60)-X(Math.max(0,a/60)),Y(y0)-Y(y1));
+  const{X,Y,m}=axes(v,0,tm,y0,y1,'t (min)','θ (°C)'),[a,b]=win(),a0=Math.max(0,a/60),b0=Math.min(tm,b/60);cx.save();cx.beginPath();cx.rect(m.l,m.t,v.W-m.l-m.r,v.H-m.t-m.b);cx.clip();
+  if(b0>a0){cx.fillStyle='rgba(255,209,102,0.12)';cx.fillRect(X(a0),Y(y1),X(b0)-X(a0),Y(y0)-Y(y1));}
+  const S=Q.filter(r=>r.t>=a&&r.t<=b),o=[],n3=new Set(S.map(r=>r.t)).size>=3;if(n3)for(const[k,cl,nm]of[['h','#ff4fb0','θ_h'],['c','#9ec5e8',cfg().src==='a'?'θ_a':'θ_c']]){const f=linfit(S.map(r=>r.t/60),S.map(r=>r[k]));fitline(cx,X,Y,f,a0,b0,cl);o.push(`d${nm}/dt = ${sig(f.b,3)} K/min`);}cx.restore();
   dots(cx,X,Y,Q.map(r=>r.t/60),Q.map(r=>r.h),'#ff4fb0');dots(cx,X,Y,Q.map(r=>r.t/60),Q.map(r=>r.c),'#9ec5e8');
-  const S=Q.filter(r=>r.t>=a&&r.t<=b),o=[];if(new Set(S.map(r=>r.t)).size>=3){for(const[k,cl,nm]of[['h','#ff4fb0','θ_h'],['c','#9ec5e8',cfg().src==='a'?'θ_a':'θ_c']]){const f=linfit(S.map(r=>r.t/60),S.map(r=>r[k]));fitline(cx,X,Y,f,a/60,b/60,cl);o.push(`d${nm}/dt = ${sig(f.b,3)} K/min`);}
-    const Pm=S.reduce((s,r)=>s+r.P,0)/S.length;o.push(`P̄ = ${dec(Pm,1)} W`);$('fitr').innerHTML=o.join(' · ');}else $('fitr').innerHTML=T.need3;}
+  if(n3){const Pm=S.reduce((s,r)=>s+r.P,0)/S.length;o.push(`P̄ = ${dec(Pm,1)} W`);$('fitr').innerHTML=o.join(' · ');}else $('fitr').innerHTML=T.need3;}
+// the row (recorded with the compressor running, with both pressures) whose cycle best matches the enthalpies entered
+function cycRow(){const Rs=rows.filter(r=>r.ok&&r.y&&isFinite(r.pc)&&isFinite(r.pe));if(!Rs.length)return null;const hs=['h1','h2','h3'].map(num);let best=Rs[Rs.length-1],bd=Infinity;
+  if(hs.some(Number.isFinite))for(const r of Rs){let d=0;[r.y.h1,r.y.h2,r.y.h3].forEach((e,i)=>{if(Number.isFinite(hs[i]))d+=Math.abs(hs[i]-e)/[5,6,4][i];});if(d<bd){bd=d;best=r;}}return best;}
 // p–h diagram: saturation dome, isotherms every 10 °C, isentropes; the student reads enthalpies with the crosshair
 const PH={p0:0.5,p1:22,h0:140,h1:480};const phz=()=>{const z=$('phz').value;PH.h0=z==='v'?370:z==='l'?180:140;PH.h1=z==='v'?480:z==='l'?300:480;PH.p0=z==='v'?1:0.5;PH.p1=z==='v'?20:22;};
 function phmap(v){const m={l:46,r:12,t:22,b:30},W=v.W,H=v.H,X=h=>m.l+(h-PH.h0)/(PH.h1-PH.h0)*(W-m.l-m.r),Y=p=>H-m.b-Math.log(p/PH.p0)/Math.log(PH.p1/PH.p0)*(H-m.t-m.b);
@@ -246,7 +266,7 @@ function phbase(v){phz();const k=v.W+'x'+v.H+T.dec+$('phz').value;if(PHBG&&PHK==
   cx.font=F11;for(const[x,y,t,c_,al]of lbl){if(x<m.l+20||x>v.W-m.r-8||y<m.t||y>v.H-m.b)continue;cx.textAlign=al||'left';cx.fillStyle=c_||'#ff8ccf';cx.fillText(typeof t==='number'?t+' °C':t,x,y);}
   PHBG=c;PHK=k;return c;}
 function phd(){const v=CV.c4;if(!v)return;const cx=v.x;cx.clearRect(0,0,v.W,v.H);cx.drawImage(phbase(v),0,0,v.W,v.H);const P=phmap(v);
-  const hs=['h1','h2','h3'].map(num),lr=[...rows].reverse().find(r=>r.ok&&isFinite(r.pc)&&isFinite(r.pe));
+  const hs=['h1','h2','h3'].map(num),lr=cycRow();
   if(lr&&hs.every(h=>Number.isFinite(h)&&h>=100&&h<=600)&&hs[1]>hs[0]&&hs[0]>hs[2]&&lr.pc>lr.pe&&lr.pe+PATM>0){const pc=lr.pc+PATM,pe=lr.pe+PATM,pts=[[hs[0],pe],[hs[1],pc],[hs[2],pc],[hs[2],pe]];cx.save();cx.beginPath();cx.rect(P.m.l,P.m.t,v.W-P.m.l-P.m.r,v.H-P.m.t-P.m.b);cx.clip();cx.strokeStyle='#7dffa0';cx.lineWidth=2;cx.beginPath();pts.forEach(([h,p],i)=>i?cx.lineTo(P.X(h),P.Y(p)):cx.moveTo(P.X(h),P.Y(p)));cx.closePath();cx.stroke();cx.lineWidth=1;
     pts.forEach(([h,p],i)=>{cx.fillStyle='#7dffa0';cx.beginPath();cx.arc(P.X(h),P.Y(p),4,0,TAU);cx.fill();lab(cx,String(i+1),P.X(h)+(i===2||i===3?-9:9),P.Y(p)-6,'center','#7dffa0');});cx.restore();}
   if(mx){const[x,y]=mx;if(x>P.m.l&&x<v.W-P.m.r&&y>P.m.t&&y<v.H-P.m.b){cx.strokeStyle='#fff';cx.globalAlpha=0.7;cx.beginPath();cx.moveTo(x,P.m.t);cx.lineTo(x,v.H-P.m.b);cx.moveTo(P.m.l,y);cx.lineTo(v.W-P.m.r,y);cx.stroke();cx.globalAlpha=1;
@@ -259,26 +279,26 @@ $('rec').onclick=()=>{const t=num('vt'),h=num('vh'),c=num('vc'),pc=num('vpc'),pe
   if(![t,h,c,P].every(isFinite)){$('msg').textContent=T.need;return;}
   if(!near(t,st.t,1.5))bad.push('t');if(!near(h,st.Th,0.07))bad.push('θ_h');if(!near(c,air?TA:st.Tc,0.07))bad.push(air?'θ_a':'θ_c');
   if(isFinite(pc)&&!near(pc,g.pc,0.15))bad.push('p_c');if(isFinite(pe)&&!near(pe,g.pe,0.07))bad.push('p_e');if(!near(P,st.P,Math.max(2,0.012*st.P)))bad.push('P');
-  rows.push({t,h,c,pc,pe,P,ok:!bad.length});rows.sort((a,b)=>a.t-b.t);$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
-$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';};
+  rows.push({t,h,c,pc,pe,P,ok:!bad.length,y:st.on?st.y:null});rows.sort((a,b)=>a.t-b.t);$('msg').textContent=bad.length?T.badr+bad.join(', '):'';tbl();};
+$('clr').onclick=()=>{rows=[];tbl();$('res').innerHTML='';$('msg').textContent='';};
 function wavg(){const[a,b]=win(),H_=hist.filter(q=>q.t>=a&&q.t<=b);if(H_.length<20||H_.some(q=>!q.on))return null;const s=k=>H_.reduce((u,q)=>u+q[k],0)/H_.length,mid=H_[H_.length>>1];
   return{Qh:s('Qh'),Qc:s('Qc'),L:s('L'),Lc:s('Lc'),P:s('P'),Th:mid.Th,Tc:mid.Tc};}
-$('chk').onclick=()=>{const out=[],air=cfg().src==='a',w=wavg(),y=st.y,v={};['ch','cc','cr','h1','h2','h3','cy','es'].forEach(k=>v[k]=num(k));
+$('chk').onclick=()=>{const out=[],air=cfg().src==='a',w=wavg(),y=(cycRow()||{}).y,v={};['ch','cc','cr','h1','h2','h3','cy','es'].forEach(k=>v[k]=num(k));
   if(isFinite(v.ch)||isFinite(v.cc)||isFinite(v.cr)){if(!w)out.push(T.nowin);else{
     if(isFinite(v.ch)){const e=w.Qh/w.P,u=(w.Qh-w.L)/w.P,ok=near(v.ch,e,0.07*e);out.push(`<span ${okc(ok)}>COP_h: ${ok?T.okcalc:near(v.ch,u,0.04*u)&&Math.abs(u-e)>0.05*e?T.loss:T.badch}</span>`);}
     if(isFinite(v.cc)){if(air)out.push(T.airc);else{const e=w.Qc/w.P,u=(w.Qc-w.Lc)/w.P,ok=near(v.cc,e,0.08*e);out.push(`<span ${okc(ok)}>COP_c: ${ok?T.okcalc:near(v.cc,u,0.04*u)&&Math.abs(u-e)>0.05*e?T.loss:T.badcc}</span>`);}}
     if(isFinite(v.cr)){const e=(w.Th+273.15)/(w.Th-w.Tc),ok=near(v.cr,e,0.05*e);out.push(`<span ${okc(ok)}>COP_Carnot: ${ok?T.okcalc:T.badcr}</span>`);}}}
-  if(['h1','h2','h3','cy','es'].some(k=>isFinite(v[k]))){if(!st.on||!y)out.push(T.needon);else{
+  if(['h1','h2','h3','cy','es'].some(k=>isFinite(v[k]))){if(!y)out.push(T.needon);else{
     for(const[k,e,tl]of[['h1',y.h1,5],['h2',y.h2,6],['h3',y.h3,4]])if(isFinite(v[k])){const ok=near(v[k],e,tl);out.push(`<span ${okc(ok)}>${k}: ${ok?T.okcalc:T['bad'+k]}</span>`);}
-    if(isFinite(v.cy)){const e=(y.h2-y.h3)/(y.h2-y.h1),ok=near(v.cy,e,0.07*e);out.push(`<span ${okc(ok)}>COP_cycle: ${ok?T.okcalc:T.badcy}</span>`);}
+    if(isFinite(v.cy)){const e=(y.h2-y.h3)/(y.h2-y.h1),ok=near(v.cy,e,0.07*e);out.push(`<span ${okc(ok)}>${T.cyl}: ${ok?T.okcalc:T.badcy}</span>`);}
     if(isFinite(v.es)){const ok=near(v.es,ES,0.07);out.push(`<span ${okc(ok)}>η_s: ${ok?T.okcalc:T.bades}</span>`);}}}
   $('res').innerHTML=out.length?out.join('<br>'):T.needr;};
 function info(){const c=cfg();$('hi').textContent=T['h_'+c.src];$('lc').textContent=c.src==='a'?'θ_a (°C)':'θ_c (°C)';$('onb').textContent=st.on?T.stopc:T.startc;$('pz').textContent=paused?T.resume:T.pause;$('twv').textContent=dec(+$('tw').value,1);scene();gplot();phd();}
-$('onb').onclick=()=>{st.on=!st.on;st.trip='';info();};$('pz').onclick=()=>{paused=!paused;info();};$('rs').onclick=()=>{reset();rows=[];tbl();$('res').innerHTML='';info();};
-['src','mh','mc','ins'].forEach(i=>{$(i).onchange=()=>{reset();rows=[];tbl();info();};});$('sp').onchange=info;$('tw').oninput=$('tw').onchange=()=>{$('twv').textContent=dec(+$('tw').value,1);gplot();};
-function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(!paused)stepSim(dt*cfg().sp);scene();requestAnimationFrame(loop);}
+$('onb').onclick=()=>{st.on=!st.on;st.trip='';info();};$('pz').onclick=()=>{paused=!paused;info();};$('rs').onclick=()=>{reset();rows=[];tbl();$('res').innerHTML='';$('msg').textContent='';info();};
+['src','mh','mc','ins'].forEach(i=>{$(i).onchange=()=>{reset();rows=[];tbl();$('res').innerHTML='';$('msg').textContent='';info();};});$('sp').onchange=info;$('tw').oninput=$('tw').onchange=()=>{$('twv').textContent=dec(+$('tw').value,1);gplot();};
+function loop(){const now=performance.now(),dt=Math.min(0.25,(now-last)/1000);last=now;if(!paused&&(st.on||st.t>0))stepSim(dt*cfg().sp);scene();requestAnimationFrame(loop);}
 window.redraw=()=>{scene();gplot();phd();};
-window._demo=()=>{reset();st.on=true;for(let k=1;k<=12;k++){stepSim(60);const g=gp();rows.push({t:Math.round(st.t),h:Math.round(st.Th*10)/10,c:Math.round(st.Tc*10)/10,pc:Math.round(g.pc*10)/10,pe:Math.round(g.pe*20)/20,P:Math.round(st.P*10)/10,ok:true});}stepSim(25);$('tw').value=6;tbl();info();};
+window._demo=()=>{reset();st.on=true;for(let k=1;k<=12;k++){stepSim(60);const g=gp();rows.push({t:Math.round(st.t),h:Math.round(st.Th*10)/10,c:Math.round(st.Tc*10)/10,pc:Math.round(g.pc*10)/10,pe:Math.round(g.pe*20)/20,P:Math.round(st.P*10)/10,ok:true,y:st.y});}stepSim(25);$('tw').value=6;tbl();info();};
 window._t={st:()=>st,stepSim,cyc,psat,tsat,hl,hv,sv,cpv,hsup,gp,wavg,ES,PATM,TA,CVS,KI,UH,UC,VS,hist:()=>hist,rows:()=>rows,cfg,set:(o)=>Object.assign(st,o),pause:(p)=>{paused=p;}};
 reset();info();requestAnimationFrame(loop);
 
