@@ -57,7 +57,7 @@ header h1{font-size:clamp(29px,3.8vw,46px);margin-bottom:13px}
 main{padding-top:22px;gap:18px 26px}.figs{gap:9px}
 #bench,#chart{overflow:hidden;border:1px solid #783459;border-radius:15px}
 #bench{aspect-ratio:2.17;background:radial-gradient(ellipse at 42% 25%,#492039,#250d21 87%)}
-#chart{aspect-ratio:2.78;min-height:185px;cursor:crosshair}
+#chart{aspect-ratio:2.78;min-height:185px}
 #bench>canvas,#chart>canvas{width:100%;height:100%}
 aside{gap:12px}#chart.sleep{display:none}.notes{grid-row:2}.kicker{display:flex;gap:6px;align-items:center}.kicker em{font-style:normal;text-transform:none;letter-spacing:0;font-size:14px;color:#edc8de;font-weight:400}@media(max-width:820px){.kicker em{display:none}.notes{grid-row:auto}}aside>h2,.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.45px;font-weight:700;color:#ff9bd1;margin:0}
 .kicker{margin:0 0 7px}.kicker span{color:#ffd166}aside>h2:not(:first-child){border-top:1px solid #783459;padding-top:12px}
@@ -87,7 +87,7 @@ td,th{font-size:13px}input[type=text]{min-height:44px;background:var(--panel);co
 <div class="fig" id="bench"><canvas id="rig"></canvas></div><div class="fig" id="chart"><canvas id="plot"></canvas></div><div id="read"></div>
 </div>
 <aside>
-<h2>01 · Experiment</h2><div class="row"><div><label for="a">Gaz</label><select id="a"><option selected>N₂</option><option>CO₂</option><option>Ar</option><option>X</option></select></div><div><label for="b">m (g)</label><select id="b"><option>8</option><option selected>12</option><option>16</option><option>20</option></select></div><div><label for="c">V (L)</label><select id="c"><option selected>0.6</option><option>1</option><option>1.5</option><option>2</option></select></div></div><div class="row"><div><label for="speed">Redare</label><select id="speed"><option>0.25×</option><option selected>0.5×</option><option>1×</option></select></div><button id="pause" class="minor">Pauză</button></div><div class="instrument"><span id="unit">Δt (s)</span><b id="meter"></b></div><div class="row"><button id="watch" class="">Cronometrează</button><button id="zero" class="minor">Resetează</button></div><div><label for="count" id="labelcount">Cicluri complete N</label><input id="count" type="text" inputmode="decimal" autocomplete="off"></div><p class="er">Pornește cronometrul la o trecere în sus și oprește-l la o altă trecere în sus, apoi introdu numărul N de cicluri complete. Repetă pentru cel puțin trei valori diferite ale lui N, de exemplu 5, 10 și 20.</p><button id="take" class="">Înregistrează</button><p id="notice" role="status" class="fb"></p><h2>02 · Caiet de laborator</h2><div class="log"><table><thead><tr><th>#</th><th>Serie</th><th>N</th><th>Δt (s)</th></tr></thead><tbody id="rows"></tbody></table></div><div class="row"><button id="csv" class="minor">↓ CSV</button><button id="undo" class="minor">Anulează</button><button id="clear" class="minor">Golește</button></div><h2>03 · Rezultatul tău</h2><div class="row"><div><label for="ans" id="labelans">γ</label><input id="ans" type="text" inputmode="decimal" autocomplete="off"></div><button id="check" class="">Verifică</button></div><p class="fb" id="feedback" role="status"></p>
+<h2>01 · Experiment</h2><div class="row"><div><label for="a">Gaz</label><select id="a"><option selected>N₂</option><option>CO₂</option><option>Ar</option><option>X</option></select></div><div><label for="b">m (g)</label><select id="b"><option>8</option><option selected>12</option><option>16</option><option>20</option></select></div><div><label for="c">V (L)</label><select id="c"><option value="0.6" selected>0,6</option><option>1</option><option value="1.5">1,5</option><option>2</option></select></div></div><div class="row"><div><label for="speed">Redare</label><select id="speed"><option value="0.25">0,25×</option><option value="0.5" selected>0,5×</option><option>1×</option></select></div><button id="pause" class="minor">Pauză</button></div><div class="instrument"><span id="unit">Δt (s)</span><b id="meter"></b></div><div class="row"><button id="watch" class="">Cronometrează</button><button id="zero" class="minor">Resetează</button></div><div><label for="count" id="labelcount">Cicluri complete N</label><input id="count" type="text" inputmode="decimal" autocomplete="off"></div><p class="er">Pornește cronometrul la o trecere în sus și oprește-l la o altă trecere în sus, apoi introdu numărul N de cicluri complete. Repetă pentru cel puțin trei valori diferite ale lui N, de exemplu 5, 10 și 20.</p><button id="take" class="">Înregistrează</button><p id="notice" role="status" class="fb"></p><h2>02 · Caiet de laborator</h2><div class="log"><table><thead><tr><th>#</th><th>Serie</th><th>N</th><th>Δt (s)</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div class="row"><button id="csv" class="minor">↓ CSV</button><button id="undo" class="minor">Anulează</button><button id="clear" class="minor">Golește</button></div><h2>03 · Rezultatul tău</h2><div class="row"><div><label for="ans" id="labelans">γ</label><input id="ans" type="text" inputmode="decimal" autocomplete="off"></div><button id="check" class="">Verifică</button></div><p class="fb" id="feedback" role="status"></p>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Trimite o părere</a> (radu.adrian@upb.ro) cu datele experimentale.</p>
 <script>   // feedback email: the page address goes on the first line of the message; a subject is added if missing
 document.getElementById('fbl').addEventListener('click',function(){var u=document.querySelector('link[rel=canonical]').href,h=this.href;
@@ -118,13 +118,13 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Dispozitivul experimental</summary><p>Un tub calibrat de rază 5 mm comunică cu un rezervor de volum V. Un debit mic compensează pierderile pe lângă piston. Linia centrală marchează echilibrul. Presiunea atmosferică este 101325 Pa.</p><p><strong>Ce simulează aplicația</strong> · Simularea menține o mișcare sinusoidală de amplitudine mică. Graficul și cronometrul folosesc timpul experimentului chiar la redare lentă. Deplasarea este mărită pentru numărare. Gazul X este ales aleatoriu la fiecare sesiune.</p></details>
 <details><summary>Teoria</summary><p>O deplasare mică modifică volumul cu AΔx. Pentru pVᵞ constant, rigiditatea de revenire este γpA²/V. Presiunea care susține pistonul include efectul greutății sale și al atmosferei.</p><p>Oscilația rămâne aproximativ armonică pentru variații mici de volum. Un ciclu foarte lent ar lăsa gazului timp pentru schimb de căldură cu pereții și ar apropia exponentul efectiv de unitate.</p><p>Când pistonul coboară cu x, volumul scade cu A·x și presiunea crește adiabatic cu γ·p·A·x/V: asupra pistonului apare o forță de revenire proporțională cu deplasarea, ca la un resort de constantă γpA²/V. Gazul este „resortul”, iar masa pistonului, corpul oscilant. Un mic debit de gaz compensează pierderile și întreține oscilația.</p></details>
 <details><summary>Modul de lucru</summary><p>Pornește cronometrul la o trecere în sus și oprește-l la o altă trecere în sus, apoi introdu numărul N de cicluri complete. Repetă pentru cel puțin trei valori diferite ale lui N, de exemplu 5, 10 și 20.</p><p>Pentru a examina o trecere, oprește temporar cilindrul și urmărește linia zero. Trecerile în sus și în jos au pante de semne opuse.</p></details>
-<details><summary>Prelucrarea datelor</summary><p>Timpul măsurat crește liniar cu numărul de cicluri: Δt = t₀ + P·N. Panta dreptei de regresie pe toate seriile este perioada P, afișată la verificare; ordonata la origine estimează diferența sistematică dintre întârzierea la oprire și cea la pornire. Transformă gramele în kg și litrii în m³ și ia g = 9,81 m/s².</p><p><span class="eq">Δt = t₀ + P·N    ·    p = 101325 + mg/A,   A = π (0,005 m)²    ·    γ = 4π²mV/(pA²P²)</span></p><p>Alege redarea lentă și numără cel puțin cinci perioade. Pauza mișcării oprește și timpul. Graficul arată ultimele patru secunde, deci începe o măsurare nouă după schimbarea masei sau volumului.</p></details>
+<details><summary>Prelucrarea datelor</summary><p>Timpul măsurat crește liniar cu numărul de cicluri: Δt = t₀ + P·N. Panta dreptei de regresie pe toate măsurătorile seriei este perioada P, afișată la verificare; ordonata la origine estimează diferența sistematică dintre întârzierea la oprire și cea la pornire. Transformă gramele în kg și litrii în m³ și ia g = 9,81 m/s².</p><p><span class="eq">Δt = t₀ + P·N    ·    p = 101325 + mg/A,   A = π (0,005 m)²    ·    γ = 4π²mV/(pA²P²)</span></p><p>Alege redarea lentă și numără cel puțin cinci perioade. Pauza mișcării oprește și timpul. Graficul arată ultimele patru secunde, deci începe o măsurare nouă după schimbarea masei sau volumului.</p></details>
 <details><summary>Interpretare, validare și concluzii</summary><p>Compară γ cu rezultatul metodei acustice. Trecerea în sens opus introduce o jumătate de perioadă. Eroarea relativă de cronometrare intervine cu factorul doi deoarece perioada apare la pătrat.</p><p>Gazul X este ales la întâmplare în fiecare sesiune: din γ poți spune dacă este monoatomic, biatomic sau poliatomic și poți compara cu metoda acustică. Ordonata la origine a dreptei estimează decalajul net de cronometrare (întârzierea la oprire minus cea la pornire). Erorile aleatoare se reflectă în dispersia punctelor.</p></details>
 </div>
 </main>
 <script>
 {
-const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Exponentul adiabatic prin metoda Flammersfeld", "w": ["Înregistrează primul punct", "Apasă pe un punct din grafic pentru citire.", "Corect în limita toleranței", "Verifică unitățile și calculul.", "Înregistrează două reglaje distincte în această serie.", "Continuă", "Pauză", "Oprește cronometrul", "Cronometrează", "Adu întâi acul la zero.", "Peliculă ruptă · revino la zero", "Peliculă intactă", "Oprește cadrul și numără din nou.", "Oprește cronometrul și introdu ciclurile complete.", "Alege B după A, pe următorul maxim albastru.", "Caută două maxime vecine peste 98%.", "Înregistrează ambele ramuri aproape de 50% (±3).", "Înregistrează maximul dinaintea ruperii.", "Folosește două benzi cu medii pozitive descrescătoare cu înălțimea.", "Cadru deja numărat", "Numărătoare corectă", "Timp", "Înregistrează întâi o măsurare.", "Maximele nu sunt aliniate. Ajustează cursoarele.", "Verifică numărul ciclurilor și cronometrarea.", "Echilibru", "Înregistrează și tensiunea în modul X.", "Poziții inițiale", "Separă centrele", "Înregistrează și căderea forței.", "Folosește ultima pereche înregistrată."], "x": "N", "y": "Δt (s)", "q": "γ", "labels": ["Gaz", "m (g)", "V (L)"], "tip": "Timpul măsurat crește liniar cu numărul de cicluri: Δt = t₀ + P·N. Panta dreptei de regresie pe toate seriile este perioada P, afișată la verificare; ordonata la origine estimează diferența sistematică dintre întârzierea la oprire și cea la pornire. Transformă gramele în kg și litrii în m³ și ia g = 9,81 m/s²."};
+const T={"dec": ",", "go": "Pornește", "stop": "Oprește", "reset": "Resetează", "com": "Comentarii", "subj": "Exponentul adiabatic prin metoda Flammersfeld", "w": ["Înregistrează primul punct", "Apasă pe un punct din grafic pentru citire.", "Corect în limita toleranței", "Verifică unitățile și calculul.", "Înregistrează două reglaje distincte în această serie.", "Continuă", "Pauză", "Oprește cronometrul", "Cronometrează", "Adu întâi acul la zero.", "Peliculă ruptă · revino la zero", "Peliculă intactă", "Oprește cadrul și numără din nou.", "Oprește cronometrul și introdu ciclurile complete.", "Alege B după A, pe următorul maxim albastru.", "Caută două maxime vecine peste 98%.", "Înregistrează ambele ramuri aproape de 50% (±3).", "Înregistrează maximul dinaintea ruperii.", "Folosește două benzi cu medii pozitive descrescătoare cu înălțimea.", "Cadru deja numărat", "Numărătoare corectă", "Timp", "Înregistrează întâi o măsurare.", "Maximele nu sunt aliniate. Ajustează cursoarele.", "Verifică numărul ciclurilor și cronometrarea.", "Echilibru", "Înregistrează și tensiunea în modul X.", "Poziții inițiale", "Separă centrele", "Înregistrează și căderea forței.", "Folosește ultima pereche înregistrată."], "x": "N", "y": "Δt (s)", "q": "γ", "labels": ["Gaz", "m (g)", "V (L)"], "tip": "Timpul măsurat crește liniar cu numărul de cicluri: Δt = t₀ + P·N. Panta dreptei de regresie pe toate măsurătorile seriei este perioada P, afișată la verificare; ordonata la origine estimează diferența sistematică dintre întârzierea la oprire și cea la pornire. Transformă gramele în kg și litrii în m³ și ia g = 9,81 m/s²."};
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
 const dec=(v,n)=>{if(!isFinite(v))return'—';let s=(+v).toFixed(n);if(+s===0)s=s.replace('-','');return s.replace('.',T.dec).replace('-','−');};
 const sig=(v,n=4)=>{if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return dec(v,Math.max(0,n-1-e));};
@@ -160,7 +160,7 @@ function entered(id){
 const localText=(en,ro,es)=>({en,ro,es})[document.documentElement.lang]||en
 function settings(){
  const i=a.selectedIndex,j=b.selectedIndex,k=c?.selectedIndex||0,B=+b.value,C=+(c?.value||0),A=+a.value
- const terms=[a.value,b.value,...(c?[c.value]:[])]
+ const terms=[a.value,b.value,...(c?[c.value]:[])].map(s=>s.replace('.',T.dec))
  let label=terms.join(' · '),key=label
  if([3,4].includes(lab))key=terms.slice(0,2).join('/')
  if(lab===7)key=label=a.value
@@ -208,6 +208,13 @@ function readPoint(){
  }
  return {...q,x,y:lab===1?+y.toPrecision(5):+y.toFixed(digits),digits}
 }
+// a timing is accepted when its offset Δt − N·P is small (a half cycle counted wrong is not) and agrees with the median offset of the series
+function markRuns(){
+ for(const key of new Set(historyT.map(o=>o.key))){
+  const R=historyT.filter(o=>o.key===key),P=gasPeriod(R[0]),off=o=>o.y-o.x*P,L=R.map(off).filter(d=>Math.abs(d)<=Math.min(.5*P,.3)).sort((u,v)=>u-v),m=(L[(L.length-1)>>1]+L[L.length>>1])/2
+  for(const o of R)o.ok=Math.abs(off(o))<=Math.min(.5*P,.3)&&Math.abs(off(o)-m)<=.25*P
+ }
+}
 function matches(){return historyT.filter(p=>p.key===live.key)}
 function precision(p){return lab===1?sig(p.y,5):dec(p.y,p.digits)}
 function valueX(p){return p.x===null?'X':String(p.x).replace('.',T.dec)}
@@ -226,7 +233,7 @@ function report(){
 }
 function update(full=false){
  if(full){
-  time=0;watch=0;timing=false;trace=[];broken=false;lastTick=performance.now()
+  time=0;watch=0;timing=false;trace=lab===8?[[0,0]]:[];broken=false;lastTick=performance.now()
   if(lab===6)dial.value=0
   if(lab===5){const P=+c.value;marks=[+(P*.13).toFixed(1),+(P*.46).toFixed(1)];dial.max=P*2;dial.value=marks[0];$('cursor').selectedIndex=0}
   if(lab===8)$('watch').textContent=w[8]
@@ -237,7 +244,8 @@ function update(full=false){
  live=readPoint();report();paintAll()
 }
 function notebook(){
- $('rows').innerHTML=historyT.map((q,j)=>'<tr><td>'+(j+1)+'</td><td>'+q.label+'</td><td>'+valueX(q)+'</td><td>'+precision(q)+'</td></tr>').reverse().join('')
+ if(lab===8)markRuns()
+ $('rows').innerHTML=historyT.map((q,j)=>'<tr><td>'+(j+1)+'</td><td>'+q.label+'</td><td>'+valueX(q)+'</td><td>'+precision(q)+(lab===8?'</td><td style="color:'+(q.ok?'#8de0a6">✓':'#ff8a8a">✗'):'')+'</td></tr>').reverse().join('')
  const body=['#;'+(lab===7?['NTC']:T.labels).join(';')+';'+T.x+';'+T.y,...historyT.map((q,j)=>[j+1,...q.terms,valueX(q),precision(q)].join(';'))].join('\r\n').replaceAll('−','-')
  mail(T.subj+'\n'+body)
  for(const id of ['csv','undo','clear'])$(id).disabled=!historyT.length
@@ -252,7 +260,7 @@ function capture(){
   const n=entered('count')
   if(timing||watch<.0005||!Number.isSafeInteger(n)||n<1)return note(13)
   if(matches().some(r=>r.watchID===watchID)){
-   $('notice').textContent=localText('Time a new run before recording again.','Cronometrează o serie nouă înainte de altă înregistrare.','Cronometra una nueva serie antes de volver a registrar.')
+   $('notice').textContent=localText('Time a new run before recording again.','Cronometrează din nou înainte de altă înregistrare.','Cronometra de nuevo antes de volver a registrar.')
    return
   }
   p.watchID=watchID
@@ -266,6 +274,7 @@ function capture(){
  }
  historyT.push(p);notebook()
  $('notice').textContent='';$('feedback').textContent='';$('ans').value='';highlight=null;paintAll()
+ if(lab===8&&!p.ok)note(24)
  if(lab===9)note(20)
 }
 const few=(n,what)=>localText(`Record at least ${n} different ${what[0]} in this series: the result is obtained by regression over all its points.`,`Înregistrează cel puțin ${n} ${what[1]} distincte în această serie: rezultatul se obține prin regresie pe toate punctele ei.`,`Registra al menos ${n} ${what[2]} distintos en esta serie: el resultado se obtiene por regresión sobre todos sus puntos.`)
@@ -324,8 +333,7 @@ function validate(){
  if(ndist(rows.map(o=>o.x))<4)return reply(few(4,['temperatures','temperaturi','temperaturas']))
  f=linfit(rows.map(o=>1/(o.x+273.15)),rows.map(o=>Math.log(o.y)));np=rows.length;target=.08617333*f.b;break}
  case 8:{
- const area=Math.PI*.005**2,m=B*.001,ok=rows.filter(o=>Math.abs(o.y/o.x/gasPeriod(o)-1)<=.09)
- if(Math.abs(p.y/p.x/gasPeriod(p)-1)>.09)return reply(w[24])
+ const area=Math.PI*.005**2,m=B*.001,ok=rows.filter(o=>o.ok)
  if(ndist(ok.map(o=>o.x))<3)return reply(few(3,['numbers of cycles N','numere de cicluri N','números de ciclos N']))
  f=linfit(ok.map(o=>o.x),ok.map(o=>o.y));np=ok.length
  target=TAU**2*m*C*.001/((101325+m*9.81/area)*area**2*f.b**2);break}
@@ -459,7 +467,7 @@ function drawGraph(){
  hint='A · T₁ = '+dec(marks[0],1)+' s     /     B · T₂ = '+dec(marks[1],1)+' s'
  }else if(lab===8){
  curve(trace,ice);if(trace.length)bead(...trace.at(-1),gold,5)
- hint=w[21]+'  ·  '+dec(time,2)+' s     /     '+w[21]+' × '+$('speed').value.replace('×','')
+ hint=w[21]+'  ·  '+dec(time,2)+' s     /     '+$('speed').labels[0].textContent+'  ·  '+$('speed').selectedOptions[0].text
  }else if(pts.length){
  if(lab===3){
  if(ymin<50&&ymax>50){ctx.setLineDash([5,4]);curve([[xmin,50],[xmax,50]],gold,1);ctx.setLineDash([])}
@@ -670,12 +678,12 @@ function drawBench(){
  }
  box(276,Y-18,78,36,brass(Y-18,36),paper,6);line(281,Y,350,Y,ink,2)
  d.setLineDash([6,5]);line(233,108,398,108,pink);d.setLineDash([])
- for(let j=-5;j<=5;j++){line(369,108-j*11,385,108-j*11,paper,1);if(j%2===0)txt(j,403,114-j*11,ice,14)}
- txt('mm',405,35,ice,16)
+ for(let j=-5;j<=5;j++){line(369,108-j*11,385,108-j*11,paper,1);if(j%(W<560?4:2)===0)txt(String(j).replace('-','−'),W<560?408:403,114-j*11,ice,Math.max(14,7600/W))}
+ txt('mm',W<560?412:405,35,ice,Math.max(16,7600/W))
  path([[62,192],[62,251],[168,251]],ice,9);path([[62,192],[62,251],[168,251]],ink,5)
  for(let j=0;j<3;j++)dot(75+(time*52+30*j)%90,251,3,mint)
- txt(a.value,81,160,gold,27);txt(C+' L',315,263,paper,26)
- digital(496,56,214,'Δt  ·  s',dec(watch,3));digital(496,161,214,'m  ·  g',B);txt('r = 5 mm',602,277)
+ txt(a.value,81,160,gold,27);txt(c.selectedOptions[0].text+' L',315,263,paper,26)
+ digital(496,56,214,'Δt  ·  s',dec(watch,3));digital(496,161,214,'m  ·  g',B);txt('r = 5 mm',602,277,paper,Math.max(18,7600/W))
  }else if(lab===9){
  box(91,26,570,288,glass(91,570),ice,10)
  const Y=310-23*x
