@@ -1,6 +1,6 @@
 // Quiz questions for the Metropolis algorithm and Ising model app (English).
 const QUIZ=[
- {make(){const s=qr(0,4)*2-4,h=qr(-5,5)/10;const v=2*(s+h);return{q:`A spin sᵢ = +1 has neighbour sum Σsⱼ = ${s} and field h = ${qf(h)}. Calculate ΔE = 2sᵢ(J·Σsⱼ + h) for flipping it, with J = 1.`,a:Math.round((v)*1e9)/1e9,u:"",abs:0.002,e:`ΔE = 2·(${s} + ${qf(h)}) = ${qf(v)}.`};}},
+ {make(){const s=qr(0,4)*2-4,h=qr(-5,5)/10,mn=x=>String(x).replace('-','−');const v=2*(s+h);return{q:`A spin sᵢ = +1 has neighbour sum Σsⱼ = ${mn(s)} and field h = ${mn(qf(h))}. Calculate ΔE = 2sᵢ(J·Σsⱼ + h) for flipping it, with J = 1.`,a:Math.round((v)*1e9)/1e9,u:"",abs:0.002,e:`ΔE = 2·(${mn(s)} + ${mn(qf(h))}) = ${mn(qf(v))}.`};}},
  {make(){const d=[4,8][qr(0,1)],t=qr(15,40)/10;const v=Math.exp(-d/t);return{q:`Calculate the Metropolis acceptance probability e^(−ΔE/T) for ΔE = ${d} and T = ${qf(t)}.`,a:v,u:"",tol:0.002,e:`e^(−${d}/${qf(t)}) = ${qf(v)}.`};}},
  {q:"Calculate the critical temperature Tc = 2/ln(1 + √2) of the Ising model on the square lattice (J = k_B = 1).",a:2.2692,u:"",tol:0.001,e:"Tc ≈ 2.269."},
  {make(){const t=qr(10,22)/10;const v=Math.pow(1-Math.pow(Math.sinh(2/t),-4),1/8);return{q:`Calculate the exact spontaneous magnetisation m = [1 − sinh⁻⁴(2/T)]^(1/8) for T = ${qf(t)}.`,a:v,u:"",tol:0.002,e:`m = ${qf(v)}.`};}},
