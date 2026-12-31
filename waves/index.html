@@ -64,7 +64,7 @@ details p{margin:6px 0 2px}
 <p>All visitors may use the applications on this website online, free of charge, solely for teaching and learning. You may share direct links to the applications with students, colleagues and other learners.</p>
 <p>Copying any application, including the source code in its HTML file, or republishing it on another website requires prior express permission from Adrian Radu. Every authorized copy or republication must clearly identify <a href="https://adrianradu.com/">adrianradu.com</a> as the original source.</p>
 </div>
-<p>A wave carries energy without carrying matter. What happens to it at the <span class="hl hw">end of the string</span>, why a string vibrates strongly only at <span class="hl hc">certain frequencies</span>, why a group of waves travels more slowly than its crests, and what an observer hears when the <span class="hl hb">source moves</span>.</p></header>
+<p>A wave carries energy without carrying matter. What happens to it at the <span class="hl hw">end of the string</span>, why a string vibrates strongly only at <span class="hl hc">certain frequencies</span>, why a group of sea waves travels more slowly than its crests, and what an observer hears when the <span class="hl hb">source moves</span>.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="Mechanical Waves — figure 1 of 2: interactive graph; the parameters are set with the controls next to it, and the numerical values appear in the table"></canvas></div>
@@ -209,7 +209,7 @@ function group(){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),w=DISP[c.m
 function plotD(){const v=CV.c1,c=cfg(),w=DISP[c.md],k0=c.k0,{X,Y}=axes(v,0,160,0,220,'k','ω'),cx=v.x;cx.strokeStyle=CS;cx.lineWidth=1.8;cx.beginPath();for(let k=1;k<=160;k++){const y=Math.min(220,w(k));k>1?cx.lineTo(X(k),Y(y)):cx.moveTo(X(k),Y(y));}cx.stroke();cx.lineWidth=1;
   const w0=w(k0),vg=vgr(c,k0),cl=(k,y)=>[X(k),Y(Math.max(0,Math.min(220,y)))];line(cx,X(0),Y(0),...cl(160,Math.min(220,w0/k0*160)),CP,1,[5,4]);const a=cl(k0-50,w0-50*vg),b=cl(k0+50,w0+50*vg);line(cx,a[0],a[1],b[0],b[1],CG,1.5);
   cx.fillStyle='#fff';cx.beginPath();cx.arc(X(k0),Y(w0),5,0,TAU);cx.fill();lab(cx,T.dch,X(156),Y(34),'right',CP);lab(cx,T.dtg,X(156),Y(14),'right',CG);}
-function tabG(){const c=cfg(),vp=vph(c,c.k0),vg=vgr(c,c.k0);return rows([[T.med,T['m_'+c.md]],['ω(k)',T['w_'+c.md]],[T.vp,dec(vp,3)],[T.vg,dec(vg,3)],['v<sub>g</sub>/v<sub>f</sub>',dec(vg/vp,3)],[T.wid,dec(1/c.sk,3)],[T.sprd,Math.abs(vgr(c,c.k0+1)-vgr(c,c.k0-1))<1e-6?T.no:T.yes]]);}
+function tabG(){const c=cfg(),vp=vph(c,c.k0),vg=vgr(c,c.k0);return rows([[T.med,T['m_'+c.md]],['ω(k)',T['w_'+c.md]],[T.vp,dec(vp,3)],[T.vg,dec(vg,3)],['v<sub>g</sub>/v<sub>p</sub>',dec(vg/vp,3)],[T.wid,dec(1/c.sk,3)],[T.sprd,Math.abs(vgr(c,c.k0+1)-vgr(c,c.k0-1))<1e-6?T.no:T.yes]]);}
 // ---------- Doppler effect and Mach cone ----------
 let td=0,FR=[];const CW=0.25,TE=0.11;
 function doppler(dt){const v=CV.c0;if(!v)return;const{x:cx,W,H}=v,c=cfg(),M=c.M,xs0=M<0.03?0.5:0.1;td+=dt;const ne=Math.floor(td/TE);while(FR.length<=ne){const te=FR.length*TE;FR.push({x:xs0+M*CW*te,t:te});}
