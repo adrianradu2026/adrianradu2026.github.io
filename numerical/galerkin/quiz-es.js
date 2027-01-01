@@ -15,7 +15,7 @@ const QUIZ=[
  {q:"Para −u″ = f, ¿qué método da el menor error en la norma de la energía?",o:["Galerkin","la colocación","los subdominios"],a:0,
   e:"La solución de Galerkin es la proyección ortogonal de la solución exacta sobre el espacio de aproximaciones en el producto escalar de la energía y, por tanto, la mejor aproximación en esa norma."},
  {q:"¿Por qué las funciones sombrero, lineales a trozos, pueden usarse en el método de Galerkin pero no en la colocación?",o:["la formulación débil solo necesita la primera derivada","los sombreros son ortogonales","la colocación necesita funciones periódicas"],a:0,
-  e:"Tras integrar por partes solo aparecen u′ y φᵢ′. La segunda derivada de una línea quebrada no es una función, así que el residuo fuerte no existe."},
+  e:"Tras integrar por partes solo aparecen u′ y φᵢ′. La segunda derivada de una línea quebrada no es una función, así que el residuo de la formulación fuerte no existe."},
  {q:"¿Por qué la matriz de Galerkin para la base sen(iπx) es diagonal?",o:["porque las derivadas cos(iπx) son ortogonales en [0, 1]","porque los senos se anulan en los extremos","porque la matriz siempre es diagonal"],a:0,
   e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx es cero para i ≠ j. Los senos son las funciones propias de −d²/dx² en este intervalo."},
  {q:"¿Qué problema aparece con los polinomios xⁱ(1 − x) cuando aumenta su número?",o:["la matriz se vuelve muy mal condicionada","la matriz se vuelve diagonal","el residuo se vuelve infinito"],a:0,

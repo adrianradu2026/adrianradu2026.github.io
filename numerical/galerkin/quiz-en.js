@@ -15,7 +15,7 @@ const QUIZ=[
  {q:"For −u″ = f, which method gives the smallest error in the energy norm?",o:["Galerkin","collocation","subdomains"],a:0,
   e:"The Galerkin solution is the orthogonal projection of the exact solution onto the space of approximations in the energy inner product, hence the best approximation in this norm."},
  {q:"Why can piecewise-linear hat functions be used in the Galerkin method but not in collocation?",o:["the weak form needs only the first derivative","hats are orthogonal","collocation needs periodic functions"],a:0,
-  e:"After integration by parts only u′ and φᵢ′ appear. The second derivative of a broken line is not a function, so the strong residual does not exist."},
+  e:"After integration by parts only u′ and φᵢ′ appear. The second derivative of a broken line is not a function, so the residual of the strong form does not exist."},
  {q:"Why is the Galerkin matrix for the basis sin(iπx) diagonal?",o:["because the derivatives cos(iπx) are orthogonal on [0, 1]","because the sines vanish at the ends","because the matrix is always diagonal"],a:0,
   e:"Aᵢⱼ = ∫ iπ cos(iπx) · jπ cos(jπx) dx is zero for i ≠ j. The sines are the eigenfunctions of −d²/dx² on this interval."},
  {q:"What problem appears with the polynomials xⁱ(1 − x) as their number grows?",o:["the matrix becomes very ill-conditioned","the matrix becomes diagonal","the residual becomes infinite"],a:0,

@@ -4,7 +4,7 @@
 <title>La formulación débil y el método de Galerkin</title>
 <meta name="description" content="Aplicación interactiva: los métodos de residuos ponderados para una ecuación diferencial. El residuo coloreado, las funciones de prueba, los métodos de Galerkin, colocación, subdominios y mínimos cuadrados, con bases de polinomios, senos o funciones sombrero, y el mapa de energía en el que la solución de Galerkin es el mínimo.">
 <link rel="alternate" hreflang="en" href="https://adrianradu.com/numerical/galerkin/">
-<link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/galerkin/es.html">
+<link rel="alternate" hreflang="ro" href="https://adrianradu.com/numerical/galerkin/ro.html">
 <link rel="alternate" hreflang="es" href="https://adrianradu.com/numerical/galerkin/es.html">
 <link rel="alternate" hreflang="x-default" href="https://adrianradu.com/numerical/galerkin/">
 <link rel="canonical" href="https://adrianradu.com/numerical/galerkin/es.html">
@@ -56,6 +56,7 @@ details p{margin:6px 0 2px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}#f0{aspect-ratio:1/1}}
 .pc{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:8px}.pc ol{margin:0;padding-left:26px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#bfaee0}.pc li{padding:1px 6px;border-radius:5px;white-space:pre-wrap}.pc li.on{background:#ffd166;color:#1c0e38;font-weight:600}.pc h3{margin:0;color:var(--sky);font-size:14px}#now{min-height:96px;line-height:1.5}#now b{color:#fff}.mx{display:inline-table;border-collapse:separate;border-spacing:0;vertical-align:middle;margin:2px 4px;border-left:2px solid #c9a7ff;border-right:2px solid #c9a7ff;border-radius:4px;width:auto;font-size:12px}.mx td{border:0;padding:1px 5px;color:#fff;text-align:right}
 #c0{touch-action:pan-y}
+@media(max-width:600px){.hl{white-space:normal}}
 .extra{margin:22px 0 8px;border:2px solid #ffd166;border-radius:12px;background:#1d1a44;padding:10px 16px 12px}.extra h2{margin:2px 0 4px;font-size:18px;font-weight:700;color:#ffd166}.extra>p{margin:0 0 10px;color:#d6dff0;font-size:14px}.extra details{margin:0 0 6px;border:1px solid #4a6a9a;border-radius:8px;padding:6px 12px}.extra summary{cursor:pointer;color:#ffd166;font-weight:600}.extra details p{margin:6px 0 2px;text-align:justify;color:#d6dff0}.extra p{max-width:none}
 .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}#terms{font:400 13px/1.4 sans-serif;min-height:0;width:auto;flex:none;padding:1px 9px;border:1px solid var(--sky);border-radius:12px;background:transparent;color:var(--sky);cursor:pointer}#terms:hover{background:rgba(255,255,255,.1)}#terms.on{background:var(--sky);color:var(--bg)}#termsText{margin:0 0 10px}#termsText p{margin:0 0 6px;font-size:15px;color:var(--dim)}#termsText a{color:var(--sky)}
 </style><style>#c3{width:100%;max-width:240px;aspect-ratio:1/1;display:block;margin:0 auto}#how{line-height:1.5}#cf{font:13px/1.55 ui-monospace,Consolas,monospace}</style>
@@ -65,7 +66,7 @@ details p{margin:6px 0 2px}
 <p>Todos los visitantes pueden usar las aplicaciones de este sitio en línea, de forma gratuita y exclusivamente para la enseñanza y el aprendizaje. Puedes compartir enlaces directos a las aplicaciones con estudiantes, colegas y otras personas que estén aprendiendo.</p>
 <p>Copiar cualquier aplicación, incluido el código fuente de su archivo HTML, o volver a publicarla en otro sitio web requiere el permiso previo y expreso de Adrian Radu. Toda copia o republicación autorizada debe indicar claramente <a href="https://adrianradu.com/">adrianradu.com</a> como fuente original.</p>
 </div>
-<p>Una ecuación diferencial no puede resolverse exactamente con un número finito de funciones. Los métodos numéricos buscan entonces la solución como una <span class="hl hw">combinación de funciones de base</span> y exigen que el <span class="hl hc">residuo</span>, lo que falta para que se cumpla la ecuación, sea «lo más pequeño posible». Cada método entiende de otra manera ese «lo más pequeño posible», mediante otras <span class="hl hb">funciones de prueba</span>. El método de Galerkin elige las propias funciones de base y, en los problemas de equilibrio, llega exactamente al mínimo de la energía.</p></header>
+<p>Por lo general, una ecuación diferencial no puede resolverse exactamente con un número finito de funciones. Los métodos numéricos buscan entonces la solución como una <span class="hl hw">combinación de funciones de base</span> y exigen que el <span class="hl hc">residuo</span>, lo que falta para que se cumpla la ecuación, sea «lo más pequeño posible». Cada método entiende de otra manera ese «lo más pequeño posible», mediante otras <span class="hl hb">funciones de prueba</span>. El método de Galerkin elige las propias funciones de base y, en los problemas de equilibrio, llega exactamente al mínimo de la energía.</p></header>
 <main>
 <div class="figs">
 <div class="fig" id="f0"><canvas id="c0" role="img" aria-label="El método de Galerkin — figura 1 de 3: la solución exacta y la aproximada, las funciones de base multiplicadas por sus coeficientes y, debajo, el residuo coloreado según el signo, con la función de prueba de la ecuación elegida"></canvas></div>
@@ -78,7 +79,7 @@ details p{margin:6px 0 2px}
 <h3>Escenario 1. Cuando la aproximación es exacta</h3><ol><li>Ajustes iniciales: carga constante f = 2, dos polinomios, método de Galerkin.</li><li>Cambia el método a colocación, subdominios y mínimos cuadrados.</li><li>Elige la carga lineal f = 6x, con 1 y después con 2 polinomios.</li></ol>
 <p><b>Qué observas:</b> la solución exacta, u = x(1 − x), es la propia primera función de base, así que c₁ = 1, c₂ = 0 y el residuo es cero en todas partes. Los cuatro métodos dan el mismo resultado: en el mapa de energía sus puntos coinciden con el mínimo. Para f = 6x, la solución exacta x − x³ = x(1 − x)(1 + x) necesita dos polinomios. Con un solo polinomio la aproximación deja de ser exacta; con dos, todos los métodos la encuentran exactamente.</p>
 <h3>Escenario 2. El residuo y las funciones de prueba</h3><ol><li>Carga constante, «senos», 3 funciones, método de Galerkin. Mira la banda del residuo y la gráfica de los residuos ponderados.</li><li>Haz clic en cada barra: la función de prueba correspondiente aparece punteada en la banda del residuo.</li></ol>
-<p><b>Qué observas:</b> una suma de senos no puede reproducir exactamente la parábola, así que el residuo no es cero: tiene zonas positivas (rosa) y negativas (turquesa). El método de Galerkin no lo anula, sino que exige que sea «ortogonal» a cada función de base: la integral del residuo por cada función de prueba es cero, y todas las barras están en cero. El coeficiente c₂ sale exactamente cero: sen 2πx es antisimétrica respecto al centro y el problema es simétrico.</p>
+<p><b>Qué observas:</b> una suma de senos no puede reproducir exactamente la parábola, así que el residuo no es cero: tiene zonas positivas (rosa) y negativas (turquesa). El método de Galerkin no lo anula, sino que exige que sea «ortogonal» a cada función de base: la integral del residuo por cada función de prueba es cero, y todas las barras están en cero. El coeficiente c₂ sale exactamente cero: la función sen 2πx es antisimétrica respecto al centro y el problema es simétrico.</p>
 <h3>Escenario 3. El mínimo de la energía</h3><ol><li>Carga solo en la mitad derecha, 3 polinomios, Galerkin. En el mapa de energía, arrastra el punto rosa lejos del mínimo y después cerca de él.</li><li>Sigue las barras de los residuos ponderados y la fila «J(c) − J(Galerkin)» de la tabla.</li></ol>
 <p><b>Qué observas:</b> la energía J crece en cualquier dirección en que te alejes del mínimo; las curvas de nivel son elipses. Las barras también crecen: en cualquier punto distinto del mínimo, las ecuaciones de Galerkin dejan de cumplirse. Las dos rectas punteadas son las ecuaciones ∂J/∂c₁ = 0 y ∂J/∂c₂ = 0, es decir, las dos primeras ecuaciones de Galerkin, y se cortan exactamente en el mínimo. En este problema, el método de Galerkin y la minimización de la energía (el método de Ritz) son lo mismo.</p>
 <h3>Escenario 4. Cuatro métodos, cuatro respuestas</h3><ol><li>«Dos modos sinusoidales», 3 polinomios. Recorre los cuatro métodos y lee en la tabla el error en la norma de la energía.</li><li>Repite con la carga en la mitad derecha y 8 polinomios.</li></ol>
@@ -86,11 +87,11 @@ details p{margin:6px 0 2px}
 <h3>Escenario 5. Funciones sin segunda derivada</h3><ol><li>«Dos modos sinusoidales», «sombreros (elementos finitos)», 5 funciones.</li><li>Intenta cambiar el método.</li></ol>
 <p><b>Qué observas:</b> la segunda derivada de una línea quebrada es cero en cada tramo e infinita en los nodos: en la banda del residuo aparecen flechas, impulsos concentrados en los nodos. El residuo no es una función, así que la colocación, los subdominios y los mínimos cuadrados no pueden usarse. La formulación débil solo necesita la primera derivada y funciona: es el método de los elementos finitos. Los valores nodales salen exactamente 1; 0,866; 0,5; 0,866; 1, los de la solución exacta, como en la aplicación de elementos finitos 1D.</p>
 <h3>Escenario 6. La base adecuada</h3><ol><li>«Dos modos sinusoidales», «senos», 1, 2 y después 3 funciones.</li><li>Compara con los polinomios y los sombreros en la gráfica de convergencia.</li></ol>
-<p><b>Qué observas:</b> la solución exacta, sen πx + 0,5 sen 3πx, es una combinación de los tres primeros senos: con 3 funciones el error cae de golpe al nivel del redondeo, con c₂ = 0 y c₃ = 0,5. Los polinomios necesitan muchas funciones y los sombreros bajan despacio. Una base que «encaja» con la solución hace el método muy preciso, pero bases así solo existen para geometrías sencillas.</p>
+<p><b>Qué observas:</b> la solución exacta, sen πx + 0,5 sen 3πx, es una combinación de los tres primeros senos: con 3 funciones el error cae de golpe al nivel del redondeo, con c₂ = 0 y c₃ = 0,5. Los polinomios necesitan muchas funciones y el error de los sombreros baja despacio. Una base que «encaja» con la solución hace el método muy preciso, pero bases así solo existen para geometrías sencillas.</p>
 <h3>Escenario 7. Matrices llenas, diagonales y dispersas</h3><ol><li>Carga constante, «polinomios», 2, 4, 6, 8 funciones. Mira la matriz, el mapa de energía y el número de condición.</li><li>Cambia a «senos» y después a «sombreros».</li></ol>
 <p><b>Qué observas:</b> con polinomios la matriz es llena y el número de condición crece muy deprisa: 11 con 2 funciones, 3,4·10³ con 4, 1,0·10⁹ con 8. Los polinomios xⁱ(1 − x) se parecen cada vez más entre sí, y en el mapa de energía las dos rectas se vuelven casi paralelas, así que el mínimo es difícil de localizar. Por eso el error crece un poco con 7–8 polinomios en lugar de bajar. Con senos la matriz es diagonal y las rectas son perpendiculares (número de condición 64 con 8 funciones). Con sombreros la matriz es dispersa, tridiagonal, y el número de condición crece moderadamente (103 con 15 funciones).</p>
 <h3>Escenario 8. La convergencia</h3><ol><li>Para cada carga, mira la gráfica del error en la norma de la energía para las tres bases.</li></ol>
-<p><b>Qué observas:</b> para una solución suave, los polinomios y los senos convergen muy deprisa: el error disminuye casi exponencialmente con el número de funciones (convergencia «espectral»). Los sombreros convergen más despacio, en proporción a 1/n, pero de forma regular, y su matriz sigue siendo dispersa. Con la carga discontinua desaparece la ventaja de las bases globales: todas convergen despacio.</p>
+<p><b>Qué observas:</b> para una solución suave, los polinomios convergen muy deprisa: el error disminuye casi exponencialmente con el número de funciones (convergencia «espectral»), y para f = 2 y f = 6x recuperan la propia solución exacta. Los senos convergen tan deprisa solo si encajan con la solución también en los extremos, como en «dos modos sinusoidales»; para f = 2 y f = 6x, su error disminuye solo como 1/n<sup>3/2</sup>. Los sombreros convergen más despacio, en proporción a 1/n, pero de forma regular, y su matriz sigue siendo dispersa. Con la carga discontinua se reduce la ventaja de las bases globales: tampoco ellas convergen ya exponencialmente, pero con 8 funciones su error sigue siendo unas 5 veces menor que el de los sombreros.</p>
 </div>
 </div>
 <aside>
@@ -100,7 +101,7 @@ details p{margin:6px 0 2px}
 <div><label for="b">Funciones de base φᵢ</label><select id="b"><option value="p" selected>polinomios xⁱ(1 − x)</option><option value="s">senos sen(iπx)</option><option value="h">sombreros (elementos finitos)</option></select></div>
 <div><label for="n">Número de funciones: <b id="nv"></b></label><input id="n" type="range" min="1" max="8" step="1" value="2"></div>
 <div><label for="m">Método (funciones de prueba)</label><select id="m"><option value="gal" selected>Galerkin</option><option value="col">colocación</option><option value="sub">subdominios</option><option value="ls">mínimos cuadrados</option></select></div>
-<label class="ck"><input type="checkbox" id="sb" checked>muestra las funciones de base cᵢ φᵢ</label>
+<label class="ck"><input type="checkbox" id="sb" checked>mostrar las funciones de base cᵢ φᵢ</label>
 <button id="back">Vuelve a la solución del método</button>
 <button id="opb"></button><table><tbody id="tb"></tbody></table>
 <p class="fb"><a id="fbl" href="mailto:radu.adrian@upb.ro" style="color:inherit">Envía tu opinión</a> (radu.adrian@upb.ro): el mensaje incluye los ajustes actuales.</p>
@@ -163,7 +164,7 @@ const T={"dec":",","ops":["Instrucciones de uso","Ocultar las instrucciones"],"c
  "hatonly":"Las funciones sombrero no tienen segunda derivada: el residuo R no existe como función, así que la colocación, los subdominios y los mínimos cuadrados no pueden aplicarse. Queda la formulación débil (Galerkin).",
  "tb":["Incógnitas n","Error máximo","Error en la norma de la energía","J(c) − J(Galerkin) para el punto actual","Mayor residuo ponderado del método","Número de condición de la matriz de Galerkin","Entradas no nulas en la matriz de Galerkin"],"of":"de"};
 const $=i=>document.getElementById(i),TAU=2*Math.PI,PAL=['#ff6fb5','#ffd166','#5ff5f0','#8be36b','#ff9f5a','#9ec5ff','#e08bff','#ffffff'],PI=Math.PI;
-const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return T.dec===','?s.replace('.',','):s;};
+const dec=(x,n)=>{if(!isFinite(x))return '—';let s=x.toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);s=s.replace('-','−');return T.dec===','?s.replace('.',','):s;};
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sci=x=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a<1e-13)return '0';if(a>=0.01&&a<1e4)return dec(x,a>=100?0:a>=10?1:a>=1?3:4);const e=Math.floor(Math.log10(a));return dec(x/10**e,1)+'·10'+String(e).split('').map(c=>SUP[c]).join('');};
 const fm=v=>{const a=Math.abs(v);return a<5e-13?'0':a>=100?dec(v,0):a>=10?dec(v,1):a>=1?dec(v,2):dec(v,3);};
@@ -235,10 +236,12 @@ const ticks=(a,b,n=5)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2
 function frame(cx,L,Rr,Tp,B,xs,ys,X,Y,xl,yl,xf=v=>dec(v,1),yf=v=>dec(v,2)){cx.strokeStyle='rgba(201,167,255,.18)';cx.lineWidth=1;
   for(const v of xs){cx.beginPath();cx.moveTo(X(v),Tp);cx.lineTo(X(v),B);cx.stroke();lab(cx,xf(v),X(v),B+15,'center');}
   for(const v of ys){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(Rr,Y(v));cx.stroke();lab(cx,yf(v),L-5,Y(v)+4,'right');}
-  if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L+4,Tp+12,'left');}
-function legend(cx,items,x,y){const xr=x;for(const[t,c]of items){cx.font=F12;const w=cx.measureText(t).width;if(x-w<4&&x<xr){x=xr;y+=15;}lab(cx,t,x,y,'right',c);x-=w+14;}}
+  if(xl)lab(cx,xl,Rr,B+30,'right');if(yl)lab(cx,yl,L-5,Tp-8,'right');}
+// right-aligned legend, wrapped at xl; rows go down from y, or end at y if up; returns the y of the row next to the plot
+function legend(cx,items,x,y,xl=0,up=false){const xr=x,p=[];let r=0;cx.font=F12;for(const[t,c]of items){const w=cx.measureText(t).width;if(x-w<xl+4&&x<xr){x=xr;r++;}p.push([t,c,x,r]);x-=w+14;}
+  if(up)y-=15*r;for(const[t,c,x,k]of p)lab(cx,t,x,y+15*k,'right',c);return up?y:y+15*r;}
 // ---- figure 1: solution, basis functions, residual and test function
-function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,Rr=W-14,Tp=26,Bm=H*0.6,r0=H*0.68,r1=H-34;
+function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,Rr=W-14,Tp=12+legend(cx,[[T.ex,'#fff'],[T.ap,'#ff6fb5']].concat($('sb').checked?[['cᵢ φᵢ','#c9a7ff']]:[]),Rr,14,50),Bm=H*0.6,r0=H*0.68,r1=H-34;
   let mx=0;for(let i=0;i<=300;i++){mx=Math.max(mx,Math.abs(ue(i/300)),Math.abs(uh(B,c,i/300)));}let lo=0;if($('sb').checked)for(let i=0;i<B.n;i++)for(let k=0;k<=100;k++){const v=c[i]*B.v(i,k/100);mx=Math.max(mx,v);lo=Math.min(lo,v);}for(let k=0;k<=100;k++)lo=Math.min(lo,uh(B,c,k/100));mx*=1.12;lo*=1.12;
   const X=v=>L+(Rr-L)*v,Y=v=>Bm-(Bm-Tp)*(v-lo)/(mx-lo);frame(cx,L,Rr,Tp,Bm,[],ticks(lo,mx,4),X,Y,'','u',v=>'',v=>dec(v,2));line(cx,[[L,Y(0)],[Rr,Y(0)]],'rgba(255,255,255,.4)',1);
   // basis functions, scaled by their coefficients
@@ -246,12 +249,12 @@ function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,
   if($('sb').checked)for(let i=0;i<B.n;i++){const p=[];for(let k=0;k<=300;k++){const x=k/300;p.push([X(x),Y(c[i]*B.v(i,x))]);}line(cx,p,rgba(PAL[i%8],.75),1.2);}
   const ex=[],ap=[];for(let k=0;k<=400;k++){const x=k/400;ex.push([X(x),Y(ue(x))]);ap.push([X(x),Y(uh(B,c,x))]);}line(cx,ex,'#fff',1.6,[6,4]);line(cx,ap,'#ff6fb5',3);
   if(B.nodes)B.nodes.forEach(x=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(X(x),Y(uh(B,c,x)),3.5,0,TAU);cx.fill();});cx.restore();
-  legend(cx,[[T.ex,'#fff'],[T.ap,'#ff6fb5']].concat($('sb').checked?[['cᵢ φᵢ','#c9a7ff']]:[]),Rr,14);
   // residual band
   lab(cx,B.d2?T.res:T.resh,L+4,r0-6,'left','#ffd166');cx.save();cx.beginPath();cx.rect(L-2,r0-2,Rr-L+4,r1-r0+4);cx.clip();line(cx,[[X(0),(r0+r1)/2],[X(1),(r0+r1)/2]],'rgba(201,167,255,.5)',1);
-  if(B.d2){let rm=1e-12;const rv=[];for(let k=0;k<=600;k++){const v=res(B,c,k/600);rv.push(v);rm=Math.max(rm,Math.abs(v));}const RY=v=>(r0+r1)/2-(r1-r0)/2*v/rm;
+  if(B.d2){let rm=1e-12;const rv=[];for(let k=0;k<=600;k++){const v=res(B,c,k/600);rv.push(v);rm=Math.max(rm,Math.abs(v));}const nil=rm<1e-8;if(nil)rm=1;   // rounding noise of an exact solution is not enlarged
+    const RY=v=>(r0+r1)/2-(r1-r0)/2*v/rm;
     for(let k=0;k<600;k++){const v=(rv[k]+rv[k+1])/2;cx.fillStyle=v>0?'rgba(255,111,181,.55)':'rgba(95,245,240,.55)';const y=RY(v);cx.fillRect(X(k/600),Math.min(y,(r0+r1)/2),X(1/600)-X(0)+.5,Math.abs(y-(r0+r1)/2));}
-    cx.restore();lab(cx,'max |R| = '+sci(rm),Rr,r0-6,'right','#ffd166');cx.save();cx.beginPath();cx.rect(L-2,r0-2,Rr-L+4,r1-r0+4);cx.clip();
+    cx.restore();lab(cx,nil?'max |R| ≈ 0':'max |R| = '+sci(rm),Rr,r0-6,'right','#ffd166');cx.save();cx.beginPath();cx.rect(L-2,r0-2,Rr-L+4,r1-r0+4);cx.clip();
     // test function of the selected equation
     const i=Math.min(P.sel,B.n-1),m=P.m;
     if(m==='gal'||m==='ls'){const g=x=>m==='gal'?B.v(i,x):B.d2(i,x);let gm=1e-12;for(let k=0;k<=300;k++)gm=Math.max(gm,Math.abs(g(k/300)));const p=[];for(let k=0;k<=300;k++)p.push([X(k/300),(r0+r1)/2-(r1-r0)/2*g(k/300)/gm]);line(cx,p,'#ffd166',2,[4,3]);}
@@ -262,10 +265,10 @@ function draw0(){const{x:cx,W,H}=CV[0],{B,c}=R;cx.clearRect(0,0,W,H);const L=54,
     B.nodes.forEach(x=>{const j=duh(B,c,x+1e-9)-duh(B,c,x-1e-9),y=(r0+r1)/2-(r1-r0)/2*0.95*j/jm;line(cx,[[X(x),(r0+r1)/2],[X(x),y]],'#5ff5f0',2.5);cx.fillStyle='#5ff5f0';cx.beginPath();cx.moveTo(X(x),y);cx.lineTo(X(x)-4,y+(j<0?-7:7));cx.lineTo(X(x)+4,y+(j<0?-7:7));cx.fill();});
     // the test function (hat) of the selected node
     const i=Math.min(P.sel,B.n-1),p=[];for(let k=0;k<=300;k++)p.push([X(k/300),(r0+r1)/2-(r1-r0)/2*B.v(i,k/300)]);line(cx,p,'#ffd166',2,[4,3]);}
-  cx.restore();for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),X(v),r1+15,'center');lab(cx,T.x,Rr,r1-6,'right');}
+  cx.restore();for(const v of[0,.2,.4,.6,.8,1])lab(cx,dec(v,1),X(v),r1+15,'center');lab(cx,T.x,Rr,r1+29,'right');}
 // ---- figure 2: the energy landscape in the plane of c₁ and c₂
 let G1=null;
-function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W,H);const L=50,Rr=W-12,Tp=30,Bm=H-58;
+function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W,H);const L=50,Rr=W-12,Tp=30,Bm=B.n===1?H-58:legend(cx,[[T.eq[1],'#8be36b'],[T.eq[0],'#5ff5f0'],[T.min,'#ffd166'],[T.you,'#ff6fb5']],Rr,H-8,0,true)-50;
   if(B.n===1){const a=A[0][0],c0=cg[0],s=Math.max(Math.abs(c0),1e-3)*1.6,X=v=>L+(Rr-L)*(v-(c0-s))/(2*s),Jv=v=>0.5*a*(v-c0)**2,jm=Jv(c0+s),Y=v=>Bm-(Bm-Tp)*v/jm;
     lab(cx,T.land1,L,18,'left','#c9a7ff',F14);frame(cx,L,Rr,Tp,Bm,ticks(c0-s,c0+s,4),[],X,Y,T.c1,'',v=>fm(v));
     const p=[];for(let k=0;k<=200;k++){const v=c0-s+2*s*k/200;p.push([X(v),Y(Jv(v))]);}line(cx,p,'#c9a7ff',2.5);
@@ -281,7 +284,9 @@ function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=-s1+2*s1*i/w,v=s2-2*s2*j/h,t=Math.min(1,Math.log1p(40*dJ(u,v)/top)/Math.log1p(40)),k=4*(j*w+i);
     img.data[k]=Math.round(40+215*t*t);img.data[k+1]=Math.round(18+190*t*t*t);img.data[k+2]=Math.round(90+80*(1-t)*t+60*(1-t));img.data[k+3]=255;}
   cx.putImageData(img,L*r,Tp*r);cx.setTransform(r,0,0,r,0,0);
+  cx.save();cx.beginPath();cx.rect(L,Tp,Rr-L,Bm-Tp);cx.clip();
   for(const lv of[.01,.03,.1,.25,.5]){const q=lv*top,p=[];for(let k=0;k<=120;k++){const th=TAU*k/120,cu=Math.cos(th),sv=Math.sin(th),rr=Math.sqrt(2*q/(a*cu*cu+2*b*cu*sv+d*sv*sv));p.push([X(o[0]+rr*cu),Y(o[1]+rr*sv)]);}line(cx,p,'rgba(255,255,255,.35)',1);}
+  cx.restore();
   // the two Galerkin equations as straight lines through the minimum
   const ln=(p,q,col,t)=>{const pts=[];for(const u of[-s1*3,s1*3]){if(Math.abs(q)>1e-14*Math.abs(p))pts.push([X(o[0]+u),Y(o[1]-p*u/q)]);else pts.push([X(o[0]),Y(o[1]+(u>0?3:-3)*s2)]);}
     cx.save();cx.beginPath();cx.rect(L,Tp,Rr-L,Bm-Tp);cx.clip();line(cx,pts,col,1.8,[7,4]);cx.restore();};
@@ -291,7 +296,6 @@ function draw1(){const{x:cx,W,H}=CV[1],{B,S,cg,c}=R,A=S.gal.A;cx.clearRect(0,0,W
   const seen=[[X(o[0]),Y(o[1])]],used=[];for(const[m,v]of others){const x=X(v[0]),y=Y(v[1]);if(x<L||x>Rr||y<Tp||y>Bm)continue;if(seen.some(([a,b])=>Math.hypot(a-x,b-y)<10))continue;seen.push([x,y]);cx.fillStyle='#fff';cx.beginPath();cx.rect(x-4,y-4,8,8);cx.fill();let ly=y-6;if(used.some(([a,b])=>Math.abs(a-x)<90&&Math.abs(b-ly)<12))ly=y+16;used.push([x,ly]);lab(cx,T.M[m],x+7,ly,x>Rr-90?'right':'left','#fff');}
   cx.fillStyle='#ffd166';cx.beginPath();cx.arc(X(o[0]),Y(o[1]),6,0,TAU);cx.fill();
   cx.fillStyle='#ff6fb5';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();cx.arc(X(c[0]),Y(c[1]),7,0,TAU);cx.fill();cx.stroke();
-  legend(cx,[[T.eq[1],'#8be36b'],[T.eq[0],'#5ff5f0'],[T.min,'#ffd166'],[T.you,'#ff6fb5']],Rr,H-8);
   G1={X,Y,Xi,Yi,L,Rr,Tp,Bm};}
 // ---- figure 3: weighted residuals (left) and convergence (right)
 function draw2(){const{x:cx,W,H}=CV[2],{B,wr}=R,vert=W<560,w=vert?W:W/2,hh=vert?H/2:H;cx.clearRect(0,0,W,H);
@@ -302,20 +306,20 @@ function draw2(){const{x:cx,W,H}=CV[2],{B,wr}=R,vert=W<560,w=vert?W:W/2,hh=vert?
     if(n<=10)lab(cx,String(i+1),x+bw/2,Bm+15,'center');}
   lab(cx,T.wri,Rr,Bm+30,'right');G2={L,Rr,Tp,Bm,bw,n,vert,hh};
   // convergence of the energy error with n, for the three bases
-  conv();const ox=vert?0:w,oy=vert?hh:0;L=ox+52;Rr=ox+w-12;Tp=oy+48;Bm=oy+hh-42;
+  conv();const ox=vert?0:w,oy=vert?hh:0;L=ox+52;Rr=ox+w-12;Tp=12+legend(cx,[[T.cur,'#ffd166'],[T.h,'#8be36b'],[T.s,'#5ff5f0'],[T.p,'#ff6fb5']],Rr,oy+36,ox);Bm=oy+hh-42;
   const all=[].concat(...['p','s','h'].map(b=>CONV[b].map(p=>Math.max(p[1],1e-14))));all.push(Math.max(R.err.en,1e-14));let y0=Math.floor(Math.log10(Math.min(...all))),y1=Math.ceil(Math.log10(Math.max(...all))+.05);if(y1-y0<2)y0=y1-2;
   const X=v=>L+(Rr-L)*(v-1)/14,Yl=v=>Bm-(Bm-Tp)*(Math.log10(Math.max(v,1e-14))-y0)/(y1-y0),yt=[];for(let e=y0;e<=y1;e+=Math.max(1,Math.round((y1-y0)/5)))yt.push(10**e);
   lab(cx,T.conv,L,oy+16,'left','#c9a7ff',F14);frame(cx,L,Rr,Tp,Bm,[1,3,5,7,9,11,13,15],yt,X,Yl,T.xn,'',v=>String(v),v=>'10'+String(Math.round(Math.log10(v))).split('').map(c=>SUP[c]).join(''));
   for(const[b,col]of[['p','#ff6fb5'],['s','#5ff5f0'],['h','#8be36b']]){line(cx,CONV[b].map(p=>[X(p[0]),Yl(p[1])]),col,2);CONV[b].forEach(p=>{cx.fillStyle=col;cx.beginPath();cx.arc(X(p[0]),Yl(p[1]),2.8,0,TAU);cx.fill();});}
   const x=X(B.n),y=Yl(R.err.en);cx.fillStyle='#ffd166';cx.strokeStyle='#1c0e38';cx.lineWidth=2;cx.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,r=i%2?3.5:8;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}cx.closePath();cx.fill();cx.stroke();
-  legend(cx,[[T.cur,'#ffd166'],[T.h,'#8be36b'],[T.s,'#5ff5f0'],[T.p,'#ff6fb5']],Rr,oy+36);}
+  }
 let G2=null;
 // ---- the side panel: method, matrix, coefficients
 function panel(){const{S,c,B}=R,A=S[P.m].A,n=B.n,cx=CV[3].x,W=CV[3].W,H=CV[3].H;$('how').textContent=P.b==='h'?T.hatonly:T.how[P.m];
   cx.clearRect(0,0,W,H);const cs=Math.min((W-8)/n,(H-8)/n),x0=(W-cs*n)/2,y0=(H-cs*n)/2;let am=1e-300;A.forEach(r=>r.forEach(v=>am=Math.max(am,Math.abs(v))));
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=A[i][j],t=Math.abs(v)/am,x=x0+j*cs,y=y0+i*cs;cx.fillStyle='rgba(201,167,255,.06)';cx.fillRect(x+.5,y+.5,cs-1,cs-1);
     if(t>1e-12){cx.fillStyle=v>0?rgba('#ff6fb5',0.15+0.85*Math.pow(t,0.35)):rgba('#5ff5f0',0.15+0.85*Math.pow(t,0.35));cx.fillRect(x+.5,y+.5,cs-1,cs-1);}
-    if(cs>=34)lab(cx,fm(v),x+cs/2,y+cs/2+4,'center','#1c0e38',`600 ${Math.min(12,cs*0.27)}px sans-serif`);}
+    if(cs>=34)lab(cx,fm(v),x+cs/2,y+cs/2+4,'center',t>1e-12?'#1c0e38':'#dccdf7',`600 ${Math.min(12,cs*0.27)}px sans-serif`);}
   $('cf').innerHTML=c.map((v,i)=>`<span style="color:${PAL[i%8]}">c${String(i+1).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')} = ${sci(v)}</span>`).join('<br>')+(P.drag?`<br><i>${T.drag}</i>`:'');}
 function table(){const{B,err,dJ,wr,cond,nz}=R,r=[[T.tb[0],String(B.n)],[T.tb[1],sci(err.em)],[T.tb[2],sci(err.en)],[T.tb[3],sci(Math.max(0,dJ))],[T.tb[4],sci(Math.max(...wr.map(Math.abs)))],[T.tb[5],sci(cond)],[T.tb[6],`${nz} ${T.of} ${B.n*B.n}`]];
   $('tb').innerHTML=r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');}
