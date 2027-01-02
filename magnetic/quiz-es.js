@@ -7,7 +7,7 @@ const QUIZ=[
   e:'B = μ<sub>0</sub>I/(2R): la longitud del hilo se duplica, pero cada elemento está el doble de lejos, así que su contribución es 4 veces menor; en total B se reduce a la mitad.'},
  {q:'Predice y luego comprueba con las formas predefinidas: el cuadrado tiene los vértices en la circunferencia de 50 cm. Comparado con la circunferencia de 50 cm, el campo en O del cuadrado es…',o:['mayor','menor','el mismo'],a:0,
   e:'Salvo en los vértices, el cuadrado está dentro de la circunferencia, más cerca de O, así que sus elementos contribuyen más: B/B<sub>circ</sub> = 4/π ≈ 1,273.'},
- {q:'Predice y luego comprueba con las formas predefinidas: triángulo, cuadrado, pentágono, hexágono, circunferencia, todos inscritos en la circunferencia de 50 cm. Al aumentar el número de lados, B(O)…',o:['disminuye hacia el valor de la circunferencia','aumenta hacia el valor del círculo','no cambia, sea cual sea el número de lados'],a:0,
+ {q:'Predice y luego comprueba con las formas predefinidas: triángulo, cuadrado, pentágono, hexágono, circunferencia, todos inscritos en la circunferencia de 50 cm. Al aumentar el número de lados, B(O)…',o:['disminuye hacia el valor de la circunferencia','aumenta hacia el valor de la circunferencia','no cambia, sea cual sea el número de lados'],a:0,
   e:'B/B<sub>circ</sub> = (n/π) tg(π/n): 1,654 para el triángulo, 1,273 para el cuadrado, 1,156 para el pentágono, 1,103 para el hexágono, tendiendo a 1. Con más lados, el polígono se acerca a la circunferencia.'},
  {q:'Mide en la aplicación: forma Cuadrado, I = 2 A. ¿Cuánto vale B(O), en µT?',a:BP(4,2,0.5)*1e6,u:'µT',tol:0.01,
   e:'B = 2μ<sub>0</sub>I/(πR) = 3,2 µT para R = 50 cm (se acepta un 1%).'},

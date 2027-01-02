@@ -94,7 +94,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 </aside>
 <div class="notes">
 <p>Model: firul este o curbă plană închisă cu 120 de mărgele așezate la unghiuri polare fixe (din 3° în 3°) în jurul lui O, la distanțe între 1 cm și 50 cm, unite prin segmente drepte. Curentul circulă în sens trigonometric. Câmpul în O rezultă din legea Biot–Savart, B = (μ<sub>0</sub>I/4π) ∮ (<b>r</b> × d<b>l</b>)/r³, unde <b>r</b> este orientat de la O spre elementul de curent, calculată exact pentru fiecare segment: un segment drept aflat la distanța d de O contribuie cu μ<sub>0</sub>I(sin θ<sub>2</sub> − sin θ<sub>1</sub>)/(4πd). Cum totul se află într-un plan, <b>B</b> în O este perpendicular pe el: ⊙ ieșind din pagină, ⊗ intrând în pagină. μ<sub>0</sub> ≈ 4π × 10⁻⁷ H/m (din 2019, în SI μ<sub>0</sub> se măsoară, dar diferă de această valoare abia la a zecea cifră semnificativă).</p>
-<p>Poligoanele regulate sunt înscrise în cercul de 50 cm; pentru n laturi rezultatul este B = nμ<sub>0</sub>I tg(π/n)/(2πR), care tinde către valoarea cercului, μ<sub>0</sub>I/(2R), când n crește. Cu 120 de segmente drepte, cercul însuși este reprodus cu o precizie de circa 10⁻⁴. Punctele formează o rețea cu pasul de 5 cm în interiorul cercului mare; culoarea lor dă |B| în punctul respectiv, pe scară logaritmică, de la aproximativ B<sub>cerc</sub>/30 la aproximativ 30 B<sub>cerc</sub>. Bulinele pline arată un câmp care iese din pagină, inelele un câmp care intră în pagină: în planul spirei, câmpul din afara firului are sens opus celui din interior.</p>
+<p>Poligoanele regulate sunt înscrise în cercul de 50 cm; pentru n laturi rezultatul este B = nμ<sub>0</sub>I tg(π/n)/(2πR), care tinde către valoarea cercului, μ<sub>0</sub>I/(2R), când n crește. Cu 120 de segmente drepte, cercul însuși este reprodus cu o precizie de circa 2 × 10⁻⁴. Punctele formează o rețea cu pasul de 5 cm în interiorul cercului mare; culoarea lor dă |B| în punctul respectiv, pe scară logaritmică, de la aproximativ B<sub>cerc</sub>/30 la aproximativ 30 B<sub>cerc</sub>. Bulinele pline arată un câmp care iese din pagină, inelele un câmp care intră în pagină: în planul spirei, câmpul din afara firului are sens opus celui din interior.</p>
 <section class="extra" style="max-width:900px">
 <h2>Dincolo de simulator: oamenii și ideile din spatele legii Biot–Savart</h2>
 <p>Lectură facultativă: cine au fost Biot și Savart, de unde vine formula și ce este, de fapt, câmpul magnetic.</p>
@@ -114,7 +114,7 @@ if(v)show();else{d.append(L[0]+' ');const bs=[];
 <details><summary>Câmp electric și câmp magnetic: două realități sau una?</summary>
 <p><b>Depinde de observator.</b> O sarcină aflată în repaus produce doar câmp electric. Pentru un observator care se mișcă față de ea, aceeași sarcină este un curent și produce și câmp magnetic. Cât din câmp este „electric” și cât „magnetic” depinde, deci, de sistemul de referință. Albert Einstein și-a început lucrarea din 1905 despre relativitatea restrânsă, „Despre electrodinamica corpurilor în mișcare”, tocmai cu un exemplu de acest fel: un magnet și un conductor în mișcare relativă, descrise diferit după cum se mișcă unul sau celălalt, deși fenomenul observat este același.</p>
 <p><b>Un singur câmp electromagnetic.</b> În relativitate, <b>E</b> și <b>B</b> sunt componente ale unui singur obiect, tensorul câmpului electromagnetic, iar transformările Lorentz le amestecă între ele, așa cum amestecă spațiul și timpul. Unele combinații rămân însă aceleași pentru toți observatorii, de exemplu E<sup>2</sup> − c<sup>2</sup>B<sup>2</sup> și <b>E</b>·<b>B</b>. Câmpul magnetic al firului din aplicație poate fi înțeles chiar ca un efect relativist al forței electrice: firul este neutru pentru noi, dar pentru o sarcină care se mișcă de-a lungul lui densitățile sarcinilor pozitive și negative diferă foarte puțin. Viteza electronilor în fir este de doar fracțiuni de milimetru pe secundă, dar numărul lor este atât de mare încât efectul devine măsurabil.</p>
-<p><b>Și mai adânc.</b> La energii foarte mari, cum sunt cele atinse în acceleratoarele de particule, chiar și interacțiunea electromagnetică se dovedește a fi o parte a unei interacțiuni mai generale, electroslabă, care o reunește cu interacțiunea nucleară slabă. Întrebarea despre o „realitate ultimă comună” are, deci, un răspuns parțial: electricitatea și magnetismul sunt sigur aceeași realitate; cât de departe merge această unificare este una dintre întrebările deschise ale fizicii.</p>
+<p><b>Și mai adânc.</b> La energii foarte mari, cum sunt cele atinse în acceleratoarele de particule, chiar și interacțiunea electromagnetică se dovedește a fi o parte a unei interacțiuni mai generale, interacțiunea electroslabă, care o reunește cu interacțiunea nucleară slabă. Întrebarea despre o „realitate ultimă comună” are, deci, un răspuns parțial: electricitatea și magnetismul sunt sigur aceeași realitate; cât de departe merge această unificare este una dintre întrebările deschise ale fizicii.</p>
 </details>
 </section>
 </div>
@@ -135,7 +135,7 @@ function smooth(){const K=2+Math.floor(Math.random()*5),c=[];for(let k=1;k<=K;k+
   return r.map(t=>a+(t-lo)/(hi-lo)*(b-a));}
 const PRE={tri:()=>poly(3),sq:()=>poly(4),pen:()=>poly(5),hex:()=>poly(6),cir:()=>PH.map(()=>RMAX),rnd:smooth};
 const pre=$('pre');pre.innerHTML=Object.keys(PRE).map((k,i)=>`<option value="${k}">${T.pre[i]}</option>`).join('');pre.value='sq';
-let r=[],undo=[],hover=null,dirty=true;
+let r=[],undo=[],hover=null,S,dirty=true,view=false;   // dirty: compute again; view: only redraw (S: last result)
 const G=[];for(let x=-45;x<=45;x+=5)for(let y=-45;y<=45;y+=5)if(Math.hypot(x,y)<RMAX&&(x||y))G.push([x,y]);
 const LO=-1.5,HI=1.5;                    // colour range: log10(|B|/B_circle)
 const cool=t=>`rgb(${Math.round(255*t)},${Math.round(255*(1-t))},255)`;
@@ -150,7 +150,7 @@ function field(px=0,py=0){              // Biot-Savart at (px,py) cm, exact for 
 
 const cv=$('cv'),fig=$('fig'),cx=cv.getContext('2d');let W=0,M=30;
 const sc=()=>(W/2-M)/RMAX,X=x=>W/2+x*sc(),Y=y=>W/2-y*sc();
-function size(){const b=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;cv.width=W*d;cv.height=W*d;cx.setTransform(d,0,0,d,0,0);dirty=true;}
+function size(){const b=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;cv.width=W*d;cv.height=W*d;cx.setTransform(d,0,0,d,0,0);view=true;}
 new ResizeObserver(size).observe(fig);
 function head(x,y,a,l=8){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-l*Math.cos(a-0.45),y-l*Math.sin(a-0.45));cx.lineTo(x-l*Math.cos(a+0.45),y-l*Math.sin(a+0.45));cx.fill();}
 function draw(B,BG,Bc){
@@ -160,7 +160,7 @@ function draw(B,BG,Bc){
     cx.arc(W/2,W/2,RMAX*sc()+M*0.8,-hover-2*s,-hover+2*s);cx.closePath();cx.fill();}
   cx.strokeStyle='#2a8f80';cx.fillStyle='#bfe3da';cx.lineWidth=1;cx.setLineDash([2,4]);
   cx.beginPath();cx.moveTo(X(-RMAX),Y(0));cx.lineTo(X(RMAX),Y(0));cx.moveTo(X(0),Y(-RMAX));cx.lineTo(X(0),Y(RMAX));cx.stroke();
-  cx.strokeStyle='#bfe3da';cx.setLineDash([5,5]);[RMIN,RMAX].forEach(R=>{cx.beginPath();cx.arc(W/2,W/2,R*sc(),0,7);cx.stroke();});cx.setLineDash([]);
+  cx.strokeStyle='#bfe3da';cx.setLineDash([5,5]);[RMIN,RMAX].forEach(R=>{cx.beginPath();cx.arc(W/2,W/2,R*sc(),0,2*Math.PI);cx.stroke();});cx.setLineDash([]);
   cx.textAlign='left';cx.fillText('R = 50 cm',X(RMAX*0.72)+4,Y(RMAX*0.72)-4);cx.fillText('1 cm',X(1)+6,Y(1)-6);
   BG.forEach(([x,y,b])=>{if(!b)return;const t=Math.min(1,Math.max(0,(Math.log10(Math.abs(b)/Bc)-LO)/(HI-LO)));cx.beginPath();cx.arc(X(x),Y(y),3,0,7);
     if(b>0){cx.fillStyle=cool(t);cx.fill();}else{cx.strokeStyle=cool(t);cx.lineWidth=1.5;cx.stroke();}});
@@ -168,40 +168,39 @@ function draw(B,BG,Bc){
   const P=r.map((t,i)=>[X(t*Math.cos(PH[i])),Y(t*Math.sin(PH[i]))]);
   cx.strokeStyle='#ffffff';cx.lineWidth=4;cx.lineJoin='round';cx.beginPath();P.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();cx.stroke();
   cx.fillStyle='#ffffff';P.forEach(([x,y])=>{cx.beginPath();cx.arc(x,y,2.6,0,7);cx.fill();});
-  cx.fillStyle='#ff5c8a';cx.strokeStyle='#073f3a';cx.lineWidth=1.5;for(let k=0;k<N;k+=20){const a=P[k],b=P[k+1];head((a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[1]-a[1],b[0]-a[0]),16);cx.stroke();}
+  cx.fillStyle='#ff5c8a';cx.strokeStyle='#073f3a';cx.lineWidth=1.5;if(Bc)for(let k=0;k<N;k+=20){const a=P[k],b=P[k+1];head((a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[1]-a[1],b[0]-a[0]),16);cx.stroke();}
   cx.fillStyle='#ff5c8a';
   cx.font='600 14px "Hanken Grotesk",sans-serif';
-  cx.fillText('I',P[1][0]-18,P[1][1]+5);
+  if(Bc)cx.fillText('I',P[1][0]+(r[1]<8?22:-18),P[1][1]+5);
   // O and the direction of B (legend in the corner: dot = out of the page, cross = into the page)
   cx.fillStyle='#ffd166';cx.beginPath();cx.arc(W/2,W/2,3,0,7);cx.fill();cx.fillStyle='#bfe3da';cx.font='13px "Hanken Grotesk",sans-serif';cx.fillText('O',W/2-14,W/2+16);
   if(B){const x0=24,y0=26;cx.strokeStyle=cx.fillStyle='#ffd166';cx.lineWidth=2;cx.beginPath();cx.arc(x0,y0,11,0,7);cx.stroke();
     if(B>0){cx.beginPath();cx.arc(x0,y0,3.5,0,7);cx.fill();}else{cx.beginPath();cx.moveTo(x0-6,y0-6);cx.lineTo(x0+6,y0+6);cx.moveTo(x0+6,y0-6);cx.lineTo(x0-6,y0+6);cx.stroke();}
-    cx.font='600 14px "Hanken Grotesk",sans-serif';cx.fillText('B (O)',x0+18,y0+5);}
+    cx.font='600 14px "Hanken Grotesk",sans-serif';cx.fillText('B(O)',x0+18,y0+5);}
 }
 function update(){
   const I=+$('cur').value,B=field(),Bc=MU0*I/(2*RMAX/100);
-  $('curv').textContent=dec(I.toFixed(2));$('sigv').textContent=$('sig').value;
+  $('curv').textContent=dec(I.toFixed(2));
   $('b').textContent=num(Math.abs(B))+' T';$('dir').textContent=I>0?(B>0?T.out:T.inn):'';
   $('bc').textContent=num(Bc)+' T';$('rt').textContent=I>0?num(Math.abs(B)/Bc):'—';
-  const BG=G.map(([x,y])=>[x,y,I>0?field(x,y):0]);draw(I>0?B:0,BG,Bc);
+  const BG=G.map(([x,y])=>[x,y,I>0?field(x,y):0]);S=[I>0?B:0,BG,Bc];
   const tO=Math.min(1,Math.max(0,(Math.log10(Math.abs(B)/Bc)-LO)/(HI-LO)));$('bm').style.left=100*tO+'%';$('bm').style.display=I>0?'':'none';
   $('cl').textContent=num(Bc*10**LO,2)+' T';$('ch').textContent=num(Bc*10**HI,2)+' T';
   const b=`${T.pre[Object.keys(PRE).indexOf(pre.value)]}, I = ${I} A\nB(O) = ${B.toPrecision(6)} T\n\nr (cm) at polar angles 0, 3, ..., 357 deg:\n${r.map(t=>t.toFixed(2)).join(' ')}\n\n${T.com}:\n`;
   $('fbl').href='mailto:radu.adrian@upb.ro?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(b);
 }
-function loop(){if(dirty&&W>2*M){dirty=false;update();}requestAnimationFrame(loop);}
+function loop(){if(W>2*M&&(dirty||view)){if(dirty)update();$('sigv').textContent=$('sig').value;draw(...S);dirty=view=false;}requestAnimationFrame(loop);}
 // drag: beads near the pointer's polar angle move radially with the pointer (Gaussian weight)
 const pol=e=>{const b=fig.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/sc(),y=-(e.clientY-b.top-W/2)/sc();return[Math.hypot(x,y),Math.atan2(y,x)];};
-let drag=false,last=0;
-fig.addEventListener('pointerdown',e=>{drag=true;last=pol(e)[0];undo.push(r.slice());if(undo.length>50)undo.shift();fig.setPointerCapture(e.pointerId);});
-fig.addEventListener('pointermove',e=>{const[q,f]=pol(e);hover=f;
-  if(drag){const d=q-last,s=+$('sig').value*Math.PI/180;last=q;
-    r=r.map((t,i)=>{let a=Math.abs(PH[i]-f)%(2*Math.PI);a=Math.min(a,2*Math.PI-a);return clamp(t+d*Math.exp(-((a/s)**2)));});}
-  dirty=true;});
+let drag=false,last=0,old=null;   // old: the shape before the drag, stored for Undo at the first movement
+fig.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;drag=true;last=pol(e)[0];old=r;fig.setPointerCapture(e.pointerId);});
+fig.addEventListener('pointermove',e=>{if(!e.isPrimary)return;const[q,f]=pol(e);hover=f;view=true;
+  if(drag){if(old){undo.push(old);if(undo.length>50)undo.shift();old=null;}const d=q-last,s=+$('sig').value*Math.PI/180;last=q;
+    r=r.map((t,i)=>{let a=Math.abs(PH[i]-f)%(2*Math.PI);a=Math.min(a,2*Math.PI-a);return clamp(t+d*Math.exp(-((a/s)**2)));});dirty=true;}});
 fig.addEventListener('pointerup',()=>{drag=false;});fig.addEventListener('pointercancel',()=>{drag=false;});
-fig.addEventListener('pointerleave',()=>{if(!drag){hover=null;dirty=true;}});
+fig.addEventListener('pointerleave',()=>{if(!drag){hover=null;view=true;}});
 $('undo').onclick=()=>{if(undo.length){r=undo.pop();dirty=true;}};
-$('reset').onclick=load;pre.onchange=load;$('cur').oninput=$('sig').oninput=()=>{dirty=true;};
+$('reset').onclick=load;pre.onchange=load;$('cur').oninput=()=>{dirty=true;};$('sig').oninput=()=>{view=true;};
 load();size();loop();
 }
 </script>
