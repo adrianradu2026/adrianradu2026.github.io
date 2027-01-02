@@ -2,7 +2,7 @@
 const KE=8.9875517923e9;
 const QUIZ=[
  {q:'In a medium of relative permittivity ε<sub>r</sub>, the field of a point charge, compared with vacuum, is…',o:['ε<sub>r</sub> times smaller','ε<sub>r</sub> times larger','the same; only the potential changes'],a:0,
-  e:'The polarized medium partly screens the charge: E = q/(4πε<sub>0</sub>ε<sub>r</sub>r²). The potential and the force between the charges are also divided by ε<sub>r</sub>.'},
+  e:'The polarised medium partly screens the charge: E = q/(4πε<sub>0</sub>ε<sub>r</sub>r²). The potential and the force between the charges are also divided by ε<sub>r</sub>.'},
  {q:'At every point, the field lines and the equipotential curves are…',o:['perpendicular to each other','parallel to each other','at 45° to each other'],a:0,
   e:'Moving along an equipotential, V does not change, so the field does no work: E is perpendicular to the displacement. Hence the field lines cross the equipotentials at right angles.'},
  {q:'Predict, then check (drag P between the charges): two equal positive charges; at the midpoint between them…',o:['E = 0, but V ≠ 0','V = 0, but E ≠ 0','both E and V are zero'],a:0,
