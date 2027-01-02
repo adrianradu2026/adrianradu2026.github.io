@@ -1,7 +1,7 @@
 // Preguntas del cuestionario para el cable coaxial (español).
 const QUIZ=[
  {q:"¿Qué le ocurre a un impulso en el extremo en cortocircuito de un cable?",o:["se refleja invertido","se refleja con el mismo signo","se absorbe por completo"],a:0,e:"Γ = (0 − Z₀)/(0 + Z₀) = −1."},
- {q:"¿De qué depende la velocidad de propagación en un cable coaxial?",o:["de la permitividad del aislante","del diámetro del cable","de la tensión del impulso"],a:0,e:"v = c/√ε_r."},
+ {q:"¿De qué depende la velocidad de propagación en un cable coaxial?",o:["de la permitividad del aislante","del diámetro del cable","de la tensión del impulso"],a:0,e:"v = c/√ε<sub>r</sub>."},
  {q:"Predice y luego comprueba: con una resistencia igual a Z₀ en el extremo, el eco…",o:["desaparece","se duplica","se invierte"],a:0,e:"Γ = 0: el cable está adaptado."},
  {q:"Predice y luego comprueba: si duplicas la longitud del cable, el retardo del eco…",o:["se duplica","no cambia","se multiplica por cuatro"],a:0,e:"Δt = 2L/v."},
  {q:"Mide en la aplicación: ¿cuál es el retardo del eco en el cable RG-58 de 20 m (ns)? (aproximadamente)",a:202,u:"ns",tol:0.04,e:"Δt = 2L/v ≈ 40 m/(0,66·3·10⁸ m/s) ≈ 200 ns."},

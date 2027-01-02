@@ -1,7 +1,7 @@
 // Întrebările quizului pentru cablul coaxial (română).
 const QUIZ=[
  {q:"Ce se întâmplă cu un impuls la capătul în scurtcircuit al unui cablu?",o:["se reflectă inversat","se reflectă cu același semn","este absorbit complet"],a:0,e:"Γ = (0 − Z₀)/(0 + Z₀) = −1."},
- {q:"De ce depinde viteza de propagare într-un cablu coaxial?",o:["de permitivitatea izolatorului","de diametrul cablului","de tensiunea impulsului"],a:0,e:"v = c/√ε_r."},
+ {q:"De ce depinde viteza de propagare într-un cablu coaxial?",o:["de permitivitatea izolatorului","de diametrul cablului","de tensiunea impulsului"],a:0,e:"v = c/√ε<sub>r</sub>."},
  {q:"Anticipează, apoi verifică: cu un rezistor egal cu Z₀ la capăt, ecoul…",o:["dispare","se dublează","se inversează"],a:0,e:"Γ = 0: cablul este adaptat."},
  {q:"Anticipează, apoi verifică: dacă dublezi lungimea cablului, întârzierea ecoului…",o:["se dublează","rămâne aceeași","crește de patru ori"],a:0,e:"Δt = 2L/v."},
  {q:"Măsoară în aplicație: care este întârzierea ecoului pe cablul RG-58 de 20 m (ns)? (aproximativ)",a:202,u:"ns",tol:0.04,e:"Δt = 2L/v ≈ 40 m/(0,66·3·10⁸ m/s) ≈ 200 ns."},
