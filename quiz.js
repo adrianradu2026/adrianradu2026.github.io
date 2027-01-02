@@ -40,7 +40,7 @@ function quiz(btn){
     if(i===Q.length){bd.innerHTML=`<p><b>${L[8]} ${score} / ${Q.length}</b></p><button>${L[9]}</button>`;bd.querySelector('button').onclick=()=>{start();keep();};return;}
     const o=Q[i];
     bd.innerHTML=`<p><b>${L[1]} ${i+1} ${L[2]} ${Q.length}</b></p><p>${o.q}</p>`+
-      (o.o?o.o.map((s,k)=>`<label><input type="radio" name="qa" value="${k}">${s}</label>`).join(''):`<p><input type="text" inputmode="decimal"> ${o.u||''}</p>`)+
+      (o.o?o.o.map((s,k)=>`<label><input type="radio" name="qa" value="${k}"><span>${s}</span></label>`).join(''):`<p><input type="text" inputmode="decimal"> ${o.u||''}</p>`)+
       `<div class="fb"></div><button>${L[3]}</button>`;
     const b=bd.querySelector('button'),warn=t=>{bd.querySelector('.fb').innerHTML=`<p class="no">${t}</p>`;keep();};
     b.onclick=()=>{
