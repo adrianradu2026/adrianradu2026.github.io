@@ -189,7 +189,8 @@ function table(){$('tb').innerHTML=rows.map((r,i)=>{const e=100*(r.Ie/r.It-1);re
 function loop(now){const D=Math.max(0,Math.min((now-last)/1000,0.05));last=now;
   if(run){const te=t+D;let ts=data.length?data[data.length-1][0]+B.dt:0;while(ts<=te){data.push([ts,phi(ts)*180/Math.PI+0.3*gauss()]);ts+=B.dt;}t=te;ph=phi(t);if(t>=+$('du').value){run=false;$('go').textContent=T.go;}drawBody();drawSig();}
   requestAnimationFrame(loop);}
-$('bd').onchange=setup;$('rp').oninput=setup;$('a0').oninput=()=>{if(data.length)$('a0v').textContent=$('a0').value;else setup();};   // a recorded signal keeps its own angle$('sr').onchange=setup;
+$('bd').onchange=setup;$('rp').oninput=setup;$('a0').oninput=()=>{if(data.length)$('a0v').textContent=$('a0').value;else setup();};
+$('sr').onchange=setup;
 const release=()=>{setup();run=true;$('go').textContent=T.stop;};$('rel').onclick=release;
 $('go').onclick=()=>{if(!run&&(!data.length||t>=+$('du').value)){release();return;}run=!run;$('go').textContent=run?T.stop:T.go;if(!run)drawSig();};
 $('c2').onpointerdown=e=>{if(run||!data.length)return;const b=$('c2').getBoundingClientRect(),x=(e.clientX-b.left-52)/(b.width-66);c0=[c1,c2];drag=Math.abs(x-c1)<Math.abs(x-c2)?1:2;$('c2').setPointerCapture(e.pointerId);$('c2').onpointermove(e);};
